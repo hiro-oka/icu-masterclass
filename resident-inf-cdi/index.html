@@ -3117,9 +3117,15 @@ details.inf-abd > summary{cursor:pointer;font-weight:700;color:var(--accent)}
   text-align: center; font-size: 1.12rem; font-weight: 700;
 }
 .cd2-rc-flow {
-  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: 1rem; align-items: start;
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: .35rem; align-items: start; max-width: 44rem; margin-inline: auto;
 }
+.cd2-rc-between {
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  margin: .1rem 0 !important; font-size: .92rem; color: var(--muted);
+}
+.cd2-rc-between b { color: var(--fg); }
+.cd2-rc-heading .cd2-rc-small { margin-left: .4em; font-weight: 400; }
 .cd2-rc-stage { min-width: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); }
 .cd2-rc-head {
   padding: .65rem .9rem; border-bottom: 1px solid var(--line); border-radius: 3px 3px 0 0;
@@ -4391,7 +4397,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <h1 id="top">感染症の教科書 ④ CD腸炎（C. difficile 感染）</h1>
 <p class="sub">芽胞から毒素まで、危険因子と PPI、2段階検査、重症度、初発と再発の治療、劇症と外科、FMT、感染対策</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-01</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-02</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -4902,6 +4908,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
     <div class="cd2-sv-cell">
       <span class="cd2-sv-label">所見</span>
       <span class="cd2-sv-tag cd2-sv-tag-urgent">劇症、または全身毒性が出た</span>
+      <p class="cd2-sv-small">劇症は CD腸炎全体の1〜3%。劇症になった人の死亡は30〜40%</p>
       <p><b>劇症の所見</b><br>低血圧・ショック、イレウス、巨大結腸のいずれか</p>
       <p><b>全身毒性の徴候</b><br>循環不安定・乳酸上昇など</p>
     </div>
@@ -5045,8 +5052,20 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <p>再発の治療は、何回目の再発かで選びます（図5）<span class="src vault">JAMA2025-rCDI</span><span class="src vault">AGA2026</span>。</p>
 <figure class="fig" data-mo="none">
 <div class="cd2-root cd2-rc-root" role="group" aria-label="再発回数と前回の薬による治療選択">
-  <p class="cd2-rc-entry">今回、何回目の再発か</p>
+  <p class="cd2-rc-entry">初発 → 1回目の再発 → 2回目以降の再発</p>
   <div class="cd2-rc-flow">
+    <div class="cd2-rc-stage" role="group" aria-label="初発（劇症でない）">
+      <div class="cd2-rc-head"><p class="cd2-rc-heading">初発<span class="cd2-rc-small">（劇症でない。§6-1）</span></p></div>
+      <div class="cd2-rc-body">
+        <p class="cd2-rc-drug">フィダキソマイシン</p>
+        <p class="cd2-rc-method">200 mg 1日2回</p>
+        <span class="cd2-rc-or">または</span>
+        <p class="cd2-rc-drug">経口バンコマイシン</p>
+        <p class="cd2-rc-method">125 mg 1日4回</p>
+        <p class="cd2-rc-small">いずれも10日間</p>
+      </div>
+    </div>
+    <p class="cd2-rc-between"><span class="cd2-rc-down" aria-hidden="true">↓</span><span>治療のあと <b>14〜16%</b> が再発</span></p>
     <div class="cd2-rc-stage" role="group" aria-label="1回目の再発">
       <div class="cd2-rc-head"><p class="cd2-rc-heading">1回目の再発</p></div>
       <div class="cd2-rc-body">
@@ -5078,6 +5097,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
         </dl>
       </div>
     </div>
+    <p class="cd2-rc-between"><span class="cd2-rc-down" aria-hidden="true">↓</span><span>再発した人の <b>40〜50%</b> がもう一度再発</span></p>
     <div class="cd2-rc-stage" role="group" aria-label="2回目以降の再発">
       <div class="cd2-rc-head"><p class="cd2-rc-heading">2回目以降の再発</p></div>
       <div class="cd2-rc-body">
@@ -5097,19 +5117,15 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
           <div class="cd2-rc-fallback">
             <span class="cd2-rc-tag">FMTができないとき</span>
             <p class="cd2-rc-drug">経口バンコマイシン</p>
-            <p class="cd2-rc-method">長期の抑制投与を続ける</p>
+            <p class="cd2-rc-method">125 mg 1日1回の長期の抑制投与を続ける</p>
           </div>
         </div>
       </div>
     </div>
   </div>
-  <div class="cd2-rc-reference" role="note" aria-label="参考：初発の治療">
-    <span class="cd2-rc-tag">参考</span><b>初発</b><span>非劇症（§6-1）</span>
-    <span>フィダキソマイシンを優先。または経口バンコマイシン。いずれも10日間投与。</span>
-  </div>
   <div class="cd2-rc-footnote" role="note" aria-label="用量と日程の参照先、再発の割合、出典">
     <p>用量・具体的な投与日程：本文 §6-2 と §6-6（表7）を参照。</p>
-    <p>補足：治療後の再発は14〜16%。一度再発すると、次の再発は40〜50%（§1）。</p>
+    <p>再発の割合は §1 の表と同じ。</p>
     <p>出典：JAMA2025-rCDI、AGA2026。</p>
   </div>
 </div>

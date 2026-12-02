@@ -2265,6 +2265,34 @@ h2#themes + p::before{content:none !important; display:none !important}
   line-height: 1.4;
 }
 
+.rblyte1 .rblyte1-outcome {
+  position: relative;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: var(--rblyte1-stem) auto 0;
+  padding: .3rem .65rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .45rem;
+  background: var(--ts-paper);
+  text-align: center;
+}
+
+.rblyte1 .rblyte1-outcome::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + 1px);
+  left: 50%;
+  height: var(--rblyte1-stem);
+  border-left: 2px solid var(--ts-sub);
+  transform: translateX(-50%);
+}
+
+.rblyte1 .rblyte1-outcome-value {
+  font-size: 1.1rem;
+  font-weight: 750;
+}
+
 .rblyte1 .rblyte1-branches {
   position: relative;
   display: grid;
@@ -2347,13 +2375,18 @@ h2#themes + p::before{content:none !important; display:none !important}
   font-weight: 750;
 }
 
+.rblyte1 .rblyte1-action-context {
+  display: block;
+  font-size: .82rem;
+  font-weight: 650;
+}
+
 .rblyte1 .rblyte1-water .rblyte1-action {
   background: var(--ts-teal);
   color: var(--ts-paper);
 }
 
 .rblyte1 .rblyte1-note {
-  margin-top: .55rem;
   color: var(--ts-sub);
   font-size: .82rem;
 }
@@ -2507,6 +2540,11 @@ h2#themes + p::before{content:none !important; display:none !important}
   stroke-dasharray: 5 4;
 }
 
+.rblyte2 .rblyte2-limit-window {
+  fill: none;
+  stroke: var(--ts-sub);
+}
+
 .rblyte2 .rblyte2-threshold-on-bars {
   filter: drop-shadow(0 1px 0 var(--ts-paper));
 }
@@ -2550,7 +2588,8 @@ h2#themes + p::before{content:none !important; display:none !important}
   font-weight: 700;
 }
 
-.rblyte2 .rblyte2-tag-event rect {
+.rblyte2 .rblyte2-tag-event rect,
+.rblyte2 .rblyte2-tag-event path {
   fill: var(--ts-ink);
 }
 
@@ -2588,6 +2627,14 @@ h2#themes + p::before{content:none !important; display:none !important}
   fill: var(--ts-ink);
 }
 
+.rblyte2 .rblyte2-diuresis-leader {
+  fill: none;
+  stroke: var(--ts-teal);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .rblyte2 .rblyte2-note {
   margin: 0;
   padding: .55rem .75rem 0;
@@ -2608,6 +2655,7 @@ h2#themes + p::before{content:none !important; display:none !important}
 .rblyte4 {
   --rblyte4-gap: 1.75rem;
   --rblyte4-neutral: color-mix(in srgb, var(--ts-line) 36%, var(--ts-paper));
+  --rblyte4-time-height: calc(0.86rem * 1.55 + 0.24rem + 2px);
   display: grid;
   gap: 0.85rem;
   min-width: 0;
@@ -2630,8 +2678,18 @@ h2#themes + p::before{content:none !important; display:none !important}
 
 .rblyte4 .rblyte4-premise {
   display: grid;
-  gap: 0.15rem;
+  gap: 0.25rem;
   background: var(--rblyte4-neutral);
+}
+
+.rblyte4 .rblyte4-premise-rule {
+  padding-inline-start: 0.55rem;
+  border-inline-start: 2px solid var(--ts-line);
+}
+
+.rblyte4 .rblyte4-premise-rule span {
+  display: inline-block;
+  max-width: 100%;
 }
 
 .rblyte4 .rblyte4-premise-title,
@@ -2641,12 +2699,26 @@ h2#themes + p::before{content:none !important; display:none !important}
 }
 
 .rblyte4 .rblyte4-flow {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--rblyte4-gap);
 }
 
+.rblyte4 .rblyte4-flow::before {
+  position: absolute;
+  grid-area: 2 / 1 / 3 / 4;
+  inset: -0.55rem 0.5rem auto;
+  height: 0.3rem;
+  border: 1px solid var(--ts-teal);
+  border-bottom: 0;
+  border-radius: 0.3rem 0.3rem 0 0;
+  pointer-events: none;
+  content: "";
+}
+
 .rblyte4 .rblyte4-step {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -2683,10 +2755,10 @@ h2#themes + p::before{content:none !important; display:none !important}
   background: var(--rblyte4-neutral);
 }
 
-.rblyte4 .rblyte4-step:not(.rblyte4-step-cause) .rblyte4-card::after {
+.rblyte4 .rblyte4-step:not(.rblyte4-step-cause)::after {
   position: absolute;
-  top: 50%;
-  left: calc(100% + var(--rblyte4-gap) / 2 + 1px);
+  top: calc(var(--rblyte4-time-height) / 2);
+  left: calc(100% + var(--rblyte4-gap) / 2);
   width: 1.15rem;
   height: 0.85rem;
   transform: translate(-50%, -50%);
@@ -2724,7 +2796,7 @@ h2#themes + p::before{content:none !important; display:none !important}
 
 .rblyte4 .rblyte4-branch {
   grid-column: 2;
-  grid-row: 2;
+  grid-row: 3;
   justify-self: center;
   width: 2px;
   height: var(--rblyte4-gap);
@@ -2734,12 +2806,14 @@ h2#themes + p::before{content:none !important; display:none !important}
 
 .rblyte4 .rblyte4-monitor {
   grid-column: 1 / -1;
-  grid-row: 2;
+  grid-row: 3;
   border-color: var(--ts-orange);
   background: var(--ts-orange-s);
 }
 
-.rblyte4 .rblyte4-note {
+.rblyte4 .rblyte4-flow .rblyte4-note {
+  grid-column: 1 / -1;
+  margin-bottom: calc(0.95rem - var(--rblyte4-gap));
   color: var(--ts-sub);
   font-size: 0.82rem;
 }
@@ -2748,19 +2822,28 @@ h2#themes + p::before{content:none !important; display:none !important}
   .rblyte4 {
     --rblyte4-gap: 1.35rem;
     --rblyte4-branch-track: 1.25rem;
+    --rblyte4-branch-offset: 1.6rem;
   }
 
   .rblyte4 .rblyte4-flow {
-    grid-template-columns: minmax(0, 1fr) var(--rblyte4-branch-track);
+    grid-template-columns: 0.55rem minmax(0, 1fr) var(--rblyte4-branch-track);
     column-gap: 0;
   }
 
-  .rblyte4 .rblyte4-step {
-    position: relative;
-    grid-column: 1;
+  .rblyte4 .rblyte4-flow::before {
+    grid-area: 2 / 1 / 5 / 2;
+    inset: calc(var(--rblyte4-time-height) + 0.35rem) 0.15rem 0 0;
+    height: auto;
+    border: 1px solid var(--ts-teal);
+    border-right: 0;
+    border-radius: 0.3rem 0 0 0.3rem;
   }
 
-  .rblyte4 .rblyte4-step:not(.rblyte4-step-cause) .rblyte4-card::after {
+  .rblyte4 .rblyte4-step {
+    grid-column: 2;
+  }
+
+  .rblyte4 .rblyte4-step:not(.rblyte4-step-cause)::after {
     display: none;
   }
 
@@ -2778,24 +2861,50 @@ h2#themes + p::before{content:none !important; display:none !important}
 
   .rblyte4 .rblyte4-step-insulin .rblyte4-card::before {
     position: absolute;
-    top: 1.6rem;
+    top: var(--rblyte4-branch-offset);
     left: 100%;
-    width: calc(var(--rblyte4-branch-track) / 2 + 2px);
+    width: calc(var(--rblyte4-branch-track) / 2 + 1px);
     height: 2px;
     background: var(--ts-orange);
     content: "";
   }
 
+  .rblyte4 .rblyte4-step-insulin .rblyte4-card::after {
+    position: absolute;
+    top: calc(var(--rblyte4-branch-offset) + 1px);
+    left: 100%;
+    width: 0.34rem;
+    height: 0.34rem;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--ts-orange);
+    content: "";
+  }
+
   .rblyte4 .rblyte4-branch {
-    grid-row: 2 / 5;
+    position: relative;
+    grid-column: 3;
+    grid-row: 3 / 6;
     align-self: stretch;
     height: auto;
-    margin-top: calc(0.86rem * 1.55 + 0.24rem + 0.35rem + 0.22rem + 1.6rem + 2px);
+    margin-top: calc(var(--rblyte4-time-height) + 0.35rem + 0.22rem + var(--rblyte4-branch-offset));
     margin-bottom: calc(-1 * var(--rblyte4-gap));
   }
 
+  .rblyte4 .rblyte4-branch::after {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0.6rem;
+    height: 0.4rem;
+    transform: translateX(-50%);
+    background: var(--ts-orange);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    content: "";
+  }
+
   .rblyte4 .rblyte4-monitor {
-    grid-row: 5;
+    grid-row: 6;
   }
 }
 /* rblyte6 */
@@ -2833,6 +2942,11 @@ h2#themes + p::before{content:none !important; display:none !important}
   line-height: 1.35;
 }
 
+.rblyte6 .rblyte6-heading-part {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
 .rblyte6 .rblyte6-copy {
   margin: 0;
 }
@@ -2852,20 +2966,29 @@ h2#themes + p::before{content:none !important; display:none !important}
 .rblyte6 .rblyte6-first::before {
   content: "";
   position: absolute;
-  inset-block-start: 100%;
-  inset-inline-start: 50%;
-  block-size: calc(var(--rblyte6-action-gap) + 2px);
+  inset-block-start: 1.6rem;
+  inset-block-end: calc(-2px - var(--rblyte6-action-gap));
+  inset-inline-start: .4rem;
+  inline-size: .35rem;
+  border-block-start: 1px solid var(--ts-teal);
   border-inline-start: 1px solid var(--ts-teal);
+  border-start-start-radius: .2rem;
 }
 
 .rblyte6 .rblyte6-proportion {
-  margin-block-start: .75rem;
+  padding-block-start: .35rem;
+  border-block-start: 1px solid var(--ts-line);
+}
+
+.rblyte6 .rblyte6-total {
+  font-weight: 700;
 }
 
 .rblyte6 .rblyte6-track {
   display: grid;
   grid-template-columns: 1fr 99fr;
   block-size: .45rem;
+  margin-block-start: .4rem;
   background: var(--ts-teal);
 }
 
@@ -2929,23 +3052,31 @@ h2#themes + p::before{content:none !important; display:none !important}
 
 @media screen and (max-width: 600px) {
   .rblyte6 {
-    --rblyte6-flow-gap: 1.5rem;
-    --rblyte6-rail-gutter: 1.1rem;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--rblyte6-flow-gap);
-    padding-inline-start: var(--rblyte6-rail-gutter);
+    --rblyte6-flow-gap: 1.05rem;
+    --rblyte6-rail-gutter: .85rem;
+    --rblyte6-rail-inset: .15rem;
+    grid-template-columns: var(--rblyte6-rail-gutter) minmax(0, 1fr);
+    gap: var(--rblyte6-flow-gap) 0;
+    line-height: 1.45;
   }
 
   .rblyte6::before {
     content: "";
-    position: absolute;
-    inset-block: 1.5rem;
-    inset-inline-start: .2rem;
-    inline-size: calc(var(--rblyte6-rail-gutter) - .2rem);
-    border: 1px solid var(--ts-teal);
-    border-inline-end: 0;
+    grid-area: 1 / 1 / 5 / 2;
+    margin-block: 1.25rem calc(-1 * var(--rblyte6-flow-gap));
+    margin-inline-start: var(--rblyte6-rail-inset);
+    border-block-start: 1px solid var(--ts-teal);
+    border-inline-start: 1px solid var(--ts-teal);
     border-start-start-radius: .35rem;
-    border-end-start-radius: .35rem;
+  }
+
+  .rblyte6 .rblyte6-step {
+    grid-column: 2;
+    padding: .5rem .75rem;
+  }
+
+  .rblyte6 .rblyte6-heading {
+    margin-block-end: .15rem;
   }
 
   .rblyte6 .rblyte6-first::before {
@@ -2955,17 +3086,43 @@ h2#themes + p::before{content:none !important; display:none !important}
   .rblyte6 .rblyte6-step:not(.rblyte6-last)::after {
     inset-block-start: calc(100% + var(--rblyte6-flow-gap) / 2);
     inset-inline-start: 50%;
-    inline-size: calc(var(--rblyte6-flow-gap) - .35rem);
+    inline-size: calc(var(--rblyte6-flow-gap) - .2rem);
     transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  .rblyte6 .rblyte6-proportion {
+    padding-block-start: .2rem;
+  }
+
+  .rblyte6 .rblyte6-track {
+    margin-block-start: .3rem;
   }
 
   .rblyte6 .rblyte6-labels {
     justify-content: flex-start;
     column-gap: .5rem;
+    margin-block-start: .25rem;
   }
 
   .rblyte6 .rblyte6-action {
     display: grid;
+    position: relative;
+    grid-column: 2;
+    row-gap: .1rem;
+    padding: .5rem .75rem;
+  }
+
+  .rblyte6 .rblyte6-action::before {
+    content: "";
+    box-sizing: border-box;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 100%;
+    inline-size: calc(var(--rblyte6-rail-gutter) - var(--rblyte6-rail-inset));
+    block-size: 1.12rem;
+    border-block-end: 1px solid var(--ts-teal);
+    border-inline-start: 1px solid var(--ts-teal);
+    border-end-start-radius: .35rem;
   }
 }
 /* rblyte7 */
@@ -2974,6 +3131,7 @@ h2#themes + p::before{content:none !important; display:none !important}
   --rblyte7-stack-height: 17.5rem;
   --rblyte7-guide-width: 3rem;
   --rblyte7-guide-line: .55rem;
+  --rblyte7-bar-gap: .32rem;
   max-inline-size: 100%;
   color: var(--ts-ink);
   font-size: .88rem;
@@ -3030,6 +3188,27 @@ h2#themes + p::before{content:none !important; display:none !important}
   --rblyte7-key-fill: var(--rblyte7-sodium-fill);
 }
 
+.rblyte7 .rblyte7-formula,
+.rblyte7 .rblyte7-calculation {
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.rblyte7 .rblyte7-formula {
+  margin: 0 0 .65rem;
+  font-weight: 700;
+}
+
+.rblyte7 .rblyte7-calculation {
+  margin: 0;
+}
+
+.rblyte7 .rblyte7-calculation span {
+  border-radius: .12rem;
+  background: var(--rblyte7-key-fill);
+}
+
 .rblyte7 .rblyte7-panels {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3042,7 +3221,7 @@ h2#themes + p::before{content:none !important; display:none !important}
   --rblyte7-bicarbonate-height: 24fr;
   --rblyte7-chloride-height: 105fr;
   display: grid;
-  grid-template-rows: auto auto 1fr;
+  grid-template-rows: auto auto auto 1fr;
   gap: .45rem;
   min-inline-size: 0;
   padding: .65rem;
@@ -3076,13 +3255,13 @@ h2#themes + p::before{content:none !important; display:none !important}
 
 .rblyte7 .rblyte7-plot {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--rblyte7-guide-width);
+  grid-template-columns: minmax(0, 1fr) var(--rblyte7-bar-gap) minmax(0, 1fr) var(--rblyte7-guide-width);
   font-size: .82rem;
   text-align: center;
 }
 
-.rblyte7 .rblyte7-cations {
-  padding-inline-end: .32rem;
+.rblyte7 .rblyte7-column + .rblyte7-column {
+  grid-column: 3;
 }
 
 .rblyte7 .rblyte7-axis {
@@ -3101,11 +3280,21 @@ h2#themes + p::before{content:none !important; display:none !important}
 }
 
 .rblyte7 .rblyte7-sodium {
+  position: relative;
   display: grid;
   place-content: center;
   outline: 1px solid var(--ts-line);
   outline-offset: -1px;
   background: var(--rblyte7-sodium-fill);
+}
+
+.rblyte7 .rblyte7-sodium::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 100%;
+  inline-size: var(--rblyte7-bar-gap);
+  border-block: 1px solid var(--ts-line);
 }
 
 .rblyte7 .rblyte7-anions {
@@ -3167,6 +3356,23 @@ h2#themes + p::before{content:none !important; display:none !important}
   overflow-wrap: anywhere;
 }
 
+.rblyte7 .rblyte7-changes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .3rem;
+  margin-block-end: .3rem;
+  font-size: .82rem;
+}
+
+.rblyte7 .rblyte7-changes span {
+  border-radius: .12rem;
+  background: var(--rblyte7-key-fill);
+}
+
+.rblyte7 .rblyte7-changes .rblyte7-unmeasured-key {
+  color: var(--ts-paper);
+}
+
 .rblyte7 .rblyte7-note {
   margin: .45rem 0 0;
   color: var(--ts-sub);
@@ -3189,6 +3395,10 @@ h2#themes + p::before{content:none !important; display:none !important}
   .rblyte7 .rblyte7-panel {
     padding: .4rem;
   }
+
+  .rblyte7 .rblyte7-low-albumin {
+    grid-area: 1 / 2;
+  }
 }
 /* rblyte8 */
 .rblyte8,
@@ -3208,12 +3418,16 @@ h2#themes + p::before{content:none !important; display:none !important}
 }
 
 .rblyte8 .rblyte8-flow {
+  --rblyte8-flow-gap: .3rem;
+  --rblyte8-arrow-width: clamp(.9rem, 3%, 1.75rem);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr) clamp(.9rem, 3%, 1.75rem)) minmax(0, 1fr);
-  gap: .3rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr) var(--rblyte8-arrow-width)) minmax(0, 1fr);
+  gap: var(--rblyte8-flow-gap);
+  row-gap: 0;
 }
 
 .rblyte8 .rblyte8-step {
+  grid-row: 2;
   display: grid;
   align-content: start;
   gap: .4rem;
@@ -3243,6 +3457,7 @@ h2#themes + p::before{content:none !important; display:none !important}
 }
 
 .rblyte8 .rblyte8-arrow {
+  grid-row: 2;
   align-self: center;
   width: 100%;
   height: 1.5rem;
@@ -3250,8 +3465,28 @@ h2#themes + p::before{content:none !important; display:none !important}
   clip-path: polygon(0 34%, 57% 34%, 57% 0, 100% 50%, 57% 100%, 57% 66%, 0 66%);
 }
 
-.rblyte8 .rblyte8-arrow-mechanism {
+.rblyte8 .rblyte8-branch {
+  position: relative;
+  grid-area: 1 / 1 / 2 / -1;
+  height: .85rem;
+  margin-inline: calc((100% - 3 * var(--rblyte8-arrow-width) - 6 * var(--rblyte8-flow-gap)) / 8);
+  border: 2px dashed var(--ts-sub);
+  border-block-end: 0;
+}
+
+.rblyte8 .rblyte8-branch::after {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: -.32rem;
+  width: .52rem;
+  height: .44rem;
   background: var(--ts-sub);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  content: "";
+}
+
+.rblyte8 .rblyte8-mechanism {
+  grid-column: -2;
 }
 
 .rblyte8 .rblyte8-chloride,
@@ -3271,11 +3506,17 @@ h2#themes + p::before{content:none !important; display:none !important}
 .rblyte8 .rblyte8-chloride {
   display: grid;
   gap: .45rem;
+  padding-inline: .3rem;
 }
 
 .rblyte8 .rblyte8-chloride-row {
   display: grid;
   gap: .2rem;
+}
+
+.rblyte8 .rblyte8-unit {
+  font-weight: 400;
+  white-space: nowrap;
 }
 
 .rblyte8 .rblyte8-track {
@@ -3297,22 +3538,23 @@ h2#themes + p::before{content:none !important; display:none !important}
 }
 
 .rblyte8 .rblyte8-ions {
-  --rblyte8-bar-width: min(22%, 1.65rem);
-  --rblyte8-bar-gap: .25rem;
+  --rblyte8-bar-width: min(25%, 1.75rem);
+  --rblyte8-bar-gap: .18rem;
   display: grid;
   justify-content: center;
-  grid-template-columns: minmax(0, 7.75rem);
+  grid-template-columns: minmax(0, 8.75rem);
+  padding-inline: .3rem;
 }
 
 .rblyte8 .rblyte8-ion-bars,
 .rblyte8 .rblyte8-ion-labels {
   display: grid;
-  grid-template-columns: repeat(2, var(--rblyte8-bar-width)) minmax(0, 1fr);
+  grid-template-columns: repeat(2, var(--rblyte8-bar-width)) minmax(0, 1fr) min(5%, .5rem);
   gap: var(--rblyte8-bar-gap);
 }
 
 .rblyte8 .rblyte8-ion-bars {
-  grid-template-rows: 1.1rem 1.2rem 1.4rem;
+  grid-template-rows: 1.1rem 1.3rem 1.4rem;
   row-gap: 0;
   border-block-end: 1px solid var(--ts-sub);
 }
@@ -3331,6 +3573,14 @@ h2#themes + p::before{content:none !important; display:none !important}
   border-block-start: 1px dotted var(--ts-sub);
 }
 
+.rblyte8 .rblyte8-ion-bars::after {
+  content: "";
+  grid-column: 3 / -1;
+  grid-row: 2;
+  margin-inline-start: calc(-1 * var(--rblyte8-bar-gap));
+  border-block-end: 1px dashed var(--ts-sub);
+}
+
 .rblyte8 .rblyte8-negative {
   grid-column: 2;
   grid-row: 2 / -1;
@@ -3341,10 +3591,21 @@ h2#themes + p::before{content:none !important; display:none !important}
 }
 
 .rblyte8 .rblyte8-extra-cl {
-  display: grid;
-  place-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .05rem;
   background: var(--ts-violet);
   color: var(--ts-paper);
+  white-space: nowrap;
+}
+
+.rblyte8 .rblyte8-extra-cl::after {
+  flex: 0 0 .31rem;
+  height: .64rem;
+  background: var(--ts-paper);
+  clip-path: polygon(50% 0, 100% 40%, 66% 40%, 66% 100%, 34% 100%, 34% 40%, 0 40%);
+  content: "";
 }
 
 .rblyte8 .rblyte8-sid-gap {
@@ -3352,7 +3613,7 @@ h2#themes + p::before{content:none !important; display:none !important}
   grid-row: 1;
   display: flex;
   align-items: center;
-  gap: .16rem;
+  gap: .1rem;
   margin-inline-start: calc(-1 * var(--rblyte8-bar-gap));
   padding-inline-start: var(--rblyte8-bar-gap);
   border-block: 1px solid var(--ts-sub);
@@ -3363,10 +3624,21 @@ h2#themes + p::before{content:none !important; display:none !important}
 
 .rblyte8 .rblyte8-sid-gap::before {
   content: "";
-  flex: 0 0 .45rem;
+  flex: 0 0 .36rem;
   height: .9rem;
   background: var(--ts-sub);
   clip-path: polygon(50% 0, 100% 29%, 62% 29%, 62% 71%, 100% 71%, 50% 100%, 0 71%, 38% 71%, 38% 29%, 0 29%);
+}
+
+.rblyte8 .rblyte8-sid-before {
+  grid-column: 4;
+  grid-row: 1 / 3;
+  border-block: 1px dashed var(--ts-sub);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--ts-sub) 0 .16rem,
+    var(--ts-paper) .16rem .31rem
+  ) center / 1px 100% no-repeat;
 }
 
 .rblyte8 .rblyte8-ion-labels {
@@ -3388,15 +3660,29 @@ h2#themes + p::before{content:none !important; display:none !important}
 }
 
 .rblyte8 .rblyte8-takeaway {
-  display: flex;
-  gap: .4rem;
   font-weight: 700;
+}
+
+.rblyte8 .rblyte8-takeaway-arrow {
+  margin-inline-end: .35em;
+}
+
+.rblyte8 .rblyte8-nowrap {
+  white-space: nowrap;
 }
 
 @media screen and (max-width:600px) {
   .rblyte8 .rblyte8-flow {
-    grid-template-columns: minmax(0, 1fr);
-    gap: .25rem;
+    --rblyte8-flow-gap: .25rem;
+    --rblyte8-rail: .55rem;
+    grid-template-columns: minmax(0, 1fr) var(--rblyte8-rail);
+    row-gap: var(--rblyte8-flow-gap);
+  }
+
+  .rblyte8 .rblyte8-step,
+  .rblyte8 .rblyte8-arrow {
+    grid-column: 1;
+    grid-row: auto;
   }
 
   .rblyte8 .rblyte8-step {
@@ -3408,6 +3694,69 @@ h2#themes + p::before{content:none !important; display:none !important}
     width: 1.5rem;
     height: 1.25rem;
     clip-path: polygon(34% 0, 66% 0, 66% 57%, 100% 57%, 50% 100%, 0 57%, 34% 57%);
+  }
+
+  .rblyte8 .rblyte8-branch {
+    grid-area: 2 / 2 / 6 / 3;
+    height: auto;
+    margin: 0;
+    border: 0;
+    border-inline-end: 2px dashed var(--ts-sub);
+  }
+
+  .rblyte8 .rblyte8-branch::after {
+    content: none;
+  }
+
+  .rblyte8 .rblyte8-load,
+  .rblyte8 .rblyte8-mechanism {
+    position: relative;
+  }
+
+  .rblyte8 .rblyte8-load::after,
+  .rblyte8 .rblyte8-mechanism::before {
+    position: absolute;
+    box-sizing: border-box;
+    inset-inline-start: 100%;
+    height: calc(50% + var(--rblyte8-flow-gap) + 2px);
+    border-inline-end: 2px dashed var(--ts-sub);
+    content: "";
+  }
+
+  .rblyte8 .rblyte8-load::after {
+    inset-block-start: 50%;
+    width: calc(var(--rblyte8-rail) + var(--rblyte8-flow-gap) + 1px);
+    border-block-start: 2px dashed var(--ts-sub);
+  }
+
+  .rblyte8 .rblyte8-mechanism::before {
+    inset-block-end: 50%;
+    width: calc(var(--rblyte8-rail) + var(--rblyte8-flow-gap) + 2px);
+    border-block-end: 2px dashed var(--ts-sub);
+  }
+
+  .rblyte8 .rblyte8-mechanism::after {
+    position: absolute;
+    inset-block-end: 50%;
+    inset-inline-start: calc(100% - 2px);
+    width: .44rem;
+    height: .52rem;
+    background: var(--ts-sub);
+    clip-path: polygon(100% 0, 100% 100%, 0 50%);
+    transform: translateY(calc(50% - 1px));
+    content: "";
+  }
+
+  .rblyte8 .rblyte8-evidence {
+    display: grid;
+    gap: .35rem;
+    padding-inline: .35rem;
+    font-size: .82rem;
+    line-height: 1.45;
+  }
+
+  .rblyte8 .rblyte8-takeaway-arrow {
+    margin-inline-end: 0;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}
@@ -3564,7 +3913,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">電解質と酸塩基</h1>
 <p class="sub">数字を速く戻すより、数字が映す病態と直しすぎの害を先に読む — 低Na血症（要点）・高Na血症と尿崩症・カリウム・Ca/Mg/P・酸塩基と重炭酸</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-11-28</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-02</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3639,30 +3988,36 @@ figure.fig.cx-fig svg{filter:none !important}
     </div>
   </div>
 
+  <div class="rblyte1-outcome">
+    <p class="rblyte1-outcome-value">血清Na ↓</p>
+    <p class="rblyte1-note">模式図。実際は両方が混ざることが多い</p>
+  </div>
+
   <div class="rblyte1-branches">
     <div class="rblyte1-branch rblyte1-salt">
       <div class="rblyte1-card">
         <div class="rblyte1-card-header">
           <p class="rblyte1-heading">分子が減る — 塩を失う</p>
+          <p class="rblyte1-tag">分子＝塩</p>
         </div>
         <p class="rblyte1-examples">例：嘔吐・下痢・出血、利尿薬、副腎不全。ADHは循環血液量の低下で出る（生理的に正しい）</p>
-        <p class="rblyte1-action">等張液で容量を戻す</p>
+        <p class="rblyte1-action"><span class="rblyte1-action-context">循環血液量の低下</span>等張液で容量を戻す</p>
       </div>
     </div>
     <div class="rblyte1-branch rblyte1-water">
       <div class="rblyte1-card">
         <div class="rblyte1-card-header">
           <p class="rblyte1-heading">分母が増える — 水を捨てられない</p>
+          <p class="rblyte1-tag">分母＝水</p>
           <p class="rblyte1-tag">ICUで多い</p>
         </div>
         <p class="rblyte1-examples">例：SIAD、心不全・肝硬変、低溶質摂取、術後。ADHは不適切に出ている、または有効循環血液量の低下で出る</p>
-        <p class="rblyte1-action">水を引き算する</p>
+        <p class="rblyte1-action"><span class="rblyte1-action-context">体内総水分量</span>水を引き算する</p>
       </div>
     </div>
   </div>
 
-  <p class="rblyte1-note">模式図。実際は両方が混ざることが多い</p>
-  <p class="rblyte1-potassium">分子にKが入っている → Kを補うとNaも上がる。補正速度にKの分を含める（1-3）</p>
+  <p class="rblyte1-potassium">分子にKが入っている → <strong>Kを補うとNaも上がる。</strong><br>補正速度にKの分を含める（1-3）</p>
 </div>
 <figcaption>図1. 血清Naは分数である。分子（塩）と分母（水）のどちらが動いたか。略語：Na＝ナトリウム、K＝カリウム。</figcaption>
 </figure>
@@ -3720,9 +4075,11 @@ figure.fig.cx-fig svg{filter:none !important}
     <path class="rblyte2-grid" d="M48 75H367 M48 139H367"/>
     <path class="rblyte2-axis" d="M48 75V171H367 M48 222V326H367"/>
     <path class="rblyte2-axis" d="M43 75H48 M43 107H48 M43 139H48 M43 171H48 M43 258H48 M43 326H48"/>
+    <path class="rblyte2-axis" d="M48 171v5 m53.2 -5v5 m53.1 -5v5 m53.2 -5v5 m53.2 -5v5 m53.1 -5v5 m53.2 -5v5 M48 326v5 m53.2 -5v5 m53.1 -5v5 m53.2 -5v5 m53.2 -5v5 m53.1 -5v5 m53.2 -5v5"/>
 
-    <path class="rblyte2-event-line" d="M173 30V326"/>
+    <path class="rblyte2-event-line" d="M173 38V46 M173 66V326"/>
     <path class="rblyte2-threshold" d="M48 107H367"/>
+    <path class="rblyte2-limit-window" d="M48 179V184H367V179 M367 184H373V107H367"/>
 
     <g class="rblyte2-bars">
       <rect x="57" y="315" width="23" height="11" rx="2"/>
@@ -3756,6 +4113,7 @@ figure.fig.cx-fig svg{filter:none !important}
 
     <g class="rblyte2-tag rblyte2-tag-event">
       <rect x="84" y="7" width="178" height="25" rx="5"/>
+      <path d="M166 31H180L173 39Z"/>
       <text id="rblyte2-event" x="173" y="25">原因を取り除いた時点</text>
     </g>
     <g class="rblyte2-tag rblyte2-tag-danger">
@@ -3768,8 +4126,9 @@ figure.fig.cx-fig svg{filter:none !important}
       <text id="rblyte2-over" x="317.5" y="60">過剰補正</text>
     </g>
     <g class="rblyte2-tag rblyte2-tag-diuresis">
-      <rect x="245" y="194" width="84" height="24" rx="4"/>
-      <text id="rblyte2-diuresis" x="287" y="211">水利尿</text>
+      <path class="rblyte2-diuresis-leader" d="M173 206H201 M196 202L201 206L196 210 M209 218L192 239 M193 232L192 239L199 237"/>
+      <rect x="205" y="194" width="84" height="24" rx="4"/>
+      <text id="rblyte2-diuresis" x="247" y="211">水利尿</text>
     </g>
     <g class="rblyte2-tag rblyte2-tag-danger">
       <rect x="51" y="233" width="95" height="23" rx="4"/>
@@ -4083,10 +4442,12 @@ figure.fig.cx-fig svg{filter:none !important}
 <div class="rblyte4">
   <div class="rblyte4-premise">
     <p class="rblyte4-premise-title">前提：心電図は待たない</p>
-    <p>心電図に異常があれば全例、正常でもK 6.0 mmol/L超なら始める</p>
+    <p class="rblyte4-premise-rule"><span>心電図に<strong>異常があれば</strong>全例、</span><wbr><span>正常でも<strong>K 6.0 mmol/L超</strong>なら始める</span></p>
   </div>
 
-  <div class="rblyte4-flow">
+  <div class="rblyte4-flow" role="group" aria-describedby="rblyte4-note">
+    <p class="rblyte4-note" id="rblyte4-note"><strong>作用の早い順。</strong>用量と時間は表10</p>
+
     <div class="rblyte4-step">
       <p class="rblyte4-time">0分</p>
       <div class="rblyte4-card">
@@ -4129,8 +4490,6 @@ figure.fig.cx-fig svg{filter:none !important}
     <div class="rblyte4-branch" aria-hidden="true"></div>
     <p class="rblyte4-monitor"><strong>インスリンを入れたら → 血糖を30・60・90・120・180・240分に測る</strong>（最も多い合併症は低血糖）</p>
   </div>
-
-  <p class="rblyte4-note">作用の早い順。用量と時間は表10</p>
 </div>
 <figcaption>図4. 高K血症の治療は4段の順番を固定する。作用の早い順に並べた。略語：Ca²⁺＝カルシウムイオン、K⁺＝カリウムイオン。</figcaption>
 </figure>
@@ -4579,9 +4938,9 @@ figure.fig.cx-fig svg{filter:none !important}
     <p class="rblyte6-copy">細胞への取り込みが一斉に始まる</p>
   </div>
   <div class="rblyte6-step">
-    <p class="rblyte6-heading">リン・K・Mgが細胞内へ</p>
-    <p class="rblyte6-copy">細胞外のリンは体内総量の1%</p>
+    <p class="rblyte6-heading">リン・K・Mgが<span class="rblyte6-heading-part">細胞内へ</span></p>
     <div class="rblyte6-proportion">
+      <p class="rblyte6-copy">細胞外のリンは<span class="rblyte6-total">体内総量</span>の1%</p>
       <div class="rblyte6-track" aria-hidden="true"></div>
       <div class="rblyte6-labels">
         <span class="rblyte6-label rblyte6-label-outside">細胞外 1%</span>
@@ -4590,7 +4949,7 @@ figure.fig.cx-fig svg{filter:none !important}
     </div>
   </div>
   <div class="rblyte6-step rblyte6-last">
-    <p class="rblyte6-heading">血清値が落ちる</p>
+    <p class="rblyte6-heading">リン・K・Mgの<span class="rblyte6-heading-part">血清値が落ちる</span></p>
     <p class="rblyte6-copy">少し動くだけで大きく振れる</p>
   </div>
   <div class="rblyte6-action">
@@ -4745,6 +5104,8 @@ figure.fig.cx-fig svg{filter:none !important}
     <li class="rblyte7-sodium-key">Na</li>
   </ul>
 
+  <p class="rblyte7-formula">AG＝Na−Cl−HCO₃⁻</p>
+
   <div class="rblyte7-panels">
     <div class="rblyte7-panel">
       <p class="rblyte7-heading">① 正常</p>
@@ -4764,6 +5125,7 @@ figure.fig.cx-fig svg{filter:none !important}
           </div>
         </div>
       </div>
+      <p class="rblyte7-calculation"><span class="rblyte7-sodium-key">140</span>−<span class="rblyte7-chloride-key">105</span>−<span class="rblyte7-bicarbonate-key">24</span>＝<strong>11</strong></p>
       <p class="rblyte7-caption">AGの大半はアルブミン</p>
     </div>
 
@@ -4785,6 +5147,7 @@ figure.fig.cx-fig svg{filter:none !important}
           </div>
         </div>
       </div>
+      <p class="rblyte7-calculation"><span class="rblyte7-sodium-key">140</span>−<span class="rblyte7-chloride-key">105</span>−<span class="rblyte7-bicarbonate-key">12</span>＝<strong>23</strong></p>
       <p class="rblyte7-caption">減ったHCO₃⁻を測っていない陰イオンが埋める</p>
     </div>
 
@@ -4806,6 +5169,7 @@ figure.fig.cx-fig svg{filter:none !important}
           </div>
         </div>
       </div>
+      <p class="rblyte7-calculation"><span class="rblyte7-sodium-key">140</span>−<span class="rblyte7-chloride-key">117</span>−<span class="rblyte7-bicarbonate-key">12</span>＝<strong>11</strong></p>
       <p class="rblyte7-caption">減ったHCO₃⁻をClが埋める</p>
     </div>
 
@@ -4827,7 +5191,14 @@ figure.fig.cx-fig svg{filter:none !important}
           </div>
         </div>
       </div>
-      <p class="rblyte7-caption">陰イオンが増えてもAGの幅は①と同じ</p>
+      <p class="rblyte7-calculation"><span class="rblyte7-sodium-key">140</span>−<span class="rblyte7-chloride-key">105</span>−<span class="rblyte7-bicarbonate-key">24</span>＝<strong>11</strong></p>
+      <p class="rblyte7-caption">
+        <span class="rblyte7-changes">
+          <span class="rblyte7-albumin-key">アルブミン↓</span>
+          <span class="rblyte7-unmeasured-key">測っていない陰イオン↑</span>
+        </span>
+        陰イオンが増えてもAGの幅は①と同じ
+      </p>
     </div>
   </div>
 
@@ -4981,18 +5352,18 @@ figure.fig.cx-fig svg{filter:none !important}
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rblyte8">
   <div class="rblyte8-flow" role="list">
-    <div class="rblyte8-step" role="listitem">
+    <div class="rblyte8-step rblyte8-load" role="listitem">
       <p class="rblyte8-title">Clの負荷</p>
       <p class="rblyte8-copy">生食の大量投与（実効SIDはほぼ0）</p>
       <div class="rblyte8-chloride">
         <div class="rblyte8-chloride-row">
-          <span>生食 Cl 154</span>
+          <span>生食 Cl 154 <span class="rblyte8-unit">mmol/L</span></span>
           <div class="rblyte8-track" aria-hidden="true">
             <div class="rblyte8-saline"></div>
           </div>
         </div>
         <div class="rblyte8-chloride-row">
-          <span>血漿 Cl 94〜111</span>
+          <span>血漿 Cl 94〜111 <span class="rblyte8-unit">mmol/L</span></span>
           <div class="rblyte8-track" aria-hidden="true">
             <div class="rblyte8-plasma"></div>
           </div>
@@ -5010,6 +5381,7 @@ figure.fig.cx-fig svg{filter:none !important}
           <div class="rblyte8-positive"></div>
           <div class="rblyte8-negative"><span class="rblyte8-extra-cl">Cl</span></div>
           <div class="rblyte8-sid-gap"><span>SID</span></div>
+          <div class="rblyte8-sid-before"></div>
         </div>
         <div class="rblyte8-ion-labels">
           <span>＋</span>
@@ -5025,17 +5397,17 @@ figure.fig.cx-fig svg{filter:none !important}
       <p class="rblyte8-copy">BEの低下をショックの悪化と読み違えない</p>
     </div>
 
-    <div class="rblyte8-arrow rblyte8-arrow-mechanism" aria-hidden="true"></div>
+    <div class="rblyte8-branch" aria-hidden="true"></div>
 
     <div class="rblyte8-step rblyte8-mechanism" role="listitem">
       <p class="rblyte8-title">腎の血管収縮</p>
-      <p class="rblyte8-copy">高いClが腎の血管を縮め、GFRが下がりうる（機序の説明）</p>
+      <p class="rblyte8-copy">GFRが下がりうる<wbr>（機序の説明）</p>
     </div>
   </div>
 
   <p class="rblyte8-evidence">
-    <span>SALT-ED（13,347例）主要評価項目は陰性（調整OR 0.98）</span>
-    <span class="rblyte8-takeaway"><span>→</span> <strong>言えるのは、既定をバランス製剤に置く理由まで</strong></span>
+    <span><span class="rblyte8-nowrap">SALT-ED（13,347例）</span><wbr>主要評価項目は陰性<wbr><span class="rblyte8-nowrap">（調整OR 0.98）</span></span>
+    <span class="rblyte8-takeaway"><span class="rblyte8-takeaway-arrow" aria-hidden="true">→</span><strong>言えるのは、<wbr><span class="rblyte8-nowrap">既定をバランス製剤に置く理由まで</span></strong></span>
   </p>
 </div>
 <figcaption>図8. 高Cl性アシドーシスの上流。生食のClから腎まで。略語：Cl＝クロール、SID＝strong ion difference（強イオン差）。</figcaption>

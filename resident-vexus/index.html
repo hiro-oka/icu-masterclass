@@ -2832,8 +2832,16 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
   fill: none;
 }
 
-.rbvexus8 .rbvexus8-baseline {
-  stroke: var(--ts-line);
+.rbvexus8 .rbvexus8-axis {
+  stroke: var(--ts-sub);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.rbvexus8 .rbvexus8-wave-guide {
+  stroke: var(--ts-violet);
+  stroke-dasharray: 2 2;
   vector-effect: non-scaling-stroke;
 }
 
@@ -2884,6 +2892,17 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
 
 .rbvexus8 .rbvexus8-bile {
   background: color-mix(in srgb, var(--ts-sub) 12%, var(--ts-paper));
+}
+
+.rbvexus8 .rbvexus8-tentative .rbvexus8-result::before {
+  border-block-start-style: dashed;
+}
+
+.rbvexus8 .rbvexus8-color-observation {
+  display: block;
+  margin-block-start: .12rem;
+  color: var(--ts-sub);
+  font-size: .84rem;
 }
 
 .rbvexus8 .rbvexus8-artery .rbvexus8-result {
@@ -2941,25 +2960,43 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
   }
 
   .rbvexus8 .rbvexus8-rows {
-    padding-inline: .55rem;
+    gap: .5rem;
+    padding: .55rem;
   }
 
   .rbvexus8 .rbvexus8-row {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-    gap: .65rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: 0;
+    padding: 0;
+    border: 1px solid var(--ts-line);
+    border-radius: .42rem;
+  }
+
+  .rbvexus8 .rbvexus8-feature {
+    padding: .45rem .55rem;
   }
 
   .rbvexus8 .rbvexus8-feature-wave {
-    grid-template-columns: 1.9rem minmax(0, 1fr);
-    gap: .3rem;
+    grid-template-columns: 2.85rem minmax(0, 1fr);
+    gap: .4rem;
   }
 
   .rbvexus8 .rbvexus8-result {
-    padding-inline: .42rem;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    gap: .05rem .45rem;
+    padding-inline: .55rem;
+    border-block-start: 1px solid var(--ts-line);
+    border-radius: 0 0 .37rem .37rem;
+  }
+
+  .rbvexus8 .rbvexus8-tentative .rbvexus8-result {
+    border-block-start-style: dashed;
   }
 
   .rbvexus8 .rbvexus8-result::before {
-    inline-size: .45rem;
+    content: none;
   }
 
   .rbvexus8 .rbvexus8-caution {
@@ -3423,6 +3460,11 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
   --rbvexus24-panel-padding: 0.8rem;
   --rbvexus24-branch-padding: 0.55rem;
   --rbvexus24-wire: var(--ts-sub);
+  --rbvexus24-arrow: polygon(
+    calc(50% - 0.5px) 0, calc(50% + 0.5px) 0,
+    calc(50% + 0.5px) calc(100% - 0.3rem), 100% calc(100% - 0.3rem),
+    50% 100%, 0 calc(100% - 0.3rem), calc(50% - 0.5px) calc(100% - 0.3rem)
+  );
   display: grid;
   min-width: 0;
   color: var(--ts-ink);
@@ -3478,6 +3520,7 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
 }
 
 .rbvexus24 .rbvexus24-echo {
+  position: relative;
   margin-block-start: var(--rbvexus24-gap);
   text-align: center;
 }
@@ -3509,15 +3552,22 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
   background: var(--ts-teal);
 }
 
+.rbvexus24 .rbvexus24-echo::before,
 .rbvexus24 .rbvexus24-decision::before,
 .rbvexus24 .rbvexus24-portal::before,
 .rbvexus24 .rbvexus24-confirm::before {
   position: absolute;
   inset-block-end: 100%;
-  inset-inline-start: 50%;
+  inset-inline-start: calc(50% - 0.23rem);
+  width: 0.46rem;
   height: var(--rbvexus24-link);
-  border-inline-start: 1px solid var(--rbvexus24-wire);
+  background: var(--rbvexus24-wire);
+  clip-path: var(--rbvexus24-arrow);
   content: "";
+}
+
+.rbvexus24 .rbvexus24-echo::before {
+  height: calc(var(--rbvexus24-gap) + 1px);
 }
 
 .rbvexus24 .rbvexus24-portal {
@@ -3527,12 +3577,12 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
 
 .rbvexus24 .rbvexus24-portal-stage {
   position: relative;
-  padding-inline-end: calc(50% + 0.6rem);
+  text-align: center;
 }
 
 .rbvexus24 .rbvexus24-portal-stage::after {
   position: absolute;
-  inset-block: calc(-1 * (var(--rbvexus24-panel-padding) + 1px)) -0.6rem;
+  inset-block: 100% calc(-0.6rem - 1px);
   inset-inline-start: 50%;
   border-inline-start: 1px solid var(--rbvexus24-wire);
   content: "";
@@ -3691,6 +3741,16 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
   content: "";
 }
 
+.rbvexus24 .rbvexus24-branch-label::before,
+.rbvexus24 .rbvexus24-path::before,
+.rbvexus24 .rbvexus24-result::before {
+  inset-inline-start: calc(50% - 0.23rem);
+  width: 0.46rem;
+  border: 0;
+  background: var(--rbvexus24-wire);
+  clip-path: var(--rbvexus24-arrow);
+}
+
 .rbvexus24 .rbvexus24-result::after {
   position: absolute;
   inset-block-start: calc(100% + 1px);
@@ -3773,132 +3833,156 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
     flex-direction: column;
   }
 
-  .rbvexus24 .rbvexus24-flow {
-    --rbvexus24-spine: 1rem;
-    --rbvexus24-arrow-position: 0.9rem;
-    position: relative;
-    grid-template-rows: repeat(4, auto);
-    padding-inline-start: var(--rbvexus24-spine);
-  }
-
-  .rbvexus24 .rbvexus24-flow::before {
-    position: absolute;
-    grid-row: 1 / 4;
-    inset-block: calc(var(--rbvexus24-gap) + var(--rbvexus24-arrow-position) + 0.25rem) 0;
-    inset-inline-start: 0;
-    border-inline-start: 1px solid var(--rbvexus24-wire);
-    content: "";
-  }
-
-  .rbvexus24 .rbvexus24-flow::after {
-    position: absolute;
-    grid-row: 4;
-    inset-block-start: calc(var(--rbvexus24-link) / 2 - 0.2rem);
-    inset-inline-start: calc(0.5px - 0.23rem);
-    width: 0.46rem;
-    height: 0.4rem;
-    background: var(--rbvexus24-wire);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    content: "";
-  }
-
-  .rbvexus24 .rbvexus24-echo {
-    position: relative;
-  }
-
-  .rbvexus24 .rbvexus24-decision {
-    justify-self: start;
-  }
-
-  .rbvexus24 .rbvexus24-decision::before,
-  .rbvexus24 .rbvexus24-portal::before,
-  .rbvexus24 .rbvexus24-portal-stage::after,
-  .rbvexus24 .rbvexus24-branch-label::before,
-  .rbvexus24 .rbvexus24-branch-abnormal .rbvexus24-branch-label::after,
-  .rbvexus24 .rbvexus24-branch-abnormal::before,
-  .rbvexus24 .rbvexus24-path::before,
-  .rbvexus24 .rbvexus24-result::after {
-    content: none;
-  }
-
-  .rbvexus24 .rbvexus24-echo::after,
-  .rbvexus24 .rbvexus24-decision::after,
-  .rbvexus24 .rbvexus24-portal::after,
-  .rbvexus24 .rbvexus24-branch::after,
-  .rbvexus24 .rbvexus24-confirm::after {
-    position: absolute;
-    inset-block-start: var(--rbvexus24-arrow-position);
-    inset-inline-start: calc(-1 * (var(--rbvexus24-spine) + 1px));
-    width: calc(var(--rbvexus24-spine) + 1px);
-    height: 0.5rem;
-    background: var(--rbvexus24-wire);
-    clip-path: polygon(0 44%, calc(100% - 0.34rem) 44%, calc(100% - 0.34rem) 0, 100% 50%, calc(100% - 0.34rem) 100%, calc(100% - 0.34rem) 56%, 0 56%);
-    content: "";
-  }
-
-  .rbvexus24 .rbvexus24-echo::after {
-    clip-path: polygon(0 50%, 0.34rem 0, 0.34rem 44%, 100% 44%, 100% 56%, 0.34rem 56%, 0.34rem 100%);
-  }
-
-  .rbvexus24 .rbvexus24-decision::after {
-    inset-block-start: calc(50% - 0.25rem);
-    inset-inline-start: calc(-1 * var(--rbvexus24-spine));
-    width: var(--rbvexus24-spine);
-  }
-
-  .rbvexus24 .rbvexus24-portal-stage {
-    padding-inline-end: 0;
-  }
-
   .rbvexus24 .rbvexus24-portal-grid {
+    --rbvexus24-rail: 0.65rem;
+    --rbvexus24-path-inset: 0.95rem;
+    --rbvexus24-inlet: 0.9rem;
+    --rbvexus24-arrow-right: polygon(
+      0 calc(50% - 0.5px), calc(100% - 0.3rem) calc(50% - 0.5px),
+      calc(100% - 0.3rem) 0, 100% 50%, calc(100% - 0.3rem) 100%,
+      calc(100% - 0.3rem) calc(50% + 0.5px), 0 calc(50% + 0.5px)
+    );
+    position: relative;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
-    gap: var(--rbvexus24-gap);
+    grid-template-rows: var(--rbvexus24-link) auto var(--rbvexus24-link) auto var(--rbvexus24-link);
+    margin-inline: var(--rbvexus24-rail);
   }
 
-  .rbvexus24 .rbvexus24-split,
-  .rbvexus24 .rbvexus24-merge {
-    display: none;
+  /* The left rail feeds both groups. The right rail gathers all three results. */
+  .rbvexus24 .rbvexus24-portal-grid .rbvexus24-split,
+  .rbvexus24 .rbvexus24-portal-grid .rbvexus24-merge {
+    position: absolute;
+    inset-inline: 0;
+  }
+
+  .rbvexus24 .rbvexus24-portal-grid .rbvexus24-split {
+    grid-row: 1 / 4;
+    inset-block: 0 calc(-1 * (var(--rbvexus24-branch-padding) + var(--rbvexus24-inlet)) - 1px);
+  }
+
+  .rbvexus24 .rbvexus24-split::before {
+    inset: 0 50% 0 calc(-1 * var(--rbvexus24-rail));
+    border-inline-start: 1px solid var(--rbvexus24-wire);
+  }
+
+  .rbvexus24 .rbvexus24-portal-grid .rbvexus24-merge {
+    grid-row: 3 / 6;
+    inset-block: 0;
+  }
+
+  .rbvexus24 .rbvexus24-merge::before {
+    inset: 0 calc(-1 * var(--rbvexus24-rail)) 0 50%;
+    border-block-start: 0;
+    border-block-end: 1px solid var(--rbvexus24-wire);
+    border-inline-end: 1px solid var(--rbvexus24-wire);
   }
 
   .rbvexus24 .rbvexus24-branch {
     position: relative;
-    grid-area: auto;
+    grid-column: 1;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
-    gap: var(--rbvexus24-gap);
-    padding: 0.55rem 0.65rem 0.65rem;
     border-inline-start: 0.2rem solid var(--ts-teal);
   }
 
-  .rbvexus24 .rbvexus24-branch::after {
-    inset-inline-start: calc(-1 * (var(--rbvexus24-spine) + var(--rbvexus24-panel-padding) + 1px + 0.2rem));
-    width: calc(var(--rbvexus24-spine) + var(--rbvexus24-panel-padding) + 1px);
+  .rbvexus24 .rbvexus24-branch-abnormal {
+    grid-row: 2;
+  }
+
+  .rbvexus24 .rbvexus24-branch-normal {
+    grid-row: 4;
   }
 
   .rbvexus24 .rbvexus24-branch-label {
     grid-area: auto;
     justify-self: start;
+    margin-inline-start: calc(var(--rbvexus24-path-inset) - 0.2rem);
+  }
+
+  .rbvexus24 .rbvexus24-branch-label::before,
+  .rbvexus24 .rbvexus24-pulsation::before {
+    position: absolute;
+    inset-block: calc(var(--rbvexus24-inlet) - 0.23rem - 1px) auto;
+    inset-inline: auto 100%;
+    height: 0.46rem;
+    background: var(--rbvexus24-wire);
+    clip-path: var(--rbvexus24-arrow-right);
+    content: "";
+  }
+
+  .rbvexus24 .rbvexus24-branch-label::before {
+    width: calc(var(--rbvexus24-path-inset) + var(--rbvexus24-rail));
+  }
+
+  .rbvexus24 .rbvexus24-branch .rbvexus24-branch-label::after {
+    position: absolute;
+    inset-block: calc(100% + 1px) auto;
+    inset-inline: auto 50%;
+    width: calc(2.5rem + var(--rbvexus24-path-inset) - 0.45rem - 0.2rem);
+    height: calc(var(--rbvexus24-link) / 2 + 1px);
+    border: 0;
+    border-inline-end: 1px solid var(--rbvexus24-wire);
+    border-block-end: 1px solid var(--rbvexus24-wire);
+    content: "";
+  }
+
+  .rbvexus24 .rbvexus24-branch::before {
+    position: absolute;
+    grid-area: 2 / 1 / 3 / 2;
+    align-self: stretch;
+    inset-block: calc(var(--rbvexus24-link) / 2) auto;
+    inset-inline-start: 0.45rem;
+    height: calc(var(--rbvexus24-link) / 2 + var(--rbvexus24-inlet) + 1px);
+    margin: 0;
+    border: 0;
+    border-inline-start: 1px solid var(--rbvexus24-wire);
+    content: "";
+  }
+
+  .rbvexus24 .rbvexus24-branch-abnormal::before {
+    inset-block-end: calc(-1 * (var(--rbvexus24-link) + var(--rbvexus24-inlet)) - 1px);
+    height: auto;
+  }
+
+  .rbvexus24 .rbvexus24-branch-abnormal::after {
+    position: absolute;
+    grid-row: 3 / auto;
+    inset-block: calc(-1 * var(--rbvexus24-inlet)) -1px;
+    inset-inline-end: calc(-1 * var(--rbvexus24-rail));
+    border-inline-end: 1px solid var(--rbvexus24-wire);
+    content: "";
   }
 
   .rbvexus24 .rbvexus24-path {
     grid-row: auto;
     grid-template-rows: auto auto;
+    margin-block-start: var(--rbvexus24-link);
+  }
+
+  .rbvexus24 .rbvexus24-path::before {
+    content: none;
   }
 
   .rbvexus24 .rbvexus24-pulsation,
   .rbvexus24 .rbvexus24-result {
-    margin-inline: 0;
+    margin-inline: calc(var(--rbvexus24-path-inset) - 0.2rem) var(--rbvexus24-path-inset);
+  }
+
+  .rbvexus24 .rbvexus24-pulsation::before {
+    width: calc(var(--rbvexus24-path-inset) - 0.45rem - 0.2rem);
   }
 
   .rbvexus24 .rbvexus24-result {
     min-block-size: 6.4rem;
   }
 
-  .rbvexus24 .rbvexus24-confirm::before {
-    inset-block: calc(-1 * (var(--rbvexus24-link) + 1px)) auto;
-    inset-inline-start: calc(-1 * (var(--rbvexus24-spine) + 1px));
-    height: calc(var(--rbvexus24-link) + var(--rbvexus24-arrow-position) + 1px + 0.25rem);
+  .rbvexus24 .rbvexus24-result::after {
+    inset-block: auto calc(var(--rbvexus24-inlet) - 1px);
+    inset-inline: 100% auto;
+    width: calc(var(--rbvexus24-path-inset) + var(--rbvexus24-rail) + 1px);
+    height: 0;
+    border: 0;
+    border-block-start: 1px solid var(--rbvexus24-wire);
   }
 
   .rbvexus24 .rbvexus24-confirm-grid {
@@ -3970,6 +4054,34 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
   background-color: color-mix(in srgb, var(--ts-teal-s) 48%, var(--ts-paper));
 }
 
+.rbvexus20 .rbvexus20-plot {
+  min-width: 0;
+  padding-block-start: .25rem;
+}
+
+.rbvexus20 .rbvexus20-plot-vein {
+  --rbvexus20-label-position: calc(214 / 460 * 100%);
+}
+
+.rbvexus20 .rbvexus20-plot-spike {
+  --rbvexus20-label-position: calc(197 / 460 * 100%);
+}
+
+.rbvexus20 .rbvexus20-plot-ecg {
+  --rbvexus20-label-position: calc(165 / 460 * 100%);
+}
+
+.rbvexus20 .rbvexus20-wave-label {
+  position: relative;
+  left: var(--rbvexus20-label-position);
+  display: block;
+  width: max-content;
+  transform: translateX(-50%);
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
 .rbvexus20 .rbvexus20-svg {
   display: block;
   width: 100%;
@@ -4011,6 +4123,10 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
 
 .rbvexus20 .rbvexus20-artery {
   stroke: var(--ts-sub);
+}
+
+.rbvexus20 .rbvexus20-leader {
+  stroke-width: 2.2;
 }
 
 .rbvexus20 .rbvexus20-labels {
@@ -4206,6 +4322,7 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
   padding-block: .32rem .4rem;
   color: var(--ts-sub);
   font-size: .82rem;
+  font-weight: 700;
   text-align: center;
 }
 
@@ -4214,7 +4331,7 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
   inset-block-start: 0;
   inset-inline-start: 50%;
   block-size: .24rem;
-  border-inline-start: 1px solid var(--ts-line);
+  border-inline-start: 1px solid var(--ts-sub);
   content: "";
 }
 
@@ -4234,19 +4351,21 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
   position: relative;
   display: grid;
   place-items: center;
+  padding-block-end: .5rem;
   padding-inline-end: .28rem;
   border-inline-end: 1px solid var(--ts-line);
   color: var(--ts-sub);
   font-size: .82rem;
+  font-weight: 700;
   white-space: nowrap;
 }
 
 .rbvexus28 .rbvexus28-ytick::after {
   position: absolute;
-  inset-block-start: 50%;
+  inset-block-start: calc(50% - .25rem);
   inset-inline-end: 0;
   inline-size: .24rem;
-  border-block-start: 1px solid var(--ts-line);
+  border-block-start: 1px solid var(--ts-sub);
   content: "";
 }
 
@@ -4275,9 +4394,26 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
   background-color: var(--ts-orange-s);
 }
 
-.rbvexus28 .rbvexus28-venous span {
+.rbvexus28 .rbvexus28-venous-detail,
+.rbvexus28 .rbvexus28-decongested-detail {
   font-size: .82rem;
   font-weight: 400;
+}
+
+.rbvexus28 .rbvexus28-axis-pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 .35rem;
+}
+
+.rbvexus28 .rbvexus28-axis-pair > span:last-child {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rbvexus28 .rbvexus28-venous-detail > span {
+  white-space: nowrap;
 }
 
 .rbvexus28 .rbvexus28-mixed {
@@ -4287,7 +4423,15 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
 
 .rbvexus28 .rbvexus28-decongested {
   grid-area: 4 / 3;
+  row-gap: .2rem;
   background-color: var(--ts-teal-s);
+}
+
+.rbvexus28 .rbvexus28-decongested-detail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .18rem .75rem;
 }
 
 .rbvexus28 .rbvexus28-pulmonary {
@@ -4327,8 +4471,21 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
   border: 1px solid var(--ts-line);
   border-radius: .5rem;
   background-color: color-mix(in srgb, var(--ts-paper) 90%, var(--ts-ink));
-  overflow-wrap: anywhere;
   text-align: center;
+}
+
+.rbvexus28 .rbvexus28-condition {
+  display: block;
+}
+
+.rbvexus28 .rbvexus28-condition > span,
+.rbvexus28 .rbvexus28-outcome,
+.rbvexus28 .rbvexus28-support {
+  white-space: nowrap;
+}
+
+.rbvexus28 .rbvexus28-outcome {
+  font-size: 1rem;
 }
 
 .rbvexus28 .rbvexus28-note {
@@ -4345,6 +4502,31 @@ figure.fig figcaption .us-src a{color:inherit; text-decoration:underline; text-u
 
   .rbvexus28 .rbvexus28-cell {
     padding-inline: .38rem;
+  }
+
+  .rbvexus28 .rbvexus28-venous > strong {
+    font-size: .82rem;
+  }
+
+  .rbvexus28 .rbvexus28-decongested-detail {
+    flex-direction: column;
+  }
+
+  .rbvexus28 .rbvexus28-lung-axis {
+    display: contents;
+  }
+
+  .rbvexus28 .rbvexus28-lung-axis > span:first-child {
+    flex-basis: 100%;
+  }
+
+  .rbvexus28 .rbvexus28-band {
+    display: grid;
+    row-gap: .18rem;
+  }
+
+  .rbvexus28 .rbvexus28-band > wbr {
+    display: none;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}
@@ -4493,7 +4675,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">VExUS</h1>
 <p class="sub">静脈うっ血を測って輸液の上限を決める — なぜ測るか・1人でできる手順・4か所の当て方と画面と波形・判定・よくある失敗・練習問題・使いどころ・エビデンス・落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-11-28</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-02</span></p>
 
 
 <div class="start">
@@ -4892,9 +5074,9 @@ figure.fig.cx-fig svg{filter:none !important}
         <p id="rbvexus8-color">カラーをのせる</p>
       </div>
       <div class="rbvexus8-rows">
-        <div class="rbvexus8-row">
+        <div class="rbvexus8-row rbvexus8-tentative">
           <p class="rbvexus8-feature">スケールを下げても色が出ない</p>
-          <p class="rbvexus8-result rbvexus8-bile"><strong>胆管</strong> <span>— 血管ではない</span></p>
+          <p class="rbvexus8-result rbvexus8-bile"><strong>胆管？</strong> <span>— 血管ではない</span></p>
         </div>
       </div>
     </section>
@@ -4908,17 +5090,17 @@ figure.fig.cx-fig svg{filter:none !important}
         <div class="rbvexus8-row rbvexus8-artery">
           <div class="rbvexus8-feature rbvexus8-feature-wave">
             <svg class="rbvexus8-wave" width="72" height="30" viewBox="0 0 72 30" aria-hidden="true">
-              <path class="rbvexus8-baseline" d="M1 25H71"/>
-              <path class="rbvexus8-trace" d="M2 23H8L12 5C14 13 17 20 22 22L25 23H30L34 5C36 13 39 20 44 22L47 23H52L56 5C58 13 61 20 66 22L70 23"/>
+              <path class="rbvexus8-axis" d="M2 25H69M65 22L69 25L65 28"/>
+              <path class="rbvexus8-trace" d="M2 21H8L12 5C14 13 17 18 22 20L25 21H30L34 5C36 13 39 18 44 20L47 21H52L56 5C58 13 61 18 66 20L69 21"/>
             </svg>
-            <p>心拍ごとに鋭く立ち上がる速い拍動。カラーでは色が折り返す</p>
+            <p><strong>心拍ごとに鋭く立ち上がる速い拍動。</strong><span class="rbvexus8-color-observation">カラーでは色が折り返す</span></p>
           </div>
-          <p class="rbvexus8-result"><strong>肝動脈</strong> <span>— 門脈のすぐそばを並走する</span></p>
+          <p class="rbvexus8-result"><strong>肝動脈</strong> <span>— <b>門脈のすぐそばを並走する</b></span></p>
         </div>
         <div class="rbvexus8-row rbvexus8-portal">
           <div class="rbvexus8-feature rbvexus8-feature-wave">
             <svg class="rbvexus8-wave" width="72" height="30" viewBox="0 0 72 30" aria-hidden="true">
-              <path class="rbvexus8-baseline" d="M1 25H71"/>
+              <path class="rbvexus8-axis" d="M2 25H69M65 22L69 25L65 28"/>
               <path class="rbvexus8-trace" d="M2 15C8 15 10 13 16 13S24 16 30 16S39 13 45 13S54 16 60 16S67 14 70 14"/>
             </svg>
             <p>連続した流れで、揺れが小さい</p>
@@ -4928,10 +5110,11 @@ figure.fig.cx-fig svg{filter:none !important}
         <div class="rbvexus8-row rbvexus8-hepatic">
           <div class="rbvexus8-feature rbvexus8-feature-wave">
             <svg class="rbvexus8-wave" width="72" height="30" viewBox="0 0 72 30" aria-hidden="true">
-              <path class="rbvexus8-baseline" d="M1 15H71"/>
-              <path class="rbvexus8-trace" d="M2 15C7 15 8 25 13 25S20 4 28 4S36 21 43 21S52 7 60 7S66 15 70 15"/>
+              <path class="rbvexus8-axis" d="M8 15H69M65 12L69 15L65 18M8 27V3M5 7L8 3L11 7"/>
+              <path class="rbvexus8-wave-guide" d="M30 6V15M55 8V15"/>
+              <path class="rbvexus8-trace" d="M11 15C14 15 15 25 19 25S24 5 30 5S36 21 42 21S49 7 55 7S61 15 63 15"/>
             </svg>
-            <p>a、S、V、D波で、S波とD波が心臓へ向かう</p>
+            <p>a、S、V、D波で、<strong>S波とD波が心臓へ向かう</strong></p>
           </div>
           <p class="rbvexus8-result"><strong>肝静脈</strong> <span>— 心拍ごとに大きく揺れる</span></p>
         </div>
@@ -5516,18 +5699,22 @@ figure.fig.cx-fig svg{filter:none !important}
         <p class="rbvexus20-title">肝静脈：ゲートが合流部に近い</p>
       </div>
       <div class="rbvexus20-diagram">
-        <svg class="rbvexus20-svg" width="460" height="132" viewBox="0 0 460 132" aria-hidden="true" focusable="false">
-          <path class="rbvexus20-vessel" d="M64 29 C150 29 212 61 284 64 Q316 66 316 39 V12 H367 V120 H316 V108 Q316 91 284 90 C204 88 144 55 64 55 Z"/>
-          <path class="rbvexus20-outline" d="M64 29 C150 29 212 61 284 64 Q316 66 316 39 V12 M367 12 V120 M316 120 V108 Q316 91 284 90 C204 88 144 55 64 55"/>
-          <g class="rbvexus20-correct">
-            <path d="M147 18 L138 63 M142 18 L152 20 M133 62 L143 64"/>
-            <circle cx="152" cy="83" r="7"/>
-          </g>
-          <g class="rbvexus20-mistake">
-            <path d="M285 56 L281 98 M280 56 L290 57 M276 98 L286 99"/>
-            <path d="M272 108 L284 120 M284 108 L272 120"/>
-          </g>
-        </svg>
+        <div class="rbvexus20-plot rbvexus20-plot-vein">
+          <span class="rbvexus20-wave-label">肝静脈</span>
+          <svg class="rbvexus20-svg" width="460" height="132" viewBox="0 0 460 132" aria-hidden="true" focusable="false">
+            <path class="rbvexus20-outline rbvexus20-leader" d="M214 3 V52"/>
+            <path class="rbvexus20-vessel" d="M64 29 C150 29 212 61 284 64 Q316 66 316 39 V12 H367 V120 H316 V108 Q316 91 284 90 C204 88 144 55 64 55 Z"/>
+            <path class="rbvexus20-outline" d="M64 29 C150 29 212 61 284 64 Q316 66 316 39 V12 M367 12 V120 M316 120 V108 Q316 91 284 90 C204 88 144 55 64 55"/>
+            <g class="rbvexus20-correct">
+              <path d="M147 18 L138 63 M142 18 L152 20 M133 62 L143 64"/>
+              <circle cx="152" cy="83" r="7"/>
+            </g>
+            <g class="rbvexus20-mistake">
+              <path d="M285 56 L281 98 M280 56 L290 57 M276 98 L286 99"/>
+              <path d="M272 108 L284 120 M284 108 L272 120"/>
+            </g>
+          </svg>
+        </div>
       </div>
       <p class="rbvexus20-fix">乱流を拾う。 <span class="rbvexus20-nowrap">1〜2 cm以上</span>離す</p>
     </div>
@@ -5538,11 +5725,15 @@ figure.fig.cx-fig svg{filter:none !important}
         <p class="rbvexus20-title">門脈：肝動脈が混ざる</p>
       </div>
       <div class="rbvexus20-diagram">
-        <svg class="rbvexus20-svg" width="460" height="132" viewBox="0 0 460 132" aria-hidden="true" focusable="false">
-          <path class="rbvexus20-axis" d="M25 104 H435"/>
-          <path class="rbvexus20-portal" d="M31 79 Q58 79 85 69 M97 68 Q111 68 127 75 T173 78 Q184 77 192 72 M204 70 Q223 67 244 76 T288 78 Q294 77 299 74 M311 71 Q332 68 352 75 T395 78 Q401 77 406 74 M418 72 Q425 71 429 72"/>
-          <path class="rbvexus20-mistake" d="M85 69 L90 29 L97 68 M192 72 L197 31 L204 70 M299 74 L304 32 L311 71 M406 74 L411 33 L418 72"/>
-        </svg>
+        <div class="rbvexus20-plot rbvexus20-plot-spike">
+          <span class="rbvexus20-wave-label">肝動脈</span>
+          <svg class="rbvexus20-svg" width="460" height="132" viewBox="0 0 460 132" aria-hidden="true" focusable="false">
+            <path class="rbvexus20-mistake rbvexus20-leader" d="M197 3 V24"/>
+            <path class="rbvexus20-axis" d="M25 104 H435"/>
+            <path class="rbvexus20-portal" d="M31 79 Q58 79 85 69 M97 68 Q111 68 127 75 T173 78 Q184 77 192 72 M204 70 Q223 67 244 76 T288 78 Q294 77 299 74 M311 71 Q332 68 352 75 T395 78 Q401 77 406 74 M418 72 Q425 71 429 72"/>
+            <path class="rbvexus20-mistake" d="M85 69 L90 29 L97 68 M192 72 L197 31 L204 70 M299 74 L304 32 L311 71 M406 74 L411 33 L418 72"/>
+          </svg>
+        </div>
       </div>
       <p class="rbvexus20-fix">拍ごとの鋭いとがり。 ゲートを遠位へ</p>
     </div>
@@ -5553,12 +5744,16 @@ figure.fig.cx-fig svg{filter:none !important}
         <p class="rbvexus20-title">門脈：呼吸で揺れる</p>
       </div>
       <div class="rbvexus20-diagram">
-        <svg class="rbvexus20-svg" width="460" height="132" viewBox="0 0 460 132" aria-hidden="true" focusable="false">
-          <path class="rbvexus20-ecg" d="M25 33 H37 L41 37 L44 15 L49 41 L54 33 H130 L134 37 L137 15 L142 41 L147 33 H223 L227 37 L230 15 L235 41 L240 33 H316 L320 37 L323 15 L328 41 L333 33 H409 L413 37 L416 15 L421 41 L426 33 H435"/>
-          <path class="rbvexus20-portal" d="M25 77 C68 81 91 99 137 99 C201 99 218 60 276.5 60 C335 60 352 99 416 99 Q426 99 435 97"/>
-          <path class="rbvexus20-ecg" d="M44 112 V122 H137 V112"/>
-          <path class="rbvexus20-portal" d="M137 112 V122 H416 V112"/>
-        </svg>
+        <div class="rbvexus20-plot rbvexus20-plot-ecg">
+          <span class="rbvexus20-wave-label">心電図</span>
+          <svg class="rbvexus20-svg" width="460" height="132" viewBox="0 0 460 132" aria-hidden="true" focusable="false">
+            <path class="rbvexus20-ecg rbvexus20-leader" d="M165 3 V25"/>
+            <path class="rbvexus20-ecg" d="M25 33 H37 L41 37 L44 15 L49 41 L54 33 H130 L134 37 L137 15 L142 41 L147 33 H223 L227 37 L230 15 L235 41 L240 33 H316 L320 37 L323 15 L328 41 L333 33 H409 L413 37 L416 15 L421 41 L426 33 H435"/>
+            <path class="rbvexus20-portal" d="M25 77 C68 81 91 99 137 99 C201 99 218 60 276.5 60 C335 60 352 99 416 99 Q426 99 435 97"/>
+            <path class="rbvexus20-ecg" d="M44 112 V122 H137 V112"/>
+            <path class="rbvexus20-portal" d="M137 112 V122 H416 V112"/>
+          </svg>
+        </div>
         <div class="rbvexus20-labels">
           <span class="rbvexus20-beat">1拍</span>
           <span class="rbvexus20-breath">呼吸</span>
@@ -5574,7 +5769,9 @@ figure.fig.cx-fig svg{filter:none !important}
       </div>
       <div class="rbvexus20-diagram">
         <svg class="rbvexus20-svg" width="460" height="132" viewBox="0 0 460 132" aria-hidden="true" focusable="false">
-          <path class="rbvexus20-axis" d="M25 66 H435"/>
+          <path class="rbvexus20-axis" d="M7 66 H435"/>
+          <path class="rbvexus20-artery" d="M16 59 V33 M11 38 L16 33 L21 38"/>
+          <path class="rbvexus20-portal" d="M16 73 V99 M11 94 L16 99 L21 94"/>
           <path class="rbvexus20-artery" d="M31 57 H49 Q55 56 61 31 Q65 13 71 32 C79 54 89 57 111 57 H134 Q140 56 146 31 Q150 13 156 32 C164 54 174 57 196 57 H219 Q225 56 231 31 Q235 13 241 32 C249 54 259 57 281 57 H304 Q310 56 316 31 Q320 13 326 32 C334 54 344 57 366 57 H380"/>
           <path class="rbvexus20-portal" d="M31 88 Q43 88 56 96 T83 103 Q96 103 108 91 Q122 81 141 96 T168 103 Q181 103 193 91 Q207 81 226 96 T253 103 Q266 103 278 91 Q292 81 311 96 T338 103 Q351 103 363 91 Q371 85 380 88"/>
           <path class="rbvexus20-mistake" d="M408 32 L422 46 M422 32 L408 46"/>
@@ -5808,7 +6005,7 @@ figure.fig.cx-fig svg{filter:none !important}
         <div class="rbvexus24-split" aria-hidden="true"></div>
 
         <div class="rbvexus24-branch rbvexus24-branch-abnormal">
-          <p class="rbvexus24-branch-label">心機能が異常</p>
+          <p class="rbvexus24-branch-label">異常</p>
 
           <div class="rbvexus24-path">
             <p class="rbvexus24-pulsation">門脈の拍動が高い</p>
@@ -5828,7 +6025,7 @@ figure.fig.cx-fig svg{filter:none !important}
         </div>
 
         <div class="rbvexus24-branch rbvexus24-branch-normal">
-          <p class="rbvexus24-branch-label">心機能が正常</p>
+          <p class="rbvexus24-branch-label">正常</p>
 
           <div class="rbvexus24-path">
             <p class="rbvexus24-pulsation">門脈の拍動が高い</p>
@@ -6018,14 +6215,30 @@ figure.fig.cx-fig svg{filter:none !important}
     <div class="rbvexus28-ytick rbvexus28-high">2〜3</div>
     <div class="rbvexus28-ytick rbvexus28-low">0〜1</div>
     <div class="rbvexus28-cell rbvexus28-venous">
-      <strong>静脈、右室優位：</strong><span>肺が良くなっても全身静脈のうっ血が残る</span>
+      <strong>静脈、右室優位：</strong>
+      <span class="rbvexus28-venous-detail"><span>肺が良くなっても</span><wbr><span>全身静脈の</span><wbr><span>うっ血が残る</span></span>
     </div>
     <div class="rbvexus28-cell rbvexus28-mixed">混合</div>
-    <div class="rbvexus28-cell rbvexus28-decongested">ほぼ除うっ血</div>
+    <div class="rbvexus28-cell rbvexus28-decongested">
+      <div>ほぼ除うっ血</div>
+      <div class="rbvexus28-decongested-detail">
+        <span class="rbvexus28-axis-pair">
+          <span class="rbvexus28-lung-axis"><span>肺エコーの</span> <span>B ライン</span></span>
+          <span>少ない</span>
+        </span>
+        <span class="rbvexus28-axis-pair">
+          <span>VExUS</span>
+          <span>0〜1</span>
+        </span>
+      </div>
+    </div>
     <div class="rbvexus28-cell rbvexus28-pulmonary">肺優位</div>
     <div class="rbvexus28-bracket">4つの型すべてに</div>
   </div>
-  <div class="rbvexus28-band"><strong>どの型でも：</strong>LVOT VTI 低値 → <strong>cold-wet（低拍出）。</strong>灌流の支持を考える</div>
+  <div class="rbvexus28-band">
+    <span class="rbvexus28-condition"><strong>どの型でも：</strong><span>LVOT VTI 低値 →</span></span>
+    <strong class="rbvexus28-outcome">cold-wet（低拍出）。</strong><wbr><span class="rbvexus28-support">灌流の支持を考える</span>
+  </div>
   <p class="rbvexus28-note">ICON は著者らが付けた枠組みの名称</p>
 </div>
 <figcaption>図28. 肺エコー×VExUSでうっ血の型を分ける（ICON）。略語：LVOT VTI＝left ventricular outflow tract velocity time integral（左室流出路の速度時間積分）、VExUS＝venous excess ultrasound。ICONは著者らが付けた枠組みの名称</figcaption>

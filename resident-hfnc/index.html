@@ -2908,7 +2908,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
-.rbhfnc6 .rbhfnc6-mouth-key {
+.rbhfnc6 .rbhfnc6-mouth-key,
+.rbhfnc6 .rbhfnc6-line-key {
   color: var(--ts-sub);
 }
 
@@ -2984,7 +2985,12 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbhfnc6 .rbhfnc6-drop {
-  stroke-dasharray: 2.5 3;
+  stroke-dasharray: 3.5 3;
+}
+
+.rbhfnc6 .rbhfnc6-drop,
+.rbhfnc6 .rbhfnc6-arrow {
+  stroke-width: 2;
 }
 
 .rbhfnc6 .rbhfnc6-values,
@@ -3023,7 +3029,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   }
 
   .rbhfnc6 svg.rbhfnc6-chart {
-    font-size: 17px;
+    font-size: 18px;
   }
 }
 /* rbhfnc7 */
@@ -5168,7 +5174,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .rbhfnc19 .rbhfnc19-legend {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 1.3rem;
+  column-gap: 1rem;
   row-gap: .3rem;
   margin: 0 0 .65rem;
 }
@@ -5181,11 +5187,24 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-weight: 700;
 }
 
+.rbhfnc19 .rbhfnc19-legend-detail {
+  display: inline-block;
+}
+
 .rbhfnc19 .rbhfnc19-key {
   display: block;
   flex: none;
   width: 42px;
   height: 18px;
+}
+
+.rbhfnc19 .rbhfnc19-band-key {
+  box-sizing: border-box;
+  flex: none;
+  width: 42px;
+  height: 8px;
+  border: 1px solid var(--ts-line);
+  background: color-mix(in srgb, var(--ts-sub) 7%, var(--ts-paper));
 }
 
 .rbhfnc19 .rbhfnc19-plot {
@@ -5199,7 +5218,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   inset: 0 auto auto 0;
   display: block;
   width: 100%;
-  height: 30.5rem;
+  height: 33.75rem;
 }
 
 .rbhfnc19 .rbhfnc19-mark {
@@ -5209,7 +5228,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbhfnc19 .rbhfnc19-band {
-  fill: color-mix(in srgb, var(--ts-sub) 11%, var(--ts-paper));
+  fill: color-mix(in srgb, var(--ts-sub) 7%, var(--ts-paper));
 }
 
 .rbhfnc19 .rbhfnc19-grid {
@@ -5226,6 +5245,17 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .rbhfnc19 .rbhfnc19-axis {
   stroke: var(--ts-sub);
   stroke-width: 1px;
+}
+
+.rbhfnc19 .rbhfnc19-connectors line,
+.rbhfnc19 .rbhfnc19-connector {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ts-sub) 72%, var(--ts-paper));
+  stroke-width: 1px;
+}
+
+.rbhfnc19 .rbhfnc19-connectors line {
+  marker-end: url(#rbhfnc19-arrowhead);
 }
 
 .rbhfnc19 .rbhfnc19-diamond {
@@ -5272,7 +5302,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbhfnc19 .rbhfnc19-row {
   position: relative;
-  height: 5.6rem;
+  height: 6.25rem;
 }
 
 .rbhfnc19 .rbhfnc19-study {
@@ -5311,17 +5341,17 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbhfnc19 .rbhfnc19-measured-label {
-  top: 3.32rem;
+  top: 4.94rem;
 }
 
 .rbhfnc19 .rbhfnc19-label-left {
-  top: 4.8rem;
+  top: 4.57rem;
   left: calc(var(--rbhfnc19-x) - .5rem);
   transform: translate(-100%, -50%);
 }
 
 .rbhfnc19 .rbhfnc19-label-right {
-  top: 4.8rem;
+  top: 4.57rem;
   left: calc(var(--rbhfnc19-x) + .5rem);
   transform: translateY(-50%);
 }
@@ -5333,10 +5363,17 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbhfnc19 .rbhfnc19-missing {
-  top: 4.8rem;
-  left: 4%;
+  position: absolute;
+  top: 4.57rem;
+  right: 0;
   transform: translateY(-50%);
+  padding: .13rem .4rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .25rem;
+  background: color-mix(in srgb, var(--ts-sub) 11%, var(--ts-paper));
   color: var(--ts-sub);
+  font-size: .82rem;
+  white-space: nowrap;
 }
 
 .rbhfnc19 .rbhfnc19-ticks {
@@ -5388,6 +5425,11 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     padding-inline: .55rem;
   }
 
+  .rbhfnc19 .rbhfnc19-legend {
+    flex-flow: column;
+    align-items: flex-start;
+  }
+
   .rbhfnc19 .rbhfnc19-band-label {
     left: 0;
     transform: none;
@@ -5395,6 +5437,16 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
   .rbhfnc19 .rbhfnc19-study {
     column-gap: .48rem;
+  }
+
+  .rbhfnc19 .rbhfnc19-label-left {
+    top: 3.44rem;
+    transform: translateX(-100%);
+  }
+
+  .rbhfnc19 .rbhfnc19-label-right {
+    top: 4.94rem;
+    transform: none;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}
@@ -5546,7 +5598,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">HFNC（高流量鼻カニュラ）</h1>
 <p class="sub">流量は薬の用量 — 低酸素はHFNC・高CO₂はNIV、始めたら2・6・12時間のROXで判定する</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-11-28</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-02</span></p>
 
 
 <div class="start">
@@ -5875,17 +5927,18 @@ figure.fig.cx-fig svg{filter:none !important}
   <ul class="rbhfnc6-legend">
     <li class="rbhfnc6-study-a">
       <span class="rbhfnc6-key rbhfnc6-circle" aria-hidden="true"></span>
-      <span>健常者・閉口　Parke 2011</span>
+      <span>Parke 2011（健常者・閉口）</span>
     </li>
     <li class="rbhfnc6-study-b">
       <span class="rbhfnc6-key" aria-hidden="true"></span>
-      <span>心臓術後15例　Parke BJA2009</span>
+      <span>Parke BJA2009（心臓術後15例）</span>
     </li>
     <li class="rbhfnc6-study-c">
       <span class="rbhfnc6-key rbhfnc6-triangle" aria-hidden="true"></span>
-      <span>ベンチ＋健常者10名　Vieira JApplPhysiol2022</span>
+      <span>Vieira JApplPhysiol2022（ベンチ＋健常者10名）</span>
     </li>
     <li class="rbhfnc6-mouth-key">塗り＝閉口　白抜き＝開口</li>
+    <li class="rbhfnc6-line-key">線は同じ研究の中だけ</li>
   </ul>
 
   <div class="rbhfnc6-plot">
@@ -5917,43 +5970,38 @@ figure.fig.cx-fig svg{filter:none !important}
         <text x="390" y="271">60</text>
       </g>
 
+      <path class="rbhfnc6-leader" d="M143 44L119 65V148L110 174H100 M364 55L378 81H390"/>
+
       <g class="rbhfnc6-study-a">
         <path class="rbhfnc6-trend" d="M42 189.03L158 170.18L274 149.01"/>
         <circle class="rbhfnc6-closed" cx="42" cy="189.03" r="4.2"/>
         <circle class="rbhfnc6-closed" cx="158" cy="170.18" r="4.2"/>
         <circle class="rbhfnc6-closed" cx="274" cy="149.01" r="4.2"/>
-        <g class="rbhfnc6-values" text-anchor="middle">
-          <text x="68" y="208">1.93</text>
-          <text x="158" y="157">2.58</text>
-          <text x="274" y="173">3.31</text>
+        <g class="rbhfnc6-values">
+          <text x="50" y="201">1.93</text>
+          <text x="169" y="155">2.58</text>
+          <text x="263" y="141" text-anchor="end">3.31</text>
         </g>
       </g>
 
       <g class="rbhfnc6-study-b">
-        <path class="rbhfnc6-drop" d="M100 172V176 M100 184V202"/>
-        <path class="rbhfnc6-arrow" d="M96 196L100 201L104 196"/>
+        <path class="rbhfnc6-drop" d="M100 172V176 M100 184V200"/>
+        <path class="rbhfnc6-arrow" d="M95 195L100 201L105 195"/>
         <rect class="rbhfnc6-closed" x="96" y="162.7" width="8" height="8"/>
         <rect class="rbhfnc6-open" x="96" y="206.2" width="8" height="8"/>
-        <g class="rbhfnc6-values" text-anchor="middle">
-          <text x="100" y="153">2.7</text>
-          <text x="100" y="234">1.2</text>
-        </g>
+        <text class="rbhfnc6-values" x="114" y="201">2.7→1.2</text>
       </g>
 
       <g class="rbhfnc6-study-c">
         <path class="rbhfnc6-drop" d="M390 54V211"/>
-        <path class="rbhfnc6-arrow" d="M386 205L390 210L394 205"/>
+        <path class="rbhfnc6-arrow" d="M385 204L390 210L395 204"/>
         <path class="rbhfnc6-closed" d="M390 41.8L395.5 50.8H384.5Z"/>
         <path class="rbhfnc6-open" d="M390 215.8L395.5 224.8H384.5Z"/>
-        <g class="rbhfnc6-values" text-anchor="end">
-          <text x="377" y="53">6.8</text>
-          <text x="377" y="197">0.8</text>
-        </g>
+        <text class="rbhfnc6-values" x="376" y="109" text-anchor="end">6.8→0.8</text>
       </g>
 
-      <path class="rbhfnc6-leader" d="M107 210.2H115L128 221 M384 221.8L359 221"/>
-      <rect class="rbhfnc6-callout" x="128" y="206" width="231" height="30" rx="4"/>
-      <text class="rbhfnc6-callout-text" x="243.5" y="227" text-anchor="middle">口を開けると大きく下がる</text>
+      <rect class="rbhfnc6-callout" x="143" y="25" width="231" height="30" rx="4"/>
+      <text class="rbhfnc6-callout-text" x="258.5" y="40" text-anchor="middle" dominant-baseline="central">口を開けると大きく下がる</text>
     </svg>
     <p class="rbhfnc6-x-title" id="rbhfnc6-x-title">HFNC の流量（L/分）</p>
   </div>
@@ -7451,36 +7499,51 @@ figure.fig.cx-fig svg{filter:none !important}
         <path class="rbhfnc19-diamond" d="M8 3 L14 9 L8 15 L2 9 Z"/>
         <path class="rbhfnc19-setting-range" d="M23 9 H39"/>
       </svg>
-      <span>設定</span>
+      <span>設定・開始流量<span class="rbhfnc19-legend-detail">（淡い帯と線は範囲・ばらつき）</span></span>
     </div>
     <div class="rbhfnc19-legend-group">
       <svg class="rbhfnc19-key" width="42" height="18" viewBox="0 0 42 18" aria-hidden="true">
         <circle class="rbhfnc19-dot" cx="8" cy="9" r="4.5"/>
         <path class="rbhfnc19-measured-line" d="M21 9 H41"/>
       </svg>
-      <span>実測</span>
+      <span>実測流量<span class="rbhfnc19-legend-detail">（線はばらつき）</span></span>
+    </div>
+    <div class="rbhfnc19-legend-group">
+      <span class="rbhfnc19-band-key" aria-hidden="true"></span>
+      <span>灰の帯 NMA 2025 の Low 20〜30</span>
     </div>
   </div>
 
   <div class="rbhfnc19-plot" role="group" aria-label="HFNC の流量（L/分）">
     <svg class="rbhfnc19-graphic" width="960" height="540" aria-hidden="true">
-      <rect class="rbhfnc19-band" x="19.333333%" y="1.85rem" width="15.333334%" height="28.25rem"/>
+      <defs>
+        <marker id="rbhfnc19-arrowhead" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+          <path class="rbhfnc19-connector" d="M1 1 L5 3 L1 5"/>
+        </marker>
+      </defs>
+      <rect class="rbhfnc19-band" x="19.333333%" y="1.85rem" width="15.333334%" height="31.5rem"/>
       <g class="rbhfnc19-grid">
-        <line x1="4%" x2="4%" y1="2.1rem" y2="30.1rem"/>
-        <line x1="19.333333%" x2="19.333333%" y1="2.1rem" y2="30.1rem"/>
-        <line x1="34.666667%" x2="34.666667%" y1="2.1rem" y2="30.1rem"/>
-        <line x1="50%" x2="50%" y1="2.1rem" y2="30.1rem"/>
-        <line x1="65.333333%" x2="65.333333%" y1="2.1rem" y2="30.1rem"/>
-        <line x1="80.666667%" x2="80.666667%" y1="2.1rem" y2="30.1rem"/>
-        <line x1="96%" x2="96%" y1="2.1rem" y2="30.1rem"/>
+        <line x1="4%" x2="4%" y1="2.1rem" y2="33.35rem"/>
+        <line x1="19.333333%" x2="19.333333%" y1="2.1rem" y2="33.35rem"/>
+        <line x1="34.666667%" x2="34.666667%" y1="2.1rem" y2="33.35rem"/>
+        <line x1="50%" x2="50%" y1="2.1rem" y2="33.35rem"/>
+        <line x1="65.333333%" x2="65.333333%" y1="2.1rem" y2="33.35rem"/>
+        <line x1="80.666667%" x2="80.666667%" y1="2.1rem" y2="33.35rem"/>
+        <line x1="96%" x2="96%" y1="2.1rem" y2="33.35rem"/>
       </g>
       <g class="rbhfnc19-row-rules">
         <line x1="27%" x2="27%" y1="1.55rem" y2="1.85rem"/>
         <line x1="0" x2="100%" y1="2.1rem" y2="2.1rem"/>
-        <line x1="0" x2="100%" y1="7.7rem" y2="7.7rem"/>
-        <line x1="0" x2="100%" y1="13.3rem" y2="13.3rem"/>
-        <line x1="0" x2="100%" y1="18.9rem" y2="18.9rem"/>
-        <line x1="0" x2="100%" y1="24.5rem" y2="24.5rem"/>
+        <line x1="0" x2="100%" y1="8.35rem" y2="8.35rem"/>
+        <line x1="0" x2="100%" y1="14.6rem" y2="14.6rem"/>
+        <line x1="0" x2="100%" y1="20.85rem" y2="20.85rem"/>
+        <line x1="0" x2="100%" y1="27.1rem" y2="27.1rem"/>
+      </g>
+
+      <g class="rbhfnc19-connectors">
+        <line x1="54.6%" y1="17.5rem" x2="58.433333%" y2="18.72rem"/>
+        <line x1="27%" y1="23.75rem" x2="34.666667%" y2="24.97rem"/>
+        <line x1="42.333333%" y1="30rem" x2="32.366667%" y2="31.22rem"/>
       </g>
 
       <!-- Cortegiani 2020 -->
@@ -7488,37 +7551,37 @@ figure.fig.cx-fig svg{filter:none !important}
         <path class="rbhfnc19-diamond" d="M0 -6 L6 0 L0 6 L-6 0 Z"/>
       </svg>
       <!-- Tan 2024 -->
-      <svg class="rbhfnc19-mark" x="50%" y="10.6rem" width="1" height="1">
+      <svg class="rbhfnc19-mark" x="50%" y="11.25rem" width="1" height="1">
         <path class="rbhfnc19-diamond" d="M0 -6 L6 0 L0 6 L-6 0 Z"/>
       </svg>
       <!-- Lee 2019 -->
-      <line class="rbhfnc19-setting-line" x1="39.266667%" x2="69.933333%" y1="16.2rem" y2="16.2rem"/>
-      <svg class="rbhfnc19-mark" x="54.6%" y="16.2rem" width="1" height="1">
+      <line class="rbhfnc19-setting-line" x1="39.266667%" x2="69.933333%" y1="17.5rem" y2="17.5rem"/>
+      <svg class="rbhfnc19-mark" x="54.6%" y="17.5rem" width="1" height="1">
         <path class="rbhfnc19-diamond" d="M0 -6 L6 0 L0 6 L-6 0 Z"/>
       </svg>
-      <circle class="rbhfnc19-dot" cx="60.733333%" cy="18.1rem" r="4.5"/>
-      <circle class="rbhfnc19-dot" cx="56.133333%" cy="18.1rem" r="4.5"/>
+      <circle class="rbhfnc19-dot" cx="60.733333%" cy="19.17rem" r="4.5"/>
+      <circle class="rbhfnc19-dot" cx="56.133333%" cy="19.17rem" r="4.5"/>
       <!-- Xia 2022 -->
-      <svg class="rbhfnc19-mark" x="27%" y="21.8rem" width="1" height="1">
+      <svg class="rbhfnc19-mark" x="27%" y="23.75rem" width="1" height="1">
         <path class="rbhfnc19-diamond" d="M0 -6 L6 0 L0 6 L-6 0 Z"/>
         <path class="rbhfnc19-setting-line" d="M7 0 H31 M26 -4 L31 0 L26 4"/>
       </svg>
-      <line class="rbhfnc19-measured-line" x1="27%" x2="50%" y1="23.7rem" y2="23.7rem"/>
-      <circle class="rbhfnc19-dot" cx="34.666667%" cy="23.7rem" r="4.5"/>
+      <line class="rbhfnc19-measured-line" x1="27%" x2="50%" y1="25.42rem" y2="25.42rem"/>
+      <circle class="rbhfnc19-dot" cx="34.666667%" cy="25.42rem" r="4.5"/>
       <!-- FLOCOP 2022 -->
-      <line class="rbhfnc19-setting-range" x1="34.666667%" x2="50%" y1="27.4rem" y2="27.4rem"/>
-      <line class="rbhfnc19-measured-line" x1="25.313333%" x2="39.42%" y1="29.3rem" y2="29.3rem"/>
-      <circle class="rbhfnc19-dot" cx="32.366667%" cy="29.3rem" r="4.5"/>
+      <line class="rbhfnc19-setting-range" x1="34.666667%" x2="50%" y1="30rem" y2="30rem"/>
+      <line class="rbhfnc19-measured-line" x1="25.313333%" x2="39.42%" y1="31.67rem" y2="31.67rem"/>
+      <circle class="rbhfnc19-dot" cx="32.366667%" cy="31.67rem" r="4.5"/>
 
       <g class="rbhfnc19-axis">
-        <line x1="4%" x2="96%" y1="30.1rem" y2="30.1rem"/>
-        <line x1="4%" x2="4%" y1="30.1rem" y2="30.43rem"/>
-        <line x1="19.333333%" x2="19.333333%" y1="30.1rem" y2="30.43rem"/>
-        <line x1="34.666667%" x2="34.666667%" y1="30.1rem" y2="30.43rem"/>
-        <line x1="50%" x2="50%" y1="30.1rem" y2="30.43rem"/>
-        <line x1="65.333333%" x2="65.333333%" y1="30.1rem" y2="30.43rem"/>
-        <line x1="80.666667%" x2="80.666667%" y1="30.1rem" y2="30.43rem"/>
-        <line x1="96%" x2="96%" y1="30.1rem" y2="30.43rem"/>
+        <line x1="4%" x2="96%" y1="33.35rem" y2="33.35rem"/>
+        <line x1="4%" x2="4%" y1="33.35rem" y2="33.68rem"/>
+        <line x1="19.333333%" x2="19.333333%" y1="33.35rem" y2="33.68rem"/>
+        <line x1="34.666667%" x2="34.666667%" y1="33.35rem" y2="33.68rem"/>
+        <line x1="50%" x2="50%" y1="33.35rem" y2="33.68rem"/>
+        <line x1="65.333333%" x2="65.333333%" y1="33.35rem" y2="33.68rem"/>
+        <line x1="80.666667%" x2="80.666667%" y1="33.35rem" y2="33.68rem"/>
+        <line x1="96%" x2="96%" y1="33.35rem" y2="33.68rem"/>
       </g>
     </svg>
 
@@ -7530,9 +7593,7 @@ figure.fig.cx-fig svg{filter:none !important}
         <div role="group" aria-label="設定">
           <span class="rbhfnc19-label rbhfnc19-setting-label" style="--rbhfnc19-x:80.666667%">60（開始）</span>
         </div>
-        <div role="group" aria-label="実測">
-          <span class="rbhfnc19-label rbhfnc19-missing">記載なし</span>
-        </div>
+        <span class="rbhfnc19-missing">実測 記載なし</span>
       </div>
 
       <div class="rbhfnc19-row">
@@ -7540,9 +7601,7 @@ figure.fig.cx-fig svg{filter:none !important}
         <div role="group" aria-label="設定">
           <span class="rbhfnc19-label rbhfnc19-setting-label" style="--rbhfnc19-x:50%">40（固定）</span>
         </div>
-        <div role="group" aria-label="実測">
-          <span class="rbhfnc19-label rbhfnc19-missing">記載なし</span>
-        </div>
+        <span class="rbhfnc19-missing">実測 記載なし</span>
       </div>
 
       <div class="rbhfnc19-row">
@@ -7598,7 +7657,7 @@ figure.fig.cx-fig svg{filter:none !important}
 </div>
 <figcaption>図19. COPDでHFNCを検証した試験の設定流量と実測流量。略語：COPD＝慢性閉塞性肺疾患、HFNC＝高流量鼻カニュラ酸素療法、IQR＝四分位範囲、NMA＝ネットワークメタ解析、SD＝標準偏差。</figcaption>
 </figure>
-<p class="figread"><strong>図の読み方</strong> — オレンジのひし形と淡い帯が設定、開始流量、ティールの丸と線が実測流量とそのばらつきです。灰色の縦の帯はNMA 2025のLow（20〜30 L/分）です。ひし形のばらつきと丸のまとまりの差を見てください（読み方は下の「解釈」）<span class="src vault">Xia CritCare2022</span><span class="src vault">FLOCOP AJRCCM2022</span>。</p>
+<p class="figread"><strong>図の読み方</strong> — オレンジのひし形と淡い帯が設定、開始流量、ティールの丸と線が実測流量とそのばらつきです。灰色の縦の帯はNMA 2025のLow（20〜30 L/分）です。実測の丸も、急性高CO₂血症のLee 2019（約47、約44）と、非アシドーシスの増悪のXia（30）、在宅安定期のFLOCOP（28.5）で位置が違います（読み方は下の「解釈」）<span class="src vault">Xia CritCare2022</span><span class="src vault">FLOCOP AJRCCM2022</span>。</p>
 
 <div class="box plain">
 <span class="label">臨床上の仮説（論文の結論ではありません）</span>
@@ -7607,7 +7666,7 @@ figure.fig.cx-fig svg{filter:none !important}
 
 <p><strong>解釈</strong>（上の表と各論文の記載だけから導いたもの）</p>
 <ul>
-<li><strong>「低めから始めて患者を見て調整」は試験の設計と概ね一致します。</strong>流量を固定したまま走ったのはTanの40 L/分だけで、ほかは不快や忍容性で調整していました。ただし「初期30」をそのまま採った試験は1本もなく、出発点は25・30〜40・40・60とばらつきます。実測が報告された2試験（Xia 30、FLOCOP 28.5）がNMAの「Low 20〜30」の帯に落ち着いたのは、患者の忍容性が決めた結果です。</li>
+<li><strong>「低めから始めて患者を見て調整」は試験の設計と概ね一致します。</strong>流量を固定したまま走ったのはTanの40 L/分だけで、ほかは不快や忍容性で調整していました。ただし「初期30」をそのまま採った試験は1本もなく、出発点は25・30〜40・40・60とばらつきます。実測が報告された3試験のうち、非アシドーシスの増悪（Xia 30）と在宅安定期（FLOCOP 28.5）はNMAの「Low 20〜30」の帯の近くに落ち着きました。急性高CO₂血症のLee 2019は24時間で約47、48時間で約44 L/分で、実測流量も対象と試験で異なります。</li>
 <li><strong>30 L/分を推す理由は「圧が上がりすぎる懸念」だけではありません。</strong>圧（PEEPi超え）を理由に挙げているのはNMAの機序説明とATS 2026の「動的過膨張への影響は未解明」の2つで、Roca 2024とRezoagliは「30で十分」「上げても上乗せがない」という効率の理由です。NMAの主結果も、挿管、死亡はどの流量帯でも同等でした。論文側の主張の中心は「上げると害」より「上げても得るものがなく、快適性と皮膚は失う」です。</li>
 <li><strong>「開口すれば圧は上がらない」は事実として支持されますが、COPD患者での実測は無く、開口すればPEEPi相殺の利益も消えます。</strong>開口、閉口の圧差は心臓術後患者と健常者の測定で、NMAが引く「40→60でPEEP 6.46→10.13」が閉口か開口かは記載がありません。「圧が消えるから恐れなくてよい」と「圧が要らない」は別の話で、どちらの効果を狙うかを決めてから流量を決めるのが妥当です。</li>
 <li><strong>未解決なのはPaCO₂低下が流量に依存するかどうかです。</strong>安定期COPDでは流量を上げるほどPaCO₂が下がるという引用がある一方、急性高CO₂血症のLee 2019では流量と相関せず、低酸素性のMauriでは不変、NMAでは低流量が有利です。Tanの失敗（40固定）が流量で説明できるかは未検証で、用量反応を解析したRCTはCOPDに1本もありません。</li>

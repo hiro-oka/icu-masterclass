@@ -2963,6 +2963,12 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
   line-height: 1.4;
 }
 
+.rbniv9 .rbniv9-floor {
+  margin-block-start: .35rem;
+  padding-block-start: .25rem;
+  border-block-start: 1px solid var(--ts-line);
+}
+
 .rbniv9 .rbniv9-step:not(.rbniv9-step-fourth)::before {
   position: absolute;
   inset-block-start: calc(50% + .25rem);
@@ -3006,8 +3012,11 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
 }
 
 @media screen and (max-width:600px) {
-  .rbniv9 .rbniv9-stairs {
+  .rbniv9 {
     --rbniv9-rail-width: 1.45rem;
+  }
+
+  .rbniv9 .rbniv9-stairs {
     --rbniv9-rail-join: 1.45rem;
     grid-template-columns: minmax(0, 1fr) var(--rbniv9-rail-width);
     align-items: stretch;
@@ -3017,7 +3026,7 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
   .rbniv9 .rbniv9-stairs::after {
     grid-area: 2 / 2 / 5 / 3;
     justify-self: center;
-    margin-block: var(--rbniv9-rail-join) calc(0px - var(--rbniv9-return-gap));
+    margin-block: var(--rbniv9-rail-join) calc(.35rem - var(--rbniv9-return-gap));
     border-inline-start: 2px dashed var(--ts-rose);
     content: "";
   }
@@ -3056,6 +3065,21 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
     height: 0;
     border-block-start: 2px dashed var(--ts-rose);
     border-inline-start: 0;
+  }
+
+  .rbniv9 .rbniv9-return {
+    position: relative;
+  }
+
+  .rbniv9 .rbniv9-return::before {
+    position: absolute;
+    inset-block-start: -.45rem;
+    inset-inline-end: calc((var(--rbniv9-rail-width) - .7rem) / 2);
+    width: .7rem;
+    height: .65rem;
+    background: var(--ts-rose);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    content: "";
   }
 }
 /* rbniv10 */
@@ -3319,9 +3343,9 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
 .rbniv11 .rbniv11-wave {
   display: block;
   width: 100%;
-  max-width: 100%;
+  max-width: 620px;
   height: auto;
-  margin: 0;
+  margin: 0 auto;
 }
 
 .rbniv11 .rbniv11-pressure-panel,
@@ -3343,9 +3367,12 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
 .rbniv11 .rbniv11-rise,
 .rbniv11 .rbniv11-flow-line,
 .rbniv11 .rbniv11-threshold,
+.rbniv11 .rbniv11-threshold-increase,
 .rbniv11 .rbniv11-flow-leader,
+.rbniv11 .rbniv11-trigger-leader,
 .rbniv11 .rbniv11-rise-leader,
 .rbniv11 .rbniv11-cycle-leader,
+.rbniv11 .rbniv11-inspiration-span,
 .rbniv11 .rbniv11-limit-line {
   fill: none;
   stroke-linecap: round;
@@ -3369,8 +3396,10 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
 }
 
 .rbniv11 .rbniv11-pressure-line,
+.rbniv11 .rbniv11-trigger-leader,
 .rbniv11 .rbniv11-trigger-point,
-.rbniv11 .rbniv11-trigger-tag circle {
+.rbniv11 .rbniv11-trigger-tag circle,
+.rbniv11 .rbniv11-inspiration-span {
   stroke: var(--ts-teal);
 }
 
@@ -3391,6 +3420,7 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
 }
 
 .rbniv11 .rbniv11-threshold,
+.rbniv11 .rbniv11-threshold-increase,
 .rbniv11 .rbniv11-threshold-label,
 .rbniv11 .rbniv11-cycle-leader,
 .rbniv11 .rbniv11-cycle-point,
@@ -3403,13 +3433,28 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
   stroke-dasharray: 5 5;
 }
 
+.rbniv11 .rbniv11-threshold-increase {
+  stroke-width: 1.75;
+}
+
+.rbniv11 .rbniv11-higher-threshold,
+.rbniv11 .rbniv11-earlier-cycle-point {
+  stroke: color-mix(in srgb, var(--ts-orange) 76%, var(--ts-paper));
+}
+
 .rbniv11 .rbniv11-limit-line,
 .rbniv11 .rbniv11-limit-tag circle {
   stroke: var(--ts-rose);
 }
 
+.rbniv11 .rbniv11-limit-span {
+  stroke-dasharray: 6 4;
+}
+
 .rbniv11 .rbniv11-limit-line,
+.rbniv11 .rbniv11-inspiration-span,
 .rbniv11 .rbniv11-flow-leader,
+.rbniv11 .rbniv11-trigger-leader,
 .rbniv11 .rbniv11-rise-leader,
 .rbniv11 .rbniv11-cycle-leader,
 .rbniv11 .rbniv11-trigger-point,
@@ -3527,9 +3572,25 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
 }
 
 @media screen and (max-width: 600px) {
+  .rbniv11 {
+    display: flex;
+    flex-direction: column;
+    gap: .45rem;
+  }
+
+  .rbniv11 .rbniv11-note {
+    order: 1;
+    margin: 0;
+  }
+
   .rbniv11 .rbniv11-cards {
     grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: auto;
+    gap: .45rem;
+  }
+
+  .rbniv11 .rbniv11-card {
+    padding-block: .5rem;
   }
 }
 /* rbniv12 */
@@ -3546,6 +3607,60 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
 
 .rbniv12 p {
   margin: 0;
+}
+
+.rbniv12 .rbniv12-key,
+.rbniv12 .rbniv12-flow-key,
+.rbniv12 .rbniv12-timing-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .15rem .8rem;
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+.rbniv12 .rbniv12-flow-key {
+  column-gap: .35rem;
+}
+
+.rbniv12 .rbniv12-timing-key {
+  grid-column: 1 / -1;
+}
+
+.rbniv12 .rbniv12-key-zero::before,
+.rbniv12 .rbniv12-key-setting::before,
+.rbniv12 .rbniv12-key-effort::before,
+.rbniv12 .rbniv12-key-delivery::before {
+  display: inline-block;
+  box-sizing: border-box;
+  inline-size: .9rem;
+  margin-inline-end: .25rem;
+  vertical-align: .23em;
+  border-block-start: 1px solid var(--ts-sub);
+  content: "";
+}
+
+.rbniv12 .rbniv12-key-setting::before {
+  border-block-start-style: dashed;
+}
+
+.rbniv12 .rbniv12-key-zero::before {
+  border-block-start-color: color-mix(in srgb, var(--ts-sub) 65%, var(--ts-line));
+}
+
+.rbniv12 .rbniv12-key-effort::before {
+  inline-size: .32rem;
+  block-size: .32rem;
+  margin-inline-start: .29rem;
+  margin-inline-end: .54rem;
+  vertical-align: .12em;
+  border: 1px solid var(--ts-sub);
+  border-radius: 50%;
+}
+
+.rbniv12 .rbniv12-key-delivery::before {
+  border-block-start: 2px solid var(--ts-sub);
 }
 
 .rbniv12 .rbniv12-group {
@@ -3620,8 +3735,18 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
   margin: 0;
 }
 
+.rbniv12 .rbniv12-chart-trigger {
+  grid-template-rows: 49fr 52fr 27fr;
+}
+
+.rbniv12 .rbniv12-chart-trigger .rbniv12-waveform {
+  grid-row: 1 / 4;
+  height: clamp(5.33rem, 13.04vw, 8.06rem);
+}
+
 .rbniv12 .rbniv12-waveform path,
-.rbniv12 .rbniv12-waveform rect {
+.rbniv12 .rbniv12-waveform rect,
+.rbniv12 .rbniv12-waveform circle {
   fill: none;
   vector-effect: non-scaling-stroke;
 }
@@ -3635,6 +3760,32 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
   stroke: var(--ts-sub);
   stroke-width: 1;
   stroke-dasharray: 3 3;
+}
+
+.rbniv12 .rbniv12-zero,
+.rbniv12 .rbniv12-time,
+.rbniv12 .rbniv12-effort {
+  stroke: var(--ts-sub);
+  stroke-width: 1;
+}
+
+.rbniv12 .rbniv12-zero {
+  stroke: color-mix(in srgb, var(--ts-sub) 65%, var(--ts-line));
+}
+
+.rbniv12 .rbniv12-waveform .rbniv12-effort {
+  fill: var(--ts-paper);
+}
+
+.rbniv12 .rbniv12-delivery {
+  stroke: var(--ts-sub);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.rbniv12 .rbniv12-comparison {
+  stroke: color-mix(in srgb, var(--ts-teal) 62%, var(--ts-sub));
+  stroke-width: 1;
 }
 
 .rbniv12 .rbniv12-trace,
@@ -3670,20 +3821,18 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
 }
 
 @media screen and (max-width: 600px) {
-  .rbniv12 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .rbniv12 .rbniv12-group {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: .55rem;
   }
 
-  .rbniv12 .rbniv12-group {
-    grid-row: 1 / span 10;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: subgrid;
-    row-gap: inherit;
+  .rbniv12 .rbniv12-panel {
+    grid-column: span 2;
+    padding: .4rem;
   }
 
-  .rbniv12 .rbniv12-panel {
-    padding: .4rem;
+  .rbniv12 .rbniv12-panel:last-child {
+    grid-column: 2 / span 2;
   }
 
   .rbniv12 .rbniv12-group-title,
@@ -3694,10 +3843,6 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
   .rbniv12 .rbniv12-chart {
     column-gap: .15rem;
     padding-inline: .18rem;
-  }
-
-  .rbniv12 .rbniv12-note {
-    grid-column: 1 / -1;
   }
 }
 /* rbniv15 */
@@ -4097,7 +4242,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">NIV・NPPV（非侵襲的換気）実戦管理ガイド</h1>
 <p class="sub">病態で選び、効く最小の圧で始め、開始60分で続けるか挿管かを判定する</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-11-28</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-03</span></p>
 
 
 <div class="start">
@@ -5210,22 +5355,26 @@ figure.fig.cx-fig svg{filter:none !important}
   <div class="rbniv9-stairs">
     <div class="rbniv9-step rbniv9-step-first">
       <p class="rbniv9-heading"><span class="rbniv9-number">①</span>前提を確かめる</p>
-      <p>原疾患の治療が効いている。呼吸数・心拍数・意識・血液ガスが目標で12時間以上安定。差10以下・EPAP 8以下・呼吸数24以下</p>
+      <p>原疾患の治療が効いている。呼吸数・心拍数・意識・血液ガスが目標で12時間以上安定。IPAP と EPAP の差10以下・EPAP 8以下・呼吸数24以下</p>
     </div>
     <div class="rbniv9-step rbniv9-step-second">
       <p class="rbniv9-heading"><span class="rbniv9-number">②</span>4〜6時間ごとに下げる</p>
-      <p>差とEPAPを2 cmH₂Oずつ。差の下限は4。バックアップ回数は12へ</p>
+      <p>差とEPAPを2 cmH₂Oずつ。バックアップ回数は12へ</p>
+      <p class="rbniv9-floor">差の下限は4。</p>
     </div>
     <div class="rbniv9-step rbniv9-step-third">
       <p class="rbniv9-heading"><span class="rbniv9-number">③</span>低い圧で安定</p>
-      <p>差6〜8・EPAP 4で4〜6時間</p>
+      <p><strong>差6〜8・EPAP 4</strong>で4〜6時間</p>
     </div>
     <div class="rbniv9-step rbniv9-step-fourth">
       <p class="rbniv9-heading"><span class="rbniv9-number">④</span>酸素マスクへ</p>
       <p>原疾患の治療と酸素療法を続ける</p>
     </div>
   </div>
-  <p class="rbniv9-return"><strong>どの段でも不安定になったら</strong> → 差とEPAP（またはその一方）を2 cmH₂O上げて戻し、前提を見直す（CPAPも考える）。酸素マスクで不安定なら NIV を再開</p>
+  <div class="rbniv9-return">
+    <p><strong>どの段でも不安定になったら</strong> → <strong>差とEPAP（またはその一方）</strong>を2 cmH₂O上げて戻し、前提を見直す（CPAPも考える）。</p>
+    <p><strong>酸素マスクで不安定なら</strong> NIV を再開</p>
+  </div>
   <p class="rbniv9-note">下げる速さは目安。途中で休ませてもかまいません。「差」は IPAP と EPAP の差（原典の表記では PS）</p>
   <p class="rbniv9-source">英国の病院プロトコル（2012年）の例。Hamilton Medical 2023 を参考に作図</p>
 </div>
@@ -5485,22 +5634,25 @@ figure.fig.cx-fig svg{filter:none !important}
 <p>波形を読む前提として、1回の呼吸に4つの節目があることを押さえます（図11）。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbniv11">
-  <svg class="rbniv11-wave" xmlns="http://www.w3.org/2000/svg" width="600" height="464" viewBox="0 0 600 464" role="img" aria-labelledby="rbniv11-pressure rbniv11-flow rbniv11-time">
+  <svg class="rbniv11-wave" xmlns="http://www.w3.org/2000/svg" width="600" height="486" viewBox="0 0 600 486" role="img" aria-labelledby="rbniv11-pressure rbniv11-flow rbniv11-time" aria-describedby="rbniv11-trigger-copy">
     <rect class="rbniv11-pressure-panel" x="1" y="1" width="598" height="177" rx="13" />
     <rect class="rbniv11-flow-panel" x="1" y="188" width="598" height="201" rx="13" />
 
-    <path class="rbniv11-rule" d="M76 82H577 M76 146H577 M76 325H577 M76 448H472" />
-    <path class="rbniv11-guide" d="M151 82V413 M393 82V389" />
+    <path class="rbniv11-rule" d="M76 82H577 M76 146H577 M76 325H577 M76 470H472" />
+    <path class="rbniv11-guide" d="M151 82V407 M393 82V407" />
 
     <text class="rbniv11-panel-label" id="rbniv11-pressure" x="16" y="37">圧</text>
     <text class="rbniv11-axis-label" x="16" y="89">IPAP</text>
     <text class="rbniv11-axis-label" x="16" y="153">EPAP</text>
     <text class="rbniv11-panel-label" id="rbniv11-flow" x="16" y="222">流量</text>
     <text class="rbniv11-axis-label" x="48" y="332">0</text>
-    <text class="rbniv11-axis-label" id="rbniv11-time" x="577" y="455" text-anchor="end">時間 →</text>
+    <text class="rbniv11-axis-label" id="rbniv11-time" x="577" y="477" text-anchor="end">時間 →</text>
 
+    <path class="rbniv11-threshold rbniv11-higher-threshold" d="M76 244H236 M236 250V276" />
     <path class="rbniv11-threshold" d="M76 279H393 M294 279V288" />
+    <path class="rbniv11-threshold-increase" d="M99 272V251 M94 256L99 251L104 256" />
 
+    <path class="rbniv11-trigger-leader" d="M136 126L151 155" />
     <path class="rbniv11-pressure-line" d="M76 146H125 C137 146 142 155 151 155 C158 155 164 145 174 130 L202 92 Q211 82 224 82 H393 C400 82 407 120 420 137 Q427 146 446 146 H577" />
     <path class="rbniv11-rise" d="M151 155 C158 155 164 145 174 130 L202 92 Q211 82 224 82" />
     <path class="rbniv11-flow-line" d="M76 325H151 C161 325 170 252 188 215 C197 222 217 237 244 247 C290 264 346 266 393 279 C406 283 410 351 432 369 C453 386 481 341 523 332 Q547 326 577 325" />
@@ -5512,31 +5664,34 @@ figure.fig.cx-fig svg{filter:none !important}
     <rect class="rbniv11-threshold-label" x="198" y="288" width="192" height="33" rx="7" />
     <text class="rbniv11-small-label" x="294" y="312" text-anchor="middle">ピークの設定割合</text>
 
-    <path class="rbniv11-rise-leader" d="M216 70V83" />
+    <path class="rbniv11-rise-leader" d="M151 70V60H224V70" />
     <path class="rbniv11-cycle-leader" d="M393 279L412 260" />
     <circle class="rbniv11-trigger-point" cx="151" cy="155" r="5" />
     <circle class="rbniv11-trigger-point" cx="151" cy="325" r="5" />
+    <circle class="rbniv11-cycle-point rbniv11-earlier-cycle-point" cx="236" cy="244" r="4.5" />
     <circle class="rbniv11-cycle-point" cx="393" cy="279" r="6" />
 
     <g class="rbniv11-trigger-tag">
-      <circle cx="151" cy="111" r="18" />
-      <text class="rbniv11-number" x="151" y="119" text-anchor="middle">①</text>
+      <circle cx="126" cy="111" r="18" />
+      <text class="rbniv11-number" x="126" y="119" text-anchor="middle">①</text>
     </g>
     <g class="rbniv11-rise-tag">
-      <circle cx="216" cy="52" r="18" />
-      <text class="rbniv11-number" x="216" y="60" text-anchor="middle">②</text>
+      <circle cx="187.5" cy="41" r="18" />
+      <text class="rbniv11-number" x="187.5" y="49" text-anchor="middle">②</text>
     </g>
     <g class="rbniv11-cycle-tag">
       <circle cx="425" cy="247" r="18" />
       <text class="rbniv11-number" x="425" y="255" text-anchor="middle">③</text>
     </g>
 
-    <path class="rbniv11-limit-line" d="M151 413H501 M162 405L151 413L162 421 M490 405L501 413L490 421" />
+    <path class="rbniv11-inspiration-span" d="M151 401V413 M151 407H393 M393 401V413" />
+    <path class="rbniv11-limit-line rbniv11-limit-span" d="M151 441H501 M151 416V441" />
+    <path class="rbniv11-limit-line" d="M162 433L151 441L162 449 M490 433L501 441L490 449 M501 431V451" />
     <g class="rbniv11-limit-tag">
-      <circle cx="323" cy="413" r="18" />
-      <text class="rbniv11-number" x="323" y="421" text-anchor="middle">④</text>
+      <circle cx="323" cy="441" r="18" />
+      <text class="rbniv11-number" x="323" y="449" text-anchor="middle">④</text>
     </g>
-    <text class="rbniv11-panel-label" x="515" y="421">上限</text>
+    <text class="rbniv11-panel-label" x="515" y="449">上限</text>
   </svg>
 
   <p class="rbniv11-note">上段は圧、下段は流量。模式図。Hamilton Medical 2023 を参考に作図</p>
@@ -5544,7 +5699,7 @@ figure.fig.cx-fig svg{filter:none !important}
   <div class="rbniv11-cards">
     <div class="rbniv11-card rbniv11-trigger-card">
       <p class="rbniv11-card-title"><span class="rbniv11-card-number">①</span>吸気トリガー</p>
-      <p class="rbniv11-card-copy">吸い始めの流量（または圧）の小さな変化を装置が感知し、送気を始める</p>
+      <p class="rbniv11-card-copy" id="rbniv11-trigger-copy">吸い始めの流量（または圧）の小さな変化を装置が感知し、送気を始める</p>
     </div>
     <div class="rbniv11-card rbniv11-rise-card">
       <p class="rbniv11-card-title"><span class="rbniv11-card-number">②</span>立ち上がり時間</p>
@@ -5565,22 +5720,45 @@ figure.fig.cx-fig svg{filter:none !important}
 <p class="figread"><strong>図の読み方</strong> — ③の割合を上げるほど吸気は早く終わります<span class="src ext">Hamilton Medical 2023</span>。非同調（図12・表31）は、このどれかの節目が患者の呼吸とずれた状態です。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbniv12">
+  <div class="rbniv12-key">
+    <span>時間 →</span>
+    <span class="rbniv12-flow-key">
+      <span>↑ 吸気</span>
+      <span class="rbniv12-key-zero">流量が0</span>
+      <span>↓ 呼気</span>
+    </span>
+    <span>圧 <span class="rbniv12-key-setting">設定</span></span>
+  </div>
+
   <section class="rbniv12-group" aria-labelledby="rbniv12-trigger">
     <p class="rbniv12-group-title" id="rbniv12-trigger" role="heading" aria-level="3">吸気の始まりのずれ（トリガー）</p>
+    <div class="rbniv12-timing-key">
+      <span>模式図</span>
+      <span class="rbniv12-key-effort">吸気努力</span>
+      <span class="rbniv12-key-delivery">送気</span>
+    </div>
     <div class="rbniv12-panel">
       <div>
         <p class="rbniv12-title" role="heading" aria-level="4">無効トリガー</p>
         <p class="rbniv12-summary">吸おうとしても送気されない（最も多い）</p>
       </div>
-      <div class="rbniv12-chart" aria-hidden="true">
+      <div class="rbniv12-chart rbniv12-chart-trigger" aria-hidden="true">
         <span>圧</span>
         <span>流量</span>
-        <svg class="rbniv12-waveform" width="240" height="108" viewBox="0 0 240 108" preserveAspectRatio="none">
-          <path class="rbniv12-guide" d="M3 41H237 M3 80H237"/>
+        <svg class="rbniv12-waveform" width="240" height="128" viewBox="0 0 240 128" preserveAspectRatio="none">
+          <path class="rbniv12-guide" d="M3 41H237"/>
+          <path class="rbniv12-zero" d="M3 80H237"/>
+          <path class="rbniv12-comparison" d="M19 11V7H95V11"/>
+          <path class="rbniv12-time" d="M3 124H237 M232 121L237 124L232 127"/>
           <rect class="rbniv12-frame" x="98" y="31" width="35" height="68" rx="3"/>
           <path class="rbniv12-trace" d="M3 41H12 Q16 41 19 45 C22 45 24 18 34 18 H59 Q65 18 66 29 T74 41 H101 C106 41 109 46 115 46 S122 41 130 41 H148 Q152 41 155 45 C158 45 160 18 170 18 H195 Q201 18 202 29 T210 41 H237"/>
           <path class="rbniv12-trace" d="M3 80H13 Q17 80 19 76 C22 64 24 60 29 60 C40 60 48 70 62 73 Q66 74 67 83 C69 94 71 101 76 99 C83 96 91 92 101 90 C107 88 109 82 115 82 C121 82 123 88 130 87 C136 86 142 83 149 81 Q153 80 155 76 C158 64 160 60 165 60 C176 60 184 70 198 73 Q202 74 203 83 C205 94 207 101 212 99 C220 96 228 91 237 88"/>
           <path class="rbniv12-sign" d="M101 41 C106 41 109 46 115 46 S122 41 130 41 M101 90 C107 88 109 82 115 82 C121 82 123 88 130 87"/>
+          <path class="rbniv12-guide" d="M3 106H237 M3 115H237"/>
+          <circle class="rbniv12-effort" cx="19" cy="106" r="2.2"/>
+          <circle class="rbniv12-effort" cx="115" cy="106" r="2.2"/>
+          <circle class="rbniv12-effort" cx="155" cy="106" r="2.2"/>
+          <path class="rbniv12-delivery" d="M23 115H66 M159 115H202"/>
         </svg>
       </div>
       <p class="rbniv12-look"><strong>見る所：</strong>呼気の途中で流量が0に向かって盛り上がり、圧がわずかに下がるのに送気がない</p>
@@ -5591,15 +5769,22 @@ figure.fig.cx-fig svg{filter:none !important}
         <p class="rbniv12-title" role="heading" aria-level="4">オートトリガー</p>
         <p class="rbniv12-summary">吸気努力がないのに送気される</p>
       </div>
-      <div class="rbniv12-chart" aria-hidden="true">
+      <div class="rbniv12-chart rbniv12-chart-trigger" aria-hidden="true">
         <span>圧</span>
         <span>流量</span>
-        <svg class="rbniv12-waveform" width="240" height="108" viewBox="0 0 240 108" preserveAspectRatio="none">
-          <path class="rbniv12-guide" d="M3 41H237 M3 80H237"/>
+        <svg class="rbniv12-waveform" width="240" height="128" viewBox="0 0 240 128" preserveAspectRatio="none">
+          <path class="rbniv12-guide" d="M3 41H237"/>
+          <path class="rbniv12-zero" d="M3 80H237"/>
+          <path class="rbniv12-comparison" d="M19 11V7H95V11"/>
+          <path class="rbniv12-time" d="M3 124H237 M232 121L237 124L232 127"/>
           <rect class="rbniv12-frame" x="95" y="12" width="48" height="83" rx="3"/>
           <path class="rbniv12-trace" d="M3 41H12 Q16 41 19 45 C22 45 24 18 34 18 H59 Q65 18 66 29 T74 41 H104 C108 41 110 18 118 18 H128 Q133 18 134 29 T141 41 H165 Q169 41 172 45 C175 45 177 18 187 18 H212 Q218 18 219 29 T227 41 H237"/>
           <path class="rbniv12-trace" d="M3 80H13 Q17 80 19 76 C22 64 24 60 29 60 C40 60 48 70 62 73 Q66 74 67 83 C69 94 71 101 76 99 C86 94 97 87 104 84 C108 82 109 68 116 68 C121 68 126 72 132 75 Q135 77 136 87 C137 95 141 98 146 96 C155 92 163 86 172 76 C175 64 177 60 182 60 C193 60 201 70 215 73 Q219 74 220 83 C222 94 224 101 229 99 Q233 97 237 95"/>
           <path class="rbniv12-sign" d="M98 41 H104 C108 41 110 18 118 18 H128 Q133 18 134 29 T141 41 M104 84 C108 82 109 68 116 68 C121 68 126 72 132 75 Q135 77 136 87"/>
+          <path class="rbniv12-guide" d="M3 106H237 M3 115H237"/>
+          <circle class="rbniv12-effort" cx="19" cy="106" r="2.2"/>
+          <circle class="rbniv12-effort" cx="172" cy="106" r="2.2"/>
+          <path class="rbniv12-delivery" d="M23 115H66 M106 115H134 M176 115H219"/>
         </svg>
       </div>
       <p class="rbniv12-look"><strong>見る所：</strong>直前の圧のへこみがなく、ピーク流量が低く吸気時間の短い送気が混じる</p>
@@ -5610,15 +5795,22 @@ figure.fig.cx-fig svg{filter:none !important}
         <p class="rbniv12-title" role="heading" aria-level="4">ダブルトリガー</p>
         <p class="rbniv12-summary">呼気をはさまず送気が2回続く</p>
       </div>
-      <div class="rbniv12-chart" aria-hidden="true">
+      <div class="rbniv12-chart rbniv12-chart-trigger" aria-hidden="true">
         <span>圧</span>
         <span>流量</span>
-        <svg class="rbniv12-waveform" width="240" height="108" viewBox="0 0 240 108" preserveAspectRatio="none">
-          <path class="rbniv12-guide" d="M3 41H237 M3 80H237"/>
+        <svg class="rbniv12-waveform" width="240" height="128" viewBox="0 0 240 128" preserveAspectRatio="none">
+          <path class="rbniv12-guide" d="M3 41H237"/>
+          <path class="rbniv12-zero" d="M3 80H237"/>
+          <path class="rbniv12-comparison" d="M19 11V7H95V11"/>
+          <path class="rbniv12-time" d="M3 124H237 M232 121L237 124L232 127"/>
           <rect class="rbniv12-frame" x="102" y="12" width="98" height="78" rx="3"/>
           <path class="rbniv12-trace" d="M3 41H12 Q16 41 19 45 C22 45 24 18 34 18 H59 Q65 18 66 29 T74 41 H100 Q104 41 107 45 C110 45 112 18 122 18 H143 Q148 18 150 30 Q152 41 155 34 C158 27 159 18 168 18 H189 Q195 18 196 29 T204 41 H237"/>
           <path class="rbniv12-trace" d="M3 80H13 Q17 80 19 76 C22 64 24 60 29 60 C40 60 48 70 62 73 Q66 74 67 83 C69 94 71 101 76 99 C86 95 99 87 107 76 C110 64 112 60 117 60 C127 60 135 69 145 73 Q149 74 151 79 Q153 82 155 75 C158 64 159 60 164 60 C175 60 181 70 192 73 Q196 74 197 83 C199 94 201 101 206 99 C217 95 228 88 237 86"/>
           <path class="rbniv12-sign" d="M107 45 C110 45 112 18 122 18 H143 Q148 18 150 30 Q152 41 155 34 C158 27 159 18 168 18 H189 Q195 18 196 29 M107 76 C110 64 112 60 117 60 C127 60 135 69 145 73 Q149 74 151 79 Q153 82 155 75 C158 64 159 60 164 60 C175 60 181 70 192 73 Q196 74 197 83"/>
+          <path class="rbniv12-guide" d="M3 106H237 M3 115H237"/>
+          <circle class="rbniv12-effort" cx="19" cy="106" r="2.2"/>
+          <circle class="rbniv12-effort" cx="107" cy="106" r="2.2"/>
+          <path class="rbniv12-delivery" d="M23 115H66 M111 115H150 M156 115H196"/>
         </svg>
       </div>
       <p class="rbniv12-look"><strong>見る所：</strong>呼気をはさまず送気が2回続く</p>
@@ -5636,7 +5828,10 @@ figure.fig.cx-fig svg{filter:none !important}
         <span>圧</span>
         <span>流量</span>
         <svg class="rbniv12-waveform" width="240" height="108" viewBox="0 0 240 108" preserveAspectRatio="none">
-          <path class="rbniv12-guide" d="M3 41H237 M3 80H237"/>
+          <path class="rbniv12-guide" d="M3 41H237"/>
+          <path class="rbniv12-zero" d="M3 80H237"/>
+          <path class="rbniv12-comparison" d="M19 11V7H95V11"/>
+          <path class="rbniv12-time" d="M3 105H237 M232 102L237 105L232 108"/>
           <path class="rbniv12-reference" d="M3 18H237"/>
           <rect class="rbniv12-frame" x="130" y="3" width="29" height="34" rx="3"/>
           <path class="rbniv12-trace" d="M3 41H12 Q16 41 19 45 C22 45 24 18 34 18 H59 Q65 18 66 29 T74 41 H126 Q130 41 133 45 C136 45 137 15 142 7 C144 6 147 18 155 18 H173 Q179 18 180 29 T188 41 H237"/>
@@ -5656,14 +5851,17 @@ figure.fig.cx-fig svg{filter:none !important}
         <span>圧</span>
         <span>流量</span>
         <svg class="rbniv12-waveform" width="240" height="108" viewBox="0 0 240 108" preserveAspectRatio="none">
-          <path class="rbniv12-guide" d="M3 41H237 M3 80H237"/>
-          <rect class="rbniv12-frame" x="158" y="71" width="41" height="33" rx="3"/>
+          <path class="rbniv12-guide" d="M3 41H237"/>
+          <path class="rbniv12-zero" d="M3 80H237"/>
+          <path class="rbniv12-comparison" d="M19 11V7H95V11"/>
+          <path class="rbniv12-time" d="M3 105H237 M232 102L237 105L232 108"/>
+          <rect class="rbniv12-frame" x="158" y="80" width="41" height="23" rx="3"/>
           <path class="rbniv12-trace" d="M3 41H12 Q16 41 19 45 C22 45 24 18 34 18 H59 Q65 18 66 29 T74 41 H126 Q130 41 133 45 C136 45 138 18 148 18 H155 Q161 18 162 29 T170 41 H237"/>
-          <path class="rbniv12-trace" d="M3 80H13 Q17 80 19 76 C22 64 24 60 29 60 C40 60 48 70 62 73 Q66 74 67 83 C69 94 71 101 76 99 C95 92 113 85 127 81 Q131 80 133 76 C136 64 138 60 143 60 C150 60 155 66 160 68 Q162 70 164 84 C166 97 168 101 171 98 C177 94 178 79 183 78 C188 76 189 90 197 91 C209 91 222 86 237 84"/>
-          <path class="rbniv12-sign" d="M164 84 C166 97 168 101 171 98 C177 94 178 79 183 78 C188 76 189 90 197 91"/>
+          <path class="rbniv12-trace" d="M3 80H13 Q17 80 19 76 C22 64 24 60 29 60 C40 60 48 70 62 73 Q66 74 67 83 C69 94 71 101 76 99 C95 92 113 85 127 81 Q131 80 133 76 C136 64 138 60 143 60 C150 60 155 66 160 68 Q162 70 164 84 C166 97 168 101 171 98 C177 94 178 86 183 85 C188 84 189 90 197 91 C209 91 222 86 237 84"/>
+          <path class="rbniv12-sign" d="M164 84 C166 97 168 101 171 98 C177 94 178 86 183 85 C188 84 189 90 197 91"/>
         </svg>
       </div>
-      <p class="rbniv12-look"><strong>見る所：</strong>呼気の始めの流量に小さなこぶができ、向きが一瞬戻る</p>
+      <p class="rbniv12-look"><strong>見る所：</strong>呼気の始めの流量に小さなこぶ</p>
     </div>
 
     <div class="rbniv12-panel">
@@ -5675,7 +5873,10 @@ figure.fig.cx-fig svg{filter:none !important}
         <span>圧</span>
         <span>流量</span>
         <svg class="rbniv12-waveform" width="240" height="108" viewBox="0 0 240 108" preserveAspectRatio="none">
-          <path class="rbniv12-guide" d="M3 41H237 M3 80H237"/>
+          <path class="rbniv12-guide" d="M3 41H237"/>
+          <path class="rbniv12-zero" d="M3 80H237"/>
+          <path class="rbniv12-comparison" d="M19 11V7H95V11"/>
+          <path class="rbniv12-time" d="M3 105H237 M232 102L237 105L232 108"/>
           <path class="rbniv12-reference" d="M3 18H237"/>
           <rect class="rbniv12-frame" x="171" y="4" width="48" height="82" rx="3"/>
           <path class="rbniv12-trace" d="M3 41H12 Q16 41 19 45 C22 45 24 18 34 18 H59 Q65 18 66 29 T74 41 H118 Q122 41 125 45 C128 45 130 18 140 18 H174 C184 18 188 16 195 14 C202 12 208 7 212 10 C216 13 215 38 222 41 H237"/>

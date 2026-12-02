@@ -2368,242 +2368,374 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 /* rbecmof7 */
 .rbecmof7 {
   --rbecmof7-mixed: color-mix(in srgb, var(--ts-orange) 60%, var(--ts-violet));
-  --rbecmof7-mixed-soft: color-mix(in srgb, var(--ts-orange-s) 60%, var(--ts-violet-s));
-  box-sizing: border-box;
-  min-width: 0;
-  padding: 1.5rem;
-  border: 1px solid var(--ts-line);
-  border-radius: 1rem;
-  background: var(--ts-paper);
+  --rbecmof7-mixed-s: color-mix(in srgb, var(--ts-orange-s) 60%, var(--ts-violet-s));
+  min-inline-size: 0;
   color: var(--ts-ink);
+  background: var(--ts-paper);
   font-size: 1rem;
-  line-height: 1.45;
+  line-height: 1.5;
+}
+
+.rbecmof7 * {
+  box-sizing: border-box;
+}
+
+.rbecmof7 p {
+  margin: 0;
 }
 
 .rbecmof7 .rbecmof7-flow {
   display: grid;
-  justify-items: center;
-  max-width: 47rem;
-  margin-inline: auto;
-  text-align: center;
+  grid-template-columns: minmax(0, 1.06fr) minmax(2rem, .23fr) minmax(0, 1.71fr);
+  align-items: center;
+  padding: .8rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .85rem;
 }
 
 .rbecmof7 .rbecmof7-sources {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  justify-items: center;
-  width: 100%;
+  grid-template-rows: repeat(2, 1fr);
+  gap: .65rem;
 }
 
 .rbecmof7 .rbecmof7-source {
-  box-sizing: border-box;
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 2;
-  gap: .25rem;
-  width: calc(100% - 1rem);
-  max-width: 19rem;
-  padding: .65rem .5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .3rem;
+  min-inline-size: 0;
+  padding: .65rem .75rem;
   border: 1px solid var(--rbecmof7-source-color);
-  border-radius: .65rem;
+  border-inline-start-width: .24rem;
+  border-radius: .55rem;
   background: var(--rbecmof7-source-bg);
 }
 
 .rbecmof7 .rbecmof7-source-ecmo {
   --rbecmof7-source-color: var(--ts-orange);
   --rbecmof7-source-bg: var(--ts-orange-s);
-  grid-column: 1;
 }
 
 .rbecmof7 .rbecmof7-source-bypass {
   --rbecmof7-source-color: var(--ts-violet);
   --rbecmof7-source-bg: var(--ts-violet-s);
-  grid-column: 2;
 }
 
-.rbecmof7 .rbecmof7-source-name {
-  align-self: end;
-  font-size: 1rem;
+.rbecmof7 .rbecmof7-source-title {
   font-weight: 700;
 }
 
 .rbecmof7 .rbecmof7-saturation {
-  font-size: .88rem;
+  max-inline-size: 100%;
+  padding: .13rem .45rem;
+  border-radius: .3rem;
+  background: var(--ts-paper);
+  font-size: .87rem;
+  font-weight: 700;
 }
 
-.rbecmof7 .rbecmof7-saturation span {
-  display: inline-block;
+.rbecmof7 .rbecmof7-recirculation {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: start;
+  gap: .35rem;
+  margin-block-start: .15rem;
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+.rbecmof7 .rbecmof7-return {
+  display: block;
+  inline-size: 2rem;
+  block-size: 1.3rem;
+  fill: none;
+  stroke: var(--ts-sub);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rbecmof7 .rbecmof7-return-line {
+  stroke-dasharray: 3 3;
+}
+
+.rbecmof7 .rbecmof7-desktop-merge {
+  position: relative;
+  align-self: stretch;
 }
 
 .rbecmof7 .rbecmof7-streams {
+  position: absolute;
+  inset: 0;
   display: block;
-  width: 100%;
-  height: 4.45rem;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.rbecmof7 .rbecmof7-streams path {
+  vector-effect: non-scaling-stroke;
 }
 
 .rbecmof7 .rbecmof7-stream-ecmo {
-  fill: var(--ts-orange);
+  stroke: var(--ts-orange);
+  stroke-width: 9;
 }
 
 .rbecmof7 .rbecmof7-stream-bypass {
+  stroke: var(--ts-violet);
+  stroke-width: 6;
+}
+
+.rbecmof7 .rbecmof7-head-ecmo {
+  fill: var(--ts-orange);
+}
+
+.rbecmof7 .rbecmof7-head-bypass {
   fill: var(--ts-violet);
 }
 
 .rbecmof7 .rbecmof7-stream-mixed {
-  fill: var(--rbecmof7-mixed);
+  stroke: var(--rbecmof7-mixed);
+  stroke-width: 5;
 }
 
-.rbecmof7 .rbecmof7-merge,
-.rbecmof7 .rbecmof7-route,
-.rbecmof7 .rbecmof7-result {
-  box-sizing: border-box;
-  max-width: 100%;
-  border: 1px solid var(--rbecmof7-mixed);
-  border-radius: .55rem;
+.rbecmof7 .rbecmof7-head-mixed {
+  stroke: var(--rbecmof7-mixed);
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
-.rbecmof7 .rbecmof7-merge,
+.rbecmof7 .rbecmof7-mobile-branch,
+.rbecmof7 .rbecmof7-mobile-rail,
+.rbecmof7 .rbecmof7-mobile-merge {
+  display: none;
+}
+
 .rbecmof7 .rbecmof7-route {
-  padding: .35rem .85rem;
+  --rbecmof7-step-gap: .85rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) repeat(3, minmax(0, .8fr)) minmax(5.75rem, 1.45fr);
+  gap: var(--rbecmof7-step-gap);
+}
+
+.rbecmof7 .rbecmof7-stop {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-inline-size: 0;
+  padding: .32rem .18rem;
+  border: 1px solid var(--rbecmof7-mixed);
+  border-radius: .45rem;
   background: var(--ts-paper);
-  font-size: .95rem;
+  font-size: .9rem;
   font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
 }
 
-.rbecmof7 .rbecmof7-connector {
-  width: 11.1111%;
-  height: .62rem;
-  background: var(--rbecmof7-mixed);
+.rbecmof7 .rbecmof7-stop + .rbecmof7-stop::before,
+.rbecmof7 .rbecmof7-stop + .rbecmof7-stop::after {
+  position: absolute;
+  content: "";
 }
 
+.rbecmof7 .rbecmof7-stop + .rbecmof7-stop::before {
+  inset-block-start: 50%;
+  inset-inline-end: calc(100% + 2px);
+  inline-size: calc(var(--rbecmof7-step-gap) - 2px);
+  border-block-start: 2px solid var(--rbecmof7-mixed);
+  transform: translateY(-50%);
+}
+
+.rbecmof7 .rbecmof7-stop + .rbecmof7-stop::after {
+  inset-block-start: 50%;
+  inset-inline-end: calc(100% + 2px);
+  inline-size: .34rem;
+  block-size: .34rem;
+  border-block-start: 2px solid var(--rbecmof7-mixed);
+  border-inline-end: 2px solid var(--rbecmof7-mixed);
+  transform: translate(-1px, -50%) rotate(45deg);
+}
+
+.rbecmof7 .rbecmof7-atrium,
 .rbecmof7 .rbecmof7-result {
-  padding: .34rem 1.1rem .42rem;
-  background: var(--rbecmof7-mixed-soft);
-  font-size: 1.48rem;
-  font-weight: 700;
-  white-space: nowrap;
+  background: var(--rbecmof7-mixed-s);
 }
 
 .rbecmof7 .rbecmof7-result strong {
-  font-size: 1.95rem;
-}
-
-.rbecmof7 .rbecmof7-calculation {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 1.35rem;
-  padding: 1rem 0 .85rem;
-  border-top: 1px solid var(--ts-line);
-}
-
-.rbecmof7 .rbecmof7-equation {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: .65rem;
-  justify-self: center;
-  max-width: 100%;
-  font-size: 1.35rem;
-  font-weight: 700;
-}
-
-.rbecmof7 .rbecmof7-equation-lead {
+  font-size: 1.36rem;
   white-space: nowrap;
 }
 
-.rbecmof7 .rbecmof7-fraction {
+.rbecmof7 .rbecmof7-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
+  gap: .65rem;
+  margin-block-start: .65rem;
+}
+
+.rbecmof7 .rbecmof7-calculation,
+.rbecmof7 .rbecmof7-callout {
+  display: grid;
+  align-content: center;
+  gap: .35rem;
+  min-inline-size: 0;
+  padding: .65rem .75rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .55rem;
+}
+
+.rbecmof7 .rbecmof7-calculation {
   text-align: center;
+}
+
+.rbecmof7 .rbecmof7-equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem .65rem;
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.rbecmof7 .rbecmof7-fraction {
+  display: inline-grid;
+  max-inline-size: 100%;
+  line-height: 1.4;
 }
 
 .rbecmof7 .rbecmof7-numerator {
-  padding: 0 .35rem .21rem;
-  border-bottom: 2px solid var(--ts-sub);
+  padding: 0 .35rem .2rem;
+  border-block-end: 2px solid var(--ts-ink);
   color: var(--ts-orange);
 }
 
-.rbecmof7 .rbecmof7-numerator span {
-  display: inline-block;
-}
-
 .rbecmof7 .rbecmof7-denominator {
-  padding-top: .21rem;
-  color: color-mix(in srgb, var(--ts-ink) 80%, var(--ts-sub));
+  padding: .2rem .35rem 0;
+  color: color-mix(in srgb, var(--ts-ink) 72%, var(--ts-sub));
 }
 
-.rbecmof7 .rbecmof7-reminder {
-  max-width: 14rem;
-  padding: .5rem .7rem;
-  border: 1px solid var(--ts-teal);
-  border-radius: .55rem;
+.rbecmof7 .rbecmof7-trend {
+  font-size: .9rem;
+}
+
+.rbecmof7 .rbecmof7-callout {
+  border-color: var(--ts-teal);
   background: var(--ts-teal-s);
-  font-size: .88rem;
+  font-size: .9rem;
+}
+
+.rbecmof7 .rbecmof7-callout-title {
   font-weight: 700;
-  text-align: center;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
 }
 
 .rbecmof7 .rbecmof7-note {
-  margin: 0;
+  margin-block-start: .6rem;
   color: var(--ts-sub);
   font-size: .82rem;
-  text-align: center;
-  word-break: keep-all;
-  overflow-wrap: anywhere;
 }
 
 @media screen and (max-width:600px) {
-  .rbecmof7 {
+  .rbecmof7 .rbecmof7-flow,
+  .rbecmof7 .rbecmof7-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rbecmof7 .rbecmof7-flow {
     padding: .65rem;
   }
 
+  .rbecmof7 .rbecmof7-sources {
+    grid-template-columns: minmax(0, 86fr) minmax(0, 14fr);
+    grid-template-rows: auto auto 2.75rem;
+    gap: 0;
+  }
+
   .rbecmof7 .rbecmof7-source {
-    width: calc(100% - .35rem);
-    padding-inline: .24rem;
+    grid-column: 1;
   }
 
-  .rbecmof7 .rbecmof7-source-name {
-    font-size: .82rem;
+  .rbecmof7 .rbecmof7-source-ecmo {
+    grid-row: 1;
+    margin-block-end: .55rem;
   }
 
-  .rbecmof7 .rbecmof7-saturation {
-    font-size: .82rem;
+  .rbecmof7 .rbecmof7-source-bypass {
+    grid-row: 2;
   }
 
-  .rbecmof7 .rbecmof7-streams {
-    height: 3.35rem;
+  .rbecmof7 .rbecmof7-desktop-merge {
+    display: none;
+  }
+
+  .rbecmof7 .rbecmof7-mobile-branch,
+  .rbecmof7 .rbecmof7-mobile-rail {
+    display: block;
+    grid-column: 2;
+    inline-size: calc(50% + 9px);
+    border-inline-end: 9px solid var(--ts-orange);
+    transform: translateX(-4.5px);
+  }
+
+  .rbecmof7 .rbecmof7-mobile-branch {
+    grid-row: 1;
+    margin-block-start: 2rem;
+    border-block-start: 9px solid var(--ts-orange);
+    border-start-end-radius: .7rem;
+  }
+
+  .rbecmof7 .rbecmof7-mobile-rail {
+    grid-row: 2;
+  }
+
+  .rbecmof7 .rbecmof7-mobile-merge {
+    position: relative;
+    display: block;
+    grid-area: 3 / 1 / 4 / 3;
+  }
+
+  .rbecmof7 .rbecmof7-route {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rbecmof7 .rbecmof7-stop {
+    min-block-size: 2.1rem;
+  }
+
+  .rbecmof7 .rbecmof7-stop + .rbecmof7-stop::before {
+    inset-block-start: auto;
+    inset-block-end: calc(100% + 2px);
+    inset-inline-start: 50%;
+    inset-inline-end: auto;
+    inline-size: 0;
+    block-size: calc(var(--rbecmof7-step-gap) - 2px);
+    border-block-start: 0;
+    border-inline-start: 2px solid var(--rbecmof7-mixed);
+    transform: translateX(-50%);
+  }
+
+  .rbecmof7 .rbecmof7-stop + .rbecmof7-stop::after {
+    inset-block-start: auto;
+    inset-block-end: calc(100% + 2px);
+    inset-inline-start: 50%;
+    inset-inline-end: auto;
+    transform: translate(-50%, 0) rotate(135deg);
   }
 
   .rbecmof7 .rbecmof7-result {
-    font-size: 1.25rem;
-  }
-
-  .rbecmof7 .rbecmof7-result strong {
-    font-size: 1.65rem;
-  }
-
-  .rbecmof7 .rbecmof7-calculation {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: .7rem;
-    margin-top: .9rem;
-    padding-block: .7rem;
+    padding-block: .45rem;
   }
 
   .rbecmof7 .rbecmof7-equation {
-    gap: .4rem;
-    font-size: 1.03rem;
-  }
-
-  .rbecmof7 .rbecmof7-numerator {
-    padding-inline: .12rem;
-  }
-
-  .rbecmof7 .rbecmof7-reminder {
-    justify-self: end;
-    max-width: 100%;
+    display: grid;
+    justify-content: stretch;
   }
 }
 /* rbecmof9 */
@@ -3392,377 +3524,261 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 /* rbecmof19 */
 .rbecmof19 {
-  --rbecmof19-gap: .85rem;
-  --rbecmof19-flow: 1.25rem;
-  --rbecmof19-gutter: 1rem;
+  box-sizing: border-box;
   display: grid;
-  grid-template-columns: 1.35rem repeat(3, minmax(0, 1fr)) minmax(0, 1.17fr);
-  grid-template-rows: 1.25rem repeat(4, auto);
-  column-gap: var(--rbecmof19-gap);
+  width: 100%;
+  min-width: 0;
   color: var(--ts-ink);
-  font-size: .9rem;
-  line-height: 1.55;
-  overflow-wrap: anywhere;
-  text-align: start;
+  font-size: .94rem;
+  line-height: 1.6;
 }
 
-.rbecmof19,
-.rbecmof19 *,
-.rbecmof19 *::before,
-.rbecmof19 *::after {
+.rbecmof19 * {
   box-sizing: border-box;
 }
 
 .rbecmof19 p,
-.rbecmof19 ul {
+.rbecmof19 ol {
   margin: 0;
 }
 
-.rbecmof19 .rbecmof19-rail {
-  grid-column: 1;
-  grid-row: 2 / 5;
-  display: grid;
-  place-items: center;
-  margin-right: calc(-1 * var(--rbecmof19-gap));
-  border-left: .16rem solid var(--ts-teal);
-  border-radius: .35rem 0 0 .35rem;
-  background: var(--ts-teal-s);
-  font-size: .82rem;
-  font-weight: 600;
-  writing-mode: vertical-rl;
+.rbecmof19 .rbecmof19-unit {
   white-space: nowrap;
+}
+
+.rbecmof19 .rbecmof19-flow {
+  padding: .55rem .85rem;
+  border: 1px solid var(--ts-teal);
+  border-radius: .45rem;
+  background: var(--ts-teal-s);
+  font-size: 1.03rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.rbecmof19 .rbecmof19-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin-top: .7rem;
+  padding: 0;
+  list-style: none;
 }
 
 .rbecmof19 .rbecmof19-step {
   position: relative;
-  grid-row: 2;
-  padding: .65rem .72rem .72rem;
+  display: grid;
+  align-content: start;
+  gap: .15rem;
+  min-width: 0;
+  padding: .65rem .8rem;
   border: 1px solid var(--ts-line);
-  border-radius: .4rem;
+  border-radius: .45rem;
   background: var(--ts-paper);
-}
-
-.rbecmof19 .rbecmof19-step-one {
-  grid-column: 2;
-  border-inline-start: 0;
-  border-start-start-radius: 0;
-  border-end-start-radius: 0;
-  background: var(--ts-teal-s);
-}
-
-.rbecmof19 .rbecmof19-step-two {
-  grid-column: 3;
-}
-
-.rbecmof19 .rbecmof19-step-three {
-  grid-column: 4;
-}
-
-.rbecmof19 .rbecmof19-step-one::after,
-.rbecmof19 .rbecmof19-step-two::after,
-.rbecmof19 .rbecmof19-checks::after {
-  position: absolute;
-  width: .38rem;
-  height: .38rem;
-  border-right: 1px solid var(--ts-sub);
-  border-bottom: 1px solid var(--ts-sub);
-  content: "";
-}
-
-.rbecmof19 .rbecmof19-step-one::after,
-.rbecmof19 .rbecmof19-step-two::after {
-  top: 50%;
-  left: calc(100% + var(--rbecmof19-gap) / 2);
-  transform: translate(-65%, -50%) rotate(-45deg);
-}
-
-.rbecmof19 .rbecmof19-step-number {
-  color: var(--ts-sub);
-  font-size: .82rem;
-  font-weight: 600;
 }
 
 .rbecmof19 .rbecmof19-step-title {
-  margin-block: .14rem .26rem;
-  font-size: 1.04rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
-.rbecmof19 .rbecmof19-step-detail {
-  font-size: .87rem;
-}
-
-.rbecmof19 .rbecmof19-checks {
-  --rbecmof19-entry: 83.333%;
-  position: relative;
-  grid-column: 2 / 5;
-  grid-row: 3;
-  margin-block-start: var(--rbecmof19-flow);
-  border: 1px solid var(--ts-line);
-  border-radius: .4rem;
-  background: var(--ts-paper);
-}
-
-.rbecmof19 .rbecmof19-checks::before {
+.rbecmof19 .rbecmof19-step:not(:last-child)::before,
+.rbecmof19 .rbecmof19-step:not(:last-child)::after {
   position: absolute;
-  top: calc(-1 * var(--rbecmof19-flow));
-  left: var(--rbecmof19-entry);
-  height: calc(var(--rbecmof19-flow) - .32rem);
-  border-left: 1px solid var(--ts-sub);
   content: "";
 }
 
-.rbecmof19 .rbecmof19-checks::after {
-  top: -.63rem;
-  left: var(--rbecmof19-entry);
-  transform: translateX(-45%) rotate(45deg);
+.rbecmof19 .rbecmof19-step:not(:last-child)::before {
+  top: 50%;
+  left: calc(100% + .35rem);
+  width: .95rem;
+  border-top: 1px solid var(--ts-sub);
 }
 
-.rbecmof19 .rbecmof19-check-title {
-  padding: .5rem .72rem;
-  border-bottom: 1px solid var(--ts-line);
-  background: color-mix(in srgb, var(--ts-sub) 7%, var(--ts-paper));
-  border-radius: .36rem .36rem 0 0;
-  font-size: .94rem;
+.rbecmof19 .rbecmof19-step:not(:last-child)::after {
+  top: 50%;
+  left: calc(100% + .9rem);
+  width: .4rem;
+  height: .4rem;
+  border-top: 1px solid var(--ts-sub);
+  border-right: 1px solid var(--ts-sub);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.rbecmof19 .rbecmof19-stop {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: .35rem .65rem;
+  margin-top: .55rem;
+  padding: .4rem .65rem;
+  border: 1px solid var(--ts-rose);
+  border-inline-start-width: .24rem;
+  border-radius: .35rem;
+  background: var(--ts-rose-s);
+  font-size: .88rem;
+}
+
+.rbecmof19 .rbecmof19-stop-label {
+  justify-self: start;
+  padding: .12rem .4rem;
+  border: 1px solid var(--ts-rose);
+  border-radius: .22rem;
+  background: var(--ts-paper);
+  font-size: .82rem;
   font-weight: 700;
 }
 
-.rbecmof19 .rbecmof19-check-list {
-  padding: 0 .72rem;
+.rbecmof19 .rbecmof19-check {
+  margin-top: 1rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .45rem;
+  background: var(--ts-paper);
+}
+
+.rbecmof19 .rbecmof19-check-title {
+  padding: .55rem .8rem;
+  border-bottom: 1px solid var(--ts-line);
+  background: color-mix(in srgb, var(--ts-line) 24%, var(--ts-paper));
+  border-radius: .4rem .4rem 0 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.rbecmof19 .rbecmof19-checks {
+  padding: 0 .8rem;
   list-style: none;
 }
 
-.rbecmof19 .rbecmof19-check {
+.rbecmof19 .rbecmof19-checks li {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: .42rem;
-  margin: 0;
-  padding: .38rem 0;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .4rem;
+  padding: .4rem 0;
 }
 
-.rbecmof19 .rbecmof19-check + .rbecmof19-check {
+.rbecmof19 .rbecmof19-checks li + li {
   border-top: 1px solid var(--ts-line);
-}
-
-.rbecmof19 .rbecmof19-measure {
-  display: inline-block;
-  max-width: 100%;
 }
 
 .rbecmof19 .rbecmof19-results {
   position: relative;
-  grid-column: 2 / 5;
-  grid-row: 4;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--rbecmof19-gap);
-  padding-top: var(--rbecmof19-flow);
-}
-
-.rbecmof19 .rbecmof19-results::before,
-.rbecmof19 .rbecmof19-results::after {
-  position: absolute;
-  height: calc(var(--rbecmof19-flow) / 2);
-  content: "";
+  gap: 1rem;
+  padding-top: 1rem;
 }
 
 .rbecmof19 .rbecmof19-results::before {
+  position: absolute;
   top: 0;
+  left: 50%;
+  height: .5rem;
+  border-left: 1px solid var(--ts-sub);
+  content: "";
+}
+
+.rbecmof19 .rbecmof19-result {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-width: 0;
+  padding: .5rem .8rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .45rem;
+  text-align: center;
+}
+
+.rbecmof19 .rbecmof19-result::before {
+  position: absolute;
+  box-sizing: border-box;
+  top: calc(-.5rem - 1px);
+  width: calc(50% + .5rem + 1px);
+  height: calc(.5rem + 1px);
+  border-top: 1px solid var(--ts-sub);
+  content: "";
+}
+
+.rbecmof19 .rbecmof19-result-ready {
+  border-color: var(--ts-teal);
+  background: var(--ts-teal-s);
+}
+
+.rbecmof19 .rbecmof19-result-ready::before {
   left: 50%;
   border-left: 1px solid var(--ts-sub);
 }
 
-.rbecmof19 .rbecmof19-results::after {
-  top: calc(var(--rbecmof19-flow) / 2);
-  right: calc((100% - var(--rbecmof19-gap)) / 4);
-  left: calc((100% - var(--rbecmof19-gap)) / 4);
-  border: 1px solid var(--ts-sub);
-  border-bottom: 0;
-  border-radius: .23rem .23rem 0 0;
-}
-
-.rbecmof19 .rbecmof19-result {
-  padding: .48rem .65rem;
-  border: 1px solid var(--ts-line);
-  border-radius: .4rem;
-  text-align: center;
-}
-
-.rbecmof19 .rbecmof19-result-pass {
-  background: var(--ts-teal-s);
-}
-
 .rbecmof19 .rbecmof19-result-retry {
-  background: color-mix(in srgb, var(--ts-sub) 10%, var(--ts-paper));
+  background: color-mix(in srgb, var(--ts-line) 45%, var(--ts-paper));
 }
 
-.rbecmof19 .rbecmof19-result-action {
-  display: block;
-  font-weight: 600;
+.rbecmof19 .rbecmof19-result-retry::before {
+  right: 50%;
+  border-right: 1px solid var(--ts-sub);
 }
 
-.rbecmof19 .rbecmof19-route-two,
-.rbecmof19 .rbecmof19-route-three,
-.rbecmof19 .rbecmof19-route-warning {
-  position: relative;
-  grid-row: 1;
-  color: var(--ts-rose);
-}
-
-.rbecmof19 .rbecmof19-route-two { grid-column: 3; }
-.rbecmof19 .rbecmof19-route-three { grid-column: 4; }
-.rbecmof19 .rbecmof19-route-warning { grid-column: 5; }
-
-.rbecmof19 .rbecmof19-route-two::before,
-.rbecmof19 .rbecmof19-route-three::before,
-.rbecmof19 .rbecmof19-route-warning::before {
-  position: absolute;
-  top: 50%;
-  right: calc(-1 * var(--rbecmof19-gap));
-  left: 0;
-  border-top: 1px dashed currentColor;
-  content: "";
-}
-
-.rbecmof19 .rbecmof19-route-two::before { left: 50%; }
-.rbecmof19 .rbecmof19-route-warning::before { right: 50%; }
-
-.rbecmof19 .rbecmof19-route-two::after,
-.rbecmof19 .rbecmof19-route-three::after,
-.rbecmof19 .rbecmof19-route-warning::after {
-  position: absolute;
-  top: 50%;
-  bottom: 0;
-  left: 50%;
-  border-left: 1px dashed currentColor;
-  content: "";
-}
-
-.rbecmof19 .rbecmof19-warning {
-  grid-column: 5;
-  grid-row: 2;
-  align-content: center;
-  padding: .65rem .72rem;
-  border: 2px solid var(--ts-rose);
-  border-radius: .4rem;
-  background: var(--ts-rose-s);
-  font-size: .9rem;
-}
-
-.rbecmof19 .rbecmof19-warning strong {
-  display: block;
-  margin-block-start: .2rem;
-  font-size: 1rem;
-}
-
-.rbecmof19 .rbecmof19-note {
-  grid-column: 2 / -1;
-  grid-row: 5;
-  margin-block-start: .55rem;
-  color: var(--ts-sub);
-  font-size: .82rem;
-}
-
-@media screen and (max-width:600px) {
-  .rbecmof19 {
-    --rbecmof19-gap: .55rem;
-    grid-template-columns: 1.15rem minmax(0, 1fr) var(--rbecmof19-gutter);
-    grid-template-rows: repeat(7, auto);
+@media screen and (max-width: 600px) {
+  .rbecmof19 .rbecmof19-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
   }
 
-  .rbecmof19 .rbecmof19-rail {
-    grid-row: 1 / 6;
-  }
-
-  .rbecmof19 .rbecmof19-step,
-  .rbecmof19 .rbecmof19-checks,
-  .rbecmof19 .rbecmof19-results,
-  .rbecmof19 .rbecmof19-warning {
-    grid-column: 2;
-  }
-
-  .rbecmof19 .rbecmof19-step-one,
-  .rbecmof19 .rbecmof19-step-two {
-    margin-block-end: var(--rbecmof19-flow);
-  }
-
-  .rbecmof19 .rbecmof19-step-one { grid-row: 1; }
-  .rbecmof19 .rbecmof19-step-two { grid-row: 2; }
-  .rbecmof19 .rbecmof19-step-three { grid-row: 3; }
-
-  .rbecmof19 .rbecmof19-step-one::after,
-  .rbecmof19 .rbecmof19-step-two::after {
-    top: calc(100% + var(--rbecmof19-flow) / 2);
+  .rbecmof19 .rbecmof19-step:not(:last-child)::before {
+    top: calc(100% + .15rem);
     left: 50%;
-    transform: translate(-50%, -65%) rotate(45deg);
+    width: 0;
+    height: .8rem;
+    border-top: 0;
+    border-left: 1px solid var(--ts-sub);
   }
 
-  .rbecmof19 .rbecmof19-checks {
-    --rbecmof19-entry: 50%;
-    grid-row: 4;
+  .rbecmof19 .rbecmof19-step:not(:last-child)::after {
+    top: calc(100% + .55rem);
+    left: 50%;
+    transform: translateX(-50%) rotate(135deg);
   }
 
-  .rbecmof19 .rbecmof19-check-list {
-    padding-inline: .55rem;
+  .rbecmof19 .rbecmof19-stop {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .rbecmof19 .rbecmof19-results {
-    grid-row: 5;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .45rem;
+    padding-top: .5rem;
+    padding-left: 1rem;
+  }
+
+  .rbecmof19 .rbecmof19-results::before {
+    left: .35rem;
   }
 
   .rbecmof19 .rbecmof19-result {
-    padding-inline: .36rem;
+    text-align: left;
   }
 
-  .rbecmof19 .rbecmof19-route-two,
-  .rbecmof19 .rbecmof19-route-three,
-  .rbecmof19 .rbecmof19-route-warning {
-    grid-column: 3;
+  .rbecmof19 .rbecmof19-result::before {
+    top: 50%;
+    right: auto;
+    left: calc(-.65rem - 1px);
+    width: calc(.65rem + 1px);
+    height: 0;
+    border-right: 0;
+    border-left: 0;
   }
 
-  .rbecmof19 .rbecmof19-route-two { grid-row: 2; }
-  .rbecmof19 .rbecmof19-route-three { grid-row: 3; }
-  .rbecmof19 .rbecmof19-route-warning { grid-row: 4 / 6; }
-
-  .rbecmof19 .rbecmof19-route-two::before,
-  .rbecmof19 .rbecmof19-route-three::before {
-    right: 50%;
-    left: calc(-1 * var(--rbecmof19-gap));
-  }
-
-  .rbecmof19 .rbecmof19-route-two::before,
-  .rbecmof19 .rbecmof19-route-two::after {
-    top: calc((100% - var(--rbecmof19-flow)) / 2);
-  }
-
-  .rbecmof19 .rbecmof19-route-warning::before {
-    content: none;
-  }
-
-  .rbecmof19 .rbecmof19-route-three::after,
-  .rbecmof19 .rbecmof19-route-warning::after {
-    top: 0;
-  }
-
-  .rbecmof19 .rbecmof19-warning {
-    position: relative;
-    grid-row: 6;
-    margin-block-start: var(--rbecmof19-flow);
-  }
-
-  .rbecmof19 .rbecmof19-warning::before {
+  .rbecmof19 .rbecmof19-result::after {
     position: absolute;
-    top: calc(-1 * var(--rbecmof19-flow) - 2px);
-    bottom: 50%;
-    left: calc(100% + 2px);
-    width: calc(var(--rbecmof19-gap) + var(--rbecmof19-gutter) / 2 + 1px);
-    border-right: 1px dashed var(--ts-rose);
-    border-bottom: 1px dashed var(--ts-rose);
+    top: -1px;
+    bottom: calc(-.45rem - 1px);
+    left: calc(-.65rem - 1px);
+    border-left: 1px solid var(--ts-sub);
     content: "";
   }
 
-  .rbecmof19 .rbecmof19-note {
-    grid-row: 7;
+  .rbecmof19 .rbecmof19-result:last-child::after {
+    bottom: 50%;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}
@@ -3945,7 +3961,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">VV-ECMO 実戦管理ガイド</h1>
 <p class="sub">VV-ECMO を<strong>導入前から離脱後まで、時間の順に一本で追える資料</strong>です。「この装置は何をしているのか」から始めて、適応・導入・毎日の管理・トラブル対応・離脱・離脱後まで。</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師・臨床工学技士</span><span>最終更新 2026-11-28</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師・臨床工学技士</span><span>最終更新 2026-12-02</span></p>
 
 <div class="tools">
 <button class="btn sec" type="button" id="rs-copy" data-url="https://hiro-oka.github.io/icu-masterclass/vv-ecmo/">🔗 リンクをコピー</button>
@@ -4582,11 +4598,11 @@ figure.fig.cx-fig svg{filter:none !important}
 <h3 id="rs-b10">4-2. SaO₂ は分数で考える</h3>
 
 
-<p>VV-ECMO の SaO₂ は<strong>「分数」</strong>で考えます。ECMOで酸素化された血液と、肺を素通りした低い飽和度の血液が心臓手前で混ざり、その比率がSaO₂になります。そのため100%にはならず、呼吸器を強くして上げるのは筋が違います。</p>
+<p>VV-ECMO の SaO₂ は<strong>「分数」</strong>で考えます。ECMOで酸素化された血液と、回路に入らなかった飽和度の低い血液が右房で混ざり、その割合で SaO₂ が決まります。そのため100%にはなりません。上げたいときは、呼吸器を強くする前に ECMO 血流量と再循環を見直します。</p>
 
 <div class="box good">
 <span class="label">原理</span>
-<p>静脈還流の<strong>一部だけ</strong>が回路に入り100%に酸素化されて右房に戻り、残り（典型的にSaO₂ 60–80%）はそのままRVを通って混ざるため、動脈血飽和度は必ず100%未満・典型的に80–90%になります。<span class="src ext">ELSO2021 p3</span></p>
+<p>静脈還流の<strong>一部だけ</strong>が回路に入り100%に酸素化されて右房に戻り、残り（飽和度は典型的に60–80%）はそのままRVを通って混ざるため、動脈血飽和度は必ず100%未満・典型的に80–90%になります。<span class="src ext">ELSO2021 p3</span></p>
 <p><code>酸素化された血の割合 ≒ (総ECMO流量 − 再循環流量) / 心拍出量</code>——この割合が大きいほど SaO₂ は上がります。ECMO流量が心拍出量の60%未満だとARDSではSaO₂&lt;90%になりやすい所以です。<span class="src ext">ELSO2021 p3</span></p>
 </div>
 
@@ -4595,42 +4611,76 @@ figure.fig.cx-fig svg{filter:none !important}
   <div class="rbecmof7-flow">
     <div class="rbecmof7-sources">
       <div class="rbecmof7-source rbecmof7-source-ecmo">
-        <div class="rbecmof7-source-name">ECMO を通った血</div>
-        <div class="rbecmof7-saturation">飽和度 ほぼ100%</div>
+        <p class="rbecmof7-source-title">ECMO を通った血</p>
+        <p class="rbecmof7-saturation">飽和度 ほぼ100%</p>
+        <div class="rbecmof7-recirculation">
+          <svg class="rbecmof7-return" width="36" height="24" viewBox="0 0 36 24" aria-hidden="true" focusable="false">
+            <path class="rbecmof7-return-line" d="M5 5h20a7 7 0 0 1 0 14H6"/>
+            <path d="m10 15-4 4 4 4"/>
+          </svg>
+          <p>再循環流量（送った血がすぐ脱血管に戻る分）</p>
+        </div>
       </div>
       <div class="rbecmof7-source rbecmof7-source-bypass">
-        <div class="rbecmof7-source-name">回路に入らなかった血</div>
-        <div class="rbecmof7-saturation">飽和度 低い<wbr><span>（典型的に60〜80%）</span></div>
+        <p class="rbecmof7-source-title">回路に入らなかった血</p>
+        <p class="rbecmof7-saturation">飽和度 低い（典型的に60〜80%）</p>
+      </div>
+      <div class="rbecmof7-mobile-branch" aria-hidden="true"></div>
+      <div class="rbecmof7-mobile-rail" aria-hidden="true"></div>
+      <div class="rbecmof7-mobile-merge" aria-hidden="true">
+        <svg class="rbecmof7-streams" width="300" height="48" viewBox="0 0 100 48" preserveAspectRatio="none" focusable="false">
+          <path class="rbecmof7-stream-ecmo" d="M93 0v7c0 21-43 8-43 32"/>
+          <path class="rbecmof7-stream-bypass" d="M43 0v11c0 15 7 15 7 28"/>
+          <path class="rbecmof7-head-ecmo" d="m90.5 3 2.5 10 2.5-10Z"/>
+          <path class="rbecmof7-head-bypass" d="m41 7 2 9 2-9Z"/>
+          <path class="rbecmof7-stream-mixed" d="M50 37v10"/>
+          <path class="rbecmof7-head-mixed" d="m48 40 2 7 2-7"/>
+        </svg>
       </div>
     </div>
 
-    <svg class="rbecmof7-streams" width="360" height="72" viewBox="0 0 360 72" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path class="rbecmof7-stream-ecmo" d="M78 0 H102 C102 28 184 21 184 55 H160 C160 37 78 43 78 0 Z" />
-      <path class="rbecmof7-stream-bypass" d="M262 0 H278 C278 43 200 37 200 55 H184 C184 21 262 28 262 0 Z" />
-      <path class="rbecmof7-stream-mixed" d="M160 54 H200 V72 H160 Z" />
-    </svg>
-
-    <div class="rbecmof7-merge">心臓の手前で混ざる</div>
-    <div class="rbecmof7-connector" aria-hidden="true"></div>
-    <div class="rbecmof7-route">右室 → 肺 → 動脈血</div>
-    <div class="rbecmof7-connector" aria-hidden="true"></div>
-    <div class="rbecmof7-result">SaO₂ <strong>80〜90%</strong></div>
-  </div>
-
-  <div class="rbecmof7-calculation">
-    <div class="rbecmof7-equation">
-      <div class="rbecmof7-equation-lead">酸素化された血の割合 ≒</div>
-      <div class="rbecmof7-fraction">
-        <div class="rbecmof7-numerator"><span>ECMO 血流量</span> <span>− 再循環流量</span></div>
-        <div class="rbecmof7-denominator">心拍出量</div>
-      </div>
+    <div class="rbecmof7-desktop-merge" aria-hidden="true">
+      <svg class="rbecmof7-streams" width="80" height="200" viewBox="0 0 80 200" preserveAspectRatio="none" focusable="false">
+        <path class="rbecmof7-stream-ecmo" d="M0 50h20c23 0 20 50 43 50"/>
+        <path class="rbecmof7-stream-bypass" d="M0 150h20c23 0 20-50 43-50"/>
+        <path class="rbecmof7-head-ecmo" d="m12 42 11 8-11 8Z"/>
+        <path class="rbecmof7-head-bypass" d="m14 144 9 6-9 6Z"/>
+        <path class="rbecmof7-stream-mixed" d="M60 100h17"/>
+        <path class="rbecmof7-head-mixed" d="m69 94 8 6-8 6"/>
+      </svg>
     </div>
-    <div class="rbecmof7-reminder">呼吸器を強くして<wbr>上げるものではない</div>
+
+    <div class="rbecmof7-route">
+      <p class="rbecmof7-stop rbecmof7-atrium">右房で混ざる</p>
+      <p class="rbecmof7-stop">右室</p>
+      <p class="rbecmof7-stop">肺</p>
+      <p class="rbecmof7-stop">動脈血</p>
+      <p class="rbecmof7-stop rbecmof7-result">
+        <span>SaO₂</span> <strong>80〜90%</strong>
+      </p>
+    </div>
   </div>
 
-  <p class="rbecmof7-note">SaO₂＝動脈血酸素飽和度、<wbr>ECMO＝体外式膜型人工肺</p>
+  <div class="rbecmof7-summary">
+    <div class="rbecmof7-calculation">
+      <p class="rbecmof7-equation">
+        <span class="rbecmof7-equation-label">酸素化された血の割合 ≒</span>
+        <span class="rbecmof7-fraction">
+          <span class="rbecmof7-numerator">ECMO 血流量 − 再循環流量</span>
+          <span class="rbecmof7-denominator">心拍出量</span>
+        </span>
+      </p>
+      <p class="rbecmof7-trend">この割合が大きいほど SaO₂ は上がる</p>
+    </div>
+    <div class="rbecmof7-callout">
+      <p class="rbecmof7-callout-title">SaO₂ を上げたいとき</p>
+      <p>まず ECMO 血流量と再循環を見直す</p>
+    </div>
+  </div>
+
+  <p class="rbecmof7-note">SaO₂＝動脈血酸素飽和度、ECMO＝体外式膜型人工肺</p>
 </div>
-<figcaption>図7. SaO₂ は「分数」で決まる。ECMO を通って酸素化された血（量は ECMO 血流量）と、回路に入らず肺を素通りした飽和度の低い血が心臓の手前で混ざった結果が、動脈血の SaO₂ になる。 略語：ECMO＝体外式膜型人工肺、SaO₂＝動脈血酸素飽和度。</figcaption>
+<figcaption>図7. SaO₂ は「分数」で決まる。ECMO を通って酸素化された血（量は ECMO 血流量）と、回路に入らなかった飽和度の低い血が右房で混ざり、右室から肺を通った結果が、動脈血の SaO₂ になる。 略語：ECMO＝体外式膜型人工肺、SaO₂＝動脈血酸素飽和度。</figcaption>
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 分子が<b>ECMO血流量</b>、分母が<b>心拍出量</b>の分数で、ECMO血流量が心拍出量の全部を占めることはないため、SaO₂は100%にならず典型的に80–90%にとどまります。</p>
 
@@ -6636,52 +6686,50 @@ ECMO 中の蘇生：①人を呼ぶ・蘇生薬・ABC・簡易 ECMO 評価（本
 
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbecmof19">
-  <div class="rbecmof19-rail">血流量は最後まで同じ</div>
+  <p class="rbecmof19-flow">血流量は最後まで下げない</p>
 
-  <div class="rbecmof19-step rbecmof19-step-one">
-    <p class="rbecmof19-step-number">Step 1</p>
-    <p class="rbecmof19-step-title">血流量は維持</p>
-    <p class="rbecmof19-step-detail">最後まで下げない</p>
-  </div>
-  <div class="rbecmof19-step rbecmof19-step-two">
-    <p class="rbecmof19-step-number">Step 2</p>
-    <p class="rbecmof19-step-title">FDO₂ を 21% へ</p>
-    <p class="rbecmof19-step-detail">20% ずつ、5分おき → 0.21 で15分みて血ガス</p>
-  </div>
-  <div class="rbecmof19-step rbecmof19-step-three">
-    <p class="rbecmof19-step-number">Step 3</p>
-    <p class="rbecmof19-step-title">sweep gas を off</p>
-    <p class="rbecmof19-step-detail">段階的に下げてから off。4時間みて血ガス</p>
+  <ol class="rbecmof19-steps" role="list">
+    <li class="rbecmof19-step">
+      <p class="rbecmof19-step-title">① FDO₂ を下げる</p>
+      <p>約20%刻みで 0.21 まで</p>
+      <p>0.21 で血ガス</p>
+    </li>
+    <li class="rbecmof19-step">
+      <p class="rbecmof19-step-title">② sweep を下げる</p>
+      <p><span class="rbecmof19-unit">0.5〜1 L/min</span> 刻みで <span class="rbecmof19-unit">1 L/min</span> まで</p>
+    </li>
+    <li class="rbecmof19-step">
+      <p class="rbecmof19-step-title">③ sweep off</p>
+      <p>2〜3時間以上みる</p>
+    </li>
+  </ol>
+
+  <div class="rbecmof19-stop">
+    <p class="rbecmof19-stop-label">中止の目安（どの段でも）</p>
+    <p>各段で <span class="rbecmof19-unit">SpO₂ &gt; 92%</span>（または <span class="rbecmof19-unit">PaO₂ ≥ 70 mmHg</span>）を保てなければ → 中止して sweep を戻す</p>
   </div>
 
-  <div class="rbecmof19-checks">
-    <p class="rbecmof19-check-title">4時間のあいだ、次の3つを満たしているか</p>
-    <ul class="rbecmof19-check-list" role="list">
-      <li class="rbecmof19-check"><span>①</span> <span>酸素化：<span class="rbecmof19-measure">PaO₂ ≥ 70 mmHg</span><wbr><span class="rbecmof19-measure">（SpO₂ &gt; 92%）</span></span></li>
-      <li class="rbecmof19-check"><span>②</span> <span><span class="rbecmof19-measure">pH ≥ 7.3</span>、PaCO₂ が許容範囲</span></li>
-      <li class="rbecmof19-check"><span>③</span> <span>呼吸努力：<span class="rbecmof19-measure">VT ≤ 6 mL/kg PBW、</span><wbr><span class="rbecmof19-measure">呼吸数 ≤ 28/分、</span><wbr><span class="rbecmof19-measure">Pplat ≤ 28</span></span></li>
-    </ul>
+  <div class="rbecmof19-check">
+    <p class="rbecmof19-check-title">sweep off のあいだ、次の3つを満たしているか</p>
+    <ol class="rbecmof19-checks" role="list">
+      <li><span>①</span> <span>酸素化：<span class="rbecmof19-unit">PaO₂ ≥ 70 mmHg</span>（<span class="rbecmof19-unit">SpO₂ &gt; 92%</span>）</span></li>
+      <li><span>②</span> <span><span class="rbecmof19-unit">pH ≥ 7.3</span>、PaCO₂ が許容範囲</span></li>
+      <li><span>③</span> <span>呼吸努力：<span class="rbecmof19-unit">VT ≤ 6 mL/kg PBW</span>、<span class="rbecmof19-unit">呼吸数 ≤ 28/分</span>、<span class="rbecmof19-unit">Pplat ≤ 28</span></span></li>
+    </ol>
   </div>
 
   <div class="rbecmof19-results">
-    <p class="rbecmof19-result rbecmof19-result-pass">
-      <span>すべて満たす</span>
-      <span class="rbecmof19-result-action">→ 抜去の準備へ<wbr><span class="rbecmof19-measure">（§12-3）</span></span>
-    </p>
-    <p class="rbecmof19-result rbecmof19-result-retry">
-      <span>1つでも外れる</span>
-      <span class="rbecmof19-result-action">→ sweep を戻して仕切り直し</span>
-    </p>
+    <div class="rbecmof19-result rbecmof19-result-ready">
+      <p>すべて満たす</p>
+      <p>→ <strong>抜去の準備へ</strong>（§12-3）</p>
+    </div>
+    <div class="rbecmof19-result rbecmof19-result-retry">
+      <p>1つでも外れる</p>
+      <p>→ <strong>sweep を戻して仕切り直し</strong></p>
+    </div>
   </div>
-
-  <div class="rbecmof19-route-two" aria-hidden="true"></div>
-  <div class="rbecmof19-route-three" aria-hidden="true"></div>
-  <div class="rbecmof19-route-warning" aria-hidden="true"></div>
-  <p class="rbecmof19-warning">途中で <span class="rbecmof19-measure">SpO₂ &gt; 92%</span><span style="white-space:nowrap">（<span class="rbecmof19-measure">PaO₂ ≥ 70</span>）を</span>保てなければ、<strong>4時間を待たずに中止</strong></p>
-
-  <p class="rbecmof19-note">時間は一例。中止の目安は①の酸素化と同じ</p>
 </div>
-<figcaption>図19. VV-ECMO 離脱手順の一例。<b>血流量は下げずに保ったまま</b>、人工肺側のガスだけを段階的に切っていく。図中の時間（5分おき・15分・4時間）は一例で、ELSO は FDO₂ を約20%刻みで 0.21 まで、sweep を 0.5〜1 L/min 刻みで 1 L/min まで下げ、sweep off で2〜3時間以上観察するとしている（ELSO2021 Table 7）。途中で中止する目安は、本文と同じく SpO₂ &gt; 92%（または PaO₂ ≥ 70 mmHg）を保てないとき（ELSO2021 Table 7）。 略語：ECMO＝体外式膜型人工肺、ELSO＝体外式生命維持の国際学術団体、FDO₂＝人工肺に流すガスの酸素濃度、PaCO₂＝動脈血二酸化炭素分圧、PaO₂＝動脈血酸素分圧、PBW＝予測体重、Pplat＝プラトー圧、SpO₂＝経皮的酸素飽和度、VT＝一回換気量、VV＝静脈から脱血し静脈へ送血する方式。</figcaption>
+<figcaption>図19. VV-ECMO 離脱手順の一例。<b>血流量は下げずに保ったまま</b>、人工肺側のガスだけを段階的に切っていく。刻みと観察時間は ELSO2021 Table 7 による（FDO₂ は約20%刻みで 0.21 まで、sweep は 0.5〜1 L/min 刻みで 1 L/min まで、sweep off で2〜3時間以上）。途中で中止する目安は、本文と同じく SpO₂ &gt; 92%（または PaO₂ ≥ 70 mmHg）を保てないとき（ELSO2021 Table 7）。 略語：ECMO＝体外式膜型人工肺、ELSO＝体外式生命維持の国際学術団体、FDO₂＝人工肺に流すガスの酸素濃度、PaCO₂＝動脈血二酸化炭素分圧、PaO₂＝動脈血酸素分圧、PBW＝予測体重、Pplat＝プラトー圧、SpO₂＝経皮的酸素飽和度、VT＝一回換気量、VV＝静脈から脱血し静脈へ送血する方式。</figcaption>
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 血流量は最後まで下げません（下げると回路に血栓ができ、失敗して戻すときに血栓のできた回路で再開することになる）<span class="src ext">ELSO2021</span>。途中で SpO₂（percutaneous oxygen saturation：経皮的酸素飽和度） 92%超（または PaO₂ 70 mmHg 以上）を保てなくなったら、中止して sweep を戻します<span class="src ext">ELSO2021 Table 7</span>。</p>
 

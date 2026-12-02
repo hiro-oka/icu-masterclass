@@ -2376,6 +2376,11 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   fill: var(--ts-sub);
 }
 
+.rbpics2 .rbpics2-vertical-detail,
+.rbpics2 .rbpics2-badge-detail {
+  font-size: 17px;
+}
+
 .rbpics2 .rbpics2-axes {
   fill: none;
   stroke: var(--ts-sub);
@@ -2397,12 +2402,6 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   stroke-linejoin: round;
 }
 
-.rbpics2 .rbpics2-points {
-  fill: var(--ts-teal);
-  stroke: var(--ts-paper);
-  stroke-width: 2;
-}
-
 .rbpics2 .rbpics2-dose-label {
   fill: var(--ts-teal);
   font-weight: 700;
@@ -2416,6 +2415,32 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-size: 0.85rem;
   line-height: 1.65;
   overflow-wrap: anywhere;
+}
+
+.rbpics2 .rbpics2-note p {
+  margin: 0;
+}
+
+.rbpics2 .rbpics2-mobile {
+  display: none;
+}
+
+@media screen and (max-width:600px) {
+  .rbpics2 .rbpics2-chart {
+    font-size: 24px;
+  }
+
+  .rbpics2 .rbpics2-desktop {
+    display: none;
+  }
+
+  .rbpics2 .rbpics2-mobile {
+    display: block;
+  }
+
+  .rbpics2 .rbpics2-note .rbpics2-mobile p {
+    margin-block-end: 0.45rem;
+  }
 }
 /* rbpics3 */
 .rbpics3 {
@@ -3285,7 +3310,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">PICSとICU退室後のフォロー</h1>
 <p class="sub">退室後に残る障害は在室中から育つ。上流で減らし、退室のときに測って渡し、退室後は足すより継ぐ — 傘と頻度・何が起きているか・ICUで防ぐ・退室時に測って渡す・2段階の評価・足すより継ぐ・家族・一般化できない集団・落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-11-29</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-02</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3524,35 +3549,57 @@ figure.fig.cx-fig svg{filter:none !important}
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbpics2">
   <svg class="rbpics2-chart" xmlns="http://www.w3.org/2000/svg"
-       width="600" height="432" viewBox="0 0 600 432" role="img"
-       aria-labelledby="rbpics2-vertical rbpics2-horizontal rbpics2-low rbpics2-high rbpics2-in-icu rbpics2-after-icu rbpics2-schematic">
-    <rect class="rbpics2-badge" x="333" y="12" width="251" height="44" rx="6" />
-    <text id="rbpics2-schematic" class="rbpics2-muted" x="458.5" y="42" text-anchor="middle">模式図。数値は説明用</text>
+       width="600" height="468" viewBox="0 0 600 468" role="img"
+       aria-labelledby="rbpics2-description">
+    <title id="rbpics2-description">模式図（線の形は説明用で、実測値ではない）。転帰の改善（せん妄・人工呼吸期間・ICU再入室・院内死亡が減る方向）、小さい・大きい。ABCDEF バンドルの実施割合、低い・高い。在室中のABCDEF：やった分だけ効く。退室後の介入の多く：平坦（§6）（実施割合とは別の比較）</title>
 
-    <path class="rbpics2-axes" d="M64 76 V337 H575 M88 337 V346 M551 337 V346" />
-    <text id="rbpics2-vertical" x="29" y="207" text-anchor="middle" transform="rotate(-90 29 207)">転帰の改善（模式）</text>
-    <text id="rbpics2-low" class="rbpics2-muted" x="88" y="374" text-anchor="middle">低い</text>
-    <text id="rbpics2-high" class="rbpics2-muted" x="551" y="374" text-anchor="middle">高い</text>
-    <text id="rbpics2-horizontal" x="319.5" y="416" text-anchor="middle">バンドルの実施割合</text>
-
-    <path class="rbpics2-flat-line" d="M88 308 H551" />
-    <text id="rbpics2-after-icu" class="rbpics2-muted" x="551" y="287" text-anchor="end">退室後の介入の多く：平坦</text>
-
-    <polyline class="rbpics2-dose-line" points="88,282 204,250 319,214 435,173 551,125" />
-    <g class="rbpics2-points">
-      <circle cx="88" cy="282" r="7" />
-      <circle cx="204" cy="250" r="7" />
-      <circle cx="319" cy="214" r="7" />
-      <circle cx="435" cy="173" r="7" />
-      <circle cx="551" cy="125" r="7" />
+    <g class="rbpics2-desktop">
+      <rect class="rbpics2-badge" x="16" y="12" width="512" height="44" rx="6" />
+      <text class="rbpics2-muted" x="30" y="42">模式図（線の形は説明用で、実測値ではない）</text>
     </g>
-    <text id="rbpics2-in-icu" class="rbpics2-dose-label" x="551" y="101" text-anchor="end">在室中のABCDEF：やった分だけ効く</text>
+    <g class="rbpics2-mobile">
+      <rect class="rbpics2-badge" x="16" y="12" width="102" height="44" rx="6" />
+      <text class="rbpics2-muted" x="67" y="42" text-anchor="middle">模式図</text>
+    </g>
+
+    <path class="rbpics2-axes" d="M144 76 V373 H575 M166 373 V382 M551 373 V382" />
+    <text x="25" y="225" text-anchor="middle" transform="rotate(-90 25 225)">転帰の改善</text>
+    <text class="rbpics2-desktop rbpics2-vertical-detail" text-anchor="middle"
+          transform="translate(48 225) rotate(-90)"><tspan x="0" y="0">（せん妄・人工呼吸期間・ICU再入室・</tspan><tspan x="0" y="21">院内死亡が減る方向）</tspan></text>
+    <text class="rbpics2-muted" x="134" y="84" text-anchor="end">大きい</text>
+    <text class="rbpics2-muted" x="134" y="373" text-anchor="end">小さい</text>
+    <text class="rbpics2-muted" x="166" y="410" text-anchor="middle">低い</text>
+    <text class="rbpics2-muted" x="551" y="410" text-anchor="middle">高い</text>
+    <text x="358.5" y="452" text-anchor="middle">ABCDEF バンドルの実施割合</text>
+
+    <polyline class="rbpics2-dose-line" points="166,282 262,250 358,214 455,173 551,125" />
+    <text class="rbpics2-desktop rbpics2-dose-label" x="551" y="101" text-anchor="end">在室中のABCDEF：やった分だけ効く</text>
+    <text class="rbpics2-mobile rbpics2-dose-label" x="551" y="101" text-anchor="end">在室中のABCDEF</text>
+
+    <path class="rbpics2-flat-line" d="M166 346 H551" />
+    <g class="rbpics2-desktop">
+      <rect class="rbpics2-badge" x="185" y="281" width="366" height="57" rx="6" />
+      <text class="rbpics2-muted" x="368" y="305" text-anchor="middle">退室後の介入の多く：平坦（§6）</text>
+      <text class="rbpics2-muted rbpics2-badge-detail" x="368" y="327" text-anchor="middle">（実施割合とは別の比較）</text>
+    </g>
+    <g class="rbpics2-mobile">
+      <rect class="rbpics2-badge" x="243" y="294" width="308" height="44" rx="6" />
+      <text class="rbpics2-muted" x="397" y="324" text-anchor="middle">退室後の介入の多く：平坦</text>
+    </g>
   </svg>
-  <p class="rbpics2-note">改善した転帰：せん妄、人工呼吸期間、ICU再入室、院内死亡（ICU Liberation協働研究、15,000人超）</p>
+  <div class="rbpics2-note">
+    <div class="rbpics2-mobile">
+      <p>模式図（線の形は説明用で、実測値ではない）</p>
+      <p>転帰の改善（せん妄・人工呼吸期間・ICU再入室・院内死亡が減る方向）</p>
+      <p>在室中のABCDEF：やった分だけ効く</p>
+      <p>退室後の介入の多く：平坦（§6）<br>（実施割合とは別の比較）</p>
+    </div>
+    <p>改善した転帰：せん妄、人工呼吸期間、ICU再入室、院内死亡（ICU Liberation協働研究、15,000人超）</p>
+  </div>
 </div>
 <figcaption>図2. ABCDEFバンドルの用量反応関係（模式図）。 略語：ABCDEF＝痛み・覚醒と自発呼吸・鎮静薬の選択・せん妄・早期離床・家族の6要素のバンドル。</figcaption>
 </figure>
-<p class="figread"><strong>図の読み方</strong> — 横軸はバンドルの実施割合、縦軸は転帰の改善幅です。§6で見る退室後の介入の多くが平坦だったのと対照的に、在室中の対策は実施した割合に応じて転帰がよくなります。カリフォルニア地域7病院6,064例の実装研究でも同じ方向の関連が確かめられています<span class="src vault">Pun CCM2019</span>。数値は説明用です。</p>
+<p class="figread"><strong>図の読み方</strong> — 横軸はバンドルの実施割合、縦軸は転帰の改善幅です。§6で見る退室後の介入の多くが平坦だったのと対照的に、在室中の対策は実施した割合に応じて転帰がよくなります。カリフォルニア地域7病院6,064例の実装研究でも同じ方向の関連が確かめられています<span class="src vault">Pun CCM2019</span>。線の形は説明用で、実測値ではありません。</p>
 <div class="tablewrap">
 <table class="wide">
 <caption>表7｜ABCDEFバンドルの構成要素 — 何を・なぜ</caption>

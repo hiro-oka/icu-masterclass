@@ -2224,7 +2224,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto;
+  grid-template-rows: auto;
   margin-block-start: .35rem;
 }
 
@@ -2249,7 +2249,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbpef1 .rbpef1-leader,
-.rbpef1 .rbpef1-load-arrow {
+.rbpef1 .rbpef1-load-arrow,
+.rbpef1 .rbpef1-cause-arrow {
   fill: none;
   stroke-linecap: round;
 }
@@ -2262,6 +2263,12 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .rbpef1 .rbpef1-load-arrow {
   stroke: var(--ts-orange);
   stroke-width: 4.5;
+  stroke-linejoin: round;
+}
+
+.rbpef1 .rbpef1-cause-arrow {
+  stroke: var(--ts-sub);
+  stroke-width: 2.8;
   stroke-linejoin: round;
 }
 
@@ -2293,19 +2300,27 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbpef1 .rbpef1-dilation {
-  inset-inline-start: 37.5%;
+  inset-inline-start: 35%;
 }
 
 .rbpef1 .rbpef1-filling {
-  inset-inline-start: 74.5%;
+  display: grid;
+  inset-block-start: 55.2%;
+  inset-inline-start: 78.1%;
+  translate: -50% -75%;
+  font-size: .82rem;
+  text-align: center;
 }
 
 .rbpef1 .rbpef1-septum {
-  grid-area: 2 / 1;
-  padding-inline-start: 25.7%;
+  position: absolute;
+  grid-area: 1 / 1;
+  inset-block-start: 13%;
+  inset-inline-start: 62.9%;
+  translate: -50% -50%;
   font-size: .82rem;
   font-weight: 700;
-  text-align: center;
+  white-space: nowrap;
 }
 
 .rbpef1 .rbpef1-transition {
@@ -2512,6 +2527,13 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   background: var(--ts-teal-s);
 }
 
+.rbpef3 .rbpef3-evidence-detail {
+  margin-top: .55rem;
+  padding-top: .55rem;
+  border-top: 1px solid var(--ts-line);
+  font-size: .85rem;
+}
+
 .rbpef3 .rbpef3-link-treatment {
   min-height: 1.35rem;
 }
@@ -2577,12 +2599,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     margin-left: calc(var(--rbpef3-rail) + var(--rbpef3-gap));
   }
 
-  .rbpef3 .rbpef3-link-main,
-  .rbpef3 .rbpef3-link-branch {
-    justify-items: start;
-  }
-
   .rbpef3 .rbpef3-link-main {
+    justify-items: start;
     padding-left: calc(var(--rbpef3-rail) + .3rem);
   }
 
@@ -2593,8 +2611,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
   .rbpef3 .rbpef3-branches {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: .6rem;
-    padding: 0 0 0 calc(var(--rbpef3-rail) + var(--rbpef3-gap));
+    row-gap: .75rem;
+    padding: .75rem 0 0 calc(var(--rbpef3-rail) + var(--rbpef3-gap));
   }
 
   .rbpef3 .rbpef3-branches::before,
@@ -2607,17 +2625,38 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     grid-template-rows: auto;
   }
 
-  .rbpef3 .rbpef3-link-branch,
   .rbpef3 .rbpef3-link-treatment {
     min-height: 1.9rem;
   }
 
-  .rbpef3 .rbpef3-link-branch span {
-    padding-left: .85rem;
+  .rbpef3 .rbpef3-link-branch {
+    min-height: 1.9rem;
+    justify-items: start;
+    padding: .35rem 1rem 0;
+    border: 1px solid var(--ts-line);
+    border-bottom: 0;
+    border-radius: .65rem .65rem 0 0;
   }
 
-  .rbpef3 .rbpef3-link-branch::after {
-    left: .45rem;
+  .rbpef3 .rbpef3-branch-negative .rbpef3-link-branch {
+    background: color-mix(in srgb, var(--ts-line) 45%, var(--ts-paper));
+  }
+
+  .rbpef3 .rbpef3-branch-positive .rbpef3-link-branch {
+    border-color: var(--ts-teal);
+    background: var(--ts-teal-s);
+  }
+
+  .rbpef3 .rbpef3-link-branch span {
+    padding: 0;
+    background: none;
+  }
+
+  .rbpef3 .rbpef3-negative,
+  .rbpef3 .rbpef3-evidence {
+    padding-top: .35rem;
+    border-top: 0;
+    border-radius: 0 0 .65rem .65rem;
   }
 
   .rbpef3 .rbpef3-branch {
@@ -2626,27 +2665,31 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
   .rbpef3 .rbpef3-branch::before {
     position: absolute;
-    top: 0;
+    top: -.75rem;
     left: calc(-1 * var(--rbpef3-gap));
     border-left: 1px solid var(--ts-sub);
     content: "";
   }
 
   .rbpef3 .rbpef3-branch-negative::before {
-    bottom: -.6rem;
+    bottom: 0;
   }
 
   .rbpef3 .rbpef3-branch-positive::before {
-    height: .95rem;
+    bottom: auto;
+    height: 1.7rem;
   }
 
   .rbpef3 .rbpef3-link-branch::before {
-    top: .95rem;
-    left: calc(-1 * var(--rbpef3-gap));
-    width: calc(var(--rbpef3-gap) + .45rem + 1px);
+    inset: calc(.95rem - 1px) 100% auto auto;
+    width: var(--rbpef3-gap);
     border-top: 1px solid var(--ts-sub);
-    border-right: 1px solid var(--ts-sub);
     border-left: 0;
+  }
+
+  .rbpef3 .rbpef3-link-branch::after {
+    inset: calc(.95rem - 1px) 100% auto auto;
+    transform: translate(-2px, -50%) rotate(-45deg);
   }
 }
 /* rbpef4 */
@@ -3079,10 +3122,46 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   background: var(--ts-rose-s);
 }
 
+.rbpef7 .rbpef7-severity-track {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) .65rem;
+  gap: .14rem;
+  width: 88%;
+}
+
 .rbpef7 .rbpef7-band {
-  width: 65%;
   background: linear-gradient(to bottom, var(--ts-sub), var(--ts-rose));
   clip-path: polygon(43% 0, 57% 0, 100% 100%, 0 100%);
+}
+
+.rbpef7 .rbpef7-severity-arrow {
+  position: relative;
+  justify-self: center;
+  width: 2px;
+  margin-block: .22rem;
+  background: var(--ts-sub);
+  color: var(--ts-sub);
+}
+
+.rbpef7 .rbpef7-severity-arrow::before,
+.rbpef7 .rbpef7-severity-arrow::after {
+  position: absolute;
+  left: 50%;
+  width: .32rem;
+  height: .32rem;
+  border-top: 2px solid currentColor;
+  border-left: 2px solid currentColor;
+  content: "";
+}
+
+.rbpef7 .rbpef7-severity-arrow::before {
+  top: 0;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.rbpef7 .rbpef7-severity-arrow::after {
+  bottom: 0;
+  transform: translateX(-50%) rotate(225deg);
 }
 
 .rbpef7 .rbpef7-groups {
@@ -3120,6 +3199,37 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   border-inline-start: .22rem solid var(--rbpef7-accent);
   font-size: 1rem;
   font-weight: 700;
+}
+
+.rbpef7 .rbpef7-heading-with-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .05rem .85rem;
+}
+
+.rbpef7 .rbpef7-heading-detail {
+  font-size: .88rem;
+}
+
+.rbpef7 .rbpef7-categories-c {
+  display: grid;
+  gap: .35rem;
+}
+
+.rbpef7 .rbpef7-c-heading {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  margin: .12rem 0 0;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.rbpef7 .rbpef7-c-heading::after {
+  flex: 1;
+  border-top: 1px solid color-mix(in srgb, var(--rbpef7-accent) 40%, var(--ts-line));
+  content: "";
 }
 
 .rbpef7 .rbpef7-row {
@@ -3187,6 +3297,18 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   color: var(--ts-red);
 }
 
+.rbpef7 .rbpef7-term,
+.rbpef7 .rbpef7-grade {
+  white-space: nowrap;
+}
+
+.rbpef7 .rbpef7-grade {
+  padding-inline: .22em;
+  border-radius: .22rem;
+  background: var(--rbpef7-tint);
+  font-weight: 700;
+}
+
 .rbpef7 .rbpef7-note {
   margin: .55rem 0 0;
   color: var(--ts-sub);
@@ -3195,7 +3317,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 @media screen and (max-width:600px) {
   .rbpef7 {
-    --rbpef7-columns: minmax(0, 34%) .57rem minmax(0, 1fr);
+    --rbpef7-columns: minmax(0, 1fr);
     font-size: .85rem;
   }
 
@@ -3218,18 +3340,30 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   }
 
   .rbpef7 .rbpef7-row {
-    gap: .15rem;
+    gap: 0;
+    border: 1px solid var(--ts-line);
+    border-radius: .38rem;
+    background: var(--ts-paper);
   }
 
   .rbpef7 .rbpef7-category,
   .rbpef7 .rbpef7-action {
-    padding: .3rem;
+    padding: .3rem .45rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .rbpef7 .rbpef7-action {
+    border-top: 1px solid var(--ts-line);
+  }
+
+  .rbpef7 .rbpef7-arrow {
+    display: none;
   }
 
   .rbpef7 .rbpef7-code {
-    display: table;
     min-width: 1.65rem;
-    margin-block-end: .15rem;
   }
 }
 /* rbpef8 */
@@ -3318,6 +3452,14 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   overflow-wrap: anywhere;
 }
 
+.rbpef8 .rbpef8-detail strong {
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-color: var(--rbpef8-accent);
+  text-decoration-thickness: .12em;
+  text-underline-offset: .18em;
+}
+
 .rbpef8 .rbpef8-arrow {
   position: relative;
   place-self: center stretch;
@@ -3325,7 +3467,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   background: var(--rbpef8-accent);
 }
 
-.rbpef8 .rbpef8-arrow-drug {
+.rbpef8 .rbpef8-arrow.rbpef8-arrow-drug {
   grid-area: down;
   justify-self: center;
   inline-size: 1.15rem;
@@ -3333,14 +3475,18 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   clip-path: polygon(25% 0, 75% 0, 75% 58%, 100% 58%, 50% 100%, 0 58%, 25% 58%);
 }
 
-.rbpef8 .rbpef8-arrow-apnea {
+.rbpef8 .rbpef8-arrow.rbpef8-arrow-apnea {
   grid-area: right;
   clip-path: polygon(0 25%, 68% 25%, 68% 0, 100% 50%, 68% 100%, 68% 75%, 0 75%);
 }
 
-.rbpef8 .rbpef8-arrow-pressure {
+.rbpef8 .rbpef8-arrow.rbpef8-arrow-pressure {
   grid-area: left;
   clip-path: polygon(100% 25%, 32% 25%, 32% 0, 0 50%, 32% 100%, 32% 75%, 100% 75%);
+}
+
+.rbpef8 .rbpef8-mobile-arrows {
+  display: none;
 }
 
 .rbpef8 .rbpef8-heart {
@@ -3348,7 +3494,6 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: .35rem;
   min-inline-size: 0;
   padding: .7rem .45rem;
   border: 1px solid var(--ts-rose);
@@ -3362,10 +3507,25 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   width: 8.95rem;
   max-width: 100%;
   height: auto;
+  stroke-linejoin: round;
+}
+
+.rbpef8 .rbpef8-ventricle-outline {
+  fill: var(--ts-paper);
+  stroke: var(--ts-sub);
+  stroke-width: 2;
+}
+
+.rbpef8 .rbpef8-ventricle-highlight {
   fill: color-mix(in srgb, var(--ts-rose) 24%, var(--ts-rose-s));
   stroke: var(--ts-rose);
   stroke-width: 3;
-  stroke-linejoin: round;
+}
+
+.rbpef8 .rbpef8-ventricle-leader {
+  fill: none;
+  stroke: var(--ts-rose);
+  stroke-width: 1.5;
 }
 
 .rbpef8 .rbpef8-heart-label {
@@ -3378,6 +3538,11 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbpef8 .rbpef8-outcome {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: .25rem .65rem;
   padding: .62rem .6rem;
   border-block-start: .2rem solid var(--ts-rose);
   border-radius: .35rem;
@@ -3387,6 +3552,19 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   text-align: center;
 }
 
+.rbpef8 .rbpef8-outcome .rbpef8-outcome-scope {
+  padding-inline: .45rem;
+  border: 1px solid var(--ts-rose);
+  border-radius: .3rem;
+  background: var(--ts-paper);
+  font-size: .88rem;
+}
+
+.rbpef8 .rbpef8-outcome span {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
 .rbpef8 .rbpef8-note {
   color: var(--ts-sub);
   font-size: .82rem;
@@ -3394,73 +3572,54 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 @media screen and (max-width:600px) {
   .rbpef8 .rbpef8-diagram {
-    grid-template-columns: minmax(0, 1fr) 3.55rem;
-    /* Each card spans two equal tracks so its connector starts at mid-height. */
-    grid-template-rows: repeat(6, minmax(1.1rem, 1fr)) .45rem auto;
-    grid-template-areas: none;
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    /* The first four tracks match the mobile SVG's three card rows and connector gap. */
+    grid-template-rows: repeat(3, minmax(4.55rem, 1fr)) 1.5rem auto;
+    grid-template-areas: "drug" "apnea" "pressure" "." "heart";
     gap: 0;
   }
 
   .rbpef8 .rbpef8-card {
-    grid-column: 1;
+    z-index: 1;
     justify-items: start;
+    min-block-size: 0;
     margin-block: .18rem;
+    margin-inline: 7.5%;
     padding: .48rem .65rem;
     text-align: start;
   }
 
-  .rbpef8 .rbpef8-card-drug {
-    grid-row: 1 / 3;
-  }
-
-  .rbpef8 .rbpef8-card-apnea {
-    grid-row: 3 / 5;
-  }
-
-  .rbpef8 .rbpef8-card-pressure {
-    grid-row: 5 / 7;
-  }
-
   .rbpef8 .rbpef8-arrow {
-    box-sizing: border-box;
-    grid-column: 2;
-    place-self: stretch start;
-    block-size: auto;
-    background: none;
-    border-block-start: .28rem solid var(--rbpef8-accent);
-    border-inline-end: .28rem solid var(--rbpef8-accent);
-    border-start-end-radius: .55rem;
-    clip-path: none;
+    display: none;
   }
 
-  .rbpef8 .rbpef8-arrow-drug {
-    grid-row: 2 / 8;
-    inline-size: 2.9rem;
-  }
-
-  .rbpef8 .rbpef8-arrow-apnea {
-    grid-row: 4 / 8;
-    inline-size: 1.9rem;
-  }
-
-  .rbpef8 .rbpef8-arrow-pressure {
-    grid-row: 6 / 8;
-    inline-size: .9rem;
-  }
-
-  .rbpef8 .rbpef8-arrow::after {
+  .rbpef8 .rbpef8-mobile-arrows {
     position: absolute;
-    inset-block-end: 0;
-    inset-inline-end: -.59rem;
-    inline-size: .9rem;
-    block-size: .57rem;
-    background: var(--rbpef8-accent);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
-    content: "";
+    inset: 0;
+    display: block;
+    grid-area: 1 / 1 / 5 / 2;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    pointer-events: none;
   }
 
-  .rbpef8 .rbpef8-heart {
-    grid-area: 8 / 1 / 9 / 3;
+  .rbpef8 .rbpef8-mobile-arrows path {
+    fill: none;
+    stroke: var(--rbpef8-accent);
+    stroke-width: .28rem;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .rbpef8 .rbpef8-mobile-arrows polygon {
+    fill: var(--rbpef8-accent);
+  }
+
+  .rbpef8 .rbpef8-outcome {
+    flex-direction: column;
+    align-items: center;
   }
 }
 /* rbpef9 */
@@ -3531,7 +3690,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbpef9 .rbpef9-silhouette,
 .rbpef9 .rbpef9-organ,
-.rbpef9 .rbpef9-rose-leader,
+.rbpef9 .rbpef9-pulmonary-branches,
 .rbpef9 .rbpef9-vessel,
 .rbpef9 .rbpef9-catheter,
 .rbpef9 .rbpef9-lumen,
@@ -3559,16 +3718,14 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   fill: var(--ts-orange);
 }
 
-.rbpef9 .rbpef9-bleed {
-  fill: var(--ts-rose);
-  stroke: var(--ts-paper);
-  stroke-width: 1.4;
+.rbpef9 .rbpef9-pulmonary-branches {
+  fill: none;
+  stroke: var(--ts-teal);
+  stroke-width: 1.5;
 }
 
-.rbpef9 .rbpef9-rose-leader {
-  fill: none;
-  stroke: var(--ts-rose);
-  stroke-width: 1.45;
+.rbpef9 .rbpef9-pulmonary-leader {
+  stroke-dasharray: 1.5 2;
 }
 
 .rbpef9 .rbpef9-vessel {
@@ -3642,14 +3799,6 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   line-height: 1.3;
 }
 
-.rbpef9 .rbpef9-bleed-label {
-  top: 14.333%;
-  left: 55.3125%;
-  max-width: 39%;
-  border-color: var(--ts-rose);
-  background: var(--ts-rose-s);
-}
-
 .rbpef9 .rbpef9-clot-label {
   top: 15.238%;
   left: 74.545%;
@@ -3682,12 +3831,22 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   margin: .45rem 0 0;
   color: var(--ts-sub);
   font-size: .82rem;
+  overflow-wrap: anywhere;
 }
 
 @media screen and (max-width:600px) {
   .rbpef9 .rbpef9-panels {
     grid-template-columns: minmax(0, 1fr);
     gap: .65rem;
+  }
+
+  .rbpef9 .rbpef9-note span,
+  .rbpef9 .rbpef9-abbreviations span {
+    display: block;
+  }
+
+  .rbpef9 .rbpef9-abbreviations .rbpef9-abbreviation-separator {
+    display: none;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}
@@ -3831,7 +3990,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">急性肺塞栓症</h1>
 <p class="sub">重症度を左右するのは血栓の量ではなく、右室が後負荷に耐えられるか — 病態、疑い方と診断、重症度（A〜E、D2）、最初の60分とPERT、右室の支え方、抗凝固とIVCフィルタ、再灌流、VA-ECMOと心停止、退院後、特殊な場面と落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-11-28</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-02</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3890,13 +4049,17 @@ figure.fig.cx-fig svg{filter:none !important}
         <svg class="rbpef1-diagram" width="420" height="210" viewBox="0 0 420 210" aria-hidden="true">
           <path class="rbpef1-rv-wall" d="M264 61 C216 30 131 27 86 58 C41 89 42 150 88 179 C135 209 216 204 264 164 L283 111 Z"/>
           <path class="rbpef1-lv-wall" d="M264 61 C313 46 357 66 365 103 C375 148 328 182 264 164 Z"/>
-          <path class="rbpef1-leader" d="M264 165 V207"/>
-          <path class="rbpef1-load-arrow" d="M20 53 L99 89 M87 72 L99 89 L78 91"/>
+          <path class="rbpef1-leader" d="M264 41 V57"/>
+          <path class="rbpef1-load-arrow" d="M20 53 L106 99 M94 81 L106 99 L85 100"/>
+          <path class="rbpef1-cause-arrow" d="M207 116 H258 M249 110 L258 116 L249 122 M271 116 H291 M284 110 L291 116 L284 122 M328 174 V205 M321 198 L328 205 L335 198"/>
         </svg>
         <span class="rbpef1-label rbpef1-load">後負荷↑</span>
         <span class="rbpef1-label rbpef1-dilation">右室拡張</span>
         <span class="rbpef1-septum">中隔の平坦化（D-shape）</span>
-        <span class="rbpef1-label rbpef1-filling">充満↓</span>
+        <span class="rbpef1-label rbpef1-filling">
+          <span>LV</span>
+          <span>充満↓</span>
+        </span>
       </div>
     </div>
 
@@ -4055,11 +4218,14 @@ figure.fig.cx-fig svg{filter:none !important}
     </div>
     <div class="rbpef3-branch rbpef3-branch-positive">
       <div class="rbpef3-link rbpef3-link-branch"><span>所見がある</span></div>
-      <p class="rbpef3-node rbpef3-evidence">両側の鼠径部と膝窩の圧迫エコー、右心内の血栓、60/60徴候、McConnell徴候を探す</p>
+      <div class="rbpef3-node rbpef3-evidence">
+        <p>両側の鼠径部と膝窩の圧迫エコー、右心内の血栓、60/60徴候、McConnell徴候を探す</p>
+        <p class="rbpef3-evidence-detail">60/60徴候、McConnell徴候が無くても、近位のDVTか右心内の血栓を探す</p>
+      </div>
       <div class="rbpef3-link rbpef3-link-treatment" aria-hidden="true"></div>
       <div class="rbpef3-node rbpef3-treatment">
         <p class="rbpef3-treatment-title">近位のDVTか右心内の血栓があれば、PEとして治療を始める</p>
-        <p class="rbpef3-treatment-detail">抗凝固を始め、§7-1 の再灌流をPERTと決める。無くても疑いが強ければ治療を始め、運べる状態になったらCTPAで確かめる</p>
+        <p class="rbpef3-treatment-detail">抗凝固を始め、再灌流を始めるかをPERTと決める（§7-1）。近位のDVTも右心内の血栓も無くても、疑いが強ければ治療を始め、運べる状態になったらCTPAで確かめる</p>
       </div>
     </div>
   </div>
@@ -4327,7 +4493,10 @@ figure.fig.cx-fig svg{filter:none !important}
   <div class="rbpef7-layout">
     <div class="rbpef7-severity">
       <span class="rbpef7-light">軽い</span>
-      <span class="rbpef7-band" aria-hidden="true"></span>
+      <div class="rbpef7-severity-track" aria-hidden="true">
+        <span class="rbpef7-band"></span>
+        <span class="rbpef7-severity-arrow"></span>
+      </div>
       <span class="rbpef7-heavy">重い</span>
     </div>
 
@@ -4342,36 +4511,42 @@ figure.fig.cx-fig svg{filter:none !important}
         <div class="rbpef7-row">
           <div class="rbpef7-category"><strong class="rbpef7-code">B</strong> スコアが低い</div>
           <span class="rbpef7-arrow" aria-hidden="true"></span>
-          <p class="rbpef7-action">薬がすぐ手に入り確実にフォローできれば、DOACで早期退院（2a）</p>
+          <p class="rbpef7-action">薬がすぐ手に入り確実にフォローできれば、DOACで早期退院（<strong class="rbpef7-grade">2a</strong>）</p>
         </div>
-        <div class="rbpef7-row">
-          <div class="rbpef7-category"><strong class="rbpef7-code">C1</strong> 右室・マーカー正常</div>
-          <span class="rbpef7-arrow" aria-hidden="true"></span>
-          <p class="rbpef7-action">入院して抗凝固だけ。乳酸を測ったか確かめる。<strong class="rbpef7-harm">線溶は害</strong></p>
-        </div>
-        <div class="rbpef7-row">
-          <div class="rbpef7-category"><strong class="rbpef7-code">C2</strong> どちらか異常</div>
-          <span class="rbpef7-arrow" aria-hidden="true"></span>
-          <p class="rbpef7-action">抗凝固＋見張り。<strong class="rbpef7-harm">全身線溶は害</strong></p>
-        </div>
-        <div class="rbpef7-row">
-          <div class="rbpef7-category"><strong class="rbpef7-code">C3</strong> 両方異常</div>
-          <span class="rbpef7-arrow" aria-hidden="true"></span>
-          <p class="rbpef7-action">密に見張りPERTへ。MAP&lt;80で治療を上げることを考える</p>
+        <div class="rbpef7-categories-c" role="group" aria-labelledby="rbpef7-c-heading">
+          <p class="rbpef7-c-heading" id="rbpef7-c-heading">右室・マーカー</p>
+          <div class="rbpef7-row">
+            <div class="rbpef7-category"><strong class="rbpef7-code">C1</strong> 右室・マーカー正常</div>
+            <span class="rbpef7-arrow" aria-hidden="true"></span>
+            <p class="rbpef7-action">入院して抗凝固だけ。乳酸を測ったか確かめる。<strong class="rbpef7-harm">線溶は害</strong></p>
+          </div>
+          <div class="rbpef7-row">
+            <div class="rbpef7-category"><strong class="rbpef7-code">C2</strong> どちらか異常</div>
+            <span class="rbpef7-arrow" aria-hidden="true"></span>
+            <p class="rbpef7-action">抗凝固＋見張り。<strong class="rbpef7-harm">全身線溶は害</strong></p>
+          </div>
+          <div class="rbpef7-row">
+            <div class="rbpef7-category"><strong class="rbpef7-code">C3</strong> 両方異常</div>
+            <span class="rbpef7-arrow" aria-hidden="true"></span>
+            <p class="rbpef7-action">密に見張り<strong>PERT</strong>へ。<strong class="rbpef7-term">MAP&lt;80</strong>で治療を上げることを考える</p>
+          </div>
         </div>
       </section>
 
       <section class="rbpef7-group rbpef7-intermediate" aria-labelledby="rbpef7-intermediate-heading">
-        <p class="rbpef7-heading" id="rbpef7-intermediate-heading">心肺不全の手前 — ICU・HCU</p>
+        <div class="rbpef7-heading rbpef7-heading-with-detail">
+          <span id="rbpef7-intermediate-heading">心肺不全の手前 — ICU・HCU</span>
+          <span class="rbpef7-heading-detail">治療を上げることを考える</span>
+        </div>
         <div class="rbpef7-row">
           <div class="rbpef7-category"><strong class="rbpef7-code">D1</strong> 一過性の低血圧</div>
           <span class="rbpef7-arrow" aria-hidden="true"></span>
-          <p class="rbpef7-action">輸液で戻った後に乳酸が下がったかを見る。進んだ治療は2b</p>
+          <p class="rbpef7-action">輸液で戻った後に乳酸が下がったかを見る。<strong>進んだ治療は<span class="rbpef7-grade">2b</span></strong></p>
         </div>
         <div class="rbpef7-row">
           <div class="rbpef7-category"><strong class="rbpef7-code">D2</strong> 正常血圧ショック</div>
           <span class="rbpef7-arrow" aria-hidden="true"></span>
-          <p class="rbpef7-action">昇圧薬±強心薬（COR 1）。進んだ治療は2b</p>
+          <p class="rbpef7-action">昇圧薬±強心薬（<strong class="rbpef7-term">COR 1</strong>）。<strong>進んだ治療は<span class="rbpef7-grade">2b</span></strong></p>
         </div>
       </section>
 
@@ -4380,12 +4555,12 @@ figure.fig.cx-fig svg{filter:none !important}
         <div class="rbpef7-row">
           <div class="rbpef7-category"><strong class="rbpef7-code">E1</strong> 心原性ショック</div>
           <span class="rbpef7-arrow" aria-hidden="true"></span>
-          <p class="rbpef7-action">線溶・CDL・MT・外科のどれも2a。出血リスクと施設の資源で選ぶ</p>
+          <p class="rbpef7-action"><strong>線溶・CDL・MT・外科のどれも<span class="rbpef7-grade">2a</span></strong>。出血リスクと施設の資源で選ぶ</p>
         </div>
         <div class="rbpef7-row">
           <div class="rbpef7-category"><strong class="rbpef7-code">E2</strong> 難治性ショック・心停止</div>
           <span class="rbpef7-arrow" aria-hidden="true"></span>
-          <p class="rbpef7-action">VA-ECMO（2a）を再灌流への橋として</p>
+          <p class="rbpef7-action"><strong class="rbpef7-term">VA-ECMO（<span class="rbpef7-grade">2a</span>）</strong>を再灌流への橋として</p>
         </div>
       </section>
     </div>
@@ -4446,27 +4621,46 @@ figure.fig.cx-fig svg{filter:none !important}
   <div class="rbpef8-diagram">
     <div class="rbpef8-card rbpef8-card-drug">
       <p class="rbpef8-heading">① 導入薬</p>
-      <p class="rbpef8-detail">交感神経の代償を切る</p>
+      <p class="rbpef8-detail">交感神経の<strong>代償を切る</strong></p>
     </div>
     <div class="rbpef8-card rbpef8-card-apnea">
       <p class="rbpef8-heading">② 無呼吸</p>
-      <p class="rbpef8-detail">アシドーシス → <wbr>肺血管抵抗↑</p>
+      <p class="rbpef8-detail">アシドーシス → <wbr><strong>肺血管抵抗↑</strong></p>
     </div>
     <div class="rbpef8-card rbpef8-card-pressure">
       <p class="rbpef8-heading">③ 陽圧換気</p>
-      <p class="rbpef8-detail">前負荷↓・後負荷↑</p>
+      <p class="rbpef8-detail"><strong>前負荷↓</strong>・<strong>後負荷↑</strong></p>
     </div>
     <div class="rbpef8-arrow rbpef8-arrow-drug" aria-hidden="true"></div>
     <div class="rbpef8-arrow rbpef8-arrow-apnea" aria-hidden="true"></div>
     <div class="rbpef8-arrow rbpef8-arrow-pressure" aria-hidden="true"></div>
+    <svg class="rbpef8-mobile-arrows" width="340" height="266" viewBox="0 0 340 266" preserveAspectRatio="none" aria-hidden="true">
+      <g class="rbpef8-arrow-drug">
+        <path d="M314 40h8q8 0 8 8v192q0 8-8 8h-59q-8 0-8 8v4"/>
+        <polygon points="248,256 262,256 255,266"/>
+      </g>
+      <g class="rbpef8-arrow-apnea">
+        <path d="M26 120h-8q-8 0-8 8v112q0 8 8 8h59q8 0 8 8v4"/>
+        <polygon points="78,256 92,256 85,266"/>
+      </g>
+      <g class="rbpef8-arrow-pressure">
+        <path d="M170 235v25"/>
+        <polygon points="163,256 177,256 170,266"/>
+      </g>
+    </svg>
     <div class="rbpef8-heart">
       <svg class="rbpef8-ventricle" width="152" height="88" viewBox="0 0 152 88" aria-hidden="true">
-        <path d="M125 15C102 3 69 4 44 17 15 32 9 59 32 73c23 15 61 12 87-5 10-7 16-15 19-24-12 11-31 18-50 18-22 0-36-9-34-21 2-13 22-25 45-27 9-1 18-1 26 1Z"/>
+        <path class="rbpef8-ventricle-outline" d="M108 14c22 2 34 17 33 35-1 20-18 32-38 31-13 0-22-4-29-10C43 76 18 64 16 45 14 23 39 7 69 6c16-1 30 2 39 8Z"/>
+        <path class="rbpef8-ventricle-highlight" d="M108 14C92 6 76 4 60 7 34 10 14 26 16 45c2 19 27 31 58 25-13-8-18-19-14-30 5-16 26-26 48-26Z"/>
+        <path class="rbpef8-ventricle-leader" d="M48 57v22q0 7 7 7h21v2"/>
       </svg>
       <p class="rbpef8-heart-label">代償の限界にいる右室</p>
     </div>
   </div>
-  <p class="rbpef8-outcome">3つが同時に来る。<wbr>どれも1つで心停止しうる</p>
+  <div class="rbpef8-outcome">
+    <p class="rbpef8-outcome-scope">代償の限界にいる右室</p>
+    <p><span>3つが同時に来る。</span><wbr><span>どれも1つで心停止しうる</span></p>
+  </div>
   <p class="rbpef8-note">PE＝肺塞栓症</p>
 </div>
 <figcaption>図8. PEで挿管すると心停止しうる理由 — 3方向から同時に代償が壊れる。略語：PE＝肺塞栓症</figcaption>
@@ -4668,7 +4862,7 @@ figure.fig.cx-fig svg{filter:none !important}
       <p class="rbpef9-heading">全身線溶</p>
       <div class="rbpef9-body">
         <div class="rbpef9-art rbpef9-systemic-art">
-          <svg width="320" height="300" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+          <svg width="320" height="300" viewBox="-34 0 320 300" aria-hidden="true" focusable="false">
             <path class="rbpef9-silhouette" d="M116 64C104 59 98 47 99 34C100 19 111 11 126 11C141 11 152 19 153 34C154 47 148 59 136 64L136 75L158 81C175 84 184 96 189 112L208 178C212 190 200 196 194 184L173 136L169 126L163 165C161 178 165 190 166 204L158 279C157 292 144 293 141 280L129 216C128 211 124 211 123 216L111 280C108 293 95 292 94 279L86 204C87 190 91 178 89 165L83 126L79 136L58 184C52 196 40 190 44 178L63 112C68 96 77 84 94 81L116 75Z"/>
             <g class="rbpef9-organ">
               <path d="M112 40C107 37 108 30 113 28C115 23 122 22 126 26C130 22 137 23 139 28C144 30 145 37 140 40C139 46 132 49 126 45C120 49 113 46 112 40ZM126 26V45M114 34C118 32 121 35 121 38M138 34C134 32 131 35 131 38"/>
@@ -4692,10 +4886,7 @@ figure.fig.cx-fig svg{filter:none !important}
               <circle cx="99" cy="239" r="2.7"/><circle cx="154" cy="248" r="3"/>
               <circle cx="104" cy="260" r="2.6"/><circle cx="146" cy="271" r="2.6"/>
             </g>
-            <path class="rbpef9-rose-leader" d="M135 36L154 43H177"/>
-            <circle class="rbpef9-bleed" cx="135" cy="36" r="4.8"/>
           </svg>
-          <p class="rbpef9-callout rbpef9-bleed-label">頭蓋内出血</p>
         </div>
       </div>
       <p class="rbpef9-outcome">薬が全身をめぐる</p>
@@ -4708,6 +4899,11 @@ figure.fig.cx-fig svg{filter:none !important}
           <p class="rbpef9-method-title">CDL：少量の rt-PA</p>
           <div class="rbpef9-art">
             <svg width="330" height="105" viewBox="0 0 330 105" aria-hidden="true" focusable="false">
+              <g transform="translate(12 1)">
+                <path class="rbpef9-organ" d="M15 7C13 2 8 3 5 7C2 11 1 17 2 20C3 23 9 22 12 20C14 19 15 17 15 15ZM21 7C23 2 28 3 31 7C34 11 35 17 34 20C33 23 27 22 24 20C22 19 21 17 21 15Z"/>
+                <path class="rbpef9-pulmonary-branches" d="M18 19V13C18 10 12 9 9 12L6 15M18 13C18 10 24 9 27 12L30 15M9 12L7 10M9 12V17M27 12L29 10M27 12V17"/>
+                <path class="rbpef9-pulmonary-branches rbpef9-pulmonary-leader" d="M18 21V29"/>
+              </g>
               <path class="rbpef9-vessel" d="M12 30C63 27 85 40 129 40H183C204 40 215 41 230 35C255 25 283 27 315 23V60C277 63 260 59 243 66C236 70 242 79 250 88L259 100H223L207 82C200 75 192 75 182 75H130C80 75 59 59 12 66Z"/>
               <path class="rbpef9-clot" d="M155 59C151 52 157 47 165 47C173 48 176 43 184 45C191 49 196 45 204 47C212 49 217 54 214 60C211 67 201 68 191 67C182 66 177 71 169 68C162 67 157 64 155 59Z"/>
               <path class="rbpef9-catheter" d="M14 43C63 40 89 56 130 56H190"/>
@@ -4738,11 +4934,10 @@ figure.fig.cx-fig svg{filter:none !important}
           </div>
         </div>
       </div>
-      <p class="rbpef9-outcome">血栓の周囲に限る</p>
     </div>
   </div>
-  <p class="rbpef9-note">期待される機序。全身線溶と比べた RCT はまだない</p>
-  <p class="rbpef9-abbreviations">CDL＝カテーテル的血栓溶解、MT＝機械的血栓回収、rt-PA＝組織型プラスミノーゲン活性化因子、RCT＝ランダム化比較試験</p>
+  <p class="rbpef9-note"><span>期待される機序。</span> <span>全身線溶と比べた RCT はまだない</span></p>
+  <p class="rbpef9-abbreviations"><span>CDL＝カテーテル的血栓溶解</span><span class="rbpef9-abbreviation-separator">、</span><span>MT＝機械的血栓回収</span><span class="rbpef9-abbreviation-separator">、</span><span>rt-PA＝組織型プラスミノーゲン活性化因子</span><span class="rbpef9-abbreviation-separator">、</span><span>RCT＝ランダム化比較試験</span></p>
 </div>
 <figcaption>図9. カテーテル治療に期待される機序 — 薬を全身に回さず、血栓の周囲に限る。</figcaption>
 </figure>

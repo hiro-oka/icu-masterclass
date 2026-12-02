@@ -2262,6 +2262,35 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-size: .88rem;
 }
 
+.rbpadis1 .rbpadis1-priority {
+  display: inline-block;
+  margin-inline-end: .45rem;
+  padding-inline-end: .45rem;
+  border-inline-end: 1px solid var(--ts-line);
+  font-size: .88rem;
+}
+
+.rbpadis1 .rbpadis1-step-top .rbpadis1-priority {
+  color: var(--ts-sub);
+}
+
+.rbpadis1 .rbpadis1-step-middle .rbpadis1-priority {
+  color: var(--ts-teal);
+}
+
+.rbpadis1 .rbpadis1-step-base .rbpadis1-priority {
+  border-color: var(--ts-paper);
+}
+
+.rbpadis1 .rbpadis1-topic {
+  display: inline-block;
+}
+
+.rbpadis1 .rbpadis1-conjunction {
+  margin-inline: .16em;
+  font-weight: 400;
+}
+
 .rbpadis1 .rbpadis1-shortcut {
   position: relative;
   display: grid;
@@ -2326,10 +2355,19 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   content: "";
 }
 
+.rbpadis1 .rbpadis1-opioid-note {
+  grid-column: 2;
+  margin: .55rem 0 0;
+  padding: .45rem .85rem 0;
+  border-block-start: 1px solid var(--ts-line);
+  font-size: .88rem;
+}
+
 @media screen and (max-width:600px) {
   .rbpadis1 {
+    --rbpadis1-row-gap: .55rem;
     grid-template-columns: max-content minmax(0, 1fr) 1.45rem;
-    row-gap: .55rem;
+    row-gap: var(--rbpadis1-row-gap);
   }
 
   .rbpadis1 .rbpadis1-ascent {
@@ -2357,10 +2395,27 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     margin-inline-start: 9%;
   }
 
+  .rbpadis1 .rbpadis1-shortcut-line {
+    border-end-end-radius: 0;
+  }
+
+  .rbpadis1 .rbpadis1-shortcut::after {
+    position: absolute;
+    inset-block: calc(100% - (100% - 4px) / 6) calc(-1 * var(--rbpadis1-row-gap));
+    inset-inline-start: calc(50% - 2px);
+    border-inline-start: 2px dashed var(--ts-rose);
+    content: "";
+  }
+
   .rbpadis1 .rbpadis1-shortcut-cross {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: calc(100% + var(--rbpadis1-row-gap));
+    inset-inline-start: 50%;
     inline-size: 1.35rem;
     block-size: 1.35rem;
     font-size: 1.35rem;
+    transform: translate(-50%, -50%);
   }
 
   .rbpadis1 .rbpadis1-warning {
@@ -2369,6 +2424,12 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
   .rbpadis1 .rbpadis1-warning::before {
     display: none;
+  }
+
+  .rbpadis1 .rbpadis1-opioid-note {
+    grid-column: 2 / -1;
+    margin-block-start: 0;
+    padding-inline: .55rem;
   }
 }
 /* rbpadis2 */
@@ -2437,14 +2498,41 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   stroke-width: 2.5px;
 }
 
+.rbpadis2 .rbpadis2-screening-arrow {
+  fill: none;
+  stroke: var(--ts-teal);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rbpadis2 .rbpadis2-key {
+  stroke-width: 1.5px;
+}
+
+.rbpadis2 .rbpadis2-key-rose {
+  fill: var(--ts-rose-s);
+  stroke: var(--ts-rose);
+}
+
+.rbpadis2 .rbpadis2-key-violet {
+  fill: var(--ts-violet-s);
+  stroke: var(--ts-violet);
+}
+
+.rbpadis2 .rbpadis2-key-teal {
+  fill: var(--ts-teal-s);
+  stroke: var(--ts-teal);
+}
+
 .rbpadis2 .rbpadis2-screening {
   position: absolute;
   right: 0;
-  bottom: calc(56.857% + .35rem);
+  bottom: 56.857%;
   box-sizing: border-box;
   width: 45%;
   margin: 0;
-  padding: .35rem .5rem;
+  padding: .35rem .4rem;
   border-radius: .3rem .3rem 0 0;
   background-color: var(--ts-teal-s);
   color: var(--ts-ink);
@@ -2454,36 +2542,69 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   overflow-wrap: anywhere;
 }
 
+.rbpadis2 .rbpadis2-screening-title,
+.rbpadis2 .rbpadis2-screening-detail {
+  display: block;
+}
+
+.rbpadis2 .rbpadis2-screening-detail {
+  font-weight: 400;
+  word-break: keep-all;
+}
+
 .rbpadis2 .rbpadis2-labels {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-auto-rows: 1fr;
   gap: .55rem;
-  padding-bottom: 3rem;
+  padding-block: 1.6rem 4.6rem;
 }
 
 .rbpadis2 .rbpadis2-label {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: .22rem;
-  padding: .55rem .85rem;
+  padding: .55rem .85rem .55rem 2.5rem;
   border: 1px solid var(--rbpadis2-accent);
   border-radius: .45rem;
   background-color: var(--ts-paper);
   overflow-wrap: anywhere;
 }
 
+.rbpadis2 .rbpadis2-label::before {
+  position: absolute;
+  top: 50%;
+  left: .85rem;
+  width: .95rem;
+  height: .95rem;
+  box-sizing: border-box;
+  transform: translateY(-50%);
+  border: 1.5px solid var(--rbpadis2-accent);
+  border-radius: .18rem;
+  background: var(--rbpadis2-key-fill);
+  content: "";
+}
+
 .rbpadis2 .rbpadis2-label-rose {
   --rbpadis2-accent: var(--ts-rose);
+  --rbpadis2-key-fill: var(--ts-rose-s);
 }
 
 .rbpadis2 .rbpadis2-label-violet {
   --rbpadis2-accent: var(--ts-violet);
+  --rbpadis2-key-fill: linear-gradient(
+    to bottom,
+    var(--ts-violet-s) 0 43%,
+    var(--ts-teal) 43% 57%,
+    var(--ts-violet-s) 57% 100%
+  );
 }
 
 .rbpadis2 .rbpadis2-label-teal {
   --rbpadis2-accent: var(--ts-teal);
+  --rbpadis2-key-fill: var(--ts-teal-s);
   background-color: var(--ts-teal-s);
 }
 
@@ -2515,16 +2636,33 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 @media screen and (max-width: 600px) {
   .rbpadis2 .rbpadis2-layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: .65rem;
+    gap: .4rem;
   }
 
   .rbpadis2 .rbpadis2-iceberg {
     min-height: 0;
-    aspect-ratio: 450 / 350;
+    aspect-ratio: 450 / 320;
+  }
+
+  .rbpadis2 .rbpadis2-shape {
+    transform: scaleX(.84);
+  }
+
+  .rbpadis2 .rbpadis2-screening {
+    width: 52%;
   }
 
   .rbpadis2 .rbpadis2-labels {
-    padding-bottom: 0;
+    gap: .35rem;
+    padding-block: 0;
+  }
+
+  .rbpadis2 .rbpadis2-label {
+    padding-inline: 1.95rem .55rem;
+  }
+
+  .rbpadis2 .rbpadis2-label::before {
+    left: .55rem;
   }
 }
 /* rbpadis3 */
@@ -3191,14 +3329,16 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbpadis7 .rbpadis7-comparison {
+  --rbpadis7-thin: 3.5rem;
+  --rbpadis7-middle: 3.35rem;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
   column-gap: clamp(.65rem, 4%, 2.25rem);
 }
 
 .rbpadis7 .rbpadis7-heading {
   grid-row: 1;
-  margin: 0 0 1.35rem;
+  margin: 0 0 .55rem;
   font-size: 1rem;
   font-weight: 700;
   text-align: center;
@@ -3210,19 +3350,15 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbpadis7 .rbpadis7-level {
-  position: relative;
-  z-index: 1;
+  display: flex;
   grid-area: 2 / 1 / 3 / -1;
-  align-self: start;
-  height: 0;
-  border-top: 1px dashed var(--ts-sub);
-  text-align: center;
+  justify-content: center;
+  border-bottom: 1px dashed var(--ts-sub);
 }
 
 .rbpadis7 .rbpadis7-level-label {
   display: inline-block;
   padding: .08rem .58rem;
-  transform: translateY(-50%);
   border: 1px solid var(--ts-line);
   border-radius: 1rem;
   background-color: var(--ts-paper);
@@ -3232,14 +3368,12 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbpadis7 .rbpadis7-stack {
-  --rbpadis7-thin: 3.5rem;
-  --rbpadis7-middle: 3.35rem;
-  position: relative;
-  grid-row: 2;
+  grid-row: 3;
   display: grid;
   box-sizing: border-box;
   min-height: 13.5rem;
   border: 1px solid var(--ts-line);
+  border-top: 0;
   border-radius: 0 0 .45rem .45rem;
 }
 
@@ -3254,11 +3388,11 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   border-color: var(--ts-teal);
 }
 
-.rbpadis7 .rbpadis7-stack-wide::after {
-  position: absolute;
-  inset: -1px;
+.rbpadis7 .rbpadis7-comparison::after {
+  z-index: 1;
+  grid-area: 3 / 2;
   border: 3px solid var(--ts-teal);
-  border-radius: inherit;
+  border-radius: 0 0 .45rem .45rem;
   pointer-events: none;
   content: "";
 }
@@ -3295,15 +3429,23 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbpadis7 .rbpadis7-detail {
-  max-width: 21rem;
+  display: grid;
+  gap: .2rem;
+  max-width: 25rem;
   margin-top: .3rem;
   font-size: .82rem;
   font-weight: 400;
   line-height: 1.55;
 }
 
+.rbpadis7 .rbpadis7-detail-measures {
+  justify-self: center;
+  padding-top: .2rem;
+  border-top: 1px solid var(--ts-line);
+}
+
 .rbpadis7 .rbpadis7-result {
-  grid-area: 3 / 2;
+  grid-area: 4 / 2;
   margin: .5rem 0 0;
   padding: .47rem .5rem;
   border-radius: .35rem;
@@ -3328,10 +3470,73 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 @media screen and (max-width:600px) {
-  .rbpadis7 .rbpadis7-stack {
-    --rbpadis7-thin: 4.1rem;
-    --rbpadis7-middle: 3.6rem;
-    min-height: 16.7rem;
+  .rbpadis7 .rbpadis7-comparison {
+    --rbpadis7-thin: 3.8rem;
+    --rbpadis7-middle: 3.25rem;
+    grid-template-rows: auto auto
+      minmax(var(--rbpadis7-thin), auto)
+      repeat(2, minmax(var(--rbpadis7-middle), auto))
+      minmax(var(--rbpadis7-thin), auto);
+  }
+
+  .rbpadis7 .rbpadis7-stack-narrow {
+    grid-row: 3 / 7;
+    min-height: 0;
+    border-bottom: 0;
+  }
+
+  .rbpadis7 .rbpadis7-stack-narrow .rbpadis7-base {
+    border-bottom: 1px solid var(--ts-line);
+  }
+
+  .rbpadis7 .rbpadis7-stack-wide,
+  .rbpadis7 .rbpadis7-stack-wide .rbpadis7-base {
+    display: contents;
+  }
+
+  .rbpadis7 .rbpadis7-stack-wide .rbpadis7-opioid {
+    grid-area: 3 / 2;
+  }
+
+  .rbpadis7 .rbpadis7-stack-wide .rbpadis7-nonopioid {
+    grid-area: 4 / 2;
+  }
+
+  .rbpadis7 .rbpadis7-base-label {
+    display: grid;
+    grid-area: 5 / 2 / 7;
+    place-items: center;
+    padding: .48rem .5rem;
+    border-block-start: 1px solid var(--ts-line);
+    border-radius: 0 0 .45rem .45rem;
+    background-color: var(--ts-teal-s);
+    font-size: .9rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .rbpadis7 .rbpadis7-comparison::after {
+    grid-area: 3 / 2 / 7;
+  }
+
+  .rbpadis7 .rbpadis7-detail {
+    grid-area: 7 / 1 / 8 / -1;
+    max-width: none;
+    margin-top: .4rem;
+    padding: .4rem .6rem;
+    border-right: 3px solid var(--ts-teal);
+    border-radius: .35rem 0 .35rem .35rem;
+    background-color: var(--ts-teal-s);
+    text-align: center;
+  }
+
+  .rbpadis7 .rbpadis7-comparison::before {
+    grid-area: 7 / 2;
+    justify-self: end;
+    width: 3px;
+    height: .4rem;
+    background-color: var(--ts-teal);
+    content: "";
   }
 
   .rbpadis7 .rbpadis7-layer {
@@ -3340,6 +3545,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   }
 
   .rbpadis7 .rbpadis7-result {
+    grid-area: 8 / 1 / 9 / -1;
     font-size: .82rem;
   }
 }
@@ -3592,7 +3798,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: end;
-  padding: 1.85rem .4rem 0;
+  padding: 1.65rem .4rem 0;
   border-bottom: 1px solid var(--ts-sub);
 }
 
@@ -3694,7 +3900,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbpadis10 .rbpadis10-band {
-  margin-top: .8rem;
+  margin-top: .45rem;
   padding: .6rem .85rem;
   border-radius: .45rem;
   background: var(--ts-teal);
@@ -3704,7 +3910,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbpadis10 .rbpadis10-cohort {
-  margin-top: .45rem;
+  margin-top: .8rem;
+  padding-inline: .85rem;
 }
 
 @media screen and (max-width:600px) {
@@ -3767,6 +3974,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbpadis11 .rbpadis11-column {
+  position: relative;
   display: grid;
   grid-row: span 7;
   grid-template-rows: subgrid;
@@ -3775,6 +3983,18 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   border: 2px solid var(--ts-line);
   border-radius: .65rem;
   background: color-mix(in srgb, var(--ts-line) 21%, var(--ts-paper));
+}
+
+.rbpadis11 .rbpadis11-column::after {
+  position: absolute;
+  top: -.38rem;
+  left: 50%;
+  width: .38rem;
+  height: .38rem;
+  border-right: 1px solid var(--ts-sub);
+  border-bottom: 1px solid var(--ts-sub);
+  transform: translate(-50%, -50%) rotate(45deg);
+  content: "";
 }
 
 .rbpadis11 .rbpadis11-agitation {
@@ -3809,6 +4029,27 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-size: .96rem;
 }
 
+.rbpadis11 .rbpadis11-finding,
+.rbpadis11 .rbpadis11-course {
+  display: grid;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+
+.rbpadis11 .rbpadis11-finding {
+  grid-row: span 2;
+  border-radius: .4rem;
+  background: color-mix(in srgb, var(--ts-line) 44%, var(--ts-paper));
+}
+
+.rbpadis11 .rbpadis11-finding .rbpadis11-heading {
+  background: none;
+}
+
+.rbpadis11 .rbpadis11-finding .rbpadis11-step {
+  border-radius: 0 0 .4rem .4rem;
+}
+
 .rbpadis11 .rbpadis11-no-effect {
   color: var(--ts-sub);
   font-size: 1.03rem;
@@ -3832,6 +4073,25 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   background: var(--ts-teal);
   color: var(--ts-paper);
   font-weight: 750;
+}
+
+.rbpadis11 .rbpadis11-course {
+  grid-row: span 3;
+  border-radius: .4rem;
+  background: var(--ts-teal-s);
+}
+
+.rbpadis11 .rbpadis11-course .rbpadis11-treatment {
+  border-radius: .4rem .4rem 0 0;
+}
+
+.rbpadis11 .rbpadis11-course .rbpadis11-arrow {
+  border-inline: 1px solid var(--ts-teal);
+}
+
+.rbpadis11 .rbpadis11-stop {
+  border-color: var(--ts-teal);
+  border-radius: 0 0 .4rem .4rem;
 }
 
 .rbpadis11 .rbpadis11-note {
@@ -3863,27 +4123,111 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 @media screen and (max-width: 600px) {
-  .rbpadis11 .rbpadis11-branch {
-    height: .9rem;
+  .rbpadis11 {
+    --rbpadis11-branch-gutter: .85rem;
+    --rbpadis11-stack-gap: .55rem;
+    --rbpadis11-branch-entry: 1.35rem;
+    line-height: 1.45;
   }
 
-  .rbpadis11 .rbpadis11-branch::before {
-    bottom: 0;
+  .rbpadis11 .rbpadis11-question {
+    padding: .42rem .55rem;
+    font-size: 1rem;
+  }
+
+  .rbpadis11 .rbpadis11-branch {
+    height: .75rem;
   }
 
   .rbpadis11 .rbpadis11-branch::after {
-    content: none;
+    inset: 50% 50% 0 calc(var(--rbpadis11-branch-gutter) / 2);
+    border-right: 0;
+    border-top-right-radius: 0;
   }
 
   .rbpadis11 .rbpadis11-columns {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: .85rem;
+    row-gap: var(--rbpadis11-stack-gap);
+    padding-inline-start: var(--rbpadis11-branch-gutter);
+  }
+
+  .rbpadis11 .rbpadis11-delirium::before {
+    position: absolute;
+    top: -2px;
+    bottom: calc(-2px - var(--rbpadis11-stack-gap) - var(--rbpadis11-branch-entry));
+    left: calc(-2px - var(--rbpadis11-branch-gutter) / 2);
+    border-left: 1px solid var(--ts-sub);
+    content: "";
+  }
+
+  .rbpadis11 .rbpadis11-column::after {
+    top: calc(var(--rbpadis11-branch-entry) - 2px);
+    left: -.24rem;
+    width: .31rem;
+    height: .31rem;
+    transform: translateY(-50%) rotate(-45deg);
+  }
+
+  .rbpadis11 .rbpadis11-heading::before {
+    position: absolute;
+    top: calc(var(--rbpadis11-branch-entry) - 2px);
+    left: calc(-2px - var(--rbpadis11-branch-gutter) / 2);
+    width: calc(var(--rbpadis11-branch-gutter) / 2);
+    border-top: 1px solid var(--ts-sub);
+    content: "";
+  }
+
+  .rbpadis11 .rbpadis11-column,
+  .rbpadis11 .rbpadis11-finding,
+  .rbpadis11 .rbpadis11-course {
+    grid-template-columns: minmax(0, 1fr);
+    grid-row: auto;
+    grid-template-rows: auto;
   }
 
   .rbpadis11 .rbpadis11-column {
-    grid-row: auto;
-    grid-template-rows: auto;
-    padding: .7rem;
+    padding: .42rem;
+  }
+
+  .rbpadis11 .rbpadis11-heading {
+    margin-bottom: .32rem;
+    padding: .22rem .35rem;
+    font-size: 1.04rem;
+  }
+
+  .rbpadis11 .rbpadis11-finding .rbpadis11-heading {
+    margin-bottom: 0;
+  }
+
+  .rbpadis11 .rbpadis11-step {
+    padding: .34rem .47rem;
+    font-size: .9rem;
+  }
+
+  .rbpadis11 .rbpadis11-no-effect {
+    font-size: .96rem;
+  }
+
+  .rbpadis11 .rbpadis11-evidence,
+  .rbpadis11 .rbpadis11-note {
+    font-size: .82rem;
+  }
+
+  .rbpadis11 .rbpadis11-note {
+    padding: .28rem .47rem 0;
+  }
+
+  .rbpadis11 .rbpadis11-arrow {
+    height: .83rem;
+  }
+
+  .rbpadis11 .rbpadis11-arrow::before {
+    top: .08rem;
+    bottom: .17rem;
+  }
+
+  .rbpadis11 .rbpadis11-arrow::after {
+    bottom: .16rem;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}
@@ -4014,7 +4358,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">PADIS — 鎮痛・鎮静・せん妄</h1>
 <p class="sub">痛みを先に取り、鎮静は浅く短く、せん妄は予防と原因の是正で — 3つを1つの管理として・測る順番・鎮痛・鎮静の深さと仕組み・せん妄と薬の標的・睡眠・離脱とアルコール離脱・落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-02</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-03</span></p>
 
 
 <div class="start">
@@ -4078,14 +4422,13 @@ figure.fig.cx-fig svg{filter:none !important}
 
   <ol class="rbpadis1-steps" reversed role="list">
     <li class="rbpadis1-step rbpadis1-step-top">
-      <p class="rbpadis1-step-title">最後に鎮静薬</p>
-      <p class="rbpadis1-step-detail">総オピオイド量も代わりの手段で減らす</p>
+      <p class="rbpadis1-step-title"><span class="rbpadis1-priority">最後に</span>鎮静薬</p>
     </li>
     <li class="rbpadis1-step rbpadis1-step-middle">
-      <p class="rbpadis1-step-title">次に環境と対話</p>
+      <p class="rbpadis1-step-title"><span class="rbpadis1-priority">次に</span><span class="rbpadis1-topic">環境</span><span class="rbpadis1-conjunction">と</span><span class="rbpadis1-topic">対話</span></p>
     </li>
     <li class="rbpadis1-step rbpadis1-step-base">
-      <p class="rbpadis1-step-title">まず痛みと不快を取る</p>
+      <p class="rbpadis1-step-title"><span class="rbpadis1-priority">まず</span>痛みと不快を取る</p>
       <p class="rbpadis1-step-detail">体位、チューブの牽引、口渇、便秘、尿閉を確かめる。痛みを測る</p>
     </li>
   </ol>
@@ -4095,6 +4438,7 @@ figure.fig.cx-fig svg{filter:none !important}
     <span class="rbpadis1-shortcut-cross">×</span>
   </div>
   <p class="rbpadis1-warning">下の段を飛ばすと、痛みや不快は消えずに隠れるだけ</p>
+  <p class="rbpadis1-opioid-note">総オピオイド量も代わりの手段で減らす</p>
 </div>
 <figcaption>図1. 不穏を見たときに登る階段。</figcaption>
 </figure>
@@ -4114,15 +4458,21 @@ figure.fig.cx-fig svg{filter:none !important}
     <div class="rbpadis2-iceberg">
       <svg class="rbpadis2-art" width="450" height="350" viewBox="0 0 450 350" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path class="rbpadis2-water" d="M0 151H450V350H0Z" />
-        <path class="rbpadis2-tip" d="M106 132L128 94L150 81L169 43L198 68L211 103L234 132Z" />
-        <path class="rbpadis2-depth" d="M72 176H269L291 193L332 210L367 255L343 288L273 307L221 332L143 323L99 306L54 300L20 268L27 232Z" />
-        <path class="rbpadis2-facet-tip" d="M169 43L198 68L211 103L234 132H193L180 102Z" />
-        <path class="rbpadis2-facet-depth" d="M72 176H156L125 225L134 270L99 306L54 300L20 268L27 232ZM269 176L291 193L332 210L367 255L343 288L273 307L221 332L244 279L286 249L257 210Z" />
-        <path class="rbpadis2-band" d="M106 132H234L247 151L269 176H72L89 151Z" />
-        <path class="rbpadis2-outline" vector-effect="non-scaling-stroke" d="M106 132L128 94L150 81L169 43L198 68L211 103L234 132L247 151L269 176L291 193L332 210L367 255L343 288L273 307L221 332L143 323L99 306L54 300L20 268L27 232L72 176L89 151Z" />
+        <g class="rbpadis2-shape">
+          <path class="rbpadis2-tip" d="M106 132L128 94L150 81L169 43L198 68L211 103L234 132L247 151H89Z" />
+          <path class="rbpadis2-depth" d="M89 151H247L269 176L291 193L332 210L367 255L343 288L273 307L221 332L143 323L99 306L54 300L20 268L27 232L72 176Z" />
+          <path class="rbpadis2-facet-tip" d="M169 43L198 68L211 103L234 132L247 151H201L180 102Z" />
+          <path class="rbpadis2-facet-depth" d="M72 176H156L125 225L134 270L99 306L54 300L20 268L27 232ZM269 176L291 193L332 210L367 255L343 288L273 307L221 332L244 279L286 249L257 210Z" />
+          <path class="rbpadis2-band" d="M102 136.5H237.1L247 151L269 176L291 193H58.3L72 176L89 151Z" />
+          <path class="rbpadis2-outline" vector-effect="non-scaling-stroke" d="M106 132L128 94L150 81L169 43L198 68L211 103L234 132L247 151L269 176L291 193L332 210L367 255L343 288L273 307L221 332L143 323L99 306L54 300L20 268L27 232L72 176L89 151Z" />
+          <rect class="rbpadis2-key rbpadis2-key-rose" vector-effect="non-scaling-stroke" x="167" y="79" width="20" height="20" rx="4" />
+          <rect class="rbpadis2-key rbpadis2-key-violet" vector-effect="non-scaling-stroke" x="167" y="141" width="20" height="20" rx="4" />
+          <rect class="rbpadis2-key rbpadis2-key-teal" vector-effect="non-scaling-stroke" x="167" y="236" width="20" height="20" rx="4" />
+        </g>
         <path class="rbpadis2-waterline" vector-effect="non-scaling-stroke" d="M0 151H450" />
+        <path class="rbpadis2-screening-arrow" vector-effect="non-scaling-stroke" d="M260 151V220M251 211L260 220L269 211" />
       </svg>
-      <p class="rbpadis2-screening">水面＝スクリーニング。下げないと水面の下は見えない</p>
+      <p class="rbpadis2-screening"><span class="rbpadis2-screening-title">水面＝スクリーニング。</span><span class="rbpadis2-screening-detail">下げないと<wbr><strong>水面の下</strong>は見えない</span></p>
     </div>
     <div class="rbpadis2-labels">
       <div class="rbpadis2-label rbpadis2-label-rose">
@@ -4363,8 +4713,11 @@ figure.fig.cx-fig svg{filter:none !important}
       </div>
       <div class="rbpadis7-layer rbpadis7-nonopioid">非オピオイド鎮痛薬</div>
       <div class="rbpadis7-layer rbpadis7-base">
-        <span>非薬物介入</span>
-        <span class="rbpadis7-detail">原因への対処（体位、チューブの牽引、便秘、尿閉、口渇）・冷却・マッサージ・音楽</span>
+        <span class="rbpadis7-base-label">非薬物介入</span>
+        <span class="rbpadis7-detail">
+          <span>原因への対処（体位、チューブの牽引、便秘、尿閉、口渇）</span>
+          <span class="rbpadis7-detail-measures">冷却・マッサージ・音楽</span>
+        </span>
       </div>
     </div>
     <p class="rbpadis7-result">より少ないオピオイドで同じ除痛<wbr><span class="rbpadis7-result-term">（opioid-sparing）</span></p>
@@ -4526,8 +4879,9 @@ figure.fig.cx-fig svg{filter:none !important}
   <div class="rbpadis10-panels">
     <div class="rbpadis10-panel">
       <p class="rbpadis10-heading">実施割合が上がるほど転帰がよい</p>
+      <p class="rbpadis10-note rbpadis10-chart-note" id="rbpadis10-chart-note">模式図。段の高さは数値ではない</p>
       <div class="rbpadis10-chart">
-        <div class="rbpadis10-stairs">
+        <div class="rbpadis10-stairs" role="group" aria-labelledby="rbpadis10-axis" aria-describedby="rbpadis10-chart-note">
           <div class="rbpadis10-step rbpadis10-step-low" aria-hidden="true"></div>
           <div class="rbpadis10-step rbpadis10-step-mid-low" aria-hidden="true"></div>
           <div class="rbpadis10-step rbpadis10-step-mid-high" aria-hidden="true"></div>
@@ -4535,13 +4889,12 @@ figure.fig.cx-fig svg{filter:none !important}
             <span class="rbpadis10-tag">完全実施</span>
           </div>
         </div>
-        <p class="rbpadis10-axis">バンドルの実施割合（低 → 高）</p>
-        <p class="rbpadis10-note rbpadis10-chart-note">模式図。段の高さは数値ではない</p>
+        <p class="rbpadis10-axis" id="rbpadis10-axis">バンドルの実施割合（低 → 高）</p>
       </div>
     </div>
     <div class="rbpadis10-panel">
-      <p class="rbpadis10-heading">完全実施で</p>
-      <div class="rbpadis10-outcomes">
+      <p class="rbpadis10-heading" id="rbpadis10-outcomes-heading">完全実施で</p>
+      <div class="rbpadis10-outcomes" role="group" aria-labelledby="rbpadis10-outcomes-heading" aria-describedby="rbpadis10-cohort">
         <div class="rbpadis10-outcome">
           <span>7日死亡</span>
           <strong class="rbpadis10-value">調整HR 0.32</strong>
@@ -4557,17 +4910,17 @@ figure.fig.cx-fig svg{filter:none !important}
           <strong class="rbpadis10-value">OR 0.37</strong>
           <span class="rbpadis10-direction">↓</span>
         </div>
-        <div class="rbpadis10-outcome rbpadis10-outcome-pain">
-          <span>有意な痛みの報告</span>
+        <div class="rbpadis10-outcome rbpadis10-outcome-pain" role="group" aria-labelledby="rbpadis10-pain-label" aria-describedby="rbpadis10-pain-note">
+          <span id="rbpadis10-pain-label">有意な痛みの報告</span>
           <strong class="rbpadis10-value">増えた</strong>
           <span class="rbpadis10-direction">↑</span>
         </div>
       </div>
-      <p class="rbpadis10-note">鎮静が浅くなり、痛いと言えるようになったと解釈されている</p>
+      <p class="rbpadis10-note" id="rbpadis10-pain-note">鎮静を浅くして、痛いと言えるようになったと解釈されている</p>
     </div>
   </div>
+  <p class="rbpadis10-note rbpadis10-cohort" id="rbpadis10-cohort">68施設15,226例のコホート（観察研究）。すべてp&lt;0.002</p>
   <p class="rbpadis10-band">A（鎮痛）を先に固めてから、B（SATとSBT）・C（鎮痛薬と鎮静薬の選択）を動かす</p>
-  <p class="rbpadis10-note rbpadis10-cohort">68施設15,226例のコホート（観察研究）。すべてp&lt;0.002</p>
 </div>
 <figcaption>図10. ABCDEFバンドルの用量反応。略語：ABCDEFバンドル＝A（鎮痛）、B（SATとSBT）、C（鎮痛薬と鎮静薬の選択）、D（せん妄）、E（早期離床）、F（家族の参加）の6要素、HR＝ハザード比（hazard ratio）、OR＝オッズ比（odds ratio）、SAT＝spontaneous awakening trial（鎮静の中断）、SBT＝spontaneous breathing trial（自発呼吸試験）</figcaption>
 </figure>
@@ -4615,10 +4968,12 @@ figure.fig.cx-fig svg{filter:none !important}
   <div class="rbpadis11-branch" aria-hidden="true"></div>
   <div class="rbpadis11-columns">
     <section class="rbpadis11-column rbpadis11-delirium" aria-labelledby="rbpadis11-delirium-title">
-      <p class="rbpadis11-heading" id="rbpadis11-delirium-title">せん妄そのもの</p>
-      <div class="rbpadis11-step">
-        <p class="rbpadis11-no-effect">ハロペリドールは効かない</p>
-        <p class="rbpadis11-evidence">せん妄・昏睡のない生存日数を変えない（MIND-USA）</p>
+      <div class="rbpadis11-finding">
+        <p class="rbpadis11-heading" id="rbpadis11-delirium-title">せん妄そのもの</p>
+        <div class="rbpadis11-step">
+          <p class="rbpadis11-no-effect">ハロペリドールは効かない</p>
+          <p class="rbpadis11-evidence">せん妄・昏睡のない生存日数を変えない（MIND-USA）</p>
+        </div>
       </div>
       <div class="rbpadis11-arrow" aria-hidden="true"></div>
       <p class="rbpadis11-step">CAM-ICU陽性でも、RASS +1以下で本人が苦しんでいなければ薬を使わない</p>
@@ -4629,9 +4984,11 @@ figure.fig.cx-fig svg{filter:none !important}
       <p class="rbpadis11-heading" id="rbpadis11-agitation-title">危険な興奮</p>
       <p class="rbpadis11-step">RASS +2〜+4で、デバイスの抜去や自他への危害が迫るとき</p>
       <div class="rbpadis11-arrow" aria-hidden="true"></div>
-      <p class="rbpadis11-step rbpadis11-treatment">静注ハロペリドール2.5 mg（70歳以上は1.25 mgも可）で短期コントロール</p>
-      <div class="rbpadis11-arrow" aria-hidden="true"></div>
-      <p class="rbpadis11-step">CAM-ICUかICDSCが続けて陰性になったら止める</p>
+      <div class="rbpadis11-course">
+        <p class="rbpadis11-step rbpadis11-treatment">静注ハロペリドール2.5 mg（70歳以上は1.25 mgも可）で短期コントロール</p>
+        <div class="rbpadis11-arrow" aria-hidden="true"></div>
+        <p class="rbpadis11-step rbpadis11-stop">CAM-ICUかICDSCが続けて陰性になったら止める</p>
+      </div>
       <p class="rbpadis11-note">原因の是正は続ける</p>
     </section>
   </div>

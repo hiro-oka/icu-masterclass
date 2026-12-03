@@ -2354,6 +2354,16 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-weight: 700;
 }
 
+.rbtrans1 .rbtrans1-band-indicators {
+  display: block;
+  color: var(--ts-sub);
+  font-weight: 400;
+}
+
+.rbtrans1 .rbtrans1-band-indicators span {
+  white-space: nowrap;
+}
+
 .rbtrans1 .rbtrans1-scale .rbtrans1-axis-title {
   padding-block: .25rem .12rem;
   font-size: .88rem;
@@ -2482,10 +2492,6 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   margin-block-start: .55rem;
 }
 
-.rbtrans1 .rbtrans1-context span {
-  white-space: nowrap;
-}
-
 .rbtrans1 .rbtrans1-abbreviations {
   margin-block-start: .28rem;
 }
@@ -2541,13 +2547,36 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
   .rbtrans1 .rbtrans1-row {
     grid-column: 1;
-    gap: .12rem;
-    padding-block: .32rem .44rem;
+    padding-block: .28rem .38rem;
   }
 
-  .rbtrans1 .rbtrans1-row .rbtrans1-population,
-  .rbtrans1 .rbtrans1-row .rbtrans1-note {
+  .rbtrans1 .rbtrans1-row .rbtrans1-population {
     padding: 0 .7rem;
+  }
+
+  .rbtrans1 .rbtrans1-row .rbtrans1-track svg {
+    height: 17px;
+  }
+
+  .rbtrans1 .rbtrans1-row .rbtrans1-note {
+    --rbtrans1-note-position: .3;
+    /* Shift the center of the available space to the middle of the mark. */
+    --rbtrans1-note-offset: calc(2 * (var(--rbtrans1-note-position) - .5) * (100% - 2 * var(--rbtrans1-track-inset)));
+    padding-inline-start: calc(.7rem + max(0px, var(--rbtrans1-note-offset)));
+    padding-inline-end: calc(.7rem + max(0px, -1 * var(--rbtrans1-note-offset)));
+    text-align: center;
+  }
+
+  .rbtrans1 .rbtrans1-row .rbtrans1-note-perioperative {
+    --rbtrans1-note-position: .35;
+  }
+
+  .rbtrans1 .rbtrans1-group-higher .rbtrans1-row .rbtrans1-note {
+    --rbtrans1-note-position: .7;
+  }
+
+  .rbtrans1 .rbtrans1-group-higher .rbtrans1-row .rbtrans1-note-brain {
+    --rbtrans1-note-position: .6;
   }
 }
 /* rbtrans4 */
@@ -2645,6 +2674,40 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   stroke-width: 1;
 }
 
+.rbtrans4 .rbtrans4-branches {
+  position: relative;
+  display: grid;
+  grid-column: 2 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: .625rem;
+  padding-block-start: .45rem;
+}
+
+.rbtrans4 .rbtrans4-branches::before {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0 calc(25% - .15625rem);
+  border-block-start: 1px solid var(--ts-rose);
+  content: "";
+}
+
+.rbtrans4 .rbtrans4-branches .rbtrans4-case {
+  position: relative;
+}
+
+.rbtrans4 .rbtrans4-branches .rbtrans4-case::before {
+  position: absolute;
+  inset-block-start: calc(-.45rem - 1px);
+  inset-inline-start: 50%;
+  height: .45rem;
+  border-inline-start: 1px solid var(--ts-rose);
+  content: "";
+}
+
+.rbtrans4 .rbtrans4-branches .rbtrans4-case-caution::before {
+  inset-block-start: calc(-.45rem - 3px);
+}
+
 .rbtrans4 .rbtrans4-case {
   display: grid;
   grid-template-rows: 1fr auto 1fr;
@@ -2671,6 +2734,33 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .rbtrans4 .rbtrans4-situation {
   align-self: end;
   font-size: .9rem;
+}
+
+.rbtrans4 .rbtrans4-transition {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  margin-block-end: .25rem;
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+.rbtrans4 .rbtrans4-from,
+.rbtrans4 .rbtrans4-to {
+  padding-inline: .35rem;
+  border-radius: .25rem;
+}
+
+.rbtrans4 .rbtrans4-from {
+  background: var(--ts-rose-s);
+  color: var(--ts-rose);
+}
+
+.rbtrans4 .rbtrans4-to {
+  background: var(--ts-teal-s);
+  color: var(--ts-teal);
 }
 
 .rbtrans4 .rbtrans4-arrow {
@@ -2713,8 +2803,9 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbtrans4 .rbtrans4-priority {
-  margin-block-start: .18rem;
-  font-weight: 400;
+  grid-column: 2;
+  padding-block-start: .22rem;
+  text-align: center;
 }
 
 .rbtrans4 .rbtrans4-note {
@@ -2726,13 +2817,95 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 @media screen and (max-width:600px) {
+  .rbtrans4 {
+    gap: .5rem;
+    line-height: 1.4;
+  }
+
   .rbtrans4 .rbtrans4-row {
     grid-template-columns: minmax(0, 1fr);
+    gap: .4rem;
+    padding: .45rem;
   }
 
   .rbtrans4 .rbtrans4-type {
     flex-direction: column;
+    gap: 0;
+    padding: 0;
     text-align: center;
+  }
+
+  .rbtrans4 .rbtrans4-vessel {
+    width: 54px;
+    height: 39px;
+  }
+
+  .rbtrans4 .rbtrans4-branches {
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto .35rem auto auto;
+    padding-block-start: 0;
+    padding-inline-start: .45rem;
+  }
+
+  .rbtrans4 .rbtrans4-branches::before {
+    content: none;
+  }
+
+  .rbtrans4 .rbtrans4-branches .rbtrans4-case::before {
+    inset-block-start: 50%;
+    inset-inline-start: calc(-.45rem - 1px);
+    width: .45rem;
+    height: 0;
+    border-block-start: 1px solid var(--ts-rose);
+    border-inline-start: 0;
+  }
+
+  .rbtrans4 .rbtrans4-branches .rbtrans4-case::after {
+    position: absolute;
+    inset-inline-start: calc(-.45rem - 1px);
+    border-inline-start: 1px solid var(--ts-rose);
+    content: "";
+  }
+
+  .rbtrans4 .rbtrans4-case-early::after {
+    inset-block: 50% calc(-.35rem - 1px);
+  }
+
+  .rbtrans4 .rbtrans4-branches .rbtrans4-case-caution {
+    grid-row: 3;
+  }
+
+  .rbtrans4 .rbtrans4-branches .rbtrans4-case-caution::before,
+  .rbtrans4 .rbtrans4-branches .rbtrans4-case-caution::after {
+    inset-inline-start: calc(-.45rem - 3px);
+  }
+
+  .rbtrans4 .rbtrans4-case-caution::after {
+    inset-block: -3px 50%;
+  }
+
+  .rbtrans4 .rbtrans4-priority {
+    grid-column: auto;
+    grid-row: 4;
+  }
+
+  .rbtrans4 .rbtrans4-case {
+    grid-template-rows: auto auto auto;
+    gap: .14rem;
+    padding: .35rem .45rem;
+  }
+
+  .rbtrans4 .rbtrans4-case-caution {
+    padding: calc(.35rem - 2px) calc(.45rem - 2px);
+  }
+
+  .rbtrans4 .rbtrans4-arrow {
+    height: .65rem;
+  }
+
+  .rbtrans4 .rbtrans4-note {
+    padding: .45rem .55rem;
   }
 }
 /* rbtrans5 */
@@ -2927,10 +3100,25 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   line-height: 1.5;
 }
 
-.rbtrans7 .rbtrans7-axis-title {
+.rbtrans7 .rbtrans7-chart-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 .6rem;
   margin: 0 0 .4rem;
+}
+
+.rbtrans7 .rbtrans7-axis-title {
+  margin: 0;
   font-size: .9rem;
   font-weight: 700;
+}
+
+.rbtrans7 .rbtrans7-chart-note {
+  margin: 0;
+  color: var(--ts-sub);
+  font-size: .82rem;
 }
 
 .rbtrans7 .rbtrans7-plot {
@@ -2946,11 +3134,23 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   margin: 0;
 }
 
+.rbtrans7 .rbtrans7-thrombotic-zone {
+  fill: color-mix(in srgb, var(--ts-teal-s) 45%, var(--ts-paper));
+}
+
+.rbtrans7 .rbtrans7-bleeding-zone {
+  fill: color-mix(in srgb, var(--ts-rose-s) 45%, var(--ts-paper));
+}
+
 .rbtrans7 .rbtrans7-balance-line,
 .rbtrans7 .rbtrans7-axis-line,
 .rbtrans7 .rbtrans7-curve {
   fill: none;
   vector-effect: non-scaling-stroke;
+}
+
+.rbtrans7 .rbtrans7-curve-transition {
+  stroke-dasharray: 6 5;
 }
 
 .rbtrans7 .rbtrans7-balance-line {
@@ -3055,6 +3255,13 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   background: var(--ts-teal-s);
 }
 
+.rbtrans7 .rbtrans7-panel-interval {
+  display: none;
+  margin: 0 0 .25rem;
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
 .rbtrans7 .rbtrans7-panel-heading {
   margin: 0 0 .35rem;
   font-size: 1rem;
@@ -3068,6 +3275,15 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbtrans7 .rbtrans7-panel-copy + .rbtrans7-panel-copy {
   margin-top: .18rem;
+}
+
+.rbtrans7 .rbtrans7-prevention {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.rbtrans7 .rbtrans7-prevention > span {
+  white-space: nowrap;
 }
 
 .rbtrans7 .rbtrans7-note {
@@ -3087,13 +3303,17 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   }
 
   .rbtrans7 .rbtrans7-curve-label {
-    top: 30%;
+    top: 33%;
   }
 
   .rbtrans7 .rbtrans7-panels {
     grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: 1fr;
     gap: .45rem;
+  }
+
+  .rbtrans7 .rbtrans7-panel-interval {
+    display: block;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}
@@ -3234,7 +3454,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">ICUの輸血戦略</h1>
 <p class="sub">最初に出血の有無を問い、非出血はHb 7〜8で1単位ずつ、例外は3つの集団だけ、血小板とFFPは場面で使い、貧血は作らない — 最初の問い・赤血球輸血・輸血の害・血小板とFFPとDIC・大量出血とTIC・PBM・特殊な場面・落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-11-29</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-03</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3287,7 +3507,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbtrans1" lang="ja">
   <div class="rbtrans1-flow">
-    <p class="rbtrans1-question">① 活動性出血＋血行動態が不安定？</p>
+    <p class="rbtrans1-question">① 活動性出血があり<wbr>血行動態が不安定？</p>
     <div class="rbtrans1-paths">
       <div class="rbtrans1-path rbtrans1-path-yes">
         <span class="rbtrans1-answer">はい</span>
@@ -3301,7 +3521,10 @@ figure.fig.cx-fig svg{filter:none !important}
 
   <div class="rbtrans1-chart">
     <div class="rbtrans1-scale">
-      <p class="rbtrans1-band-label">グレーゾーン 7〜9：生理指標を重ねる</p>
+      <p class="rbtrans1-band-label">
+        グレーゾーン 7〜9：生理指標を重ねる
+        <span class="rbtrans1-band-indicators"><span>ScvO₂ &lt;65〜70%、</span><wbr><span>O₂ER &gt;30%</span></span>
+      </p>
       <p class="rbtrans1-axis-title">輸血を始めるHb（g/dL）</p>
       <div class="rbtrans1-track">
         <svg width="320" height="14" aria-hidden="true" focusable="false">
@@ -3339,7 +3562,7 @@ figure.fig.cx-fig svg{filter:none !important}
             <line class="rbtrans1-range rbtrans1-range-perioperative" x1="30%" x2="40%" y1="10" y2="10"/>
           </svg>
         </div>
-        <p class="rbtrans1-note"><span>7.5〜8（既定の中の目安）</span></p>
+        <p class="rbtrans1-note rbtrans1-note-perioperative"><span>7.5〜8（既定の中の目安）</span></p>
       </div>
     </div>
 
@@ -3353,7 +3576,7 @@ figure.fig.cx-fig svg{filter:none !important}
             <circle class="rbtrans1-dot" cx="60%" cy="10" r="6"/>
           </svg>
         </div>
-        <p class="rbtrans1-note"><span>Hb 9 でトリガー</span></p>
+        <p class="rbtrans1-note rbtrans1-note-brain"><span><strong>Hb 9</strong> でトリガー</span></p>
       </div>
       <div class="rbtrans1-row">
         <p class="rbtrans1-population">急性冠症候群</p>
@@ -3363,7 +3586,7 @@ figure.fig.cx-fig svg{filter:none !important}
             <line class="rbtrans1-range" x1="60%" x2="80%" y1="10" y2="10"/>
           </svg>
         </div>
-        <p class="rbtrans1-note"><span>9〜10 側。7 で止めない</span></p>
+        <p class="rbtrans1-note"><span><strong>9〜10 側</strong>。7 で止めない</span></p>
       </div>
       <div class="rbtrans1-row">
         <p class="rbtrans1-population">高心リスク</p>
@@ -3373,12 +3596,12 @@ figure.fig.cx-fig svg{filter:none !important}
             <line class="rbtrans1-range" x1="60%" x2="80%" y1="10" y2="10"/>
           </svg>
         </div>
-        <p class="rbtrans1-note"><span>9〜10 側</span></p>
+        <p class="rbtrans1-note"><span><strong>9〜10 側</strong></span></p>
       </div>
     </div>
   </div>
 
-  <p class="rbtrans1-context">敗血症性ショックはがん患者でも既定のまま（TRANSPORT）。グレーゾーンの生理指標：<span>ScvO₂ &lt;65〜70%</span>、<span>O₂ER &gt;30%</span></p>
+  <p class="rbtrans1-context">敗血症性ショックはがん患者でも既定のまま（TRANSPORT）。</p>
   <p class="rbtrans1-abbreviations">Hb＝ヘモグロビン、O₂ER＝酸素摂取率、SAH＝くも膜下出血、ScvO₂＝中心静脈血酸素飽和度、TBI＝外傷性脳損傷</p>
 </div>
 <figcaption>図1. 赤血球輸血の閾値は3層 — 既定、上げる3つの集団、閾値の外。 略語：Hb＝ヘモグロビン、O₂ER＝酸素摂取率、SAH＝くも膜下出血、ScvO₂＝中心静脈血酸素飽和度、TBI＝外傷性脳損傷。</figcaption>
@@ -3654,20 +3877,22 @@ figure.fig.cx-fig svg{filter:none !important}
         <p class="rbtrans4-mechanism">低凝固＋線溶亢進</p>
       </div>
     </div>
-    <div class="rbtrans4-case rbtrans4-case-early">
-      <p class="rbtrans4-situation">外傷・分娩後出血の初期</p>
-      <span class="rbtrans4-arrow" aria-hidden="true"></span>
-      <div class="rbtrans4-action">
-        <p>補充療法＋トラネキサム酸（3時間以内）</p>
+    <div class="rbtrans4-branches">
+      <div class="rbtrans4-case rbtrans4-case-early">
+        <p class="rbtrans4-situation">外傷・分娩後出血の初期</p>
+        <span class="rbtrans4-arrow" aria-hidden="true"></span>
+        <div class="rbtrans4-action">
+          <p>補充療法＋トラネキサム酸（3時間以内）</p>
+        </div>
       </div>
-    </div>
-    <div class="rbtrans4-case rbtrans4-case-caution">
-      <p class="rbtrans4-situation">血液悪性腫瘍（APLなど）のDIC</p>
-      <span class="rbtrans4-arrow" aria-hidden="true"></span>
-      <div class="rbtrans4-action">
-        <p class="rbtrans4-caution">トラネキサム酸は使わない</p>
-        <p class="rbtrans4-priority">抗腫瘍治療が最優先</p>
+      <div class="rbtrans4-case rbtrans4-case-caution">
+        <p class="rbtrans4-situation">血液悪性腫瘍（APLなど）のDIC</p>
+        <span class="rbtrans4-arrow" aria-hidden="true"></span>
+        <div class="rbtrans4-action">
+          <p class="rbtrans4-caution">トラネキサム酸は使わない</p>
+        </div>
       </div>
+      <p class="rbtrans4-priority">抗腫瘍治療が最優先</p>
     </div>
   </div>
   <div class="rbtrans4-row rbtrans4-row-thrombotic">
@@ -3690,7 +3915,14 @@ figure.fig.cx-fig svg{filter:none !important}
       </div>
     </div>
     <div class="rbtrans4-case">
-      <p class="rbtrans4-situation">止血後に凝固優位へ転じた</p>
+      <div class="rbtrans4-situation">
+        <p class="rbtrans4-transition">
+          <span class="rbtrans4-from">出血型</span>
+          <span>→</span>
+          <span class="rbtrans4-to">血栓型</span>
+        </p>
+        <p>止血後に凝固優位へ転じた</p>
+      </div>
       <span class="rbtrans4-arrow" aria-hidden="true"></span>
       <div class="rbtrans4-action">
         <p>抗線溶薬をやめて血栓予防</p>
@@ -3968,18 +4200,24 @@ figure.fig.cx-fig svg{filter:none !important}
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbtrans7">
   <div class="rbtrans7-chart">
-    <p class="rbtrans7-axis-title" id="rbtrans7-coagulation">凝固の向き</p>
-    <div class="rbtrans7-plot" role="img" aria-labelledby="rbtrans7-coagulation rbtrans7-thrombotic rbtrans7-balance rbtrans7-bleeding rbtrans7-curve-label rbtrans7-time">
+    <div class="rbtrans7-chart-heading">
+      <p class="rbtrans7-axis-title" id="rbtrans7-coagulation">凝固の向き</p>
+      <p class="rbtrans7-chart-note">模式的な時間経過</p>
+    </div>
+    <div class="rbtrans7-plot" role="img" aria-labelledby="rbtrans7-coagulation rbtrans7-thrombotic rbtrans7-balance rbtrans7-bleeding rbtrans7-curve-label rbtrans7-time" aria-describedby="rbtrans7-note">
       <svg class="rbtrans7-svg" width="900" height="235" viewBox="0 0 900 235" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <defs>
-          <linearGradient id="rbtrans7-curve-gradient">
+          <linearGradient id="rbtrans7-curve-gradient" gradientUnits="userSpaceOnUse" x1="29" x2="855" y1="0" y2="0">
             <stop offset="34%" stop-color="var(--ts-rose)" />
             <stop offset="62%" stop-color="var(--ts-teal)" />
           </linearGradient>
         </defs>
+        <path class="rbtrans7-thrombotic-zone" d="M 4,2 H 890 V 108 H 4 Z" />
+        <path class="rbtrans7-bleeding-zone" d="M 4,108 H 890 V 226 H 4 Z" />
         <path class="rbtrans7-balance-line" d="M 4,108 H 890" />
         <path class="rbtrans7-axis-line" d="M 4,2 V 226 H 890 M 870,220 L 890,226 L 870,232" />
-        <path class="rbtrans7-curve" d="M 29,169 C 157,169 233,174 313,148 S 409,79 482,51 S 617,34 855,34" />
+        <path class="rbtrans7-curve" d="M 29,169 C 157,169 233,174 313,148 M 482,51 C 555,23 617,34 855,34" />
+        <path class="rbtrans7-curve rbtrans7-curve-transition" d="M 313,148 C 393,122 409,79 482,51" />
       </svg>
       <span class="rbtrans7-tag rbtrans7-upper-tag" id="rbtrans7-thrombotic">血栓側（凝固亢進）</span>
       <span class="rbtrans7-tag rbtrans7-balance-tag" id="rbtrans7-balance">釣り合い</span>
@@ -3996,21 +4234,23 @@ figure.fig.cx-fig svg{filter:none !important}
 
   <div class="rbtrans7-panels">
     <section class="rbtrans7-panel rbtrans7-panel-early" aria-labelledby="rbtrans7-early rbtrans7-bleeding-heading">
+      <p class="rbtrans7-panel-interval" aria-hidden="true">受傷〜数時間</p>
       <p class="rbtrans7-panel-heading" id="rbtrans7-bleeding-heading">出血の病気</p>
       <p class="rbtrans7-panel-copy">低凝固＋線溶亢進</p>
       <p class="rbtrans7-panel-copy">活性化プロテインCとプラスミン</p>
     </section>
     <section class="rbtrans7-panel rbtrans7-panel-transition" aria-labelledby="rbtrans7-transition rbtrans7-shutdown-heading">
+      <p class="rbtrans7-panel-interval" aria-hidden="true">数時間後</p>
       <p class="rbtrans7-panel-heading" id="rbtrans7-shutdown-heading">線溶シャットダウン</p>
-      <p class="rbtrans7-panel-copy">抗線溶薬をやめる時期</p>
     </section>
     <section class="rbtrans7-panel rbtrans7-panel-late" aria-labelledby="rbtrans7-late rbtrans7-thrombotic-heading">
+      <p class="rbtrans7-panel-interval" aria-hidden="true">止血後</p>
       <p class="rbtrans7-panel-heading" id="rbtrans7-thrombotic-heading">血栓の病気</p>
-      <p class="rbtrans7-panel-copy"><strong>止血を確かめたら24時間以内に血栓予防を始める</strong></p>
+      <p class="rbtrans7-panel-copy"><strong>止血を確かめたら<br>24時間以内に<wbr><span class="rbtrans7-prevention"><span>抗凝固（血栓予防）を</span><wbr><span>始める</span></span></strong></p>
     </section>
   </div>
 
-  <p class="rbtrans7-note">模式的な時間経過。移行の速さは損傷の部位・ショック・蘇生で変わる</p>
+  <p class="rbtrans7-note" id="rbtrans7-note">模式的な時間経過。移行の速さは損傷の部位・ショック・蘇生で変わる</p>
 </div>
 <figcaption>図7. TICは時間の経過で向きが反転する — 出血の病気から血栓の病気へ。 略語：TIC＝外傷性凝固障害。</figcaption>
 </figure>

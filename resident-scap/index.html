@@ -2384,6 +2384,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-weight: 700;
 }
 
+.rbscap1 .rbscap1-series-label {
+  display: none;
+}
+
 .rbscap1 .rbscap1-note {
   grid-column: 1 / -1;
   padding-top: .58rem;
@@ -2395,6 +2399,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 @media screen and (max-width:600px) {
   .rbscap1 {
+    --rbscap1-mobile-fork-half: .72rem;
+    --rbscap1-mobile-indent: calc(.42rem + 1px + var(--rbscap1-mobile-fork-half));
     grid-template-columns: minmax(0, 1fr);
     gap: .7rem;
   }
@@ -2415,9 +2421,9 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   }
 
   .rbscap1 .rbscap1-branches {
-    --rbscap1-fork-half: .72rem;
+    --rbscap1-fork-half: var(--rbscap1-mobile-fork-half);
     justify-self: stretch;
-    margin-inline-start: calc(.42rem + 1px + var(--rbscap1-fork-half));
+    margin-inline-start: var(--rbscap1-mobile-indent);
   }
 
   .rbscap1 .rbscap1-branch.rbscap1-early::before,
@@ -2437,6 +2443,41 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     width: var(--rbscap1-fork-half);
     border-top: 1px solid var(--ts-sub);
     content: "";
+  }
+
+  .rbscap1 .rbscap1-chart {
+    margin-block-start: -.35rem;
+    margin-inline-start: var(--rbscap1-mobile-indent);
+  }
+
+  .rbscap1 .rbscap1-plot {
+    max-width: none;
+    border-bottom: 0;
+  }
+
+  .rbscap1 .rbscap1-plot::after {
+    grid-area: 2 / 1 / 3 / -1;
+    align-self: start;
+    border-top: 1px solid var(--ts-sub);
+    content: "";
+  }
+
+  .rbscap1 .rbscap1-series-label {
+    display: block;
+    grid-row: 2;
+    align-self: start;
+    padding: .28rem .15rem 0;
+    color: var(--rbscap1-accent);
+    font-size: .82rem;
+    font-weight: 700;
+  }
+
+  .rbscap1 .rbscap1-series-label.rbscap1-early {
+    grid-column: 1;
+  }
+
+  .rbscap1 .rbscap1-series-label.rbscap1-late {
+    grid-column: 3;
   }
 }
 /* rbscap4 */
@@ -2751,9 +2792,9 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .rbscap5 .rbscap5-plot {
   display: block;
   width: 100%;
-  max-width: 35rem;
+  max-width: 27rem;
   height: auto;
-  margin: 0;
+  margin: 0 auto;
 }
 
 .rbscap5 .rbscap5-plot text {
@@ -2791,12 +2832,19 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbscap5 .rbscap5-high-curve,
-.rbscap5 .rbscap5-early-arrow {
+.rbscap5 .rbscap5-early-arrow,
+.rbscap5 .rbscap5-high-leader {
   stroke: var(--ts-teal);
 }
 
-.rbscap5 .rbscap5-low-curve {
+.rbscap5 .rbscap5-low-curve,
+.rbscap5 .rbscap5-low-leader {
   stroke: var(--ts-sub);
+}
+
+.rbscap5 .rbscap5-high-leader,
+.rbscap5 .rbscap5-low-leader {
+  stroke-width: 1;
 }
 
 .rbscap5 .rbscap5-note-label {
@@ -2824,6 +2872,39 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .rbscap5 .rbscap5-tag-label {
   color: var(--ts-paper);
   fill: var(--ts-paper);
+}
+
+.rbscap5 .rbscap5-timings {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem;
+  width: 100%;
+  max-width: 35rem;
+  padding: 0 .55rem .55rem min(7%, 2.45rem);
+}
+
+.rbscap5 .rbscap5-timings > p {
+  display: grid;
+  align-items: center;
+  margin: 0;
+  padding: .3rem .45rem;
+  border-radius: .35rem;
+  font-size: .82rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.rbscap5 .rbscap5-timing-early {
+  border-inline-start: .18rem solid var(--ts-teal);
+  background: var(--ts-teal-s);
+  font-weight: 600;
+}
+
+.rbscap5 .rbscap5-timing-late {
+  border-inline-start: .18rem solid var(--ts-rose);
+  background: var(--ts-rose-s);
+  font-weight: 600;
 }
 
 .rbscap5 .rbscap5-source {
@@ -2882,6 +2963,13 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   border-top: 1px solid var(--ts-line);
 }
 
+.rbscap5 .rbscap5-list .rbscap5-timing-early,
+.rbscap5 .rbscap5-list .rbscap5-timing-late {
+  display: block;
+  padding: .1rem .45rem;
+  border-radius: .25rem;
+}
+
 .rbscap5 .rbscap5-caution {
   display: flex;
   flex-wrap: wrap;
@@ -2904,6 +2992,12 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-size: .95rem;
 }
 
+.rbscap5 .rbscap5-abbreviations {
+  margin: -.4rem 0 0;
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
 @media screen and (max-width: 600px) {
   .rbscap5 .rbscap5-comparison {
     grid-template-columns: minmax(0, 1fr);
@@ -2919,7 +3013,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   --rbscap8-gutter: 1.55rem;
   --rbscap8-rail: -1rem;
   --rbscap8-axis-height: 2.15rem;
-  --rbscap8-branch-height: 1.5rem;
+  --rbscap8-branch-height: 1.15rem;
   position: relative;
   display: grid;
   grid-template-columns: var(--rbscap8-gutter) minmax(0, 1fr);
@@ -2933,19 +3027,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   margin: 0;
 }
 
-.rbscap8::before {
-  content: "";
-  grid-area: 1 / 1 / 2 / 2;
-  justify-self: start;
-  margin: var(--rbscap8-axis-height) 0 0
-    calc(var(--rbscap8-gutter) + var(--rbscap8-rail));
-  border-inline-start: 1px solid var(--ts-rose);
-}
-
 .rbscap8::after {
   content: "";
   position: absolute;
-  inset-block-start: var(--rbscap8-axis-height);
+  inset-block-start: var(--rbscap8-branch-height);
   inset-inline-start: calc(var(--rbscap8-gutter) + var(--rbscap8-rail));
   inline-size: .36rem;
   block-size: .36rem;
@@ -2956,7 +3041,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbscap8 .rbscap8-timeline {
   position: relative;
-  grid-area: 1 / 2;
+  grid-area: 2 / 2;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: auto auto auto auto;
@@ -3052,6 +3137,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbscap8 .rbscap8-mortality {
   margin-block-start: .4rem;
+  padding-inline-start: .55rem;
+  border-inline-start: 2px solid var(--ts-line);
   color: var(--ts-sub);
   font-size: .82rem;
   line-height: 1.55;
@@ -3059,18 +3146,17 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbscap8 .rbscap8-exception {
   position: relative;
-  grid-area: 2 / 2;
-  padding-block-start: .65rem;
+  grid-area: 1 / 2;
+  padding-block-end: .85rem;
 }
 
 .rbscap8 .rbscap8-exception::before {
   content: "";
   position: absolute;
-  inset-block-start: 0;
+  inset-block: var(--rbscap8-branch-height) calc(-1 * var(--rbscap8-axis-height));
   inset-inline: var(--rbscap8-rail) 100%;
-  block-size: var(--rbscap8-branch-height);
   border-inline-start: 1px solid var(--ts-rose);
-  border-block-end: 1px solid var(--ts-rose);
+  border-block-start: 1px solid var(--ts-rose);
 }
 
 .rbscap8 .rbscap8-exception-text {
@@ -3092,34 +3178,19 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 @media screen and (max-width:600px) {
   .rbscap8 {
     --rbscap8-axis-height: .74rem;
-    --rbscap8-branch-height: 1.15rem;
     --rbscap8-step-gap: 1.05rem;
   }
 
-  .rbscap8::before,
   .rbscap8 .rbscap8-timeline::before,
   .rbscap8 .rbscap8-timeline::after {
     content: none;
   }
 
-  .rbscap8::after {
-    inset-block-start: var(--rbscap8-branch-height);
-  }
-
-  .rbscap8 .rbscap8-exception {
-    grid-area: 1 / 2;
-    padding-block: 0 .85rem;
-  }
-
   .rbscap8 .rbscap8-exception::before {
-    inset-block: var(--rbscap8-branch-height) 0;
-    block-size: auto;
-    border-block-start: 1px solid var(--ts-rose);
-    border-block-end: 0;
+    inset-block-end: 0;
   }
 
   .rbscap8 .rbscap8-timeline {
-    grid-area: 2 / 2;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
     row-gap: var(--rbscap8-step-gap);
@@ -3297,7 +3368,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">重症市中肺炎（sCAP）</h1>
 <p class="sub">重症は基準で判定し、遅れて重症化する患者を見逃さず、βラクタム＋マクロライドで始めて重症は5日以上、ステロイドは早期の高炎症に絞る — 定義と病態・評価と検体・抗菌薬・ステロイド・呼吸補助・原因別の一手・非改善と免疫不全・落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-11-28</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-03</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3383,7 +3454,7 @@ figure.fig.cx-fig svg{filter:none !important}
       </div>
       <div class="rbscap1-branch rbscap1-late">
         <div class="rbscap1-path">
-          <p class="rbscap1-tag">第4〜7病日に病棟で悪化</p>
+          <p class="rbscap1-tag">入院 <span aria-hidden="true">→</span> 第4〜7病日に病棟で悪化</p>
           <p class="rbscap1-stage">病棟で悪化してsCAP</p>
         </div>
         <p class="rbscap1-result">死亡 <strong>48%</strong></p>
@@ -3396,14 +3467,16 @@ figure.fig.cx-fig svg{filter:none !important}
         <p class="rbscap1-value">17%</p>
         <div class="rbscap1-bar" aria-hidden="true"></div>
       </div>
-      <p class="rbscap1-ratio">3倍近い</p>
+      <p class="rbscap1-ratio">死亡<br>3倍近い</p>
       <div class="rbscap1-series rbscap1-late">
         <p class="rbscap1-value">48%</p>
         <div class="rbscap1-bar" aria-hidden="true"></div>
       </div>
+      <p class="rbscap1-series-label rbscap1-early">入院時からsCAP</p>
+      <p class="rbscap1-series-label rbscap1-late">病棟で悪化してsCAP</p>
     </div>
   </div>
-  <p class="rbscap1-note">ドイツの CAPNETZ コホート（ERJ2023）。遅れて重症化した患者は、悪化に気づくまでの時間を失っている</p>
+  <p class="rbscap1-note">ドイツの CAPNETZ コホート（ERJ2023）。</p>
 </div>
 <figcaption>図1. sCAPに至る2つの経路と、その死亡率の差。略語：CAP＝community-acquired pneumonia（市中肺炎）、sCAP＝severe community-acquired pneumonia（重症市中肺炎）</figcaption>
 </figure>
@@ -3700,34 +3773,42 @@ figure.fig.cx-fig svg{filter:none !important}
          role="img"
          aria-labelledby="rbscap5-vertical-label rbscap5-time-label rbscap5-high-label rbscap5-early-label rbscap5-low-label rbscap5-late-label">
       <path class="rbscap5-low-area"
-            d="M 162 181 C 183 181 194 152 210 133 C 223 117 239 116 254 126 C 276 140 291 178 329 181 Z"/>
+            d="M 181 181 C 200 181 212 149 228 132 C 242 115 258 116 273 128 C 293 144 305 179 330 181 Z"/>
       <path class="rbscap5-high-area"
-            d="M 28 181 C 52 181 63 176 74 150 C 91 111 103 53 126 51 C 148 49 143 116 161 155 C 169 173 178 181 190 181 Z"/>
+            d="M 27 181 C 47 181 55 174 65 151 C 80 115 92 54 114 53 C 133 52 131 112 145 153 C 153 173 159 181 166 181 Z"/>
       <path class="rbscap5-low-curve"
-            d="M 162 181 C 183 181 194 152 210 133 C 223 117 239 116 254 126 C 276 140 291 178 329 181"/>
+            d="M 181 181 C 200 181 212 149 228 132 C 242 115 258 116 273 128 C 293 144 305 179 330 181"/>
       <path class="rbscap5-high-curve"
-            d="M 28 181 C 52 181 63 176 74 150 C 91 111 103 53 126 51 C 148 49 143 116 161 155 C 169 173 178 181 190 181"/>
-      <path class="rbscap5-axes" d="M 27 20 V 181 H 331"/>
+            d="M 27 181 C 47 181 55 174 65 151 C 80 115 92 54 114 53 C 133 52 131 112 145 153 C 153 173 159 181 166 181"/>
+      <path class="rbscap5-axes" d="M 27 20 V 181 H 166 M 181 20 V 181 H 330"/>
 
       <text id="rbscap5-vertical-label" class="rbscap5-axis-label"
             transform="translate(13 102) rotate(-90)">炎症の大きさ</text>
-      <text id="rbscap5-time-label" class="rbscap5-axis-label" x="317" y="200">時間</text>
+      <text id="rbscap5-time-label" class="rbscap5-axis-label" x="152" y="200">時間</text>
+      <text class="rbscap5-axis-label" x="316" y="200" aria-hidden="true">時間</text>
 
-      <rect class="rbscap5-high-note" x="43" y="12" width="119" height="26" rx="5"/>
-      <text id="rbscap5-high-label" class="rbscap5-note-label" x="102.5" y="25">CRP・IL-6 が高い</text>
-      <rect class="rbscap5-low-note" x="168" y="12" width="166" height="26" rx="5"/>
-      <text id="rbscap5-low-label" class="rbscap5-note-label" x="251" y="25">炎症マーカーが正常か低値</text>
+      <path class="rbscap5-high-leader" d="M 114 38 V 53"/>
+      <rect class="rbscap5-high-note" x="38" y="12" width="119" height="26" rx="5"/>
+      <text id="rbscap5-high-label" class="rbscap5-note-label" x="97.5" y="25">CRP・IL-6 が高い</text>
+      <path class="rbscap5-low-leader" d="M 249 73 V 119"/>
+      <rect class="rbscap5-low-note" x="193" y="33" width="131" height="40" rx="5"/>
+      <text id="rbscap5-low-label" class="rbscap5-note-label" x="258.5" y="45"
+            aria-label="炎症マーカーが正常か低値"><tspan>炎症マーカーが</tspan><tspan x="258.5" y="62">正常か低値</tspan></text>
 
-      <path class="rbscap5-early-arrow" d="M 72 106 V 147"/>
-      <path class="rbscap5-early-tag" d="M 67 146 H 77 L 72 155 Z"/>
-      <rect class="rbscap5-early-tag" x="34" y="82" width="76" height="26" rx="5"/>
-      <text id="rbscap5-early-label" class="rbscap5-tag-label" x="72" y="95">早期に投与</text>
+      <path class="rbscap5-early-arrow" d="M 65 108 V 144"/>
+      <path class="rbscap5-early-tag" d="M 60 143 H 70 L 65 152 Z"/>
+      <rect class="rbscap5-early-tag" x="30" y="82" width="75" height="26" rx="5"/>
+      <text id="rbscap5-early-label" class="rbscap5-tag-label" x="67.5" y="95">早期に投与</text>
 
-      <path class="rbscap5-late-arrow" d="M 283 106 V 148"/>
-      <path class="rbscap5-late-tag" d="M 278 147 H 288 L 283 156 Z"/>
-      <rect class="rbscap5-late-tag" x="239" y="82" width="88" height="26" rx="5"/>
-      <text id="rbscap5-late-label" class="rbscap5-tag-label" x="283" y="95">遅れて投与</text>
+      <path class="rbscap5-late-arrow" d="M 291 108 V 141"/>
+      <path class="rbscap5-late-tag" d="M 286 140 H 296 L 291 149 Z"/>
+      <rect class="rbscap5-late-tag" x="253" y="82" width="76" height="26" rx="5"/>
+      <text id="rbscap5-late-label" class="rbscap5-tag-label" x="291" y="95">遅れて投与</text>
     </svg>
+    <div class="rbscap5-timings">
+      <p class="rbscap5-timing-early">重症CAPの基準を満たしてから24時間以内に投与</p>
+      <p class="rbscap5-timing-late">重症化から72時間超</p>
+    </div>
   </div>
   <p class="rbscap5-source">模式図。ATS 2026（AJRCCM2026）</p>
 
@@ -3736,7 +3817,7 @@ figure.fig.cx-fig svg{filter:none !important}
       <p class="rbscap5-heading">当たりやすい（推奨を強める）</p>
       <ul class="rbscap5-list">
         <li>発症から受診までが短い</li>
-        <li>重症CAPの基準を満たしてから24時間以内に投与</li>
+        <li><span class="rbscap5-timing-early">重症CAPの基準を満たしてから24時間以内に投与</span></li>
         <li>ICU入室</li>
         <li>P/F 300未満</li>
         <li>CRPやIL-6が高値</li>
@@ -3746,7 +3827,7 @@ figure.fig.cx-fig svg{filter:none !important}
       <p class="rbscap5-heading">当たりにくい（推奨を弱める）</p>
       <ul class="rbscap5-list">
         <li>発症から時間が経っている</li>
-        <li>重症化から72時間超</li>
+        <li><span class="rbscap5-timing-late">重症化から72時間超</span></li>
         <li>呼吸不全がない</li>
         <li>炎症マーカーが正常か低値</li>
       </ul>
@@ -3757,6 +3838,7 @@ figure.fig.cx-fig svg{filter:none !important}
     <p class="rbscap5-caution-heading">禁忌に近い条件</p>
     <p class="rbscap5-caution-text">インフルエンザ、アスペルギルス、コントロール不良の糖尿病、最近の消化管出血、妊娠</p>
   </div>
+  <p class="rbscap5-abbreviations">IL-6＝interleukin-6（インターロイキン6）、P/F＝PaO₂/FiO₂比</p>
 </div>
 <figcaption>図5. ステロイドが当たりやすい患者と、当たりにくい患者。略語：CAP＝community-acquired pneumonia（市中肺炎）、CRP＝C-reactive protein（C反応性蛋白）、IL-6＝interleukin-6（インターロイキン6）、P/F＝PaO₂/FiO₂比</figcaption>
 </figure>
@@ -3893,11 +3975,11 @@ figure.fig.cx-fig svg{filter:none !important}
       <p class="rbscap8-time">48時間</p>
       <div class="rbscap8-panel rbscap8-judgment">
         <p class="rbscap8-label">判定すること</p>
-        <p>培養と臨床安定の6項目で、狭めるかを決める</p>
+        <p>臨床安定の6項目と培養で、広域を狭めるかを決める</p>
       </div>
       <div class="rbscap8-panel rbscap8-response">
-        <p class="rbscap8-label"><span class="rbscap8-arrow" aria-hidden="true">→</span>届かなければ</p>
-        <p>培養陰性でも改善がなければ広域を保ち、次を疑う</p>
+        <p class="rbscap8-label"><span class="rbscap8-arrow" aria-hidden="true">→</span>培養陰性でも改善がなければ</p>
+        <p>広域を保ち、次を疑う</p>
       </div>
     </li>
     <li class="rbscap8-step">
@@ -3907,7 +3989,7 @@ figure.fig.cx-fig svg{filter:none !important}
         <p>CRPがベースラインから30〜40%下がったか（ステロイドなしの例）</p>
       </div>
       <div class="rbscap8-panel rbscap8-response">
-        <p class="rbscap8-label"><span class="rbscap8-arrow" aria-hidden="true">→</span>届かなければ</p>
+        <p class="rbscap8-label"><span class="rbscap8-arrow" aria-hidden="true">→</span>CRPが30〜40%下がらなければ</p>
         <p>代替診断、合併症、耐性菌、レジオネラを疑う</p>
       </div>
     </li>
@@ -3918,10 +4000,10 @@ figure.fig.cx-fig svg{filter:none !important}
         <p>診断そのものを疑い直す</p>
       </div>
       <div class="rbscap8-panel rbscap8-response">
-        <p class="rbscap8-label"><span class="rbscap8-arrow" aria-hidden="true">→</span>届かなければ</p>
+        <p class="rbscap8-label"><span class="rbscap8-arrow" aria-hidden="true">→</span>臨床安定に届かなければ</p>
         <p>胸部CTと気管支鏡を検討</p>
       </div>
-      <p class="rbscap8-mortality">5日以内に臨床安定に届かないことは死亡の増加と関連する</p>
+      <p class="rbscap8-mortality"><strong>5日以内に臨床安定に届かない</strong>ことは死亡の増加と関連する</p>
     </li>
   </ol>
   <p class="rbscap8-note">ステロイド使用中はCRPと白血球を目安にしない</p>

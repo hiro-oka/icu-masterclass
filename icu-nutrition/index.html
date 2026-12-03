@@ -2244,6 +2244,88 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   margin-block-start: .55rem;
 }
 
+.nmflow .nmflow-criteria {
+  display: grid;
+  justify-items: start;
+  gap: .2rem;
+}
+
+.nmflow .nmflow-criterion {
+  padding: .1rem .35rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .25rem;
+  background: var(--ts-paper);
+}
+
+.nmflow .nmflow-or {
+  padding-inline-start: .35rem;
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+.nmflow .nmflow-outcomes {
+  margin-inline-start: .35rem;
+  padding-block-start: .4rem;
+}
+
+.nmflow .nmflow-outcomes p {
+  position: relative;
+  padding-inline-start: .75rem;
+}
+
+.nmflow .nmflow-outcomes p + p {
+  margin-block-start: .35rem;
+}
+
+.nmflow .nmflow-outcomes p::before {
+  position: absolute;
+  inset: -.4rem auto auto 0;
+  width: .48rem;
+  height: 1.2rem;
+  border-block-end: 1px solid var(--ts-sub);
+  border-inline-start: 1px solid var(--ts-sub);
+  content: "";
+}
+
+.nmflow .nmflow-outcomes .nmflow-start {
+  border-inline-start: 1px solid var(--ts-sub);
+  color: var(--ts-teal);
+  font-weight: 700;
+}
+
+.nmflow .nmflow-outcomes .nmflow-start::before {
+  border-color: var(--ts-teal);
+}
+
+.nmflow .nmflow-routes {
+  display: grid;
+  justify-items: start;
+  gap: .4rem;
+  margin: .4rem 0 .55rem;
+  padding: 0;
+  list-style: none;
+}
+
+.nmflow .nmflow-routes li {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: .05rem .35rem;
+  border-radius: .25rem;
+  background: var(--ts-paper);
+}
+
+.nmflow .nmflow-routes li + li::before {
+  position: absolute;
+  inset: -.42rem auto auto .65rem;
+  width: .25rem;
+  height: .25rem;
+  border-block-end: 1px solid var(--ts-sub);
+  border-inline-end: 1px solid var(--ts-sub);
+  transform: rotate(45deg);
+  content: "";
+}
+
 .nmflow .nmflow-chapter {
   margin-block-start: auto;
   padding-block-start: .7rem;
@@ -2282,13 +2364,41 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 @media screen and (max-width:600px) {
   .nmflow {
+    --nmflow-arrow-gap: 1.05rem;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(5, 1fr) auto;
     row-gap: var(--nmflow-arrow-gap);
   }
 
   .nmflow .nmflow-step {
-    padding-inline: .85rem;
+    padding: .5rem .75rem .45rem;
+  }
+
+  .nmflow .nmflow-title {
+    margin-block: .2rem .35rem;
+  }
+
+  .nmflow .nmflow-details {
+    padding-block-start: .35rem;
+  }
+
+  .nmflow .nmflow-details p + p {
+    margin-block-start: .35rem;
+  }
+
+  .nmflow .nmflow-chapter {
+    padding-block-start: .4rem;
+  }
+
+  .nmflow .nmflow-routes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem .65rem;
+    margin-block-end: .35rem;
+  }
+
+  .nmflow .nmflow-routes li + li::before {
+    inset: 50% auto auto -.52rem;
+    transform: translateY(-50%) rotate(-45deg);
   }
 
   .nmflow .nmflow-step + .nmflow-step::before,
@@ -2315,9 +2425,9 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .nmrefeed {
   --nmrefeed-gutter: 1.1rem;
-  --nmrefeed-step-gap: .9rem;
+  --nmrefeed-step-gap: .8rem;
   display: grid;
-  grid-template-columns: minmax(0, 16fr) minmax(0, 20fr) minmax(0, 64fr);
+  grid-template-columns: minmax(0, 15fr) minmax(0, 17fr) minmax(0, 68fr);
   gap: var(--nmrefeed-gutter);
   width: 100%;
   min-width: 0;
@@ -2396,11 +2506,48 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   color: var(--ts-sub);
 }
 
+.nmrefeed .nmrefeed-risk {
+  display: grid;
+  gap: .9rem;
+}
+
+.nmrefeed .nmrefeed-risk .nmrefeed-medication {
+  position: relative;
+  padding: .42rem .35rem;
+  border: 1px solid var(--ts-violet);
+  border-radius: .38rem;
+  text-align: center;
+}
+
+.nmrefeed .nmrefeed-risk-arrow {
+  top: -.91rem;
+  left: 50%;
+  width: 0;
+  height: .8rem;
+  border-top: 0;
+  border-left: 1px solid currentColor;
+  color: var(--ts-violet);
+}
+
+.nmrefeed .nmrefeed-risk-arrow::after {
+  top: auto;
+  right: auto;
+  bottom: 0;
+  left: 0;
+  border-top: 0;
+  border-bottom: 1px solid currentColor;
+  transform: translateX(-50%) rotate(45deg);
+}
+
 .nmrefeed .nmrefeed-branches {
   display: grid;
-  grid-template-columns: minmax(0, 29fr) minmax(0, 71fr);
+  grid-template-columns: minmax(8rem, 24fr) minmax(0, 76fr);
   grid-template-rows: auto 1fr;
   min-width: 0;
+}
+
+.nmrefeed .nmrefeed-stable-path {
+  display: contents;
 }
 
 .nmrefeed .nmrefeed-branch-label {
@@ -2445,6 +2592,14 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .nmrefeed .nmrefeed-falling p {
   border-color: var(--ts-rose);
   background: var(--ts-rose-s);
+}
+
+.nmrefeed .nmrefeed-criterion {
+  display: block;
+}
+
+.nmrefeed .nmrefeed-criterion + .nmrefeed-criterion {
+  margin-block-start: .35rem;
 }
 
 .nmrefeed .nmrefeed-branch-in {
@@ -2493,13 +2648,19 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   --nmrefeed-tint: var(--ts-rose-s);
 }
 
-.nmrefeed .nmrefeed-return {
+.nmrefeed .nmrefeed-treatment .nmrefeed-return {
+  position: relative;
   padding: .36rem .5rem;
   border: 1px solid var(--ts-orange);
   border-radius: .38rem;
   background: var(--ts-orange-s);
   font-size: .82rem;
   font-weight: 700;
+}
+
+.nmrefeed .nmrefeed-return strong,
+.nmrefeed .nmrefeed-step:first-child strong {
+  font-weight: 800;
 }
 
 .nmrefeed .nmrefeed-unit {
@@ -2510,7 +2671,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .nmrefeed .nmrefeed-steps {
   /* Half of one step, with the three grid gaps subtracted first. */
   --nmrefeed-step-center: calc((100% - 3 * var(--nmrefeed-step-gap)) / 8);
-  --nmrefeed-return-space: .92rem;
+  --nmrefeed-return-space: 1.03rem;
   position: relative;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2524,7 +2685,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   display: grid;
   place-items: center;
   min-width: 0;
-  padding: .45rem .23rem;
+  padding: .55rem .24rem;
   border: 1px solid var(--ts-rose);
   border-radius: .4rem;
   background: var(--ts-paper);
@@ -2538,6 +2699,14 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   background: var(--ts-rose-s);
 }
 
+.nmrefeed .nmrefeed-step strong {
+  font-size: .88rem;
+}
+
+.nmrefeed .nmrefeed-duration {
+  display: block;
+}
+
 .nmrefeed .nmrefeed-step-arrow {
   top: 50%;
   left: 100%;
@@ -2546,12 +2715,21 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .nmrefeed .nmrefeed-steps::before,
-.nmrefeed .nmrefeed-steps::after {
+.nmrefeed .nmrefeed-steps::after,
+.nmrefeed .nmrefeed-step:not(:first-child):not(:last-child)::before,
+.nmrefeed .nmrefeed-return::after {
   position: absolute;
   z-index: 1;
   box-sizing: border-box;
   pointer-events: none;
   content: "";
+}
+
+.nmrefeed .nmrefeed-return::after {
+  top: 100%;
+  left: 50%;
+  height: calc(.66rem + .14rem + 1px);
+  border-left: 1px dashed var(--ts-orange);
 }
 
 .nmrefeed .nmrefeed-steps::before {
@@ -2561,6 +2739,13 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   height: calc(var(--nmrefeed-return-space) - .08rem);
   border: 1px dashed var(--ts-orange);
   border-bottom: 0;
+}
+
+.nmrefeed .nmrefeed-step:not(:first-child):not(:last-child)::before {
+  bottom: calc(100% + 1px);
+  left: 50%;
+  height: calc(var(--nmrefeed-return-space) - .08rem);
+  border-left: 1px dashed var(--ts-orange);
 }
 
 .nmrefeed .nmrefeed-steps::after {
@@ -2606,46 +2791,78 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   }
 
   .nmrefeed .nmrefeed-branches {
-    --nmrefeed-fork-offset: .73rem;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
-    padding-inline-start: var(--nmrefeed-gutter);
-  }
-
-  .nmrefeed .nmrefeed-branch-label {
-    margin-inline: 0;
-    margin-block-end: var(--nmrefeed-gutter);
-  }
-
-  .nmrefeed .nmrefeed-branch-in {
-    width: var(--nmrefeed-fork-offset);
-  }
-
-  .nmrefeed .nmrefeed-branch-label::before {
-    left: calc(0px - var(--nmrefeed-fork-offset));
-  }
-
-  .nmrefeed .nmrefeed-stable::before {
-    top: calc(0px - var(--nmrefeed-gutter));
-    bottom: calc(0px - var(--nmrefeed-gutter) - 1px);
-  }
-
-  .nmrefeed .nmrefeed-stable-outcome {
+    --nmrefeed-fork-gap: .75rem;
     position: relative;
-    margin-block-end: .72rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    gap: var(--nmrefeed-gutter) var(--nmrefeed-fork-gap);
   }
 
-  .nmrefeed .nmrefeed-stable-outcome::before {
+  .nmrefeed .nmrefeed-branches::before {
     position: absolute;
-    top: -1px;
-    bottom: calc(-.72rem - 1px);
-    left: calc(-1px - var(--nmrefeed-fork-offset));
+    top: calc(0px - var(--nmrefeed-gutter));
+    left: 50%;
+    width: calc(50% + var(--nmrefeed-fork-gap) / 2);
+    height: calc(var(--nmrefeed-gutter) / 2);
+    border-bottom: 1px solid var(--ts-sub);
+    content: "";
+    transform: translateX(calc(-50% + .5px));
+  }
+
+  .nmrefeed .nmrefeed-branches::after {
+    position: absolute;
+    top: calc(0px - var(--nmrefeed-gutter));
+    left: 50%;
+    height: calc(var(--nmrefeed-gutter) / 2);
     border-left: 1px solid var(--ts-sub);
     content: "";
   }
 
-  .nmrefeed .nmrefeed-falling::after {
-    content: none;
+  .nmrefeed .nmrefeed-stable-path {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    row-gap: var(--nmrefeed-gutter);
+  }
+
+  .nmrefeed .nmrefeed-branch-label,
+  .nmrefeed .nmrefeed-stable-outcome {
+    margin: 0;
+  }
+
+  .nmrefeed .nmrefeed-branch-label p,
+  .nmrefeed .nmrefeed-stable-outcome {
+    display: grid;
+    align-content: center;
+    align-self: stretch;
+  }
+
+  .nmrefeed .nmrefeed-falling::after,
+  .nmrefeed .nmrefeed-branch-label::before {
+    display: none;
+  }
+
+  .nmrefeed .nmrefeed-branch-in {
+    top: calc(0px - var(--nmrefeed-gutter) / 2);
+    right: auto;
+    left: 50%;
+    width: 0;
+    height: calc(var(--nmrefeed-gutter) / 2);
+    border-top: 0;
+    border-left: var(--nmrefeed-stroke, 1px) solid var(--nmrefeed-accent);
+  }
+
+  .nmrefeed .nmrefeed-falling .nmrefeed-branch-arrow {
+    z-index: 1;
+  }
+
+  .nmrefeed .nmrefeed-treatment {
+    grid-column: 1 / -1;
+  }
+
+  .nmrefeed .nmrefeed-return::after {
+    right: calc(.08rem - 1px);
+    left: auto;
+    height: calc(.66rem + 2px);
   }
 
   .nmrefeed .nmrefeed-steps {
@@ -2664,14 +2881,29 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   }
 
   .nmrefeed .nmrefeed-steps::before {
-    top: var(--nmrefeed-step-center);
+    top: 0;
     right: .08rem;
     bottom: var(--nmrefeed-step-center);
     left: auto;
     width: calc(var(--nmrefeed-return-space) - .08rem);
     height: auto;
+    border-top: 0;
     border-bottom: 1px dashed var(--ts-orange);
     border-left: 0;
+  }
+
+  .nmrefeed .nmrefeed-step:first-child::before,
+  .nmrefeed .nmrefeed-step:not(:first-child):not(:last-child)::before {
+    position: absolute;
+    top: 50%;
+    bottom: auto;
+    left: calc(100% + 1px);
+    width: calc(var(--nmrefeed-return-space) - .08rem);
+    height: 0;
+    border: 0;
+    border-top: 1px dashed var(--ts-orange);
+    pointer-events: none;
+    content: "";
   }
 
   .nmrefeed .nmrefeed-steps::after {
@@ -4049,7 +4281,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">聖路加ICU 栄養療法マニュアル</h1>
 <p class="sub">EN開始から栄養剤の選び方、急性膵炎・胆管炎まで — 当院標準と日本版2024</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師・栄養士・薬剤師</span><span>最終更新 2026-12-01</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師・栄養士・薬剤師</span><span>最終更新 2026-12-03</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -4123,9 +4355,15 @@ figure.fig.cx-fig svg{filter:none !important}
     <p class="nmflow-period">48時間以内</p>
     <p class="nmflow-title">始める</p>
     <div class="nmflow-details">
-      <p>NAD 0.15 μg/kg/分以下、またはピトレシン単独 0.6 U/時以下</p>
-      <p>経鼻胃管から 10〜20 mL/時の持続投与</p>
-      <p>満たさなければ毎日見直す</p>
+      <p class="nmflow-criteria">
+        <span class="nmflow-criterion">NAD 0.15 μg/kg/分以下</span>
+        <span class="nmflow-or">または</span>
+        <span class="nmflow-criterion">ピトレシン単独 0.6 U/時以下</span>
+      </p>
+      <div class="nmflow-outcomes">
+        <p class="nmflow-start">経鼻胃管から 10〜20 mL/時の持続投与</p>
+        <p>満たさなければ毎日見直す</p>
+      </div>
     </div>
     <p class="nmflow-chapter">§3・§4</p>
   </div>
@@ -4133,16 +4371,16 @@ figure.fig.cx-fig svg{filter:none !important}
     <p class="nmflow-period">1週目</p>
     <p class="nmflow-title">上げる</p>
     <div class="nmflow-details">
-      <p>調整の時刻（8時。12hは8時と16時）に 5 mL/時ずつ増やす</p>
+      <p><strong>調整の時刻</strong>に 5 mL/時ずつ増やす</p>
       <p>蛋白 1.3 g/kg/日を第一の目標に、少しずつ近づける</p>
     </div>
     <p class="nmflow-chapter">§5・§6</p>
   </div>
   <div class="nmflow-step nmflow-supplement">
-    <p class="nmflow-period">ENが入らない日が3〜7日</p>
+    <p class="nmflow-period">3〜7日</p>
     <p class="nmflow-title">足りなければ足す</p>
     <div class="nmflow-details">
-      <p>ENが入らなければPNを始める</p>
+      <p><strong>ENが入らなければ</strong>PNを始める</p>
       <p>重度の栄養不良でENが禁忌なら早めに</p>
     </div>
     <p class="nmflow-chapter">§8</p>
@@ -4151,7 +4389,13 @@ figure.fig.cx-fig svg{filter:none !important}
     <p class="nmflow-period">回復期</p>
     <p class="nmflow-title">移す</p>
     <div class="nmflow-details">
-      <p>抜管後は嚥下を確かめて経口へ（経口 ＞ 経鼻胃管 ＞ 経鼻空腸管 ＞ 静脈栄養の順）</p>
+      <p>抜管後は嚥下を確かめて経口へ</p>
+      <ol class="nmflow-routes" role="list">
+        <li>経口</li>
+        <li>経鼻胃管</li>
+        <li>経鼻空腸管</li>
+        <li>静脈栄養</li>
+      </ol>
       <p>経口で足りなければ栄養補助食品で足す</p>
     </div>
     <p class="nmflow-chapter">§9</p>
@@ -4233,8 +4477,13 @@ figure.fig.cx-fig svg{filter:none !important}
 <div class="nmrefeed">
   <div class="nmrefeed-phase nmrefeed-before">
     <p class="nmrefeed-heading">始める前</p>
-    <p class="nmrefeed-detail">高リスクか確かめる（表3の左の1つ以上、または右の2つ以上）</p>
-    <p class="nmrefeed-detail">ビタメジンを1週間（当院）</p>
+    <div class="nmrefeed-risk">
+      <p class="nmrefeed-detail"><strong>高リスク</strong>か確かめる（表の1つ以上、または2つ以上）</p>
+      <p class="nmrefeed-detail nmrefeed-medication">
+        ビタメジンを1週間（当院）
+        <span class="nmrefeed-arrow nmrefeed-risk-arrow" aria-hidden="true"></span>
+      </p>
+    </div>
     <span class="nmrefeed-arrow nmrefeed-phase-arrow" aria-hidden="true"></span>
   </div>
 
@@ -4245,39 +4494,44 @@ figure.fig.cx-fig svg{filter:none !important}
   </div>
 
   <div class="nmrefeed-branches">
-    <div class="nmrefeed-branch-label nmrefeed-stable">
-      <span class="nmrefeed-branch-in" aria-hidden="true"></span>
-      <p>リンが保たれている</p>
-      <span class="nmrefeed-arrow nmrefeed-branch-arrow" aria-hidden="true"></span>
+    <div class="nmrefeed-stable-path">
+      <div class="nmrefeed-branch-label nmrefeed-stable">
+        <span class="nmrefeed-branch-in" aria-hidden="true"></span>
+        <p>リンが保たれている</p>
+        <span class="nmrefeed-arrow nmrefeed-branch-arrow" aria-hidden="true"></span>
+      </div>
+      <p class="nmrefeed-stable-outcome">プロトコールのまま上げる</p>
     </div>
-    <p class="nmrefeed-stable-outcome">プロトコールのまま上げる</p>
 
     <div class="nmrefeed-branch-label nmrefeed-falling">
       <span class="nmrefeed-branch-in" aria-hidden="true"></span>
-      <p>72時間以内にリン <span class="nmrefeed-unit">0.65 mmol/L</span>（約<span class="nmrefeed-unit">2.0 mg/dL</span>）未満、または入室後の最低値から <span class="nmrefeed-unit">0.16 mmol/L</span>（約<span class="nmrefeed-unit">0.5 mg/dL</span>）を超えて低下</p>
+      <p>
+        <span class="nmrefeed-criterion">リン <span class="nmrefeed-unit">0.65 mmol/L</span><span class="nmrefeed-unit">（約2.0 mg/dL）</span><span class="nmrefeed-unit">未満、</span></span>
+        <span class="nmrefeed-criterion">または <span class="nmrefeed-unit">0.16 mmol/L</span><span class="nmrefeed-unit">（約0.5 mg/dL）</span>を超えて低下</span>
+      </p>
       <span class="nmrefeed-arrow nmrefeed-branch-arrow" aria-hidden="true"></span>
     </div>
     <div class="nmrefeed-phase nmrefeed-treatment">
       <p class="nmrefeed-heading">リンが下がったとき</p>
-      <p class="nmrefeed-return">戻す途中でリン <span class="nmrefeed-unit">0.71 mmol/L</span>（約<span class="nmrefeed-unit">2.2 mg/dL</span>）未満 → <span class="nmrefeed-unit">20 kcal/時</span>に戻す</p>
+      <p class="nmrefeed-return">途中でリン <span class="nmrefeed-unit">0.71 mmol/L</span><span class="nmrefeed-unit">（約2.2 mg/dL）</span>未満 <strong class="nmrefeed-unit">→ 20 kcal/時に戻す</strong></p>
       <ol class="nmrefeed-steps" role="list">
         <li class="nmrefeed-step">
-          <p>補充して <span class="nmrefeed-unit">20 kcal/時</span>に絞る（48時間以上。リンの補充が要らなくなったら次へ）</p>
+          <p>補充して <strong class="nmrefeed-unit">20 kcal/時</strong><span class="nmrefeed-unit">に絞る</span><span class="nmrefeed-duration">（48時間以上）</span></p>
           <span class="nmrefeed-arrow nmrefeed-step-arrow" aria-hidden="true"></span>
         </li>
         <li class="nmrefeed-step">
-          <p><span class="nmrefeed-unit">40 kcal/時</span>（24時間）</p>
+          <p><strong class="nmrefeed-unit">40 kcal/時</strong><span class="nmrefeed-duration">（24時間）</span></p>
           <span class="nmrefeed-arrow nmrefeed-step-arrow" aria-hidden="true"></span>
         </li>
         <li class="nmrefeed-step">
-          <p><span class="nmrefeed-unit">60 kcal/時</span>（24時間）</p>
+          <p><strong class="nmrefeed-unit">60 kcal/時</strong><span class="nmrefeed-duration">（24時間）</span></p>
           <span class="nmrefeed-arrow nmrefeed-step-arrow" aria-hidden="true"></span>
         </li>
         <li class="nmrefeed-step">
-          <p>目標の80%（24時間）→ 100%</p>
+          <p><strong>目標の80%</strong><span class="nmrefeed-duration">（24時間）</span><strong class="nmrefeed-unit">→ 100%</strong></p>
         </li>
       </ol>
-      <p class="nmrefeed-note">リンが下がったあとは電解質を1日2〜3回測る（ESPEN）。手順は Refeeding Syndrome Trial</p>
+      <p class="nmrefeed-note">Refeeding Syndrome Trial の手順。電解質は1日2〜3回測る（ESPEN）</p>
     </div>
   </div>
 </div>

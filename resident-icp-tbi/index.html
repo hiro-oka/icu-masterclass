@@ -2253,8 +2253,20 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   fill: var(--ts-ink);
 }
 
+.rbicpf1 .rbicpf1-volume-bracket {
+  fill: none;
+  stroke: var(--ts-sub);
+  stroke-width: 4;
+}
+
 .rbicpf1 .rbicpf1-csf-flow {
   fill: var(--ts-teal);
+}
+
+.rbicpf1 .rbicpf1-blood-stem {
+  fill: none;
+  stroke: var(--ts-violet);
+  stroke-width: 14;
 }
 
 .rbicpf1 .rbicpf1-blood-flow {
@@ -2262,17 +2274,45 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbicpf1 .rbicpf1-barriers {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20% minmax(0, 1fr);
+  align-items: center;
+  row-gap: .26rem;
+  margin-left: 50%;
   padding: .32rem 0 .48rem;
-  border: 1px solid var(--ts-rose);
+  outline: 1px solid var(--ts-rose);
+  outline-offset: -1px;
   border-radius: .35rem;
   background: var(--ts-rose-s);
-  text-align: center;
+}
+
+.rbicpf1 .rbicpf1-barriers::before,
+.rbicpf1 .rbicpf1-barriers::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4.375%;
+  transform: translateX(-50%);
+  content: "";
+}
+
+.rbicpf1 .rbicpf1-barriers::before {
+  left: -50%;
+  background: var(--ts-teal);
+}
+
+.rbicpf1 .rbicpf1-barriers::after {
+  left: 10%;
+  background: var(--ts-violet);
 }
 
 .rbicpf1 .rbicpf1-barriers-title {
-  margin: 0 .55rem .36rem;
-  padding-bottom: .24rem;
+  grid-column: 2;
+  margin: 0 .35rem 0 0;
+  padding-bottom: .2rem;
   border-bottom: 1px solid var(--ts-rose);
+  font-size: .82rem;
   font-weight: 700;
 }
 
@@ -2282,23 +2322,20 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbicpf1 .rbicpf1-barrier {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  justify-items: center;
-  gap: .15rem;
-  padding: 0 .3rem;
+  padding-right: .35rem;
   font-size: .82rem;
   font-weight: 600;
 }
 
-.rbicpf1 .rbicpf1-barrier p {
-  align-self: center;
-}
-
 .rbicpf1 .rbicpf1-cross {
   position: relative;
-  width: .85rem;
-  height: .85rem;
+  z-index: 1;
+  justify-self: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border: .14rem solid var(--ts-rose-s);
+  border-radius: 50%;
+  background: var(--ts-rose-s);
 }
 
 .rbicpf1 .rbicpf1-cross::before,
@@ -2350,6 +2387,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-weight: 700;
 }
 
+.rbicpf1 .rbicpf1-reference {
+  white-space: nowrap;
+}
+
 @media screen and (max-width:600px) {
   .rbicpf1 {
     grid-template-columns: minmax(0, 1fr);
@@ -2384,11 +2425,11 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbicpf2 .rbicpf2-compensation-band {
-  fill: color-mix(in srgb, var(--ts-teal-s) 75%, var(--ts-paper));
+  stop-color: color-mix(in srgb, var(--ts-teal-s) 75%, var(--ts-paper));
 }
 
 .rbicpf2 .rbicpf2-steep-band {
-  fill: color-mix(in srgb, var(--ts-rose-s) 75%, var(--ts-paper));
+  stop-color: color-mix(in srgb, var(--ts-rose-s) 75%, var(--ts-paper));
 }
 
 .rbicpf2 .rbicpf2-plot path {
@@ -2396,26 +2437,28 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   vector-effect: non-scaling-stroke;
 }
 
-.rbicpf2 .rbicpf2-boundary {
-  stroke: var(--ts-line);
-  stroke-width: 1;
-}
-
 .rbicpf2 .rbicpf2-axes {
   stroke: var(--ts-sub);
   stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .rbicpf2 .rbicpf2-guides {
   stroke: var(--ts-sub);
   stroke-width: 1;
   stroke-dasharray: 2 3;
-  opacity: .65;
+  opacity: .8;
 }
 
-.rbicpf2 .rbicpf2-leaders {
+.rbicpf2 .rbicpf2-leaders,
+.rbicpf2 .rbicpf2-normal-range {
   stroke: var(--ts-sub);
   stroke-width: 1;
+}
+
+.rbicpf2 .rbicpf2-normal-range {
+  stroke-dasharray: 3 3;
 }
 
 .rbicpf2 .rbicpf2-curve {
@@ -3917,7 +3960,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">頭蓋内圧管理と重症頭部外傷</h1>
 <p class="sub">数字を疑い、全身を整え、帯で判断して1段ずつ上げる — 頭蓋内の生理、測り方、Tier zero〜3、重症頭部外傷の最初の数時間と手術、全身管理、回復期と予後、落とし穴、主要試験</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-11-28</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-04</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3986,16 +4029,17 @@ figure.fig.cx-fig svg{filter:none !important}
 <div class="rbicpf1">
   <div class="rbicpf1-model">
     <p class="rbicpf1-input">容積が増える（血腫、浮腫など）</p>
-    <svg class="rbicpf1-skull" width="640" height="306" viewBox="0 0 640 306" role="img" aria-labelledby="rbicpf1-skull-title rbicpf1-brain rbicpf1-csf rbicpf1-blood">
+    <svg class="rbicpf1-skull" width="640" height="328" viewBox="0 0 640 328" role="img" aria-labelledby="rbicpf1-skull-title rbicpf1-brain rbicpf1-csf rbicpf1-blood">
       <text class="rbicpf1-skull-title" id="rbicpf1-skull-title" x="34" y="59">頭蓋（硬い箱）</text>
       <path class="rbicpf1-brain-fill" d="M35 82H605V186H35Z" />
       <path class="rbicpf1-csf-fill" d="M35 186H320V268H35Z" />
       <path class="rbicpf1-blood-fill" d="M320 186H605V268H320Z" />
       <path class="rbicpf1-divider" d="M35 186H605M320 186V268" />
       <rect class="rbicpf1-shell" x="35" y="82" width="570" height="186" rx="5" />
-      <path class="rbicpf1-pressure" d="M311 0H329V56H346L320 91L294 56H311Z" />
-      <path class="rbicpf1-csf-flow" d="M153 243H167V306H153Z" />
-      <path class="rbicpf1-blood-flow" d="M473 243H487V306H473Z" />
+      <path class="rbicpf1-volume-bracket" d="M35 82V71H605V82" />
+      <path class="rbicpf1-pressure" d="M311 0H329V43H346L320 73L294 43H311Z" />
+      <path class="rbicpf1-csf-flow" d="M153 243H167V328H153Z" />
+      <path class="rbicpf1-blood-stem" d="M480 243V268C480 296 352 290 352 323V328" />
       <g class="rbicpf1-compartments" text-anchor="middle">
         <text id="rbicpf1-brain" x="320" y="150">脳</text>
         <text id="rbicpf1-csf" x="160" y="227">髄液</text>
@@ -4005,21 +4049,16 @@ figure.fig.cx-fig svg{filter:none !important}
 
     <div class="rbicpf1-barriers">
       <p class="rbicpf1-barriers-title">逃げ道を塞ぐもの</p>
-      <div class="rbicpf1-pair">
-        <div class="rbicpf1-barrier">
-          <span class="rbicpf1-cross" aria-hidden="true"></span>
-          <p>首を締める固定物</p>
-        </div>
-        <div class="rbicpf1-barrier">
-          <span class="rbicpf1-cross" aria-hidden="true"></span>
-          <p>胸腔内圧・<wbr>腹腔内圧の上昇</p>
-        </div>
-      </div>
+      <span class="rbicpf1-cross" aria-hidden="true"></span>
+      <p class="rbicpf1-barrier">首を締める固定物</p>
+      <span class="rbicpf1-cross" aria-hidden="true"></span>
+      <p class="rbicpf1-barrier">胸腔内圧・<wbr>腹腔内圧の上昇</p>
     </div>
 
-    <svg class="rbicpf1-exits" width="640" height="55" viewBox="0 0 640 55" aria-hidden="true">
-      <path class="rbicpf1-csf-flow" d="M153 0H167V29H182L160 55L138 29H153Z" />
-      <path class="rbicpf1-blood-flow" d="M473 0H487V29H502L480 55L458 29H473Z" />
+    <svg class="rbicpf1-exits" width="640" height="76" viewBox="0 0 640 76" aria-hidden="true">
+      <path class="rbicpf1-csf-flow" d="M153 0H167V50H182L160 76L138 50H153Z" />
+      <path class="rbicpf1-blood-stem" d="M352 0C352 27 480 14 480 50" />
+      <path class="rbicpf1-blood-flow" d="M458 50H502L480 76Z" />
     </svg>
     <div class="rbicpf1-pair">
       <p class="rbicpf1-destination rbicpf1-destination-csf">髄液を脊髄側へ</p>
@@ -4027,7 +4066,7 @@ figure.fig.cx-fig svg{filter:none !important}
     </div>
   </div>
 
-  <p class="rbicpf1-conclusion">逃げ道が尽きると、<wbr>少しの容積でICPが上がる（図2）</p>
+  <p class="rbicpf1-conclusion">逃げ道が尽きると、<wbr>少しの容積でICPが上がる<wbr><span class="rbicpf1-reference">（図2）</span></p>
 </div>
 <figcaption>図1. Monro-Kellie則と2つの速い代償経路。略語：CSF＝脳脊髄液。</figcaption>
 </figure>
@@ -4040,17 +4079,23 @@ figure.fig.cx-fig svg{filter:none !important}
 <div class="rbicpf2" role="img" aria-label="頭蓋内の圧–容積曲線（コンプライアンス曲線）" aria-describedby="rbicpf2-icp rbicpf2-volume rbicpf2-compensation-name rbicpf2-small-change rbicpf2-normal rbicpf2-steep-name rbicpf2-large-change">
   <div class="rbicpf2-chart">
     <svg class="rbicpf2-plot" width="900" height="520" viewBox="0 0 900 520" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <rect class="rbicpf2-compensation-band" x="65" y="65" width="490" height="405" />
-      <rect class="rbicpf2-steep-band" x="555" y="65" width="315" height="405" />
-      <path class="rbicpf2-boundary" d="M555 65V470" />
-      <path class="rbicpf2-axes" d="M65 65V470H870" />
+      <defs>
+        <linearGradient id="rbicpf2-bands" gradientUnits="userSpaceOnUse" x1="480" y1="65" x2="630" y2="65">
+          <stop class="rbicpf2-compensation-band" offset="0" />
+          <stop class="rbicpf2-steep-band" offset="1" />
+        </linearGradient>
+      </defs>
+      <rect x="65" y="65" width="805" height="405" fill="url(#rbicpf2-bands)" />
+      <path class="rbicpf2-axes" d="M65 65V470H870 M55 77L65 65L75 77 M858 462L870 470L858 478" />
 
       <path class="rbicpf2-guides" d="M150 433V445 M251 423V445 M150 433H278 M251 423H278 M704 292V323 M805 147V323 M704 292H839 M805 147H839" />
-      <path class="rbicpf2-leaders" d="M445 158V398 M278 325V423 M839 292V386" />
+      <path class="rbicpf2-leaders" d="M278 325V423 M839 292V386" />
+      <path class="rbicpf2-normal-range" d="M310 158V296 M115 305V296H505V305" />
       <path class="rbicpf2-curve" d="M85 435 C106 435 129 434 150 433 C191 431 218 428 251 423 C320 413 380 408 445 398 C484 392 515 384 555 372 C628 350 671 321 704 292 C751 250 780 205 805 147" />
       <path class="rbicpf2-point" d="M445 398h0" />
 
       <path class="rbicpf2-brackets" d="M150 445V457 M150 451H251 M251 445V457 M704 323V335 M704 329H805 M805 323V335 M266 423H290 M278 423V433 M266 433H290" />
+      <path class="rbicpf2-brackets" d="M196 446V456 M205 446V456 M750 324V334 M759 324V334" />
       <path class="rbicpf2-steep-bracket" d="M827 147H851 M839 147V292 M827 292H851" />
     </svg>
 

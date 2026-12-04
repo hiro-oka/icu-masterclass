@@ -3003,10 +3003,16 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   background: var(--ts-orange-s);
 }
 
+.rbtemp4 .rbtemp4-callout-number,
+.rbtemp4 .rbtemp4-narrow-view {
+  display: none;
+}
+
 .rbtemp4 .rbtemp4-section {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 900 / 332;
 }
 
 .rbtemp4 .rbtemp4-floor {
@@ -3015,57 +3021,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   stroke-width: 2;
 }
 
-.rbtemp4 .rbtemp4-tub,
-.rbtemp4 .rbtemp4-sheet,
-.rbtemp4 .rbtemp4-ice,
-.rbtemp4 .rbtemp4-monitor,
-.rbtemp4 .rbtemp4-monitor-base {
-  fill: var(--ts-paper);
-  stroke: var(--ts-ink);
-  stroke-width: 2.5;
-  stroke-linejoin: round;
-}
-
-.rbtemp4 .rbtemp4-sheet,
-.rbtemp4 .rbtemp4-ice {
-  stroke: var(--ts-sub);
-}
-
-.rbtemp4 .rbtemp4-water,
-.rbtemp4 .rbtemp4-puddle {
-  fill: var(--ts-teal-s);
-}
-
-.rbtemp4 .rbtemp4-contour {
-  fill: color-mix(in srgb, var(--ts-paper) 70%, var(--ts-line));
-  stroke: var(--ts-ink);
-  stroke-width: 2.7;
-  stroke-linejoin: round;
-}
-
-.rbtemp4 .rbtemp4-limb,
-.rbtemp4 .rbtemp4-rim,
-.rbtemp4 .rbtemp4-stand {
-  fill: none;
-  stroke: var(--ts-ink);
-  stroke-linecap: round;
-  stroke-width: 3;
-}
-
-.rbtemp4 .rbtemp4-limb {
-  stroke-width: 2;
-}
-
-.rbtemp4 .rbtemp4-surface {
-  fill: none;
-  stroke: var(--ts-teal);
-  stroke-width: 2;
-}
-
 .rbtemp4 .rbtemp4-cable-bed,
-.rbtemp4 .rbtemp4-cable,
-.rbtemp4 .rbtemp4-screen-grid,
-.rbtemp4 .rbtemp4-trace {
+.rbtemp4 .rbtemp4-cable {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -3076,27 +3033,9 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   stroke-width: 7;
 }
 
-.rbtemp4 .rbtemp4-cable,
-.rbtemp4 .rbtemp4-trace {
+.rbtemp4 .rbtemp4-cable {
   stroke: var(--ts-teal);
   stroke-width: 3.5;
-}
-
-.rbtemp4 .rbtemp4-probe {
-  fill: var(--ts-teal);
-  stroke: var(--ts-paper);
-  stroke-width: 2;
-}
-
-.rbtemp4 .rbtemp4-screen {
-  fill: var(--ts-teal-s);
-  stroke: var(--ts-sub);
-  stroke-width: 1.6;
-}
-
-.rbtemp4 .rbtemp4-screen-grid {
-  stroke: var(--ts-line);
-  stroke-width: 1.4;
 }
 
 .rbtemp4 .rbtemp4-leaders path {
@@ -3108,6 +3047,16 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbtemp4 .rbtemp4-leader-tips {
   fill: var(--ts-sub);
+}
+
+.rbtemp4 .rbtemp4-markers {
+  fill: var(--ts-ink);
+  stroke: var(--ts-paper);
+  stroke-width: 3;
+  paint-order: stroke;
+  font-size: 28px;
+  font-weight: 650;
+  text-anchor: middle;
 }
 
 .rbtemp4 .rbtemp4-lists {
@@ -3174,17 +3123,31 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbtemp4 .rbtemp4-risk-items li {
   display: grid;
-  grid-template-columns: minmax(0, 1.14fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.04fr) 1rem minmax(0, 1fr);
   align-items: center;
-  column-gap: .33rem;
+  column-gap: .25rem;
 }
 
-.rbtemp4 .rbtemp4-risk-items li > span:nth-child(2) {
+.rbtemp4 .rbtemp4-risk-items {
+  grid-auto-rows: 1fr;
+}
+
+.rbtemp4 .rbtemp4-risk-items li > span[aria-hidden="true"] {
   color: var(--ts-sub);
+  text-align: center;
 }
 
 .rbtemp4 .rbtemp4-risk-items li > span:last-child {
+  grid-column: 3;
   font-weight: 650;
+}
+
+.rbtemp4 .rbtemp4-risk-action {
+  justify-self: start;
+  padding-inline: .3rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .25rem;
+  background: var(--ts-orange-s);
 }
 
 @media screen and (max-width: 600px) {
@@ -3192,10 +3155,43 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .rbtemp4 .rbtemp4-diagram {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .3rem;
+  }
+
+  .rbtemp4 .rbtemp4-callouts {
+    display: contents;
+  }
+
+  .rbtemp4 .rbtemp4-section {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    aspect-ratio: 630 / 306;
+  }
+
+  .rbtemp4 .rbtemp4-wide-view {
+    display: none;
+  }
+
+  .rbtemp4 .rbtemp4-narrow-view {
+    display: inline;
+  }
+
   .rbtemp4 .rbtemp4-callout {
-    width: calc(100% - .2rem);
-    padding-inline: .12rem;
+    display: flex;
+    align-items: center;
+    gap: .3rem;
+    width: 100%;
+    padding: .22rem .28rem;
     font-size: .82rem;
+    text-align: left;
+  }
+
+  .rbtemp4 .rbtemp4-callout-number {
+    display: inline;
+    flex: none;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}
@@ -3827,68 +3823,117 @@ figure.fig.cx-fig svg{filter:none !important}
 <div class="rbtemp4">
   <div class="rbtemp4-diagram">
     <div class="rbtemp4-callouts rbtemp4-callouts-top">
-      <p class="rbtemp4-callout">タブをまたいだ<wbr>シーツで<wbr>体を支える</p>
-      <p class="rbtemp4-callout">頭部は<wbr>水面より上</p>
-      <p class="rbtemp4-callout">深部体温を<wbr>連続表示<wbr>（膀胱温か<wbr>直腸温）</p>
+      <p class="rbtemp4-callout"><span class="rbtemp4-callout-number" aria-hidden="true">①</span><span>タブをまたいだ<wbr>シーツで<wbr>体を支える</span></p>
+      <p class="rbtemp4-callout"><span class="rbtemp4-callout-number" aria-hidden="true">②</span><span>頭部は<wbr>水面より上</span></p>
+      <p class="rbtemp4-callout"><span class="rbtemp4-callout-number" aria-hidden="true">③</span><span>深部体温を<wbr>連続表示<wbr>（膀胱温か<wbr>直腸温）</span></p>
     </div>
 
-    <svg class="rbtemp4-section" width="900" height="332" viewBox="0 0 900 332" aria-hidden="true" focusable="false">
-      <path class="rbtemp4-floor" d="M38 296H865" />
-      <path class="rbtemp4-tub" d="M75 125H644L633 268Q631 284 615 284H98Q82 284 81 268Z" />
-      <path class="rbtemp4-water" d="M92 165H627L620 264Q619 270 612 270H101Q94 270 94 263Z" />
+    <svg class="rbtemp4-section" width="900" height="332" aria-hidden="true" focusable="false">
+      <defs>
+        <g id="rbtemp4-bath">
+          <path fill="var(--ts-paper)" stroke="var(--ts-ink)" stroke-width="2.5" stroke-linejoin="round" d="M75 125H644L633 268Q631 284 615 284H98Q82 284 81 268Z" />
+          <path fill="var(--ts-teal-s)" d="M92 165H627L620 264Q619 270 612 270H101Q94 270 94 263Z" />
+          <path fill="none" stroke="var(--ts-teal)" stroke-width="2" d="M93 165H627" />
+          <g fill="var(--ts-paper)" stroke="var(--ts-sub)" stroke-width="2.5" stroke-linejoin="round">
+            <rect x="109" y="177" width="19" height="12" rx="3" transform="rotate(-13 118 183)" />
+            <rect x="121" y="206" width="17" height="12" rx="3" transform="rotate(16 129 212)" />
+            <rect x="148" y="230" width="21" height="12" rx="3" transform="rotate(-15 158 236)" />
+            <rect x="551" y="218" width="20" height="13" rx="3" transform="rotate(-19 561 224)" />
+            <rect x="585" y="179" width="21" height="13" rx="3" transform="rotate(14 595 185)" />
+            <rect x="590" y="238" width="15" height="11" rx="3" transform="rotate(-10 597 243)" />
+          </g>
+          <path fill="none" stroke="var(--ts-ink)" stroke-width="3" stroke-linecap="round" d="M59 125H111M607 125H659" />
+          <path fill="var(--ts-paper)" stroke="var(--ts-sub)" stroke-width="3" stroke-linejoin="round" d="M60 167L65 132Q67 118 83 118H111Q130 118 149 163C176 221 246 243 344 244C427 245 482 220 524 175C541 156 550 150 568 148C589 145 599 118 618 118H640Q655 118 658 134L663 169L650 174L645 138Q644 133 637 133H619C606 133 599 160 572 164C556 166 550 170 536 186C491 235 436 259 344 259C243 259 165 234 136 170Q119 133 109 133H85Q80 133 79 139L74 174Z" />
+          <path fill="color-mix(in srgb, var(--ts-paper) 70%, var(--ts-line))" stroke="var(--ts-ink)" stroke-width="2.7" stroke-linejoin="round" d="M495 177L520 168L537 154C533 141 539 129 550 122C564 113 587 116 593 131C600 147 580 158 565 159C545 162 539 175 523 188C490 218 458 232 419 239C369 247 337 244 302 242C252 238 209 222 173 200L151 187Q145 182 148 174Q152 168 159 172L188 185C227 199 261 204 300 205C329 201 348 195 371 190C404 183 428 187 457 182Z" />
+          <path fill="none" stroke="var(--ts-ink)" stroke-width="2" stroke-linecap="round" d="M419 201C397 208 367 220 341 222L325 220Q315 220 312 225Q310 230 323 233C366 243 410 223 439 215" />
+        </g>
 
-      <path class="rbtemp4-sheet" d="M60 167L64 131Q66 117 82 120H111Q127 120 144 149C188 216 248 243 344 243C432 243 485 215 523 168C546 141 577 124 614 120H641Q655 120 657 134L661 167L648 171L643 138H615C586 141 557 158 535 185C491 234 432 256 344 256C248 256 184 230 133 162Q120 138 109 138H80L74 172Z" />
-      <path class="rbtemp4-contour" d="M495 177L520 168L537 154C533 141 539 129 550 122C564 113 587 116 593 131C600 147 580 158 565 159C545 162 539 175 523 188C490 218 458 232 419 239C369 247 337 243 302 243C252 242 209 230 173 207L151 191Q145 186 148 178Q152 172 159 176L188 190C227 205 261 211 300 213C329 209 348 202 371 195C403 186 428 187 457 182Z" />
-      <path class="rbtemp4-limb" d="M419 201C397 208 367 220 341 222L325 220Q315 220 312 225Q310 230 323 233C366 243 410 223 439 215" />
-      <path class="rbtemp4-surface" d="M93 165H134M153 165H514M551 165H627" />
+        <g id="rbtemp4-floor-water">
+          <ellipse fill="var(--ts-teal-s)" cx="453" cy="299" rx="75" ry="13" />
+          <path fill="none" stroke="var(--ts-line)" stroke-width="2" d="M395 299Q424 306 458 304M475 295Q489 294 503 297" />
+        </g>
 
-      <g class="rbtemp4-ice">
-        <rect x="109" y="177" width="19" height="12" rx="3" transform="rotate(-13 118 183)" />
-        <rect x="121" y="206" width="17" height="12" rx="3" transform="rotate(16 129 212)" />
-        <rect x="148" y="230" width="21" height="12" rx="3" transform="rotate(-15 158 236)" />
-        <rect x="551" y="218" width="20" height="13" rx="3" transform="rotate(-19 561 224)" />
-        <rect x="585" y="179" width="21" height="13" rx="3" transform="rotate(14 595 185)" />
-        <rect x="590" y="238" width="15" height="11" rx="3" transform="rotate(-10 597 243)" />
-      </g>
-      <path class="rbtemp4-rim" d="M62 125H105M607 125H652" />
+        <g id="rbtemp4-monitor-assembly">
+          <path fill="none" stroke="var(--ts-ink)" stroke-width="3" stroke-linecap="round" d="M724 157V288M829 157V288" />
+          <path fill="none" stroke="var(--ts-ink)" stroke-width="3" stroke-linecap="round" d="M711 155H842M725 222H829" />
+          <path fill="var(--ts-paper)" stroke="var(--ts-ink)" stroke-width="2.5" stroke-linejoin="round" d="M764 129H788V145H804V155H748V145H764Z" />
+          <rect fill="var(--ts-paper)" stroke="var(--ts-ink)" stroke-width="2.5" x="710" y="46" width="132" height="86" rx="8" />
+          <rect fill="var(--ts-teal-s)" stroke="var(--ts-sub)" stroke-width="1.6" x="722" y="57" width="108" height="63" rx="3" />
+          <path fill="none" stroke="var(--ts-line)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" d="M734 68V109H818M731 71L734 68L737 71M815 106L818 109L815 112M735 79H817M735 94H817" />
+          <path fill="none" stroke="var(--ts-teal)" stroke-width="2" stroke-dasharray="3 2" d="M750 78H802V98" />
+          <path fill="none" stroke="var(--ts-teal)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M739 75L750 78L761 85L775 86L787 94L802 98L816 103" />
+          <circle fill="var(--ts-paper)" stroke="var(--ts-teal)" stroke-width="2" cx="750" cy="78" r="3" />
+          <circle fill="var(--ts-paper)" stroke="var(--ts-teal)" stroke-width="2" cx="802" cy="98" r="3" />
+          <rect fill="var(--ts-paper)" stroke="var(--ts-teal)" stroke-width="2" x="705" y="84" width="9" height="12" rx="2" />
+        </g>
 
-      <ellipse class="rbtemp4-puddle" cx="453" cy="299" rx="75" ry="13" />
-      <path class="rbtemp4-floor" d="M395 299Q424 306 458 304M475 295Q489 294 503 297" />
+        <path id="rbtemp4-cable-start" d="M284 241C271 249 261 242 254 229C241 208 248 173 279 147" />
+        <path id="rbtemp4-cable-end" d="M279 147C341 93 500 64 576 83C624 95 666 108 707 90" />
+        <g id="rbtemp4-insertion">
+          <path fill="none" stroke="var(--ts-teal)" stroke-width="2" stroke-dasharray="3 2" d="M284 241Q289 233 298 230" />
+          <circle fill="var(--ts-teal)" stroke="var(--ts-paper)" stroke-width="1.5" cx="298" cy="230" r="4" />
+        </g>
+      </defs>
 
-      <path class="rbtemp4-cable-bed" d="M368 209C439 208 461 134 498 106C554 62 590 106 633 107C672 108 686 88 711 90" />
-      <path class="rbtemp4-cable" d="M368 209C439 208 461 134 498 106C554 62 590 106 633 107C672 108 686 88 711 90" />
-      <circle class="rbtemp4-probe" cx="368" cy="209" r="5" />
+      <svg class="rbtemp4-wide-view" width="100%" height="100%" viewBox="0 0 900 332">
+        <path class="rbtemp4-floor" d="M38 296H865" />
+        <use href="#rbtemp4-bath" />
+        <use href="#rbtemp4-floor-water" />
+        <use class="rbtemp4-cable-bed" href="#rbtemp4-cable-start" />
+        <use class="rbtemp4-cable-bed" href="#rbtemp4-cable-end" />
+        <use class="rbtemp4-cable" href="#rbtemp4-cable-start" />
+        <use class="rbtemp4-cable" href="#rbtemp4-cable-end" />
+        <use href="#rbtemp4-insertion" />
+        <use href="#rbtemp4-monitor-assembly" />
 
-      <path class="rbtemp4-stand" d="M724 157V288M829 157V288" />
-      <path class="rbtemp4-stand" d="M711 155H842M725 222H829" />
-      <path class="rbtemp4-monitor-base" d="M764 129H788V145H804V155H748V145H764Z" />
-      <rect class="rbtemp4-monitor" x="710" y="46" width="132" height="86" rx="8" />
-      <rect class="rbtemp4-screen" x="722" y="57" width="108" height="63" rx="3" />
-      <path class="rbtemp4-screen-grid" d="M734 68V109H816M735 79H816M735 94H816" />
-      <path class="rbtemp4-trace" d="M737 76L748 78L756 86L771 86L784 95L800 98L815 103" />
+        <g class="rbtemp4-leaders">
+          <path d="M150 0V24H45V143L66 150" />
+          <path d="M450 0V34H572V112" />
+          <path d="M750 0V39" />
+          <path d="M150 332V319H26V165H91" />
+          <path d="M450 332V312" />
+          <path d="M750 332V319H866V78H808" />
+        </g>
+        <g class="rbtemp4-leader-tips">
+          <circle cx="66" cy="150" r="3" />
+          <circle cx="572" cy="112" r="3" />
+          <circle cx="750" cy="39" r="3" />
+          <circle cx="91" cy="165" r="3" />
+          <circle cx="450" cy="312" r="3" />
+        </g>
+      </svg>
 
-      <g class="rbtemp4-leaders">
-        <path d="M150 0V24H45V143L66 150" />
-        <path d="M450 0V34H572V110" />
-        <path d="M750 0V39" />
-        <path d="M150 332V319H26V165H91" />
-        <path d="M450 332V312" />
-        <path d="M750 332V319H866V104H824" />
-      </g>
-      <g class="rbtemp4-leader-tips">
-        <circle cx="66" cy="150" r="3" />
-        <circle cx="572" cy="110" r="3" />
-        <circle cx="750" cy="39" r="3" />
-        <circle cx="91" cy="165" r="3" />
-        <circle cx="450" cy="312" r="3" />
-        <circle cx="824" cy="104" r="3" />
-      </g>
+      <svg class="rbtemp4-narrow-view" width="100%" height="100%" viewBox="40 24 630 306">
+        <path class="rbtemp4-floor" d="M47 296H662" />
+        <g transform="translate(6 0) scale(.79 1)">
+          <use href="#rbtemp4-bath" />
+          <use href="#rbtemp4-floor-water" />
+          <use class="rbtemp4-cable-bed" href="#rbtemp4-cable-start" />
+          <use class="rbtemp4-cable" href="#rbtemp4-cable-start" />
+          <use href="#rbtemp4-insertion" />
+        </g>
+        <path class="rbtemp4-cable-bed" d="M226.41 147C291 81 402 63 466 75C501 82 513 97 533 90" />
+        <path class="rbtemp4-cable" d="M226.41 147C291 81 402 63 466 75C501 82 513 97 533 90" />
+        <use href="#rbtemp4-monitor-assembly" transform="translate(-174 0)" />
+
+        <g class="rbtemp4-leaders">
+          <path d="M96 100V118M458 103V112M564 45V51M120 163V173H108M364 313V307M646 144H660V78H634" />
+        </g>
+        <g class="rbtemp4-markers">
+          <text x="96" y="96">①</text>
+          <text x="458" y="105">②</text>
+          <text x="564" y="47">③</text>
+          <text x="121" y="162">④</text>
+          <text x="364" y="327">⑤</text>
+          <text x="640" y="151">⑥</text>
+        </g>
+      </svg>
     </svg>
 
     <div class="rbtemp4-callouts rbtemp4-callouts-bottom">
-      <p class="rbtemp4-callout">氷水 1〜5℃</p>
-      <p class="rbtemp4-callout rbtemp4-callout-danger">床の水：転倒</p>
-      <p class="rbtemp4-callout">℃/分は<wbr>この値から<wbr>計算する</p>
+      <p class="rbtemp4-callout"><span class="rbtemp4-callout-number" aria-hidden="true">④</span><span>氷水 1〜5℃</span></p>
+      <p class="rbtemp4-callout rbtemp4-callout-danger"><span class="rbtemp4-callout-number" aria-hidden="true">⑤</span><span>床の水：転倒</span></p>
+      <p class="rbtemp4-callout"><span class="rbtemp4-callout-number" aria-hidden="true">⑥</span><span>℃/分は<wbr>この値から<wbr>計算する</span></p>
     </div>
   </div>
 
@@ -3909,8 +3954,8 @@ figure.fig.cx-fig svg{filter:none !important}
       <ul class="rbtemp4-risk-items">
         <li><span>氷が皮膚に直接</span> <span aria-hidden="true">→</span> <span>凍傷</span></li>
         <li><span>床の水</span> <span aria-hidden="true">→</span> <span>スタッフの転倒</span></li>
-        <li><span>心電図電極が外れる</span> <span aria-hidden="true">→</span> <span>代替を用意</span></li>
-        <li><span>蘇生や処置の妨げ</span> <span aria-hidden="true">→</span> <span>配置を先に決める</span></li>
+        <li><span>心電図電極が外れる</span> <span class="rbtemp4-risk-action">代替を用意</span></li>
+        <li><span>蘇生や処置の妨げ</span> <span class="rbtemp4-risk-action">配置を先に決める</span></li>
       </ul>
     </div>
   </div>

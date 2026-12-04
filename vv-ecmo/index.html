@@ -2810,6 +2810,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   stop-color: var(--ts-violet);
 }
 
+.rbecmof9 .rbecmof9-blood-in-tip {
+  fill: var(--ts-violet);
+}
+
 .rbecmof9 .rbecmof9-oxygen-flow {
   stroke: var(--ts-orange);
 }
@@ -2824,6 +2828,16 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbecmof9 .rbecmof9-carbon-tip {
   fill: var(--ts-sub);
+}
+
+.rbecmof9 .rbecmof9-oxygen-dots {
+  fill: var(--ts-orange);
+  transform: translate(-2.2rem, -8px);
+}
+
+.rbecmof9 .rbecmof9-carbon-dots {
+  fill: var(--ts-sub);
+  transform: translate(1rem, -8px);
 }
 
 .rbecmof9 .rbecmof9-phase {
@@ -2946,14 +2960,27 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 @media screen and (max-width:600px) {
-  .rbecmof9 .rbecmof9-vessel {
-    min-block-size: 21rem;
+  .rbecmof9 .rbecmof9-phase {
+    gap: .3rem;
+    padding-block-start: .45rem;
+  }
+
+  .rbecmof9 .rbecmof9-phase-blood {
+    padding-block: 3.25rem .45rem;
+  }
+
+  .rbecmof9 .rbecmof9-port {
+    padding: .25rem .35rem;
   }
 
   .rbecmof9 .rbecmof9-actions {
     grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: 1fr;
     gap: .4rem;
+  }
+
+  .rbecmof9 .rbecmof9-action {
+    padding-block: .4rem;
   }
 }
 /* rbecmof13 */
@@ -3961,7 +3988,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">VV-ECMO 実戦管理ガイド</h1>
 <p class="sub">VV-ECMO を<strong>導入前から離脱後まで、時間の順に一本で追える資料</strong>です。「この装置は何をしているのか」から始めて、適応・導入・毎日の管理・トラブル対応・離脱・離脱後まで。</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師・臨床工学技士</span><span>最終更新 2026-12-02</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師・臨床工学技士</span><span>最終更新 2026-12-04</span></p>
 
 <div class="tools">
 <button class="btn sec" type="button" id="rs-copy" data-url="https://hiro-oka.github.io/icu-masterclass/vv-ecmo/">🔗 リンクをコピー</button>
@@ -4967,12 +4994,30 @@ figure.fig.cx-fig svg{filter:none !important}
         <marker id="rbecmof9-carbon-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
           <path class="rbecmof9-carbon-tip" d="M0 0L12 6L0 12Z"/>
         </marker>
+        <marker id="rbecmof9-blood-in-arrow" viewBox="0 0 12 12" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+          <path class="rbecmof9-blood-in-tip" d="M0 0L12 6L0 12Z"/>
+        </marker>
+        <g id="rbecmof9-many-dots">
+          <circle cx="4" cy="4" r="2.5"/>
+          <circle cx="13" cy="4" r="2.5"/>
+          <circle cx="22" cy="4" r="2.5"/>
+          <circle cx="8.5" cy="12" r="2.5"/>
+          <circle cx="17.5" cy="12" r="2.5"/>
+        </g>
+        <circle id="rbecmof9-one-dot" cx="13" cy="8" r="2.5"/>
       </defs>
       <line class="rbecmof9-membrane-line" x1="0%" y1="50%" x2="100%" y2="50%"/>
+      <line class="rbecmof9-blood-flow" x1="88%" y1="66%" x2="12%" y2="66%" marker-end="url(#rbecmof9-oxygen-arrow)"/>
+      <line class="rbecmof9-blood-flow" x1="88%" y1="82%" x2="88%" y2="66%" marker-end="url(#rbecmof9-blood-in-arrow)"/>
+      <line class="rbecmof9-blood-flow" x1="12%" y1="66%" x2="12%" y2="73%" marker-end="url(#rbecmof9-oxygen-arrow)"/>
+      <line class="rbecmof9-blood-flow" x1="12%" y1="73%" x2="12%" y2="82%"/>
+      <line class="rbecmof9-oxygen-flow" x1="24%" y1="37%" x2="24%" y2="61%" marker-end="url(#rbecmof9-oxygen-arrow)"/>
+      <line class="rbecmof9-carbon-flow" x1="76%" y1="66%" x2="76%" y2="37%" marker-end="url(#rbecmof9-carbon-arrow)"/>
       <line class="rbecmof9-gas-flow" x1="5%" y1="37%" x2="95%" y2="37%" marker-end="url(#rbecmof9-gas-arrow)"/>
-      <line class="rbecmof9-blood-flow" x1="95%" y1="68%" x2="5%" y2="68%" marker-end="url(#rbecmof9-oxygen-arrow)"/>
-      <line class="rbecmof9-oxygen-flow" x1="24%" y1="41%" x2="24%" y2="59%" marker-end="url(#rbecmof9-oxygen-arrow)"/>
-      <line class="rbecmof9-carbon-flow" x1="76%" y1="59%" x2="76%" y2="41%" marker-end="url(#rbecmof9-carbon-arrow)"/>
+      <use class="rbecmof9-oxygen-dots" href="#rbecmof9-many-dots" x="24%" y="42%"/>
+      <use class="rbecmof9-oxygen-dots" href="#rbecmof9-one-dot" x="24%" y="58%"/>
+      <use class="rbecmof9-carbon-dots" href="#rbecmof9-one-dot" x="76%" y="42%"/>
+      <use class="rbecmof9-carbon-dots" href="#rbecmof9-many-dots" x="76%" y="58%"/>
     </svg>
 
     <div class="rbecmof9-phase rbecmof9-phase-gas">
@@ -4997,8 +5042,8 @@ figure.fig.cx-fig svg{filter:none !important}
   </div>
 
   <div class="rbecmof9-actions">
-    <p class="rbecmof9-action rbecmof9-action-gas">CO₂ を下げる → sweep gas の流量を上げる</p>
-    <p class="rbecmof9-action rbecmof9-action-oxygen">酸素化を上げる → 血液流量、FDO₂</p>
+    <p class="rbecmof9-action rbecmof9-action-gas">CO₂ を下げる → sweep&nbsp;gas の流量を上げる</p>
+    <p class="rbecmof9-action rbecmof9-action-oxygen">酸素化を上げる → 血液流量、FDO₂ を上げる</p>
   </div>
   <p class="rbecmof9-note">FDO₂＝人工肺に流すガスの酸素濃度</p>
 </div>

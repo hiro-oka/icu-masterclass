@@ -759,7 +759,7 @@ function stop(){tw.forEach(t=>t.stop()); tw=[];}
 function set(g,on){L.filter(l=>+l.dataset.g===g).forEach(l=>V.full(l.querySelector('clipPath rect')||svg.querySelector('#fig-mode-select-c'+l.dataset.i+' rect'),+l.dataset.x0,+l.dataset.x1,on));}
 function draw(g){const ls=L.filter(l=>+l.dataset.g===g).sort((a,b)=>a.dataset.o-b.dataset.o); ls.forEach(l=>V.full(svg.querySelector('#fig-mode-select-c'+l.dataset.i+' rect'),0,0,false));
   let i=0; (function nx(){if(i>=ls.length) return; const l=ls[i++]; tw.push(V.wipe(svg.querySelector('#fig-mode-select-c'+l.dataset.i+' rect'),+l.dataset.x0,+l.dataset.x1,600,null,nx));})();}
-function dim(on,anim){V.op([...L.filter(l=>+l.dataset.g===1), V.q(svg,'.sp-yes'), V.q(svg,'.md-psv')],on?.5:1,anim);}   // .3 → .5：最後の段でも選ばなかった経路が読める濃さ（2026-12-05 Codex 採点）
+function dim(on,anim){V.op([...L.filter(l=>+l.dataset.g===1), V.q(svg,'.sp-yes'), V.q(svg,'.md-psv')],on?.5:1,anim);}
 FIGS.register('fig-mode-select',{steps:3,
   go(n,anim){stop(); k=n; dim(n===2,anim);
     if(n===0){set(1,false); if(anim) draw(0); else set(0,true); V.hl(svg,[64, 200, 560, 150]);}

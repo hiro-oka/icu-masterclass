@@ -2241,6 +2241,12 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-weight: 700;
 }
 
+.rbline1 .rbline1-caption-emphasis {
+  text-decoration: underline;
+  text-decoration-color: var(--ts-rose);
+  text-underline-offset: .18em;
+}
+
 .rbline1 .rbline1-note {
   margin: .7rem 0 0;
   padding: .55rem .75rem;
@@ -2291,6 +2297,11 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   stroke-width: 1;
 }
 
+.rbline1 .rbline1-omitted .rbline1-beam {
+  fill-opacity: .16;
+  stroke-dasharray: 4 3;
+}
+
 .rbline1 .rbline1-probe {
   fill: color-mix(in srgb, var(--ts-sub) 16%, var(--ts-paper));
   stroke: var(--ts-sub);
@@ -2300,6 +2311,34 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .rbline1 .rbline1-probe-face {
   stroke: var(--ts-sub);
   stroke-width: 1.2;
+}
+
+.rbline1 .rbline1-needle-inset {
+  fill: var(--ts-paper);
+  stroke: var(--ts-sub);
+  stroke-width: 1;
+}
+
+.rbline1 .rbline1-inset-leader {
+  fill: none;
+  stroke: var(--ts-sub);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.rbline1 .rbline1-needle,
+.rbline1 .rbline1-needle-hub {
+  fill: none;
+  stroke: var(--ts-sub);
+  stroke-linecap: round;
+}
+
+.rbline1 .rbline1-needle {
+  stroke-width: 1.6;
+}
+
+.rbline1 .rbline1-needle-hub {
+  stroke-width: 4;
 }
 
 .rbline1 .rbline1-dilator,
@@ -2320,9 +2359,20 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   stroke-width: 5;
 }
 
+.rbline1 .rbline1-confirmed .rbline1-dilator,
+.rbline1 .rbline1-confirmed .rbline1-dilator-core {
+  stroke-linecap: butt;
+}
+
 .rbline1 .rbline1-wire {
   stroke: var(--ts-ink);
-  stroke-width: 2;
+  stroke-width: 2.4;
+}
+
+.rbline1 .rbline1-wire-label-line {
+  fill: none;
+  stroke: var(--ts-sub);
+  stroke-width: 1.2;
 }
 
 .rbline1 .rbline1-leader {
@@ -2344,7 +2394,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbline1 .rbline1-label {
   fill: var(--ts-ink);
-  font-size: 16px;
+  font-size: 17.6px;
 }
 
 .rbline1 .rbline1-tag {
@@ -2355,7 +2405,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbline1 .rbline1-tag-text {
   fill: var(--ts-ink);
-  font-size: 16px;
+  font-size: 17.6px;
   font-weight: 700;
 }
 
@@ -2365,6 +2415,17 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbline1 .rbline1-confirmed .rbline1-tag-text {
   fill: var(--ts-paper);
+}
+
+.rbline1 .rbline1-skip-tag {
+  stroke-dasharray: 4 3;
+}
+
+.rbline1 .rbline1-skip-line {
+  fill: none;
+  stroke: var(--ts-rose);
+  stroke-width: 1.2;
+  stroke-opacity: .65;
 }
 
 @media screen and (max-width: 600px) {
@@ -2555,6 +2616,11 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   border-radius: .22rem;
   background: color-mix(in srgb, var(--ts-sub) 8%, var(--ts-paper));
   font-size: .95rem;
+}
+
+.rbline5 .rbline5-failures {
+  color: var(--ts-sub);
+  font-size: .82rem;
 }
 
 .rbline5 .rbline5-grid {
@@ -3131,7 +3197,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">ライン・カテーテル</h1>
 <p class="sub">入れる前に何に使うかを1文で言い、入れたら毎日今日も要るかを問い、発熱しても反射的に替えず、動脈ラインとカフは平均せずに順番に潰す — 入れない・早く抜く・入れるとき・入れた後・動脈ライン・経鼻胃管・合併症と抜去・落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-11-29</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-04</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3282,58 +3348,73 @@ figure.fig.cx-fig svg{filter:none !important}
   <div class="rbline1-panels">
     <div class="rbline1-panel rbline1-confirmed">
       <p class="rbline1-heading">確認してから進める</p>
-      <svg class="rbline1-section" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 270" width="400" height="270" role="img" aria-label="プローブ　ダイレーター　静脈　ワイヤが静脈の中にあるのを見る　胸腔">
+      <svg class="rbline1-section" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 270" width="400" height="270" role="img" aria-label="プローブ　ダイレーター　ガイドワイヤ　静脈　ワイヤが静脈の中にあるのを見る　胸腔">
         <rect class="rbline1-tissue" x="0" y="0" width="400" height="270"/>
         <rect class="rbline1-skin" x="0" y="66" width="400" height="12"/>
         <path class="rbline1-skin-line" d="M0 66H400"/>
         <path class="rbline1-chest" d="M0 208H400V270H0Z"/>
         <path class="rbline1-pleura" d="M0 208H400"/>
-        <rect class="rbline1-vein" x="7" y="126" width="386" height="52" rx="26"/>
+        <path class="rbline1-vein" d="M34 119H100C128 119 151 133 184 133H366A27 27 0 0 1 366 187H184C151 187 128 173 100 173H34A27 27 0 0 1 34 119Z"/>
         <path class="rbline1-beam" d="M224 66H268L330 166Q246 184 162 166Z"/>
         <rect class="rbline1-probe" x="216" y="28" width="60" height="38" rx="9"/>
         <path class="rbline1-probe-face" d="M220 58H272"/>
-        <path class="rbline1-wire" d="M126 126Q135 135 150 146Q163 154 181 154H312"/>
-        <path class="rbline1-dilator" d="M19 29L126 126"/>
-        <path class="rbline1-dilator-core" d="M19 29L126 126"/>
+        <path class="rbline1-inset-leader" d="M99 76L127 116"/>
+        <rect class="rbline1-needle-inset" x="83" y="10" width="112" height="66" rx="5"/>
+        <rect class="rbline1-vein" x="94" y="45" width="90" height="23" rx="11.5"/>
+        <path class="rbline1-needle" d="M115 24L145 55L140 54"/>
+        <path class="rbline1-needle-hub" d="M108 17L118 27"/>
+        <path class="rbline1-wire" d="M137 126L158 145Q171 157 192 157H312"/>
+        <path class="rbline1-dilator" d="M27 22L137 126"/>
+        <path class="rbline1-dilator-core" d="M27 22L137 126"/>
         <text class="rbline1-label" x="285" y="52">プローブ</text>
-        <text class="rbline1-label" x="10" y="116">ダイレーター</text>
-        <text class="rbline1-label" x="344" y="159">静脈</text>
+        <text class="rbline1-label" x="10" y="115">ダイレーター</text>
+        <text class="rbline1-label" x="344" y="168">静脈</text>
         <rect class="rbline1-chest-tag" x="12" y="226" width="56" height="27" rx="5"/>
         <text class="rbline1-label" x="40" y="245" text-anchor="middle">胸腔</text>
-        <path class="rbline1-leader" d="M253 114V154"/>
-        <circle class="rbline1-wire-mark" cx="253" cy="154" r="3"/>
-        <rect class="rbline1-tag" x="118" y="86" width="272" height="28" rx="5"/>
-        <text class="rbline1-tag-text" x="254" y="106" text-anchor="middle">ワイヤが静脈の中にあるのを見る</text>
+        <path class="rbline1-leader" d="M262 107V157"/>
+        <circle class="rbline1-wire-mark" cx="262" cy="157" r="3"/>
+        <path class="rbline1-wire-label-line" d="M215 157L230 196H240"/>
+        <text class="rbline1-label" x="246" y="202">ガイドワイヤ</text>
+        <rect class="rbline1-tag" x="120" y="79" width="273" height="28" rx="5"/>
+        <text class="rbline1-tag-text" x="256.5" y="99" text-anchor="middle">ワイヤが静脈の中にあるのを見る</text>
       </svg>
       <p class="rbline1-caption">見てからダイレーターを進める</p>
     </div>
     <div class="rbline1-panel rbline1-omitted">
       <p class="rbline1-heading">確認を省く</p>
-      <svg class="rbline1-section" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 270" width="400" height="270" role="img" aria-label="プローブ　ダイレーター　静脈　奥の壁を貫く　先端が胸腔内へ　胸腔">
+      <svg class="rbline1-section" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 270" width="400" height="270" role="img" aria-label="確認を省く　ワイヤが静脈の中にあるのを見る　プローブ　ダイレーター　静脈　奥の壁を貫く　先端が胸腔内へ　胸腔">
         <rect class="rbline1-tissue" x="0" y="0" width="400" height="270"/>
         <rect class="rbline1-skin" x="0" y="66" width="400" height="12"/>
         <path class="rbline1-skin-line" d="M0 66H400"/>
         <path class="rbline1-chest" d="M0 208H400V270H0Z"/>
         <path class="rbline1-pleura" d="M0 208H400"/>
-        <rect class="rbline1-vein" x="7" y="126" width="386" height="52" rx="26"/>
+        <path class="rbline1-vein" d="M34 119H100C128 119 151 133 184 133H366A27 27 0 0 1 366 187H184C151 187 128 173 100 173H34A27 27 0 0 1 34 119Z"/>
         <path class="rbline1-beam" d="M224 66H268L330 166Q246 184 162 166Z"/>
         <rect class="rbline1-probe" x="216" y="28" width="60" height="38" rx="9"/>
         <path class="rbline1-probe-face" d="M220 58H272"/>
-        <path class="rbline1-dilator" d="M19 29L240 229"/>
-        <path class="rbline1-dilator-core" d="M19 29L240 229"/>
+        <path class="rbline1-inset-leader" d="M99 76L127 116"/>
+        <rect class="rbline1-needle-inset" x="83" y="10" width="112" height="66" rx="5"/>
+        <rect class="rbline1-vein" x="94" y="45" width="90" height="23" rx="11.5"/>
+        <path class="rbline1-needle" d="M115 24L145 55L140 54"/>
+        <path class="rbline1-needle-hub" d="M108 17L118 27"/>
+        <path class="rbline1-dilator" d="M27 22L246 229"/>
+        <path class="rbline1-dilator-core" d="M27 22L246 229"/>
         <text class="rbline1-label" x="285" y="52">プローブ</text>
-        <text class="rbline1-label" x="10" y="116">ダイレーター</text>
-        <text class="rbline1-label" x="344" y="159">静脈</text>
+        <text class="rbline1-label" x="10" y="115">ダイレーター</text>
+        <text class="rbline1-label" x="344" y="168">静脈</text>
         <rect class="rbline1-chest-tag" x="12" y="226" width="56" height="27" rx="5"/>
         <text class="rbline1-label" x="40" y="245" text-anchor="middle">胸腔</text>
-        <path class="rbline1-leader" d="M184 178H214M240 229H258"/>
-        <circle class="rbline1-wall-mark" cx="184" cy="178" r="6"/>
-        <rect class="rbline1-tag" x="214" y="164" width="116" height="28" rx="5"/>
-        <text class="rbline1-tag-text" x="272" y="184" text-anchor="middle">奥の壁を貫く</text>
-        <rect class="rbline1-tag" x="258" y="215" width="132" height="28" rx="5"/>
-        <text class="rbline1-tag-text" x="324" y="235" text-anchor="middle">先端が胸腔内へ</text>
+        <rect class="rbline1-tag rbline1-skip-tag" x="120" y="79" width="273" height="28" rx="5"/>
+        <text class="rbline1-tag-text" x="256.5" y="99" text-anchor="middle">ワイヤが静脈の中にあるのを見る</text>
+        <path class="rbline1-skip-line" d="M125 93H388"/>
+        <path class="rbline1-leader" d="M201.5 187H222M246 229H256"/>
+        <circle class="rbline1-wall-mark" cx="201.5" cy="187" r="6"/>
+        <rect class="rbline1-tag" x="222" y="173" width="119" height="28" rx="5"/>
+        <text class="rbline1-tag-text" x="281.5" y="193" text-anchor="middle">奥の壁を貫く</text>
+        <rect class="rbline1-tag" x="256" y="215" width="134" height="28" rx="5"/>
+        <text class="rbline1-tag-text" x="323" y="235" text-anchor="middle">先端が胸腔内へ</text>
       </svg>
-      <p class="rbline1-caption">穿刺もX線も問題なく見えても起こりうる</p>
+      <p class="rbline1-caption"><span>穿刺もX線も問題なく<span class="rbline1-caption-emphasis">見えても</span>起こりうる</span></p>
     </div>
   </div>
   <p class="rbline1-note">確認は数秒・費用ゼロ。抵抗があれば力で押し込まない</p>
@@ -3713,7 +3794,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <p class="rd-lead">橈骨動脈カテーテルの失敗率は約25%（機能喪失・逆血なし・波形の質の低下・自己抜去）なので、エコーガイドで手関節皺から少なくとも4〜10 cm近位を、30〜45度以下の角度で刺し、カテーテル／血管径比を45%未満、留置長の65%以上を血管内にします（図5・表18）<span class="src vault">J Vasc Access 2024</span>。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbline5" lang="ja">
-  <p class="rbline5-intro">橈骨動脈カテーテルの失敗率は<strong class="rbline5-number">約25%</strong>。エコーガイドで4つの数値をそろえる</p>
+  <p class="rbline5-intro">橈骨動脈カテーテルの失敗率は<strong class="rbline5-number">約25%</strong><span class="rbline5-failures">（機能喪失・逆血なし・波形の質の低下・自己抜去）</span>。エコーガイドで4つの数値をそろえる</p>
 
   <div class="rbline5-grid">
     <div class="rbline5-panel">
@@ -3728,8 +3809,8 @@ figure.fig.cx-fig svg{filter:none !important}
         <rect class="rbline5-band" x="104" y="76" width="84" height="15" rx="3"/>
         <path class="rbline5-guide" d="M244 46 V116"/>
         <path class="rbline5-measure" d="M104 73 V121 M188 73 V121"/>
-        <circle class="rbline5-point" cx="104" cy="83.5" r="3.4"/>
-        <circle class="rbline5-point" cx="188" cy="83.5" r="3.4"/>
+        <path class="rbline5-device" d="M84 36 L147 83.5"/>
+        <circle class="rbline5-point" cx="147" cy="83.5" r="4"/>
         <text id="rbline5-ten" class="rbline5-label" x="104" y="144" text-anchor="middle">10 cm</text>
         <text id="rbline5-four" class="rbline5-label" x="188" y="144" text-anchor="middle">4 cm</text>
         <text id="rbline5-wrist" class="rbline5-label" x="244" y="33" text-anchor="middle">手関節皺</text>
@@ -3748,7 +3829,7 @@ figure.fig.cx-fig svg{filter:none !important}
         <path class="rbline5-device" d="M81 26 L209 122"/>
         <text id="rbline5-skin" class="rbline5-label" x="328" y="53" text-anchor="end">皮膚</text>
       </svg>
-      <p class="rbline5-value"><strong class="rbline5-number">30〜45度以下</strong></p>
+      <p class="rbline5-value"><strong class="rbline5-number">30〜45度</strong></p>
       <p class="rbline5-note">45度超は避ける。深度をエコーで測る</p>
     </div>
 
@@ -3770,11 +3851,11 @@ figure.fig.cx-fig svg{filter:none !important}
       <p class="rbline5-heading">④ 留置長</p>
       <svg class="rbline5-diagram" width="360" height="170" viewBox="0 0 360 170" role="img" aria-labelledby="rbline5-total-length rbline5-intravascular">
         <rect class="rbline5-vessel" x="60" y="77" width="279" height="39" rx="19.5"/>
-        <path class="rbline5-guide" d="M79.6 47 V77 M308 47 V98 M38 47 L29 59 M308 105 V132"/>
+        <path class="rbline5-guide" d="M79.6 47 V77 M308 47 V100 M38 47 V79 M308 100 V132"/>
         <path class="rbline5-device" d="M38 47 L106 96 Q111 100 120 100 H308"/>
         <path class="rbline5-measure" d="M79.6 47 H308 M79.6 41 V53 M308 41 V53"/>
-        <path class="rbline5-neutral-measure" d="M29 59 L119 124 Q130 132 143 132 H308
-          M25 65 L33 53 M308 126 V138"/>
+        <path class="rbline5-neutral-measure" d="M38 79 L106 128 Q111 132 120 132 H308
+          M34.5 84 L41.5 74 M308 126 V138"/>
         <text id="rbline5-intravascular" class="rbline5-label" x="193.5" y="32" text-anchor="middle">血管内 <tspan class="rbline5-svg-number">65%以上</tspan></text>
         <text id="rbline5-total-length" class="rbline5-label" x="199" y="157" text-anchor="middle">留置長</text>
       </svg>

@@ -2293,6 +2293,11 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   text-align: center;
 }
 
+.rbjudge1 .rbjudge1-note span {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
 @media screen and (max-width: 600px) {
   .rbjudge1 .rbjudge1-panels {
     grid-template-columns: minmax(0, 1fr);
@@ -2750,10 +2755,6 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   line-height: 1.4;
 }
 
-.rbjudge4 .rbjudge4-time span {
-  display: inline-block;
-}
-
 .rbjudge4 .rbjudge4-labels {
   display: grid;
   justify-items: start;
@@ -2762,6 +2763,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbjudge4 .rbjudge4-gate .rbjudge4-time {
   border-color: var(--ts-rose);
+  white-space: nowrap;
 }
 
 .rbjudge4 .rbjudge4-badge {
@@ -2783,6 +2785,24 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   border-inline-start-color: var(--ts-rose);
 }
 
+.rbjudge4 .rbjudge4-emphasis,
+.rbjudge4 .rbjudge4-record {
+  font-weight: 700;
+}
+
+.rbjudge4 .rbjudge4-outcome {
+  display: block;
+}
+
+.rbjudge4 .rbjudge4-record {
+  color: var(--ts-teal);
+}
+
+.rbjudge4 .rbjudge4-record-detail {
+  margin-block-start: .25rem;
+  font-size: .88rem;
+}
+
 .rbjudge4 .rbjudge4-callout {
   position: relative;
   align-self: center;
@@ -2791,6 +2811,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   border-radius: .45rem;
   background: var(--ts-rose-s);
   font-size: .88rem;
+}
+
+.rbjudge4 .rbjudge4-count {
+  white-space: nowrap;
 }
 
 .rbjudge4 .rbjudge4-callout::before {
@@ -2816,6 +2840,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   .rbjudge4 {
     --rbjudge4-rail: 1.16rem;
     --rbjudge4-marker: 1.7rem;
+    --rbjudge4-callout-gap: .4rem;
   }
 
   .rbjudge4 .rbjudge4-timeline {
@@ -2824,7 +2849,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
   .rbjudge4 .rbjudge4-step {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: .55rem;
+    row-gap: var(--rbjudge4-callout-gap);
   }
 
   .rbjudge4 .rbjudge4-card {
@@ -2837,15 +2862,24 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     padding-inline-start: .5rem;
   }
 
+  .rbjudge4 .rbjudge4-gate .rbjudge4-card {
+    grid-template-columns: max-content minmax(0, 1fr);
+  }
+
+  .rbjudge4 .rbjudge4-gate .rbjudge4-time {
+    padding-inline: .34rem;
+    font-size: .82rem;
+  }
+
   .rbjudge4 .rbjudge4-callout {
-    margin-inline-start: .8rem;
+    margin-inline-start: .5rem;
   }
 
   .rbjudge4 .rbjudge4-callout::before {
-    inset-block-start: calc(-.55rem - 2px);
-    inset-inline: .9rem auto;
+    inset-block-start: calc(-1 * var(--rbjudge4-callout-gap) - 2px);
+    inset-inline: .65rem auto;
     inline-size: 0;
-    block-size: calc(.55rem + 2px);
+    block-size: calc(var(--rbjudge4-callout-gap) + 2px);
     border-block-start: 0;
     border-inline-start: 2px solid var(--ts-rose);
   }
@@ -2873,9 +2907,9 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   --rbjudge5-step-height: 5.75rem;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: auto auto 2rem;
+  grid-template-rows: auto auto .85rem auto;
   column-gap: var(--rbjudge5-gap);
-  margin-block-end: 1.8rem;
+  margin-block-end: .85rem;
 }
 
 .rbjudge5 .rbjudge5-step {
@@ -2934,41 +2968,52 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   content: "";
 }
 
-.rbjudge5 .rbjudge5-return {
-  position: relative;
-  grid-area: 2 / 1 / 4 / -1;
-  margin-inline: calc((100% - 3 * var(--rbjudge5-gap)) / 8);
-  border: 2px dashed var(--ts-rose);
-  border-block-start: 0;
-  border-end-start-radius: .55rem;
-  border-end-end-radius: .55rem;
+.rbjudge5 .rbjudge5-return-source {
+  grid-area: 2 / 4 / 4 / 5;
+  justify-self: center;
+  inline-size: 2px;
+  border-inline-end: 2px dashed var(--ts-rose);
 }
 
-.rbjudge5 .rbjudge5-return::before {
-  position: absolute;
-  inset-block-start: .08rem;
-  inset-inline-start: calc(-.31rem - 1px);
-  inline-size: .62rem;
-  block-size: .55rem;
-  background: var(--ts-rose);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+.rbjudge5 .rbjudge5-return {
+  display: grid;
+  grid-area: 4 / 1 / 5 / -1;
+  grid-template-columns: minmax(1rem, 1fr) minmax(0, max-content) minmax(1rem, 1fr);
+  grid-template-rows: 1fr 1fr;
+  margin-inline: calc((100% - 3 * var(--rbjudge5-gap)) / 8 - 1px);
+}
+
+.rbjudge5 .rbjudge5-return::after {
+  grid-area: 1 / 3;
+  border-inline-end: 2px dashed var(--ts-rose);
+  border-block-end: 2px dashed var(--ts-rose);
+  border-end-end-radius: .55rem;
   content: "";
 }
 
 .rbjudge5 .rbjudge5-return-label {
-  position: absolute;
-  inset-block-end: -1px;
-  inset-inline-start: 50%;
-  inline-size: max-content;
-  max-inline-size: calc(100% - 1.5rem);
+  position: relative;
+  grid-area: 1 / 2 / 3 / 3;
   padding: .25rem .65rem;
-  transform: translate(-50%, 50%);
   border: 1px solid var(--ts-rose);
   border-radius: .4rem;
   background: var(--ts-rose-s);
   font-size: .82rem;
   font-weight: 600;
   text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.rbjudge5 .rbjudge5-return-label::after {
+  position: absolute;
+  inset-block-start: calc(50% - 1px);
+  inset-inline-start: calc(100% + 1px);
+  inline-size: .55rem;
+  block-size: .62rem;
+  transform: translateY(-50%);
+  background: var(--ts-rose);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  content: "";
 }
 
 .rbjudge5 .rbjudge5-question {
@@ -2992,10 +3037,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   .rbjudge5 .rbjudge5-flow {
     --rbjudge5-gap: 1.65rem;
     --rbjudge5-step-height: 4.25rem;
-    --rbjudge5-return-label-width: 5.4rem;
-    grid-template-columns: minmax(0, 1fr) calc(var(--rbjudge5-return-label-width) + .85rem);
-    grid-template-rows: repeat(5, auto);
-    column-gap: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto) 1.4rem auto;
     margin-block-end: 1rem;
   }
 
@@ -3038,30 +3081,27 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     content: "";
   }
 
+  .rbjudge5 .rbjudge5-return-source {
+    grid-area: 6 / 1;
+  }
+
   .rbjudge5 .rbjudge5-return {
-    grid-area: 1 / 2 / 6 / 3;
-    margin-block: calc(var(--rbjudge5-step-height) / 2 - 1px);
-    margin-inline: 0 calc(var(--rbjudge5-return-label-width) / 2 - 1px);
-    border-block-start: 2px dashed var(--ts-rose);
-    border-inline-start: 0;
-    border-radius: 0 .55rem .55rem 0;
+    display: block;
+    grid-area: 7 / 1;
+    margin-inline: 0;
   }
 
-  .rbjudge5 .rbjudge5-return::before {
-    inset-block-start: calc(-.31rem - 1px);
-    inset-inline-start: .04rem;
-    inline-size: .55rem;
-    block-size: .62rem;
-    clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  .rbjudge5 .rbjudge5-return::after {
+    display: none;
   }
 
-  .rbjudge5 .rbjudge5-return-label {
-    inset-block: 50% auto;
-    inset-inline: auto -1px;
-    inline-size: var(--rbjudge5-return-label-width);
-    max-inline-size: none;
-    padding: .35rem .25rem;
-    transform: translate(50%, -50%);
+  .rbjudge5 .rbjudge5-return-label::after {
+    inset-block: auto calc(100% + 1px);
+    inset-inline-start: 50%;
+    inline-size: .62rem;
+    block-size: .55rem;
+    transform: translateX(-50%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
   }
 }
 figure.fig.cx-fig svg{filter:none !important}
@@ -3196,7 +3236,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">ICUの判断はなぜ外れるか</h1>
 <p class="sub">誤りをバイアスとノイズに分け、個人の注意ではなく仕組みで減らす — 誤りの2つの型・診断エラーの実測・見逃しの構造・ノイズを減らす・予測が結果を作る領域・AIを3層で読む・エビデンスのノイズ・落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-11-29</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-04</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3243,8 +3283,8 @@ figure.fig.cx-fig svg{filter:none !important}
           <circle cx="125" cy="98" r="27" />
         </g>
         <circle class="rbjudge1-center" cx="125" cy="98" r="3" />
-        <path class="rbjudge1-guide rbjudge1-dashed" d="M171 59 L131 92" />
-        <path class="rbjudge1-guide" d="M133 84 L131 92 L139 92" />
+        <path class="rbjudge1-guide rbjudge1-dashed" d="M131 92 L156 71" />
+        <path class="rbjudge1-guide" d="M148 72 L156 71 L154 79" />
         <g class="rbjudge1-hits">
           <circle cx="159" cy="58" r="3.5" />
           <circle cx="165" cy="50" r="3.5" />
@@ -3264,7 +3304,7 @@ figure.fig.cx-fig svg{filter:none !important}
         <p class="rbjudge1-title">ノイズ</p>
         <p class="rbjudge1-subtitle">的の周りに散らばる</p>
       </div>
-      <svg class="rbjudge1-target" xmlns="http://www.w3.org/2000/svg" width="280" height="196" viewBox="0 0 280 196" role="img" aria-label="的の周りに散らばる">
+      <svg class="rbjudge1-target" xmlns="http://www.w3.org/2000/svg" width="280" height="196" viewBox="0 0 280 196" role="img" aria-label="判断のばらつき。的の周りに散らばる">
         <circle class="rbjudge1-spread" cx="125" cy="98" r="65" />
         <g class="rbjudge1-rings">
           <circle cx="125" cy="98" r="79" />
@@ -3282,13 +3322,13 @@ figure.fig.cx-fig svg{filter:none !important}
           <circle cx="66" cy="100" r="3.5" />
           <circle cx="139" cy="108" r="3.5" />
         </g>
-        <path class="rbjudge1-guide" d="M173 142 L200 171" />
-        <text class="rbjudge1-annotation" x="206" y="177">ばらつき</text>
+        <path class="rbjudge1-guide" d="M173 142 L189 168" />
+        <text class="rbjudge1-annotation" x="277" y="185" text-anchor="end">判断のばらつき</text>
       </svg>
       <p class="rbjudge1-fix"><strong>直し方：</strong>判断の手順そのものを固定する</p>
     </div>
   </div>
-  <p class="rbjudge1-note">バイアスの逆が正確度（accuracy）、ノイズの逆が精密度（precision）</p>
+  <p class="rbjudge1-note"><span>バイアスと正確度（accuracy）、</span> <span>ノイズと精密度（precision）</span></p>
 </div>
 <figcaption>図1. 左は矢が右上に固まってずれている（バイアス）。右は的の周囲に散らばっている（ノイズ）。</figcaption>
 </figure>
@@ -3638,24 +3678,27 @@ figure.fig.cx-fig svg{filter:none !important}
     <li class="rbjudge4-step">
       <div class="rbjudge4-card">
         <p class="rbjudge4-time">入室0分</p>
-        <p class="rbjudge4-action">ラベルを感染源まで分解させ、作業診断をカルテに1行で書く</p>
+        <p class="rbjudge4-action">ラベルを感染源まで分解させ、<span class="rbjudge4-record">作業診断をカルテに1行で書く</span></p>
       </div>
     </li>
     <li class="rbjudge4-step">
       <div class="rbjudge4-card">
         <p class="rbjudge4-time">0〜6時間</p>
-        <p class="rbjudge4-action">見落としの6疾患のうち除外できていないものを挙げ、心電図・培養・画像を埋める</p>
+        <p class="rbjudge4-action">見落としの6疾患のうち<span class="rbjudge4-emphasis">除外できていないもの</span>を挙げ、心電図・培養・画像を埋める</p>
       </div>
     </li>
     <li class="rbjudge4-step rbjudge4-gate">
       <div class="rbjudge4-card">
         <div class="rbjudge4-labels">
           <p class="rbjudge4-badge">関門1</p>
-          <p class="rbjudge4-time"><span>翌朝の</span><span>カンファ</span></p>
+          <p class="rbjudge4-time">翌朝のカンファ</p>
         </div>
-        <p class="rbjudge4-action">前日入室例だけ「入室時の診断と今の診断は同じか」を確かめる</p>
+        <div class="rbjudge4-action">
+          <p>前日入室例だけ<span class="rbjudge4-emphasis">「入室時の診断と今の診断は同じか」</span>を確かめる</p>
+          <p class="rbjudge4-record rbjudge4-record-detail">カンファの発言順</p>
+        </div>
       </div>
-      <p class="rbjudge4-callout"><strong>最大の穴は翌朝。</strong><br>予定外入室の診断エラーの<strong>3件に2件</strong>は24時間以内に気づけていない</p>
+      <p class="rbjudge4-callout"><strong>最大の穴は翌朝。</strong><br><span class="rbjudge4-emphasis">予定外入室の診断エラー</span>の<strong class="rbjudge4-count">3件に2件</strong>は24時間以内に気づけていない</p>
     </li>
     <li class="rbjudge4-step rbjudge4-gate">
       <div class="rbjudge4-card">
@@ -3663,7 +3706,7 @@ figure.fig.cx-fig svg{filter:none !important}
           <p class="rbjudge4-badge">関門2</p>
           <p class="rbjudge4-time">48〜72時間</p>
         </div>
-        <p class="rbjudge4-action">反応が想定どおりでなければ診断タイムアウト</p>
+        <p class="rbjudge4-action">反応が想定どおりでなければ<span class="rbjudge4-emphasis rbjudge4-outcome">診断タイムアウト</span></p>
       </div>
     </li>
     <li class="rbjudge4-step">
@@ -3673,7 +3716,7 @@ figure.fig.cx-fig svg{filter:none !important}
       </div>
     </li>
   </ol>
-  <p class="rbjudge4-notes"><strong>残すのは3つ：</strong>作業診断、プロトコルから外した理由、カンファの発言順。誰の判断も裁かない前提で1〜2か月回してから傾向を振り返る</p>
+  <p class="rbjudge4-notes"><strong>残すのは3つ：</strong><span class="rbjudge4-record">作業診断</span>、プロトコルから外した理由、<span class="rbjudge4-record">カンファの発言順</span>。誰の判断も裁かない前提で1〜2か月回してから傾向を振り返る</p>
 </div>
 <figcaption>図4. 予定外入室からの72時間 — 見直しの機会を時間軸に固定する。略語：RRS＝rapid response system（院内迅速対応システム）</figcaption>
 </figure>
@@ -3713,6 +3756,7 @@ figure.fig.cx-fig svg{filter:none !important}
     <p class="rbjudge5-step rbjudge5-step-wlst">生命維持治療を中止する（WLST）</p>
     <p class="rbjudge5-note">ここで転帰が予測に引っ張られる</p>
     <p class="rbjudge5-step rbjudge5-step-end">死亡する</p>
+    <span class="rbjudge5-return-source" aria-hidden="true"></span>
     <div class="rbjudge5-return">
       <p class="rbjudge5-return-label">予測が当たったように見える → マーカーの精度が高く見える</p>
     </div>

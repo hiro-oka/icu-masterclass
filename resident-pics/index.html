@@ -2204,6 +2204,12 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   gap: 1.5rem;
 }
 
+.rbpics1 .rbpics1-patient {
+  padding: .65rem;
+  border: 1px solid var(--ts-teal);
+  border-radius: .45rem;
+}
+
 .rbpics1 .rbpics1-umbrella {
   display: grid;
   justify-items: center;
@@ -2271,19 +2277,19 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbpics1 .rbpics1-pillars {
-  margin-top: .9rem;
-  padding-top: .7rem;
-  border-top: 1px solid var(--ts-line);
+  margin-top: .65rem;
+  padding: .55rem;
+  border-radius: .35rem;
+  background: var(--ts-violet-s);
   text-align: center;
 }
 
 .rbpics1 .rbpics1-pillars-title {
   display: inline-block;
   max-width: 100%;
-  margin-bottom: .45rem;
+  margin: 0 0 .45rem;
   padding: .2rem .55rem;
   border-radius: .3rem;
-  background: var(--ts-violet-s);
   font-size: .85rem;
   font-weight: 700;
 }
@@ -2294,6 +2300,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   padding: .3rem .18rem;
   border: 1px dashed var(--ts-violet);
   border-radius: .35rem;
+  background: var(--ts-paper);
   font-size: .82rem;
 }
 
@@ -2315,6 +2322,9 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbpics1 .rbpics1-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem .8rem;
   margin-top: .9rem;
   padding-top: .55rem;
   border-top: 1px solid var(--ts-line);
@@ -2322,10 +2332,19 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-size: .82rem;
 }
 
+.rbpics1 .rbpics1-note-period {
+  white-space: nowrap;
+}
+
 @media screen and (max-width:600px) {
   .rbpics1 .rbpics1-layout {
     grid-template-columns: minmax(0, 1fr);
-    gap: .9rem;
+    gap: .45rem;
+  }
+
+  .rbpics1 .rbpics1-patient,
+  .rbpics1 .rbpics1-pillars {
+    padding: .45rem;
   }
 
   .rbpics1 .rbpics1-domains {
@@ -2342,6 +2361,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   }
 
   .rbpics1 .rbpics1-pillar-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.25fr);
     gap: .35rem;
   }
 
@@ -2460,6 +2480,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   --rbpics3-gap: clamp(.5rem, 1.3vw, .85rem);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(6.5rem, 18%);
+  grid-template-rows: repeat(3, auto) .8rem repeat(3, auto);
   column-gap: var(--rbpics3-gap);
 }
 
@@ -2473,25 +2494,24 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbpics3 .rbpics3-step-one {
+  grid-area: 1 / 1 / 2 / 4;
   background: var(--ts-teal);
   color: var(--ts-paper);
 }
 
 .rbpics3 .rbpics3-step-two {
+  grid-area: 6 / 1 / 7 / 4;
   background: var(--ts-paper);
   color: var(--ts-teal);
 }
 
-.rbpics3 .rbpics3-shared {
-  grid-column: 1 / 4;
+.rbpics3 .rbpics3-scope {
+  text-decoration: underline;
+  text-underline-offset: .18em;
 }
 
-.rbpics3 .rbpics3-shared.rbpics3-step-one {
-  grid-row: 1;
-}
-
-.rbpics3 .rbpics3-shared.rbpics3-step-two {
-  grid-row: 5;
+.rbpics3 .rbpics3-timing {
+  display: inline-block;
 }
 
 .rbpics3 .rbpics3-local {
@@ -2500,7 +2520,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbpics3 .rbpics3-domain {
   display: grid;
-  grid-row: 2 / 7;
+  grid-row: 2 / 8;
   grid-template-rows: subgrid;
   min-width: 0;
 }
@@ -2546,15 +2566,52 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   border-radius: 0 0 .45rem .45rem;
 }
 
+.rbpics3 .rbpics3-test-group {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.rbpics3 .rbpics3-choice {
+  margin-inline: .15em;
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
 .rbpics3 .rbpics3-second {
-  grid-row: 5;
+  grid-row: 6;
   margin-top: .55rem;
   border-radius: .45rem;
   background: var(--ts-teal-s);
 }
 
-.rbpics3 .rbpics3-positive {
+.rbpics3 .rbpics3-branch {
   grid-row: 3;
+  position: relative;
+}
+
+.rbpics3 .rbpics3-branch::before {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  border-inline-start: 1px dashed var(--ts-sub);
+  content: "";
+}
+
+.rbpics3 .rbpics3-branch::after {
+  position: absolute;
+  right: calc(-1 * var(--rbpics3-gap));
+  bottom: 0;
+  left: 0;
+  border-top: 1px dashed var(--ts-sub);
+  content: "";
+}
+
+.rbpics3 .rbpics3-physical .rbpics3-branch::after {
+  left: 50%;
+}
+
+.rbpics3 .rbpics3-positive {
+  grid-row: 4;
   display: grid;
   justify-items: center;
   align-content: center;
@@ -2585,10 +2642,11 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbpics3 .rbpics3-negative {
-  position: relative;
   align-content: center;
+  align-self: start;
   grid-column: 4;
-  grid-row: 1;
+  grid-row: 4 / 6;
+  transform: translateY(calc(-50% + .8rem));
   padding: .45rem .5rem;
   border: 1px solid var(--ts-line);
   border-radius: .45rem;
@@ -2597,15 +2655,6 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   text-align: center;
   font-size: .82rem;
   font-weight: 700;
-}
-
-.rbpics3 .rbpics3-negative::before {
-  position: absolute;
-  top: 50%;
-  right: 100%;
-  width: var(--rbpics3-gap);
-  border-top: 1px dashed var(--ts-sub);
-  content: "";
 }
 
 .rbpics3 .rbpics3-note {
@@ -2617,15 +2666,25 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 @media screen and (max-width:600px) {
   .rbpics3 .rbpics3-flow {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     gap: .7rem;
   }
 
-  .rbpics3 .rbpics3-shared {
+  .rbpics3 .rbpics3-branch {
     display: none;
+  }
+
+  .rbpics3 .rbpics3-step-one,
+  .rbpics3 .rbpics3-step-two {
+    grid-area: auto / 1;
   }
 
   .rbpics3 .rbpics3-local {
     display: block;
+    margin-bottom: .15rem;
+    color: var(--ts-teal);
+    font-size: .82rem;
+    font-weight: 700;
   }
 
   .rbpics3 .rbpics3-domain {
@@ -2657,10 +2716,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   .rbpics3 .rbpics3-negative {
     grid-column: 1;
     grid-row: auto;
-  }
-
-  .rbpics3 .rbpics3-negative::before {
-    display: none;
+    transform: none;
   }
 }
 /* rbpics4 */
@@ -2899,6 +2955,16 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbpics5 .rbpics5-start {
   grid-column: 1;
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.rbpics5 .rbpics5-start-arrow {
+  width: .85rem;
+  height: .65rem;
+  background: var(--ts-teal);
+  clip-path: polygon(0 38%, 60% 38%, 60% 0, 100% 50%, 60% 100%, 60% 62%, 0 62%);
 }
 
 .rbpics5 .rbpics5-end {
@@ -3005,6 +3071,13 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .rbpics5 .rbpics5-description {
   grid-row: 4;
   margin-top: .35rem;
+  padding-top: .35rem;
+  border-top: 1px solid var(--ts-line);
+  font-weight: 500;
+}
+
+.rbpics5 .rbpics5-description strong {
+  color: var(--ts-teal);
   font-weight: 700;
 }
 
@@ -3017,11 +3090,23 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbpics5 .rbpics5-note {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
   margin-top: .65rem;
   padding-top: .55rem;
   border-top: 1px solid var(--ts-line);
   color: var(--ts-sub);
   font-size: .82rem;
+}
+
+.rbpics5 .rbpics5-note::before {
+  content: "";
+  flex: 0 0 1.8rem;
+  height: .25rem;
+  margin-top: .49rem;
+  background: var(--ts-teal);
+  clip-path: polygon(0 0, 43% 0, 38% 100%, 0 100%, 0 0, 62% 0, 100% 0, 100% 100%, 57% 100%, 62% 0);
 }
 
 @media screen and (max-width:600px) {
@@ -3069,7 +3154,17 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
   .rbpics5 .rbpics5-letter {
     grid-column: 1;
-    grid-row: 1 / -1;
+    grid-row: 3;
+    align-self: start;
+  }
+
+  .rbpics5 .rbpics5-letter::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 100%;
+    top: 50%;
+    width: calc(.7rem + 2px);
+    border-top: 2px solid var(--ts-teal);
   }
 
   .rbpics5 .rbpics5-tag,
@@ -3092,6 +3187,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   .rbpics5 .rbpics5-description {
     grid-row: 3;
     margin-top: .15rem;
+    padding-top: .18rem;
+    border-top: 0;
   }
 
   .rbpics5 .rbpics5-question {
@@ -3310,7 +3407,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">PICSとICU退室後のフォロー</h1>
 <p class="sub">退室後に残る障害は在室中から育つ。上流で減らし、退室のときに測って渡し、退室後は足すより継ぐ — 傘と頻度・何が起きているか・ICUで防ぐ・退室時に測って渡す・2段階の評価・足すより継ぐ・家族・一般化できない集団・落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-02</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-04</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3363,7 +3460,7 @@ figure.fig.cx-fig svg{filter:none !important}
       </ul>
 
       <section class="rbpics1-pillars" aria-labelledby="rbpics1-pillars-title">
-        <p class="rbpics1-pillars-title" id="rbpics1-pillars-title">2026年の総説が明示した柱（独立して評価する）</p>
+        <p class="rbpics1-pillars-title" id="rbpics1-pillars-title">2026年の総説が新たに明示した評価項目（独立して評価する）</p>
         <ul class="rbpics1-pillar-list">
           <li class="rbpics1-pillar">嚥下障害</li>
           <li class="rbpics1-pillar">疲労</li>
@@ -3378,7 +3475,10 @@ figure.fig.cx-fig svg{filter:none !important}
     </aside>
   </div>
 
-  <p class="rbpics1-note">3領域がそろう患者は少数派。複数領域の併存は3か月で約25%、12か月で約21%</p>
+  <p class="rbpics1-note">
+    <span><strong>3領域がそろう</strong>患者は少数派。</span>
+    <span><strong>複数領域の併存</strong>は<span class="rbpics1-note-period">3か月で約25%、</span><span class="rbpics1-note-period">12か月で約21%</span></span>
+  </p>
 </div>
 <figcaption>図1. PICSは単一の病名ではなく、身体・認知・精神を覆う「傘」。 略語：PICS＝post-intensive care syndrome（集中治療後症候群）、PICS-F＝家族に生じるPICS、PTSD＝心的外傷後ストレス障害。</figcaption>
 </figure>
@@ -3747,36 +3847,33 @@ figure.fig.cx-fig svg{filter:none !important}
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbpics3">
   <div class="rbpics3-flow">
-    <p class="rbpics3-step rbpics3-step-one rbpics3-shared">Step 1 — 全員に、短時間・低負担で（退院後3か月）</p>
-    <p class="rbpics3-step rbpics3-step-two rbpics3-shared">Step 2 — 陽性になった領域だけ精査し、6・12か月で再評価</p>
+    <p class="rbpics3-step rbpics3-step-one" id="rbpics3-screening">Step 1 — 全員に、短時間・低負担で（退院後3か月）</p>
 
     <section class="rbpics3-domain rbpics3-physical" aria-labelledby="rbpics3-physical">
       <p class="rbpics3-domain-name" id="rbpics3-physical">身体</p>
-      <p class="rbpics3-step rbpics3-step-one rbpics3-local">Step 1 — 全員に、短時間・低負担で（退院後3か月）</p>
-      <p class="rbpics3-tests rbpics3-first">TUG＋握力</p>
+      <p class="rbpics3-tests rbpics3-first" aria-describedby="rbpics3-screening"><span class="rbpics3-test-group">TUG</span>＋<wbr><span class="rbpics3-test-group">握力</span></p>
+      <span class="rbpics3-branch" aria-hidden="true"></span>
       <p class="rbpics3-positive">陽性なら<span class="rbpics3-arrow" aria-hidden="true"></span></p>
-      <p class="rbpics3-step rbpics3-step-two rbpics3-local">Step 2 — 陽性になった領域だけ精査し、6・12か月で再評価</p>
-      <p class="rbpics3-tests rbpics3-second">2MWTまたは6MWT＋<wbr>SPPB</p>
+      <p class="rbpics3-tests rbpics3-second" aria-describedby="rbpics3-follow-up"><span class="rbpics3-local">Step 2</span><span class="rbpics3-test-group">2MWT<span class="rbpics3-choice">または</span>6MWT</span>＋<wbr><span class="rbpics3-test-group">SPPB</span></p>
     </section>
 
     <section class="rbpics3-domain rbpics3-cognitive" aria-labelledby="rbpics3-cognitive">
       <p class="rbpics3-domain-name" id="rbpics3-cognitive">認知</p>
-      <p class="rbpics3-step rbpics3-step-one rbpics3-local">Step 1 — 全員に、短時間・低負担で（退院後3か月）</p>
-      <p class="rbpics3-tests rbpics3-first">Mini-Cog＋ANT</p>
+      <p class="rbpics3-tests rbpics3-first" aria-describedby="rbpics3-screening"><span class="rbpics3-test-group">Mini-Cog</span>＋<wbr><span class="rbpics3-test-group">ANT</span></p>
+      <span class="rbpics3-branch" aria-hidden="true"></span>
       <p class="rbpics3-positive">陽性なら<span class="rbpics3-arrow" aria-hidden="true"></span></p>
-      <p class="rbpics3-step rbpics3-step-two rbpics3-local">Step 2 — 陽性になった領域だけ精査し、6・12か月で再評価</p>
-      <p class="rbpics3-tests rbpics3-second">TMT A-B＋<wbr>MoCAまたはMMSE</p>
+      <p class="rbpics3-tests rbpics3-second" aria-describedby="rbpics3-follow-up"><span class="rbpics3-local">Step 2</span><span class="rbpics3-test-group">TMT A-B</span>＋<wbr><span class="rbpics3-test-group">MoCA<span class="rbpics3-choice">または</span>MMSE</span></p>
     </section>
 
     <section class="rbpics3-domain rbpics3-mental" aria-labelledby="rbpics3-mental">
       <p class="rbpics3-domain-name" id="rbpics3-mental">精神</p>
-      <p class="rbpics3-step rbpics3-step-one rbpics3-local">Step 1 — 全員に、短時間・低負担で（退院後3か月）</p>
-      <p class="rbpics3-tests rbpics3-first">PHQ-4＋GAD-2</p>
+      <p class="rbpics3-tests rbpics3-first" aria-describedby="rbpics3-screening"><span class="rbpics3-test-group">PHQ-4</span>＋<wbr><span class="rbpics3-test-group">GAD-2</span></p>
+      <span class="rbpics3-branch" aria-hidden="true"></span>
       <p class="rbpics3-positive">陽性なら<span class="rbpics3-arrow" aria-hidden="true"></span></p>
-      <p class="rbpics3-step rbpics3-step-two rbpics3-local">Step 2 — 陽性になった領域だけ精査し、6・12か月で再評価</p>
-      <p class="rbpics3-tests rbpics3-second">PHQ-8＋GAD-7＋<wbr>IES-RまたはPCL-5</p>
+      <p class="rbpics3-tests rbpics3-second" aria-describedby="rbpics3-follow-up"><span class="rbpics3-local">Step 2</span><span class="rbpics3-test-group">PHQ-8</span>＋<wbr><span class="rbpics3-test-group">GAD-7</span>＋<wbr><span class="rbpics3-test-group">IES-R<span class="rbpics3-choice">または</span>PCL-5</span></p>
     </section>
 
+    <p class="rbpics3-step rbpics3-step-two" id="rbpics3-follow-up">Step 2 — <strong class="rbpics3-scope">陽性になった領域だけ</strong>精査し、<wbr><span class="rbpics3-timing">6・12か月で再評価</span></p>
     <p class="rbpics3-negative">すべて陰性 → <wbr>精査に進まない</p>
   </div>
   <p class="rbpics3-note">PICSリスクのスクリーニングはICU退室時（病棟への移行時）と退院時に置く。専門家コンセンサス（低確実性）で、妥当性検証済みの診断基準ではない</p>
@@ -3995,43 +4092,43 @@ figure.fig.cx-fig svg{filter:none !important}
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbpics5">
   <div class="rbpics5-flow">
-    <p class="rbpics5-start">ICU</p>
+    <p class="rbpics5-start"><span>入室前</span><span class="rbpics5-start-arrow" aria-hidden="true"></span><span>ICU</span></p>
     <ol class="rbpics5-pillars" role="list">
       <li class="rbpics5-pillar rbpics5-pillar-first">
         <p class="rbpics5-tag">最初に問う</p>
         <p class="rbpics5-letter">B</p>
         <p class="rbpics5-name" lang="en">Begin before discharge</p>
-        <p class="rbpics5-description">退室前から始める：予防と準備</p>
+        <p class="rbpics5-description">退室前から始める：<strong>予防と準備</strong></p>
         <p class="rbpics5-question">退室時に患者と家族へ回復の見通しを説明しているか</p>
       </li>
       <li class="rbpics5-pillar rbpics5-pillar-first">
         <p class="rbpics5-tag">最初に問う</p>
         <p class="rbpics5-letter">E</p>
         <p class="rbpics5-name" lang="en">Early follow-up</p>
-        <p class="rbpics5-description">早期の接触：回復につなぐ</p>
+        <p class="rbpics5-description">早期の接触：<strong>回復につなぐ</strong></p>
         <p class="rbpics5-question">退室後に最初に接触する窓口が制度として存在するか</p>
       </li>
       <li class="rbpics5-pillar">
         <p class="rbpics5-letter">Y</p>
         <p class="rbpics5-name" lang="en">Your journey</p>
-        <p class="rbpics5-description">患者・家族の目で回復を定義する（個別化）</p>
+        <p class="rbpics5-description">患者・家族の目で<strong>回復を定義する</strong>（個別化）</p>
       </li>
       <li class="rbpics5-pillar rbpics5-pillar-first">
         <p class="rbpics5-tag">最初に問う</p>
         <p class="rbpics5-letter">O</p>
         <p class="rbpics5-name" lang="en">Ongoing assessment &amp; rehabilitation</p>
-        <p class="rbpics5-description">多領域の継続評価とリハビリ</p>
+        <p class="rbpics5-description">多領域の<strong>継続評価とリハビリ</strong></p>
         <p class="rbpics5-question">入室前のベースライン機能を記録しているか</p>
       </li>
       <li class="rbpics5-pillar">
         <p class="rbpics5-letter">N</p>
         <p class="rbpics5-name" lang="en">Networked care</p>
-        <p class="rbpics5-description">地域とつなぐ（ネットワーク化）</p>
+        <p class="rbpics5-description"><strong>地域とつなぐ</strong>（ネットワーク化）</p>
       </li>
       <li class="rbpics5-pillar">
         <p class="rbpics5-letter">D</p>
         <p class="rbpics5-name" lang="en">Driving improvement</p>
-        <p class="rbpics5-description">改善を回す</p>
+        <p class="rbpics5-description"><strong>改善を回す</strong></p>
       </li>
     </ol>
     <p class="rbpics5-end">長期の回復</p>

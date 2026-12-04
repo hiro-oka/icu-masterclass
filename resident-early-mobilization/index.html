@@ -2189,6 +2189,29 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   margin-inline: auto;
 }
 
+.rbmob1 .rbmob1-stage::before,
+.rbmob1 .rbmob1-stage::after {
+  grid-column: 1 / -1;
+  margin-inline: .65rem;
+  border-inline: 1px dashed var(--ts-teal);
+  content: "";
+}
+
+.rbmob1 .rbmob1-stage::before {
+  grid-row: 1;
+  align-self: end;
+  box-sizing: border-box;
+  block-size: calc((100% + 10px) / 2);
+  border-block-start: 1px dashed var(--ts-teal);
+  border-start-start-radius: .55rem;
+  border-start-end-radius: .55rem;
+}
+
+.rbmob1 .rbmob1-stage::after {
+  grid-row: 2;
+  block-size: 79.14%;
+}
+
 .rbmob1 .rbmob1-cycle {
   display: block;
   grid-area: 2 / 2;
@@ -2197,6 +2220,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbmob1 .rbmob1-link,
+.rbmob1 .rbmob1-stop,
+.rbmob1 .rbmob1-return-label-link,
 .rbmob1 .rbmob1-arrows {
   fill: none;
   stroke-linecap: round;
@@ -2204,6 +2229,16 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbmob1 .rbmob1-link {
   stroke: var(--ts-teal);
+  stroke-width: 1.5;
+}
+
+.rbmob1 .rbmob1-stop {
+  stroke: var(--ts-teal);
+  stroke-width: 4;
+}
+
+.rbmob1 .rbmob1-return-label-link {
+  stroke: var(--ts-rose);
   stroke-width: 1.5;
 }
 
@@ -2236,6 +2271,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .rbmob1 .rbmob1-continuation {
   fill: var(--ts-sub);
   font-size: 20px;
+  text-anchor: middle;
 }
 
 .rbmob1 .rbmob1-loop {
@@ -2256,6 +2292,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbmob1 .rbmob1-card {
   position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   min-block-size: 2.65rem;
@@ -2333,6 +2370,15 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     max-inline-size: 500px;
   }
 
+  .rbmob1 .rbmob1-stage::before,
+  .rbmob1 .rbmob1-stage::after {
+    margin-inline: .3rem;
+  }
+
+  .rbmob1 .rbmob1-stage::after {
+    block-size: calc(100% + .45rem);
+  }
+
   .rbmob1 .rbmob1-card-top,
   .rbmob1 .rbmob1-cycle {
     grid-column: 1 / -1;
@@ -2380,6 +2426,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbmob4 .rbmob4-chart {
   --rbmob4-row-size: 4.6rem;
+  --rbmob4-interaction-position: calc(var(--rbmob4-row-size) * 7 / 6);
+  container-type: inline-size;
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr) max-content;
   grid-template-rows: repeat(3, var(--rbmob4-row-size)) auto auto auto;
@@ -2397,8 +2445,13 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   overflow: visible;
 }
 
-.rbmob4 .rbmob4-zero {
+.rbmob4 .rbmob4-zero-band {
   stroke: var(--ts-line);
+  stroke-width: 6;
+}
+
+.rbmob4 .rbmob4-zero {
+  stroke: var(--ts-sub);
   stroke-width: 1.5;
 }
 
@@ -2470,14 +2523,15 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   grid-column: 3;
   grid-row: 1 / 4;
   margin-block: calc(var(--rbmob4-row-size) * 2 / 3) calc(var(--rbmob4-row-size) / 3);
-  inline-size: .48rem;
-  border: 1px solid var(--ts-sub);
-  border-inline-start: 0;
+  inline-size: .65rem;
+  border-inline-end: 1px solid var(--ts-sub);
+  border-block-start: 2px solid var(--ts-teal);
+  border-block-end: 2px solid var(--ts-rose);
 }
 
 .rbmob4 .rbmob4-bracket::after {
   position: absolute;
-  inset-block-start: 50%;
+  inset-block-start: calc(var(--rbmob4-interaction-position) - var(--rbmob4-row-size) * 2 / 3 - 2px);
   inset-inline-start: 100%;
   inline-size: .35rem;
   border-block-start: 1px solid var(--ts-sub);
@@ -2486,10 +2540,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbmob4 .rbmob4-interaction {
   grid-column: 3;
-  grid-row: 2;
+  grid-row: 1 / 4;
   align-self: start;
-  margin-block-start: calc(var(--rbmob4-row-size) * 2 / 3);
-  padding-inline-start: 1rem;
+  margin-block-start: var(--rbmob4-interaction-position);
+  padding-inline-start: 1.15rem;
   transform: translateY(-50%);
   font-size: .82rem;
   font-weight: 600;
@@ -2534,7 +2588,11 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbmob4 .rbmob4-tick-minus10 { --rbmob4-tick-position: 28.2051%; }
-.rbmob4 .rbmob4-tick-zero { --rbmob4-tick-position: 45.2991%; }
+.rbmob4 .rbmob4-tick-zero {
+  --rbmob4-tick-position: 45.2991%;
+  color: var(--ts-ink);
+  font-weight: 700;
+}
 .rbmob4 .rbmob4-tick-plus10 { --rbmob4-tick-position: 62.3932%; }
 .rbmob4 .rbmob4-tick-plus20 { --rbmob4-tick-position: 79.4872%; }
 .rbmob4 .rbmob4-tick-plus30 { --rbmob4-tick-position: 96.5812%; }
@@ -2546,6 +2604,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-size: .86rem;
   font-weight: 600;
   text-align: center;
+}
+
+.rbmob4 .rbmob4-axis-unit {
+  white-space: nowrap;
 }
 
 .rbmob4 .rbmob4-directions {
@@ -2585,6 +2647,22 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   white-space: nowrap;
 }
 
+@media screen and (min-width:601px) {
+  @container (max-width:38rem) {
+    .rbmob4 .rbmob4-ticks {
+      block-size: 2.45rem;
+    }
+
+    .rbmob4 .rbmob4-tick-minus20 {
+      padding-block-start: 1.27rem;
+    }
+
+    .rbmob4 .rbmob4-tick-minus20::before {
+      block-size: 1.2rem;
+    }
+  }
+}
+
 @media screen and (max-width:600px) {
   .rbmob4 {
     padding: .7rem;
@@ -2597,6 +2675,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
   .rbmob4 .rbmob4-chart {
     --rbmob4-row-size: 5.25rem;
+    --rbmob4-interaction-position: calc(var(--rbmob4-row-size) * 5 / 6);
     grid-template-columns: minmax(0, 1fr) .45rem;
     column-gap: .4rem;
   }
@@ -2619,23 +2698,30 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     background: var(--ts-paper);
   }
 
+  .rbmob4 .rbmob4-name.rbmob4-benefit,
+  .rbmob4 .rbmob4-name.rbmob4-harm {
+    color: var(--rbmob4-series-color);
+  }
+
   .rbmob4 .rbmob4-bracket {
     grid-column: 2;
     inline-size: auto;
   }
 
   .rbmob4 .rbmob4-bracket::after {
-    inset-block-start: calc(50% + 1rem);
     inset-inline-start: -.4rem;
     inline-size: calc(100% + .4rem);
   }
 
   .rbmob4 .rbmob4-interaction {
     justify-self: end;
-    margin-block-start: calc(var(--rbmob4-row-size) * 2 / 3 + 1rem);
     padding-inline-start: .22rem;
     padding-inline-end: .12rem;
     background: var(--ts-paper);
+  }
+
+  .rbmob4 .rbmob4-axis-detail {
+    display: block;
   }
 }
 /* rbmob6 */
@@ -2695,12 +2781,34 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbmob6 .rbmob6-criteria-list li {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .35rem;
   place-items: center;
   padding: .25rem .35rem;
   border: 1px solid var(--ts-line);
   border-radius: .3rem;
   font-size: .85rem;
   font-weight: 700;
+  text-align: center;
+}
+
+.rbmob6 .rbmob6-point {
+  color: var(--ts-sub);
+  font-size: .82rem;
+  white-space: nowrap;
+}
+
+.rbmob6 .rbmob6-stage-labels {
+  display: grid;
+  grid-template-columns: var(--rbmob6-count-width) minmax(0, 1fr);
+  gap: var(--rbmob6-inset);
+  padding-inline: calc(var(--rbmob6-inset) + 1px);
+  color: var(--ts-sub);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.rbmob6 .rbmob6-stage-labels p:first-child {
   text-align: center;
 }
 
@@ -2794,9 +2902,15 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-size: .82rem;
 }
 
+.rbmob6 .rbmob6-adjustment dd .rbmob6-note {
+  margin-block-start: .2rem;
+}
+
 @media screen and (max-width:600px) {
   .rbmob6 {
     --rbmob6-inset: .65rem;
+    gap: .5rem;
+    line-height: 1.45;
   }
 
   .rbmob6 .rbmob6-criteria,
@@ -2811,16 +2925,36 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   }
 
   .rbmob6 .rbmob6-criteria-list {
-    grid-template-columns: 1.35fr 1fr .75fr;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, .75fr);
+  }
+
+  .rbmob6 .rbmob6-criteria-list li {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: .1rem;
+  }
+
+  .rbmob6 .rbmob6-stage-labels {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: .55rem;
+  }
+
+  .rbmob6 .rbmob6-stage-labels p + p {
+    padding-inline-start: .55rem;
+    border-inline-start: 1px solid var(--ts-line);
   }
 
   .rbmob6 .rbmob6-count {
     box-sizing: border-box;
-    inline-size: var(--rbmob6-count-width);
+    inline-size: 3.75rem;
+    min-block-size: 2rem;
+    font-size: 1.4rem;
   }
 
   .rbmob6 .rbmob6-adjustment {
     grid-template-columns: 5.3rem minmax(0, 1fr);
+    padding-block-start: .3rem;
   }
 }
 /* rbmob8 */
@@ -3218,7 +3352,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">早期離床</h1>
 <p class="sub">始める仕組みは全員に、今日の高さは患者ごとに — 筋が壊れる速さ・測る3つの物差し・推奨と試験・3点で決める上限・ノルアド下と椅子座位・特殊な集団と落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-11-29</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-04</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3264,7 +3398,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbmob1">
   <div class="rbmob1-stage">
-    <p class="rbmob1-card rbmob1-card-top">A・B・C 鎮痛と浅い鎮静</p>
+    <p class="rbmob1-card rbmob1-card-top"><span>A・B・C</span> <span>鎮痛と浅い鎮静</span></p>
 
     <svg class="rbmob1-cycle" width="500" height="326" viewBox="0 0 500 326"
          role="img" aria-labelledby="rbmob1-loop rbmob1-sedation rbmob1-immobility rbmob1-delirium rbmob1-continuation">
@@ -3285,6 +3419,8 @@ figure.fig.cx-fig svg{filter:none !important}
         <path d="M90 219 C93 148 117 92 163 65" marker-end="url(#rbmob1-arrow)"/>
       </g>
 
+      <path class="rbmob1-return-label-link" d="M88 145 H103"/>
+
       <g class="rbmob1-nodes">
         <rect x="175" y="18" width="150" height="54" rx="9"/>
         <rect x="325" y="231" width="150" height="54" rx="9"/>
@@ -3294,7 +3430,11 @@ figure.fig.cx-fig svg{filter:none !important}
         <text id="rbmob1-delirium" x="100" y="258" dy=".35em">せん妄</text>
       </g>
 
-      <text id="rbmob1-continuation" class="rbmob1-continuation" x="138" y="139">深い鎮静の継続</text>
+      <path class="rbmob1-stop" d="M243 18 H257"/>
+      <path class="rbmob1-stop rbmob1-link-wide" d="M25 251 V265 M475 251 V265"/>
+      <path class="rbmob1-stop rbmob1-link-narrow" d="M93 285 H107 M393 285 H407"/>
+
+      <text id="rbmob1-continuation" class="rbmob1-continuation" x="52" y="125"><tspan>深い鎮静</tspan><tspan x="52" dy="25">の継続</tspan></text>
       <text id="rbmob1-loop" class="rbmob1-loop" x="250" y="197">悪循環</text>
     </svg>
 
@@ -3450,6 +3590,7 @@ figure.fig.cx-fig svg{filter:none !important}
   <p class="rbmob4-title">「差なし」は「誰にとっても差がない」ではない</p>
   <div class="rbmob4-chart">
     <svg class="rbmob4-plot" width="600" height="240" aria-hidden="true" focusable="false">
+      <line class="rbmob4-zero-band" x1="45.2991%" x2="45.2991%" y1="5%" y2="100%"/>
       <line class="rbmob4-zero" x1="45.2991%" x2="45.2991%" y1="5%" y2="100%"/>
       <line class="rbmob4-axis-line" x1="0" x2="100%" y1="100%" y2="100%"/>
 
@@ -3492,13 +3633,13 @@ figure.fig.cx-fig svg{filter:none !important}
       <span class="rbmob4-tick rbmob4-tick-plus20">20</span>
       <span class="rbmob4-tick rbmob4-tick-plus30">30</span>
     </div>
-    <p class="rbmob4-axis-title">180日死亡の差（強化離床 − 通常ケア、%ポイント）</p>
+    <p class="rbmob4-axis-title">180日死亡の差<span class="rbmob4-axis-detail">（強化離床 − 通常ケア、<span class="rbmob4-axis-unit">%ポイント）</span></span></p>
     <div class="rbmob4-directions">
       <span class="rbmob4-direction-benefit">← 強化離床で減る</span>
       <span class="rbmob4-direction-harm">強化離床で増える →</span>
     </div>
   </div>
-  <p class="rbmob4-note">横線は95%CI。三分位ごとの差はいずれも0をまたぎ、著者は仮説生成的としている。害側を特徴づけたのは昇圧薬、深い鎮静、糖尿病</p>
+  <p class="rbmob4-note">横線は95%CI。<strong>三分位ごとの差はいずれも0をまたぎ</strong>、著者は仮説生成的としている。害側を特徴づけたのは昇圧薬、深い鎮静、糖尿病</p>
 </div>
 <figcaption>図4. 「差なし」は「誰にとっても差がない」ではない。略語：CI＝confidence interval（信頼区間）、TEAM＝人工呼吸中の早期離床の多施設ランダム化比較試験（§3-2）</figcaption>
 </figure>
@@ -3573,17 +3714,22 @@ figure.fig.cx-fig svg{filter:none !important}
   <div class="rbmob6-criteria">
     <p class="rbmob6-criteria-title">3点</p>
     <ul class="rbmob6-criteria-list">
-      <li>昇圧薬を持続投与中</li>
-      <li>RASS −3以下</li>
-      <li>糖尿病</li>
+      <li><span>昇圧薬を持続投与中</span><span class="rbmob6-point">1点</span></li>
+      <li><span>RASS −3以下</span><span class="rbmob6-point">1点</span></li>
+      <li><span>糖尿病</span><span class="rbmob6-point">1点</span></li>
     </ul>
+  </div>
+
+  <div class="rbmob6-stage-labels">
+    <p>当てはまる数</p>
+    <p>今日の上限</p>
   </div>
 
   <div class="rbmob6-stage rbmob6-stage-teal">
     <div class="rbmob6-count">0</div>
     <div class="rbmob6-action">
       <p class="rbmob6-stage-title">強度を上げる</p>
-      <p>利益が最も期待される層（予定手術後・併存疾患が少ない）。立位（IMS 4）以上を狙い、頻度と時間を上げる</p>
+      <p><strong>立位（IMS 4）以上を狙い</strong>、頻度と時間を上げる。利益が最も期待される層（予定手術後・併存疾患が少ない）</p>
     </div>
   </div>
 
@@ -3594,7 +3740,7 @@ figure.fig.cx-fig svg{filter:none !important}
       <dl class="rbmob6-adjustments">
         <div class="rbmob6-adjustment">
           <dt>昇圧薬</dt>
-          <dd>増量中なら強度を上げる判断を保留。横ばい〜漸減ならベッド上から始め、起き上がる瞬間を見張る</dd>
+          <dd>増量中なら強度を上げる判断を保留。横ばい〜漸減なら<strong>ベッド上から始め</strong>、起き上がる瞬間を見張る</dd>
         </div>
         <div class="rbmob6-adjustment">
           <dt>RASS −3以下</dt>
@@ -3602,7 +3748,10 @@ figure.fig.cx-fig svg{filter:none !important}
         </div>
         <div class="rbmob6-adjustment">
           <dt>糖尿病</dt>
-          <dd>単独では除外の理由にしない。ほかの点と重なるときに強度を抑える</dd>
+          <dd>
+            <p>単独では除外の理由にしない。ほかの点と重なるときに強度を抑える</p>
+            <p class="rbmob6-note">糖尿病には心不全・末梢血管疾患・心筋梗塞・脳卒中の既往を含めて考える。</p>
+          </dd>
         </div>
       </dl>
     </div>
@@ -3612,7 +3761,7 @@ figure.fig.cx-fig svg{filter:none !important}
     <div class="rbmob6-count">3</div>
     <div class="rbmob6-action">
       <p class="rbmob6-stage-title">今日は強度を上げない</p>
-      <p>3点が重なる挿管患者。ベッド上〜他動的な移乗（IMS 0〜2）にとどめ、20分を超えるセッションを重ねない</p>
+      <p>3点が重なる挿管患者。<strong>ベッド上〜他動的な移乗（IMS 0〜2）にとどめ</strong>、20分を超えるセッションを重ねない</p>
     </div>
   </div>
 
@@ -3627,7 +3776,7 @@ figure.fig.cx-fig svg{filter:none !important}
     </div>
   </dl>
 
-  <p class="rbmob6-note">糖尿病には心不全・末梢血管疾患・心筋梗塞・脳卒中の既往を含めて考える。3点はTEAM試験の二次解析と総説の整理による。RCTで検証された閾値ではない</p>
+  <p class="rbmob6-note">3点はTEAM試験の二次解析と総説の整理による。RCTで検証された閾値ではない</p>
 </div>
 <figcaption>図6. 今日の上限を決める3点。略語：IMS＝ICU Mobility Scale、RASS＝Richmond Agitation-Sedation Scale。</figcaption>
 </figure>

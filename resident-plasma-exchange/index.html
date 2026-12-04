@@ -2831,13 +2831,33 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 @media screen and (max-width: 600px) {
   .rbtpe5 {
-    --rbtpe5-rail: 1.12rem;
-    --rbtpe5-axis: .35rem;
+    --rbtpe5-rail: .9rem;
+    --rbtpe5-axis: .32rem;
+    line-height: 1.4;
+  }
+
+  .rbtpe5 .rbtpe5-map::before {
+    top: .9rem;
+  }
+
+  .rbtpe5 .rbtpe5-map .nf-sec {
+    margin-top: .65rem;
+    margin-bottom: .25rem;
+    padding: .25rem .52rem;
+    font-size: .94rem;
+    line-height: 1.4;
   }
 
   .rbtpe5 .rbtpe5-row {
     grid-template-columns: minmax(0, 1fr);
-    gap: .18rem .5rem;
+    gap: .08rem .5rem;
+    margin-bottom: .22rem;
+    padding: .28rem .52rem;
+  }
+
+  .rbtpe5 .rbtpe5-target,
+  .rbtpe5 .rbtpe5-action {
+    font-size: .86rem;
   }
 
   .rbtpe5 .rbtpe5-arrow {
@@ -2846,6 +2866,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
   .rbtpe5 .rbtpe5-row-danger {
     grid-template-columns: minmax(0, 1fr) auto;
+    padding: calc(.28rem - 2px) calc(.52rem - 2px);
   }
 
   .rbtpe5 .rbtpe5-row-danger .rbtpe5-action {
@@ -2856,6 +2877,11 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   .rbtpe5 .rbtpe5-row-danger .rbtpe5-badge {
     grid-column: 2;
     grid-row: 1;
+  }
+
+  .rbtpe5 .rbtpe5-note {
+    margin-top: .45rem;
+    line-height: 1.4;
   }
 }
 /* rbtpe6 */
@@ -3093,7 +3119,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbtpe7 .rbtpe7-question {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
   align-items: center;
   padding: .48rem .72rem;
   border: 1px solid var(--ts-line);
@@ -3130,12 +3157,16 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbtpe7 .rbtpe7-stage-label {
-  flex: none;
   padding: .14rem .42rem;
   border: 1px solid var(--ts-line);
   border-radius: .25rem;
   background: var(--ts-paper);
   font-size: .82rem;
+}
+
+.rbtpe7 .rbtpe7-stage-note {
+  grid-column: 2;
+  padding-inline-start: 1em;
 }
 
 .rbtpe7 .rbtpe7-branches {
@@ -3228,10 +3259,21 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-weight: 800;
 }
 
+.rbtpe7 .rbtpe7-sample-action {
+  font-weight: 700;
+}
+
+.rbtpe7 .rbtpe7-action-condition {
+  display: block;
+}
+
+.rbtpe7 .rbtpe7-entry-detail,
+.rbtpe7 .rbtpe7-stage-note,
 .rbtpe7 .rbtpe7-sampling,
 .rbtpe7 .rbtpe7-footnote {
   color: var(--ts-sub);
   font-size: .82rem;
+  font-weight: 400;
 }
 
 .rbtpe7 .rbtpe7-outcome {
@@ -3289,19 +3331,20 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 @media screen and (max-width:600px) {
   .rbtpe7 .rbtpe7-stage {
-    --rbtpe7-rail-inset: .92rem;
-    --rbtpe7-rail-offset: .52rem;
-    --rbtpe7-row-gap: .55rem;
+    --rbtpe7-group-inset: .45rem;
   }
 
-  .rbtpe7 .rbtpe7-stage-second {
-    --rbtpe7-inlet: calc(50% + var(--rbtpe7-rail-inset) / 2);
+  .rbtpe7 .rbtpe7-stage-second .rbtpe7-question::before {
+    height: calc(var(--rbtpe7-gap) + var(--rbtpe7-group-inset));
   }
 
   .rbtpe7 .rbtpe7-branches {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--rbtpe7-row-gap);
-    margin-left: var(--rbtpe7-rail-inset);
+    row-gap: .55rem;
+    margin-top: calc(var(--rbtpe7-gap) / 2);
+    padding: var(--rbtpe7-group-inset);
+    border-radius: .5rem;
+    background: var(--rbtpe7-neutral);
   }
 
   .rbtpe7 .rbtpe7-branches-second {
@@ -3309,33 +3352,16 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   }
 
   .rbtpe7 .rbtpe7-branches::before,
-  .rbtpe7 .rbtpe7-branches::after {
+  .rbtpe7 .rbtpe7-branch::before {
     display: none;
   }
 
-  .rbtpe7 .rbtpe7-branch::before {
-    top: -1px;
-    bottom: calc(-1 * var(--rbtpe7-row-gap) - 1px);
-    left: calc(-1 * var(--rbtpe7-rail-offset) - 1px);
-    height: auto;
+  .rbtpe7 .rbtpe7-branches::after {
+    top: calc(var(--rbtpe7-gap) / -2);
   }
 
-  .rbtpe7 .rbtpe7-branch:first-child::before {
-    top: calc(-1 * var(--rbtpe7-gap) - 1px);
-  }
-
-  .rbtpe7 .rbtpe7-branch:last-child::before {
-    bottom: auto;
-    height: calc(1.2rem + 1px);
-  }
-
-  .rbtpe7 .rbtpe7-branch::after {
-    position: absolute;
-    top: 1.2rem;
-    right: 100%;
-    width: calc(var(--rbtpe7-rail-offset) + 1px);
-    border-top: 1px solid var(--ts-sub);
-    content: "";
+  .rbtpe7 .rbtpe7-stage-second {
+    --rbtpe7-inlet: 50%;
   }
 
   .rbtpe7 .rbtpe7-reminder {
@@ -3477,7 +3503,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">血漿交換（TPE）</h1>
 <p class="sub">何を抜き、何を戻し、何が一緒に抜けるか — 仕組み・処方の量・置換液と抗凝固・一緒に抜けるもの・適応の読み方・TTPとTMA・神経疾患・肺腎と肝・敗血症とその他・落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-11-29</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-04</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3771,7 +3797,7 @@ figure.fig.cx-fig svg{filter:none !important}
     <div class="rbtpe5-row rbtpe5-row-sampling">
       <p class="rbtpe5-target">採血（LDH・CRP・凝固）</p>
       <span class="rbtpe5-arrow" aria-hidden="true"></span>
-      <p class="rbtpe5-action">TPEの前に採る。TPE後の値は下がっていて何時間も続くので、改善と読まない</p>
+      <p class="rbtpe5-action">TPEの前に採る。TPE後はLDH・CRP・凝固の値が何時間も下がったままなので、改善と読まない</p>
     </div>
     <div class="rbtpe5-row">
       <p class="rbtpe5-target">経口薬</p>
@@ -3788,7 +3814,7 @@ figure.fig.cx-fig svg{filter:none !important}
     <div class="rbtpe5-row rbtpe5-row-danger">
       <p class="rbtpe5-target">静注薬</p>
       <span class="rbtpe5-arrow" aria-hidden="true"></span>
-      <p class="rbtpe5-action">直前とこの間は入れない。入れた分の大部分を捨てることになる</p>
+      <p class="rbtpe5-action"><strong>TPEの直前と最中は入れない。</strong>入れた分の大部分を捨てることになる</p>
       <p class="rbtpe5-badge">最も多い失敗</p>
     </div>
 
@@ -3816,7 +3842,7 @@ figure.fig.cx-fig svg{filter:none !important}
     <div class="rbtpe5-row rbtpe5-row-interval">
       <p class="rbtpe5-target">次のTPEまで</p>
       <span class="rbtpe5-arrow" aria-hidden="true"></span>
-      <p class="rbtpe5-action">多くの研究は24〜36時間空けている</p>
+      <p class="rbtpe5-action">多くの研究は、TPEの後、次のTPEまで24〜36時間空けている</p>
     </div>
   </div>
 
@@ -4020,10 +4046,17 @@ figure.fig.cx-fig svg{filter:none !important}
 <p class="rd-lead">血小板減少にMAHA（Coombs陰性、LDH上昇、臓器障害）が伴ったら凝固プロファイル（PT〔プロトロンビン時間〕、aPTT〔活性化部分トロンボプラスチン時間〕、Dダイマー）を見て、正常ならTMA、異常ならDICと考え、TMAならADAMTS13を出しながらTPEを始めます（図7）<span class="src vault">CritCare2018</span>。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbtpe7">
-  <p class="rbtpe7-entry">血小板減少（15万/mm³未満、または25%超の低下）＋MAHA（Coombs陰性・LDH上昇・臓器障害）</p>
+  <div class="rbtpe7-entry">
+    <p>血小板減少（15万/mm³未満、または25%超の低下）＋MAHA</p>
+    <p class="rbtpe7-entry-detail">Coombs陰性・LDH上昇・臓器障害</p>
+  </div>
 
   <div class="rbtpe7-stage">
-    <p class="rbtpe7-question"><span class="rbtpe7-stage-label">1段目</span><span>：凝固プロファイル（PT・aPTT・Dダイマー）</span></p>
+    <div class="rbtpe7-question">
+      <span class="rbtpe7-stage-label">1段目</span>
+      <p>：凝固プロファイル（PT・aPTT・Dダイマー）</p>
+      <p class="rbtpe7-stage-note">凝固だけで確定しない。</p>
+    </div>
     <div class="rbtpe7-branches rbtpe7-branches-first">
       <div class="rbtpe7-branch">
         <p class="rbtpe7-route">PT・aPTTが延びる → <strong>DICを考える</strong></p>
@@ -4035,8 +4068,9 @@ figure.fig.cx-fig svg{filter:none !important}
       <div class="rbtpe7-branch rbtpe7-branch-tma">
         <p class="rbtpe7-route">正常に近い → <strong>TMAを考える</strong></p>
         <div class="rbtpe7-details">
-          <p class="rbtpe7-action">ADAMTS13を採血し、結果を待たずにTPEを始める</p>
+          <p class="rbtpe7-sample-action">ADAMTS13を採血</p>
           <p class="rbtpe7-sampling">採血はTPEの前、ヘパリンの入っていない検体で</p>
+          <p class="rbtpe7-action"><span class="rbtpe7-action-condition">TTPを疑えば</span>結果を待たずにTPEを始める</p>
         </div>
       </div>
     </div>
@@ -4047,12 +4081,12 @@ figure.fig.cx-fig svg{filter:none !important}
     <div class="rbtpe7-branches rbtpe7-branches-second">
       <div class="rbtpe7-branch rbtpe7-outcome rbtpe7-outcome-ttp">
         <p class="rbtpe7-condition">ADAMTS13 10%未満</p>
-        <p class="rbtpe7-diagnosis"><strong>TTP</strong></p>
+        <p class="rbtpe7-diagnosis"><strong>TTP？</strong></p>
         <p class="rbtpe7-treatment rbtpe7-action">TPEを続ける</p>
       </div>
       <div class="rbtpe7-branch rbtpe7-outcome">
         <p class="rbtpe7-condition">ADAMTS13が保たれ、STEC陽性</p>
-        <p class="rbtpe7-diagnosis"><strong>STEC-HUS</strong></p>
+        <p class="rbtpe7-diagnosis"><strong>STEC-HUS？</strong></p>
         <p class="rbtpe7-treatment">支持療法</p>
       </div>
       <div class="rbtpe7-branch rbtpe7-outcome">
@@ -4067,11 +4101,11 @@ figure.fig.cx-fig svg{filter:none !important}
     <p class="rbtpe7-reminder-title"><strong>結果を待たない</strong></p>
     <p>ADAMTS13の結果が出るまでの間はPLASMICスコアで重度欠乏の確率を見積もり、TTPを疑えばTPEを始める</p>
   </div>
-  <p class="rbtpe7-footnote">凝固だけで確定しない。CritCare2018のアルゴリズムをもとに作成。PLASMICスコアは迅速測定ができない施設の代替として同論文が挙げる道具</p>
+  <p class="rbtpe7-footnote">CritCare2018のアルゴリズムをもとに作成。PLASMICスコアは迅速測定ができない施設の代替として同論文が挙げる道具</p>
 </div>
 <figcaption>図7. DICとTMAを分け、TMAの原因を確定する2段構え。略語：ADAMTS13＝vWFを切る酵素、aHUS＝非典型溶血性尿毒症症候群、aPTT＝活性化部分トロンボプラスチン時間、DIC＝播種性血管内凝固、HUS＝溶血性尿毒症症候群、LDH＝乳酸脱水素酵素、MAHA＝微小血管障害性溶血性貧血、PLASMICスコア＝重度のADAMTS13欠乏の確率を見積もる点数、PT＝プロトロンビン時間、STEC＝志賀毒素産生大腸菌、TMA＝血栓性微小血管障害症、TPE＝治療的血漿交換、TTP＝血栓性血小板減少性紫斑病</figcaption>
 </figure>
-<p class="figread"><strong>図の読み方</strong> — 最初の分岐は凝固です。DICは凝固因子を消費するのでPTとaPTTが延び、TMAは凝固カスケードが大きく崩れないので正常に近くなります<span class="src vault">CritCare2018</span>。TMAと考えたら、ADAMTS13を採血してすぐにTPEを始め（濃い塗りの箱）、2段目でADAMTS13の結果とSTECから原因を分けます。下の帯が「結果を待たない」ための手当てです。</p>
+<p class="figread"><strong>図の読み方</strong> — 最初の分岐は凝固です。DICは凝固因子を消費するのでPTとaPTTが延び、TMAは凝固カスケードが大きく崩れないので正常に近くなります<span class="src vault">CritCare2018</span>。TMAと考えたら、ADAMTS13を採血し、TTPを疑えば結果を待たずにTPEを始め（濃い塗りの箱）、2段目でADAMTS13の結果とSTECから原因を分けます。下の帯が「結果を待たない」ための手当てです。</p>
 <p>ADAMTS13の採血は、TPEの前に、ヘパリンの入っていない検体で行います<span class="src vault">ICM2019</span>。PLASMICスコア（重度のADAMTS13欠乏の確率を見積もる点数）が6〜7点なら、重度欠乏の予測は感度90%、特異度92%、陽性的中率72%、陰性的中率98%でした（外部検証112例、AUC 0.94）<span class="src vault">ICM2019</span>。</p>
 <ul>
 <li>破砕赤血球はDICにも出ます。有無ではなく程度で読みます（TTPとHUSは高度の溶血）<span class="src vault">CritCare2018</span></li>
@@ -4326,7 +4360,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h3 id="rs-s10-1">10-1. 待ちすぎ</h3>
 <p class="rd-lead">TPEで最も取り返しがつかないのは開始の遅れで、TTPを敗血症性DICとして数日見ること、ADAMTS13や自己抗体の結果を待つことが典型です<span class="src vault">CritCare2018</span><span class="src vault">ASFA2023</span>。</p>
 <ul>
-<li>凝固と血圧でDICとTMAを分け、TMAならADAMTS13の結果を待たずにTPEを始める（§6-2）<span class="src vault">CritCare2018</span></li>
+<li>凝固と血圧でDICとTMAを分け、TMAでTTPを疑えばADAMTS13の結果を待たずにTPEを始める（§6-2）<span class="src vault">CritCare2018</span></li>
 <li>GBSは診断が遅れやすく、24時間以内に治療を始められたのは半数だった（§7-1）<span class="src vault">JNeurolSci2022</span></li>
 <li>抗GBM病のDAHは低い閾値で始める。Crが上がってからでは腎は戻りにくい（§8-1）<span class="src vault">ASFA2023</span></li>
 </ul>

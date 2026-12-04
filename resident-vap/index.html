@@ -2370,7 +2370,14 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-size: .82rem;
 }
 
+.rbvap3 .rbvap3-findings,
+.rbvap3 .rbvap3-reference {
+  white-space: nowrap;
+}
+
 .rbvap3 .rbvap3-note {
+  display: grid;
+  gap: .2rem;
   margin-top: .65rem;
   padding-top: .45rem;
   border-top: 1px solid var(--ts-line);
@@ -2414,6 +2421,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
   .rbvap3 .rbvap3-card {
     padding: .55rem;
+  }
+
+  .rbvap3 .rbvap3-branches {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .rbvap3 .rbvap3-stage:not(:last-child)::before,
@@ -2570,7 +2581,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">VAPと抗菌薬</h1>
 <p class="sub">疑ったら抗菌薬の前に検体を採り、広さは危険因子と自施設の菌で選び、48〜72時間で狭めて7〜8日で止める</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-01</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-04</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -2957,7 +2968,7 @@ figure.fig.cx-fig svg{filter:none !important}
         <p class="rbvap3-heading" role="heading" aria-level="3">採る</p>
         <p class="rbvap3-action">抗菌薬の前に下気道検体（ETA で可）</p>
         <p class="rbvap3-tag">止める条件を指示に書く</p>
-        <p class="rbvap3-detail">見る：6所見・ショックの有無・MDRリスク</p>
+        <p class="rbvap3-detail">見る：<span class="rbvap3-findings">6所見</span>・ショックの有無・MDRリスク</p>
       </div>
     </li>
 
@@ -2965,7 +2976,7 @@ figure.fig.cx-fig svg{filter:none !important}
       <p class="rbvap3-time">48〜72時間</p>
       <div class="rbvap3-card">
         <p class="rbvap3-heading" role="heading" aria-level="3">狭める</p>
-        <p class="rbvap3-action">培養と臨床経過で見直す。記録に残るタイムアウト</p>
+        <p class="rbvap3-tag">培養と臨床経過で見直す。記録に残るタイムアウト</p>
         <div class="rbvap3-branches">
           <div class="rbvap3-branch rbvap3-branch-stop">
             <p>病原体が出ない → <strong>中止</strong></p>
@@ -2973,7 +2984,7 @@ figure.fig.cx-fig svg{filter:none !important}
           <div class="rbvap3-branch">
             <p>起因菌と感受性が分かった → <strong>狭める</strong></p>
             <ul class="rbvap3-examples">
-              <li>MRSA 陰性なら抗MRSA薬を止める</li>
+              <li><strong>MRSA</strong> 陰性なら抗MRSA薬を止める</li>
               <li>カルバペネムは、カルバペネムにだけ感受性の菌に限る</li>
               <li>緑膿菌でも経過が良ければ単剤</li>
             </ul>
@@ -2994,7 +3005,10 @@ figure.fig.cx-fig svg{filter:none !important}
     </li>
   </ol>
 
-  <p class="rbvap3-note">時刻は目安。ショックが進んでいれば、検体を採ったらすぐ始める（3-4）。効かないときに延ばす前の点検は §6</p>
+  <div class="rbvap3-note">
+    <p>時刻は目安。ショックが進んでいれば、検体を採ったらすぐ始める（3-4）。</p>
+    <p>効かないときに延ばす前の点検は <strong class="rbvap3-reference">§6</strong></p>
+  </div>
 </div>
 <figcaption>図3. VAPの抗菌薬は、始める時点で止め方まで決める。略語：ETA＝endotracheal aspirate（気管吸引痰）、MDR＝multidrug-resistant（多剤耐性）、MRSA＝methicillin-resistant <i>Staphylococcus aureus</i>（メチシリン耐性黄色ブドウ球菌）、PCT＝procalcitonin（プロカルシトニン）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）</figcaption>
 </figure>

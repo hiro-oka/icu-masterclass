@@ -3439,6 +3439,11 @@ figure.eth-photo img{max-height:9cm}}
   margin-top: .28rem;
 }
 
+.rbeth8 .rbeth8-phrase {
+  display: inline-block;
+  max-width: 100%;
+}
+
 .rbeth8 .rbeth8-arrow {
   position: relative;
   width: 2px;
@@ -3534,6 +3539,8 @@ figure.eth-photo img{max-height:9cm}}
 }
 
 .rbeth8 .rbeth8-branch-ongoing {
+  display: flex;
+  flex-direction: column;
   --rbeth8-tone: var(--ts-violet);
   --rbeth8-tint: var(--ts-violet-s);
 }
@@ -3554,12 +3561,24 @@ figure.eth-photo img{max-height:9cm}}
 }
 
 .rbeth8 .rbeth8-next {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
+  position: relative;
+  align-self: center;
+  margin: auto .45rem .42rem;
+  padding: .06rem .34rem;
+  border: 1px dashed var(--ts-rose);
+  border-radius: .35rem;
+  background: var(--ts-paper);
+  font-size: .82rem;
   white-space: nowrap;
+}
+
+.rbeth8 .rbeth8-next::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: calc(.42rem + 2px);
+  border-left: 2px dashed var(--ts-rose);
+  content: "";
 }
 
 .rbeth8 .rbeth8-return {
@@ -3634,7 +3653,28 @@ figure.eth-photo img{max-height:9cm}}
   }
 
   .rbeth8 .rbeth8-branches::after {
-    content: none;
+    grid-row: 1 / 2;
+    top: -1.2rem;
+    right: -.4rem;
+    bottom: -1.7rem;
+    left: auto;
+    width: .4rem;
+    border: 0;
+    border-right: 2px dashed var(--ts-rose);
+    border-bottom: 2px dashed var(--ts-rose);
+    border-bottom-right-radius: .25rem;
+  }
+
+  .rbeth8 .rbeth8-review-header::after {
+    position: absolute;
+    right: -.4rem;
+    bottom: .55rem;
+    width: .67rem;
+    height: .58rem;
+    background: var(--ts-rose);
+    clip-path: polygon(0 50%, 40% 0, 40% 39%, 100% 39%, 100% 61%, 40% 61%, 40% 100%);
+    transform: translateY(50%);
+    content: "";
   }
 
   .rbeth8 .rbeth8-branch {
@@ -3681,19 +3721,13 @@ figure.eth-photo img{max-height:9cm}}
   }
 
   .rbeth8 .rbeth8-next {
-    position: static;
     grid-column: 2;
     grid-row: 1;
-    width: auto;
-    height: auto;
     margin: .22rem .45rem .22rem 0;
-    padding: .06rem .34rem;
-    overflow: visible;
-    clip-path: none;
-    border: 1px dashed var(--ts-rose);
-    border-radius: .35rem;
-    background: var(--ts-paper);
-    font-size: .82rem;
+  }
+
+  .rbeth8 .rbeth8-next::after {
+    content: none;
   }
 
   .rbeth8 .rbeth8-return {
@@ -4383,7 +4417,7 @@ figure.fig.cx-fig svg{filter:none !important}
 
 <p class="sub">価値観を聴き、医師が提案し、手順で決める — なぜ大事か・言葉と原則・枠組みと意思決定能力・誰がどう決めるか・ACP・どう話すか・DNARと蘇生・差し控えと終了・緩和的抜管・看取りと死の判定・チームと公正・落とし穴・カルテの文例</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-11-29</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-04</span></p>
 
 <div class="tools">
 <!-- eth-add:start --><a class="btn pri" href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics-lecture/">🎞 スライド</a><!-- eth-add:end -->
@@ -5327,7 +5361,7 @@ figure.fig.cx-fig svg{filter:none !important}
       </li>
       <li class="rbeth8-step">
         <p class="rbeth8-step-title">期日と指標を決める</p>
-        <p class="rbeth8-example">7日目に、離脱の可否と意識レベルで</p>
+        <p class="rbeth8-example">7日目に、離脱の可否と意識レベルで、<span class="rbeth8-phrase">増強・継続・減弱・終了を話し合う</span></p>
       </li>
       <li class="rbeth8-step">
         <p class="rbeth8-step-title">価値観と結びつける</p>
@@ -5341,16 +5375,16 @@ figure.fig.cx-fig svg{filter:none !important}
   <div class="rbeth8-review" role="group" aria-labelledby="rbeth8-review-title">
     <div class="rbeth8-review-header">
       <p class="rbeth8-section-title" id="rbeth8-review-title">期日で立ち止まる</p>
-      <p class="rbeth8-notice">期限が来ても自動的に終了はしない</p>
+      <p class="rbeth8-notice">期限が来ても自動的に終了はしない。<span class="rbeth8-phrase">継続を話し合う</span></p>
     </div>
     <ul class="rbeth8-branches" role="list">
       <li class="rbeth8-branch rbeth8-branch-improved">
         <p class="rbeth8-condition">改善している</p>
-        <p class="rbeth8-action">継続し、治療を増やすか減らすかを話し合う</p>
+        <p class="rbeth8-action"><strong>継続し</strong>、治療を増やすか減らすかを話し合う</p>
       </li>
       <li class="rbeth8-branch rbeth8-branch-ongoing">
         <p class="rbeth8-condition">改善が続く</p>
-        <p class="rbeth8-action">一定期間ごとに増強・継続・減弱・終了を話し合い直す</p>
+        <p class="rbeth8-action"><strong>一定期間ごとに</strong>増強・継続・減弱・終了を<strong>話し合い直す</strong></p>
         <p class="rbeth8-next"><span aria-hidden="true">↻</span> 次の期日へ</p>
       </li>
       <li class="rbeth8-branch rbeth8-branch-unmet">

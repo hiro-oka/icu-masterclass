@@ -2288,23 +2288,39 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 @media screen and (max-width: 600px) {
+  .rbnutr5 {
+    font-size: .9rem;
+    line-height: 1.45;
+  }
+
   .rbnutr5 .rbnutr5-band {
-    padding: .7rem;
+    gap: .45rem;
+    padding: .55rem;
   }
 
   .rbnutr5 .rbnutr5-pairs {
-    gap: .8rem;
+    gap: .55rem;
   }
 
   .rbnutr5 .rbnutr5-pair {
     grid-template-columns: minmax(0, 1fr);
-    gap: .2rem;
+    gap: .08rem;
+  }
+
+  .rbnutr5 .rbnutr5-finding,
+  .rbnutr5 .rbnutr5-action {
+    padding: .28rem .55rem;
   }
 
   .rbnutr5 .rbnutr5-arrow {
     inline-size: .72rem;
-    block-size: .9rem;
+    block-size: .68rem;
     clip-path: polygon(35% 0, 65% 0, 65% 53%, 100% 53%, 50% 100%, 0 53%, 35% 53%);
+  }
+
+  .rbnutr5 .rbnutr5-escalation {
+    gap: .45rem;
+    padding-inline: .55rem;
   }
 }
 /* rbnutr6 */
@@ -2379,6 +2395,16 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   stroke: none;
 }
 
+.rbnutr6 .rbnutr6-weight.rbnutr6-supply {
+  fill: var(--ts-teal);
+}
+
+.rbnutr6 .rbnutr6-guide {
+  stroke: var(--ts-sub);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
 .rbnutr6 .rbnutr6-pan {
   fill: var(--rbnutr6-tint);
 }
@@ -2397,9 +2423,14 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbnutr6 .rbnutr6-pan-label {
   padding: 0 .06rem;
+  color: var(--rbnutr6-accent);
   font-size: .88rem;
   font-weight: 700;
   text-wrap: balance;
+}
+
+.rbnutr6 .rbnutr6-pan-label.rbnutr6-supply {
+  color: var(--ts-teal);
 }
 
 .rbnutr6 .rbnutr6-detail {
@@ -2435,6 +2466,17 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-size: .9rem;
 }
 
+.rbnutr6 .rbnutr6-study {
+  display: block;
+  margin-bottom: .16rem;
+  color: var(--ts-sub);
+}
+
+.rbnutr6 .rbnutr6-result {
+  display: inline-block;
+  max-width: 100%;
+}
+
 .rbnutr6 .rbnutr6-estimate {
   white-space: nowrap;
 }
@@ -2445,6 +2487,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-weight: 700;
 }
 
+.rbnutr6 .rbnutr6-action {
+  background: var(--ts-orange-s);
+}
+
 .rbnutr6 .rbnutr6-note {
   color: var(--ts-sub);
   font-size: .82rem;
@@ -2453,6 +2499,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 @media screen and (max-width: 600px) {
   .rbnutr6 .rbnutr6-panels {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rbnutr6 .rbnutr6-outcome-step {
+    display: block;
   }
 }
 /* rbnutr7 */
@@ -3057,12 +3107,12 @@ figure.fig.cx-fig svg{filter:none !important}
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbnutr5" lang="ja">
   <section class="rbnutr5-band rbnutr5-low" aria-labelledby="rbnutr5-low-title">
-    <p class="rbnutr5-title" id="rbnutr5-low-title">低リスク所見 — 中止の合図にせず、続け方を変える</p>
+    <p class="rbnutr5-title" id="rbnutr5-low-title">低リスク所見 — 続け方を変える</p>
     <ul class="rbnutr5-pairs" role="list">
       <li class="rbnutr5-pair">
         <div class="rbnutr5-finding">腹部膨満・腸蠕動音の低下</div>
         <span class="rbnutr5-arrow" aria-hidden="true"></span>
-        <div class="rbnutr5-action">速度を保つか一時中断して観察。新しく出たものか、乳酸の上昇・血圧の低下を伴うかを確かめる</div>
+        <div class="rbnutr5-action">速度を保つか一時中断して観察。新しく出たものか、乳酸上昇・血圧低下を伴うかを確かめる</div>
       </li>
       <li class="rbnutr5-pair">
         <div class="rbnutr5-finding">悪心・嘔吐</div>
@@ -3070,16 +3120,21 @@ figure.fig.cx-fig svg{filter:none !important}
         <div class="rbnutr5-action">原因（オピオイド・電解質・腹腔内圧）を探し、必要なら消化管運動改善薬や幽門後投与</div>
       </li>
       <li class="rbnutr5-pair">
-        <div class="rbnutr5-finding">便秘・イレウス様の症状</div>
+        <div class="rbnutr5-finding">便秘</div>
         <span class="rbnutr5-arrow" aria-hidden="true"></span>
         <div class="rbnutr5-action">速度を保ち、排便を整える</div>
+      </li>
+      <li class="rbnutr5-pair">
+        <div class="rbnutr5-finding">イレウス様の症状</div>
+        <span class="rbnutr5-arrow" aria-hidden="true"></span>
+        <div class="rbnutr5-action">乳酸上昇・血圧低下を伴うかを確かめる</div>
       </li>
     </ul>
   </section>
 
   <div class="rbnutr5-escalation">
     <span class="rbnutr5-down" aria-hidden="true"></span>
-    <p class="rbnutr5-callout">乳酸の上昇・血圧の低下を伴う、または迷ったら → 下の段として扱う</p>
+    <p class="rbnutr5-callout">乳酸上昇・血圧低下を伴う、または迷ったら → 下の段として扱う</p>
   </div>
 
   <section class="rbnutr5-band rbnutr5-high" aria-labelledby="rbnutr5-high-title">
@@ -3110,51 +3165,54 @@ figure.fig.cx-fig svg{filter:none !important}
       <p class="rbnutr6-title">循環が保たれた腸</p>
       <svg class="rbnutr6-scale" width="320" height="145" viewBox="0 0 320 145" aria-hidden="true" focusable="false">
         <path class="rbnutr6-stand" d="M160 38 L146 132 H174 Z M132 132 H188" />
-        <path d="M80 49 L240 27" />
-        <g transform="translate(80 49)">
+        <path d="M80 57 L240 19" />
+        <path class="rbnutr6-guide" d="M80 133 V144 M240 95 V144" />
+        <g transform="translate(80 57)">
           <path d="M-50 55 L0 0 L50 55" />
-          <rect class="rbnutr6-weight" x="-22" y="29" width="44" height="26" rx="3" />
           <path class="rbnutr6-pan" d="M-54 55 H54 Q49 71 32 71 H-32 Q-49 71 -54 55 Z" />
+          <rect class="rbnutr6-weight rbnutr6-supply" x="-22" y="29" width="44" height="26" rx="3" />
         </g>
-        <g transform="translate(240 27)">
+        <g transform="translate(240 19)">
           <path d="M-50 55 L0 0 L50 55" />
-          <rect class="rbnutr6-weight" x="-22" y="47" width="44" height="8" rx="3" />
           <path class="rbnutr6-pan" d="M-54 55 H54 Q49 71 32 71 H-32 Q-49 71 -54 55 Z" />
+          <rect class="rbnutr6-weight" x="-22" y="47" width="44" height="8" rx="3" />
         </g>
         <circle class="rbnutr6-pivot" cx="160" cy="38" r="5" />
       </svg>
       <div class="rbnutr6-labels">
-        <p class="rbnutr6-pan-label">血流（酸素の供給）</p>
+        <p class="rbnutr6-pan-label rbnutr6-supply">血流（酸素の供給）<span class="rbnutr6-detail">循環が保たれた</span></p>
         <p class="rbnutr6-pan-label">消化と吸収の需要<span class="rbnutr6-detail">少量からの経腸栄養</span></p>
       </div>
-      <p class="rbnutr6-outcome">栄養を受け止められる → 少量から始めて増やす</p>
+      <p class="rbnutr6-outcome"><span>栄養を受け止められる <span class="rbnutr6-outcome-step">→ 少量から始めて増やす</span></span></p>
     </div>
     <div class="rbnutr6-panel rbnutr6-shock">
       <p class="rbnutr6-title">ショックの腸</p>
       <svg class="rbnutr6-scale" width="320" height="145" viewBox="0 0 320 145" aria-hidden="true" focusable="false">
         <path class="rbnutr6-stand" d="M160 38 L146 132 H174 Z M132 132 H188" />
         <path d="M80 13 L240 63" />
+        <path class="rbnutr6-guide" d="M80 89 V144 M240 139 V144" />
         <g transform="translate(80 13)">
           <path d="M-50 55 L0 0 L50 55" />
-          <rect class="rbnutr6-weight" x="-22" y="47" width="44" height="8" rx="3" />
           <path class="rbnutr6-pan" d="M-54 55 H54 Q49 71 32 71 H-32 Q-49 71 -54 55 Z" />
+          <rect class="rbnutr6-weight rbnutr6-supply" x="-22" y="47" width="44" height="8" rx="3" />
         </g>
         <g transform="translate(240 63)">
           <path d="M-50 55 L0 0 L50 55" />
-          <rect class="rbnutr6-weight" x="-22" y="29" width="44" height="26" rx="3" />
           <path class="rbnutr6-pan" d="M-54 55 H54 Q49 71 32 71 H-32 Q-49 71 -54 55 Z" />
+          <rect class="rbnutr6-weight" x="-22" y="29" width="44" height="26" rx="3" />
         </g>
         <circle class="rbnutr6-pivot" cx="160" cy="38" r="5" />
       </svg>
       <div class="rbnutr6-labels">
-        <p class="rbnutr6-pan-label">血流（酸素の供給）<span class="rbnutr6-detail">昇圧薬が多く血流が細い</span></p>
+        <p class="rbnutr6-pan-label rbnutr6-supply">血流（酸素の供給）<span class="rbnutr6-detail">昇圧薬が多く血流が細い</span></p>
         <p class="rbnutr6-pan-label">消化と吸収の需要<span class="rbnutr6-detail">目標量に近い量を流す</span></p>
       </div>
       <p class="rbnutr6-outcome">需要が供給を上回る → 腸管虚血（NOMI）</p>
     </div>
   </div>
-  <p class="rbnutr6-evidence">NUTRIREA-2（ノルアドレナリン中央値 約0.5 µg/kg/分）：早期の目標量に近いENは早期の静脈栄養と比べて、腸管虚血 <strong class="rbnutr6-estimate">HR 3.84（1.43〜10.3）</strong></p>
-  <p class="rbnutr6-caution">鎮静中の患者は腹痛を訴えられない。所見で拾う</p>
+  <p class="rbnutr6-evidence"><span class="rbnutr6-study">NUTRIREA-2（ノルアドレナリン中央値 約0.5 µg/kg/分）：</span>
+    <strong>早期の目標量に近いEN</strong>は<strong>早期の静脈栄養</strong>と比べて、<span class="rbnutr6-result">腸管虚血 <strong class="rbnutr6-estimate">HR 3.84（1.43〜10.3）</strong></span></p>
+  <p class="rbnutr6-caution">鎮静中の患者は腹痛を訴えられない。<span class="rbnutr6-action">所見で拾う</span></p>
   <p class="rbnutr6-note">EN＝経腸栄養、NOMI＝非閉塞性腸管虚血、HR＝ハザード比</p>
 </div>
 <figcaption>図6. ショックの腸に量を流すと虚血が起きうる。NUTRIREA-2 では、早期の目標量に近いENで、早期の静脈栄養と比べて腸管虚血が HR 3.84 に増えた。略語：EN＝経腸栄養、HR＝ハザード比、NOMI＝非閉塞性腸管虚血。</figcaption>

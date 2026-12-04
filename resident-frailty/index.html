@@ -2364,6 +2364,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .rbfrail2 .rbfrail2-chart {
   display: block;
   width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
   height: auto;
 }
 
@@ -2374,14 +2376,19 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbfrail2 .rbfrail2-chart .rbfrail2-muted {
   fill: var(--ts-sub);
+  font-weight: 700;
 }
 
 .rbfrail2 .rbfrail2-axis,
 .rbfrail2 .rbfrail2-illness-guide,
-.rbfrail2 .rbfrail2-icu-link {
+.rbfrail2 .rbfrail2-function-axis {
   fill: none;
   stroke: var(--ts-sub);
   stroke-width: 1.75;
+}
+
+.rbfrail2 .rbfrail2-function-axis {
+  stroke: color-mix(in srgb, var(--ts-sub) 65%, var(--ts-paper));
 }
 
 .rbfrail2 .rbfrail2-illness-guide {
@@ -2434,6 +2441,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   stroke-width: 1.5;
 }
 
+.rbfrail2 .rbfrail2-diagram-box {
+  stroke: color-mix(in srgb, var(--ts-sub) 55%, var(--ts-line));
+}
+
 .rbfrail2 .rbfrail2-family-box,
 .rbfrail2 .rbfrail2-family-link {
   stroke: var(--ts-teal);
@@ -2449,12 +2460,20 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbfrail2 .rbfrail2-note {
-  margin: .25rem 0 0;
+  margin: .55rem 0 0;
+  border-top: 1px solid var(--ts-line);
+  padding-top: .4rem;
   color: var(--ts-sub);
   font-size: .82rem;
   line-height: 1.55;
   overflow-wrap: anywhere;
   text-align: left;
+}
+
+@media screen and (max-width: 600px) {
+  .rbfrail2 .rbfrail2-note-label {
+    display: block;
+  }
 }
 /* rbfrail3 */
 .rbfrail3 {
@@ -2584,6 +2603,21 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   line-height: 1.35;
 }
 
+.rbfrail3 .rbfrail3-condition {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .18rem .35rem;
+  color: var(--ts-sub);
+  font-size: .82rem;
+  line-height: 1.3;
+}
+
+.rbfrail3 .rbfrail3-condition span {
+  padding-inline: .25rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .24rem;
+}
+
 .rbfrail3 .rbfrail3-nowrap {
   white-space: nowrap;
 }
@@ -2647,8 +2681,22 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   }
 
   .rbfrail3 .rbfrail3-cfs {
-    column-gap: .15rem;
-    padding-inline-end: .3rem;
+    grid-template-columns: auto;
+    grid-template-rows: auto 1fr auto;
+    row-gap: .35rem;
+    padding-inline-end: .25rem;
+  }
+
+  .rbfrail3 .rbfrail3-cfs-title {
+    grid-area: 2 / 1;
+  }
+
+  .rbfrail3 .rbfrail3-cfs-high {
+    grid-area: 1 / 1;
+  }
+
+  .rbfrail3 .rbfrail3-cfs-low {
+    grid-area: 3 / 1;
   }
 
   .rbfrail3 .rbfrail3-matrix {
@@ -2661,6 +2709,18 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
   .rbfrail3 .rbfrail3-heading {
     font-size: .98rem;
+    text-wrap: balance;
+  }
+
+  .rbfrail3 .rbfrail3-sentence {
+    display: block;
+    margin-block-end: .28rem;
+  }
+
+  .rbfrail3 .rbfrail3-comparison {
+    display: block;
+    padding-inline-start: .3rem;
+    border-inline-start: 2px solid var(--ts-rose);
   }
 
   .rbfrail3 .rbfrail3-badge {
@@ -2718,6 +2778,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbfrail4 .rbfrail4-arrows path {
   vector-effect: non-scaling-stroke;
+}
+
+.rbfrail4 .rbfrail4-possible-link {
+  stroke-dasharray: 5px 4px;
 }
 
 .rbfrail4 .rbfrail4-node {
@@ -2780,6 +2844,18 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   border-block-start: 1px dotted var(--ts-teal);
 }
 
+.rbfrail4 .rbfrail4-branch::after {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: .16rem;
+  width: .36rem;
+  height: .36rem;
+  border: solid var(--ts-teal);
+  border-width: 1.5px 0 0 1.5px;
+  transform: translateY(calc(-50% - 1px)) rotate(-45deg);
+  content: "";
+}
+
 .rbfrail4 .rbfrail4-exit {
   display: grid;
   gap: .65rem;
@@ -2823,6 +2899,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 @media screen and (max-width:600px) {
   .rbfrail4 {
     --rbfrail4-gap: .8rem;
+    --rbfrail4-return-inset: 1.8rem;
     --rbfrail4-left: 3.65rem;
     --rbfrail4-right: 1.05rem;
     grid-template-columns: minmax(0, 1fr);
@@ -2864,6 +2941,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     content: "";
   }
 
+  .rbfrail4 .rbfrail4-limit::before {
+    border-inline-start-style: dashed;
+  }
+
   .rbfrail4 .rbfrail4-belief::before,
   .rbfrail4 .rbfrail4-belief::after {
     content: none;
@@ -2872,9 +2953,9 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   .rbfrail4 .rbfrail4-return {
     position: absolute;
     inset-block: 12.5%;
-    inset-inline-start: 1.65rem;
+    inset-inline-start: var(--rbfrail4-return-inset);
     display: block;
-    width: calc(var(--rbfrail4-left) - 1.65rem - .24rem);
+    width: calc(var(--rbfrail4-left) - var(--rbfrail4-return-inset) - .24rem);
     border: 1.5px dashed var(--ts-sub);
     border-inline-end: 0;
     border-start-start-radius: .55rem;
@@ -2896,10 +2977,11 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   .rbfrail4 .rbfrail4-return-label {
     inset-block-start: 50%;
     inset-block-end: auto;
-    inset-inline-start: 0;
-    width: 3.3rem;
+    inset-inline-start: var(--rbfrail4-return-inset);
+    width: max-content;
     padding-block: .15rem;
-    transform: translateY(-50%);
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
     background: var(--ts-paper);
   }
 
@@ -3036,7 +3118,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">フレイルと高齢重症患者</h1>
 <p class="sub">年齢ではなく予備能で語る。入室前の生活でCFSをつけ、何点で切ったかを添え、SOFAと掛けて判断し、治療の上限を項目単位で決める — フレイルとは・測る・何が予後を決めるか・判断と上限・病態ごとに・家族と退院・落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-11-29</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-04</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3155,11 +3237,12 @@ figure.fig.cx-fig svg{filter:none !important}
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbfrail2">
   <svg class="rbfrail2-chart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 486" width="600" height="486" role="img" aria-labelledby="rbfrail2-diagram rbfrail2-function rbfrail2-time rbfrail2-illness rbfrail2-robust rbfrail2-robust-end rbfrail2-frail rbfrail2-drop rbfrail2-frail-end rbfrail2-icu rbfrail2-family">
-    <path class="rbfrail2-axis" d="M54 52V441H568" />
-    <path class="rbfrail2-illness-guide" d="M214 52V441" />
+    <path class="rbfrail2-function-axis" d="M54 52V385" />
+    <path class="rbfrail2-axis" d="M54 385H568" />
+    <path class="rbfrail2-illness-guide" d="M214 52V385" />
     <text id="rbfrail2-function" x="17" y="34">生活機能</text>
-    <text id="rbfrail2-time" x="568" y="473" text-anchor="end">時間</text>
-    <text id="rbfrail2-illness" x="214" y="473" text-anchor="middle">重症疾患</text>
+    <text id="rbfrail2-time" x="568" y="416" text-anchor="end">時間</text>
+    <text id="rbfrail2-illness" x="214" y="416" text-anchor="middle">重症疾患</text>
 
     <rect class="rbfrail2-diagram-box" x="498" y="9" width="90" height="33" rx="5" />
     <text class="rbfrail2-muted" id="rbfrail2-diagram" x="543" y="33" text-anchor="middle">模式図</text>
@@ -3181,15 +3264,14 @@ figure.fig.cx-fig svg{filter:none !important}
       <text class="rbfrail2-series-label" id="rbfrail2-frail-end" x="557" y="293" text-anchor="end">戻り幅が小さい</text>
     </g>
 
-    <path class="rbfrail2-family-link" d="M566 106H583V184M566 313H583V246" />
+    <path class="rbfrail2-family-link" d="M577 246V313H562" />
     <rect class="rbfrail2-family-box" x="347" y="184" width="241" height="62" rx="6" />
     <text id="rbfrail2-family" x="467.5" y="209" text-anchor="middle"><tspan x="467.5">家族が知りたいのは、</tspan><tspan x="467.5" dy="26">ここまで戻るか</tspan></text>
 
-    <path class="rbfrail2-icu-link" d="M318 356V369" />
-    <rect class="rbfrail2-icu-box" x="231" y="369" width="225" height="61" rx="6" />
-    <text id="rbfrail2-icu" x="343.5" y="393" text-anchor="middle"><tspan x="343.5">ICUで議論する</tspan><tspan x="343.5" dy="26">「助かるかどうか」</tspan></text>
+    <rect class="rbfrail2-icu-box" x="101.5" y="430" width="225" height="53" rx="6" />
+    <text id="rbfrail2-icu" x="214" y="452" text-anchor="middle"><tspan x="214">ICUで議論する</tspan><tspan x="214" dy="24">「助かるかどうか」</tspan></text>
   </svg>
-  <p class="rbfrail2-note">FORECAST研究：6か月時点でCFSが入室時より悪化していた患者は45.3%</p>
+  <p class="rbfrail2-note"><strong class="rbfrail2-note-label">FORECAST研究：</strong>6か月時点で<strong>CFSが入室時より悪化</strong>していた患者は45.3%</p>
 </div>
 <figcaption>図2. 同じ重症疾患でも、頑健な人はほぼ元の生活機能まで戻り、フレイルな人は落ち幅が大きく戻り幅も小さい。</figcaption>
 </figure>
@@ -3403,20 +3485,22 @@ figure.fig.cx-fig svg{filter:none !important}
 
     <div class="rbfrail3-matrix">
       <div class="rbfrail3-quadrant rbfrail3-risk">
-        <p class="rbfrail3-heading">軽症に見えて危険</p>
-        <p class="rbfrail3-body">老年症候群あり×低SOFA。30日死亡<strong>17%</strong>は、<span class="rbfrail3-nowrap">SOFA 4</span>の臓器別の型（11%）より悪い</p>
+        <p class="rbfrail3-condition"><span>高い（フレイル）</span> <span>SOFA 低い</span></p>
+        <p class="rbfrail3-heading"><span class="rbfrail3-nowrap">軽症に見えて</span>危険</p>
+        <p class="rbfrail3-body"><span class="rbfrail3-sentence"><span class="rbfrail3-nowrap">老年症候群あり</span><span class="rbfrail3-nowrap">×低SOFA。</span></span><span class="rbfrail3-nowrap">30日死亡<strong>17%</strong>は、</span><span class="rbfrail3-comparison"><span class="rbfrail3-nowrap">SOFA 4の</span><span class="rbfrail3-nowrap">臓器別の型</span><span class="rbfrail3-nowrap">（<strong>11%</strong>）より悪い</span></span></p>
         <p class="rbfrail3-badge">最も見落とされる</p>
       </div>
       <div class="rbfrail3-quadrant">
-        <p class="rbfrail3-heading">治療の上限を早く決める</p>
-        <p class="rbfrail3-body">入室を決めるのと同時に、治療の上限を項目ごとに決める。決めきれなければ期限付きの試み</p>
+        <p class="rbfrail3-condition"><span>高い（フレイル）</span> <span>SOFA 高い</span></p>
+        <p class="rbfrail3-heading"><span class="rbfrail3-nowrap">治療の上限を</span><span class="rbfrail3-nowrap">早く決める</span></p>
+        <p class="rbfrail3-body"><span class="rbfrail3-sentence"><span class="rbfrail3-nowrap">入室を決める</span><span class="rbfrail3-nowrap">のと同時に、</span><span class="rbfrail3-nowrap">治療の上限を</span><span class="rbfrail3-nowrap">項目ごとに</span><span class="rbfrail3-nowrap">決める。</span></span><span class="rbfrail3-nowrap">決めきれなければ</span><span class="rbfrail3-nowrap">期限付きの試み</span></p>
       </div>
       <div class="rbfrail3-quadrant">
         <p class="rbfrail3-heading">通常の管理</p>
       </div>
       <div class="rbfrail3-quadrant rbfrail3-robust">
-        <p class="rbfrail3-heading">年齢を理由に断らない</p>
-        <p class="rbfrail3-body">頑健な高齢者×高SOFA</p>
+        <p class="rbfrail3-heading"><span class="rbfrail3-nowrap">年齢を理由に</span><span class="rbfrail3-nowrap">断らない</span></p>
+        <p class="rbfrail3-body"><span class="rbfrail3-nowrap">頑健な高齢者</span><span class="rbfrail3-nowrap">×高SOFA</span></p>
       </div>
     </div>
 
@@ -3685,7 +3769,8 @@ figure.fig.cx-fig svg{filter:none !important}
   <div class="rbfrail4-cycle">
     <svg class="rbfrail4-arrows" xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
       <path d="M385 60 H485 Q500 60 500 75 V120 M493 113 L500 120 L507 113" />
-      <path d="M500 216 V285 Q500 300 485 300 H405 M414 295 L405 300 L414 305" />
+      <path class="rbfrail4-possible-link" d="M500 216 V285 Q500 300 485 300 H405" />
+      <path d="M414 295 L405 300 L414 305" />
       <path d="M215 300 H115 Q100 300 100 285 V240 M93 247 L100 240 L107 247" />
       <path d="M100 144 V75 Q100 60 115 60 H195 M186 55 L195 60 L186 65" />
     </svg>

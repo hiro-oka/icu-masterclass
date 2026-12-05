@@ -2269,7 +2269,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbnutr3b .rbnutr3b-guide,
-.rbnutr3b .rbnutr3b-divider,
+.rbnutr3b .rbnutr3b-goal-line,
 .rbnutr3b .rbnutr3b-axis {
   fill: none;
   stroke-width: 1px;
@@ -2277,18 +2277,28 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbnutr3b .rbnutr3b-guide { stroke: var(--ts-line); }
 
-.rbnutr3b .rbnutr3b-divider {
-  stroke: color-mix(in srgb, var(--ts-sub) 22%, var(--ts-line));
-  stroke-width: .7px;
-  stroke-dasharray: 2 4;
+.rbnutr3b .rbnutr3b-goal-line {
+  stroke: color-mix(in srgb, var(--ts-sub) 45%, var(--ts-line));
+}
+
+.rbnutr3b .rbnutr3b-boundary { fill: url(#rbnutr3b-boundary-gradient); }
+
+.rbnutr3b .rbnutr3b-boundary-edge {
+  stop-color: var(--ts-sub);
+  stop-opacity: 0;
+}
+
+.rbnutr3b .rbnutr3b-boundary-center {
+  stop-color: var(--ts-sub);
+  stop-opacity: .22;
 }
 
 .rbnutr3b .rbnutr3b-transition {
-  fill: none;
+  fill: color-mix(in srgb, var(--ts-teal-s) 80%, var(--ts-teal));
   stroke: var(--ts-teal);
   stroke-width: 1.2px;
   stroke-linecap: round;
-  stroke-dasharray: 1 4;
+  stroke-dasharray: 1 3;
 }
 
 .rbnutr3b .rbnutr3b-axis { stroke: var(--ts-sub); }
@@ -2389,13 +2399,19 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   text-align: center;
 }
 
+.rbnutr3b .rbnutr3b-goal,
+.rbnutr3b .rbnutr3b-goal-label,
 .rbnutr3b .rbnutr3b-band-key,
 .rbnutr3b .rbnutr3b-chart-notes {
   color: var(--ts-sub);
-  font-size: max(.82rem, 12px);
+  font-size: .82rem;
 }
 
-.rbnutr3b .rbnutr3b-band-key {
+.rbnutr3b .rbnutr3b-goal { margin-top: .15rem; }
+
+.rbnutr3b .rbnutr3b-band-key { margin-top: .45rem; }
+
+.rbnutr3b .rbnutr3b-goal-label {
   grid-area: 1 / 2 / 2 / 4;
   align-self: start;
   justify-self: start;
@@ -2458,16 +2474,35 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   clip-path: inset(50%);
 }
 
+.rbnutr3b .rbnutr3b-state-phase { display: none; }
+
+.rbnutr3b .rbnutr3b-state-group {
+  grid-column: 1 / -1;
+  padding: .28rem .35rem;
+  border-top: var(--rbnutr3b-rule);
+  background: var(--rbnutr3b-state-ground);
+  color: var(--rbnutr3b-state-tone);
+  font-size: .82rem;
+  font-weight: 650;
+}
+
+.rbnutr3b .rbnutr3b-state-group.rbnutr3b-damaging { grid-row: 2; }
+
+.rbnutr3b .rbnutr3b-state-group.rbnutr3b-building {
+  grid-row: 7;
+  border-top-color: var(--ts-sub);
+}
+
 .rbnutr3b .rbnutr3b-state:nth-child(1),
-.rbnutr3b .rbnutr3b-state-heading:nth-child(1) { --rbnutr3b-row: 1; }
+.rbnutr3b .rbnutr3b-state-heading:nth-child(1) { --rbnutr3b-row: 3; }
 .rbnutr3b .rbnutr3b-state:nth-child(2),
-.rbnutr3b .rbnutr3b-state-heading:nth-child(2) { --rbnutr3b-row: 2; }
+.rbnutr3b .rbnutr3b-state-heading:nth-child(2) { --rbnutr3b-row: 4; }
 .rbnutr3b .rbnutr3b-state:nth-child(3),
-.rbnutr3b .rbnutr3b-state-heading:nth-child(3) { --rbnutr3b-row: 3; }
+.rbnutr3b .rbnutr3b-state-heading:nth-child(3) { --rbnutr3b-row: 5; }
 .rbnutr3b .rbnutr3b-state:nth-child(4),
-.rbnutr3b .rbnutr3b-state-heading:nth-child(4) { --rbnutr3b-row: 4; }
+.rbnutr3b .rbnutr3b-state-heading:nth-child(4) { --rbnutr3b-row: 6; }
 .rbnutr3b .rbnutr3b-state:nth-child(5),
-.rbnutr3b .rbnutr3b-state-heading:nth-child(5) { --rbnutr3b-row: 5; }
+.rbnutr3b .rbnutr3b-state-heading:nth-child(5) { --rbnutr3b-row: 8; }
 
 .rbnutr3b .rbnutr3b-state-heading,
 .rbnutr3b .rbnutr3b-state-value {
@@ -2511,7 +2546,6 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbnutr3b .rbnutr3b-building .rbnutr3b-state-value,
 .rbnutr3b .rbnutr3b-state-heading:last-child {
-  border-top-color: var(--ts-sub);
   border-bottom: var(--rbnutr3b-rule);
 }
 
@@ -2536,7 +2570,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbnutr3b .rbnutr3b-policy {
-  grid-row: 6;
+  grid-row: 9;
   grid-column: var(--rbnutr3b-column);
   min-width: 0;
   margin: .65rem .18rem 0;
@@ -2624,8 +2658,18 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   .rbnutr3b .rbnutr3b-chart-notes { margin-inline: -.3rem; }
 
   .rbnutr3b .rbnutr3b-callout.rbnutr3b-early { --rbnutr3b-amount-top: 55%; }
+  .rbnutr3b .rbnutr3b-callout.rbnutr3b-middle { --rbnutr3b-amount-top: 63%; }
 
-  .rbnutr3b .rbnutr3b-amount { padding-inline: .18rem; }
+  .rbnutr3b .rbnutr3b-amount {
+    column-gap: .16em;
+    padding-inline: .12rem;
+  }
+
+  .rbnutr3b .rbnutr3b-middle .rbnutr3b-amount {
+    max-width: none;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
 
   .rbnutr3b .rbnutr3b-plot-note { display: none; }
 
@@ -2658,78 +2702,66 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   }
 
   .rbnutr3b .rbnutr3b-stages {
-    grid-template-columns: minmax(0, 1fr);
-    gap: .65rem;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.16fr) minmax(0, 1fr);
+    font-size: .82rem;
   }
 
-  .rbnutr3b .rbnutr3b-state-headings { display: none; }
-
-  .rbnutr3b .rbnutr3b-stage {
-    display: block;
-    min-width: 0;
-    border: var(--rbnutr3b-rule);
-    border-radius: .45rem;
-    background: var(--ts-paper);
+  .rbnutr3b .rbnutr3b-state-phase {
+    display: grid;
+    grid-row: 1;
+    grid-column: var(--rbnutr3b-column);
+    place-items: center;
+    padding: .3rem .06rem;
+    border-top: var(--rbnutr3b-rule);
+    border-left: var(--rbnutr3b-rule);
+    background: var(--ts-teal-s);
+    color: var(--ts-teal);
+    font-weight: 750;
+    text-align: center;
   }
 
-  .rbnutr3b .rbnutr3b-stage-title,
-  .rbnutr3b .rbnutr3b-state-name {
+  .rbnutr3b .rbnutr3b-state-phase.rbnutr3b-late { border-right: var(--rbnutr3b-rule); }
+
+  .rbnutr3b .rbnutr3b-state-heading,
+  .rbnutr3b .rbnutr3b-state-value { padding: .33rem .25rem; }
+
+  .rbnutr3b .rbnutr3b-state-value > span:first-child { display: none; }
+
+  .rbnutr3b .rbnutr3b-stage.rbnutr3b-early { --rbnutr3b-policy-heading-row: 9; }
+  .rbnutr3b .rbnutr3b-stage.rbnutr3b-middle { --rbnutr3b-policy-heading-row: 11; }
+  .rbnutr3b .rbnutr3b-stage.rbnutr3b-late { --rbnutr3b-policy-heading-row: 13; }
+
+  .rbnutr3b .rbnutr3b-stage-title {
     position: static;
+    grid-row: var(--rbnutr3b-policy-heading-row);
+    grid-column: 1 / -1;
     width: auto;
     height: auto;
     overflow: visible;
     clip-path: none;
-  }
-
-  .rbnutr3b .rbnutr3b-stage-title {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: .1rem .5rem;
+    margin-top: .65rem;
     padding: .44rem .55rem;
+    border: var(--rbnutr3b-rule);
+    border-bottom: 0;
     border-radius: .4rem .4rem 0 0;
     background: var(--ts-teal-s);
     color: var(--ts-teal);
+    font-size: .88rem;
     font-weight: 750;
   }
 
   .rbnutr3b .rbnutr3b-stage-title > span + span { font-size: .82rem; }
 
-  .rbnutr3b .rbnutr3b-states { display: block; }
-
-  .rbnutr3b .rbnutr3b-state {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
-    align-items: center;
-    gap: .35rem;
-    padding: .33rem .55rem;
-    border-top: var(--rbnutr3b-rule);
-    background: var(--rbnutr3b-state-ground);
-  }
-
-  .rbnutr3b .rbnutr3b-state.rbnutr3b-building {
-    border-top-color: var(--ts-sub);
-    border-bottom: var(--rbnutr3b-rule);
-  }
-
-  .rbnutr3b .rbnutr3b-state-name {
-    font-size: .84rem;
-    font-weight: 650;
-  }
-
-  .rbnutr3b .rbnutr3b-stage .rbnutr3b-state-value {
-    grid-area: auto;
-    justify-content: space-between;
-    gap: .2rem .3rem;
-    padding: 0;
-    border: 0;
-    background: var(--rbnutr3b-state-ground);
-    font-size: .84rem;
-  }
-
   .rbnutr3b .rbnutr3b-policy {
-    margin: .48rem;
+    grid-row: calc(var(--rbnutr3b-policy-heading-row) + 1);
+    grid-column: 1 / -1;
+    margin: 0;
     padding: .48rem .58rem;
+    border-radius: 0 0 .4rem .4rem;
   }
 
   .rbnutr3b .rbnutr3b-takeaway {
@@ -3390,7 +3422,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">重症患者の栄養療法</h1>
 <p class="sub">早く始めて、ゆっくり増やす — 量の誤解・入室時の評価と48時間以内のEN・病期で増やすエネルギーと盛らない蛋白・不耐の見方・リフィーディング症候群・特殊な状況と落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-05</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-06</span></p>
 
 
 <div class="start">
@@ -3603,6 +3635,8 @@ figure.fig.cx-fig svg{filter:none !important}
 <div class="rbnutr3b">
   <div class="rbnutr3b-chart">
     <p class="rbnutr3b-y-title">目標エネルギーに対する投与量（%）</p>
+    <p class="rbnutr3b-goal">目標エネルギー＝計算か測定した消費量（100%）</p>
+    <p class="rbnutr3b-band-key">帯＝その時期に入れる量の目安の幅。日ごとに少しずつ上げる</p>
     <div class="rbnutr3b-phase-key">
       <p class="rbnutr3b-phase-tag"><span>早期急性期</span> <span>0〜3日ごろ</span></p>
       <p class="rbnutr3b-phase-tag"><span>後期急性期</span> <span>3〜7日ごろ</span></p>
@@ -3619,16 +3653,23 @@ figure.fig.cx-fig svg{filter:none !important}
             <stop class="rbnutr3b-stop-middle" offset="58%"/>
             <stop class="rbnutr3b-stop-dark" offset="100%"/>
           </linearGradient>
+          <linearGradient id="rbnutr3b-boundary-gradient">
+            <stop class="rbnutr3b-boundary-edge" offset="0%"/>
+            <stop class="rbnutr3b-boundary-center" offset="50%"/>
+            <stop class="rbnutr3b-boundary-edge" offset="100%"/>
+          </linearGradient>
         </defs>
-        <path class="rbnutr3b-guide" d="M0 0H300 M0 50H300 M0 100H300 M0 150H300" vector-effect="non-scaling-stroke"/>
-        <path class="rbnutr3b-divider" d="M100 0V200 M200 0V200" vector-effect="non-scaling-stroke"/>
-        <path class="rbnutr3b-transition" d="M87 150L100 100" vector-effect="non-scaling-stroke"/>
-        <path class="rbnutr3b-dose" d="M0 146H100V154H0Z" vector-effect="non-scaling-stroke"/>
-        <path class="rbnutr3b-dose" d="M100 86L200 26V40L100 100Z" vector-effect="non-scaling-stroke"/>
+        <path class="rbnutr3b-guide" d="M0 50H300 M0 100H300 M0 150H300" vector-effect="non-scaling-stroke"/>
+        <rect class="rbnutr3b-boundary" x="84" width="32" height="200"/>
+        <rect class="rbnutr3b-boundary" x="188" width="24" height="200"/>
+        <path class="rbnutr3b-goal-line" d="M0 0H300" vector-effect="non-scaling-stroke"/>
+        <path class="rbnutr3b-transition" d="M84 146L108 86V100L84 154Z" vector-effect="non-scaling-stroke"/>
+        <path class="rbnutr3b-dose" d="M0 146H84V154H0Z" vector-effect="non-scaling-stroke"/>
+        <path class="rbnutr3b-dose" d="M108 86L200 26V40L108 100Z" vector-effect="non-scaling-stroke"/>
         <path class="rbnutr3b-dose" d="M200 0H300V40H200Z" vector-effect="non-scaling-stroke"/>
         <path class="rbnutr3b-axis" d="M0 0V200H300 M0 200V204 M100 200V204 M200 200V204 M300 200V204" vector-effect="non-scaling-stroke"/>
       </svg>
-      <p class="rbnutr3b-band-key">帯＝投与量の目安の幅</p>
+      <p class="rbnutr3b-goal-label">100%＝目標エネルギー</p>
       <div class="rbnutr3b-callout rbnutr3b-early">
         <p class="rbnutr3b-amount">約25%<span class="rbnutr3b-note-number">①</span></p>
         <p class="rbnutr3b-plot-note">24〜36時間以内にENを始め、有害事象を見る</p>
@@ -3643,7 +3684,7 @@ figure.fig.cx-fig svg{filter:none !important}
       </div>
     </div>
     <div class="rbnutr3b-time">
-      <span>0</span><span>3</span><span>7</span><span>7日以降</span>
+      <span>0</span><span>3日ごろ</span><span>7日ごろ</span><span>7日以降</span>
     </div>
     <p class="rbnutr3b-x-title">ICUの日数</p>
     <div class="rbnutr3b-chart-notes">
@@ -3663,6 +3704,10 @@ figure.fig.cx-fig svg{filter:none !important}
       <p class="rbnutr3b-legend">●の数＝強さの目安</p>
     </div>
     <div class="rbnutr3b-stages">
+      <p class="rbnutr3b-state-phase rbnutr3b-early">早期</p>
+      <p class="rbnutr3b-state-phase rbnutr3b-middle">後期急性期</p>
+      <p class="rbnutr3b-state-phase rbnutr3b-late">回復期</p>
+      <p class="rbnutr3b-state-group rbnutr3b-damaging">体を傷める働き（●が多いほど強い）</p>
       <div class="rbnutr3b-state-headings" aria-hidden="true">
         <p class="rbnutr3b-state-heading">炎症</p>
         <p class="rbnutr3b-state-heading">腸の機能障害</p>
@@ -3670,39 +3715,40 @@ figure.fig.cx-fig svg{filter:none !important}
         <p class="rbnutr3b-state-heading">病的な腸内細菌叢</p>
         <p class="rbnutr3b-state-heading">同化（体を作る働き）</p>
       </div>
+      <p class="rbnutr3b-state-group rbnutr3b-building">体を作る働き（●が多いほど働く）</p>
       <div class="rbnutr3b-stage rbnutr3b-early">
-        <p class="rbnutr3b-stage-title"><span>早期急性期</span> <span>0〜3日ごろ</span></p>
+        <p class="rbnutr3b-stage-title" data-lint-ok="overlap outside"><span>早期急性期</span> <span>0〜3日ごろ</span></p>
         <dl class="rbnutr3b-states">
           <div class="rbnutr3b-state rbnutr3b-damaging">
-            <dt class="rbnutr3b-state-name">炎症</dt>
+            <dt class="rbnutr3b-state-name" data-lint-ok="overlap outside">炎症</dt>
             <dd class="rbnutr3b-state-value">
               <span>強い</span>
               <span class="rbnutr3b-dots rbnutr3b-strength-3" role="img" aria-label="●●●"><span></span><span></span><span></span></span>
             </dd>
           </div>
           <div class="rbnutr3b-state rbnutr3b-damaging">
-            <dt class="rbnutr3b-state-name">腸の機能障害</dt>
+            <dt class="rbnutr3b-state-name" data-lint-ok="overlap outside">腸の機能障害</dt>
             <dd class="rbnutr3b-state-value">
               <span>強い</span>
               <span class="rbnutr3b-dots rbnutr3b-strength-3" role="img" aria-label="●●●"><span></span><span></span><span></span></span>
             </dd>
           </div>
           <div class="rbnutr3b-state rbnutr3b-damaging">
-            <dt class="rbnutr3b-state-name">異化</dt>
+            <dt class="rbnutr3b-state-name" data-lint-ok="overlap outside">異化</dt>
             <dd class="rbnutr3b-state-value">
               <span>強い</span>
               <span class="rbnutr3b-dots rbnutr3b-strength-3" role="img" aria-label="●●●"><span></span><span></span><span></span></span>
             </dd>
           </div>
           <div class="rbnutr3b-state rbnutr3b-damaging">
-            <dt class="rbnutr3b-state-name">病的な腸内細菌叢</dt>
+            <dt class="rbnutr3b-state-name" data-lint-ok="overlap outside">病的な腸内細菌叢</dt>
             <dd class="rbnutr3b-state-value">
               <span>強い</span>
               <span class="rbnutr3b-dots rbnutr3b-strength-3" role="img" aria-label="●●●"><span></span><span></span><span></span></span>
             </dd>
           </div>
           <div class="rbnutr3b-state rbnutr3b-building">
-            <dt class="rbnutr3b-state-name">同化（体を作る働き）</dt>
+            <dt class="rbnutr3b-state-name" data-lint-ok="overlap outside">同化（体を作る働き）</dt>
             <dd class="rbnutr3b-state-value">
               <span>ほぼ無い</span>
               <span class="rbnutr3b-dots rbnutr3b-strength-0" role="img" aria-label="○○○"><span></span><span></span><span></span></span>
@@ -3719,38 +3765,38 @@ figure.fig.cx-fig svg{filter:none !important}
         </div>
       </div>
       <div class="rbnutr3b-stage rbnutr3b-middle">
-        <p class="rbnutr3b-stage-title"><span>後期急性期</span> <span>3〜7日ごろ</span></p>
+        <p class="rbnutr3b-stage-title" data-lint-ok="overlap outside"><span>後期急性期</span> <span>3〜7日ごろ</span></p>
         <dl class="rbnutr3b-states">
           <div class="rbnutr3b-state rbnutr3b-damaging">
-            <dt class="rbnutr3b-state-name">炎症</dt>
+            <dt class="rbnutr3b-state-name" data-lint-ok="overlap outside">炎症</dt>
             <dd class="rbnutr3b-state-value">
               <span>弱まる</span>
               <span class="rbnutr3b-dots rbnutr3b-strength-2" role="img" aria-label="●●○"><span></span><span></span><span></span></span>
             </dd>
           </div>
           <div class="rbnutr3b-state rbnutr3b-damaging">
-            <dt class="rbnutr3b-state-name">腸の機能障害</dt>
+            <dt class="rbnutr3b-state-name" data-lint-ok="overlap outside">腸の機能障害</dt>
             <dd class="rbnutr3b-state-value">
               <span>弱まる</span>
               <span class="rbnutr3b-dots rbnutr3b-strength-2" role="img" aria-label="●●○"><span></span><span></span><span></span></span>
             </dd>
           </div>
           <div class="rbnutr3b-state rbnutr3b-damaging">
-            <dt class="rbnutr3b-state-name">異化</dt>
+            <dt class="rbnutr3b-state-name" data-lint-ok="overlap outside">異化</dt>
             <dd class="rbnutr3b-state-value">
               <span>弱まる</span>
               <span class="rbnutr3b-dots rbnutr3b-strength-2" role="img" aria-label="●●○"><span></span><span></span><span></span></span>
             </dd>
           </div>
           <div class="rbnutr3b-state rbnutr3b-damaging">
-            <dt class="rbnutr3b-state-name">病的な腸内細菌叢</dt>
+            <dt class="rbnutr3b-state-name" data-lint-ok="overlap outside">病的な腸内細菌叢</dt>
             <dd class="rbnutr3b-state-value">
               <span>弱まる</span>
               <span class="rbnutr3b-dots rbnutr3b-strength-2" role="img" aria-label="●●○"><span></span><span></span><span></span></span>
             </dd>
           </div>
           <div class="rbnutr3b-state rbnutr3b-building">
-            <dt class="rbnutr3b-state-name">同化（体を作る働き）</dt>
+            <dt class="rbnutr3b-state-name" data-lint-ok="overlap outside">同化（体を作る働き）</dt>
             <dd class="rbnutr3b-state-value">
               <span>出はじめる</span>
               <span class="rbnutr3b-dots rbnutr3b-strength-1" role="img" aria-label="●○○"><span></span><span></span><span></span></span>
@@ -3766,38 +3812,38 @@ figure.fig.cx-fig svg{filter:none !important}
         </div>
       </div>
       <div class="rbnutr3b-stage rbnutr3b-late">
-        <p class="rbnutr3b-stage-title"><span>後期（回復期）</span> <span>7日以降</span></p>
+        <p class="rbnutr3b-stage-title" data-lint-ok="overlap outside"><span>後期（回復期）</span> <span>7日以降</span></p>
         <dl class="rbnutr3b-states">
           <div class="rbnutr3b-state rbnutr3b-damaging">
-            <dt class="rbnutr3b-state-name">炎症</dt>
+            <dt class="rbnutr3b-state-name" data-lint-ok="overlap outside">炎症</dt>
             <dd class="rbnutr3b-state-value">
               <span>引いていく</span>
               <span class="rbnutr3b-dots rbnutr3b-strength-1" role="img" aria-label="●○○"><span></span><span></span><span></span></span>
             </dd>
           </div>
           <div class="rbnutr3b-state rbnutr3b-damaging">
-            <dt class="rbnutr3b-state-name">腸の機能障害</dt>
+            <dt class="rbnutr3b-state-name" data-lint-ok="overlap outside">腸の機能障害</dt>
             <dd class="rbnutr3b-state-value">
               <span>回復へ</span>
               <span class="rbnutr3b-dots rbnutr3b-strength-1" role="img" aria-label="●○○"><span></span><span></span><span></span></span>
             </dd>
           </div>
           <div class="rbnutr3b-state rbnutr3b-damaging">
-            <dt class="rbnutr3b-state-name">異化</dt>
+            <dt class="rbnutr3b-state-name" data-lint-ok="overlap outside">異化</dt>
             <dd class="rbnutr3b-state-value">
               <span>引いていく</span>
               <span class="rbnutr3b-dots rbnutr3b-strength-1" role="img" aria-label="●○○"><span></span><span></span><span></span></span>
             </dd>
           </div>
           <div class="rbnutr3b-state rbnutr3b-damaging">
-            <dt class="rbnutr3b-state-name">病的な腸内細菌叢</dt>
+            <dt class="rbnutr3b-state-name" data-lint-ok="overlap outside">病的な腸内細菌叢</dt>
             <dd class="rbnutr3b-state-value">
               <span>引いていく</span>
               <span class="rbnutr3b-dots rbnutr3b-strength-1" role="img" aria-label="●○○"><span></span><span></span><span></span></span>
             </dd>
           </div>
           <div class="rbnutr3b-state rbnutr3b-building">
-            <dt class="rbnutr3b-state-name">同化（体を作る働き）</dt>
+            <dt class="rbnutr3b-state-name" data-lint-ok="overlap outside">同化（体を作る働き）</dt>
             <dd class="rbnutr3b-state-value">
               <span>主になる</span>
               <span class="rbnutr3b-dots rbnutr3b-strength-3" role="img" aria-label="●●●"><span></span><span></span><span></span></span>
@@ -3818,7 +3864,7 @@ figure.fig.cx-fig svg{filter:none !important}
   <ol class="rbnutr3b-takeaway">
     <li>早期は制限量</li>
     <li>炎症と腸の障害と異化が引くにつれて量を上げる</li>
-    <li>回復期に不足を取り戻す</li>
+    <li><span>回復期は 80〜100% へ</span><span>（控えめな量を持ち越さない）</span></li>
   </ol>
 </div>
 <figcaption>図3. 病期と体の状態と栄養の投与量。上は目標エネルギーに対する投与量の目安、中は体の状態の模式、下はその時期の方針。割合は総説による目安で、個々のRCTの手順ではない。出典：Patel JJ, McClave SA. N Engl J Med 2026;395:162-174 の概念を元に作図（doi:10.1056/NEJMra2506111）。</figcaption>

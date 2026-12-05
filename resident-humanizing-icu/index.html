@@ -2182,79 +2182,169 @@ blockquote.voice{margin:1rem 0;padding:.7rem 1rem;border-left:4px solid var(--ac
 blockquote.voice p{margin:.2rem 0}
 blockquote.voice cite{display:block;font-style:normal;font-size:.82rem;color:var(--muted);margin-top:.3rem}
 .practice{margin:2rem 0 1rem;padding:.8rem 1rem;border:1px dashed var(--accent);border-radius:12px;font-size:.95rem}
-/* ht_continuum */
-.ht-fig{box-sizing:border-box;width:100%;color:var(--ts-ink);font-size:1rem;line-height:1.55;padding:.3rem 0 .5rem;display:flex;flex-direction:column}
-.ht-fig *,.ht-fig *::before,.ht-fig *::after{box-sizing:border-box}
-.ht-fig :where(p,ul,ol){margin:0;padding:0}
-.ht-fig :where(li){list-style:none;margin:0}
-.ht-fig svg{filter:none!important}
-.ht-foot{margin-top:.8rem!important;font-size:.86rem;color:var(--ts-sub);line-height:1.55;text-align:right}
-.ht-nw{white-space:nowrap}
-.ht-replay{display:none}
-@media screen{
-.ht-on .ht-replay{display:inline-flex;align-self:flex-end;align-items:center;gap:.25em;margin:.55rem 0 0;padding:.2rem .7rem;border:1px solid var(--ts-line);border-radius:999px;background:var(--ts-paper);color:var(--ts-sub);font-size:.82rem;cursor:pointer}
-.ht-on .ht-replay:hover{color:var(--ts-teal);border-color:var(--ts-teal)}
-.ht-on .ht-anim:not(.ht-go) .ht-s{opacity:0}
-.ht-on .ht-anim.ht-go .ht-s{animation:ht-up .5s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--d,0) * 1s)}
-.ht-on .ht-anim:not(.ht-go) .ht-f{opacity:0}
-.ht-on .ht-anim.ht-go .ht-f{animation:ht-fade .5s ease backwards;animation-delay:calc(var(--d,0) * 1s)}
-.ht-on .ht-anim:not(.ht-go) .ht-p{opacity:0}
-.ht-on .ht-anim.ht-go .ht-p{animation:ht-pop .45s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--d,0) * 1s)}
-.ht-on .ht-anim:not(.ht-go) .ht-wipe{clip-path:inset(0 100% 0 0)}
-.ht-on .ht-anim.ht-go .ht-wipe{animation:ht-wipe var(--t,.9s) cubic-bezier(.3,.6,.3,1) backwards;animation-delay:calc(var(--d,0) * 1s)}
-.ht-on .ht-anim:not(.ht-go) .ht-gx{transform:scaleX(0)}
-.ht-on .ht-anim.ht-go .ht-gx{animation:ht-gx var(--t,.9s) cubic-bezier(.3,.6,.3,1) backwards;animation-delay:calc(var(--d,0) * 1s)}
-.ht-on .ht-anim:not(.ht-go) .ht-gy{transform:scaleY(0)}
-.ht-on .ht-anim.ht-go .ht-gy{animation:ht-gy var(--t,.9s) cubic-bezier(.3,.6,.3,1) backwards;animation-delay:calc(var(--d,0) * 1s)}
-.ht-on .ht-anim:not(.ht-go) .ht-draw{stroke-dashoffset:1}
-.ht-on .ht-anim.ht-go .ht-draw{animation:ht-draw var(--t,2s) linear backwards;animation-delay:calc(var(--d,0) * 1s)}
-.ht-on .ht-anim:not(.ht-go) .ht-mv{opacity:0}
-.ht-on .ht-anim.ht-go .ht-mv{animation:ht-mv var(--t,1s) cubic-bezier(.3,.6,.3,1) backwards;animation-delay:calc(var(--d,0) * 1s)}
-.ht-on .ht-anim:not(.ht-go) .ht-sw{transform:scale(var(--sx,var(--s0,.5)),var(--s0,.5))}
-.ht-on .ht-anim.ht-go .ht-sw{animation:ht-sw var(--t,1.1s) cubic-bezier(.4,.1,.3,1) backwards;animation-delay:calc(var(--d,0) * 1s)}
+/* ht_continuum_cx */
+.ht_continuum_cx {
+  --ht_continuum_cx-stage-gap: 1.85rem;
+  --ht_continuum_cx-arrow-size: 1.1rem;
+  display: grid;
+  gap: .85rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  color: var(--ts-ink);
+  font-size: 1rem;
+  line-height: 1.55;
+  text-align: start;
+  overflow-wrap: anywhere;
+  print-color-adjust: exact;
 }
-.ht-fig .ht-gx{transform-origin:var(--ox,0%) 50%}
-.ht-fig .ht-gy{transform-origin:50% 100%}
-.ht-fig .ht-draw{stroke-dasharray:1 0}
-.ht-on .ht-fig .ht-draw{stroke-dasharray:1 1}
-.ht-fig svg .ht-p,.ht-fig svg .ht-mv,.ht-fig svg .ht-sw{transform-box:fill-box;transform-origin:50% 50%}
-@keyframes ht-up{from{opacity:0;transform:translateY(.55rem)}}
-@keyframes ht-fade{from{opacity:0}}
-@keyframes ht-pop{from{opacity:0;transform:scale(.4)}}
-@keyframes ht-wipe{from{clip-path:inset(0 100% 0 0)}}
-@keyframes ht-gx{from{transform:scaleX(0)}}
-@keyframes ht-gy{from{transform:scaleY(0)}}
-@keyframes ht-draw{from{stroke-dashoffset:1}}
-@keyframes ht-mv{from{opacity:0;transform:translate(var(--dx,0px),var(--dy,0px))}25%{opacity:1}}
-@keyframes ht-sw{from{transform:scale(var(--sx,var(--s0,.5)),var(--s0,.5))}}
-@media print{.ht-replay{display:none!important}}
-.ht-card{border:1px solid var(--ts-line);border-radius:10px;background:var(--ts-paper);padding:.6rem .75rem}
-.ht-band{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .6rem;margin-top:.9rem;padding:.55rem .85rem;border-left:4px solid var(--ts-teal);border-radius:8px;background:var(--ts-teal-s);font-size:.95rem;line-height:1.55}
-.ht-band b{color:var(--ts-teal);font-weight:700}
-.ht-band .ht-to{color:var(--ts-teal);font-weight:700}
-.ht-num{display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.55rem;height:1.55rem;border-radius:50%;background:var(--ts-teal);color:var(--ts-paper);font-weight:700;font-size:.85rem;line-height:1}
-.ht-num.is-g{background:var(--ts-sub)}
-.ht-num.is-o{background:var(--ts-orange)}
-.ht-fig svg text{fill:var(--ts-ink)}
-.ht-ct{max-width:56rem;margin:0 auto}
-.ht-ct-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
-.ht-ct-col{position:relative;display:flex;flex-direction:column;gap:.55rem;padding:.6rem .6rem .7rem;border-radius:12px;border-top:5px solid var(--ts-sub);background:color-mix(in srgb,var(--ts-line) 22%,var(--ts-paper))}
-.ht-ct-col.is-in{border-top-color:var(--ts-teal);background:var(--ts-teal-s)}
-.ht-ct-h{font-weight:700;font-size:1.02rem;text-align:center;color:var(--ts-ink)}
-.ht-ct-card{position:relative;border:1px solid var(--ts-line);border-radius:10px;background:var(--ts-paper);padding:.55rem .7rem .6rem}
-.ht-ct-card.is-key{border:2px solid var(--ts-teal);box-shadow:0 0 0 3px color-mix(in srgb,var(--ts-teal) 18%,transparent)}
-.ht-ct-tag{display:inline-block;margin-bottom:.25rem;padding:.05rem .55rem;border-radius:999px;background:var(--ts-teal);color:var(--ts-paper);font-size:.76rem;font-weight:700}
-.ht-ct-n{font-weight:700;font-size:.98rem;line-height:1.45;color:var(--ts-ink)}
-.ht-ct-card.is-key .ht-ct-n{color:var(--ts-teal)}
-.ht-ct-r{margin-top:.25rem!important;font-size:.88rem;line-height:1.55;color:var(--ts-ink)}
-.ht-ct-st{margin-top:.35rem!important;font-size:.8rem;font-weight:700;color:var(--ts-sub)}
-.ht-ct-ar{position:absolute;right:-1.15rem;top:50%;width:0;height:0;border:.5rem solid transparent;border-left:.75rem solid var(--ts-teal);border-right:0;transform:translateY(-50%)}
-.ht-ct-line{height:6px;margin-top:.9rem;border-radius:3px;background:linear-gradient(90deg,var(--ts-sub),var(--ts-teal) 50%,var(--ts-sub))}
-.ht-ct .ht-band{justify-content:center;margin-top:.6rem}
-@media screen and (max-width:640px){
-.ht-ct-g{grid-template-columns:minmax(0,1fr);gap:1.3rem}
-.ht-ct-ar{right:auto;left:50%;top:auto;bottom:-1.15rem;border:.5rem solid transparent;border-top:.75rem solid var(--ts-teal);border-bottom:0;transform:translateX(-50%)}
-.ht-ct-line{display:none}
+
+.ht_continuum_cx *,
+.ht_continuum_cx *::before {
+  box-sizing: border-box;
+}
+
+.ht_continuum_cx p {
+  margin: 0;
+}
+
+.ht_continuum_cx .ht_continuum_cx-stages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--ht_continuum_cx-stage-gap);
+  align-items: stretch;
+}
+
+.ht_continuum_cx .ht_continuum_cx-stage {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: .8rem;
+  padding: .55rem .75rem .85rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .65rem;
+  background-color: var(--ts-paper);
+}
+
+.ht_continuum_cx .ht_continuum_cx-stage-current {
+  background-color: var(--ts-teal-s);
+}
+
+.ht_continuum_cx .ht_continuum_cx-stage + .ht_continuum_cx-stage::before {
+  position: absolute;
+  inset-block-start: .8rem;
+  inset-inline-end: calc(100% + (var(--ht_continuum_cx-stage-gap) - var(--ht_continuum_cx-arrow-size)) / 2);
+  width: var(--ht_continuum_cx-arrow-size);
+  height: var(--ht_continuum_cx-arrow-size);
+  background-color: var(--ts-sub);
+  clip-path: polygon(0 39%, 56% 39%, 56% 13%, 100% 50%, 56% 87%, 56% 61%, 0 61%);
+  content: "";
+}
+
+.ht_continuum_cx .ht_continuum_cx-stage-title {
+  padding-block-end: .5rem;
+  border-block-end: 1px solid var(--ts-line);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.ht_continuum_cx .ht_continuum_cx-cards {
+  display: grid;
+  align-content: center;
+  gap: .65rem;
+  min-width: 0;
+}
+
+.ht_continuum_cx .ht_continuum_cx-card {
+  display: grid;
+  gap: .35rem;
+  grid-template-columns: minmax(0, 1fr);
+  padding: .75rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .5rem;
+  background-color: var(--ts-paper);
+}
+
+.ht_continuum_cx .ht_continuum_cx-stage:not(.ht_continuum_cx-stage-current) .ht_continuum_cx-card {
+  min-block-size: 9.5rem;
+  grid-template-rows: auto 1fr auto;
+}
+
+.ht_continuum_cx .ht_continuum_cx-card-focus {
+  border: 3px solid var(--ts-teal);
+}
+
+.ht_continuum_cx .ht_continuum_cx-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.ht_continuum_cx .ht_continuum_cx-description {
+  font-size: .9rem;
+}
+
+.ht_continuum_cx .ht_continuum_cx-status,
+.ht_continuum_cx .ht_continuum_cx-focus-label {
+  padding: .14rem .5rem;
+  border-radius: .3rem;
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ht_continuum_cx .ht_continuum_cx-status {
+  justify-self: end;
+  margin-block-start: .2rem;
+  background-color: color-mix(in srgb, var(--ts-line) 32%, var(--ts-paper));
+  color: var(--ts-ink);
+}
+
+.ht_continuum_cx .ht_continuum_cx-card-focus .ht_continuum_cx-status {
+  background-color: var(--ts-teal-s);
+}
+
+.ht_continuum_cx .ht_continuum_cx-focus-label {
+  justify-self: start;
+  margin-block-end: .05rem;
+  background-color: var(--ts-teal);
+  color: var(--ts-paper);
+}
+
+.ht_continuum_cx .ht_continuum_cx-ribbon {
+  padding: .62rem 1.4rem;
+  border-radius: .35rem 0 0 .35rem;
+  background-color: var(--ts-teal);
+  color: var(--ts-paper);
+  clip-path: polygon(0 0, calc(100% - 1.15rem) 0, 100% 50%, calc(100% - 1.15rem) 100%, 0 100%);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media screen and (max-width: 600px) {
+  .ht_continuum_cx .ht_continuum_cx-stages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ht_continuum_cx .ht_continuum_cx-stage + .ht_continuum_cx-stage::before {
+    inset-block-start: auto;
+    inset-block-end: calc(100% + (var(--ht_continuum_cx-stage-gap) - var(--ht_continuum_cx-arrow-size)) / 2);
+    inset-inline-end: calc(50% - var(--ht_continuum_cx-arrow-size) / 2);
+    transform: rotate(90deg);
+  }
+
+  .ht_continuum_cx .ht_continuum_cx-stage:not(.ht_continuum_cx-stage-current) .ht_continuum_cx-card {
+    min-block-size: 0;
+  }
+
+  .ht_continuum_cx .ht_continuum_cx-ribbon {
+    padding-inline: .6rem;
+    border-radius: .35rem;
+    clip-path: none;
+  }
 }
 figure.fig.cx-fig svg{filter:none !important}
 </style>
@@ -3274,31 +3364,51 @@ figure.fig.cx-fig svg{filter:none !important}
 <p class="rbhotel-abbr">略語：ICU＝intensive care unit（集中治療室）、PICS＝post-intensive care syndrome（集中治療後症候群）</p>
 </div>
 <figure class="fig ts-fig cx-fig" data-mo="none">
-<script>
-(function(){
-var d=document.documentElement;
-var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches||/HeadlessChrome/.test(navigator.userAgent)||navigator.webdriver;
-if(still||!('IntersectionObserver' in window)) return;
-d.classList.add('ht-on');
-function play(f){ f.classList.remove('ht-go'); void f.offsetWidth; f.classList.add('ht-go'); }
-function init(){
-  var figs=[].slice.call(document.querySelectorAll('.ht-anim'));
-  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); play(e.target); } }); },{threshold:0.12});
-  figs.forEach(function(f){ io.observe(f); var b=f.querySelector('.ht-replay'); if(b) b.addEventListener('click',function(){ play(f); }); });
-  window.addEventListener('beforeprint',function(){ figs.forEach(function(f){ f.classList.add('ht-go'); }); });
-}
-if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
-})();
-</script>
-<div class="ht-fig ht-anim ht-ct" role="img" aria-label="連続ケアの4施策を、ICU前、ICU中、ICU後の3つの段に並べた図。ICU前はあなたの想いをつなぐシート（その人が何者で、何を大切にしているかを事前に知る。運用3年）。ICU中はHelloボード（ベッドサイドでその人らしさを見えるようにする。導入済み）と、いまの力点のケアラウンド（多職種で週2回ベッドサイドへ。困りごとを聞き、その場で解決する。2026年4月から）。ICU後はICUダイアリーとPICSの説明（ICUで書いた日記を退室後に手渡し、ICUのあとに起こりうる不調を伝える。続けている）。下に、その人を、切れ目なくつなぐ">
-<div class="ht-ct-g"><div class="ht-ct-col is-pre"><p class="ht-ct-h ht-s" style="--d:0.20">ICU前</p><div class="ht-ct-card ht-s" style="--d:0.35"><p class="ht-ct-n">あなたの想いをつなぐシート</p><p class="ht-ct-r">その人が何者で、何を大切にしているかを事前に知る</p><p class="ht-ct-st">運用3年</p></div><span class="ht-ct-ar" aria-hidden="true"></span></div><div class="ht-ct-col is-in"><p class="ht-ct-h ht-s" style="--d:0.65">ICU中</p><div class="ht-ct-card ht-s" style="--d:0.80"><p class="ht-ct-n">Helloボード</p><p class="ht-ct-r">ベッドサイドでその人らしさを見えるようにする</p><p class="ht-ct-st">導入済み</p></div><div class="ht-ct-card is-key ht-s" style="--d:1.00"><span class="ht-ct-tag">いまの力点</span><p class="ht-ct-n">ケアラウンド</p><p class="ht-ct-r">多職種で週2回ベッドサイドへ。困りごとを聞き、その場で解決する</p><p class="ht-ct-st">2026年4月から</p></div><span class="ht-ct-ar" aria-hidden="true"></span></div><div class="ht-ct-col is-post"><p class="ht-ct-h ht-s" style="--d:1.10">ICU後</p><div class="ht-ct-card ht-s" style="--d:1.25"><p class="ht-ct-n">ICUダイアリーとPICSの説明</p><p class="ht-ct-r">ICUで書いた日記を退室後に手渡し、ICUのあとに起こりうる不調を伝える</p><p class="ht-ct-st">続けている</p></div></div></div>
-<div class="ht-ct-line ht-wipe" style="--d:1.6;--t:1.1s" aria-hidden="true"></div>
-<p class="ht-band ht-s" style="--d:2.2"><b>その人を、切れ目なくつなぐ</b></p>
+<div class="ht_continuum_cx">
+  <div class="ht_continuum_cx-stages">
+    <section class="ht_continuum_cx-stage" aria-labelledby="ht_continuum_cx-before">
+      <p class="ht_continuum_cx-stage-title" id="ht_continuum_cx-before">ICU前</p>
+      <div class="ht_continuum_cx-cards">
+        <div class="ht_continuum_cx-card">
+          <p class="ht_continuum_cx-card-title">あなたの想いをつなぐシート</p>
+          <p class="ht_continuum_cx-description">その人が何者で、何を大切にしているかを事前に知る</p>
+          <p class="ht_continuum_cx-status">運用3年</p>
+        </div>
+      </div>
+    </section>
 
-<button class="ht-replay" type="button">↻ もう一度</button>
+    <section class="ht_continuum_cx-stage ht_continuum_cx-stage-current" aria-labelledby="ht_continuum_cx-during">
+      <p class="ht_continuum_cx-stage-title" id="ht_continuum_cx-during">ICU中</p>
+      <div class="ht_continuum_cx-cards">
+        <div class="ht_continuum_cx-card">
+          <p class="ht_continuum_cx-card-title">Helloボード</p>
+          <p class="ht_continuum_cx-description">ベッドサイドでその人らしさを見えるようにする</p>
+          <p class="ht_continuum_cx-status">導入済み</p>
+        </div>
+        <div class="ht_continuum_cx-card ht_continuum_cx-card-focus">
+          <p class="ht_continuum_cx-focus-label">いまの力点</p>
+          <p class="ht_continuum_cx-card-title">ケアラウンド</p>
+          <p class="ht_continuum_cx-description">多職種で週2回ベッドサイドへ。困りごとを聞き、その場で解決する</p>
+          <p class="ht_continuum_cx-status">2026年4月から</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ht_continuum_cx-stage" aria-labelledby="ht_continuum_cx-after">
+      <p class="ht_continuum_cx-stage-title" id="ht_continuum_cx-after">ICU後</p>
+      <div class="ht_continuum_cx-cards">
+        <div class="ht_continuum_cx-card">
+          <p class="ht_continuum_cx-card-title">ICUダイアリーとPICSの説明</p>
+          <p class="ht_continuum_cx-description">ICUで書いた日記を退室後に手渡し、ICUのあとに起こりうる不調を伝える</p>
+          <p class="ht_continuum_cx-status">続けている</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <p class="ht_continuum_cx-ribbon">その人を、切れ目なくつなぐ</p>
 </div>
 <figcaption>図16. 連続ケアの4施策 — ICU に入る前から出たあとまで、その人を切れ目なくつなぐ。略語：ICU＝intensive care unit（集中治療室）、PICS＝post-intensive care syndrome（集中治療後症候群）</figcaption>
-
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 左から右へ、ICU前、ICU中、ICU後の順に並べました。枠で強調したケアラウンドが、いまの力点です。</p>
 <p>ICUダイアリーの対象は、人工呼吸器（NIV を含む）を24時間以上使う見込みの方などです。ICU の看護師が、その日にあったことと患者さんの様子を書き残します。一般病棟に移ったあと ICU の看護師が病棟へ伺って手渡し、そのときに ICU での記憶や体験を伺います。ダイアリーは、ICU での実際の体験と患者さんの記憶とのずれを埋め、記憶を組み立て直す手助けにします（8-2）。</p>

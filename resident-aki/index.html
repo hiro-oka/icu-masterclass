@@ -2773,6 +2773,129 @@ table.rs-cards.mp-map tr{grid-template-columns:minmax(0,1fr) auto}table.rs-cards
 .akd-bd-band{margin:.6rem 0 0;padding:.45rem .8rem;border-radius:8px;background:var(--ts-teal-s);border-left:4px solid var(--ts-teal);font-weight:800;font-size:.92rem;color:var(--ts-ink)}
 /* 7-3：退室サマリーに書くこと（.sh-ck の1枚） */
 .sh-ck.akd-one{grid-template-columns:1fr}
+/* akid_bundle */
+.akid_bundle {
+  display: grid;
+  gap: .75rem;
+  min-width: 0;
+  color: var(--ts-ink);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.akid_bundle .akid_bundle-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: .7rem;
+  padding-inline: .75rem;
+}
+
+.akid_bundle .akid_bundle-loop {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--ts-teal);
+  stroke-width: 2px;
+}
+
+.akid_bundle .akid_bundle-loop-outline {
+  x: 1px;
+  y: 1.15rem;
+  width: calc(100% - 2px);
+  height: calc(100% - 2.3rem);
+  rx: 1.05rem;
+}
+
+.akid_bundle .akid_bundle-card {
+  position: relative;
+  min-width: 0;
+  padding: .75rem .88rem .85rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .65rem;
+  background: var(--ts-paper);
+}
+
+.akid_bundle .akid_bundle-card-top {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-block-end: .45rem;
+}
+
+.akid_bundle .akid_bundle-number {
+  color: var(--ts-teal);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.akid_bundle .akid_bundle-icon {
+  display: block;
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: var(--ts-teal);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.akid_bundle .akid_bundle-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.akid_bundle .akid_bundle-detail {
+  margin: .3rem 0 0;
+  font-size: .88rem;
+}
+
+.akid_bundle .akid_bundle-result {
+  margin: 0;
+  padding: .6rem .7rem;
+  border-radius: .65rem;
+  background: var(--ts-teal-s);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.akid_bundle .akid_bundle-rate {
+  display: inline-block;
+  margin-inline-start: .18rem;
+  color: var(--ts-teal);
+  font-size: 1.55rem;
+  line-height: 1.15;
+}
+
+.akid_bundle .akid_bundle-source {
+  margin: 0;
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+@media screen and (max-width:600px) {
+  .akid_bundle .akid_bundle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .55rem;
+    padding-inline: .55rem;
+  }
+
+  .akid_bundle .akid_bundle-card {
+    padding-inline: .58rem;
+  }
+
+  .akid_bundle .akid_bundle-result {
+    font-size: .94rem;
+  }
+}
+figure.fig.cx-fig svg{filter:none !important}
 
 /* CT の見方（図1） */
 .sh-ctref{max-width:620px}
@@ -4241,18 +4364,68 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <p class="rd-lead">KDIGO の腎保護バンドルは、①血行動態と輸液を整える、②腎毒性薬と造影剤を避ける、③Cr と尿量を追う、④高血糖を避ける、の4つです（図4）<span class="src ext">KDIGO2012</span>。</p>
 <p>高リスクの術後患者を対象にした4試験（1,851例）の個別患者データのメタ解析で、中等度以上の AKI を27.1%から17.7%に減らしました（OR 0.55、NNT〈number needed to treat：治療必要数〉10.6）。死亡、KRT、90日の腎の複合転帰は減っていません<span class="src vault">von Groote ICM2026</span>。</p>
 <p>バンドルをすべて実行できた患者は31%で、実行できた患者では腎の回復が約6倍でした（探索的な解析）<span class="src vault">Sadjadi CritCare2026</span>。特別な薬も機器も要りません。差がつくのは、4つを実際にやり切れたかどうかです。</p>
-<figure class="fig ts-fig" data-mo="none">
-<div class="akd-bd">
-<div class="akd-bd-c"><p class="akd-bd-n">①</p><p class="akd-bd-t">循環と輸液を整える</p><p class="akd-bd-d">MAP 65 を下回る時間を減らす。乏尿だけで輸液しない</p></div>
-<div class="akd-bd-c"><p class="akd-bd-n">②</p><p class="akd-bd-t">腎を傷める物を避ける</p><p class="akd-bd-d">腎毒性薬を止める、替える、測る</p></div>
-<div class="akd-bd-c"><p class="akd-bd-n">③</p><p class="akd-bd-t">Cr と尿量を追う</p><p class="akd-bd-d">毎日の Cr、毎時の尿量</p></div>
-<div class="akd-bd-c"><p class="akd-bd-n">④</p><p class="akd-bd-t">高血糖を避ける</p></div>
+<figure class="fig ts-fig cx-fig" data-mo="none">
+<div class="akid_bundle">
+  <div class="akid_bundle-grid">
+    <svg class="akid_bundle-loop" width="100" height="100" aria-hidden="true" focusable="false">
+      <rect class="akid_bundle-loop-outline" />
+    </svg>
+
+    <div class="akid_bundle-card">
+      <div class="akid_bundle-card-top">
+        <span class="akid_bundle-number">①</span>
+        <svg class="akid_bundle-icon" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect x="3" y="10" width="16" height="19" rx="3" />
+          <path d="M8 10v19m11-5h2a4 4 0 0 1 4 4v2a3 3 0 0 0 3 3h1a3 3 0 0 0 3-3v-4" />
+          <circle cx="31" cy="18" r="7.5" />
+          <path d="M27 18h.5m3.5-4v.5m3.5 3.5h.5m-4 2 2-3" />
+        </svg>
+      </div>
+      <p class="akid_bundle-title">循環と輸液を整える</p>
+      <p class="akid_bundle-detail">MAP 65 を下回る時間を減らす。乏尿だけで輸液しない</p>
+    </div>
+
+    <div class="akid_bundle-card">
+      <div class="akid_bundle-card-top">
+        <span class="akid_bundle-number">②</span>
+        <svg class="akid_bundle-icon" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect x="13" y="6" width="14" height="6" rx="1.5" />
+          <path d="M16 12v3l-3 2a4 4 0 0 0-2 3.5V32a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V20.5a4 4 0 0 0-2-3.5l-3-2v-3M11 23h7m4 0h7m-18 6h5m5 0h8M6 34 34 6" />
+        </svg>
+      </div>
+      <p class="akid_bundle-title">腎を傷める物を避ける</p>
+      <p class="akid_bundle-detail">腎毒性薬を止める、替える、測る</p>
+    </div>
+
+    <div class="akid_bundle-card">
+      <div class="akid_bundle-card-top">
+        <span class="akid_bundle-number">③</span>
+        <svg class="akid_bundle-icon" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect x="4" y="12" width="16" height="20" rx="3" />
+          <path d="M12 12V8a3 3 0 0 1 3-3h4m-7 27v3m-8-8c3-2 5-2 8 0s5 2 8 0m5-8v12h12m-9-5 3-3 2 1 4-5" />
+        </svg>
+      </div>
+      <p class="akid_bundle-title">Cr と尿量を追う</p>
+      <p class="akid_bundle-detail">毎日の Cr、毎時の尿量</p>
+    </div>
+
+    <div class="akid_bundle-card">
+      <div class="akid_bundle-card-top">
+        <span class="akid_bundle-number">④</span>
+        <svg class="akid_bundle-icon" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M20 5c-4 6-11 13-11 21a11 11 0 0 0 22 0c0-8-7-15-11-21Z" />
+          <path d="M14 26a6 6 0 0 0 6 6" />
+        </svg>
+      </div>
+      <p class="akid_bundle-title">高血糖を避ける</p>
+    </div>
+  </div>
+
+  <p class="akid_bundle-result">4つすべてを実行できた患者は<strong class="akid_bundle-rate">31%</strong></p>
+  <p class="akid_bundle-source">出典：KDIGO 2012、von Groote ICM 2026、Sadjadi Crit Care 2026。略語：MAP＝平均動脈圧、Cr＝血清クレアチニン</p>
 </div>
-<p class="akd-bd-band">4つすべてを実行できた患者は31%</p>
-<p class="nf-foot">出典：KDIGO 2012、von Groote ICM 2026、Sadjadi Crit Care 2026。略語：MAP＝平均動脈圧、Cr＝血清クレアチニン</p>
 <figcaption>図4. <b>腎保護バンドルの4つ</b></figcaption>
 </figure>
-
 <p class="figread">4つの中身は、血圧（<a href="#rs-s4-2">4-2</a>）、輸液（<a href="#rs-s4-3">4-3</a>）、利尿薬（<a href="#rs-s4-4">4-4</a>）、薬の見直し（<a href="#rs-s4-5">4-5</a>）で1つずつ書きます。</p>
 
 <h3 id="rs-s4-2">4-2. 血圧</h3>

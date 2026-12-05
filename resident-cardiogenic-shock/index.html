@@ -4656,6 +4656,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 <h3 id="rs-s6-3">7-3. 病型別のデバイス選択</h3>
 <p class="rd-lead">2026 ESC心不全ガイドラインは、低酸素脳症のリスクがないSTEMIの心原性ショックへの微小軸流ポンプ（Impella CP）をIIa／B1としました。非選択のAMI-CSへのtMCSと、非選択の心原性ショックへのIABPはIII／B1です。DanGer Shockの基準に合う左室優位のSTEMI-CSにはImpella CPを考え、それ以外は病型と重症度で選びます（表13）<span class="src vault">EHJ2026</span><span class="src ext">DanGerShock2024</span>。</p>
 <div class="csq-tf" id="csq-tf10">
+<div class="csq-how" hidden><p><b>使い方</b>：病型のボタンを押すと、表13がその病型の行だけになります。「すべて」を押すと全部の行に戻ります。</p></div>
 <div class="csq-tabs" role="tablist" aria-label="表13を病型で絞り込む" hidden><button type="button" role="tab" aria-selected="true" aria-controls="csq-t10" data-g="all">すべて</button><button type="button" role="tab" aria-selected="false" aria-controls="csq-t10" data-g="lv">左室優位</button><button type="button" role="tab" aria-selected="false" aria-controls="csq-t10" data-g="rv">右室優位</button><button type="button" role="tab" aria-selected="false" aria-controls="csq-t10" data-g="bi">両心室</button></div>
 <div class="tablewrap">
 <table class="wide" id="csq-t10">
@@ -4705,6 +4706,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 <h3 id="rs-s7-1">8-1. 3つの機序と悪循環</h3>
 <p class="rd-lead">急性右心不全は、収縮性の低下、前負荷の増加、後負荷の増加に分解できます。最も多いのは後負荷の増加（肺高血圧）です。右室が拡大すると中隔偏位で左室の充満が妨げられ、血圧が下がって右室の冠灌流が減る悪循環に入ります。どの機序が主体かを毎回言葉にし、輪のどこかを切ります（表14）<span class="src vault">CircHeartFail2025</span>。</p>
 <div class="csq-step csq-tstep" id="csq-cyc" role="group" aria-label="右室の悪循環を1段ずつ">
+<div class="csq-how" hidden><p><b>使い方</b>：「次へ」を押すと、右室の悪循環が①から④へ1行ずつ出ます。④の次は①へ戻る輪なので、どの段で切るかを右の列で確かめます。「前へ」で1行戻り、「もう一度」で①に戻ります。</p></div>
 <div class="tablewrap">
 <table class="wide">
 <caption>表14｜右室優位ショックの悪循環 — <span class="ok">どこで切るか</span></caption>
@@ -4815,6 +4817,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 <h3 id="rs-s6-5">10-1. 薬と補助循環の離脱</h3>
 <p class="rd-lead">tMCSの離脱を導く厳密なエビデンスはないので、3つの関門がそろってから段階的に補助を減らします<span class="src ext">ACC2025</span>。</p>
 <div class="csq-step" id="csq-wean" role="group" aria-label="tMCSの離脱の手順">
+<div class="csq-how" hidden><p><b>使い方</b>：「次へ」を押すと、離脱の手順が上から1つずつ出ます。「前へ」で1つ戻り、「もう一度」で最初の手順に戻ります。</p></div>
 <p class="csq-h">離脱の手順</p>
 <ol class="csq-step-list">
 <li class="csq-it">3つの関門を確かめる：基礎疾患の改善、臓器機能の回復、強心薬±低用量の昇圧薬での安定</li>
@@ -4967,6 +4970,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .csq-tabs[hidden]{display:none}
 .csq-tabs button[aria-selected="true"]{background:var(--ts-teal);border-color:var(--ts-teal);color:var(--ts-paper);font-weight:700}
 .csq-how{margin:0 0 .7rem;padding:.5rem .75rem;border-radius:8px;background:var(--ts-teal-s)}
+.csq-how[hidden]{display:none}
 .csq-how p{margin:0;font-size:.88rem;color:var(--ts-ink);line-height:1.75}
 .csq-how p+p{margin-top:.25rem}
 .csq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem 1rem}
@@ -4988,7 +4992,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 @keyframes csq-in{from{opacity:0;transform:translateY(6px)}}
 @keyframes csq-grow{from{width:0}}
 @media (prefers-reduced-motion:reduce){.csq-js .csq-it.is-now{animation:none}.csq-bars .csq-bf{animation:none!important}}
-@media print{.csq-nav,.csq-tabs,.csq-grid{display:none!important}.csq-step-list li{display:list-item!important}.csq-it{visibility:visible!important}.csq-tf tr{display:table-row!important}.csq-bf{animation:none!important}.csq-bars,.csq-step,.csq-calc{break-inside:avoid}}
+@media print{.csq-nav,.csq-tabs,.csq-grid,.csq-step>.csq-how,.csq-tf>.csq-how{display:none!important}.csq-step-list li{display:list-item!important}.csq-it{visibility:visible!important}.csq-tf tr{display:table-row!important}.csq-bf{animation:none!important}.csq-bars,.csq-step,.csq-calc{break-inside:avoid}}
 @media (max-width:560px){.csq-bar,.csq-bars.is-wide .csq-bar{grid-template-columns:minmax(0,1fr) 3.6em}.csq-bl{grid-column:1 / -1;font-size:.84rem;color:var(--ts-sub)}.csq-grid{grid-template-columns:minmax(0,1fr)}.csq-bars,.csq-step,.csq-calc{padding:12px}}
 </style>
 <script id="csq-js">
@@ -5008,7 +5012,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     var it=[].slice.call(st.querySelectorAll('.csq-it')),nav=st.querySelector('.csq-nav');
     if(!nav||!it.length||still)return;
     var n=nav.querySelector('.csq-n'),k=0;
-    st.classList.add('csq-js');nav.hidden=false;
+    st.classList.add('csq-js');nav.hidden=false;var hw=st.querySelector('.csq-how');if(hw)hw.hidden=false;
     var show=function(anim){
       it.forEach(function(e,i){e.classList.toggle('is-later',i>k);e.classList.remove('is-now');if(anim&&i===k){void e.offsetWidth;e.classList.add('is-now');}});
       n.textContent=(k+1)+' / '+it.length;
@@ -5027,6 +5031,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   if(tf){
     var tabs=tf.querySelector('.csq-tabs'),bt=[].slice.call(tabs.querySelectorAll('button')),tr=[].slice.call(tf.querySelectorAll('tr[data-g]'));
     tabs.hidden=false;
+    var thw=tf.querySelector('.csq-how');if(thw)thw.hidden=false;
     var pick=function(g){
       bt.forEach(function(b){var on=b.getAttribute('data-g')===g;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1;});
       tr.forEach(function(r){r.classList.toggle('is-off',g!=='all'&&r.getAttribute('data-g')!==g);});

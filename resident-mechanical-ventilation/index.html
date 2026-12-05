@@ -3149,6 +3149,7 @@ window.MM={play:play,finish:finish,hide:hide,visible:visible};
 <!-- ms:end -->
 <p class="rd-note">略語：PSV＝圧支持換気、VCV＝量制御換気、PCV＝圧制御換気</p>
 <p>VCVとPCVで転帰の差は示されておらず、使い慣れたほうを選びます<span class="src vault">S3 2025</span>。この患者は、圧の変化で肺の状態を追いやすいVCVで始めます。</p>
+<p>この資料で扱うVCVは、一定の流量（矩形波）で送り、設定した一回換気量を送ったら終える方式です。漸減波の流量で送る機種や、吸気時間で送気を終える機種もあります。</p>
 <p>PSVは患者が始めた吸気を設定した圧で支えるモードで、自発呼吸が前提です。移るのは、呼吸ドライブが安定し、人工呼吸器と同調し、過剰な吸気努力がなく、必要な換気量を自力で保てるときです<span class="src vault">Telias ICM2022</span><span class="src vault">JICS2026</span>。呼吸ドライブは脳幹から出る「吸え」という指令の強さ、吸気努力はその指令で呼吸筋が実際に出した力です。指令が強くても筋力が弱ければ努力は小さいので、2つは分けて評価します（測り方は資料「<a href="https://hiro-oka.github.io/icu-masterclass/resident-respiratory-drive/">呼吸ドライブと吸気努力の測り方</a>」）<span class="src vault">Vaporidi AJRCCM2020</span>。PSVでは無呼吸になると換気が止まるため、無呼吸アラームとバックアップ換気の設定を必ず確認します。</p>
 
 <h3 id="rs-s3-2">3-2. 人工呼吸の3要素（3T's）</h3>
@@ -3918,6 +3919,7 @@ window.MM={play:play,finish:finish,hide:hide,visible:visible};
 </table>
 </div>
 <p class="rd-note">略語：VCV＝量制御換気、PCV＝圧制御換気、PSV＝圧支持換気、A/C＝補助／調節換気、PBW＝予測体重、ARDS＝急性呼吸窮迫症候群、COPD＝慢性閉塞性肺疾患、PEEP＝呼気終末陽圧、FiO₂＝吸入酸素濃度、SpO₂＝経皮的酸素飽和度、PaCO₂＝動脈血二酸化炭素分圧、PIP＝ピーク圧、Pplat＝プラトー圧、R＝気道抵抗、I:E＝吸気と呼気の時間の比</p>
+<p>この患者は pH 7.13、PaCO₂ 90 mmHgでしたが、呼吸数は14回/分から始めました（当院の運用は12〜20回/分）。速くしすぎるとauto-PEEPの原因になるので、まず呼気を約3.4秒取れる値で始め、30分後の血液ガスを見て18回/分に上げました（§5-5）。高CO₂血症に共通の初期値ではなく、pHとPaCO₂と呼気の流量波形を見て患者ごとに決めます。</p>
 <p>肥満患者では胸壁の重さで気道内圧が高く出るため、圧の値だけで肺へのストレスを判断しません<span class="src vault">肥満ICM2026</span>。</p>
 
 
@@ -7341,7 +7343,7 @@ window.addEventListener('beforeprint',function(){[].forEach.call(document.queryS
   //     PEEP − 設定値 まで下がったら送気。回路の圧が下がる前に、まず回路から肺へ流れが生じる（その分だけ流量トリガーより遅れる）。
   //   送気の終わりから0.3秒は感知しない。表示の前に16秒回して定常にする。機械の応答時間（感知してから弁が開くまで）は含めない。
   // 設定（data-vsim）：scene:"trig"、init（type:"flow"|"pres"、sf：流量の設定値 L/分、sp：圧の設定値〔PEEPからの下がり〕、eff:"n"|"w"、card:"n"|"b"）、
-  //   loop（true＝ループ表示）、notes（{"sf":{"3":"当院 PB840"}} 感度のボタンの下に添える字）
+  //
   var TRG = { R: 10, C: 30, peep: 5, ps: 10, ets: 25, per: 4, on: 0.6, dur: 0.9, hr: 90, cc: 3, rb: 1, win: 12, pre: 16,
               eff: { n: 6, w: 0.6 }, card: { n: 0.28, b: 0.65 }, sf: [1, 2, 3, 5], sp: [0.5, 1, 2, 3] };
   var TDEF = { scene: 'trig', init: { type: 'flow', sf: 3, sp: 1, eff: 'n', card: 'n' }, loop: true, notes: {} };

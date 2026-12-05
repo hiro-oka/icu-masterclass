@@ -2387,6 +2387,8 @@ td.ts-src{color:var(--ts-sub);font-size:.8rem}
 @media screen{html.ts-on .ts-step [data-st].ts-hid{display:none}}
 @media print{.ar-says{display:block}}
 .ar-gap{margin-top:.8rem}
+.ar-howto{margin:0 0 .8rem;padding:.6rem .8rem;border-left:3px solid var(--ts-teal);border-radius:6px;background:var(--ts-teal-s);font-size:.88rem;line-height:1.75}
+.ar-howto b{display:block;margin:0 0 .15rem;font-weight:700}
 .cp-legend .cp-lg{white-space:normal}
 .tf-row.c4{grid-template-columns:repeat(4,1fr)}
 @media screen and (max-width:760px){.tf-row.c4{grid-template-columns:1fr 1fr}}
@@ -3278,7 +3280,10 @@ figure.fig figcaption small{overflow-wrap:anywhere}
   border-radius: 4px;
   background: var(--bg);
 }
-.im3-direct { grid-area: 1 / 1; }
+.im3-direct {
+  grid-area: 1 / 1;
+  grid-template-columns: minmax(0, 1fr);
+}
 .im3-tests { grid-area: 3 / 1; }
 .im3-bal { grid-area: 5 / 1; }
 .im3-content {
@@ -3355,6 +3360,15 @@ figure.fig figcaption small{overflow-wrap:anywhere}
   border-radius: 50%;
   background: var(--muted);
 }
+.im3-ct-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .75rem;
+  min-width: 0;
+  padding: .6rem .9rem;
+  border-top: 1px solid var(--line);
+}
 .im3-exclusion {
   display: flex;
   flex-direction: column;
@@ -3384,7 +3398,6 @@ figure.fig figcaption small{overflow-wrap:anywhere}
   color: var(--muted);
   font-size: .86rem;
 }
-/* 2026-12-02：§4-3 と同じ「勧められにくい場面」を③の段に */
 .im3-avoid {
   margin: .45rem 0 0;
   font-size: .86rem;
@@ -3398,7 +3411,7 @@ figure.fig figcaption small{overflow-wrap:anywhere}
   border-radius: 4px;
   color: var(--warn);
   font-weight: 700;
-  font-size: .8rem;
+  font-size: .82rem;
 }
 .im3-arrow {
   display: flex;
@@ -3486,15 +3499,11 @@ figure.fig figcaption small{overflow-wrap:anywhere}
     font-size: .88rem;
   }
   .im3-flow {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1rem);
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto 1.6rem auto auto auto;
-    column-gap: .45rem;
   }
   .im3-stage {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .im3-direct {
-    grid-column: 1 / 3;
   }
   .im3-tests { grid-area: 4 / 1; }
   .im3-bal { grid-area: 6 / 1; }
@@ -3518,6 +3527,11 @@ figure.fig figcaption small{overflow-wrap:anywhere}
     grid-template-columns: minmax(0, 1fr);
     gap: .45rem;
   }
+  .im3-ct-note {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: .65rem .7rem;
+  }
   .im3-exclusion {
     gap: .25rem;
     padding: .65rem .7rem;
@@ -3525,16 +3539,12 @@ figure.fig figcaption small{overflow-wrap:anywhere}
     border-top: 1px solid var(--line);
   }
   .im3-treatment {
-    display: contents;
+    grid-area: 2 / 1;
+    margin-top: .65rem;
     font-size: .86rem;
   }
   .im3-treatment-summary {
-    grid-area: 2 / 1 / 3 / 3;
-    margin-top: .65rem;
     padding: .65rem .7rem;
-    border: 1px solid var(--warn);
-    border-radius: 3px 3px 0 3px;
-    background: var(--warn-soft);
   }
   .im3-treatment-text {
     margin-top: .35rem;
@@ -3544,11 +3554,7 @@ figure.fig figcaption small{overflow-wrap:anywhere}
     margin: 0;
   }
   .im3-treatment-line {
-    grid-area: 3 / 2 / 7 / 3;
-    border: 1px solid var(--warn);
-    border-top: 0;
-    border-radius: 0 0 3px 3px;
-    background: var(--warn-soft);
+    display: none;
   }
   .im3-parallel {
     padding: .1rem .2rem;
@@ -5412,49 +5418,9 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
           <li class="im3-cue"><b class="im3-letter">T</b><span>高分解能 CT</span></li>
         </ul>
       </div>
-      <div class="im3-exclusion">
+      <div class="im3-ct-note">
         <span class="im3-exclusion-label">CT を読むときの注意</span>
         <p class="im3-example">CT の所見1つでは原因は決まらない</p>
-      </div>
-    </div>
-
-    <div class="im3-arrow im3-arrow-first" aria-hidden="true">↓</div>
-
-    <div class="im3-stage im3-tests">
-      <div class="im3-content">
-        <p class="im3-title"><span class="im3-number">②</span><span>全員に出す非侵襲の検査</span></p>
-        <p class="im3-intro">呼吸器感染を疑う患者に、まずそろえる</p>
-        <ul class="im3-testlist">
-          <li class="im3-testitem">血液培養</li>
-          <li class="im3-testitem">喀痰の細菌検査</li>
-          <li class="im3-testitem">尿中抗原</li>
-          <li class="im3-testitem">鼻咽頭のマルチプレックス PCR</li>
-          <li class="im3-testitem">血液のウイルス PCR</li>
-          <li class="im3-testitem">血清 GM と BDG</li>
-          <li class="im3-testitem">心エコーと BNP</li>
-        </ul>
-      </div>
-      <div class="im3-exclusion">
-        <span class="im3-exclusion-label">陰性結果の読み方</span>
-        <p class="im3-example">BNP 陰性<br>→ 心原性肺水腫の除外に</p>
-      </div>
-    </div>
-
-    <div class="im3-arrow im3-arrow-second">
-      <p class="im3-condition">非侵襲の検査で決まらない<br>または PJP、肺胞出血、薬剤性肺障害を疑うとき</p>
-      <span aria-hidden="true">↓</span>
-    </div>
-
-    <div class="im3-stage im3-bal">
-      <div class="im3-content">
-        <p class="im3-title"><span class="im3-number">③</span><span>BAL で調べる</span></p>
-        <p class="im3-intro">BAL＝気管支肺胞洗浄</p>
-        <p class="im3-support">実施時は HFNC の補助下で</p>
-        <p class="im3-avoid"><span class="im3-avoid-label">勧められにくい場面</span>悪性腫瘍、好中球減少、肺胞性の浸潤影、気管支と細気管支の病気</p>
-      </div>
-      <div class="im3-exclusion">
-        <span class="im3-exclusion-label">陰性結果の読み方</span>
-        <p class="im3-example">良好な BAL 検体で CMV DNA 陰性<br>→ CMV 肺炎をほぼ除外できる</p>
       </div>
     </div>
 
@@ -5464,6 +5430,45 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
         <p class="im3-treatment-text">事前確率の高い原因は<strong class="im3-treatment-emphasis">結果を待たずに治療を始める</strong></p>
       </div>
       <span class="im3-treatment-line" aria-hidden="true"></span>
+    </div>
+
+    <div class="im3-arrow im3-arrow-first" aria-hidden="true">↓</div>
+
+    <div class="im3-stage im3-tests">
+      <div class="im3-content">
+        <p class="im3-title"><span class="im3-number">②</span><span>全員に出す非侵襲の検査</span></p>
+        <p class="im3-intro">呼吸器感染を疑う患者に、まずそろえる</p>
+        <ul class="im3-testlist">
+          <li class="im3-testitem"><strong>血液</strong><br>血算、電解質、腎機能、肝酵素、LDH、凝固</li>
+          <li class="im3-testitem"><strong>培養と抗原</strong><br>血液培養、喀痰の細菌検査、尿中抗原（レジオネラ、肺炎球菌）</li>
+          <li class="im3-testitem"><strong>ウイルス</strong><br>鼻咽頭のマルチプレックス PCR、血液の CMV などのウイルス PCR</li>
+          <li class="im3-testitem"><strong>心臓</strong><br>心エコーと BNP</li>
+          <li class="im3-testitem"><strong>真菌</strong><br>血清 GM と BDG<br>ニューモシスチスを疑えば誘発喀痰</li>
+          <li class="im3-testitem"><strong>画像</strong><br>胸部 X 線、高分解能 CT（肺の血管の病気を疑わなければ造影剤は使わない）</li>
+        </ul>
+      </div>
+      <div class="im3-exclusion">
+        <span class="im3-exclusion-label">陰性結果の読み方</span>
+        <p class="im3-example">BNP 陰性<br>→ 心原性肺水腫の除外に</p>
+      </div>
+    </div>
+
+    <div class="im3-arrow im3-arrow-second">
+      <p class="im3-condition">非侵襲の検査で原因が決まらないとき<br><strong>または</strong> PJP、肺胞出血、薬剤性肺障害を疑うとき</p>
+      <span aria-hidden="true">↓</span>
+    </div>
+
+    <div class="im3-stage im3-bal">
+      <div class="im3-content">
+        <p class="im3-title"><span class="im3-number">③</span><span>BAL で調べる</span></p>
+        <p class="im3-intro">BAL＝気管支肺胞洗浄</p>
+        <p class="im3-support">実施時は HFNC の補助下で</p>
+        <p class="im3-avoid"><span class="im3-avoid-label">BAL の実施</span>悪性腫瘍、好中球減少、肺胞性の浸潤影、気管支と細気管支の病気があるときは勧められにくい</p>
+      </div>
+      <div class="im3-exclusion">
+        <span class="im3-exclusion-label">陰性結果の読み方</span>
+        <p class="im3-example">良好な BAL 検体で CMV DNA 陰性<br>→ CMV 肺炎をほぼ除外できる</p>
+      </div>
     </div>
   </div>
 </div>

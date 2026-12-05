@@ -3896,6 +3896,7 @@ figure.fig.cx-fig svg{filter:none !important}
 
 <h3 id="rs-s5-2">5-2. 尺度の選び方</h3>
 <p class="rd-lead">日本集中治療医学会PICS委員会は2014〜2022年の754研究から3回以上使われた107尺度を拾い、23名のデルファイで7領域20エントリーを「決定的」と合意したので、施設の尺度はこの中から選び、入室前・退院前・退室後1〜2週・3か月・6〜12か月の時点を固定します（表12）<span class="src vault">Nakanishi CritCare2023</span><span class="src vault">Lau SingaporeMedJ2026</span>。</p>
+<div class="rbpics-howto" id="rbpics-t12-how" hidden><b>使い方</b>表の上の領域のボタンを押すと、表12はその領域の尺度だけになります。「すべて」を押すと全部の行に戻ります。印刷では全部の行が出ます。</div>
 <div class="rbpics-tabs" id="rbpics-t12-tabs" role="tablist" aria-label="表12の領域" hidden></div>
 <div class="tablewrap" id="rbpics-t12" role="tabpanel">
 <table class="wide">
@@ -4538,7 +4539,7 @@ figure.fig.cx-fig svg{filter:none !important}
   .rbpics-calc-row label{grid-column:1/-1}
 }
 @media print{
-  .rbpics-ctl,.rbpics-tabs,.rbpics-hint{display:none!important}
+  .rbpics-ctl,.rbpics-tabs,.rbpics-hint,#rbpics-t12-how{display:none!important}
   .rbpics-step tbody tr{display:table-row!important;animation:none!important}
   #rbpics-t12 tbody{display:table-row-group!important}
   .rbpics-track i{width:calc(var(--v) * 100%)!important;transition:none}
@@ -4617,6 +4618,7 @@ figure.fig.cx-fig svg{filter:none !important}
       btns.push(b); tabs.appendChild(b);
     });
     tw.classList.add('is-js'); tabs.hidden=false; pick(0,false);
+    var t12h=document.getElementById('rbpics-t12-how'); if(t12h) t12h.hidden=false;
   }
   /* nurse time calculator for the 4-step pathway */
   var cn=document.getElementById('rbpics-cg-n');

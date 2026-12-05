@@ -3104,6 +3104,449 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     clip-path: polygon(0 0, 100% 0, 50% 100%);
   }
 }
+/* rbjudge_ppv */
+.rbjudge_ppv {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  color: var(--ts-ink);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.rbjudge_ppv *,
+.rbjudge_ppv *::after {
+  box-sizing: inherit;
+}
+
+.rbjudge_ppv p,
+.rbjudge_ppv ul {
+  margin: 0;
+}
+
+.rbjudge_ppv .rbjudge_ppv-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.rbjudge_ppv .rbjudge_ppv-panel {
+  min-width: 0;
+  padding: clamp(.8rem, 2vw, 1.35rem);
+  border: 1px solid var(--ts-line);
+  border-radius: .85rem;
+  background-color: var(--ts-paper);
+}
+
+.rbjudge_ppv .rbjudge_ppv-heading {
+  margin-bottom: .85rem;
+  padding-bottom: .6rem;
+  border-bottom: 1px solid var(--ts-line);
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.rbjudge_ppv .rbjudge_ppv-label {
+  font-size: .94rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.rbjudge_ppv .rbjudge_ppv-band {
+  display: grid;
+  margin-top: .12rem;
+}
+
+.rbjudge_ppv .rbjudge_ppv-band-low {
+  grid-template-columns: minmax(0, 50fr) minmax(0, 950fr);
+}
+
+.rbjudge_ppv .rbjudge_ppv-band-high {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rbjudge_ppv .rbjudge_ppv-band-low-positive {
+  grid-template-columns: minmax(0, 40fr) minmax(0, 190fr);
+}
+
+.rbjudge_ppv .rbjudge_ppv-band-high-positive {
+  grid-template-columns: minmax(0, 400fr) minmax(0, 100fr);
+}
+
+.rbjudge_ppv .rbjudge_ppv-count {
+  display: block;
+  margin-bottom: .15rem;
+  font-size: .88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.rbjudge_ppv .rbjudge_ppv-band-low .rbjudge_ppv-segment:first-child .rbjudge_ppv-count {
+  text-align: left;
+}
+
+.rbjudge_ppv .rbjudge_ppv-segment::after {
+  display: block;
+  height: 1.1rem;
+  content: "";
+}
+
+.rbjudge_ppv .rbjudge_ppv-segment {
+  min-width: 0;
+}
+
+.rbjudge_ppv .rbjudge_ppv-segment:first-child::after {
+  border-radius: .22rem 0 0 .22rem;
+}
+
+.rbjudge_ppv .rbjudge_ppv-segment:last-child::after {
+  border-radius: 0 .22rem .22rem 0;
+}
+
+.rbjudge_ppv .rbjudge_ppv-segment-teal::after,
+.rbjudge_ppv .rbjudge_ppv-swatch.rbjudge_ppv-segment-teal {
+  background-color: var(--ts-teal);
+}
+
+.rbjudge_ppv .rbjudge_ppv-segment-gray::after,
+.rbjudge_ppv .rbjudge_ppv-swatch.rbjudge_ppv-segment-gray {
+  background-color: var(--ts-line);
+}
+
+.rbjudge_ppv .rbjudge_ppv-segment-hatch::after,
+.rbjudge_ppv .rbjudge_ppv-swatch.rbjudge_ppv-segment-hatch {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--ts-sub) 0 1px,
+    var(--ts-line) 1px .34rem
+  );
+}
+
+.rbjudge_ppv .rbjudge_ppv-flow {
+  display: block;
+  width: 100%;
+  height: 1.8rem;
+  margin-bottom: .12rem;
+  fill: none;
+  stroke: var(--ts-sub);
+  stroke-width: 1px;
+}
+
+.rbjudge_ppv .rbjudge_ppv-flow-teal {
+  stroke: var(--ts-teal);
+}
+
+.rbjudge_ppv .rbjudge_ppv-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: .2rem .65rem;
+  margin-top: .9rem;
+  padding: .4rem .6rem .5rem;
+  border-radius: .45rem;
+  background-color: var(--ts-teal-s);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.rbjudge_ppv .rbjudge_ppv-percent {
+  color: var(--ts-teal);
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.rbjudge_ppv .rbjudge_ppv-legend {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, max-content));
+  justify-content: center;
+  gap: .4rem 1.3rem;
+  margin-top: .85rem;
+  padding: 0;
+  list-style: none;
+  font-size: .88rem;
+}
+
+.rbjudge_ppv .rbjudge_ppv-legend li {
+  display: flex;
+  align-items: center;
+  gap: .42rem;
+}
+
+.rbjudge_ppv .rbjudge_ppv-swatch {
+  flex: 0 0 1.05rem;
+  height: .72rem;
+  border-radius: .13rem;
+}
+
+.rbjudge_ppv .rbjudge_ppv-note {
+  margin-top: .65rem;
+  font-size: .82rem;
+  text-align: center;
+}
+
+.rbjudge_ppv .rbjudge_ppv-note span {
+  display: inline-block;
+}
+
+.rbjudge_ppv .rbjudge_ppv-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media screen and (max-width:600px) {
+  .rbjudge_ppv .rbjudge_ppv-panels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+  }
+
+  .rbjudge_ppv .rbjudge_ppv-legend {
+    grid-template-columns: repeat(2, minmax(0, max-content));
+  }
+}
+/* rbjudge_ev */
+.rbjudge_ev {
+  display: grid;
+  grid-template-columns: 2.65rem minmax(0, 1fr);
+  grid-template-rows: repeat(5, minmax(min-content, 1fr)) auto auto;
+  row-gap: .2rem;
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--ts-ink);
+  text-align: start;
+  line-height: 1.45;
+}
+
+.rbjudge_ev .rbjudge_ev-plate,
+.rbjudge_ev .rbjudge_ev-example,
+.rbjudge_ev .rbjudge_ev-tag {
+  margin: 0;
+}
+
+.rbjudge_ev .rbjudge_ev-axis {
+  grid-area: 1 / 1 / 6 / 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  padding-block: .75rem .3rem;
+  color: var(--ts-sub);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.rbjudge_ev .rbjudge_ev-axis > span:first-child {
+  writing-mode: vertical-rl;
+}
+
+.rbjudge_ev .rbjudge_ev-arrow {
+  position: relative;
+  align-self: stretch;
+  flex: 0 0 .56rem;
+}
+
+.rbjudge_ev .rbjudge_ev-arrow::after {
+  position: absolute;
+  inset-block: .18rem 0;
+  inset-inline-start: 50%;
+  border-inline-start: 1px solid var(--ts-sub);
+  content: "";
+}
+
+.rbjudge_ev .rbjudge_ev-arrow::before {
+  position: absolute;
+  inset-block-start: .1rem;
+  inset-inline-start: 50%;
+  inline-size: .38rem;
+  block-size: .38rem;
+  box-sizing: border-box;
+  border-block-start: 1px solid var(--ts-sub);
+  border-inline-start: 1px solid var(--ts-sub);
+  transform: translateX(-50%) rotate(45deg);
+  content: "";
+}
+
+.rbjudge_ev .rbjudge_ev-level {
+  grid-column: 2;
+  grid-row: var(--rbjudge_ev-row);
+  display: grid;
+  grid-template-columns: calc(var(--rbjudge_ev-offset) * 6.5%) 37% minmax(0, 1fr);
+  min-inline-size: 0;
+  --rbjudge_ev-fill: var(--ts-teal);
+  --rbjudge_ev-text: var(--ts-paper);
+  --rbjudge_ev-edge: var(--ts-teal);
+}
+
+.rbjudge_ev .rbjudge_ev-level-5 {
+  --rbjudge_ev-row: 1;
+  --rbjudge_ev-offset: 4;
+  --rbjudge_ev-fill: color-mix(in srgb, var(--ts-teal-s) 35%, var(--ts-paper));
+}
+
+.rbjudge_ev .rbjudge_ev-level-4 {
+  --rbjudge_ev-row: 2;
+  --rbjudge_ev-offset: 3;
+  --rbjudge_ev-fill: color-mix(in srgb, var(--ts-teal-s) 65%, var(--ts-paper));
+}
+
+.rbjudge_ev .rbjudge_ev-level-3 {
+  --rbjudge_ev-row: 3;
+  --rbjudge_ev-offset: 2;
+  --rbjudge_ev-fill: var(--ts-teal-s);
+}
+
+.rbjudge_ev .rbjudge_ev-level-5,
+.rbjudge_ev .rbjudge_ev-level-4,
+.rbjudge_ev .rbjudge_ev-level-3 {
+  --rbjudge_ev-text: var(--ts-ink);
+  --rbjudge_ev-edge: var(--ts-line);
+}
+
+.rbjudge_ev .rbjudge_ev-level-2 {
+  --rbjudge_ev-row: 4;
+  --rbjudge_ev-offset: 1;
+}
+
+.rbjudge_ev .rbjudge_ev-level-1 {
+  --rbjudge_ev-row: 5;
+  --rbjudge_ev-offset: 0;
+}
+
+.rbjudge_ev .rbjudge_ev-plate {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: .52rem;
+  min-inline-size: 0;
+  min-block-size: 4.15rem;
+  box-sizing: border-box;
+  padding: .46rem .7rem;
+  border: 1px solid var(--rbjudge_ev-edge);
+  background-color: var(--rbjudge_ev-fill);
+  color: var(--rbjudge_ev-text);
+  font-size: 1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.rbjudge_ev .rbjudge_ev-number {
+  flex: none;
+  font-size: 1.12rem;
+}
+
+.rbjudge_ev .rbjudge_ev-detail {
+  display: block;
+  font-size: .82rem;
+  font-weight: 500;
+}
+
+.rbjudge_ev .rbjudge_ev-example {
+  grid-column: 3;
+  align-self: center;
+  display: grid;
+  grid-template-columns: clamp(.62rem, 2.3vw, 1.55rem) minmax(0, 1fr);
+  align-items: center;
+  gap: .42rem;
+  color: var(--ts-sub);
+  font-size: .82rem;
+  overflow-wrap: anywhere;
+}
+
+.rbjudge_ev .rbjudge_ev-example::before {
+  border-block-start: 1px solid var(--ts-sub);
+  content: "";
+}
+
+.rbjudge_ev .rbjudge_ev-bracket {
+  grid-area: 6 / 2;
+  inline-size: 43.5%;
+  block-size: .46rem;
+  box-sizing: border-box;
+  border: 1px solid var(--ts-teal);
+  border-block-start: 0;
+}
+
+.rbjudge_ev .rbjudge_ev-tag {
+  grid-area: 7 / 2;
+  inline-size: 43.5%;
+  color: var(--ts-ink);
+  font-size: .88rem;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media screen and (max-width:600px) {
+  .rbjudge_ev {
+    grid-template-columns: 1.95rem .7rem minmax(0, 1fr);
+    grid-template-rows: repeat(5, minmax(min-content, 1fr)) auto;
+  }
+
+  .rbjudge_ev .rbjudge_ev-axis {
+    gap: .16rem;
+  }
+
+  .rbjudge_ev .rbjudge_ev-level {
+    grid-column: 3;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    row-gap: .18rem;
+    margin-inline-start: calc(var(--rbjudge_ev-offset) * .44rem);
+    padding: .4rem .55rem;
+    border: 1px solid var(--rbjudge_ev-edge);
+    background-color: var(--rbjudge_ev-fill);
+    color: var(--rbjudge_ev-text);
+  }
+
+  .rbjudge_ev .rbjudge_ev-plate {
+    grid-column: 1;
+    align-items: baseline;
+    min-block-size: 0;
+    gap: .4rem;
+    padding: 0;
+    border: 0;
+    font-size: .94rem;
+  }
+
+  .rbjudge_ev .rbjudge_ev-detail {
+    display: inline;
+  }
+
+  .rbjudge_ev .rbjudge_ev-example {
+    grid-column: 1;
+    display: block;
+    padding-inline-start: 1.52rem;
+    color: inherit;
+  }
+
+  .rbjudge_ev .rbjudge_ev-example::before {
+    content: none;
+  }
+
+  .rbjudge_ev .rbjudge_ev-bracket {
+    grid-area: 4 / 2 / 6 / 3;
+    align-self: stretch;
+    inline-size: .48rem;
+    block-size: auto;
+    border-block-start: 1px solid var(--ts-teal);
+    border-inline-end: 0;
+  }
+
+  .rbjudge_ev .rbjudge_ev-tag {
+    grid-area: 6 / 3;
+    inline-size: auto;
+    padding-block-start: .18rem;
+    text-align: start;
+  }
+}
 figure.fig.cx-fig svg{filter:none !important}
 </style>
 <style id="rs-fluid">
@@ -3477,29 +3920,89 @@ figure.fig.cx-fig svg{filter:none !important}
 <h3 id="rs-s3-prob">3-3. 陽性の意味は検査前確率で変わる</h3>
 <p class="rd-lead">同じ検査でも、陽性のうち本当に病気である割合（陽性的中率）は検査前確率で大きく変わるので、結果を見る前に「この患者でどれくらい疑っているか」を言葉にします（図2）。</p>
 <p>感度80%、特異度80%の検査を1,000人に使う例で考えます。検査前確率が5%なら、病気の50人のうち40人が陽性になり、病気でない950人のうち190人も陽性になります。陽性的中率は40÷230＝17%です。検査前確率が50%なら、陽性は病気の400人と病気でない100人で、400÷500＝80%です。特定の検査の値ではなく、計算の例です。</p>
-<figure class="fig">
-<div class="rbjudge-ppv" role="img" aria-label="感度80%、特異度80%の検査を1,000人に使った計算の例。検査前確率5%では陽性230人のうち本物40人で17%。検査前確率50%では陽性500人のうち本物400人で80%">
-<div class="rbjudge-ppv-p">
-<p class="rbjudge-ppv-h">検査前確率 5%</p>
-<p class="rbjudge-ppv-l">1,000人</p>
-<div class="rbjudge-ppv-bar"><span class="is-d" style="--g:50">50</span><span class="is-n" style="--g:950">950</span></div>
-<p class="rbjudge-ppv-l">陽性になった230人</p>
-<div class="rbjudge-ppv-bar"><span class="is-tp" style="--g:40">40</span><span class="is-fp" style="--g:190">190</span></div>
-<p class="rbjudge-ppv-v">陽性のうち本物 <b>17%</b></p>
-</div>
-<div class="rbjudge-ppv-p">
-<p class="rbjudge-ppv-h">検査前確率 50%</p>
-<p class="rbjudge-ppv-l">1,000人</p>
-<div class="rbjudge-ppv-bar"><span class="is-d" style="--g:500">500</span><span class="is-n" style="--g:500">500</span></div>
-<p class="rbjudge-ppv-l">陽性になった500人</p>
-<div class="rbjudge-ppv-bar"><span class="is-tp" style="--g:400">400</span><span class="is-fp" style="--g:100">100</span></div>
-<p class="rbjudge-ppv-v">陽性のうち本物 <b>80%</b></p>
-</div>
-<p class="rbjudge-ppv-key"><span class="ki"><span class="k is-d"></span>病気の人</span><span class="ki"><span class="k is-n"></span>病気でない人</span><span class="ki"><span class="k is-tp"></span>陽性で本物</span><span class="ki"><span class="k is-fp"></span>陽性で外れ</span></p>
-<p class="rbjudge-ppv-foot">検査の性能は左右で同じ。変わったのは検査前確率だけ</p>
+<figure class="fig ts-fig cx-fig" data-mo="none">
+<div class="rbjudge_ppv">
+  <div class="rbjudge_ppv-panels">
+    <div class="rbjudge_ppv-panel">
+      <p class="rbjudge_ppv-heading">検査前確率 5%</p>
+
+      <div>
+        <p class="rbjudge_ppv-label">1,000人</p>
+        <div class="rbjudge_ppv-band rbjudge_ppv-band-low">
+          <div class="rbjudge_ppv-segment rbjudge_ppv-segment-teal">
+            <span class="rbjudge_ppv-count"><span class="rbjudge_ppv-visually-hidden">病気の人 </span>50</span>
+          </div>
+          <div class="rbjudge_ppv-segment rbjudge_ppv-segment-gray">
+            <span class="rbjudge_ppv-count"><span class="rbjudge_ppv-visually-hidden">病気でない人 </span>950</span>
+          </div>
+        </div>
+      </div>
+
+      <svg class="rbjudge_ppv-flow" width="1000" height="32" viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true">
+        <path class="rbjudge_ppv-flow-teal" d="M25 0 V6 Q25 12 50 12 H475 Q500 12 500 20" vector-effect="non-scaling-stroke"/>
+        <path d="M525 0 V6 Q525 12 513 12 Q500 12 500 20 V31" vector-effect="non-scaling-stroke"/>
+      </svg>
+
+      <div>
+        <p class="rbjudge_ppv-label">陽性になった230人</p>
+        <div class="rbjudge_ppv-band rbjudge_ppv-band-low-positive">
+          <div class="rbjudge_ppv-segment rbjudge_ppv-segment-teal">
+            <span class="rbjudge_ppv-count"><span class="rbjudge_ppv-visually-hidden">陽性で本物 </span>40</span>
+          </div>
+          <div class="rbjudge_ppv-segment rbjudge_ppv-segment-hatch">
+            <span class="rbjudge_ppv-count"><span class="rbjudge_ppv-visually-hidden">陽性で外れ </span>190</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="rbjudge_ppv-result">陽性のうち本物 <strong class="rbjudge_ppv-percent">17%</strong></p>
+    </div>
+
+    <div class="rbjudge_ppv-panel">
+      <p class="rbjudge_ppv-heading">検査前確率 50%</p>
+
+      <div>
+        <p class="rbjudge_ppv-label">1,000人</p>
+        <div class="rbjudge_ppv-band rbjudge_ppv-band-high">
+          <div class="rbjudge_ppv-segment rbjudge_ppv-segment-teal">
+            <span class="rbjudge_ppv-count"><span class="rbjudge_ppv-visually-hidden">病気の人 </span>500</span>
+          </div>
+          <div class="rbjudge_ppv-segment rbjudge_ppv-segment-gray">
+            <span class="rbjudge_ppv-count"><span class="rbjudge_ppv-visually-hidden">病気でない人 </span>500</span>
+          </div>
+        </div>
+      </div>
+
+      <svg class="rbjudge_ppv-flow" width="1000" height="32" viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true">
+        <path class="rbjudge_ppv-flow-teal" d="M250 0 V6 Q250 12 275 12 H475 Q500 12 500 20" vector-effect="non-scaling-stroke"/>
+        <path d="M750 0 V6 Q750 12 725 12 H525 Q500 12 500 20 V31" vector-effect="non-scaling-stroke"/>
+      </svg>
+
+      <div>
+        <p class="rbjudge_ppv-label">陽性になった500人</p>
+        <div class="rbjudge_ppv-band rbjudge_ppv-band-high-positive">
+          <div class="rbjudge_ppv-segment rbjudge_ppv-segment-teal">
+            <span class="rbjudge_ppv-count"><span class="rbjudge_ppv-visually-hidden">陽性で本物 </span>400</span>
+          </div>
+          <div class="rbjudge_ppv-segment rbjudge_ppv-segment-hatch">
+            <span class="rbjudge_ppv-count"><span class="rbjudge_ppv-visually-hidden">陽性で外れ </span>100</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="rbjudge_ppv-result">陽性のうち本物 <strong class="rbjudge_ppv-percent">80%</strong></p>
+    </div>
+  </div>
+
+  <ul class="rbjudge_ppv-legend">
+    <li><span class="rbjudge_ppv-swatch rbjudge_ppv-segment-teal" aria-hidden="true"></span>病気の人</li>
+    <li><span class="rbjudge_ppv-swatch rbjudge_ppv-segment-gray" aria-hidden="true"></span>病気でない人</li>
+    <li><span class="rbjudge_ppv-swatch rbjudge_ppv-segment-teal" aria-hidden="true"></span>陽性で本物</li>
+    <li><span class="rbjudge_ppv-swatch rbjudge_ppv-segment-hatch" aria-hidden="true"></span>陽性で外れ</li>
+  </ul>
+  <p class="rbjudge_ppv-note"><span>検査の性能は左右で同じ。</span><span>変わったのは検査前確率だけ</span></p>
 </div>
 <figcaption>図2. 感度80%、特異度80%の検査を1,000人に使ったときの計算の例。左は検査前確率5%、右は50%。</figcaption>
-
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 左の陽性230人のうち本物は40人で、残りの190人は外れです。</p>
 <p>まれな病気を広く拾う警告は、性能が同じでも外れが多くなります。6-4で見る敗血症の警告では、警告が出た入院のうち敗血症は約12%でした（表14）。逆向きの誤りもあります。検査前確率が高いのに、陰性の結果1つで否定することです。表5のVAPの臨床診断は陰性尤度比0.98で、陰性でも疑いはほとんど下がりません。</p>
@@ -3909,19 +4412,55 @@ figure.fig.cx-fig svg{filter:none !important}
 <p class="rd-lead">予測AIは関連（association）だけに依拠するので「何をすべきか」を導けず、「緩和ケアのコンサルトとノルアドレナリンの投与はどちらも死亡を強く示唆するが、どちらかを止めれば死亡確率が下がると考えるのは合理的でない」という例がその限界を示します<span class="src vault">AI未来ICM2023</span>。</p>
 <p>JIPADで学習した深層学習モデルはICU死亡AUC 0.94、院内死亡0.91で、ICU退室からの日数によらず1年を通じて0.91〜0.95を保ち、ゲーム理論に基づくSHAP（SHapley Additive exPlanations：各変数の寄与を示す方法）で寄与の大きい順に選んだ上位20変数だけのモデルでも従来のスコアより高いAUCでした<span class="src vault">DNN-SHAP ACPM2022</span>。一方で、導入で外部検証と較正の不足を問題にしながら報告の中心はAUCで、上位20変数の外部検証のコホートも明示されていません。§4-4の3点は、予測AIの論文そのものにも向けます。</p>
 <p>AIの論文は「どの段階の証拠まで来ているか」で読みます。技術としての性能、外部検証、診療の過程の変化、代理指標、患者の転帰の順に段が上がり、集中治療のAIの大半は下の2段にとどまります（図7）<span class="src vault">VILI-AI CC2026</span>。</p>
-<figure class="fig">
-<div class="rbjudge-ev" role="img" aria-label="AIの証拠の5段。下から技術としての性能、外部検証、診療の過程が変わる、代理指標が変わる、患者の転帰が良くなる。集中治療のAIの大半は下の2段まで">
-<ol class="rbjudge-ev-list">
-<li class="is-low"><span class="rbjudge-ev-n">①</span><span class="rbjudge-ev-t">技術としての性能（AUCなど）</span></li>
-<li class="is-low"><span class="rbjudge-ev-n">②</span><span class="rbjudge-ev-t">外部検証（別の病院で確かめる）</span><span class="rbjudge-ev-x">Epic Sepsis Model：外で確かめるとAUC 0.63</span></li>
-<li><span class="rbjudge-ev-n">③</span><span class="rbjudge-ev-t">診療の過程が変わる（警告のあとの行動）</span><span class="rbjudge-ev-x">心エコーAI：盲検の無作為化試験で修正が27.2%→16.8%</span></li>
-<li><span class="rbjudge-ev-n">④</span><span class="rbjudge-ev-t">代理指標が変わる</span></li>
-<li><span class="rbjudge-ev-n">⑤</span><span class="rbjudge-ev-t">患者の転帰が良くなる</span><span class="rbjudge-ev-x">TREWS、COMPOSER：観察と前後比較で死亡の低下</span></li>
-</ol>
-<p class="rbjudge-ev-brace">集中治療のAIの大半は①②まで</p>
+<figure class="fig ts-fig cx-fig" data-mo="none">
+<div class="rbjudge_ev" role="group" aria-label="AIの証拠の段階">
+  <div class="rbjudge_ev-axis">
+    <span>証拠の段が上がる</span>
+    <span class="rbjudge_ev-arrow" aria-hidden="true"></span>
+  </div>
+
+  <div class="rbjudge_ev-level rbjudge_ev-level-5">
+    <p class="rbjudge_ev-plate">
+      <span class="rbjudge_ev-number">⑤</span>
+      <span>患者の転帰が良くなる</span>
+    </p>
+    <p class="rbjudge_ev-example">TREWS、COMPOSER：観察と前後比較で死亡の低下</p>
+  </div>
+
+  <div class="rbjudge_ev-level rbjudge_ev-level-4">
+    <p class="rbjudge_ev-plate">
+      <span class="rbjudge_ev-number">④</span>
+      <span>代理指標が変わる</span>
+    </p>
+  </div>
+
+  <div class="rbjudge_ev-level rbjudge_ev-level-3">
+    <p class="rbjudge_ev-plate">
+      <span class="rbjudge_ev-number">③</span>
+      <span>診療の過程が変わる<span class="rbjudge_ev-detail">（警告のあとの行動）</span></span>
+    </p>
+    <p class="rbjudge_ev-example">心エコーAI：盲検の無作為化試験で修正が27.2%→16.8%</p>
+  </div>
+
+  <div class="rbjudge_ev-level rbjudge_ev-level-2">
+    <p class="rbjudge_ev-plate">
+      <span class="rbjudge_ev-number">②</span>
+      <span>外部検証<span class="rbjudge_ev-detail">（別の病院で確かめる）</span></span>
+    </p>
+    <p class="rbjudge_ev-example">Epic Sepsis Model：外で確かめるとAUC 0.63</p>
+  </div>
+
+  <div class="rbjudge_ev-level rbjudge_ev-level-1">
+    <p class="rbjudge_ev-plate">
+      <span class="rbjudge_ev-number">①</span>
+      <span>技術としての性能<span class="rbjudge_ev-detail">（AUCなど）</span></span>
+    </p>
+  </div>
+
+  <div class="rbjudge_ev-bracket" aria-hidden="true"></div>
+  <p class="rbjudge_ev-tag">集中治療のAIの大半は①②まで</p>
 </div>
 <figcaption>図7. AIの証拠の段階。下の段の成績が良くても、上の段は別に確かめる。略語：AI＝artificial intelligence（人工知能）、AUC＝area under the curve（曲線下面積）、TREWS＝Targeted Real-time Early Warning System（敗血症の早期警告システム）、COMPOSER＝深層学習の敗血症予測モデルの名前</figcaption>
-
 </figure>
 <p class="rd-note">段の分け方は、VILIのAIを整理したスコーピングレビューの6段を5段にまとめたものです。「VILIの直接証拠」の段は病気ごとの話なので外しました<span class="src vault">VILI-AI CC2026</span>。</p>
 <details class="rd-ev" open><summary>根拠を見る（証拠の段階の実例：VILI、人工呼吸、外傷の輸血量、判断をラベルにしたAI）</summary>

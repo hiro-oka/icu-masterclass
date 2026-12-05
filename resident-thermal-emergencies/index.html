@@ -3194,6 +3194,269 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     flex: none;
   }
 }
+/* rbtemp5 */
+.rbtemp5 {
+  --rbtemp5-rail: color-mix(in srgb, var(--ts-sub) 75%, var(--ts-line));
+  --rbtemp5-stem: 1rem;
+  --rbtemp5-gutter: .45rem;
+  color: var(--ts-ink);
+  font-size: .94rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.rbtemp5,
+.rbtemp5 * {
+  box-sizing: border-box;
+}
+
+.rbtemp5 p {
+  margin: 0;
+}
+
+.rbtemp5 .rbtemp5-entry,
+.rbtemp5 .rbtemp5-question {
+  padding: .65rem .9rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .55rem;
+  background-color: var(--ts-paper);
+  text-align: center;
+}
+
+.rbtemp5 .rbtemp5-entry {
+  position: relative;
+  max-width: 16rem;
+  margin: 0 auto var(--rbtemp5-stem);
+  border-color: var(--ts-teal);
+  background-color: var(--ts-teal-s);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.rbtemp5 .rbtemp5-entry::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: var(--rbtemp5-stem);
+  border-left: 1px solid var(--rbtemp5-rail);
+  content: "";
+}
+
+.rbtemp5 .rbtemp5-question-first {
+  width: min(100%, 27rem);
+  margin-inline: auto;
+}
+
+.rbtemp5 .rbtemp5-prompt {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.rbtemp5 .rbtemp5-criteria {
+  margin-top: .15rem;
+  color: var(--ts-sub);
+  font-size: .88rem;
+}
+
+.rbtemp5 .rbtemp5-branches {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 calc(-1 * var(--rbtemp5-gutter));
+  padding: var(--rbtemp5-stem) 0 0;
+  list-style: none;
+}
+
+.rbtemp5 .rbtemp5-branches-first {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  margin-inline: 0;
+}
+
+.rbtemp5 .rbtemp5-branches::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: var(--rbtemp5-stem);
+  border-left: 1px solid var(--rbtemp5-rail);
+  content: "";
+}
+
+.rbtemp5 .rbtemp5-branch {
+  --rbtemp5-accent: var(--ts-sub);
+  --rbtemp5-tint: var(--ts-paper);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: var(--rbtemp5-stem) var(--rbtemp5-gutter) 0;
+}
+
+.rbtemp5 .rbtemp5-stable {
+  --rbtemp5-accent: var(--ts-teal);
+  --rbtemp5-tint: var(--ts-teal-s);
+}
+
+.rbtemp5 .rbtemp5-unstable {
+  --rbtemp5-accent: var(--ts-orange);
+  --rbtemp5-tint: var(--ts-orange-s);
+}
+
+.rbtemp5 .rbtemp5-arrest {
+  --rbtemp5-accent: var(--ts-red);
+  --rbtemp5-tint: var(--ts-red-s);
+}
+
+.rbtemp5 .rbtemp5-branch::before {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: var(--rbtemp5-stem);
+  border: solid var(--rbtemp5-rail);
+  border-width: 1px 0 0;
+  content: "";
+}
+
+.rbtemp5 .rbtemp5-branch:first-child::before {
+  left: 50%;
+  border-left-width: 1px;
+  border-top-left-radius: .3rem;
+}
+
+.rbtemp5 .rbtemp5-branch:last-child::before {
+  right: calc(50% - 1px);
+  border-right-width: 1px;
+  border-top-right-radius: .3rem;
+}
+
+.rbtemp5 .rbtemp5-choice {
+  position: relative;
+  z-index: 0;
+  align-self: center;
+  min-width: 3.4rem;
+  margin-bottom: .45rem;
+  padding: .08rem .55rem;
+  border: 1px solid var(--rbtemp5-accent);
+  border-radius: 1rem;
+  background-color: var(--rbtemp5-tint);
+  font-size: .86rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.rbtemp5 .rbtemp5-choice::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: .45rem;
+  border-left: 1px solid var(--rbtemp5-rail);
+  content: "";
+}
+
+.rbtemp5 .rbtemp5-treatment {
+  flex: 1;
+  padding: .72rem .78rem;
+  border: 1px solid var(--rbtemp5-accent);
+  border-top-width: .24rem;
+  border-radius: .55rem;
+  background-color: var(--rbtemp5-tint);
+}
+
+.rbtemp5 .rbtemp5-arrest .rbtemp5-treatment {
+  flex: none;
+}
+
+.rbtemp5 .rbtemp5-followup {
+  margin-top: .5rem;
+  padding-top: .45rem;
+  border-top: 1px solid var(--ts-line);
+  font-size: .82rem;
+}
+
+.rbtemp5 .rbtemp5-note,
+.rbtemp5 .rbtemp5-caption {
+  margin-top: .8rem;
+  font-size: .82rem;
+}
+
+.rbtemp5 .rbtemp5-note {
+  margin-inline: var(--rbtemp5-gutter);
+  padding: .45rem .65rem;
+  border-left: .18rem solid var(--ts-orange);
+  background-color: var(--ts-orange-s);
+}
+
+.rbtemp5 .rbtemp5-caption {
+  padding-top: .65rem;
+  border-top: 1px solid var(--ts-line);
+  color: var(--ts-sub);
+}
+
+.rbtemp5 .rbtemp5-caption strong {
+  color: var(--ts-ink);
+}
+
+@media screen and (max-width:600px) {
+  .rbtemp5 {
+    --rbtemp5-rail-x: .38rem;
+    --rbtemp5-indent: 1.2rem;
+    --rbtemp5-choice-center: .84rem;
+  }
+
+  .rbtemp5 .rbtemp5-question-first {
+    width: 100%;
+  }
+
+  .rbtemp5 .rbtemp5-branches {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  .rbtemp5 .rbtemp5-branches::before {
+    content: none;
+  }
+
+  .rbtemp5 .rbtemp5-branch {
+    padding: var(--rbtemp5-stem) 0 0 var(--rbtemp5-indent);
+  }
+
+  .rbtemp5 .rbtemp5-branch:first-child::before,
+  .rbtemp5 .rbtemp5-branch:last-child::before {
+    right: auto;
+    left: var(--rbtemp5-rail-x);
+    width: calc(var(--rbtemp5-indent) - var(--rbtemp5-rail-x));
+    height: calc(var(--rbtemp5-stem) + var(--rbtemp5-choice-center));
+    border-width: 0 0 1px 1px;
+    border-radius: 0 0 0 .3rem;
+  }
+
+  .rbtemp5 .rbtemp5-branch:first-child::after {
+    position: absolute;
+    top: calc(var(--rbtemp5-stem) + var(--rbtemp5-choice-center) - 1px);
+    bottom: 0;
+    left: var(--rbtemp5-rail-x);
+    border-left: 1px solid var(--rbtemp5-rail);
+    content: "";
+  }
+
+  .rbtemp5 .rbtemp5-choice {
+    align-self: flex-start;
+  }
+
+  .rbtemp5 .rbtemp5-choice::after {
+    left: 1rem;
+  }
+
+  .rbtemp5 .rbtemp5-question,
+  .rbtemp5 .rbtemp5-treatment {
+    padding-inline: .65rem;
+  }
+
+  .rbtemp5 .rbtemp5-note {
+    margin-inline: 0;
+  }
+}
 figure.fig.cx-fig svg{filter:none !important}
 </style>
 <style id="rs-fluid">
@@ -4446,11 +4709,49 @@ figure.fig.cx-fig svg{filter:none !important}
 <h2 id="s10"><span class="no">§8</span>偶発性低体温の治療</h2>
 
 <p>低体温の治療は、生命徴候があるか、循環が保たれているかの2つの問いで行き先が分かれます（図7）。</p>
-<figure class="fig">
-<div class="nf"><div class="nf-map"><div class="nf-sec">深部体温35℃未満。生命徴候を最大1分かけて確かめる</div><div class="nf-key">生命徴候あり、循環が安定（収縮期血圧90 mmHg以上、心拍数45/分以上、心室性不整脈なし、30℃以上）</div><div class="nf-arr">→</div><div class="nf-val">保温と温風式の加温。輸液は38〜42℃に温める。静かに扱う。復温不良なら血管内カテーテルか血液浄化（§8-2）</div><div class="nf-key">生命徴候あり、循環が不安定</div><div class="nf-arr">→</div><div class="nf-val is-strong">体外循環のできる施設に相談する。ETCO2 10 mmHg未満か収縮期血圧60 mmHg以下なら体外循環を考える（§8-4）</div><div class="nf-sec is-danger">生命徴候なし</div><div class="nf-key is-danger">心停止</div><div class="nf-arr is-danger">→</div><div class="nf-val is-danger">CPRを続ける。除細動は3回まで、アドレナリンは30℃から。HOPEで見積もってVA-ECMOへ（§8-3、§8-4）</div></div><p class="nf-foot">循環不安定の目安はERC 2025。28℃未満でCPRを続けられないときは、遅らせるか間をあけて行ってよい（§8-3）</p></div>
+<figure class="fig ts-fig cx-fig" data-mo="none">
+<div class="rbtemp5">
+  <div class="rbtemp5-entry">深部体温 35℃未満</div>
+  <div class="rbtemp5-question rbtemp5-question-first">
+    <p class="rbtemp5-prompt">生命徴候があるか</p>
+    <p class="rbtemp5-criteria">（最大 1 分かけて確かめる）</p>
+  </div>
+
+  <ul class="rbtemp5-branches rbtemp5-branches-first" role="list">
+    <li class="rbtemp5-branch">
+      <div class="rbtemp5-choice">ある</div>
+      <div class="rbtemp5-question">
+        <p class="rbtemp5-prompt">循環は安定か</p>
+        <p class="rbtemp5-criteria">（収縮期血圧 90 mmHg 以上、心拍数 45/分以上、心室性不整脈なし、深部体温 30℃以上）</p>
+      </div>
+      <ul class="rbtemp5-branches" role="list">
+        <li class="rbtemp5-branch rbtemp5-stable">
+          <div class="rbtemp5-choice">安定</div>
+          <div class="rbtemp5-treatment">
+            <p>保温と温風式の加温。輸液は 38〜42℃に温める。静かに扱う</p>
+            <p class="rbtemp5-followup">復温不良なら血管内カテーテルか血液浄化</p>
+          </div>
+        </li>
+        <li class="rbtemp5-branch rbtemp5-unstable">
+          <div class="rbtemp5-choice">不安定</div>
+          <div class="rbtemp5-treatment">
+            <p>体外循環のできる施設に相談。ETCO2 10 mmHg 未満か収縮期血圧 60 mmHg 以下なら体外循環を考える</p>
+          </div>
+        </li>
+      </ul>
+    </li>
+    <li class="rbtemp5-branch rbtemp5-arrest">
+      <div class="rbtemp5-choice">ない</div>
+      <div class="rbtemp5-treatment">
+        <p>CPR を続ける。除細動は 3 回まで、アドレナリンは 30℃から。HOPE で見積もり VA-ECMO へ</p>
+      </div>
+    </li>
+  </ul>
+
+  <p class="rbtemp5-note">循環不安定の目安はERC 2025。28℃未満でCPRを続けられないときは、遅らせるか間をあけて行ってよい</p>
+</div>
 <figcaption>図7. 偶発性低体温の治療の流れ。生命徴候と循環で行き先が分かれる。略語：CPR＝心肺蘇生、ETCO2＝呼気終末二酸化炭素分圧、VA-ECMO＝静脈脱血-動脈送血の体外式膜型人工肺、HOPE＝体外循環で復温したときの生存を見積もるスコア。</figcaption>
 </figure>
-
 <p class="figread"><strong>図の読み方</strong> — 上の段は生命徴候がある例で、循環が安定か不安定かで2つに分かれます。赤い段は心停止で、通常の二次救命処置から変える点があります（表29）<span class="src vault">ERC2025特殊状況</span><span class="src ext">Paal IJERPH2022</span>。</p>
 
 <h3 id="rs-s10-1">8-1. 最初の対応</h3>

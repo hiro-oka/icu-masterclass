@@ -3035,9 +3035,9 @@ svg.bp2 .gp{fill:var(--ts-ink)}
 </style>
 <style id="vf-css">
 /* vf:start 段送りの波形図（ventfigs.py が書く。手で直さない） */
-.vf,.vf-acc,.rdt,.eqm,.dp,.mst{--vf-el:#7E63B5;--vf-vcv:#3F46D6;--vf-pcv:#D2412F;--vf-psv:#08805F;--vf-hi:#00739E;--vf-hi-s:#E3F2F9;--vf-warn:#F2A93B;--vf-warn-t:#A85F00;--vf-ink:#1A1C2E;--vf-sub:#5A6178;--vf-grid:#E3E6F0;--vf-paper:#FFFFFF;--vf-dim:#AEB4C8}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vf,:root:not([data-theme="light"]) .vf-acc,:root:not([data-theme="light"]) .rdt,:root:not([data-theme="light"]) .eqm,:root:not([data-theme="light"]) .dp,:root:not([data-theme="light"]) .mst{--vf-el:#B49BE8;--vf-vcv:#8E9AFF;--vf-pcv:#FF8A73;--vf-psv:#3DD6A3;--vf-hi:#4BB8E0;--vf-hi-s:#10303C;--vf-warn:#F6B95C;--vf-warn-t:#F6B95C;--vf-ink:#E8EAF4;--vf-sub:#A7ACC4;--vf-grid:#2C3044;--vf-paper:#12141C;--vf-dim:#5A607A}}
-:root[data-theme="dark"] .vf,:root[data-theme="dark"] .vf-acc,:root[data-theme="dark"] .rdt,:root[data-theme="dark"] .eqm,:root[data-theme="dark"] .dp,:root[data-theme="dark"] .mst{--vf-el:#B49BE8;--vf-vcv:#8E9AFF;--vf-pcv:#FF8A73;--vf-psv:#3DD6A3;--vf-hi:#4BB8E0;--vf-hi-s:#10303C;--vf-warn:#F6B95C;--vf-warn-t:#F6B95C;--vf-ink:#E8EAF4;--vf-sub:#A7ACC4;--vf-grid:#2C3044;--vf-paper:#12141C;--vf-dim:#5A607A}
+.vf,.vf3,.vf-acc,.rdt,.eqm,.dp,.mst{--vf-el:#7E63B5;--vf-vcv:#3F46D6;--vf-pcv:#D2412F;--vf-psv:#08805F;--vf-hi:#00739E;--vf-hi-s:#E3F2F9;--vf-warn:#F2A93B;--vf-warn-t:#A85F00;--vf-ink:#1A1C2E;--vf-sub:#5A6178;--vf-grid:#E3E6F0;--vf-paper:#FFFFFF;--vf-dim:#AEB4C8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vf,:root:not([data-theme="light"]) .vf3,:root:not([data-theme="light"]) .vf-acc,:root:not([data-theme="light"]) .rdt,:root:not([data-theme="light"]) .eqm,:root:not([data-theme="light"]) .dp,:root:not([data-theme="light"]) .mst{--vf-el:#B49BE8;--vf-vcv:#8E9AFF;--vf-pcv:#FF8A73;--vf-psv:#3DD6A3;--vf-hi:#4BB8E0;--vf-hi-s:#10303C;--vf-warn:#F6B95C;--vf-warn-t:#F6B95C;--vf-ink:#E8EAF4;--vf-sub:#A7ACC4;--vf-grid:#2C3044;--vf-paper:#12141C;--vf-dim:#5A607A}}
+:root[data-theme="dark"] .vf,:root[data-theme="dark"] .vf3,:root[data-theme="dark"] .vf-acc,:root[data-theme="dark"] .rdt,:root[data-theme="dark"] .eqm,:root[data-theme="dark"] .dp,:root[data-theme="dark"] .mst{--vf-el:#B49BE8;--vf-vcv:#8E9AFF;--vf-pcv:#FF8A73;--vf-psv:#3DD6A3;--vf-hi:#4BB8E0;--vf-hi-s:#10303C;--vf-warn:#F6B95C;--vf-warn-t:#F6B95C;--vf-ink:#E8EAF4;--vf-sub:#A7ACC4;--vf-grid:#2C3044;--vf-paper:#12141C;--vf-dim:#5A607A}
 .vf-svg{display:block;width:100%;height:auto;font-family:inherit}
 .vf-svg .vf-ax{stroke:var(--vf-sub);stroke-width:1.2}
 .vf-svg .vf-grid{stroke:var(--vf-grid);stroke-width:1}
@@ -3151,6 +3151,78 @@ svg.bp2 .gp{fill:var(--ts-ink)}
 figure.vffig .nf:has(> .vf[data-scroll]){padding-top:0}
 @media print{figure.vffig:has(.vf[data-scroll]),figure.vffig:has(.vf[data-scroll]) .nf{break-inside:auto;page-break-inside:auto}
   .vf[data-scroll] .vf-scr{display:block!important}.vf[data-scroll] .vf-scr-st{margin:0 0 1em}.vf-scr-fig svg.vf-svg{width:auto!important;height:8cm!important;max-width:60%;margin:0 auto}.vf-scr-card{background:none!important}}
+/* ボタン式（.vf[data-step]。2026-12-04。stepnav）：図は列の幅いっぱい（収まらないときは JS が幅の上限を入れる）で、貼り付けない。
+   図の下に 操作の行（前へ・段の札・次へ）と今の段のカード。印刷・PDF 化・JS なしは .vf-static（完成形1枚＋全段の文、または段ごとの図を2列） */
+.vf[data-step]{display:block}
+.vf[data-step] .vf-side{display:none}
+.vf[data-step] .vf-st-g.is-one{display:block}.vf[data-step] .vf-st-g.is-one .vf-st{max-width:640px;margin:0 auto}
+.vf[data-step] .vf-st-g.is-each{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vf[data-step] .vf-st-g.is-each .vf-st-c{text-align:left;margin:.3em 0 .1em}
+.vf-st-p{margin:0;font-size:.9em;line-height:1.65}
+@media (max-width:760px){.vf[data-step] .vf-st-g.is-each{grid-template-columns:minmax(0,1fr)}}
+.vf-lb .vf[data-step] .vf-main svg,.vf-lb .mm[data-step] .mm-svg.mm-h{height:auto;width:100%}
+@media print{.vf[data-step] .vf-main{display:none!important}.vf[data-step] .vf-static{display:block!important}
+  figure.vffig:has(.vf[data-step] .is-each),figure.vffig:has(.vf[data-step] .is-each) .nf{break-inside:auto;page-break-inside:auto}
+  .vf[data-step] .vf-st{break-inside:avoid;page-break-inside:avoid}}
+/* 縦に3行の静止図（.vf3。2026-12-04。図5 Trigger・図6 Termination）：1行に1つ、左に波形、右に題と文。行のあいだは細い線 */
+.vf3{display:flex;flex-direction:column}
+.vf3-row{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:.4em 1.3em;align-items:center;padding:.75em 0}
+.vf3-row + .vf3-row{border-top:1px solid var(--line,#e3e7ec)}
+.vf3-row:first-child{padding-top:.2em}.vf3-row:last-child{padding-bottom:.2em}
+.vf3-fig{min-width:0}
+.vf3-tx{min-width:0;border-left:4px solid var(--vf-hi);padding:.1em 0 .1em .9em}
+.vf3-t{margin:0 0 .25em;font-weight:800;font-size:1.05em;color:var(--vf-ink);line-height:1.45}
+.vf3-p{margin:0;font-size:.95em;line-height:1.75}
+figure.vf3fig .nf{padding-right:0}
+@media (max-width:760px){.vf3-row{grid-template-columns:minmax(0,1fr)}.vf3-tx{border-left-width:4px}}
+@media print{.vf3-row{break-inside:avoid;page-break-inside:avoid}figure.vf3fig,figure.vf3fig .nf{break-inside:auto;page-break-inside:auto}}
+/* stp:start ボタンで進む図の操作の行とカード（stepnav.py が書く。手で直さない） */
+.stp{display:none}
+[data-stp-live] > .stp,[data-stp-live] .stp{display:block}
+.stp-bar{display:flex;align-items:center;justify-content:center;gap:.5em;margin:.7em 0 .55em}
+.stp-bar > button{font:inherit;font-size:.88em;font-weight:700;flex:none;width:auto;min-width:0;min-height:34px;padding:.3em .95em;line-height:1.4;
+  border:1px solid var(--line,#e3e7ec);border-radius:999px;background:var(--bg,#fff);color:inherit;cursor:pointer;white-space:nowrap}
+.stp-bar > button.stp-nx{background:#00739E;border-color:#00739E;color:#fff}
+.stp-bar > button:disabled{opacity:.36;cursor:default}
+.stp-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.35em;margin:0;padding:0}
+.stp-chips li{margin:0;padding:0}
+.stp-chip{font:inherit;font-size:.86em;font-weight:700;display:inline-flex;align-items:center;gap:.4em;width:auto;min-width:0;min-height:34px;padding:.2em .8em;line-height:1.4;
+  border:1px solid var(--muted,#5c6570);border-radius:8px;background:var(--bg,#fff);color:inherit;cursor:pointer;white-space:nowrap}
+.stp-chip b{font-weight:800;font-variant-numeric:tabular-nums}
+.stp-chip:hover{border-color:#00739E}
+.stp-chip[aria-current="step"]{background:#00739E;border-color:#00739E;color:#fff}
+.stp-bar button:focus-visible{outline:2px solid #00739E;outline-offset:2px}
+.stp-cards{display:grid}
+.stp-cards > *{grid-area:1/1;margin:0;visibility:hidden;opacity:0}
+.stp-cards > .is-on{visibility:visible;opacity:1;transition:opacity .25s ease}
+.stp-card{border:1px solid var(--line,#e3e7ec);border-left:5px solid #00739E;border-radius:10px;padding:.7em 1em .75em;background:#E3F2F9;color:var(--fg,#1f2328)}
+.stp-card .stp-k{display:inline;margin:0 .9em 0 0;font-size:.8em;font-weight:700;letter-spacing:.02em;color:#005F84}
+.stp-card .stp-t{display:inline;margin:0;font-weight:800}
+.stp-card .stp-p{margin:.25em 0 0;line-height:1.7;font-size:.95em}
+.stp-list{display:none}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .stp-bar > button.stp-nx,:root:not([data-theme="light"]) .stp-chip[aria-current="step"]{background:#4BB8E0;border-color:#4BB8E0;color:#0B1A20}
+  :root:not([data-theme="light"]) .stp-chip:hover{border-color:#4BB8E0}
+  :root:not([data-theme="light"]) .stp-bar button:focus-visible{outline-color:#4BB8E0}
+  :root:not([data-theme="light"]) .stp-card{background:#10303C;border-left-color:#4BB8E0}
+  :root:not([data-theme="light"]) .stp-card .stp-k{color:#4BB8E0}}
+:root[data-theme="dark"] .stp-bar > button.stp-nx,:root[data-theme="dark"] .stp-chip[aria-current="step"]{background:#4BB8E0;border-color:#4BB8E0;color:#0B1A20}
+:root[data-theme="dark"] .stp-chip:hover{border-color:#4BB8E0}
+:root[data-theme="dark"] .stp-bar button:focus-visible{outline-color:#4BB8E0}
+:root[data-theme="dark"] .stp-card{background:#10303C;border-left-color:#4BB8E0}
+:root[data-theme="dark"] .stp-card .stp-k{color:#4BB8E0}
+/* スマホ幅：上の行に 前へ／次へ、下の行に番号だけの札。押す所は 44px 以上 */
+@media (max-width:760px){
+  .stp-bar{flex-wrap:wrap;gap:.45em}
+  .stp-bar > button{order:1;flex:1 1 40%;min-height:44px}
+  .stp-chips{order:2;flex:1 1 100%;gap:.3em}
+  .stp-chip{min-width:44px;min-height:44px;justify-content:center;padding:.2em .3em}
+  .stp-chip span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.stp-cards > .is-on{transition:none}}
+/* 印刷・PDF：操作の行とカードは出さず、全段の題と文を番号つきで並べる */
+@media print{.stp,.stp-hint{display:none!important}}
+/* stp:end */
 /* 描く動き（VFD）：縦のカーソル線と、波形の先端の点。描き終えると消える */
 .vfd-cur{stroke:var(--vf-hi,#00739E);stroke-width:1.8;opacity:.75;pointer-events:none}
 .vfd-tip{fill:var(--vf-hi,#00739E);stroke:var(--vf-paper,#fff);stroke-width:2;pointer-events:none}
@@ -3196,6 +3268,8 @@ details.vf-acc[open] .vf-acc-h::before{content:"▾"}
 @media print{.vf .vf-main,.vf .vf-side{display:none!important}.vf .vf-static{display:block!important}
   .vf-st-g{display:block}.vf-st-row{display:table;width:100%;table-layout:fixed;break-inside:avoid;page-break-inside:avoid;margin:0 0 .6em}
   .vf-st{display:table-cell;width:50%;vertical-align:top;padding:0 1%}
+  /* 2026-12-04：行（.vf-st-row）で包んでいない静止図（図22 の4枚）は2列に並べる。1行の表の列になって右の2枚が細く潰れていた */
+  .vf-st-g>.vf-st{display:inline-block;width:47.5%;padding:0 1%;margin:0 0 .6em;break-inside:avoid;page-break-inside:avoid}
   .vf-acc-h::before{content:""}.vf-zoom,.vf-lb{display:none!important}}
 /* 拡大表示（ライトボックス）：段送りの図・波形の基礎・3T'sの図、軸のある波形・グラフ（nf の図＝zmfig。JSが付ける）で共通。図ごと移してから戻すので、操作はそのまま効く */
 figure.vffig,figure.wvfig,figure.mmfig,figure.pcfig,figure.zmfig{position:relative}
@@ -3626,7 +3700,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <h1 id="top">腎代替療法（透析）</h1>
 <p class="sub">始めどきから、回路の仕組み、回し方、やめどきまで</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-02</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-05</span></p>
 
 <div class="tools">
   <a class="btn pri" href="https://hiro-oka.github.io/icu-masterclass/resident-aki-rrt-lecture/">🎞 スライド</a>
@@ -4253,10 +4327,11 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 </table>
 </div>
 <p class="nf-foot">略語：ACT＝活性化凝固時間、APTT＝活性化部分トロンボプラスチン時間、HIT＝ヘパリン起因性血小板減少症、ECMO＝体外式膜型人工肺</p>
-<p>HIT を疑ったら、回路のプライミングとカテーテルのロックを含めて、ヘパリンをすべて止めます。その後の抗凝固は<a href="https://hiro-oka.github.io/icu-masterclass/resident-anticoagulation/">抗凝固・VTE予防・HIT</a>にあります。</p>
+<p>HIT を疑ったら、回路のプライミングとカテーテルのロックを含めて、ヘパリンをすべて止めます。その後の抗凝固と回路の薬は<a href="https://hiro-oka.github.io/icu-masterclass/resident-anticoagulation/#rs-s4-9">抗凝固・VTE予防・HIT の 4-9</a>にあります。</p>
 <p class="figread">ヘパリンとナファモスタットを直接比べた RCT はありません。回路の凝固を防ぐ薬全体でも、決定的な優劣は示されていません<span class="src vault">Tsujimoto Cochrane2020</span>。クエン酸とナファモスタットを比べた18研究の統合では、回路の寿命は同等で、出血はナファモスタットのほうが少なくなりました（相対リスク 0.54。確実性は低い〜非常に低い）<span class="src vault">Zou FrontMed2026</span>。回路が固まるたびに治療が止まり、実効量が落ちます（<a href="#rs-s5-2">5-2</a>）<span class="src vault">Passi JICS2026</span>。</p>
 <div class="box plain"><p><strong>海外の標準：クエン酸局所抗凝固</strong></p>
-<p>クエン酸は、回路の中のイオン化Ca（iCa）をキレートして凝固を止めます。体に戻ると、肝のほか骨格筋や腎で代謝されて重炭酸になります。KDIGOは禁忌がなければヘパリンよりクエン酸を提案していますが（2B）、日本では一般的ではありません<span class="src ext">KDIGO2012</span><span class="src vault">Yessayan CurrOpinCritCare2026</span>。ドイツの RICH 試験（596例）では、クエン酸はヘパリンよりフィルターが長持ちし（中央値 47 対 26 時間）、出血が少なく（5.1% 対 16.9%）、90日死亡は変わりませんでした<span class="src vault">RICH JAMA2020</span>。</p></div>
+<p>クエン酸は、回路の中のイオン化Ca（iCa）をキレートして凝固を止めます。体に戻ると、肝のほか骨格筋や腎で代謝されて重炭酸になります。KDIGOは禁忌がなければヘパリンよりクエン酸を提案していますが（2B）、日本では一般的ではありません<span class="src ext">KDIGO2012</span><span class="src vault">Yessayan CurrOpinCritCare2026</span>。ドイツの RICH 試験（596例）では、クエン酸はヘパリンよりフィルターが長持ちし（中央値 47 対 26 時間）、出血が少なく（5.1% 対 16.9%）、90日死亡は変わりませんでした<span class="src vault">RICH JAMA2020</span>。</p>
+<p>クエン酸がたまると、総Caとイオン化Caの比が上がります。比が2.3以上なら見張りを強める合図とし、たまったと決めるのは、低Ca（またはCaの補充量が説明なく増える）と比の上昇とAG（アニオンギャップ）の開いた代謝性アシドーシスの3つがそろったときとする提案があります。比が上がっただけでクエン酸を止めず、まず血流を下げるか排液量を増やして、血液と排液の比を下げます<span class="src vault">Teh CritCare2026</span>。</p></div>
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
 </section>
@@ -4585,6 +4660,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 </figure>
 <div class="box plain"><p><strong>圧以外のアラーム（表6 の下の2行）</strong></p><ul><li><b>空気の混入</b>：圧より先に⑤ 気泡検知器が鳴り、ポンプが止まって返血のラインが閉じます。ラインをクランプして空気を抜き、再開の前に接続をすべて確かめます。</li><li><b>血液漏出</b>（膜の破れ）：圧ではなく、排液のラインの漏血検知器が鳴ります。すぐ止め、回路の血液は患者に戻さず、回路とフィルターを替えます。</li></ul></div>
 <p class="figread">圧のアラームが鳴ったら、まずカテーテルの屈曲と体位と咳を確かめ、その後に回路を見ます<span class="src vault">Passi JICS2026</span>。</p>
+<p>CKRT は離床を止める理由になりません。15の観察研究の集計では、CKRT 中の計840回の活動で重い有害事象は2件（0.24%）でした。動かす前に刺入部の固定を確かめ、流量の低下と刺入部の出血を見張ります。手順は<a href="https://hiro-oka.github.io/icu-masterclass/resident-early-mobilization/#rs-s5-dev">早期離床の 5-5</a>にあります。</p>
 
 <h3 id="rs-s7-2">7-2. 透析で血圧が下がるとき</h3>
 <p class="rd-lead">KRT中の血圧低下は、除水のしすぎだけで起こるのではありません。血管の中の水、心臓のポンプ、血管の締まりの3つの柱のどれが崩れたかを見て、手を選びます<span class="src ext">Douvris ICM2019</span><span class="src vault">Beige NDT2026</span>。</p>
@@ -4920,6 +4996,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <li>Murugan R, Kerti SJ, Chang CH, et al. Association of Net Ultrafiltration Rate With Mortality Among Critically Ill Adults With Acute Kidney Injury Receiving Continuous Venovenous Hemodiafiltration. JAMA Netw Open. 2019;2:e195418. doi:10.1001/jamanetworkopen.2019.5418</li>
 <li>Murugan R, et al（RELIEVE-AKI）. Alternative net ultrafiltration rate strategies in acute kidney injury: a feasibility randomized clinical trial. Crit Care. 2026;30:228. doi:10.1186/s13054-026-06040-7</li>
 <li>Zarbock A, Küllmar M, Kindgen-Milles D, et al（RICH）. Effect of Regional Citrate Anticoagulation vs Systemic Heparin Anticoagulation During Continuous Kidney Replacement Therapy on Dialysis Filter Life Span and Mortality Among Critically Ill Patients With Acute Kidney Injury: A Randomized Clinical Trial. JAMA. 2020;324:1629-1639. doi:10.1001/jama.2020.18618</li>
+<li>Teh SP, Bidar F, Müller M, et al. Harmonizing the diagnosis of citrate accumulation - a call for standardized criteria. Crit Care. 2026. doi:10.1186/s13054-026-06347-5</li>
 <li>Yessayan L, Szamosfalvi B, Tolwani A. Monitoring and dose adjustment of regional citrate anticoagulation for continuous renal replacement therapy. Curr Opin Crit Care. 2026. doi:10.1097/mcc.0000000000001433</li>
 <li>Zou ZH, Zhang JQ, Xiang PJ, Chen X, Qing W. Comparing the efficacy and safety of nafamostat mesylate versus citrate for anticoagulation in continuous renal replacement therapy: a systematic review and meta-analysis. Front Med (Lausanne). 2026;13:1831023. doi:10.3389/fmed.2026.1831023</li>
 <li>注射用フサン（ナファモスタットメシル酸塩）添付文書. 医薬品医療機器総合機構（PMDA）医療用医薬品情報. https://www.pmda.go.jp/PmdaSearch/iyakuDetail/530169_3999407D1181_2_09</li>

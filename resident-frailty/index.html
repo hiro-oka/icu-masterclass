@@ -3726,6 +3726,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h3 id="rs-s5-3">5-3. その他の病態</h3>
 <p class="rd-lead">誤嚥性肺炎の85歳以上は80.1%が自宅に帰らず、血液悪性腫瘍の12か月生存は入室時CFSで34%から14%に分かれ、透析を導入した65歳以上の1年死亡は54.5%、90歳以上のAKI（acute kidney injury：急性腎障害）の1年死亡は74%でした。家族面談では全診断の平均ではなく、疾患ごとの数字を使います（表18）<span class="src vault">Sekiya JIC2026</span><span class="src vault">Munshi ICM2024</span><span class="src vault">Wachterman JAMAIM2019</span><span class="src vault">Gaudry ICM2026</span>。</p>
 <div class="rbfrail-tabs" id="rbfrail-t16">
+<div class="rbfrail-howto" hidden><b>使い方</b>表の上の場面のボタンを押すと、表18はその場面の1行だけになります。最初は誤嚥性肺炎の行が出ています。「すべて」を押すと全部の行に戻ります。印刷では全部の行が出ます。</div>
 <div class="rbfrail-tl" role="tablist" aria-label="表18の場面" hidden></div>
 <div class="tablewrap">
 <table class="wide">
@@ -3966,7 +3967,7 @@ figure.fig.cx-fig svg{filter:none !important}
   .rbfrail-cbt{width:2.4em}
 }
 @media print{
-  .rbfrail-ctl,.rbfrail-tl{display:none!important}
+  .rbfrail-ctl,.rbfrail-tl,.rbfrail-tabs>.rbfrail-howto{display:none!important}
   .rbfrail-step tbody tr,.rbfrail-tabs tbody tr{display:table-row!important;animation:none!important}
   .rbfrail-cbt i{width:calc(var(--v) * 100%)!important;transition:none}
   .rbfrail-calc-row input{display:none}
@@ -4064,6 +4065,7 @@ figure.fig.cx-fig svg{filter:none !important}
       btns.push(b); tl.appendChild(b);
     });
     tb.classList.add('is-js'); tl.hidden=false;
+    var t18h=tb.querySelector('.rbfrail-howto'); if(t18h) t18h.hidden=false;
     pick(0,false);
   }
 })();

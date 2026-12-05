@@ -3283,9 +3283,9 @@ table.rs-cards.mp-map tr{grid-template-columns:minmax(0,1fr) auto}table.rs-cards
 </style>
 <style id="vf-css">
 /* */
-.vf,.vf-acc,.rdt,.eqm,.dp,.mst{--vf-el:#7E63B5;--vf-vcv:#3F46D6;--vf-pcv:#D2412F;--vf-psv:#08805F;--vf-hi:#00739E;--vf-hi-s:#E3F2F9;--vf-warn:#F2A93B;--vf-warn-t:#A85F00;--vf-ink:#1A1C2E;--vf-sub:#5A6178;--vf-grid:#E3E6F0;--vf-paper:#FFFFFF;--vf-dim:#AEB4C8}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vf,:root:not([data-theme="light"]) .vf-acc,:root:not([data-theme="light"]) .rdt,:root:not([data-theme="light"]) .eqm,:root:not([data-theme="light"]) .dp,:root:not([data-theme="light"]) .mst{--vf-el:#B49BE8;--vf-vcv:#8E9AFF;--vf-pcv:#FF8A73;--vf-psv:#3DD6A3;--vf-hi:#4BB8E0;--vf-hi-s:#10303C;--vf-warn:#F6B95C;--vf-warn-t:#F6B95C;--vf-ink:#E8EAF4;--vf-sub:#A7ACC4;--vf-grid:#2C3044;--vf-paper:#12141C;--vf-dim:#5A607A}}
-:root[data-theme="dark"] .vf,:root[data-theme="dark"] .vf-acc,:root[data-theme="dark"] .rdt,:root[data-theme="dark"] .eqm,:root[data-theme="dark"] .dp,:root[data-theme="dark"] .mst{--vf-el:#B49BE8;--vf-vcv:#8E9AFF;--vf-pcv:#FF8A73;--vf-psv:#3DD6A3;--vf-hi:#4BB8E0;--vf-hi-s:#10303C;--vf-warn:#F6B95C;--vf-warn-t:#F6B95C;--vf-ink:#E8EAF4;--vf-sub:#A7ACC4;--vf-grid:#2C3044;--vf-paper:#12141C;--vf-dim:#5A607A}
+.vf,.vf3,.vf-acc,.rdt,.eqm,.dp,.mst{--vf-el:#7E63B5;--vf-vcv:#3F46D6;--vf-pcv:#D2412F;--vf-psv:#08805F;--vf-hi:#00739E;--vf-hi-s:#E3F2F9;--vf-warn:#F2A93B;--vf-warn-t:#A85F00;--vf-ink:#1A1C2E;--vf-sub:#5A6178;--vf-grid:#E3E6F0;--vf-paper:#FFFFFF;--vf-dim:#AEB4C8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vf,:root:not([data-theme="light"]) .vf3,:root:not([data-theme="light"]) .vf-acc,:root:not([data-theme="light"]) .rdt,:root:not([data-theme="light"]) .eqm,:root:not([data-theme="light"]) .dp,:root:not([data-theme="light"]) .mst{--vf-el:#B49BE8;--vf-vcv:#8E9AFF;--vf-pcv:#FF8A73;--vf-psv:#3DD6A3;--vf-hi:#4BB8E0;--vf-hi-s:#10303C;--vf-warn:#F6B95C;--vf-warn-t:#F6B95C;--vf-ink:#E8EAF4;--vf-sub:#A7ACC4;--vf-grid:#2C3044;--vf-paper:#12141C;--vf-dim:#5A607A}}
+:root[data-theme="dark"] .vf,:root[data-theme="dark"] .vf3,:root[data-theme="dark"] .vf-acc,:root[data-theme="dark"] .rdt,:root[data-theme="dark"] .eqm,:root[data-theme="dark"] .dp,:root[data-theme="dark"] .mst{--vf-el:#B49BE8;--vf-vcv:#8E9AFF;--vf-pcv:#FF8A73;--vf-psv:#3DD6A3;--vf-hi:#4BB8E0;--vf-hi-s:#10303C;--vf-warn:#F6B95C;--vf-warn-t:#F6B95C;--vf-ink:#E8EAF4;--vf-sub:#A7ACC4;--vf-grid:#2C3044;--vf-paper:#12141C;--vf-dim:#5A607A}
 .vf-svg{display:block;width:100%;height:auto;font-family:inherit}
 .vf-svg .vf-ax{stroke:var(--vf-sub);stroke-width:1.2}
 .vf-svg .vf-grid{stroke:var(--vf-grid);stroke-width:1}
@@ -3399,6 +3399,78 @@ table.rs-cards.mp-map tr{grid-template-columns:minmax(0,1fr) auto}table.rs-cards
 figure.vffig .nf:has(> .vf[data-scroll]){padding-top:0}
 @media print{figure.vffig:has(.vf[data-scroll]),figure.vffig:has(.vf[data-scroll]) .nf{break-inside:auto;page-break-inside:auto}
   .vf[data-scroll] .vf-scr{display:block!important}.vf[data-scroll] .vf-scr-st{margin:0 0 1em}.vf-scr-fig svg.vf-svg{width:auto!important;height:8cm!important;max-width:60%;margin:0 auto}.vf-scr-card{background:none!important}}
+/* ボタン式（.vf[data-step]。2026-12-04。stepnav）：図は列の幅いっぱい（収まらないときは JS が幅の上限を入れる）で、貼り付けない。
+   図の下に 操作の行（前へ・段の札・次へ）と今の段のカード。印刷・PDF 化・JS なしは .vf-static（完成形1枚＋全段の文、または段ごとの図を2列） */
+.vf[data-step]{display:block}
+.vf[data-step] .vf-side{display:none}
+.vf[data-step] .vf-st-g.is-one{display:block}.vf[data-step] .vf-st-g.is-one .vf-st{max-width:640px;margin:0 auto}
+.vf[data-step] .vf-st-g.is-each{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vf[data-step] .vf-st-g.is-each .vf-st-c{text-align:left;margin:.3em 0 .1em}
+.vf-st-p{margin:0;font-size:.9em;line-height:1.65}
+@media (max-width:760px){.vf[data-step] .vf-st-g.is-each{grid-template-columns:minmax(0,1fr)}}
+.vf-lb .vf[data-step] .vf-main svg,.vf-lb .mm[data-step] .mm-svg.mm-h{height:auto;width:100%}
+@media print{.vf[data-step] .vf-main{display:none!important}.vf[data-step] .vf-static{display:block!important}
+  figure.vffig:has(.vf[data-step] .is-each),figure.vffig:has(.vf[data-step] .is-each) .nf{break-inside:auto;page-break-inside:auto}
+  .vf[data-step] .vf-st{break-inside:avoid;page-break-inside:avoid}}
+/* 縦に3行の静止図（.vf3。2026-12-04。図5 Trigger・図6 Termination）：1行に1つ、左に波形、右に題と文。行のあいだは細い線 */
+.vf3{display:flex;flex-direction:column}
+.vf3-row{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:.4em 1.3em;align-items:center;padding:.75em 0}
+.vf3-row + .vf3-row{border-top:1px solid var(--line,#e3e7ec)}
+.vf3-row:first-child{padding-top:.2em}.vf3-row:last-child{padding-bottom:.2em}
+.vf3-fig{min-width:0}
+.vf3-tx{min-width:0;border-left:4px solid var(--vf-hi);padding:.1em 0 .1em .9em}
+.vf3-t{margin:0 0 .25em;font-weight:800;font-size:1.05em;color:var(--vf-ink);line-height:1.45}
+.vf3-p{margin:0;font-size:.95em;line-height:1.75}
+figure.vf3fig .nf{padding-right:0}
+@media (max-width:760px){.vf3-row{grid-template-columns:minmax(0,1fr)}.vf3-tx{border-left-width:4px}}
+@media print{.vf3-row{break-inside:avoid;page-break-inside:avoid}figure.vf3fig,figure.vf3fig .nf{break-inside:auto;page-break-inside:auto}}
+/* */
+.stp{display:none}
+[data-stp-live] > .stp,[data-stp-live] .stp{display:block}
+.stp-bar{display:flex;align-items:center;justify-content:center;gap:.5em;margin:.7em 0 .55em}
+.stp-bar > button{font:inherit;font-size:.88em;font-weight:700;flex:none;width:auto;min-width:0;min-height:34px;padding:.3em .95em;line-height:1.4;
+  border:1px solid var(--line,#e3e7ec);border-radius:999px;background:var(--bg,#fff);color:inherit;cursor:pointer;white-space:nowrap}
+.stp-bar > button.stp-nx{background:#00739E;border-color:#00739E;color:#fff}
+.stp-bar > button:disabled{opacity:.36;cursor:default}
+.stp-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.35em;margin:0;padding:0}
+.stp-chips li{margin:0;padding:0}
+.stp-chip{font:inherit;font-size:.86em;font-weight:700;display:inline-flex;align-items:center;gap:.4em;width:auto;min-width:0;min-height:34px;padding:.2em .8em;line-height:1.4;
+  border:1px solid var(--muted,#5c6570);border-radius:8px;background:var(--bg,#fff);color:inherit;cursor:pointer;white-space:nowrap}
+.stp-chip b{font-weight:800;font-variant-numeric:tabular-nums}
+.stp-chip:hover{border-color:#00739E}
+.stp-chip[aria-current="step"]{background:#00739E;border-color:#00739E;color:#fff}
+.stp-bar button:focus-visible{outline:2px solid #00739E;outline-offset:2px}
+.stp-cards{display:grid}
+.stp-cards > *{grid-area:1/1;margin:0;visibility:hidden;opacity:0}
+.stp-cards > .is-on{visibility:visible;opacity:1;transition:opacity .25s ease}
+.stp-card{border:1px solid var(--line,#e3e7ec);border-left:5px solid #00739E;border-radius:10px;padding:.7em 1em .75em;background:#E3F2F9;color:var(--fg,#1f2328)}
+.stp-card .stp-k{display:inline;margin:0 .9em 0 0;font-size:.8em;font-weight:700;letter-spacing:.02em;color:#005F84}
+.stp-card .stp-t{display:inline;margin:0;font-weight:800}
+.stp-card .stp-p{margin:.25em 0 0;line-height:1.7;font-size:.95em}
+.stp-list{display:none}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .stp-bar > button.stp-nx,:root:not([data-theme="light"]) .stp-chip[aria-current="step"]{background:#4BB8E0;border-color:#4BB8E0;color:#0B1A20}
+  :root:not([data-theme="light"]) .stp-chip:hover{border-color:#4BB8E0}
+  :root:not([data-theme="light"]) .stp-bar button:focus-visible{outline-color:#4BB8E0}
+  :root:not([data-theme="light"]) .stp-card{background:#10303C;border-left-color:#4BB8E0}
+  :root:not([data-theme="light"]) .stp-card .stp-k{color:#4BB8E0}}
+:root[data-theme="dark"] .stp-bar > button.stp-nx,:root[data-theme="dark"] .stp-chip[aria-current="step"]{background:#4BB8E0;border-color:#4BB8E0;color:#0B1A20}
+:root[data-theme="dark"] .stp-chip:hover{border-color:#4BB8E0}
+:root[data-theme="dark"] .stp-bar button:focus-visible{outline-color:#4BB8E0}
+:root[data-theme="dark"] .stp-card{background:#10303C;border-left-color:#4BB8E0}
+:root[data-theme="dark"] .stp-card .stp-k{color:#4BB8E0}
+/* スマホ幅：上の行に 前へ／次へ、下の行に番号だけの札。押す所は 44px 以上 */
+@media (max-width:760px){
+  .stp-bar{flex-wrap:wrap;gap:.45em}
+  .stp-bar > button{order:1;flex:1 1 40%;min-height:44px}
+  .stp-chips{order:2;flex:1 1 100%;gap:.3em}
+  .stp-chip{min-width:44px;min-height:44px;justify-content:center;padding:.2em .3em}
+  .stp-chip span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.stp-cards > .is-on{transition:none}}
+/* 印刷・PDF：操作の行とカードは出さず、全段の題と文を番号つきで並べる */
+@media print{.stp,.stp-hint{display:none!important}}
+/* stp:end */
 /* 描く動き（VFD）：縦のカーソル線と、波形の先端の点。描き終えると消える */
 .vfd-cur{stroke:var(--vf-hi,#00739E);stroke-width:1.8;opacity:.75;pointer-events:none}
 .vfd-tip{fill:var(--vf-hi,#00739E);stroke:var(--vf-paper,#fff);stroke-width:2;pointer-events:none}
@@ -3444,6 +3516,8 @@ details.vf-acc[open] .vf-acc-h::before{content:"▾"}
 @media print{.vf .vf-main,.vf .vf-side{display:none!important}.vf .vf-static{display:block!important}
   .vf-st-g{display:block}.vf-st-row{display:table;width:100%;table-layout:fixed;break-inside:avoid;page-break-inside:avoid;margin:0 0 .6em}
   .vf-st{display:table-cell;width:50%;vertical-align:top;padding:0 1%}
+  /* 2026-12-04：行（.vf-st-row）で包んでいない静止図（図22 の4枚）は2列に並べる。1行の表の列になって右の2枚が細く潰れていた */
+  .vf-st-g>.vf-st{display:inline-block;width:47.5%;padding:0 1%;margin:0 0 .6em;break-inside:avoid;page-break-inside:avoid}
   .vf-acc-h::before{content:""}.vf-zoom,.vf-lb{display:none!important}}
 /* 拡大表示（ライトボックス）：段送りの図・波形の基礎・3T'sの図、軸のある波形・グラフ（nf の図＝zmfig。JSが付ける）で共通。図ごと移してから戻すので、操作はそのまま効く */
 figure.vffig,figure.wvfig,figure.mmfig,figure.pcfig,figure.zmfig{position:relative}
@@ -3916,7 +3990,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <h1 id="top">重症くも膜下出血のICU管理</h1>
 <p class="sub">重症度の見立てから、再出血、処置の後、水頭症、遅発性脳虚血の見張りと治療、NPi、全身合併症、予後の話し方まで</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-11-28</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-05</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -4033,6 +4107,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <p class="rd-note">出典：Hunt J Neurosurg 1968。文言は原典を引いた論文の表（Faropoulos Acta Neurochir 2025 など）による。</p>
 <p>評価者のあいだの一致はよくありません（一致の度合いを示す κ 係数〈1で完全一致〉：GCS に基づく分類 0.46、Hunt and Hess 0.41、WFNS 0.27）。同じ患者を2人でつけても、段がずれることがあります<span class="src vault">deAndrade NeurocritCare2026</span>。段だけでなく、その時の GCS の3項目と麻痺の有無もそのまま記録しておけば、あとで変化を比べられます。挿管・鎮静中は言語の点がつけられず、開眼と運動も鎮静で下がるので、どちらのスケールも実際より悪く出ます。WFNS と Hunt and Hess が予測するのは死亡や転帰です<span class="src vault">Carden BJAEd2026</span>。</p>
 <p>来院の直後は、けいれんや水頭症、低酸素で意識が一時的に落ちていることがあります。1,620例の前向き研究では、蘇生の後につけ直した WFNS（rWFNS）のほうが、来院時の WFNS より転帰を強く予測しました（年齢、修正 Fisher、瘤の大きさ、脳内血腫を加えたモデルの AUC 0.87）。来院時の段と、蘇生の後の段を、両方とも記録します<span class="src ext">vanDonkelaar JNeurosurg2017</span>。</p>
+<p>ほかの病気のスコアと並べた使い方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-severity-scores/#rs-s1-5">重症度スコアと予後予測 1-5</a>にあります。</p>
 
 <h3 id="rs-s1-3">1-3. CT の見方：修正 Fisher</h3>
 <p class="rd-lead">修正 Fisher は、入院時の頭部 CT で「くも膜下の血が厚いか薄いか（無いか）」と「脳室に血があるか」の2つだけで決まります。CT では血が白く（高吸収）、髄液が黒っぽく写ります。そこで、鞍上槽・シルビウス裂・大脳半球間裂が白く埋まっているか、側脳室の後角の下側に白い液面があるかを見ます（図2）。</p>
@@ -6616,7 +6691,10 @@ window.addEventListener('beforeprint',function(){[].forEach.call(document.queryS
   window.addEventListener('afterprint',upd);
 });
 [].forEach.call(document.querySelectorAll('.ak-asmf'),function(w){var bs=[].slice.call(w.querySelectorAll('.ak-asm-tabs button'));
-  bs.forEach(function(b){b.addEventListener('click',function(){w.setAttribute('data-mode',b.getAttribute('data-mode'));bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});});});
+  bs.forEach(function(b){b.addEventListener('click',function(){w.setAttribute('data-mode',b.getAttribute('data-mode'));bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});});
+  /* 補充液を入れる場所（後希釈・前希釈） */
+  var ds=[].slice.call(w.querySelectorAll('.ak-dil button'));
+  ds.forEach(function(b){b.addEventListener('click',function(){w.setAttribute('data-dil',b.getAttribute('data-dil'));ds.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});});});
 })();
 </script>
 

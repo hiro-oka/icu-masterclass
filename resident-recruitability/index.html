@@ -2273,6 +2273,8 @@ figure.nejm-fig img{max-width:860px;border:1px solid var(--ts-line)}
 /* 計算の枠（lpv_build.LP_CSS の .lp-calc） */
 .lp-calc{margin:1.1rem 0 1.4rem;padding:.9rem 1rem 1rem;border:1.5px solid var(--ts-teal);border-radius:12px;background:var(--ts-teal-s)}
 .lp-calc-h{margin:0 0 .6rem;font-weight:800;color:var(--ts-teal);font-size:.95rem}
+.lp-calc-how{margin:0 0 .7rem;padding:.5rem .7rem;border-radius:8px;background:var(--ts-paper);font-size:.86rem;line-height:1.7;color:var(--ts-ink)}
+.lp-calc-how b{display:block;margin:0 0 .1rem;font-weight:700}
 .lp-calc-in{display:flex;flex-wrap:wrap;gap:.6rem 1rem}
 .lp-calc-in label{display:flex;flex-direction:column;gap:.2rem;font-size:.82rem;font-weight:700;color:var(--ts-sub)}
 .lp-calc-in input,.lp-calc-in select{width:8.5rem;max-width:100%;padding:.4rem .55rem;border:1.5px solid var(--ts-line);border-radius:8px;background:var(--ts-paper);color:var(--ts-ink);font-size:1rem;font-variant-numeric:tabular-nums}
@@ -2283,6 +2285,22 @@ figure.nejm-fig img{max-width:860px;border:1px solid var(--ts-line)}
 .lp-calc-n{margin:.6rem 0 0;font-size:.8rem;color:var(--ts-sub);line-height:1.6}
 @media screen and (max-width:640px){.lp-calc-out{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-calc-out b{white-space:normal;font-size:.98rem;overflow-wrap:anywhere}.lp-calc-in label{flex:1 1 7.5rem}.lp-calc-in input,.lp-calc-in select{width:100%}}
 @media print{.lp-calc{break-inside:avoid}.lp-calc-in input,.lp-calc-in select{border-color:#999}}
+/* 2026-12-05：持ち帰る3点、症例、問いかけ、原図、仮の枠、練習問題 */
+.lp-take{margin:.8rem 0 1.2rem;padding:.8rem 1rem .8rem 2.4rem;border-left:4px solid var(--ts-teal);background:var(--ts-teal-s);border-radius:0 10px 10px 0}
+.lp-take li{margin:.3rem 0;line-height:1.75;font-weight:700}
+.lp-case{margin:1rem 0 1.2rem;padding:.9rem 1.1rem;border:1.5px solid var(--ts-line);border-radius:12px;background:var(--ts-paper)}
+.lp-case-h{margin:0 0 .6rem;font-weight:800;font-size:1.02rem;color:var(--ts-ink)}
+.lp-case-l{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem;margin:0}
+.lp-case-l dt{font-weight:700;color:var(--ts-sub);font-size:.9rem}
+.lp-case-l dd{margin:0;line-height:1.65}
+@media screen and (max-width:640px){.lp-case-l{grid-template-columns:1fr;gap:.1rem}.lp-case-l dd{margin:0 0 .45rem}}
+.lp-q{margin:1rem 0;padding:.7rem 1rem;border-radius:10px;background:var(--ts-teal-s);color:var(--ts-teal);font-weight:800;font-size:1.08rem;text-align:center}
+.lp-orig img{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;background:#fff;border-radius:6px}
+.lp-ph{margin:.2rem 0;padding:.8rem 1rem;border:2px dashed var(--ts-line);border-radius:12px;background:repeating-linear-gradient(135deg,transparent 0 12px,rgba(127,127,127,.06) 12px 24px)}
+.lp-ph-h{margin:0 0 .4rem;font-weight:800;color:var(--ts-sub);font-size:.9rem}
+.lp-ph ul,.lp-ph ol{margin:0;padding-left:1.3rem}.lp-ph li{margin:.2rem 0;line-height:1.6;font-size:.92rem}
+.rs-q{margin:1.2rem 0 1.5rem}.rs-q-t{margin:0 0 .5rem;line-height:1.85}.rs-q-t b{color:var(--accent-ink,var(--accent))}
+details.rs-q-a{margin:.4rem 0 0}details.rs-q-a .vf-acc-b p{margin:.55rem 0;line-height:1.85}
 
 /* ===== リクルータビリティ評価の部品（2026-11-14）：根拠の札・図のSVG・計算機の点検の文 ===== */
 .rc-ev{display:inline-flex;align-items:center;gap:.35em;margin:0 .15em;padding:.05em .6em .08em .5em;border:1px solid var(--ts-line);border-radius:999px;background:var(--ts-paper);color:var(--ts-ink);font-size:.78rem;font-weight:700;line-height:1.5;white-space:nowrap;vertical-align:.08em}
@@ -2404,6 +2422,8 @@ figure .nj-key .rc-key b{min-width:0}
 .rc-calc-msg{margin:.5rem 0 0;font-size:.84rem;font-weight:700;color:var(--ts-rose);min-height:0}
 .rc-calc-msg:empty{display:none}
 .rc-calc-sm{margin:.5rem 0 0;font-size:.82rem;color:var(--ts-sub)}
+.rc-howto{margin:.8rem 0 .6rem;padding:.6rem .8rem;border-left:3px solid var(--ts-teal);border-radius:6px;background:var(--ts-teal-s);font-size:.88rem;line-height:1.75}
+.rc-howto b{display:block;margin:0 0 .15rem;font-weight:700}
 @media screen and (max-width:640px){.lp-calc-out.rc-o2,.lp-calc-out.rc-o3{grid-template-columns:1fr 1fr}.lp-calc-out .rc-wide{grid-column:1/-1}}
 /* スマホ幅（図の文字を 12px 以上に） */
 @media screen and (max-width:600px){
@@ -4485,6 +4505,7 @@ details.rc-acc[open] .rc-acc-o{display:none}
 <li>下に空いた面積の方が大きければ、平均は100 mL未満です。</li>
 <li>曲線が全部線の下にあれば、比べるまでもなく100 mL未満です。</li>
 </ul>
+<div class="rc-howto"><b>使い方</b>「例1」から「例3」を押すと、その例のdVの曲線が描かれます。続いて線より上に出た面積（ローズ）と線の下に空いた面積（青緑）が色づき、最後に平均（黒の実線）と判定が出ます。「もう一度」で同じ例を描き直します。印刷では3つの例がすべて出ます。</div>
 <figure class="fig ts-fig rc-area" data-mo="none">
 <div class="rc-tabs" role="tablist" aria-label="例を選ぶ">
 <button type="button" role="tab" class="rc-tab" aria-selected="true" data-k="1">例1</button><button type="button" role="tab" class="rc-tab" aria-selected="false" data-k="2">例2</button><button type="button" role="tab" class="rc-tab" aria-selected="false" data-k="3">例3</button><button type="button" class="rc-tab is-again">↻ もう一度</button>

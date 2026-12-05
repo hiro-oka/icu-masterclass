@@ -3721,9 +3721,9 @@ td>ul>li:last-child{margin-bottom:0}
 </style>
 <style id="vf-css">
 /* */
-.vf,.vf-acc,.rdt,.eqm,.dp,.mst{--vf-el:#7E63B5;--vf-vcv:#3F46D6;--vf-pcv:#D2412F;--vf-psv:#08805F;--vf-hi:#00739E;--vf-hi-s:#E3F2F9;--vf-warn:#F2A93B;--vf-warn-t:#A85F00;--vf-ink:#1A1C2E;--vf-sub:#5A6178;--vf-grid:#E3E6F0;--vf-paper:#FFFFFF;--vf-dim:#AEB4C8}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vf,:root:not([data-theme="light"]) .vf-acc,:root:not([data-theme="light"]) .rdt,:root:not([data-theme="light"]) .eqm,:root:not([data-theme="light"]) .dp,:root:not([data-theme="light"]) .mst{--vf-el:#B49BE8;--vf-vcv:#8E9AFF;--vf-pcv:#FF8A73;--vf-psv:#3DD6A3;--vf-hi:#4BB8E0;--vf-hi-s:#10303C;--vf-warn:#F6B95C;--vf-warn-t:#F6B95C;--vf-ink:#E8EAF4;--vf-sub:#A7ACC4;--vf-grid:#2C3044;--vf-paper:#12141C;--vf-dim:#5A607A}}
-:root[data-theme="dark"] .vf,:root[data-theme="dark"] .vf-acc,:root[data-theme="dark"] .rdt,:root[data-theme="dark"] .eqm,:root[data-theme="dark"] .dp,:root[data-theme="dark"] .mst{--vf-el:#B49BE8;--vf-vcv:#8E9AFF;--vf-pcv:#FF8A73;--vf-psv:#3DD6A3;--vf-hi:#4BB8E0;--vf-hi-s:#10303C;--vf-warn:#F6B95C;--vf-warn-t:#F6B95C;--vf-ink:#E8EAF4;--vf-sub:#A7ACC4;--vf-grid:#2C3044;--vf-paper:#12141C;--vf-dim:#5A607A}
+.vf,.vf3,.vf-acc,.rdt,.eqm,.dp,.mst{--vf-el:#7E63B5;--vf-vcv:#3F46D6;--vf-pcv:#D2412F;--vf-psv:#08805F;--vf-hi:#00739E;--vf-hi-s:#E3F2F9;--vf-warn:#F2A93B;--vf-warn-t:#A85F00;--vf-ink:#1A1C2E;--vf-sub:#5A6178;--vf-grid:#E3E6F0;--vf-paper:#FFFFFF;--vf-dim:#AEB4C8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .vf,:root:not([data-theme="light"]) .vf3,:root:not([data-theme="light"]) .vf-acc,:root:not([data-theme="light"]) .rdt,:root:not([data-theme="light"]) .eqm,:root:not([data-theme="light"]) .dp,:root:not([data-theme="light"]) .mst{--vf-el:#B49BE8;--vf-vcv:#8E9AFF;--vf-pcv:#FF8A73;--vf-psv:#3DD6A3;--vf-hi:#4BB8E0;--vf-hi-s:#10303C;--vf-warn:#F6B95C;--vf-warn-t:#F6B95C;--vf-ink:#E8EAF4;--vf-sub:#A7ACC4;--vf-grid:#2C3044;--vf-paper:#12141C;--vf-dim:#5A607A}}
+:root[data-theme="dark"] .vf,:root[data-theme="dark"] .vf3,:root[data-theme="dark"] .vf-acc,:root[data-theme="dark"] .rdt,:root[data-theme="dark"] .eqm,:root[data-theme="dark"] .dp,:root[data-theme="dark"] .mst{--vf-el:#B49BE8;--vf-vcv:#8E9AFF;--vf-pcv:#FF8A73;--vf-psv:#3DD6A3;--vf-hi:#4BB8E0;--vf-hi-s:#10303C;--vf-warn:#F6B95C;--vf-warn-t:#F6B95C;--vf-ink:#E8EAF4;--vf-sub:#A7ACC4;--vf-grid:#2C3044;--vf-paper:#12141C;--vf-dim:#5A607A}
 .vf-svg{display:block;width:100%;height:auto;font-family:inherit}
 .vf-svg .vf-ax{stroke:var(--vf-sub);stroke-width:1.2}
 .vf-svg .vf-grid{stroke:var(--vf-grid);stroke-width:1}
@@ -3837,6 +3837,78 @@ td>ul>li:last-child{margin-bottom:0}
 figure.vffig .nf:has(> .vf[data-scroll]){padding-top:0}
 @media print{figure.vffig:has(.vf[data-scroll]),figure.vffig:has(.vf[data-scroll]) .nf{break-inside:auto;page-break-inside:auto}
   .vf[data-scroll] .vf-scr{display:block!important}.vf[data-scroll] .vf-scr-st{margin:0 0 1em}.vf-scr-fig svg.vf-svg{width:auto!important;height:8cm!important;max-width:60%;margin:0 auto}.vf-scr-card{background:none!important}}
+/* ボタン式（.vf[data-step]。2026-12-04。stepnav）：図は列の幅いっぱい（収まらないときは JS が幅の上限を入れる）で、貼り付けない。
+   図の下に 操作の行（前へ・段の札・次へ）と今の段のカード。印刷・PDF 化・JS なしは .vf-static（完成形1枚＋全段の文、または段ごとの図を2列） */
+.vf[data-step]{display:block}
+.vf[data-step] .vf-side{display:none}
+.vf[data-step] .vf-st-g.is-one{display:block}.vf[data-step] .vf-st-g.is-one .vf-st{max-width:640px;margin:0 auto}
+.vf[data-step] .vf-st-g.is-each{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vf[data-step] .vf-st-g.is-each .vf-st-c{text-align:left;margin:.3em 0 .1em}
+.vf-st-p{margin:0;font-size:.9em;line-height:1.65}
+@media (max-width:760px){.vf[data-step] .vf-st-g.is-each{grid-template-columns:minmax(0,1fr)}}
+.vf-lb .vf[data-step] .vf-main svg,.vf-lb .mm[data-step] .mm-svg.mm-h{height:auto;width:100%}
+@media print{.vf[data-step] .vf-main{display:none!important}.vf[data-step] .vf-static{display:block!important}
+  figure.vffig:has(.vf[data-step] .is-each),figure.vffig:has(.vf[data-step] .is-each) .nf{break-inside:auto;page-break-inside:auto}
+  .vf[data-step] .vf-st{break-inside:avoid;page-break-inside:avoid}}
+/* 縦に3行の静止図（.vf3。2026-12-04。図5 Trigger・図6 Termination）：1行に1つ、左に波形、右に題と文。行のあいだは細い線 */
+.vf3{display:flex;flex-direction:column}
+.vf3-row{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:.4em 1.3em;align-items:center;padding:.75em 0}
+.vf3-row + .vf3-row{border-top:1px solid var(--line,#e3e7ec)}
+.vf3-row:first-child{padding-top:.2em}.vf3-row:last-child{padding-bottom:.2em}
+.vf3-fig{min-width:0}
+.vf3-tx{min-width:0;border-left:4px solid var(--vf-hi);padding:.1em 0 .1em .9em}
+.vf3-t{margin:0 0 .25em;font-weight:800;font-size:1.05em;color:var(--vf-ink);line-height:1.45}
+.vf3-p{margin:0;font-size:.95em;line-height:1.75}
+figure.vf3fig .nf{padding-right:0}
+@media (max-width:760px){.vf3-row{grid-template-columns:minmax(0,1fr)}.vf3-tx{border-left-width:4px}}
+@media print{.vf3-row{break-inside:avoid;page-break-inside:avoid}figure.vf3fig,figure.vf3fig .nf{break-inside:auto;page-break-inside:auto}}
+/* */
+.stp{display:none}
+[data-stp-live] > .stp,[data-stp-live] .stp{display:block}
+.stp-bar{display:flex;align-items:center;justify-content:center;gap:.5em;margin:.7em 0 .55em}
+.stp-bar > button{font:inherit;font-size:.88em;font-weight:700;flex:none;width:auto;min-width:0;min-height:34px;padding:.3em .95em;line-height:1.4;
+  border:1px solid var(--line,#e3e7ec);border-radius:999px;background:var(--bg,#fff);color:inherit;cursor:pointer;white-space:nowrap}
+.stp-bar > button.stp-nx{background:#00739E;border-color:#00739E;color:#fff}
+.stp-bar > button:disabled{opacity:.36;cursor:default}
+.stp-chips{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.35em;margin:0;padding:0}
+.stp-chips li{margin:0;padding:0}
+.stp-chip{font:inherit;font-size:.86em;font-weight:700;display:inline-flex;align-items:center;gap:.4em;width:auto;min-width:0;min-height:34px;padding:.2em .8em;line-height:1.4;
+  border:1px solid var(--muted,#5c6570);border-radius:8px;background:var(--bg,#fff);color:inherit;cursor:pointer;white-space:nowrap}
+.stp-chip b{font-weight:800;font-variant-numeric:tabular-nums}
+.stp-chip:hover{border-color:#00739E}
+.stp-chip[aria-current="step"]{background:#00739E;border-color:#00739E;color:#fff}
+.stp-bar button:focus-visible{outline:2px solid #00739E;outline-offset:2px}
+.stp-cards{display:grid}
+.stp-cards > *{grid-area:1/1;margin:0;visibility:hidden;opacity:0}
+.stp-cards > .is-on{visibility:visible;opacity:1;transition:opacity .25s ease}
+.stp-card{border:1px solid var(--line,#e3e7ec);border-left:5px solid #00739E;border-radius:10px;padding:.7em 1em .75em;background:#E3F2F9;color:var(--fg,#1f2328)}
+.stp-card .stp-k{display:inline;margin:0 .9em 0 0;font-size:.8em;font-weight:700;letter-spacing:.02em;color:#005F84}
+.stp-card .stp-t{display:inline;margin:0;font-weight:800}
+.stp-card .stp-p{margin:.25em 0 0;line-height:1.7;font-size:.95em}
+.stp-list{display:none}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .stp-bar > button.stp-nx,:root:not([data-theme="light"]) .stp-chip[aria-current="step"]{background:#4BB8E0;border-color:#4BB8E0;color:#0B1A20}
+  :root:not([data-theme="light"]) .stp-chip:hover{border-color:#4BB8E0}
+  :root:not([data-theme="light"]) .stp-bar button:focus-visible{outline-color:#4BB8E0}
+  :root:not([data-theme="light"]) .stp-card{background:#10303C;border-left-color:#4BB8E0}
+  :root:not([data-theme="light"]) .stp-card .stp-k{color:#4BB8E0}}
+:root[data-theme="dark"] .stp-bar > button.stp-nx,:root[data-theme="dark"] .stp-chip[aria-current="step"]{background:#4BB8E0;border-color:#4BB8E0;color:#0B1A20}
+:root[data-theme="dark"] .stp-chip:hover{border-color:#4BB8E0}
+:root[data-theme="dark"] .stp-bar button:focus-visible{outline-color:#4BB8E0}
+:root[data-theme="dark"] .stp-card{background:#10303C;border-left-color:#4BB8E0}
+:root[data-theme="dark"] .stp-card .stp-k{color:#4BB8E0}
+/* スマホ幅：上の行に 前へ／次へ、下の行に番号だけの札。押す所は 44px 以上 */
+@media (max-width:760px){
+  .stp-bar{flex-wrap:wrap;gap:.45em}
+  .stp-bar > button{order:1;flex:1 1 40%;min-height:44px}
+  .stp-chips{order:2;flex:1 1 100%;gap:.3em}
+  .stp-chip{min-width:44px;min-height:44px;justify-content:center;padding:.2em .3em}
+  .stp-chip span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.stp-cards > .is-on{transition:none}}
+/* 印刷・PDF：操作の行とカードは出さず、全段の題と文を番号つきで並べる */
+@media print{.stp,.stp-hint{display:none!important}}
+/* stp:end */
 /* 描く動き（VFD）：縦のカーソル線と、波形の先端の点。描き終えると消える */
 .vfd-cur{stroke:var(--vf-hi,#00739E);stroke-width:1.8;opacity:.75;pointer-events:none}
 .vfd-tip{fill:var(--vf-hi,#00739E);stroke:var(--vf-paper,#fff);stroke-width:2;pointer-events:none}
@@ -3882,6 +3954,8 @@ details.vf-acc[open] .vf-acc-h::before{content:"▾"}
 @media print{.vf .vf-main,.vf .vf-side{display:none!important}.vf .vf-static{display:block!important}
   .vf-st-g{display:block}.vf-st-row{display:table;width:100%;table-layout:fixed;break-inside:avoid;page-break-inside:avoid;margin:0 0 .6em}
   .vf-st{display:table-cell;width:50%;vertical-align:top;padding:0 1%}
+  /* 2026-12-04：行（.vf-st-row）で包んでいない静止図（図22 の4枚）は2列に並べる。1行の表の列になって右の2枚が細く潰れていた */
+  .vf-st-g>.vf-st{display:inline-block;width:47.5%;padding:0 1%;margin:0 0 .6em;break-inside:avoid;page-break-inside:avoid}
   .vf-acc-h::before{content:""}.vf-zoom,.vf-lb{display:none!important}}
 /* 拡大表示（ライトボックス）：段送りの図・波形の基礎・3T'sの図、軸のある波形・グラフ（nf の図＝zmfig。JSが付ける）で共通。図ごと移してから戻すので、操作はそのまま効く */
 figure.vffig,figure.wvfig,figure.mmfig,figure.pcfig,figure.zmfig{position:relative}
@@ -4310,7 +4384,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <h1 id="top">感染症の教科書 ② カテーテル関連血流感染（CRBSI）</h1>
 <p class="sub">CRBSI と CLABSI の定義、入り口（外側と内腔）、危険因子、血液培養の採り方と DTP、抜くか残すか、菌ごとの治療、予防</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-01</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-05</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -4460,11 +4534,11 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <p>この結果を受けて、SHEA2022-CLABSI は「ICU で入れる CVC は鎖骨下を優先する」（エビデンスの質：高）と書き換えました。以前の「大腿を避ける」から、肯定の形の推奨に変わっています<span class="src vault">SHEA2022-CLABSI</span>。SRLF2020 も鎖骨下を勧め（GRADE 1+）、内頸と大腿の間には感染の差がほとんど無いとしています<span class="src vault">SRLF2020</span>。</p>
 <p class="rd-note">SRLF2020 の格付け：GRADE 1+＝強く勧める、2+＝弱く勧める（おそらく行う）、2−＝弱く勧めない（おそらく行わない）。専門家の意見は、根拠が足りないときの合意。</p>
 <p>最近の観察研究では、部位の差が見えにくくなっています。フランスの193の ICU の55,663本では、CRBSI は1000カテーテル日あたり内頸0.7件、大腿0.7件、鎖骨下0.6件でした（P＝0.248）<span class="src ext">REA-REZO ICM2024</span>。定着は鎖骨下で少ないままでした。カテ先を培養に出した CVC だけを数えた研究で、126,997本のうち71,314本は除かれています<span class="src ext">REA-REZO ICM2024</span>。CRBSI が1件を下回る ICU では、部位による差は小さいと読めます。</p>
-<p>ただし部位は感染だけで選びません。鎖骨下は、凝固障害、酸素化の悪い患者（気胸の危険）、透析が要る患者や進んだ腎臓病の患者（静脈が狭くなる）では避けます<span class="src vault">SRLF2020</span><span class="src vault">CDC2011</span>。透析用カテーテルでは、大腿と内頸で CRBSI に差がありませんでした<span class="src vault">AKIKI-access</span>。部位ごとの手技と機械的合併症は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-lines/">ライン・カテーテルの講義</a>にあります。</p>
+<p>ただし部位は感染だけで選びません。鎖骨下は、凝固障害、酸素化の悪い患者（気胸の危険）、透析が要る患者や進んだ腎臓病の患者（静脈が狭くなる）では避けます<span class="src vault">SRLF2020</span><span class="src vault">CDC2011</span>。透析用カテーテルでは、大腿と内頸で CRBSI に差がありませんでした<span class="src vault">AKIKI-access</span>。部位ごとの手技と機械的合併症は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-lines/#rs-s2-9">ライン・カテーテル 2-9</a>にあります。</p>
 
 <h3 id="risk-other">3-2. 動脈ライン、PICC、留置期間</h3>
 <ul>
-<li><b>動脈ライン</b>：大腿は橈骨の約2倍の危険と書かれています<span class="src vault">ICM2020-BSI</span>。一方、3つの RCT のデータを交絡で調整した解析では、CRBSI の危険は大腿と橈骨で同程度で、大腿は定着とグラム陰性桿菌が多いだけでした。手関節に近すぎる橈骨のラインは感染が多い可能性があります<span class="src vault">CritCare2026-AC</span>。</li>
+<li><b>動脈ライン</b>：大腿は橈骨の約2倍の危険と書かれています<span class="src vault">ICM2020-BSI</span>。一方、3つの RCT のデータを交絡で調整した解析では、CRBSI の危険は大腿と橈骨で同程度で、大腿は定着とグラム陰性桿菌が多いだけでした。手関節に近すぎる橈骨のラインは感染が多い可能性があります<span class="src vault">CritCare2026-AC</span>。動脈ラインの合併症と抜くときは <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-lines/#rs-s4-6">ライン・カテーテル 4-6</a>にあります。</li>
 <li><b>PICC</b>（peripherally inserted central catheter：腕の静脈から入れる中心静脈カテーテル）：CLABSI を減らす目的で PICC に替えることは勧められていません。入院患者の PICC の感染の危険はほかの CVC に近く、PICC の CLABSI の多くは ICU の外で起きます<span class="src vault">SHEA2022-CLABSI</span>。</li>
 <li><b>留置期間</b>：動脈ラインの1日あたりの危険は、古い研究では7日を過ぎて上がり、新しい研究では15日を超えるまで上がりませんでした<span class="src vault">CritCare2026-AC</span>。消毒薬の差が出たのも72時間以上入っていたカテーテルだけでした<span class="src vault">Yasuda2017</span>。期間が延びるほど、予防の手の差が表に出ます。</li>
 <li><b>そもそも入れること</b>：急性腎障害で透析を早く始めた群は、待った群より CRBSI が多くなりました（10% 対5%）<span class="src vault">AKIKI-access</span>。透析を始める時期の考え方は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-aki-rrt/">AKI と腎代替療法の講義</a>にあります。</li>

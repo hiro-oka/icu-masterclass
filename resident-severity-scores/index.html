@@ -3758,6 +3758,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <p class="rd-lead">SOFA-2は日本の外部検証で識別能がほとんど変わらなかったので、識別能の向上を理由に切り替えません（表11）。</p>
 <p>2025年のSOFA-2は9か国1,319 ICU、2014〜2023年の334万例で作られました（開発と内部検証4コホート2,098,356例、外部検証6コホート1,241,114例、JIPADが外部検証の約20%）。AUROCは0.79対0.77でしたが、日本の多施設データベースOneICU（67,116例）での外部検証ではΔAUROC 0.006、連続NRI（net reclassification improvement：再分類の改善度）0.024（有意でない）でした<span class="src vault">JAMA2025</span><span class="src vault">OneICU外部検証 CritCare2026</span>。</p>
 <p>改訂は2023年に提案され<span class="src vault">SOFA更新提案 CritCare2023</span>、65か国60人の専門家の合意声明で臓器の呼び名を脳、腎、止血、肝などに改めました<span class="src vault">SOFA-2合意 JAMANetwOpen2025</span>。SOFA-2は「内容妥当性を予測妥当性より優先する」というルールで、modified Delphiの専門家合意（段階1〜5）の後にデータで開発・検証（段階6〜8）し、データと専門家の意見が衝突したら委員会で討議して決めました。ICU死亡は270,108件（8.1%、コホート間で4.5〜20.5%）です。6臓器の枠は変えず、主な改訂は、せん妄の反映、呼吸補助の定義の拡大、昇圧薬の採点の更新、体外生命維持とRRTを最も重い区分に入れたこと、血小板数の閾値の見直し、慢性の臓器障害をベースラインとして組み込んだことの6点です（表10）。SOFA-1で循環2点に該当する患者は0.9%しかおらず目盛りが使われていませんでしたが、SOFA-2では8.9%になりました。消化管と免疫は、データ不足と内容妥当性の欠如で見送られています<span class="src vault">JAMA2025</span><span class="src vault">JXIV2025</span>。</p>
+<div class="rbscore-howto" id="rbscore-t10how" hidden><p><b>使い方</b>　臓器のボタンを押すと、表10のその臓器の行がSOFA-1とSOFA-2を上下に並べたカードで出ます。最初は呼吸が出ています。</p><p>各臓器の0〜4点の区切りは、下の表10-2で見ます。印刷では表10が表のまま全部出ます。</p></div>
 <div class="rbscore-tabs" id="rbscore-tabs" role="tablist" aria-label="臓器を選ぶ" hidden></div>
 <div class="rbscore-panel" id="rbscore-panel" role="tabpanel" hidden></div>
 <div class="tablewrap" id="rbscore-t7">
@@ -4445,7 +4446,7 @@ figure.fig.cx-fig svg{filter:none !important}
   .rbscore-viz{padding:.75rem .8rem}
 }
 @media print{
-  .rbscore-tcap,.rbscore-step,.rbscore-tabs,.rbscore-panel{display:none!important}
+  .rbscore-tcap,.rbscore-step,.rbscore-tabs,.rbscore-panel,#rbscore-t10how{display:none!important}
   #rbscore-t7{display:block!important}
   tr.rbscore-off{visibility:visible!important;opacity:1!important}
   .rbscore-range input{display:none}
@@ -4549,6 +4550,7 @@ figure.fig.cx-fig svg{filter:none !important}
       var cap=t7.querySelector('caption');
       if(cap){ var ch=document.createElement('p'); ch.className='rbscore-tcap'; ch.textContent=cap.textContent+'（臓器を選ぶ）'; tl.parentNode.insertBefore(ch,tl); }
       tl.hidden=false; tp.hidden=false;
+      var t10h=$('rbscore-t10how'); if(t10h) t10h.hidden=false;
       document.documentElement.classList.add('rbscore-js-tabs');
       pick(1);
     }

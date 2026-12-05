@@ -3420,19 +3420,20 @@ figure.fig.cx-fig svg{filter:none !important}
 <p>SAPS 3はICUをランダム効果とする階層モデルで係数を推定し、地域別の実測／予測が北欧0.96から中南米1.30までばらつくことを示して、7地域のカスタマイズ式を公開しました。「患者を評価すること」と「ICUを評価すること」を切り離すという宣言は、スコアを個人の治療制限に使わない原則の出発点で、欠測を正常とみなす扱いが欠測を増やす危険も著者自身が予告しています<span class="src vault">SAPS3 ICM2005</span>。集中治療のコスト増と多臓器不全の転帰不良を背景に、1970〜80年代に重症度を簡潔に表す指標が求められ、1980年代初頭のAPACHEは、前病態（年齢と併存症）、診断、早期の生理学的異常を数値にした点で画期で、続いて米国でMPM、欧州でSAPSが生まれ、SAPS 3（2005年）・APACHE IV（2006年）・MPM0-III（2007年）の第3世代が出ました。更新が必要になった理由は、技術の進歩、新しい治療とプロトコル、症例構成の変化（高齢化、併存症と免疫不全の増加）です<span class="src vault">ICM2022</span>。</p>
 </details>
 <p>主なモデルの作りを表2に並べました。点数の大きさや年代が違っても、どれも開発した集団の過去の死亡割合を当てはめる道具です。</p>
-<div class="tablewrap">
+<div class="rbscore-tabs rbscore-fam" id="rbscore-t2tabs" role="tablist" aria-label="表2のモデルの家系を選ぶ" hidden></div>
+<div class="tablewrap" id="rbscore-t2">
 <table class="wide">
 <caption>表2｜主な予後予測モデルの作り</caption>
 <thead><tr><th>モデル（発表）</th><th>開発のデータ</th><th>いつの値か</th><th>中身</th><th>開発時の識別能</th></tr></thead>
 <tbody>
-<tr><td>APACHE II（1985）</td><td>13病院の5,815入室</td><td>—</td><td>生理学的12変数、年齢、既往の健康状態。0〜71点で院内死亡を推定</td><td>—（抄録に無い） <span class="src vault">APACHEII CCM1985</span></td></tr>
-<tr><td>APACHE III（1991）</td><td>米40病院の17,440入室</td><td>入室後24時間（初日）</td><td>0〜299点</td><td class="num">ROC 0.90 <span class="src vault">APACHEIII Chest1991</span></td></tr>
-<tr><td>APACHE IV（2006）</td><td>米45病院104 ICUの110,558例（2002〜03年）</td><td>ICU初日</td><td>発表から年数がたつほど全体の死亡を過大評価した</td><td class="num">AUROC 0.88 <span class="src vault">APACHEIV CCM2006</span></td></tr>
-<tr><td>SAPS II（1993）</td><td>12か国137 ICUの13,152例</td><td>—</td><td>17変数（生理学的12、年齢、入室の種類、AIDS、転移のあるがん、血液悪性腫瘍）</td><td class="num">AUROC 0.88（検証 0.86） <span class="src vault">SAPSII JAMA1993</span></td></tr>
-<tr><td>SAPS 3（2005）</td><td>世界303 ICUの16,784例</td><td>入室前後1時間</td><td>20変数。地域ごとの式がある</td><td class="num">aROC 0.848 <span class="src vault">SAPS3 ICM2005</span></td></tr>
-<tr><td>MPM0-III（2007）</td><td>米98病院135 ICUの124,855例（2001〜04年）</td><td>入室時</td><td>蘇生を望む意思（full code）と、危険因子が1つも無いことを表す項目を足した</td><td class="num">AUROC 0.823 <span class="src vault">MPM0-III CCM2007</span></td></tr>
-<tr><td>GOSSIS-1（2022）</td><td>豪NZのANZICS-APD 249,229例と米国のeICU-CRD 131,051例</td><td>入室後24時間</td><td>無料で公開されたモデル。開発時のSMR 0.986、Brier 0.050</td><td class="num">AUROC 0.918 <span class="src vault">GOSSIS-1 CCM2022</span></td></tr>
-<tr><td>JROD（2021）</td><td>JIPAD 2018年度の44 ICU、33,557例</td><td>APACHE III-jの入力をそのまま使う</td><td>APACHE III-jの線形予測子を入力に日本で再較正</td><td class="num">AUROC 0.917（Model 3） <span class="src vault">JIntensiveCare2021</span></td></tr>
+<tr data-fam="APACHE 系"><td>APACHE II（1985）</td><td>13病院の5,815入室</td><td>—</td><td>生理学的12変数、年齢、既往の健康状態。0〜71点で院内死亡を推定</td><td>—（抄録に無い） <span class="src vault">APACHEII CCM1985</span></td></tr>
+<tr data-fam="APACHE 系"><td>APACHE III（1991）</td><td>米40病院の17,440入室</td><td>入室後24時間（初日）</td><td>0〜299点</td><td class="num">ROC 0.90 <span class="src vault">APACHEIII Chest1991</span></td></tr>
+<tr data-fam="APACHE 系"><td>APACHE IV（2006）</td><td>米45病院104 ICUの110,558例（2002〜03年）</td><td>ICU初日</td><td>発表から年数がたつほど全体の死亡を過大評価した</td><td class="num">AUROC 0.88 <span class="src vault">APACHEIV CCM2006</span></td></tr>
+<tr data-fam="SAPS 系"><td>SAPS II（1993）</td><td>12か国137 ICUの13,152例</td><td>—</td><td>17変数（生理学的12、年齢、入室の種類、AIDS、転移のあるがん、血液悪性腫瘍）</td><td class="num">AUROC 0.88（検証 0.86） <span class="src vault">SAPSII JAMA1993</span></td></tr>
+<tr data-fam="SAPS 系"><td>SAPS 3（2005）</td><td>世界303 ICUの16,784例</td><td>入室前後1時間</td><td>20変数。地域ごとの式がある</td><td class="num">aROC 0.848 <span class="src vault">SAPS3 ICM2005</span></td></tr>
+<tr data-fam="MPM"><td>MPM0-III（2007）</td><td>米98病院135 ICUの124,855例（2001〜04年）</td><td>入室時</td><td>蘇生を望む意思（full code）と、危険因子が1つも無いことを表す項目を足した</td><td class="num">AUROC 0.823 <span class="src vault">MPM0-III CCM2007</span></td></tr>
+<tr data-fam="GOSSIS"><td>GOSSIS-1（2022）</td><td>豪NZのANZICS-APD 249,229例と米国のeICU-CRD 131,051例</td><td>入室後24時間</td><td>無料で公開されたモデル。開発時のSMR 0.986、Brier 0.050</td><td class="num">AUROC 0.918 <span class="src vault">GOSSIS-1 CCM2022</span></td></tr>
+<tr data-fam="国の再較正モデル"><td>JROD（2021）</td><td>JIPAD 2018年度の44 ICU、33,557例</td><td>APACHE III-jの入力をそのまま使う</td><td>APACHE III-jの線形予測子を入力に日本で再較正</td><td class="num">AUROC 0.917（Model 3） <span class="src vault">JIntensiveCare2021</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -3473,22 +3474,19 @@ figure.fig.cx-fig svg{filter:none !important}
 <h3 id="rs-s1-5">1-5. 病気ごとのスコア</h3>
 <p class="rd-lead">ICU全体のスコアとは別に、病気ごとに重症度を測るスコアがあり、使い方はそれぞれの資料が正本です（表4）。</p>
 <p>ここでは場所だけを示します。病気ごとのスコアは対象も目的も違うので、APACHEやSOFAと同じ物差しで比べません。</p>
-<div class="tablewrap">
-<table class="wide">
-<caption>表4｜病気ごとのスコアと正本の資料</caption>
-<thead><tr><th>場面</th><th>主なスコア</th><th>正本</th></tr></thead>
-<tbody>
-<tr><td>市中肺炎の重症度</td><td>A-DROP、CURB-65</td><td><a href="https://hiro-oka.github.io/icu-masterclass/resident-scap/#rs-s2-1">重症市中肺炎 1-2</a></td></tr>
-<tr><td>肺塞栓の重症度</td><td>sPESI</td><td><a href="https://hiro-oka.github.io/icu-masterclass/resident-pe/#rs-s2-2">急性肺塞栓症 3-1</a></td></tr>
-<tr><td>消化管出血</td><td>Glasgow-Blatchford</td><td><a href="https://hiro-oka.github.io/icu-masterclass/resident-gi-bleeding/#rs-s1-2">消化管出血 1-2</a></td></tr>
-<tr><td>肝不全</td><td>CLIF-C、MELD</td><td><a href="https://hiro-oka.github.io/icu-masterclass/resident-liver-failure/#rs-s6-3">肝不全 6-3</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-liver-failure/#rs-s6-4">6-4</a></td></tr>
-<tr><td>くも膜下出血</td><td>WFNS、Hunt and Hess</td><td><a href="https://hiro-oka.github.io/icu-masterclass/resident-sah/#rs-s1-2">くも膜下出血 1-2</a></td></tr>
-<tr><td>院内の急変の拾い上げ</td><td>NEWS2</td><td><a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/#rs-s2-1">敗血症の診断・抗菌薬・感染源管理 2-1</a></td></tr>
-<tr><td>フレイル</td><td>CFS</td><td><a href="https://hiro-oka.github.io/icu-masterclass/resident-frailty/#rs-s2-2">フレイルと高齢重症患者 2-2</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-frailty/#rs-s2-3">2-3</a></td></tr>
-<tr><td>心停止後の神経予後</td><td>1つのスコアでなく複数の検査を組み合わせる</td><td><a href="https://hiro-oka.github.io/icu-masterclass/resident-post-arrest/#s7">心停止後ケア §7</a></td></tr>
-<tr><td>痛みとせん妄</td><td>痛みはNRS、BPS、CPOT。せん妄はCAM-ICU、ICDSC</td><td><a href="https://hiro-oka.github.io/icu-masterclass/resident-padis/#rs-s2-2">PADIS 2-2</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-padis/#rs-s2-4">2-4</a></td></tr>
-</tbody>
-</table>
+<div class="rbscore-xl">
+<table class="rbscore-xl-capt"><caption>表4｜病気ごとのスコアと正本の資料</caption></table>
+<div class="rbscore-xl-g" role="list" aria-label="表4の行き先の資料">
+<div class="xl-card is-small is-one" role="listitem"><span class="xl-b"><span class="xl-k">市中肺炎の重症度</span><span class="xl-t">A-DROP、CURB-65</span><span class="xl-s">正本：<a href="https://hiro-oka.github.io/icu-masterclass/resident-scap/#rs-s2-1">重症市中肺炎 1-2</a></span></span></div>
+<div class="xl-card is-small is-one" role="listitem"><span class="xl-b"><span class="xl-k">肺塞栓の重症度</span><span class="xl-t">sPESI</span><span class="xl-s">正本：<a href="https://hiro-oka.github.io/icu-masterclass/resident-pe/#rs-s2-2">急性肺塞栓症 3-1</a></span></span></div>
+<div class="xl-card is-small is-one" role="listitem"><span class="xl-b"><span class="xl-k">消化管出血</span><span class="xl-t">Glasgow-Blatchford</span><span class="xl-s">正本：<a href="https://hiro-oka.github.io/icu-masterclass/resident-gi-bleeding/#rs-s1-2">消化管出血 1-2</a></span></span></div>
+<div class="xl-card is-small" role="listitem"><span class="xl-b"><span class="xl-k">肝不全</span><span class="xl-t">CLIF-C、MELD</span><span class="xl-s">正本：<a href="https://hiro-oka.github.io/icu-masterclass/resident-liver-failure/#rs-s6-3">肝不全 6-3</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-liver-failure/#rs-s6-4">6-4</a></span></span></div>
+<div class="xl-card is-small is-one" role="listitem"><span class="xl-b"><span class="xl-k">くも膜下出血</span><span class="xl-t">WFNS、Hunt and Hess</span><span class="xl-s">正本：<a href="https://hiro-oka.github.io/icu-masterclass/resident-sah/#rs-s1-2">くも膜下出血 1-2</a></span></span></div>
+<div class="xl-card is-small is-one" role="listitem"><span class="xl-b"><span class="xl-k">院内の急変の拾い上げ</span><span class="xl-t">NEWS2</span><span class="xl-s">正本：<a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/#rs-s2-1">敗血症の診断・抗菌薬・感染源管理 2-1</a></span></span></div>
+<div class="xl-card is-small" role="listitem"><span class="xl-b"><span class="xl-k">フレイル</span><span class="xl-t">CFS</span><span class="xl-s">正本：<a href="https://hiro-oka.github.io/icu-masterclass/resident-frailty/#rs-s2-2">フレイルと高齢重症患者 2-2</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-frailty/#rs-s2-3">2-3</a></span></span></div>
+<div class="xl-card is-small is-one" role="listitem"><span class="xl-b"><span class="xl-k">心停止後の神経予後</span><span class="xl-t">1つのスコアでなく複数の検査を組み合わせる</span><span class="xl-s">正本：<a href="https://hiro-oka.github.io/icu-masterclass/resident-post-arrest/#s7">心停止後ケア §7</a></span></span></div>
+<div class="xl-card is-small" role="listitem"><span class="xl-b"><span class="xl-k">痛みとせん妄</span><span class="xl-t">痛みはNRS、BPS、CPOT。せん妄はCAM-ICU、ICDSC</span><span class="xl-s">正本：<a href="https://hiro-oka.github.io/icu-masterclass/resident-padis/#rs-s2-2">PADIS 2-2</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-padis/#rs-s2-4">2-4</a></span></span></div>
+</div>
 </div>
 <p class="rd-note">スコアの点数の区切りや死亡率は、それぞれの正本で確かめます。略語：A-DROP＝日本呼吸器学会の市中肺炎の重症度分類、CURB-65＝confusion, urea, respiratory rate, blood pressure, age 65、sPESI＝simplified Pulmonary Embolism Severity Index、CLIF-C＝Chronic Liver Failure Consortium、MELD＝Model for End-stage Liver Disease、WFNS＝World Federation of Neurosurgical Societies、NEWS2＝National Early Warning Score 2、CFS＝Clinical Frailty Scale、NRS＝numerical rating scale、BPS＝Behavioral Pain Scale、CPOT＝Critical-care Pain Observation Tool、CAM-ICU＝Confusion Assessment Method for the ICU、ICDSC＝Intensive Care Delirium Screening Checklist</p>
 </section>
@@ -3586,14 +3584,14 @@ figure.fig.cx-fig svg{filter:none !important}
 <caption>表5｜較正の4段階</caption>
 <thead><tr><th>段階</th><th>何を見るか</th><th>目標</th><th>ずれの読み方</th></tr></thead>
 <tbody>
-<tr><td>平均（calibration-in-the-large）</td><td>予測の平均と実際の発生率</td><td>一致する</td><td>SMR（実測÷予測）はこの段階の比の形</td></tr>
-<tr><td>弱い較正（weak）</td><td>較正の切片と傾き</td><td>切片0、傾き1</td><td>切片が負なら過大評価。傾きが1未満なら予測が極端すぎる（開発データに合わせすぎ）</td></tr>
-<tr><td>中くらいの較正（moderate）</td><td>なめらかな較正曲線</td><td>対角線に沿う</td><td>曲線を安定して描くには、死亡と生存がそれぞれ約200あるのが目安</td></tr>
-<tr><td>強い較正（strong）</td><td>変数のあらゆる組み合わせで一致</td><td>—</td><td>理想で、現実には達成できない</td></tr>
+<tr><td>平均（<button type="button" class="rbscore-tip" aria-describedby="rbscore-def1">calibration-in-the-large</button>）<span class="rbscore-def" role="tooltip" id="rbscore-def1" lang="en">the average predicted risk is compared with the overall event rate</span></td><td>予測の平均と実際の発生率</td><td>一致する</td><td>SMR（実測÷予測）はこの段階の比の形</td></tr>
+<tr><td>弱い較正（<button type="button" class="rbscore-tip" aria-describedby="rbscore-def2">weak</button>）<span class="rbscore-def" role="tooltip" id="rbscore-def2" lang="en">on average, the model does not over- or underestimate risk and does not give overly extreme (too close to 0 and 1) or modest (too close to disease prevalence or incidence) risk estimates</span></td><td>較正の切片と傾き</td><td>切片0、傾き1</td><td>切片が負なら過大評価。傾きが1未満なら予測が極端すぎる（開発データに合わせすぎ）</td></tr>
+<tr><td>中くらいの較正（<button type="button" class="rbscore-tip" aria-describedby="rbscore-def3">moderate</button>）<span class="rbscore-def" role="tooltip" id="rbscore-def3" lang="en">estimated risks correspond to observed proportions, e.g., among patients with an estimated risk of 10%, 10 in 100 have or develop the event</span></td><td>なめらかな較正曲線</td><td>対角線に沿う</td><td>曲線を安定して描くには、死亡と生存がそれぞれ約200あるのが目安</td></tr>
+<tr><td>強い較正（<button type="button" class="rbscore-tip" aria-describedby="rbscore-def4">strong</button>）<span class="rbscore-def" role="tooltip" id="rbscore-def4" lang="en">the predicted risk corresponds to the observed proportion for every possible combination of predictor values; this implies that calibration is perfect and is a utopic goal</span></td><td>変数のあらゆる組み合わせで一致</td><td>—</td><td>理想で、現実には達成できない</td></tr>
 </tbody>
 </table>
 </div>
-<p class="rd-note">出典<span class="src vault">VanCalster BMCMed2019</span>。略語：SMR＝standardized mortality ratio（標準化死亡比）</p>
+<p class="rd-note">出典<span class="src vault">VanCalster BMCMed2019</span>。段階の英語の名前を押すと、原著の定義（英語）が出ます。略語：SMR＝standardized mortality ratio（標準化死亡比）</p>
 <p>Hosmer–Lemeshow検定は勧められていません。群の作り方で結果が変わり、P値はどこがずれたかを教えず、検出力も低いからです。外部検証では較正曲線と切片と傾きを見て、直すときは切片から始めます<span class="src vault">VanCalster BMCMed2019</span>。表7と6-1のHosmer–Lemeshow検定の値は、原著の報告をそのまま載せています。</p>
 <p>ずれは時間とともに積み重なります。豪NZの脳卒中の入室（2010〜2025年）では、ANZRODの予測が2018年を境に過小評価から過大評価へ逆転しました。この間に血管内治療が普及して転帰が変わったためです。ベンチマークに使う予測モデルは定期的に再較正し、再較正で性能が戻らなくなったら作り直すのが現実的とされています。再較正すると毎年の全体平均が1に戻るので、自施設の改善の推移を見たいときは、同じ固定のモデルで並べたほうが変化が見えます<span class="src vault">CurrOpinCritCare2026</span>。</p>
 
@@ -4397,6 +4395,28 @@ figure.fig.cx-fig svg{filter:none !important}
 .rbscore-tcap{margin:.2rem 0 .5rem;font-weight:700;font-size:.95rem;line-height:1.5}
 .rbscore-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 .6rem}
 .rbscore-tabs button[aria-selected="true"]{background:var(--ts-teal);color:var(--ts-paper)}
+/* table 2 family tabs, table 5 tooltips, table 4 link cards (2026-12-05) */
+#rbscore-t2{scroll-margin-top:4rem}
+@media screen{ .rbscore-fam-js #rbscore-t2 tbody tr.rbscore-fam-off{display:none} }
+.rbscore-tip{font:inherit;color:inherit;text-align:inherit;background:none;border:0;padding:0;margin:0;cursor:help;text-decoration:underline dotted var(--ts-teal);text-decoration-thickness:1.5px;text-underline-offset:3px}
+.rbscore-tip:focus-visible{outline:3px solid var(--ts-orange);outline-offset:2px;border-radius:3px}
+.rbscore-def{display:block;margin:.25rem 0 0;font-size:.8rem;line-height:1.55;color:var(--ts-sub);font-weight:400}
+@media screen{ .rbscore-tip-js .rbscore-def{display:none} }
+.rbscore-pop{position:fixed;z-index:60;max-width:min(22rem,calc(100vw - 1.5rem));padding:.55rem .75rem;border:1px solid var(--ts-teal);border-radius:8px;background:var(--ts-paper);color:var(--ts-ink);font-size:.85rem;line-height:1.6;box-shadow:0 4px 18px rgba(0,0,0,.18);pointer-events:none}
+.rbscore-pop[hidden]{display:none}
+.rbscore-xl{margin:.9rem 0 .6rem}
+.rbscore-xl-capt{width:100%;margin:0;border:0!important;min-width:0!important;box-shadow:none!important;background:none!important}
+.rbscore-xl-g .xl-s a{white-space:nowrap}
+.rbscore-xl .rs-tw{border:0!important;box-shadow:none!important;margin:0!important;border-radius:0!important;background:none!important;padding:0!important;overflow:visible!important}
+.rbscore-xl-capt caption{padding:0 0 .55rem;text-align:left}
+.rbscore-xl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:.6rem}
+.rbscore-xl-g .xl-card{margin:0;position:relative;align-items:flex-start}
+.rbscore-xl-g .xl-card .xl-t{font-size:.98rem}
+.rbscore-xl-g .xl-card .xl-s{font-size:.86rem}
+.rbscore-xl-g .xl-card.is-one a::after{content:"";position:absolute;inset:0;border-radius:14px}
+.rbscore-xl-g .xl-card.is-one:hover{box-shadow:0 2px 14px rgba(0,132,181,.22)}
+.rbscore-xl-g .xl-card a:focus-visible{outline:3px solid var(--ts-orange);outline-offset:2px}
+@media print{ .rbscore-xl-g{display:block;font-size:0} .rbscore-xl-g .xl-card{display:inline-flex;box-sizing:border-box;width:calc((100% - 1.2rem) / 3 - 2px);margin:0 .6rem .6rem 0;vertical-align:top;font-size:.9rem;break-inside:avoid} .rbscore-xl-g .xl-card:nth-child(3n){margin-right:0} .rbscore-xl-g .xl-s a{white-space:normal} .rbscore-pop{display:none!important} }
 .rbscore-panel{margin:0 0 .4rem;border:1px solid var(--ts-line);border-radius:10px;padding:.8rem 1rem;background:var(--ts-paper);color:var(--ts-ink)}
 .rbscore-panel p{margin:.3rem 0;font-size:.92rem;line-height:1.7}
 .rbscore-panel p span.rbscore-k{display:inline-block;min-width:4.6em;margin-right:.5rem;padding:0 .45rem;border-radius:4px;font-size:.78rem;font-weight:700;background:var(--ts-line);color:var(--ts-ink)}
@@ -4530,6 +4550,60 @@ figure.fig.cx-fig svg{filter:none !important}
       document.documentElement.classList.add('rbscore-js-tabs');
       pick(1);
     }
+  }
+
+  /* table 2 tabs by model family (2026-12-05) */
+  var t2=$('rbscore-t2'), t2l=$('rbscore-t2tabs');
+  if(t2&&t2l){
+    var fr=[].slice.call(t2.querySelectorAll('tbody tr[data-fam]')), fams=['すべて'];
+    fr.forEach(function(r){ var f=r.getAttribute('data-fam'); if(fams.indexOf(f)<0) fams.push(f); });
+    var tb2=t2.querySelector('tbody'); if(tb2&&!tb2.id) tb2.id='rbscore-t2-b';
+    var fb=fams.map(function(f,i){
+      var b=document.createElement('button'); b.type='button'; b.setAttribute('role','tab'); b.id='rbscore-ft'+i;
+      b.setAttribute('aria-controls','rbscore-t2-b'); b.textContent=f; t2l.appendChild(b); return b;
+    });
+    var fpick=function(i,focus){
+      fb.forEach(function(b,j){ var on=i===j; b.setAttribute('aria-selected',on?'true':'false'); b.tabIndex=on?0:-1; if(on&&focus) b.focus(); });
+      fr.forEach(function(r){ r.classList.toggle('rbscore-fam-off',i>0&&r.getAttribute('data-fam')!==fams[i]); });
+    };
+    fb.forEach(function(b,i){
+      b.addEventListener('click',function(){ fpick(i); });
+      b.addEventListener('keydown',function(e){
+        var n=null, L=fb.length;
+        if(e.key==='ArrowRight') n=(i+1)%L; else if(e.key==='ArrowLeft') n=(i+L-1)%L; else if(e.key==='Home') n=0; else if(e.key==='End') n=L-1;
+        if(n!==null){ e.preventDefault(); fpick(n,true); }
+      });
+    });
+    document.documentElement.classList.add('rbscore-fam-js'); t2l.hidden=false;
+    fpick(0);
+  }
+
+  /* table 5 tooltips: English definitions (2026-12-05) */
+  var tips=[].slice.call(document.querySelectorAll('.rbscore-tip'));
+  if(tips.length){
+    var pop=document.createElement('div'); pop.className='rbscore-pop'; pop.hidden=true; pop.setAttribute('aria-hidden','true'); pop.lang='en';
+    document.body.appendChild(pop);
+    var cur=null, pinned=false;
+    var place=function(t){
+      var r=t.getBoundingClientRect(), w=pop.offsetWidth, h=pop.offsetHeight, vw=document.documentElement.clientWidth;
+      var x=Math.max(8,Math.min(r.left,vw-w-8)), y=r.bottom+6;
+      if(y+h>window.innerHeight-8) y=Math.max(8,r.top-h-6);
+      pop.style.left=x+'px'; pop.style.top=y+'px';
+    };
+    var show=function(t){ var d=document.getElementById(t.getAttribute('aria-describedby')); if(!d) return; cur=t; pop.textContent=d.textContent; pop.hidden=false; place(t); };
+    var hide=function(){ pop.hidden=true; cur=null; pinned=false; };
+    tips.forEach(function(t){
+      t.addEventListener('mouseenter',function(){ if(!pinned) show(t); });
+      t.addEventListener('mouseleave',function(){ if(!pinned) hide(); });
+      t.addEventListener('focus',function(){ show(t); });
+      t.addEventListener('blur',function(){ hide(); });
+      t.addEventListener('click',function(e){ e.stopPropagation(); if(cur===t&&pinned){ hide(); } else { show(t); pinned=true; } });
+    });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&cur) hide(); });
+    document.addEventListener('click',function(){ if(pinned) hide(); });
+    window.addEventListener('scroll',function(){ if(cur) place(cur); },{passive:true});
+    window.addEventListener('resize',function(){ if(cur) place(cur); });
+    document.documentElement.classList.add('rbscore-tip-js');
   }
 
   /* SMR bars (section 2-2) */

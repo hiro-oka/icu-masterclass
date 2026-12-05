@@ -2387,6 +2387,8 @@ td.ts-src{color:var(--ts-sub);font-size:.8rem}
 @media screen{html.ts-on .ts-step [data-st].ts-hid{display:none}}
 @media print{.ar-says{display:block}}
 .ar-gap{margin-top:.8rem}
+.ar-howto{margin:0 0 .8rem;padding:.6rem .8rem;border-left:3px solid var(--ts-teal);border-radius:6px;background:var(--ts-teal-s);font-size:.88rem;line-height:1.75}
+.ar-howto b{display:block;margin:0 0 .15rem;font-weight:700}
 .cp-legend .cp-lg{white-space:normal}
 .tf-row.c4{grid-template-columns:repeat(4,1fr)}
 @media screen and (max-width:760px){.tf-row.c4{grid-template-columns:1fr 1fr}}
@@ -3541,6 +3543,38 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
     border-right: var(--tbf1-line-width) solid var(--tbf1-return);
     border-bottom: var(--tbf1-line-width) solid var(--tbf1-return);
   }
+}
+
+.tbf1 .tbf1-pulse {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .2rem .8rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: .85rem auto 0;
+  padding: .4rem 1rem;
+  border: 1px solid var(--ts-red);
+  border-radius: .45rem;
+  background: var(--ts-red-s);
+  font-size: .95rem;
+  text-align: center;
+  position: relative;
+}
+
+.tbf1 .tbf1-pulse::before {
+  position: absolute;
+  top: -.85rem;
+  left: 50%;
+  width: var(--tbf1-line-width);
+  height: .85rem;
+  background: var(--ts-sub);
+  content: "";
+}
+
+.tbf1 .tbf1-pulse span {
+  color: var(--ts-red);
+  font-weight: 700;
 }
 /* tbfaf */
 .tbfaf {
@@ -5687,6 +5721,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="tbf1">
   <p class="tbf1-start">頻脈か徐脈を見た</p>
+  <p class="tbf1-pulse"><b>まず脈を触れる</b><span>触れなければ → 心停止の手順へ</span></p>
 
   <div class="tbf1-decision">
     <p class="tbf1-diamond">不安定か</p>
@@ -5756,7 +5791,6 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 </div>
 <figcaption>図1. <b>不安定なら手を動かし、安定なら型を読む。どの道も最後は原因を直す</b></figcaption>
 </figure>
-
 <p>12誘導は、不安定でなければ治療の前に必ず取ります。治療で止まった頻拍は、後から正体を確かめられないからです。止まった瞬間のモニターの記録も残しておくと、後で専門医が読めます<span class="src ext">Brugada EHJ2020</span>。</p>
 
 <h3 id="rs-s1-3">1-3. ICU で多い原因</h3>
@@ -6301,7 +6335,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
   <div class="tbfbr-flow">
     <div class="tbfbr-node tbfbr-atropine">
       <p>アトロピン</p>
-      <p class="tbfbr-note">3〜5分ごと、合計 3 mg まで</p>
+      <p class="tbfbr-note">1 mg を3〜5分ごと、合計 3 mg まで</p>
     </div>
     <div class="tbfbr-fail">
       <p class="tbfbr-tag">効かなければ、すぐ経皮ペーシングへ</p>
@@ -6333,7 +6367,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
       <ul class="tbfbr-list">
         <li>高K血症 → カルシウム</li>
         <li>β遮断薬、Ca 拮抗薬<br>→ カルシウム、グルカゴン</li>
-        <li>ジゴキシン → 抗体（Fab）</li>
+        <li>ジゴキシン → 抗体（Fab、国内未承認）</li>
       </ul>
     </div>
     <div class="tbfbr-cause-link" aria-hidden="true"></div>
@@ -6344,8 +6378,6 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 </div>
 <figcaption>図11. <b>アトロピンが効かなければ、すぐ経皮ペーシングへ。原因が分かれば原因を先に</b></figcaption>
 </figure>
-
-<p class="nf-foot">図の注：ジゴキシンの抗体は国内で承認されていない。アトロピンは 1 mg（AHA 2025、表15）</p>
 <div class="tablewrap">
 <table class="wide">
 <caption>表15｜不安定な徐脈の薬：用量と国内の扱い</caption>

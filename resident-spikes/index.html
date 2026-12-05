@@ -2174,6 +2174,8 @@ td.ts-src{color:var(--ts-sub);font-size:.8rem}
 @media screen{html.ts-on .ts-step [data-st].ts-hid{display:none}}
 @media print{.ar-says{display:block}}
 .ar-gap{margin-top:.8rem}
+.ar-howto{margin:0 0 .8rem;padding:.6rem .8rem;border-left:3px solid var(--ts-teal);border-radius:6px;background:var(--ts-teal-s);font-size:.88rem;line-height:1.75}
+.ar-howto b{display:block;margin:0 0 .15rem;font-weight:700}
 .cp-legend .cp-lg{white-space:normal}
 .tf-row.c4{grid-template-columns:repeat(4,1fr)}
 @media screen and (max-width:760px){.tf-row.c4{grid-template-columns:1fr 1fr}}
@@ -2497,6 +2499,280 @@ td q,li q{quotes:"「" "」"}
   <p class="note" id="rs-note">PDF は「送信先：PDF に保存」を選んでください。目次・ボタンは印刷されません。</p>
 </div>
 
+<style id="cx-figs">/* sp_prog */
+.sp_prog {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding: clamp(.65rem, 1.65vw, 1.2rem);
+  border: 1px solid var(--ts-line);
+  border-radius: .85rem;
+  background: var(--ts-paper);
+  color: var(--ts-ink);
+  font-size: 1rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.sp_prog *,
+.sp_prog *::before,
+.sp_prog *::after {
+  box-sizing: inherit;
+}
+
+.sp_prog p {
+  margin: 0;
+}
+
+.sp_prog .sp_prog-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1.25rem;
+  margin: 0;
+  padding: 0 0 .8rem;
+  list-style: none;
+  font-size: .82rem;
+}
+
+.sp_prog .sp_prog-legend li {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  margin: 0;
+  padding: 0;
+}
+
+.sp_prog .sp_prog-key {
+  position: relative;
+  flex: 0 0 1.1rem;
+  block-size: .9rem;
+}
+
+.sp_prog .sp_prog-key-said::before,
+.sp_prog .sp_prog-key-median::before {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  content: "";
+}
+
+.sp_prog .sp_prog-key-said::before {
+  inline-size: .18rem;
+  block-size: .95rem;
+  border-radius: .12rem;
+  background: var(--ts-ink);
+}
+
+.sp_prog .sp_prog-key-median::before {
+  inline-size: .66rem;
+  block-size: .66rem;
+  border-radius: 50%;
+  background: var(--ts-teal);
+}
+
+.sp_prog .sp_prog-key-range::before {
+  position: absolute;
+  inset: .18rem 0;
+  border: 1px solid var(--ts-teal);
+  border-radius: .12rem;
+  background: var(--ts-teal-s);
+  content: "";
+}
+
+.sp_prog .sp_prog-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 30%);
+  grid-template-areas: "label label" "chart detail";
+  align-items: center;
+  gap: .5rem 1rem;
+  padding-block: .85rem;
+  border-block-start: 1px solid var(--ts-line);
+}
+
+.sp_prog .sp_prog-row-teal {
+  --sp-prog-accent: var(--ts-teal);
+  --sp-prog-tint: var(--ts-teal-s);
+  --sp-prog-said: 90%;
+  --sp-prog-median: 90%;
+  --sp-prog-upper: 95%;
+}
+
+.sp_prog .sp_prog-row-orange {
+  --sp-prog-accent: var(--ts-orange);
+  --sp-prog-tint: var(--ts-orange-s);
+  --sp-prog-said: 5%;
+  --sp-prog-median: 15%;
+  --sp-prog-upper: 40%;
+}
+
+.sp_prog .sp_prog-label {
+  grid-area: label;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.sp_prog .sp_prog-chart {
+  grid-area: chart;
+  min-inline-size: 0;
+}
+
+.sp_prog .sp_prog-plot {
+  --sp-prog-track: 63%;
+  position: relative;
+  block-size: 4.1rem;
+  border-block-end: 1px solid var(--ts-sub);
+  background-image:
+    linear-gradient(var(--ts-line), var(--ts-line)),
+    repeating-linear-gradient(to right, var(--ts-line) 0 1px, transparent 1px 25%);
+  background-position: right top, left top;
+  background-size: 1px 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.sp_prog .sp_prog-band,
+.sp_prog .sp_prog-said,
+.sp_prog .sp_prog-median {
+  position: absolute;
+  top: var(--sp-prog-track);
+}
+
+.sp_prog .sp_prog-band {
+  left: var(--sp-prog-said);
+  right: calc(100% - var(--sp-prog-upper));
+  block-size: 1.12rem;
+  transform: translateY(-50%);
+  border: 1px solid var(--sp-prog-accent);
+  border-radius: .15rem;
+  background: var(--sp-prog-tint);
+}
+
+.sp_prog .sp_prog-said {
+  left: var(--sp-prog-said);
+  inline-size: .18rem;
+  block-size: 1.8rem;
+  transform: translate(-50%, -50%);
+  border-radius: .12rem;
+  background: var(--ts-ink);
+}
+
+.sp_prog .sp_prog-median {
+  left: var(--sp-prog-median);
+  inline-size: .78rem;
+  block-size: .78rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--sp-prog-accent);
+  box-shadow: 0 0 0 .1rem var(--ts-paper);
+}
+
+.sp_prog .sp_prog-arrow {
+  position: absolute;
+  top: .77rem;
+  left: var(--sp-prog-said);
+  right: calc(100% - var(--sp-prog-median));
+  block-size: 2px;
+  background: var(--sp-prog-accent);
+}
+
+.sp_prog .sp_prog-arrow::after {
+  position: absolute;
+  inset: 50% 0 auto auto;
+  inline-size: .38rem;
+  block-size: .38rem;
+  transform: translateY(-50%) rotate(45deg);
+  border-block-start: 2px solid var(--sp-prog-accent);
+  border-inline-end: 2px solid var(--sp-prog-accent);
+  content: "";
+}
+
+.sp_prog .sp_prog-shift {
+  position: absolute;
+  top: .12rem;
+  left: calc(var(--sp-prog-median) + .42rem);
+  padding-inline: .4rem;
+  border-radius: .3rem;
+  background: var(--sp-prog-tint);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.sp_prog .sp_prog-ticks {
+  position: relative;
+  block-size: 1.55rem;
+  padding-block-start: .15rem;
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+.sp_prog .sp_prog-ticks span {
+  position: absolute;
+}
+
+.sp_prog .sp_prog-ticks span:nth-child(2) {
+  left: 25%;
+  transform: translateX(-50%);
+}
+
+.sp_prog .sp_prog-ticks span:nth-child(3) {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.sp_prog .sp_prog-ticks span:nth-child(4) {
+  left: 75%;
+  transform: translateX(-50%);
+}
+
+.sp_prog .sp_prog-ticks span:last-child {
+  right: 0;
+}
+
+.sp_prog .sp_prog-axis {
+  color: var(--ts-sub);
+  font-size: .82rem;
+  text-align: center;
+}
+
+.sp_prog .sp_prog-detail {
+  grid-area: detail;
+  padding: .6rem .75rem;
+  border-inline-start: .18rem solid var(--sp-prog-accent);
+  border-radius: 0 .35rem .35rem 0;
+  background: var(--sp-prog-tint);
+  font-size: .9rem;
+}
+
+.sp_prog .sp_prog-source {
+  padding-block-start: .65rem;
+  border-block-start: 1px solid var(--ts-line);
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+@media screen and (max-width:600px) {
+  .sp_prog .sp_prog-legend {
+    display: grid;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.15fr) minmax(0, 1.05fr);
+    gap: .5rem;
+  }
+
+  .sp_prog .sp_prog-legend li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: .28rem;
+  }
+
+  .sp_prog .sp_prog-key {
+    inline-size: 1.1rem;
+  }
+
+  .sp_prog .sp_prog-row {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "label" "chart" "detail";
+  }
+}
+figure.fig.cx-fig svg{filter:none !important}
+</style>
 <p>悪い知らせ（bad news）は、相手の将来の見通しを大きく、悪い方向へ変える情報すべてを指します<span class="src vault">Baile Oncologist2000</span>。がんの告知に限りません。ICUでは、急変の説明、治療が効いていないことの説明、生命維持治療の差し控え・終了の相談、死亡や脳死の告知がこれに当たり、聞き手の多くは患者本人ではなく家族です。SPIKESは、こうした面談を6つの段階に分けて準備し、実行し、振り返るための手順です<span class="src vault">Baile Oncologist2000</span>。</p>
 <p>治療の目標の決め方と、生命維持治療の差し控え・終了の手続きは<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/">ICUの臨床倫理と終末期の意思決定</a>で扱います。この資料は、その話し合いで「どう話すか」を扱います。</p>
 
@@ -2710,26 +2986,54 @@ td q,li q{quotes:"「" "」"}
 <p>不確かさを伝えるときの型が「最善を望み、最悪に備える（hope for the best, prepare for the worst）」です。希望と心配を対立させず、並べて話します<span class="src ext">Back AnnInternMed2003</span>。</p>
 <p>予後を数字で伝えても、言葉で伝えても、家族の受け取り方は医師の見立てからずれます。ICUの代理意思決定者169人を2群に分け、医師が予後を伝える模擬の家族面談の動画を見てもらったランダム化試験があります。医師は一方の動画で「助かる見込みは10%」と数字で、もう一方で「助かる見込みはとても低い」と言葉で伝えました。家族が自分で見積もった助かる見込みは平均22%と26%で、どちらも医師の見立てより高く、伝え方による差はありませんでした<span class="src ext">Lee Char AJRCCM2010</span>。家族の5人に1人は、医師の見立てより20%以上楽観的に見積もっていました<span class="src ext">Lee Char AJRCCM2010</span>。</p>
 <p>数字で伝えたときのずれには向きがあります。代理意思決定者80人に、予後を表す16の言い方をどう受け取るかを答えてもらった研究では、「90%の確率で助かる」は中央値90%（四分位範囲90〜95%）と受け取られました。一方で「5%の確率で助かる」は中央値15%（四分位範囲5〜40%）と受け取られ、ばらつきも大きくなりました（図3）。悪い見通しほど楽観に寄せて受け取られます<span class="src ext">Zier AnnInternMed2012</span>。</p>
-<figure class="fig ts-fig" data-mo="none">
-<div class="sp-pg" role="img" aria-label="医師が90%助かると言ったとき、家族が受け取った値の中央値は90%、四分位範囲は90〜95%。医師が5%助かると言ったとき、受け取った値の中央値は15%、四分位範囲は5〜40%">
-<div class="sp-pg-row">
-<p class="sp-pg-lab">医師が「90%助かる」と言った</p>
-<div class="sp-pg-tr" aria-hidden="true"><span class="sp-pg-tk" style="left:0%"></span><span class="sp-pg-tk" style="left:25%"></span><span class="sp-pg-tk" style="left:50%"></span><span class="sp-pg-tk" style="left:75%"></span><span class="sp-pg-tk" style="left:100%"></span><span class="sp-pg-iqr" style="left:90%;width:5%"></span><span class="sp-pg-said" style="left:90%"></span><span class="sp-pg-got" style="left:90%"></span></div>
-<div class="sp-pg-ax" aria-hidden="true"><span style="left:0%">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div>
-<p class="sp-pg-v">受け取った値：中央値 <b>90%</b>（四分位範囲 90〜95%）。言った値とほぼ同じ</p>
+<figure class="fig ts-fig cx-fig" data-mo="none">
+<div class="sp_prog">
+  <ul class="sp_prog-legend">
+    <li><span class="sp_prog-key sp_prog-key-said" aria-hidden="true"></span>医師が言った値</li>
+    <li><span class="sp_prog-key sp_prog-key-median" aria-hidden="true"></span>家族が受け取った値（中央値）</li>
+    <li><span class="sp_prog-key sp_prog-key-range" aria-hidden="true"></span>受け取った値の四分位範囲</li>
+  </ul>
+
+  <div class="sp_prog-rows">
+    <div class="sp_prog-row sp_prog-row-teal">
+      <p class="sp_prog-label">医師が『90%助かる』と言った</p>
+      <div class="sp_prog-chart">
+        <div class="sp_prog-plot" aria-hidden="true">
+          <span class="sp_prog-band"></span>
+          <span class="sp_prog-said"></span>
+          <span class="sp_prog-median"></span>
+        </div>
+        <div class="sp_prog-ticks" aria-hidden="true">
+          <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+        </div>
+        <p class="sp_prog-axis">助かる見込み（%）</p>
+      </div>
+      <p class="sp_prog-detail">受け取った値：中央値 <strong>90%</strong>（四分位範囲 90〜95%）。言った値とほぼ同じ</p>
+    </div>
+
+    <div class="sp_prog-row sp_prog-row-orange">
+      <p class="sp_prog-label">医師が『5%助かる』と言った</p>
+      <div class="sp_prog-chart">
+        <div class="sp_prog-plot">
+          <span class="sp_prog-band" aria-hidden="true"></span>
+          <span class="sp_prog-said" aria-hidden="true"></span>
+          <span class="sp_prog-median" aria-hidden="true"></span>
+          <span class="sp_prog-arrow" aria-hidden="true"></span>
+          <span class="sp_prog-shift">楽観に寄る</span>
+        </div>
+        <div class="sp_prog-ticks" aria-hidden="true">
+          <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+        </div>
+        <p class="sp_prog-axis">助かる見込み（%）</p>
+      </div>
+      <p class="sp_prog-detail">受け取った値：中央値 <strong>15%</strong>（四分位範囲 5〜40%）。言った値より楽観に寄る</p>
+    </div>
+  </div>
+
+  <p class="sp_prog-source">出典：Zier Ann Intern Med 2012（代理意思決定者80人）。実際の面談ではなく、質問紙で答えてもらった結果</p>
 </div>
-<div class="sp-pg-row">
-<p class="sp-pg-lab">医師が「5%助かる」と言った</p>
-<div class="sp-pg-tr" aria-hidden="true"><span class="sp-pg-tk" style="left:0%"></span><span class="sp-pg-tk" style="left:25%"></span><span class="sp-pg-tk" style="left:50%"></span><span class="sp-pg-tk" style="left:75%"></span><span class="sp-pg-tk" style="left:100%"></span><span class="sp-pg-iqr" style="left:5%;width:35%"></span><span class="sp-pg-said" style="left:5%"></span><span class="sp-pg-got" style="left:15%"></span></div>
-<div class="sp-pg-ax" aria-hidden="true"><span style="left:0%">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div>
-<p class="sp-pg-v">受け取った値：中央値 <b>15%</b>（四分位範囲 5〜40%）。言った値より楽観に寄る</p>
-</div>
-<p class="sp-pg-lg" aria-hidden="true"><span><i class="sp-pg-said is-lg"></i>医師が言った値</span><span><i class="sp-pg-got is-lg"></i>家族が受け取った値（中央値）</span><span><i class="sp-pg-iqr is-lg"></i>受け取った値の四分位範囲</span></p>
-</div>
-<p class="nf-foot">出典：Zier Ann Intern Med 2012（代理意思決定者80人）。実際の面談ではなく、質問紙で答えてもらった結果</p>
 <figcaption>図3. <b>予後の数字は、悪い見通しほど楽観に寄せて受け取られる</b></figcaption>
 </figure>
-
 <p class="figread">数字を言った後に「今の話を、ご家族の言葉で言うとどうなりますか」と聞き、受け取った数字を確かめます。予後を「時間の単位」（日、週、月）で伝える方法は<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/#rs-s7-4">ICUの臨床倫理と終末期の意思決定 §7-4</a>、「10人のうち何人」の言い方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-severity-scores/#rs-s7-1">重症度スコアと予後予測 §7-1</a>で扱います。</p>
 <p>外科で作られた Best Case/Worst Case は、最善の経過・最悪の経過・最もありそうな経過を具体的に描いて示す道具です<span class="src ext">Kruser JPainSymptomManage2017</span>。</p>
 <div class="sp-says">

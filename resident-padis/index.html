@@ -4230,6 +4230,226 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     bottom: .16rem;
   }
 }
+/* rbpadis13 */
+.rbpadis13 {
+  max-inline-size: 100%;
+  color: var(--ts-ink);
+  line-height: 1.5;
+}
+
+.rbpadis13 .rbpadis13-flow {
+  --rbpadis13-gap: clamp(1rem, 2.5vw, 1.65rem);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: var(--rbpadis13-gap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.rbpadis13 .rbpadis13-step {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.rbpadis13 .rbpadis13-step:not(:last-child)::after {
+  content: "";
+  grid-area: 1 / 1;
+  position: relative;
+  inset-inline-start: 100%;
+  align-self: center;
+  inline-size: calc(var(--rbpadis13-gap) - 4px);
+  block-size: 10px;
+  margin-inline-start: 2px;
+  background: var(--ts-teal);
+  clip-path: polygon(0 40%, calc(100% - 5px) 40%, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, calc(100% - 5px) 60%, 0 60%);
+}
+
+.rbpadis13 .rbpadis13-card {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: .75rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .65rem;
+  background: var(--ts-teal-s);
+  overflow-wrap: anywhere;
+}
+
+.rbpadis13 .rbpadis13-card-next {
+  border-color: var(--ts-teal);
+  box-shadow: inset 0 0 0 2px var(--ts-teal);
+  background: var(--ts-paper);
+}
+
+.rbpadis13 .rbpadis13-number {
+  display: grid;
+  place-items: center;
+  inline-size: 1.65rem;
+  block-size: 1.65rem;
+  margin-block-end: .5rem;
+  border-radius: 50%;
+  background: var(--ts-teal);
+  color: var(--ts-paper);
+  font-size: .86rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rbpadis13 .rbpadis13-title {
+  min-block-size: 2.7em;
+  margin: 0 0 .35rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.rbpadis13 .rbpadis13-detail {
+  margin: 0;
+  color: var(--ts-sub);
+  font-size: .84rem;
+  line-height: 1.55;
+}
+
+.rbpadis13 .rbpadis13-branch {
+  grid-area: 2 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 3.35rem 1fr;
+  min-inline-size: 0;
+}
+
+.rbpadis13 .rbpadis13-branch::before {
+  content: "";
+  grid-area: 1 / 1;
+  justify-self: center;
+  inline-size: 10px;
+  margin-block-end: 2px;
+  background: var(--ts-orange);
+  clip-path: polygon(40% 0, 60% 0, 60% calc(100% - 6px), 100% calc(100% - 6px), 50% 100%, 0 calc(100% - 6px), 40% calc(100% - 6px));
+}
+
+.rbpadis13 .rbpadis13-tag {
+  grid-area: 1 / 1;
+  z-index: 0;
+  place-self: center;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: .1rem .48rem;
+  border: 1px solid var(--ts-orange);
+  border-radius: .8rem;
+  background: var(--ts-paper);
+  font-size: .82rem;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.rbpadis13 .rbpadis13-outcome {
+  grid-area: 2 / 1;
+  display: grid;
+  align-items: center;
+  margin: 0;
+  padding: .56rem .7rem;
+  border: 1px solid var(--ts-line);
+  border-inline-start: 3px solid var(--ts-orange);
+  border-radius: .5rem;
+  background: var(--ts-orange-s);
+  font-size: .86rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 600px) {
+  .rbpadis13 .rbpadis13-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rbpadis13 .rbpadis13-step {
+    grid-row: auto;
+    grid-template-columns: 2.9rem minmax(0, 1fr);
+    grid-template-rows: auto auto;
+  }
+
+  .rbpadis13 .rbpadis13-step:not(:last-child)::after {
+    grid-area: 2 / 1;
+    inset-inline-start: auto;
+    justify-self: center;
+    align-self: stretch;
+    inline-size: 10px;
+    block-size: auto;
+    min-block-size: 1.4rem;
+    margin: 2px 0;
+    clip-path: polygon(40% 0, 60% 0, 60% calc(100% - 6px), 100% calc(100% - 6px), 50% 100%, 0 calc(100% - 6px), 40% calc(100% - 6px));
+  }
+
+  .rbpadis13 .rbpadis13-card {
+    grid-area: 1 / 1 / 2 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: center;
+    column-gap: .58rem;
+    row-gap: .18rem;
+    min-block-size: 5.5rem;
+    padding-block: .55rem;
+  }
+
+  .rbpadis13 .rbpadis13-number {
+    grid-area: 1 / 1 / 3 / 2;
+    margin: 0;
+  }
+
+  .rbpadis13 .rbpadis13-title {
+    min-block-size: 0;
+    margin: 0;
+  }
+
+  .rbpadis13 .rbpadis13-detail {
+    grid-column: 2;
+  }
+
+  .rbpadis13 .rbpadis13-branch {
+    position: relative;
+    grid-area: 2 / 2;
+    grid-template-rows: auto auto;
+    row-gap: .23rem;
+    margin-block: .46rem;
+    padding: .45rem .65rem;
+    border: 1px solid var(--ts-line);
+    border-inline-start: 3px solid var(--ts-orange);
+    border-radius: .5rem;
+    background: var(--ts-orange-s);
+  }
+
+  .rbpadis13 .rbpadis13-branch::before {
+    position: absolute;
+    grid-area: auto;
+    inset-block-start: .74rem;
+    inset-inline-end: calc(100% + 3px);
+    justify-self: auto;
+    inline-size: 1.45rem;
+    block-size: 10px;
+    margin: 0;
+    clip-path: polygon(0 40%, calc(100% - 5px) 40%, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, calc(100% - 5px) 60%, 0 60%);
+  }
+
+  .rbpadis13 .rbpadis13-tag {
+    justify-self: start;
+    padding: .06rem .43rem;
+  }
+
+  .rbpadis13 .rbpadis13-outcome {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+}
 figure.fig.cx-fig svg{filter:none !important}
 </style>
 <style id="rs-fluid">
@@ -5008,19 +5228,56 @@ figure.fig.cx-fig svg{filter:none !important}
 
 <h3 id="rs-s4-sat">4-5. SATの手順</h3>
 <p class="rd-lead">SAT（spontaneous awakening trial：鎮静の中断）は、毎朝いちど鎮静薬を止めるか減らして、目が覚めるか、鎮静薬がまだ要るかを確かめる手順です。鎮痛薬は続けます（図13、表8）<span class="src vault">3学会合同プロトコル2015</span>。</p>
-<figure class="fig" id="rbpadis-satflow">
-<div class="rbpadis-flow" role="img" aria-label="毎朝のSATからSBTへの流れ。始めてよいかを確かめ、鎮静薬を止めるか減らし、30分から4時間みて、RASS −1〜0で落ち着いていればSBTの開始基準へ進む">
-<ol class="rbpadis-fl">
-<li><span class="rbpadis-fn">1</span><b>毎朝：始めてよいか</b><span>開始安全基準の6項目（表8）</span><span class="rbpadis-fx">当てはまる → 今日は見合わせ、翌日にもう一度</span></li>
-<li><span class="rbpadis-fn">2</span><b>鎮静薬を止めるか減らす</b><span>鎮痛薬は続ける</span></li>
-<li><span class="rbpadis-fn">3</span><b>30分〜4時間みる</b><span>RASSと、興奮、不安、痛み、呼吸、SpO₂、不整脈</span><span class="rbpadis-fx">不適合 → 前の半量で再開。原因を探して翌日</span></li>
-<li class="is-ok"><span class="rbpadis-fn">4</span><b>成功</b><span>RASS −1〜0で落ち着いている</span></li>
-<li class="is-ok"><span class="rbpadis-fn">5</span><b>SBTの開始基準へ</b><span>人工呼吸からの離脱 2-1</span></li>
-</ol>
+<figure class="fig ts-fig cx-fig" data-mo="none">
+<div class="rbpadis13">
+  <ol class="rbpadis13-flow" role="list">
+    <li class="rbpadis13-step">
+      <div class="rbpadis13-card">
+        <span class="rbpadis13-number">1</span>
+        <p class="rbpadis13-title">毎朝：始めてよいか</p>
+        <p class="rbpadis13-detail">開始安全基準の6項目（表8）</p>
+      </div>
+      <div class="rbpadis13-branch">
+        <p class="rbpadis13-tag">当てはまる</p>
+        <p class="rbpadis13-outcome">今日は見合わせ、翌日にもう一度</p>
+      </div>
+    </li>
+    <li class="rbpadis13-step">
+      <div class="rbpadis13-card">
+        <span class="rbpadis13-number">2</span>
+        <p class="rbpadis13-title">鎮静薬を止めるか減らす</p>
+        <p class="rbpadis13-detail">鎮痛薬は続ける</p>
+      </div>
+    </li>
+    <li class="rbpadis13-step">
+      <div class="rbpadis13-card">
+        <span class="rbpadis13-number">3</span>
+        <p class="rbpadis13-title">30分〜4時間みる</p>
+        <p class="rbpadis13-detail">RASSと、興奮、不安、痛み、呼吸、SpO₂、不整脈</p>
+      </div>
+      <div class="rbpadis13-branch">
+        <p class="rbpadis13-tag">不適合</p>
+        <p class="rbpadis13-outcome">前の半量で再開。原因を探して翌日</p>
+      </div>
+    </li>
+    <li class="rbpadis13-step">
+      <div class="rbpadis13-card rbpadis13-card-next">
+        <span class="rbpadis13-number">4</span>
+        <p class="rbpadis13-title">成功</p>
+        <p class="rbpadis13-detail">RASS −1〜0で落ち着いている</p>
+      </div>
+    </li>
+    <li class="rbpadis13-step">
+      <div class="rbpadis13-card rbpadis13-card-next">
+        <span class="rbpadis13-number">5</span>
+        <p class="rbpadis13-title">SBTの開始基準へ</p>
+        <p class="rbpadis13-detail">人工呼吸からの離脱 2-1</p>
+      </div>
+    </li>
+  </ol>
 </div>
 <figcaption>図13. 毎朝のSAT→SBTの流れ。3学会合同 人工呼吸器離脱プロトコル（2015）をもとに作図。略語：RASS＝Richmond Agitation-Sedation Scale（興奮と鎮静の深さの尺度）、SAT＝spontaneous awakening trial（鎮静の中断）、SBT＝spontaneous breathing trial（自発呼吸試験）、SpO₂＝経皮的動脈血酸素飽和度</figcaption>
 </figure>
-
 <p class="figread"><strong>図の読み方</strong> — 1から5へ毎朝1回進みます。下に出る枝は2つで、始める前に当てはまる項目があれば今日は見合わせ、始めた後に不適合なら量を戻します。どちらも「翌日にもう一度」で、止めることを習慣にするのが目的です。成功したらその日のうちにSBTの開始基準を確かめます。</p>
 <div class="tablewrap">
 <table class="wide">

@@ -2387,6 +2387,14 @@ td.ts-src{color:var(--ts-sub);font-size:.8rem}
 @media screen{html.ts-on .ts-step [data-st].ts-hid{display:none}}
 @media print{.ar-says{display:block}}
 .ar-gap{margin-top:.8rem}
+/* 図5 胸部画像の模式図：説明の一覧を広い画面でも出す（2026-12-05） */
+.nj-key.ar-key-on{display:block}
+.nj-key.ar-key-on b{min-width:5.2em;margin-right:.4em;color:var(--ts-teal)}
+@media screen and (max-width:760px){.nj-key.ar-key-on b{display:block;min-width:0}}
+.nj-ov .ar-mk circle{fill:#08707A;stroke:#fff;stroke-width:3}
+.nj-ov .ar-mk text{fill:#fff;stroke:none;font-size:26px;font-weight:800}
+.nj-ov text.ar-w{fill:#fff;stroke:none;font-size:28px;font-weight:700}
+@media screen and (max-width:760px){.nj-ov .ar-mk circle{r:34px}.nj-ov .ar-mk text{font-size:44px;transform:translateY(7px);transform-box:fill-box}.nj-ov text.ar-w{font-size:40px}}
 .ar-howto{margin:0 0 .8rem;padding:.6rem .8rem;border-left:3px solid var(--ts-teal);border-radius:6px;background:var(--ts-teal-s);font-size:.88rem;line-height:1.75}
 .ar-howto b{display:block;margin:0 0 .15rem;font-weight:700}
 .cp-legend .cp-lg{white-space:normal}
@@ -3635,7 +3643,7 @@ details.inf-abd > summary{cursor:pointer;font-weight:700;color:var(--accent)}
 .md5-root {
   color: var(--fg);
   background: var(--bg);
-  font-size: max(.9rem, 12px);
+  font-size: .9rem;
   line-height: 1.5;
   overflow-wrap: anywhere;
   min-width: 0;
@@ -3657,7 +3665,7 @@ details.inf-abd > summary{cursor:pointer;font-weight:700;color:var(--accent)}
 }
 .md5-root .md5-concept-text { min-width: 0; }
 .md5-root .md5-concept strong { display: flex; align-items: center; gap: .25rem; color: var(--accent); }
-.md5-root .md5-detail { display: block; font-size: max(.86rem, 12px); color: var(--muted); }
+.md5-root .md5-detail { display: block; font-size: .86rem; color: var(--muted); }
 .md5-root .md5-icon { display: inline-flex; flex: 0 0 auto; color: var(--accent); }
 /* 本文の figure.fig svg より強い、接頭辞付きクラス2つの選択子。 */
 .md5-root .md5-icon svg {
@@ -3693,69 +3701,76 @@ details.inf-abd > summary{cursor:pointer;font-weight:700;color:var(--accent)}
   gap: .1rem 1rem;
   margin: .35rem 0 .65rem;
   color: var(--muted);
-  font-size: max(.86rem, 12px);
+  font-size: .86rem;
 }
 .md5-root .md5-key span { white-space: nowrap; }
-.md5-root .md5-legend { margin: 0 0 .35rem; font-size: max(.86rem, 12px); }
+.md5-root .md5-legend { margin: 0 0 .35rem; font-size: .86rem; }
 .md5-root .md5-table-label {
-  caption-side: top;
   padding: .25rem 0 .4rem;
   text-align: start;
-  font-size: max(.9rem, 12px);
+  font-size: .9rem;
   font-weight: 700;
   color: var(--fg);
 }
 .md5-root .md5-no { color: var(--danger); font-weight: 700; }
-/* 本文の JS が加える表ラッパーに余白を作らない。 */
-.md5-root .rs-tw { margin: 0; border: 0; overflow: visible; }
 .md5-root .md5-matrix {
-  width: 100%;
+  --md5-columns: minmax(0, 24%) repeat(5, minmax(0, 1fr));
   min-width: 0;
-  margin: 0;
-  table-layout: fixed;
-  border-collapse: collapse;
-  font-size: max(.9rem, 12px);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  font-size: .9rem;
   line-height: 1.45;
-  color: var(--fg);
-  background: var(--bg);
 }
-.md5-root .md5-drug-col { width: 24%; }
-.md5-root .md5-matrix th, .md5-root .md5-matrix td {
+.md5-root .md5-row {
+  display: grid;
+  grid-template-columns: var(--md5-columns);
+}
+.md5-root .md5-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
   padding: .6rem .3rem;
-  border: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   text-align: center;
-  vertical-align: middle;
-  overflow-wrap: normal;
-  word-break: normal;
-  white-space: normal;
-  background: var(--bg);
 }
-/* 共通 CSS の sticky 見出しを解除する。 */
-.md5-root thead th { position: static; }
-.md5-root .md5-matrix thead th {
-  position: static;
+.md5-root .md5-head .md5-cell {
   background: var(--code);
   font-weight: 700;
-  box-shadow: none;
 }
-.md5-root .md5-enzyme { display: block; font-size: max(.95rem, 12px); white-space: nowrap; }
-.md5-root .md5-class { display: block; margin-top: .15rem; font-size: max(.75rem, 12px); font-weight: 400; color: var(--muted); white-space: nowrap; }
-.md5-root .md5-matrix .md5-drug { padding-left: .6rem; text-align: start; }
-.md5-root .md5-name { display: block; font-size: max(.95rem, 12px); }
-.md5-root .md5-inhibitor { display: block; margin-top: .1rem; color: var(--muted); font-size: max(.86rem, 12px); font-weight: 400; }
-.md5-root .md5-status { display: inline-flex; align-items: center; gap: .2rem; color: var(--accent); font-weight: 700; white-space: nowrap; }
+.md5-root .md5-enzyme { max-width: 100%; font-size: .95rem; }
+.md5-root .md5-class { display: block; margin-top: .15rem; font-size: .82rem; font-weight: 400; color: var(--muted); }
+.md5-root .md5-drug { align-items: flex-start; padding-left: .6rem; text-align: start; }
+.md5-root .md5-name { max-width: 100%; font-size: .95rem; font-weight: 700; }
+.md5-root .md5-inhibitor { max-width: 100%; margin-top: .1rem; color: var(--muted); font-size: .86rem; }
+.md5-root .md5-status { display: inline-flex; align-items: center; justify-content: center; gap: .2rem; color: var(--accent); font-weight: 700; }
 .md5-root .md5-mark { display: inline-flex; flex: 0 0 auto; }
 /* 小さな印も本文の SVG サイズ指定より強くする。 */
 .md5-root .md5-mark svg { display: block; width: 1rem; height: 1.3rem; max-width: 100%; margin: 0; }
 .md5-root .md5-mark path { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2.3; stroke-linejoin: round; }
-.md5-root .md5-status-text { font-size: max(.86rem, 12px); }
-.md5-root .md5-qualifier { display: block; font-size: max(.86rem, 12px); white-space: nowrap; }
+.md5-root .md5-status-text, .md5-root .md5-qualifier { font-size: .86rem; }
+.md5-root .md5-qualifier { display: block; font-weight: 700; text-align: center; }
 .md5-root .md5-matrix .md5-metal { background: var(--accent-soft); }
+.md5-root .md5-pdc { background: var(--code); }
+.md5-root .md5-pdc .md5-status { margin-top: .15rem; }
+.md5-root .md5-cef .md5-drug { box-shadow: inset 3px 0 var(--accent); }
+.md5-root .md5-cef-note {
+  grid-column: 1 / -1;
+  align-items: flex-start;
+  padding: .4rem .6rem;
+  background: var(--code);
+  box-shadow: inset 3px 0 var(--accent);
+  text-align: start;
+  font-size: .86rem;
+}
+.md5-root .md5-cef-note .md5-status { flex-wrap: wrap; justify-content: flex-start; }
 .md5-root .md5-ct-note {
   padding: .65rem .7rem;
   border: 1px solid var(--line);
   border-top: 0;
-  font-size: max(.86rem, 12px);
+  font-size: .86rem;
 }
 .md5-root .md5-ct-note strong { display: block; }
 .md5-root .md5-ct-note p { margin: .25rem 0 0; }
@@ -3764,14 +3779,15 @@ details.inf-abd > summary{cursor:pointer;font-weight:700;color:var(--accent)}
   padding: .5rem .7rem;
   border-left: 3px solid var(--accent);
   background: var(--accent-soft);
-  font-size: max(.9rem, 12px);
+  font-size: .9rem;
 }
 .md5-root .md5-entry {
   display: block;
   padding: .65rem .7rem;
   border: 1px solid var(--line);
   border-radius: 3px;
-  font-size: max(.86rem, 12px);
+  border-left: 3px solid var(--accent);
+  font-size: .86rem;
 }
 .md5-root .md5-entry-body { display: flex; align-items: center; gap: .65rem; }
 .md5-root .md5-entry-text { min-width: 0; }
@@ -3791,32 +3807,31 @@ details.inf-abd > summary{cursor:pointer;font-weight:700;color:var(--accent)}
   margin-left: 26.875%;
   transform: translateX(-50%);
   color: var(--fg);
-  font-size: max(.86rem, 12px);
+  font-size: .86rem;
   line-height: 1.25;
 }
-.md5-root .md5-scope { margin: .5rem 0 0; font-size: max(.86rem, 12px); color: var(--muted); }
+.md5-root .md5-scope { margin: .5rem 0 0; font-size: .86rem; color: var(--muted); }
 @media screen and (max-width: 600px) {
-  .md5-root { font-size: max(.86rem, 12px); }
+  .md5-root { font-size: .86rem; }
   .md5-root .md5-concepts { gap: .4rem; }
   .md5-root .md5-concept { gap: .5rem; padding: .5rem; }
   .md5-root .md5-icon svg { width: 3.6rem; height: 2.3rem; }
-  .md5-root .md5-concept strong { font-size: max(.86rem, 12px); }
+  .md5-root .md5-concept strong { font-size: .86rem; }
   .md5-root .md5-key { column-gap: .65rem; }
-  .md5-root .md5-matrix { font-size: max(.75rem, 12px); }
-  .md5-root .md5-drug-col { width: 27%; }
-  .md5-root .md5-a-col, .md5-root .md5-c-col { width: 13%; }
-  .md5-root .md5-d-col { width: 18%; }
-  .md5-root .md5-b-col { width: 16%; }
-  .md5-root .md5-enzyme { font-size: max(.8rem, 13px); }
-  .md5-root .md5-matrix th, .md5-root .md5-matrix td { padding: .45rem .02rem; }
-  .md5-root .md5-matrix .md5-drug { padding-left: .25rem; }
-  .md5-root .md5-name { font-size: max(.75rem, 12px); white-space: nowrap; }
-  .md5-root .md5-inhibitor, .md5-root .md5-qualifier { font-size: max(.75rem, 12px); }
-  .md5-root .md5-status { font-size: max(.95rem, 12px); }
-  .md5-root .md5-status .md5-mark { display: none; }
-  .md5-root .md5-status-text { display: inline; font-size: max(.75rem, 12px); }
+  .md5-root .md5-matrix {
+    --md5-columns: minmax(0, 29%) repeat(3, minmax(0, 1fr)) repeat(2, minmax(0, 1.1fr));
+    font-size: .82rem;
+  }
+  .md5-root .md5-cell { padding: .45rem .14rem; }
+  .md5-root .md5-drug, .md5-root .md5-cef-note { padding-inline: .3rem; }
+  .md5-root .md5-enzyme, .md5-root .md5-name,
+  .md5-root .md5-inhibitor, .md5-root .md5-status-text,
+  .md5-root .md5-qualifier { font-size: .82rem; }
+  .md5-root .md5-class-letter, .md5-root .md5-enzyme-suffix { display: block; }
+  .md5-root .md5-cell .md5-status { flex-direction: column; gap: 0; }
+  .md5-root .md5-cef-note .md5-status { flex-direction: row; gap: .2rem; }
   .md5-root .md5-ct-note { padding: .55rem; }
-  .md5-root .md5-takeaway { padding: .5rem .55rem; font-size: max(.86rem, 12px); }
+  .md5-root .md5-takeaway { padding: .5rem .55rem; font-size: .86rem; }
   .md5-root .md5-entry { padding: .55rem; }
   .md5-root .md5-entry-body { gap: .4rem; }
   .md5-root .md5-iron { width: 4.5rem; }
@@ -3824,7 +3839,7 @@ details.inf-abd > summary{cursor:pointer;font-weight:700;color:var(--accent)}
   .md5-root .md5-detail, .md5-root .md5-key,
   .md5-root .md5-legend, .md5-root .md5-ct-note,
   .md5-root .md5-entry, .md5-root .md5-iron-label,
-  .md5-root .md5-scope { font-size: max(.86rem, 12px); }
+  .md5-root .md5-scope { font-size: .86rem; }
 }
 @media print {
   .md5-root { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -5548,7 +5563,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <h1 id="top">感染症の教科書 ⑥ 耐性菌</h1>
 <p class="sub">耐性の言葉、4つの耐性の仕組み、保菌と感染、迅速検査、菌ごとの薬の選び方、日本で使える新しい薬とカバーの対応表、広げない工夫</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-05</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-06</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -6382,7 +6397,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
   <circle cx="35" cy="38" r="2"/>
 </g><path class="md5-shield"
   d="M48 21 63 16 78 21V37Q77 53 63 61Q49 53 48 37Z"/>
-<path class="md5-impact" d="m43 20-4-5 m4 41-4 5"/></svg></span><div class="md5-concept-text"><strong><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span>阻害</strong><span class="md5-detail">阻害薬が酵素を止め、抗菌薬を守る</span></div></div>
+<path class="md5-impact" d="m43 20-4-5 m4 41-4 5"/></svg></span><div class="md5-concept-text"><strong><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span>酵素を阻害</strong><span class="md5-detail">阻害薬が酵素を止め、抗菌薬を守る</span></div></div>
 <div class="md5-concept"><span class="md5-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 76" width="120" height="76" focusable="false"><g class="md5-blade">
   <path d="M83 6 75 19V53H91V19Z"/>
   <path d="M69 53H97V58H87V70H79V58H69Z"/>
@@ -6390,44 +6405,49 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
   <circle cx="16" cy="24" r="7"/><circle cx="16" cy="52" r="7"/>
   <path d="M22 28 35 38 55 25 M22 48 35 38 55 51"/>
   <circle cx="35" cy="38" r="2"/>
-</g></g><path class="md5-impact" d="m68 25-5-4 m5 30-5 4"/></svg></span><div class="md5-concept-text"><strong><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M20 3 14 13V33H26V13Z"/><path d="M9 33H31V37H23V45H17V37H9Z"/></svg></span>安定</strong><span class="md5-detail">抗菌薬そのものが分解されにくい</span></div></div></div>
+</g></g><path class="md5-impact" d="m68 25-5-4 m5 30-5 4"/></svg></span><div class="md5-concept-text"><strong><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M20 3 14 13V33H26V13Z"/><path d="M9 33H31V37H23V45H17V37H9Z"/></svg></span>分解されにくい</strong><span class="md5-detail">抗菌薬そのものが分解されにくい</span></div></div></div>
 <p class="md5-key" aria-label="絵の凡例"><span>剣＝抗菌薬</span><span>はさみ＝分解酵素</span><span>盾＝阻害薬</span></p>
 <p class="md5-legend"><span class="md5-no">×</span> この組み合わせでは分解を防げない</p>
-<table class="md5-matrix" aria-label="4剤によるβラクタマーゼの分解回避" aria-describedby="md5-ct-note md5-scope">
-<caption class="md5-table-label">酵素による分解を、何で防ぐか</caption>
-<colgroup><col class="md5-drug-col"><col class="md5-a-col"><col class="md5-c-col"><col class="md5-a-col"><col class="md5-d-col"><col class="md5-b-col"></colgroup>
-<thead><tr><th scope="col">薬剤<br>配合する阻害薬</th><th scope="col"><span class="md5-enzyme">ESBL</span><span class="md5-class">クラスA</span></th><th scope="col"><span class="md5-enzyme">AmpC</span><span class="md5-class">クラスC</span></th><th scope="col"><span class="md5-enzyme">KPC</span><span class="md5-class">クラスA</span></th><th scope="col"><span class="md5-enzyme">OXA-48型</span><span class="md5-class">クラスD</span></th><th scope="col" class="md5-metal"><span class="md5-enzyme">メタロ型</span><span class="md5-class">クラスB</span></th></tr></thead><tbody>
-<tr><th scope="row" class="md5-drug"><span class="md5-name">C/T</span><span class="md5-inhibitor">タゾバクタム</span></th>
-<td><span class="md5-status" aria-label="阻害薬が酵素を止め、抗菌薬を守る"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span><span class="md5-status-text" aria-hidden="true">阻害</span></span></td>
-<td aria-describedby="md5-ct-note"><span class="md5-status" aria-label="緑膿菌：抗菌薬そのものが分解されにくい"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M20 3 14 13V33H26V13Z"/><path d="M9 33H31V37H23V45H17V37H9Z"/></svg></span><span class="md5-status-text" aria-hidden="true">安定＊</span></span><span class="md5-qualifier">緑膿菌</span></td>
-<td><span class="md5-no" aria-label="この組み合わせでは分解を防げない">×</span></td>
-<td><span class="md5-no" aria-label="この組み合わせでは分解を防げない">×</span></td>
-<td class="md5-metal"><span class="md5-no" aria-label="この組み合わせでは分解を防げない">×</span></td>
-</tr>
-<tr><th scope="row" class="md5-drug"><span class="md5-name">IPM/REL</span><span class="md5-inhibitor">レレバクタム</span></th>
-<td><span class="md5-status" aria-label="阻害薬が酵素を止め、抗菌薬を守る"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span><span class="md5-status-text" aria-hidden="true">阻害</span></span></td>
-<td><span class="md5-status" aria-label="阻害薬が酵素を止め、抗菌薬を守る"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span><span class="md5-status-text" aria-hidden="true">阻害</span></span></td>
-<td><span class="md5-status" aria-label="阻害薬が酵素を止め、抗菌薬を守る"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span><span class="md5-status-text" aria-hidden="true">阻害</span></span></td>
-<td><span class="md5-no" aria-label="この組み合わせでは分解を防げない">×</span></td>
-<td class="md5-metal"><span class="md5-no" aria-label="この組み合わせでは分解を防げない">×</span></td>
-</tr>
-<tr><th scope="row" class="md5-drug"><span class="md5-name">CAZ/AVI</span><span class="md5-inhibitor">アビバクタム</span></th>
-<td><span class="md5-status" aria-label="阻害薬が酵素を止め、抗菌薬を守る"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span><span class="md5-status-text" aria-hidden="true">阻害</span></span></td>
-<td><span class="md5-status" aria-label="阻害薬が酵素を止め、抗菌薬を守る"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span><span class="md5-status-text" aria-hidden="true">阻害</span></span></td>
-<td><span class="md5-status" aria-label="阻害薬が酵素を止め、抗菌薬を守る"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span><span class="md5-status-text" aria-hidden="true">阻害</span></span></td>
-<td><span class="md5-status" aria-label="阻害薬が酵素を止め、抗菌薬を守る"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span><span class="md5-status-text" aria-hidden="true">阻害</span></span></td>
-<td class="md5-metal"><span class="md5-no" aria-label="この組み合わせでは分解を防げない">×</span></td>
-</tr>
-<tr><th scope="row" class="md5-drug"><span class="md5-name">セフィデロコル</span><span class="md5-inhibitor">阻害薬なし</span></th>
-<td><span class="md5-status" aria-label="抗菌薬そのものが分解されにくい"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M20 3 14 13V33H26V13Z"/><path d="M9 33H31V37H23V45H17V37H9Z"/></svg></span><span class="md5-status-text" aria-hidden="true">安定</span></span></td>
-<td><span class="md5-status" aria-label="抗菌薬そのものが分解されにくい"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M20 3 14 13V33H26V13Z"/><path d="M9 33H31V37H23V45H17V37H9Z"/></svg></span><span class="md5-status-text" aria-hidden="true">安定</span></span></td>
-<td><span class="md5-status" aria-label="抗菌薬そのものが分解されにくい"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M20 3 14 13V33H26V13Z"/><path d="M9 33H31V37H23V45H17V37H9Z"/></svg></span><span class="md5-status-text" aria-hidden="true">安定</span></span></td>
-<td><span class="md5-status" aria-label="抗菌薬そのものが分解されにくい"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M20 3 14 13V33H26V13Z"/><path d="M9 33H31V37H23V45H17V37H9Z"/></svg></span><span class="md5-status-text" aria-hidden="true">安定</span></span></td>
-<td class="md5-metal"><span class="md5-status" aria-label="抗菌薬そのものが分解されにくい"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M20 3 14 13V33H26V13Z"/><path d="M9 33H31V37H23V45H17V37H9Z"/></svg></span><span class="md5-status-text" aria-hidden="true">安定</span></span></td>
-</tr>
-</tbody></table>
+<div id="md5-table-label" class="md5-table-label">酵素による分解を、何で防ぐか</div>
+<div class="md5-matrix" role="table" aria-labelledby="md5-table-label" aria-describedby="md5-scope md5-susceptibility">
+<div class="md5-row md5-head" role="row"><div class="md5-cell" role="columnheader"><span>薬剤</span><span class="md5-inhibitor">配合する阻害薬</span></div>
+<div class="md5-cell" role="columnheader"><span class="md5-enzyme">ESBL</span><span class="md5-class">クラス<span class="md5-class-letter">A</span></span></div>
+<div class="md5-cell" role="columnheader"><span class="md5-enzyme">AmpC</span><span class="md5-class">クラス<span class="md5-class-letter">C</span></span></div>
+<div class="md5-cell" role="columnheader"><span class="md5-enzyme">KPC</span><span class="md5-class">クラス<span class="md5-class-letter">A</span></span></div>
+<div class="md5-cell" role="columnheader"><span class="md5-enzyme">OXA-48<span class="md5-enzyme-suffix">型</span></span><span class="md5-class">クラス<span class="md5-class-letter">D</span></span></div>
+<div class="md5-cell md5-metal" role="columnheader"><span class="md5-enzyme">メタロ<span class="md5-enzyme-suffix">型</span></span><span class="md5-class">クラス<span class="md5-class-letter">B</span></span></div>
+</div>
+<div class="md5-row" role="row"><div class="md5-cell md5-drug" role="rowheader"><span class="md5-name">C/T</span><span class="md5-inhibitor">タゾバクタム</span></div>
+<div class="md5-cell" role="cell"><span class="md5-status"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span><span class="md5-status-text">阻害</span></span></div>
+<div class="md5-cell md5-pdc" role="cell" aria-describedby="md5-ct-note"><span class="md5-qualifier">緑膿菌</span><span class="md5-status"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M20 3 14 13V33H26V13Z"/><path d="M9 33H31V37H23V45H17V37H9Z"/></svg></span><span class="md5-status-text">PDC＊</span></span></div>
+<div class="md5-cell" role="cell"><span class="md5-no" role="img" aria-label="この組み合わせでは分解を防げない">×</span></div>
+<div class="md5-cell" role="cell"><span class="md5-no" role="img" aria-label="この組み合わせでは分解を防げない">×</span></div>
+<div class="md5-cell md5-metal" role="cell"><span class="md5-no" role="img" aria-label="この組み合わせでは分解を防げない">×</span></div>
+</div>
+<div class="md5-row" role="row"><div class="md5-cell md5-drug" role="rowheader"><span class="md5-name">IPM/REL</span><span class="md5-inhibitor">レレバクタム</span></div>
+<div class="md5-cell" role="cell"><span class="md5-status"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span><span class="md5-status-text">阻害</span></span></div>
+<div class="md5-cell" role="cell"><span class="md5-status"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span><span class="md5-status-text">阻害</span></span></div>
+<div class="md5-cell" role="cell"><span class="md5-status"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span><span class="md5-status-text">阻害</span></span></div>
+<div class="md5-cell" role="cell"><span class="md5-no" role="img" aria-label="この組み合わせでは分解を防げない">×</span></div>
+<div class="md5-cell md5-metal" role="cell"><span class="md5-no" role="img" aria-label="この組み合わせでは分解を防げない">×</span></div>
+</div>
+<div class="md5-row" role="row"><div class="md5-cell md5-drug" role="rowheader"><span class="md5-name">CAZ/AVI</span><span class="md5-inhibitor">アビバクタム</span></div>
+<div class="md5-cell" role="cell"><span class="md5-status"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span><span class="md5-status-text">阻害</span></span></div>
+<div class="md5-cell" role="cell"><span class="md5-status"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span><span class="md5-status-text">阻害</span></span></div>
+<div class="md5-cell" role="cell"><span class="md5-status"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span><span class="md5-status-text">阻害</span></span></div>
+<div class="md5-cell" role="cell"><span class="md5-status"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M5 9 20 4 35 9V24Q34 36 20 44Q6 36 5 24Z"/></svg></span><span class="md5-status-text">阻害</span></span></div>
+<div class="md5-cell md5-metal" role="cell"><span class="md5-no" role="img" aria-label="この組み合わせでは分解を防げない">×</span></div>
+</div>
+<div class="md5-row md5-cef" role="row"><div class="md5-cell md5-drug" role="rowheader"><span class="md5-name">セフィデロコル</span><span class="md5-inhibitor">阻害薬なし</span></div>
+<div class="md5-cell" role="cell"><span class="md5-status" role="img" aria-label="抗菌薬そのものが分解されにくい。感受性の確認が必要。"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M20 3 14 13V33H26V13Z"/><path d="M9 33H31V37H23V45H17V37H9Z"/></svg></span></span></div>
+<div class="md5-cell" role="cell"><span class="md5-status" role="img" aria-label="抗菌薬そのものが分解されにくい。感受性の確認が必要。"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M20 3 14 13V33H26V13Z"/><path d="M9 33H31V37H23V45H17V37H9Z"/></svg></span></span></div>
+<div class="md5-cell" role="cell"><span class="md5-status" role="img" aria-label="抗菌薬そのものが分解されにくい。感受性の確認が必要。"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M20 3 14 13V33H26V13Z"/><path d="M9 33H31V37H23V45H17V37H9Z"/></svg></span></span></div>
+<div class="md5-cell" role="cell"><span class="md5-status" role="img" aria-label="抗菌薬そのものが分解されにくい。感受性の確認が必要。"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M20 3 14 13V33H26V13Z"/><path d="M9 33H31V37H23V45H17V37H9Z"/></svg></span></span></div>
+<div class="md5-cell md5-metal" role="cell"><span class="md5-status" role="img" aria-label="抗菌薬そのものが分解されにくい。感受性の確認が必要。"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M20 3 14 13V33H26V13Z"/><path d="M9 33H31V37H23V45H17V37H9Z"/></svg></span></span></div>
+</div>
+<div class="md5-row" role="row"><div class="md5-cell md5-cef-note" role="cell" aria-colspan="6"><strong class="md5-status"><span class="md5-mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 48" width="40" height="48" focusable="false"><path d="M20 3 14 13V33H26V13Z"/><path d="M9 33H31V37H23V45H17V37H9Z"/></svg></span>分解されにくい</strong><span id="md5-susceptibility">酵素型だけでは有効性を判断できず、感受性の確認が必要。</span></div></div></div>
 <div id="md5-ct-note" class="md5-ct-note"><strong>＊緑膿菌のAmpC（PDC）に対して、セフトロザンが分解されにくい。</strong><p>タゾバクタムによるAmpC阻害は期待できない。</p><p>AmpC産生腸内細菌目には推奨しない。</p></div>
-<p id="md5-scope" class="md5-scope">この表は酵素による分解の回避を示す。酵素型だけでは有効性を判断できず、感受性の確認が必要。</p>
+<p id="md5-scope" class="md5-scope">この表は酵素による分解の回避を示す。</p>
 <p class="md5-takeaway">この4剤の中で、<strong>メタロ型</strong>の産生菌にも活性を期待できるのは<strong>セフィデロコル</strong>。感受性の確認が必要。</p>
 <div class="md5-entry"><strong class="md5-entry-label">セフィデロコルが菌の中へ入る仕組み</strong><div class="md5-entry-body"><div class="md5-iron">
       <span class="md5-icon" aria-hidden="true">

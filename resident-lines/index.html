@@ -3067,6 +3067,160 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     break-inside: avoid;
   }
 }
+/* rbline_tip */
+.rbline_tip {
+  width: 100%;
+  max-width: 52rem;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.rbline_tip .rbline_tip-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--ts-ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rbline_tip text {
+  fill: var(--ts-ink);
+  stroke: none;
+  font-size: 24px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.rbline_tip .rbline_tip-frame {
+  fill: var(--ts-paper);
+  stroke: var(--ts-line);
+  stroke-width: 1.5;
+}
+
+.rbline_tip .rbline_tip-vessel-fill {
+  fill: var(--ts-violet-s);
+}
+
+.rbline_tip .rbline_tip-vessel-outline {
+  fill: none;
+  stroke: var(--ts-violet);
+  stroke-width: 1.7;
+}
+
+.rbline_tip .rbline_tip-airway {
+  fill: color-mix(in srgb, var(--ts-paper) 75%, var(--ts-line));
+  fill-opacity: .72;
+  stroke: var(--ts-sub);
+  stroke-width: 1.7;
+}
+
+.rbline_tip .rbline_tip-zone {
+  fill: var(--ts-teal-s);
+  fill-opacity: .8;
+}
+
+.rbline_tip .rbline_tip-zone-edges {
+  stroke: var(--ts-teal);
+  stroke-width: 1.6;
+}
+
+.rbline_tip .rbline_tip-guide,
+.rbline_tip .rbline_tip-measure,
+.rbline_tip .rbline_tip-boundary,
+.rbline_tip .rbline_tip-leader {
+  fill: none;
+  stroke: var(--ts-sub);
+  stroke-width: 1.5;
+}
+
+.rbline_tip .rbline_tip-guide {
+  stroke-dasharray: 2 5;
+}
+
+.rbline_tip .rbline_tip-boundary {
+  stroke: var(--ts-ink);
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+
+.rbline_tip .rbline_tip-landmark {
+  fill: var(--ts-sub);
+}
+
+.rbline_tip .rbline_tip-right {
+  color: var(--ts-teal);
+}
+
+.rbline_tip .rbline_tip-left {
+  color: var(--ts-orange);
+}
+
+.rbline_tip .rbline_tip-catheter-leader,
+.rbline_tip .rbline_tip-catheter {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.rbline_tip .rbline_tip-catheter {
+  stroke-width: 3.5;
+}
+
+.rbline_tip .rbline_tip-tip {
+  fill: currentColor;
+  stroke: var(--ts-paper);
+  stroke-width: 1.7;
+}
+
+.rbline_tip .rbline_tip-entry rect {
+  stroke: currentColor;
+  stroke-width: 1.4;
+}
+
+.rbline_tip .rbline_tip-entry text {
+  font-weight: 700;
+}
+
+.rbline_tip .rbline_tip-entry.rbline_tip-right rect,
+.rbline_tip .rbline_tip-zone-label rect {
+  fill: var(--ts-teal-s);
+}
+
+.rbline_tip .rbline_tip-entry.rbline_tip-left rect {
+  fill: var(--ts-orange-s);
+}
+
+.rbline_tip .rbline_tip-zone-label rect {
+  stroke: var(--ts-teal);
+}
+
+.rbline_tip .rbline_tip-vessel-label rect {
+  fill: var(--ts-violet-s);
+  stroke: var(--ts-violet);
+}
+
+.rbline_tip .rbline_tip-neutral-label rect {
+  fill: var(--ts-paper);
+  stroke: var(--ts-line);
+}
+
+.rbline_tip .rbline_tip-footer-rule {
+  stroke: var(--ts-line);
+}
+
+.rbline_tip .rbline_tip-orientation {
+  fill: var(--ts-sub);
+}
+
+.rbline_tip .rbline_tip-orientation[text-anchor="start"] {
+  text-anchor: start;
+}
+
+.rbline_tip .rbline_tip-orientation[text-anchor="end"] {
+  text-anchor: end;
+}
 figure.fig.cx-fig svg{filter:none !important}
 </style>
 <style id="rs-fluid">
@@ -3574,34 +3728,78 @@ figure.fig.cx-fig svg{filter:none !important}
 </table>
 <p class="rbline-abbr">出典：<span class="src ext">AoA2025</span>。体格で変わるので、入れた後に画像で確かめる。右と左は患者から見た側。</p>
 </div>
-<figure class="fig rbline-tipfig">
-<svg class="rbline-tip" viewBox="0 0 640 500" role="img" aria-label="胸部X線の正面像の模式図。気管分岐部と、上大静脈と右房の境、先端を置く範囲の帯、右内頸と左内頸から入れた2本のカテーテル">
-<rect class="band" x="112" y="262" width="236" height="84" rx="8"/>
-<path class="ves" d="M196 20 Q232 64 244 102"/>
-<path class="ves" d="M444 20 L438 80 Q428 108 386 112 L280 118"/>
-<rect class="ves" x="236" y="100" width="44" height="206" rx="16"/>
-<ellipse class="ves" cx="252" cy="384" rx="80" ry="60"/>
-<path class="air" d="M300 20 V196 L226 250 M336 20 V196 L420 250 M318 214 L246 266 M318 214 L402 264"/>
-<path class="cj" d="M236 306 H392"/>
-<path class="cr" d="M200 24 Q234 66 250 104 L252 298"/>
-<path class="cl" d="M440 24 L434 82 Q424 104 384 106 L282 114 Q266 118 266 140 L266 292"/>
-<circle class="tip-r" cx="252" cy="298" r="7"/>
-<circle class="tip-l" cx="266" cy="292" r="7"/>
-<path class="lead" d="M326 214 H446 M348 330 L440 360 M190 160 H236"/>
-<text class="t-teal" x="104" y="96">右内頸 13〜15 cm</text>
-<text class="t-orange" x="540" y="144">左内頸 17〜20 cm</text>
-<text class="t-sub" x="368" y="60">気管</text>
-<text x="530" y="214">気管分岐部</text>
-<text class="t-sub" x="128" y="160">上大静脈</text>
-<text class="t-sub" x="252" y="410">右房</text>
-<text x="506" y="306">上大静脈と右房の境</text>
-<text class="t-teal" x="530" y="366">先端を置く範囲</text>
-<text class="t-sub" x="70" y="476">患者の右</text>
-<text class="t-sub" x="570" y="476">患者の左</text>
-</svg>
+<figure class="fig ts-fig cx-fig" data-mo="none">
+<div class="rbline_tip">
+  <svg class="rbline_tip-diagram" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 505" width="640" height="505" role="img" aria-labelledby="rbline_tip-title rbline_tip-labels">
+    <title id="rbline_tip-title">CVCの先端を置く位置</title>
+    <defs>
+      <path id="rbline_tip-vessel-shape" d="M229 100 H273 V137 Q273 160 298 160 H347 Q375 160 375 133 V100 H418 V134 Q418 194 352 194 H318 Q294 194 294 218 V324 Q294 346 313 360 Q340 380 340 411 C340 443 312 461 272 461 C224 461 190 441 190 408 C190 388 202 374 216 362 Q229 350 229 325 Z"/>
+      <clipPath id="rbline_tip-vessel-clip">
+        <use href="#rbline_tip-vessel-shape"/>
+      </clipPath>
+    </defs>
+
+    <rect class="rbline_tip-frame" x="1" y="1" width="638" height="503" rx="18"/>
+
+    <g aria-hidden="true">
+      <use class="rbline_tip-vessel-fill" href="#rbline_tip-vessel-shape"/>
+      <path class="rbline_tip-airway" d="M315 117 V219 Q315 240 291 249 L211 279 L220 302 L306 271 Q326 264 337 248 Q350 263 370 270 L469 297 L477 274 L379 247 Q358 240 358 219 V117"/>
+      <g clip-path="url(#rbline_tip-vessel-clip)">
+        <rect class="rbline_tip-zone" x="190" y="299" width="151" height="85"/>
+        <path class="rbline_tip-zone-edges" d="M190 299 H341 M190 384 H341"/>
+      </g>
+      <use class="rbline_tip-vessel-outline" href="#rbline_tip-vessel-shape"/>
+
+      <path class="rbline_tip-guide" d="M403 248 H601 M354 356 H601"/>
+      <path class="rbline_tip-measure" d="M601 248 V356 M592 248 H610 M592 356 H610 M582 323 H601"/>
+      <path class="rbline_tip-boundary" d="M214 356 H354"/>
+      <path class="rbline_tip-leader" d="M354 356 V392 H377 M421 215 H393 L337 248 M172 205 H229 M204 328 H229 M146 422 H192"/>
+      <circle class="rbline_tip-landmark" cx="337" cy="248" r="3.5"/>
+
+      <path class="rbline_tip-catheter-leader rbline_tip-right" d="M158 66 V81 H248 V102"/>
+      <path class="rbline_tip-catheter-leader rbline_tip-left" d="M482 66 V81 H396 V102"/>
+      <path class="rbline_tip-catheter rbline_tip-right" d="M248 102 V342"/>
+      <path class="rbline_tip-catheter rbline_tip-left" d="M396 102 V133 Q396 177 352 177 H305 Q274 177 274 208 V342"/>
+      <circle class="rbline_tip-tip rbline_tip-right" cx="248" cy="342" r="6.5"/>
+      <circle class="rbline_tip-tip rbline_tip-left" cx="274" cy="342" r="6.5"/>
+
+      <path class="rbline_tip-footer-rule" d="M20 471 H620"/>
+    </g>
+
+    <g id="rbline_tip-labels">
+      <g class="rbline_tip-entry rbline_tip-right">
+        <rect x="20" y="20" width="276" height="46" rx="8"/>
+        <text x="158" y="43">右内頸 13〜15 cm</text>
+      </g>
+      <g class="rbline_tip-entry rbline_tip-left">
+        <rect x="344" y="20" width="276" height="46" rx="8"/>
+        <text x="482" y="43">左内頸 17〜20 cm</text>
+      </g>
+      <g class="rbline_tip-vessel-label">
+        <rect x="20" y="184" width="152" height="42" rx="7"/>
+        <text x="96" y="205">上大静脈</text>
+        <rect x="20" y="401" width="126" height="42" rx="7"/>
+        <text x="83" y="422">右房</text>
+      </g>
+      <g class="rbline_tip-zone-label">
+        <rect x="20" y="307" width="184" height="42" rx="7"/>
+        <text x="112" y="328">先端を置く範囲</text>
+      </g>
+      <g class="rbline_tip-neutral-label">
+        <rect x="421" y="194" width="169" height="42" rx="7"/>
+        <text x="505.5" y="215">気管分岐部</text>
+        <rect x="341" y="302" width="241" height="42" rx="7"/>
+        <text x="461.5" y="323">椎体2つ分か約4 cm</text>
+        <rect x="377" y="371" width="243" height="42" rx="7"/>
+        <text x="498.5" y="392">上大静脈と右房の境</text>
+      </g>
+      <text class="rbline_tip-orientation" x="20" y="487" text-anchor="start">患者の右</text>
+      <text class="rbline_tip-orientation" x="620" y="487" text-anchor="end">患者の左</text>
+    </g>
+  </svg>
+</div>
 <figcaption>図3. CVCの先端を置く位置（胸部X線の正面像の模式図）。帯は右主気管支の下の縁から右房の上部までで、先端がこの中にあればよい。上大静脈と右房の境は、気管分岐部から椎体2つ分か約4 cm下にある。略語：CVC＝中心静脈カテーテル。出典：AoA2025 の記載をもとに作図。</figcaption>
 </figure>
-
 <p class="figread"><strong>図の読み方</strong> — 図の左が患者の右です。右内頸から入れたカテーテル（ティール）はおよそ13〜15 cm、左内頸から入れたカテーテル（オレンジ）はおよそ17〜20 cmで境に届きます。先端が帯より上にあれば浅すぎるので、長さと画像を見直します<span class="src ext">AoA2025</span>。</p>
 <p>胸部X線では、気管分岐部を目印にします。上大静脈と右房の境は、気管分岐部から椎体2つ分か約4 cm下にあります。先端は、右主気管支の下の縁から右房の上部までに見えていればよい位置です<span class="src ext">AoA2025</span>。左から入れたカテーテルは、先端が上大静脈の壁に斜めに当たりやすいので、深さが足りているかをとくに見ます。</p>
 <p>大腿から入れるCVCの先端は下大静脈に置くのが望ましく、20 cm以上のカテーテルを使います。25 cmのほうが下大静脈に届きやすいとされています<span class="src ext">AoA2025</span>。</p>

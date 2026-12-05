@@ -2387,6 +2387,8 @@ td.ts-src{color:var(--ts-sub);font-size:.8rem}
 @media screen{html.ts-on .ts-step [data-st].ts-hid{display:none}}
 @media print{.ar-says{display:block}}
 .ar-gap{margin-top:.8rem}
+.ar-howto{margin:0 0 .8rem;padding:.6rem .8rem;border-left:3px solid var(--ts-teal);border-radius:6px;background:var(--ts-teal-s);font-size:.88rem;line-height:1.75}
+.ar-howto b{display:block;margin:0 0 .15rem;font-weight:700}
 .cp-legend .cp-lg{white-space:normal}
 .tf-row.c4{grid-template-columns:repeat(4,1fr)}
 @media screen and (max-width:760px){.tf-row.c4{grid-template-columns:1fr 1fr}}
@@ -2863,37 +2865,40 @@ details.inf-abd > summary{cursor:pointer;font-weight:700;color:var(--accent)}
 .cr2-notes li + li { margin-top: 4px; }
 .cr2-table > caption, .cr2-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.cr2-entry { width: fit-content; max-width: 100%; margin: 0 auto !important; padding: 12px 24px !important; background: var(--code); border: 1px solid var(--line); border-radius: 8px; text-align: center; font-size: 16px; font-weight: 700; }
+.cr2-figure.cr2-remove { font-size: .875rem; }
+.cr2-remove .cr2-small, .cr2-remove .cr2-reference { font-size: .82rem; }
+.cr2-entry { width: fit-content; max-width: 100%; margin: 0 auto !important; padding: 12px 24px !important; background: var(--code); border: 1px solid var(--line); border-radius: 8px; text-align: center; font-size: 1rem; font-weight: 700; }
 .cr2-reason-group { position: relative; margin-top: 30px; padding: 18px; border: 1px solid var(--line); border-radius: 8px; }
 .cr2-reason-group::before { content: ""; position: absolute; width: 1px; height: 30px; background: var(--muted); top: -31px; left: 50%; }
-.cr2-question { font-size: 18px; font-weight: 750; text-align: center; }
+.cr2-question { font-size: 1.125rem; font-weight: 750; text-align: center; }
 .cr2-reasons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
 .cr2-reason { border: 1px solid var(--line); border-radius: 6px; padding: 14px; background: var(--code); min-width: 0; }
-.cr2-any { display: inline-block; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; background: var(--bg); padding: 1px 8px !important; font-size: 12px; }
-.cr2-reason-title { font-size: 16px; font-weight: 750; margin: 9px 0 !important; }
+.cr2-reason-title { font-size: 1rem; font-weight: 750; margin-bottom: 9px !important; }
 .cr2-list { padding: 0 0 0 1.2em; list-style: disc; }
 .cr2-list li + li { margin-top: 8px; }
-.cr2-branches { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: 24px; position: relative; padding-top: 40px; }
-.cr2-branches::before { content: ""; position: absolute; top: 0; left: 50%; height: 20px; width: 1px; background: var(--muted); }
+.cr2-branches { --cr2-branch-gap: 24px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: var(--cr2-branch-gap); position: relative; padding-top: 40px; }
+.cr2-branches::before { content: ""; position: absolute; top: 0; left: 50%; height: 21px; width: 1px; background: var(--muted); }
+.cr2-branches::after { content: ""; position: absolute; top: 20px; left: calc((100% - var(--cr2-branch-gap)) / 7); right: calc((100% - var(--cr2-branch-gap)) * 5 / 14 - 1px); height: 1px; background: var(--muted); }
 .cr2-branch { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
-.cr2-branch::before { content: ""; position: absolute; top: -21px; height: 20px; width: 1px; left: 50%; background: var(--muted); }
-.cr2-yes::after, .cr2-no::after { content: ""; position: absolute; top: -21px; height: 1px; background: var(--muted); }
-.cr2-yes::after { left: 50%; width: calc(125% + 12px); }
-.cr2-no::after { right: 50%; width: calc(20% + 12px); }
-.cr2-branch-label { padding: 10px 12px !important; border-bottom: 1px solid var(--line); background: var(--code); border-radius: 7px 7px 0 0; text-align: center; font-size: 13px; }
-.cr2-branch-label b { font-size: 16px; }
+.cr2-branch::before { content: ""; position: absolute; top: -21px; height: 21px; width: 1px; left: 50%; background: var(--muted); }
+.cr2-branch-label { padding: 10px 12px !important; border-bottom: 1px solid var(--line); background: var(--code); border-radius: 7px 7px 0 0; text-align: center; font-size: .82rem; }
+.cr2-branch-label b { font-size: 1rem; }
 .cr2-branch-label span { display: inline-block; }
 .cr2-remove-now { background: var(--danger); color: var(--bg); padding: 20px 12px; text-align: center; margin: 16px 16px 0; border-radius: 6px; }
-.cr2-destination { font-size: 30px; font-weight: 750; }
-.cr2-wire-note { font-size: 12px; padding: 12px 16px 18px !important; color: var(--muted); }
+.cr2-destination { font-size: 1.875rem; font-weight: 750; }
+.cr2-wire-note { font-size: .82rem; padding: 12px 16px 18px !important; color: var(--muted); }
 .cr2-type-prompt { text-align: center; padding: 12px 12px 0 !important; font-weight: 700; }
 .cr2-types { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 12px; }
 .cr2-type { min-width: 0; border: 1px solid var(--line); border-radius: 6px; padding: 14px; }
 .cr2-type-title { font-weight: 650; }
-.cr2-type-outcome { font-size: 20px; line-height: 1.5; font-weight: 750; margin: 12px 0 !important; }
+.cr2-type-outcome { font-size: 1.25rem; line-height: 1.5; font-weight: 750; margin: 12px 0 !important; }
+.cr2-type-outcome small { font-size: 1.04rem; }
 .cr2-practical { background: var(--danger-soft); }
 .cr2-retain { background: var(--good-soft); }
-.cr2-retain-note { border-top: 1px solid var(--line); padding-top: 10px !important; margin-top: 12px !important; font-size: 12px; }
+.cr2-retain .cr2-retain-prompt { margin-top: 8px; font-weight: 650; }
+.cr2-retain .cr2-retain-conditions { margin-top: 4px; }
+.cr2-retain-conditions li + li { margin-top: 2px; }
+.cr2-retain-note { border-top: 1px solid var(--line); padding-top: 10px !important; margin-top: 12px !important; font-size: .82rem; }
 .cr2-reference { margin-top: 16px !important; }
 
 @media (min-width: 601px) and (max-width: 850px) {
@@ -2902,10 +2907,8 @@ details.inf-abd > summary{cursor:pointer;font-weight:700;color:var(--accent)}
   .cr2-reason-group { padding: 12px; }
   .cr2-reasons { gap: 8px; }
   .cr2-reason { padding: 10px; }
-  .cr2-branches { grid-template-columns: minmax(0, .8fr) minmax(0, 2fr); gap: 16px; }
+  .cr2-branches { --cr2-branch-gap: 16px; }
   .cr2-types { grid-template-columns: minmax(0, 1fr); }
-  .cr2-yes::after { width: calc(125% + 8px); }
-  .cr2-no::after { width: calc(20% + 8px); }
 }
 @media (max-width: 600px) {
   .cr2-figure { font-size: 14px; padding: 14px; border-radius: 8px; }
@@ -2927,18 +2930,25 @@ details.inf-abd > summary{cursor:pointer;font-weight:700;color:var(--accent)}
   .cr2-condition { margin-bottom: 6px !important; }
   .cr2-confirmed .cr2-interpretation { font-size: 20px; }
   .cr2-notes { margin-top: 12px !important; }
-  .cr2-entry { font-size: 15px; padding: 12px !important; }
+  .cr2-entry { font-size: .9375rem; padding: 12px !important; }
   .cr2-reason-group { padding: 12px; margin-top: 24px; }
   .cr2-reason-group::before { height: 24px; top: -25px; }
-  .cr2-question { font-size: 17px; }
+  .cr2-question { font-size: 1.0625rem; }
   .cr2-reasons { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .cr2-reason { padding: 12px; }
-  .cr2-branches { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 24px; }
-  .cr2-branches::before { height: 24px; }
-  .cr2-branch::before, .cr2-branch::after { display: none; }
+  .cr2-branches {
+    --cr2-branch-gap: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 0 0 20px;
+  }
+  .cr2-branches::before { left: 7px; height: 24px; }
+  .cr2-branches::after { display: none; }
+  .cr2-branch::before { top: 1.4rem; left: -14px; width: 14px; height: 1px; }
+  .cr2-branch::after { content: ""; position: absolute; left: -14px; background: var(--muted); width: 1px; }
+  .cr2-yes::after { top: -1px; bottom: calc(-1px - var(--cr2-branch-gap)); }
+  .cr2-no::after { top: -1px; height: calc(1.4rem + 2px); }
   .cr2-types { grid-template-columns: minmax(0, 1fr); }
   .cr2-type { padding: 14px; }
-  .cr2-type-outcome { font-size: 20px; }
 }
 @media print {
   .cr2-figure, .cr2-figure * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -4752,8 +4762,8 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
     <div class="cr2-figure cr2-remove" role="group" aria-label="カテーテルの抜去と温存候補の判断">
       <p class="cr2-entry">カテーテルが感染源と考える（<span class="cr2-nw">CRBSI</span> を疑う、または確定）</p>
       <div class="cr2-reason-group">
-        <p class="cr2-question">抜く条件が1つでも当てはまるか</p>
-        <div class="cr2-reasons"><div class="cr2-reason"><p class="cr2-any">どれか1つ</p><p class="cr2-reason-title">患者の状態と合併症</p><ul class="cr2-list"><li><span class="cr2-nw">敗血症性ショック</span>か重い<span class="cr2-nw">敗血症</span></li><li>刺入部の膿、<span class="cr2-nw">トンネル感染</span>、<span class="cr2-nw">ポケット感染</span></li><li><span class="cr2-nw">免疫不全</span>（<span class="cr2-nw">好中球</span> <span class="cr2-nw">500/mm³ 未満</span>、<span class="cr2-nw">臓器移植</span>）</li><li><span class="cr2-nw">化膿性血栓性静脈炎</span>か<span class="cr2-nw">心内膜炎</span></li></ul></div><div class="cr2-reason"><p class="cr2-any">どれか1つ</p><p class="cr2-reason-title">菌</p><ul class="cr2-list"><li><span class="cr2-nw">黄色ブドウ球菌</span>、<span class="cr2-nw">緑膿菌</span>、真菌（<span class="cr2-nw">カンジダ</span>など）、抗酸菌（長期型でも抜く）</li><li>短期型ならさらに、ほかの<span class="cr2-nw">グラム陰性桿菌</span>と<span class="cr2-nw">腸球菌</span>も抜く</li></ul></div><div class="cr2-reason"><p class="cr2-any">どれか1つ</p><p class="cr2-reason-title">経過</p><ul class="cr2-list"><li>適切な抗菌薬を始めて<span class="cr2-nw">72時間</span>たっても血液培養が陽性</li></ul></div></div>
+        <p class="cr2-question">次の条件が1つでも当てはまるか</p>
+        <div class="cr2-reasons"><div class="cr2-reason"><p class="cr2-reason-title">患者の状態と合併症</p><ul class="cr2-list"><li><span class="cr2-nw">敗血症性ショック</span>か重い<span class="cr2-nw">敗血症</span></li><li>刺入部の膿、<span class="cr2-nw">トンネル感染</span>、<span class="cr2-nw">ポケット感染</span></li><li><span class="cr2-nw">免疫不全</span>（<span class="cr2-nw">好中球</span> <span class="cr2-nw">500/mm³ 未満</span>、<span class="cr2-nw">臓器移植</span>）</li><li><span class="cr2-nw">化膿性血栓性静脈炎</span>か<span class="cr2-nw">心内膜炎</span></li></ul></div><div class="cr2-reason"><p class="cr2-reason-title">菌</p><ul class="cr2-list"><li><span class="cr2-nw">黄色ブドウ球菌</span>、<span class="cr2-nw">緑膿菌</span>、真菌（<span class="cr2-nw">カンジダ</span>など）、抗酸菌（長期型でも抜く）</li><li>短期型ならさらに、ほかの<span class="cr2-nw">グラム陰性桿菌</span>と<span class="cr2-nw">腸球菌</span>も抜く</li></ul></div><div class="cr2-reason"><p class="cr2-reason-title">経過</p><ul class="cr2-list"><li>適切な抗菌薬を始めて<span class="cr2-nw">72時間</span>たっても血液培養が陽性</li></ul></div></div>
       </div>
       <div class="cr2-branches">
         <div class="cr2-branch cr2-yes">
@@ -4764,7 +4774,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
           <p class="cr2-wire-note">ガイドワイヤで同じ場所に入れ替えない</p>
         </div>
         <div class="cr2-branch cr2-no">
-          <p class="cr2-branch-label"><b>いいえ</b><span>（抜く条件なし）</span></p>
+          <p class="cr2-branch-label"><b>いいえ</b><span>（どの条件も当てはまらない）</span></p>
           <p class="cr2-type-prompt">カテーテルの種類で分ける</p>
           <div class="cr2-types">
             <div class="cr2-type cr2-practical">
@@ -4773,7 +4783,13 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
               <p class="cr2-small">SRLF2020：<span class="cr2-nw">ICU</span> の確定した <span class="cr2-nw">CRBSI</span> は菌を問わず抜く（本文 <span class="cr2-nw">§5-2</span>）</p>
             </div>
             <div class="cr2-type cr2-retain">
-              <p class="cr2-type-title">長期型で、次をすべて満たすときだけ：入れ替えが難しい、<span class="cr2-nw">CoNS</span> などの毒性の低い菌、合併症なし</p>
+              <p class="cr2-type-title">長期型</p>
+              <p class="cr2-retain-prompt">次をすべて満たすときだけ</p>
+              <ul class="cr2-list cr2-retain-conditions">
+                <li>入れ替えが難しい</li>
+                <li><span class="cr2-nw">CoNS</span> などの毒性の低い菌</li>
+                <li>合併症なし</li>
+              </ul>
               <p class="cr2-type-outcome">残す候補</p>
               <ul class="cr2-list">
                 <li>全身の抗菌薬とロック療法を併用（<span class="cr2-nw">CoNS</span> は<span class="cr2-nw">10〜14日</span>）</li>
@@ -4786,7 +4802,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
       </div>
       <p class="cr2-reference">出典：IDSA2009、ICM2020-BSI、SRLF2020（数値と菌の並びはこれらによる）</p>
     </div>
-<figcaption>図3. <b>カテーテルを抜くか、残す候補にするかの判断</b><br><small>略語：CRBSI＝カテーテル関連血流感染、CoNS＝コアグラーゼ陰性ブドウ球菌。出典：IDSA2009-CRBSI、ICM2020-BSI、SRLF2020。</small></figcaption>
+<figcaption>図3. <b>カテーテルを抜くか、残す候補にするかの判断</b><br><small>略語：CRBSI＝カテーテル関連血流感染、CoNS＝コアグラーゼ陰性ブドウ球菌、CVC＝中心静脈カテーテル。出典：IDSA2009-CRBSI、ICM2020-BSI、SRLF2020。</small></figcaption>
 </figure>
 <details class="rd-ev"><summary>根拠を見る：抜く場面ごとの出典と格付け（表6）</summary>
 <div class="tablewrap">

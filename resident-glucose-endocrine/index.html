@@ -2316,6 +2316,235 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .gl-ts-out span{font-size:.84rem}
 .gl-ts-note{flex-direction:column;gap:.1rem;font-size:.82rem;padding:.4rem .6rem}
 }
+/* gl_endo */
+.gl_endo {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--ts-ink);
+  font-size: .9rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.gl_endo *, .gl_endo *::before, .gl_endo *::after, .gl_endo::before, .gl_endo::after {
+  box-sizing: inherit;
+}
+
+.gl_endo p, .gl_endo ul {
+  margin: 0;
+}
+
+.gl_endo .gl_endo-banner {
+  padding: .76rem .85rem;
+  border-radius: .65rem;
+  background: var(--ts-teal);
+  color: var(--ts-paper);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.gl_endo .gl_endo-cards {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: .75rem;
+  padding-block-start: 1.15rem;
+}
+
+.gl_endo .gl_endo-cards::before, .gl_endo .gl_endo-cards::after,
+.gl_endo .gl_endo-card::before {
+  position: absolute;
+  border-color: var(--ts-teal);
+  border-style: solid;
+  border-width: 0;
+  content: "";
+}
+
+.gl_endo .gl_endo-cards::before {
+  inset-block-start: .55rem;
+  inset-inline: calc(12.5% - .28125rem);
+  border-block-start-width: 1px;
+}
+
+.gl_endo .gl_endo-cards::after {
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  block-size: .55rem;
+  border-inline-start-width: 1px;
+}
+
+.gl_endo .gl_endo-card {
+  position: relative;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: auto auto 1fr;
+  grid-template-rows: subgrid;
+  min-inline-size: 0;
+  border: 1px solid var(--ts-line);
+  border-radius: .65rem;
+  background: var(--ts-paper);
+}
+
+.gl_endo .gl_endo-card::before {
+  inset-block-end: 100%;
+  inset-inline-start: 50%;
+  block-size: calc(.6rem + 1px);
+  border-inline-start-width: 1px;
+}
+
+.gl_endo .gl_endo-name {
+  padding: .65rem .7rem;
+  border-radius: calc(.65rem - 1px) calc(.65rem - 1px) 0 0;
+  background: var(--ts-teal-s);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.gl_endo .gl_endo-clues, .gl_endo .gl_endo-treatment {
+  padding: .6rem .7rem .7rem;
+}
+
+.gl_endo .gl_endo-treatment {
+  border-block-start: 1px solid var(--ts-line);
+}
+
+.gl_endo .gl_endo-label {
+  margin-block-end: .25rem;
+  color: var(--ts-sub);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.gl_endo .gl_endo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.gl_endo .gl_endo-chips li {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: .18rem .45rem;
+  border-radius: .38rem;
+  background: var(--ts-teal-s);
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.gl_endo .gl_endo-chips li:first-child {
+  background: var(--ts-teal);
+  color: var(--ts-paper);
+}
+
+.gl_endo .gl_endo-dose {
+  white-space: nowrap;
+}
+
+.gl_endo .gl_endo-note {
+  margin-block-start: .35rem;
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+.gl_endo .gl_endo-order {
+  display: grid;
+  row-gap: .4rem;
+  margin-block-start: .9rem;
+}
+
+.gl_endo .gl_endo-order-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.gl_endo .gl_endo-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(.65rem, 4%, 2.25rem) minmax(0, 4.4rem) clamp(.65rem, 4%, 2.25rem) minmax(0, 1.45fr);
+  align-items: center;
+  justify-items: stretch;
+  gap: .35rem;
+  padding: .36rem max(.55rem, calc((100% - 35rem) / 2));
+  border-radius: .55rem;
+  background: var(--ts-orange-s);
+  font-size: .86rem;
+  text-align: center;
+}
+
+.gl_endo .gl_endo-step {
+  padding: .25rem .35rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .35rem;
+  background: var(--ts-paper);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.gl_endo .gl_endo-step-last {
+  grid-column: 5;
+}
+
+.gl_endo .gl_endo-arrow {
+  position: relative;
+  block-size: 2px;
+  margin-inline-end: 2px;
+  background: var(--ts-orange);
+}
+
+.gl_endo .gl_endo-arrow::after {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 1.5px;
+  inline-size: .38rem;
+  block-size: .38rem;
+  border-block-start: 2px solid var(--ts-orange);
+  border-inline-end: 2px solid var(--ts-orange);
+  transform: translateY(-50%) rotate(45deg);
+  content: "";
+}
+
+.gl_endo .gl_endo-arrow-wide {
+  grid-column: 2 / 5;
+}
+
+.gl_endo .gl_endo-interval {
+  font-weight: 700;
+}
+
+.gl_endo .gl_endo-footer {
+  margin-block-start: .65rem;
+  padding-block-start: .55rem;
+  border-block-start: 1px solid var(--ts-line);
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+@media screen and (max-width: 600px) {
+  .gl_endo .gl_endo-cards {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    row-gap: .55rem;
+    padding-block-start: .65rem;
+  }
+
+  .gl_endo .gl_endo-cards::before, .gl_endo .gl_endo-cards::after,
+  .gl_endo .gl_endo-card::before {
+    display: none;
+  }
+
+  .gl_endo .gl_endo-card {
+    grid-row: auto;
+    grid-template-rows: auto auto 1fr;
+  }
+}
 figure.fig.cx-fig svg{filter:none !important}
 </style>
 <style id="rs-fluid">
@@ -2445,7 +2674,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">血糖管理と内分泌緊急症</h1>
 <p class="sub">血糖は180で始めて低血糖を仕組みで防ぎ、内分泌緊急症は結果を待たずに治療を始め、順序だけは崩さない — ICUの血糖、周術期の血糖、副腎、下垂体、甲状腺クリーゼ（要点）、粘液水腫性昏睡と甲状腺検査</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-04</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-05</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -2894,12 +3123,96 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 <h3 id="rs-s5-4">5-4. ほかの緊急症との重なり</h3>
 <p class="rd-lead">1つの診断で止まりません。甲状腺クリーゼとDKAの同時発症26例のレビューでは、88%が女性、死亡15%で、抗甲状腺薬と糖尿病薬の服薬中断が共通の誘因でした<span class="src vault">BMCEndocrDisord2019</span>。</p>
 <p>発熱、頻脈、意識障害、消化器症状は、副腎クリーゼ、甲状腺クリーゼ、敗血症、DKAのどれでも起こります。決め手になるのは、副腎クリーゼの低Na血症と低血糖、甲状腺クリーゼの熱に不釣り合いな頻脈、DKAのケトンとアシドーシスです<span class="src vault">Lancet2021</span><span class="src vault">JCEM2026</span><span class="src vault">DiabetesCare2024</span>。同時に起きていれば、両方の治療を並行して始めます<span class="src vault">BMCEndocrDisord2019</span>。</p>
-<figure class="fig">
-<div class="nf"><div class="nf-flow"><div class="nf-root">内分泌緊急症を疑ったら — 採血だけして、結果は待たない</div><div class="nf-groups" style="--nf-cols:1fr 1fr 1fr 1fr;--nf-bl:12.5%;--nf-br:12.5%"><div class="nf-group"><div class="nf-gh">副腎クリーゼ</div><div class="nf-cards"><div class="nf-card"><div class="nf-q">手がかり</div><div class="nf-a">倦怠・消化器症状、低Na、ステロイド内服中の嘔吐・下痢</div></div><div class="nf-card"><div class="nf-q">すぐに</div><div class="nf-a"><span class="nf-chip is-fill">ヒドロコルチゾン100 mg</span></div><div class="nf-note">生理食塩液の点滴と同時に</div></div></div></div><div class="nf-group"><div class="nf-gh">下垂体卒中</div><div class="nf-cards"><div class="nf-card"><div class="nf-q">手がかり</div><div class="nf-a">突然の激しい頭痛、視覚障害・眼球運動麻痺</div></div><div class="nf-card"><div class="nf-q">すぐに</div><div class="nf-a"><span class="nf-chip is-fill">ステロイド補充</span></div><div class="nf-note">CT・MRIと脳神経外科</div></div></div></div><div class="nf-group"><div class="nf-gh">甲状腺クリーゼ</div><div class="nf-cards"><div class="nf-card"><div class="nf-q">手がかり</div><div class="nf-a">発熱・不釣り合いな頻脈・意識障害・心不全・消化器症状</div></div><div class="nf-card"><div class="nf-q">すぐに</div><div class="nf-a"><span class="nf-chip is-fill">チオナミド</span> <span class="nf-chip">β遮断</span> <span class="nf-chip">ヒドロコルチゾン</span></div><div class="nf-note">ヨウ素は1時間以上後</div></div></div></div><div class="nf-group"><div class="nf-gh">粘液水腫性昏睡</div><div class="nf-cards"><div class="nf-card"><div class="nf-q">手がかり</div><div class="nf-a">低体温、意識の変容、徐脈、甲状腺機能低下症の既往</div></div><div class="nf-card"><div class="nf-q">すぐに</div><div class="nf-a"><span class="nf-chip is-fill">ヒドロコルチゾン100 mg</span> <span class="nf-chip">レボチロキシン静注</span></div><div class="nf-note">毛布で受動的に加温</div></div></div></div></div><div class="nf-band is-accent"><span class="nf-bh">順序だけは守る</span><span class="nf-to">→</span><span>ステロイドが先で甲状腺ホルモンは後。チオナミドが先でヨウ素は後</span></div></div><p class="nf-foot">コルチゾール・ACTH・甲状腺ホルモンは治療前に採血し、結果は治療の調整に使う</p></div>
+<figure class="fig ts-fig cx-fig" data-mo="none">
+<div class="gl_endo" lang="ja">
+  <p class="gl_endo-banner">内分泌緊急症を疑ったら — 採血だけして、結果は待たない</p>
+
+  <div class="gl_endo-cards">
+    <div class="gl_endo-card">
+      <p class="gl_endo-name">副腎クリーゼ</p>
+      <div class="gl_endo-clues">
+        <p class="gl_endo-label">手がかり</p>
+        <p>倦怠・消化器症状、低Na、ステロイド内服中の嘔吐・下痢</p>
+      </div>
+      <div class="gl_endo-treatment">
+        <p class="gl_endo-label">すぐに</p>
+        <ul class="gl_endo-chips">
+          <li>ヒドロコルチゾン<span class="gl_endo-dose">100 mg</span></li>
+        </ul>
+        <p class="gl_endo-note">生理食塩液の点滴と同時に</p>
+      </div>
+    </div>
+
+    <div class="gl_endo-card">
+      <p class="gl_endo-name">下垂体卒中</p>
+      <div class="gl_endo-clues">
+        <p class="gl_endo-label">手がかり</p>
+        <p>突然の激しい頭痛、視覚障害・眼球運動麻痺</p>
+      </div>
+      <div class="gl_endo-treatment">
+        <p class="gl_endo-label">すぐに</p>
+        <ul class="gl_endo-chips">
+          <li>ステロイド補充</li>
+        </ul>
+        <p class="gl_endo-note">CT・MRIと脳神経外科</p>
+      </div>
+    </div>
+
+    <div class="gl_endo-card">
+      <p class="gl_endo-name">甲状腺クリーゼ</p>
+      <div class="gl_endo-clues">
+        <p class="gl_endo-label">手がかり</p>
+        <p>発熱・不釣り合いな頻脈・意識障害・心不全・消化器症状</p>
+      </div>
+      <div class="gl_endo-treatment">
+        <p class="gl_endo-label">すぐに</p>
+        <ul class="gl_endo-chips">
+          <li>チオナミド</li>
+          <li>β遮断</li>
+          <li>ヒドロコルチゾン</li>
+        </ul>
+        <p class="gl_endo-note">ヨウ素は1時間以上後</p>
+      </div>
+    </div>
+
+    <div class="gl_endo-card">
+      <p class="gl_endo-name">粘液水腫性昏睡</p>
+      <div class="gl_endo-clues">
+        <p class="gl_endo-label">手がかり</p>
+        <p>低体温、意識の変容、徐脈、甲状腺機能低下症の既往</p>
+      </div>
+      <div class="gl_endo-treatment">
+        <p class="gl_endo-label">すぐに</p>
+        <ul class="gl_endo-chips">
+          <li>ヒドロコルチゾン<span class="gl_endo-dose">100 mg</span></li>
+          <li>レボチロキシン静注</li>
+        </ul>
+        <p class="gl_endo-note">毛布で受動的に加温</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="gl_endo-order">
+    <p class="gl_endo-order-title">順序だけは守る</p>
+    <div class="gl_endo-band">
+      <span class="gl_endo-step">ステロイド</span>
+      <span class="gl_endo-arrow gl_endo-arrow-wide" aria-hidden="true"></span>
+      <span class="gl_endo-step gl_endo-step-last">甲状腺ホルモン</span>
+    </div>
+    <div class="gl_endo-band">
+      <span class="gl_endo-step">チオナミド</span>
+      <span class="gl_endo-arrow" aria-hidden="true"></span>
+      <span class="gl_endo-interval">1時間以上</span>
+      <span class="gl_endo-arrow" aria-hidden="true"></span>
+      <span class="gl_endo-step gl_endo-step-last">ヨウ素</span>
+    </div>
+  </div>
+
+  <p class="gl_endo-footer">コルチゾール・ACTH・甲状腺ホルモンは治療前に採血し、結果は治療の調整に使う</p>
+</div>
 <figcaption>図4. 内分泌緊急症の初動 — 疑った時点で治療を始め、順序だけを守る。略語：ACTH＝adrenocorticotropic hormone（副腎皮質刺激ホルモン）、CT＝computed tomography（コンピュータ断層撮影）、MRI＝magnetic resonance imaging（磁気共鳴画像）</figcaption>
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 4つの病態はどれも、検査を待つ時間そのものが危険で、初手は単純です<span class="src vault">Lancet2021</span><span class="src vault">EndocrRev2015</span><span class="src vault">JCEM2026</span><span class="src vault">Chaker JAMA2025</span>。下の帯の2つの順序は、逆にすると副腎クリーゼや甲状腺中毒症の悪化を招きます。粘液水腫性昏睡では、ステロイドを先にしてから甲状腺ホルモンを入れます（<a href="#rs-s6-2">6-2</a>）<span class="src vault">Pituitary2025</span><span class="src vault">JCEM2026</span>。</p>
-
 <div class="tablewrap">
 <table class="wide">
 <caption>表12｜この資料で詳しく扱わない内分泌の緊急症 — <span class="ok">手がかりと行き先</span></caption>

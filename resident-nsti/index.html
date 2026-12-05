@@ -2387,6 +2387,8 @@ td.ts-src{color:var(--ts-sub);font-size:.8rem}
 @media screen{html.ts-on .ts-step [data-st].ts-hid{display:none}}
 @media print{.ar-says{display:block}}
 .ar-gap{margin-top:.8rem}
+.ar-howto{margin:0 0 .8rem;padding:.6rem .8rem;border-left:3px solid var(--ts-teal);border-radius:6px;background:var(--ts-teal-s);font-size:.88rem;line-height:1.75}
+.ar-howto b{display:block;margin:0 0 .15rem;font-weight:700}
 .cp-legend .cp-lg{white-space:normal}
 .tf-row.c4{grid-template-columns:repeat(4,1fr)}
 @media screen and (max-width:760px){.tf-row.c4{grid-template-columns:1fr 1fr}}
@@ -4384,11 +4386,273 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <section class="rd">
 <h2 id="s5"><span class="no">§5</span>治療の全体</h2>
 <p class="rd-lead rd-open1">治療は、手術、抗菌薬、臓器不全の管理を同時に進めます（図5）。どれか1つを待って次に進む病気ではありません<span class="src vault">Hua LID2023</span>。</p>
-<figure class="fig ts-fig" data-mo="none">
-<div class="ns-fl"><p class="ns-fl-ax"><span>疑ってから退院まで</span><i>時間の順</i></p><div class="ns-fl-top"><div class="ns-fl-c s1"><b>疑う</b><p>上級の外科医を呼ぶ。同時に、血液培養、広域の抗菌薬、蘇生</p></div><div class="ns-fl-c s2"><b>初回の手術</b><p>理想は6時間以内、遅くとも12時間以内。診断の確定、壊死組織の切除、深部組織の検体</p></div><div class="ns-fl-c s3"><b>再検索</b><p>12〜24時間後。壊死がなくなるまで1〜2日ごと</p></div><div class="ns-fl-c "><b>抗菌薬の終了</b><p>最終手術から48〜72時間、解熱48時間以上</p></div><div class="ns-fl-c "><b>創を閉じる</b><p>陰圧閉鎖療法。皮膚移植は3〜6週以内</p></div><div class="ns-fl-c "><b>退院後</b><p>身体と心の支援。再発に注意</p></div></div><p class="ns-fl-bt"><b>毎日の見直し（最初から最後まで）</b>外科、集中治療、感染症、微生物検査で見直す。菌が分かれば抗菌薬を狭める</p></div>
-<p class="nf-foot">出典：Hua LID 2023 の図4、Montravers ICM 2024 を参考に作図</p>
-<figcaption>図5. <b>治療の全体の流れ</b></figcaption>
+<figure class="fig ts-fig cx-fig" data-mo="none">
+<style id="cx-ns_flow">.ns_flow {
+  --ns_flow-step-gap: 1.3rem;
+  --ns_flow-arrow-tip: .34rem;
+  box-sizing: border-box;
+  display: grid;
+  gap: .75rem;
+  width: 100%;
+  min-width: 0;
+  color: var(--ts-ink);
+  font-size: .82rem;
+  line-height: 1.55;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
 
+.ns_flow *,
+.ns_flow *::before,
+.ns_flow *::after {
+  box-sizing: border-box;
+}
+
+.ns_flow p {
+  margin: 0;
+}
+
+.ns_flow .ns_flow-axis {
+  display: grid;
+  grid-template-columns: auto minmax(.85rem, 1fr) auto;
+  align-items: center;
+  gap: .65rem;
+}
+
+.ns_flow .ns_flow-axis-label {
+  padding: .19rem .55rem;
+  border: 1px solid var(--ts-teal);
+  border-radius: .25rem;
+  background: var(--ts-teal-s);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.ns_flow .ns_flow-axis-order,
+.ns_flow .ns_flow-source {
+  color: var(--ts-sub);
+}
+
+.ns_flow .ns_flow-axis-arrow {
+  position: relative;
+  display: block;
+  border-top: 1px solid var(--ts-sub);
+}
+
+.ns_flow .ns_flow-axis-arrow::after,
+.ns_flow .ns_flow-step:not(:last-child) .ns_flow-card::after {
+  position: absolute;
+  width: var(--ns_flow-arrow-tip);
+  height: var(--ns_flow-arrow-tip);
+  border-top: 1px solid var(--ts-sub);
+  border-right: 1px solid var(--ts-sub);
+  content: "";
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.ns_flow .ns_flow-axis-arrow::after {
+  top: -.5px;
+  right: 1px;
+}
+
+.ns_flow .ns_flow-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: .4rem var(--ns_flow-step-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ns_flow .ns_flow-step {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.ns_flow .ns_flow-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  min-width: 0;
+  padding: .6rem .55rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .35rem;
+}
+
+.ns_flow .ns_flow-card-suspect {
+  border-color: var(--ts-rose);
+  background: var(--ts-rose-s);
+}
+
+.ns_flow .ns_flow-card-surgery {
+  border-color: var(--ts-teal);
+  background: var(--ts-teal-s);
+}
+
+.ns_flow .ns_flow-card-recheck {
+  border-color: var(--ts-violet);
+  background: var(--ts-violet-s);
+}
+
+.ns_flow .ns_flow-heading {
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.ns_flow .ns_flow-step:not(:last-child) .ns_flow-card::before {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + .16rem);
+  width: calc(var(--ns_flow-step-gap) - .32rem);
+  border-top: 1px solid var(--ts-sub);
+  content: "";
+}
+
+.ns_flow .ns_flow-step:not(:last-child) .ns_flow-card::after {
+  top: calc(50% + .5px);
+  left: calc(100% + var(--ns_flow-step-gap) - .47rem);
+}
+
+.ns_flow .ns_flow-simultaneous {
+  position: relative;
+  padding: .3rem .15rem 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ns_flow .ns_flow-simultaneous::before {
+  position: absolute;
+  inset: 0 .25rem auto;
+  height: .25rem;
+  border: 1px solid var(--ts-rose);
+  border-bottom: 0;
+  border-radius: .18rem .18rem 0 0;
+  content: "";
+}
+
+.ns_flow .ns_flow-review {
+  display: grid;
+  gap: .24rem;
+  padding: .55rem .7rem;
+  border: 1px dashed var(--ts-teal);
+  border-radius: .35rem;
+  background: var(--ts-teal-s);
+}
+
+@media screen and (max-width:600px) {
+  .ns_flow .ns_flow-steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ns_flow-step-gap);
+    padding-inline-start: .7rem;
+  }
+
+  .ns_flow .ns_flow-steps::before {
+    position: absolute;
+    inset: 0 auto -.75rem 0;
+    border-inline-start: 1px dashed var(--ts-teal);
+    content: "";
+  }
+
+  .ns_flow .ns_flow-step {
+    position: relative;
+    grid-row: auto;
+    grid-template-rows: auto;
+    gap: .4rem;
+  }
+
+  .ns_flow .ns_flow-card {
+    gap: .2rem;
+    padding: .5rem .65rem;
+  }
+
+  .ns_flow .ns_flow-step:not(:last-child) .ns_flow-card::before,
+  .ns_flow .ns_flow-step:not(:last-child) .ns_flow-card::after {
+    content: none;
+  }
+
+  .ns_flow .ns_flow-step:not(:last-child)::before,
+  .ns_flow .ns_flow-step:not(:last-child)::after {
+    position: absolute;
+    left: 50%;
+    content: "";
+  }
+
+  .ns_flow .ns_flow-step:not(:last-child)::before {
+    top: calc(100% + .16rem);
+    height: calc(var(--ns_flow-step-gap) - .32rem);
+    border-left: 1px solid var(--ts-sub);
+  }
+
+  .ns_flow .ns_flow-step:not(:last-child)::after {
+    top: calc(100% + var(--ns_flow-step-gap) - .47rem);
+    width: var(--ns_flow-arrow-tip);
+    height: var(--ns_flow-arrow-tip);
+    border-right: 1px solid var(--ts-sub);
+    border-bottom: 1px solid var(--ts-sub);
+    transform: translateX(-50%) rotate(45deg);
+  }
+}figure.fig.cx-fig svg{filter:none !important}</style>
+<div class="ns_flow">
+  <div class="ns_flow-axis">
+    <p class="ns_flow-axis-label">疑ってから退院まで</p>
+    <span class="ns_flow-axis-arrow" aria-hidden="true"></span>
+    <p class="ns_flow-axis-order">時間の順</p>
+  </div>
+
+  <ol class="ns_flow-steps" role="list">
+    <li class="ns_flow-step">
+      <div class="ns_flow-card ns_flow-card-suspect">
+        <p class="ns_flow-heading">疑う</p>
+        <p>上級の外科医を呼ぶ。同時に、血液培養、広域の抗菌薬、蘇生</p>
+      </div>
+      <p class="ns_flow-simultaneous">手術、抗菌薬、蘇生は同時に始める</p>
+    </li>
+    <li class="ns_flow-step">
+      <div class="ns_flow-card ns_flow-card-surgery">
+        <p class="ns_flow-heading">初回の手術</p>
+        <p>理想は6時間以内、遅くとも12時間以内。診断の確定、壊死組織の切除、深部組織の検体</p>
+      </div>
+    </li>
+    <li class="ns_flow-step">
+      <div class="ns_flow-card ns_flow-card-recheck">
+        <p class="ns_flow-heading">再検索</p>
+        <p>12〜24時間後。壊死がなくなるまで1〜2日ごと</p>
+      </div>
+    </li>
+    <li class="ns_flow-step">
+      <div class="ns_flow-card">
+        <p class="ns_flow-heading">抗菌薬の終了</p>
+        <p>最終手術から48〜72時間、解熱48時間以上</p>
+      </div>
+    </li>
+    <li class="ns_flow-step">
+      <div class="ns_flow-card">
+        <p class="ns_flow-heading">創を閉じる</p>
+        <p>陰圧閉鎖療法。皮膚移植は3〜6週以内</p>
+      </div>
+    </li>
+    <li class="ns_flow-step">
+      <div class="ns_flow-card">
+        <p class="ns_flow-heading">退院後</p>
+        <p>身体と心の支援。再発に注意</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="ns_flow-review">
+    <p class="ns_flow-heading">毎日の見直し（最初から最後まで）</p>
+    <p>外科、集中治療、感染症、微生物検査で見直す。菌が分かれば抗菌薬を狭める</p>
+  </div>
+
+  <p class="ns_flow-source">出典：Hua LID 2023 の図4、Montravers ICM 2024 を参考に作図</p>
+</div>
+<figcaption>図5. <b>治療の全体の流れ</b></figcaption>
 </figure>
 <p class="figread">上の帯は時間の順、下の帯は最初から最後まで続けることです。手術、抗菌薬、蘇生は同時に始めます。</p>
 <p>ランダム化試験は少なく、NSTI の治療介入全般を扱った2018年の Cochrane レビューでも、ランダム化試験は3本にとどまります<span class="src ext">Hua Cochrane2018</span>。指針と総説の立場を表5に並べます。</p>

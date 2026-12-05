@@ -3316,6 +3316,293 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     display: block;
   }
 }
+/* rbtrans_rx */
+.rbtrans_rx {
+  --rbtrans_rx-step-gap: 1.55rem;
+  --rbtrans_rx-card-gap: .65rem;
+  --rbtrans_rx-drop: .8rem;
+  color: var(--ts-ink);
+  line-height: 1.45;
+}
+
+.rbtrans_rx *,
+.rbtrans_rx *::before,
+.rbtrans_rx *::after {
+  box-sizing: border-box;
+}
+
+.rbtrans_rx p {
+  margin: 0;
+}
+
+.rbtrans_rx .rbtrans_rx-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 13fr) minmax(0, 15fr) minmax(0, 18fr) minmax(0, 14fr);
+  column-gap: var(--rbtrans_rx-step-gap);
+  row-gap: .35rem;
+}
+
+.rbtrans_rx .rbtrans_rx-bracket {
+  grid-column: 1 / 3;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: .45rem;
+  color: var(--ts-teal);
+  font-size: .82rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.rbtrans_rx .rbtrans_rx-bracket::before,
+.rbtrans_rx .rbtrans_rx-bracket::after {
+  content: "";
+  block-size: .4rem;
+  align-self: end;
+  margin-block-end: .2rem;
+  border-block-start: 1px solid var(--ts-teal);
+}
+
+.rbtrans_rx .rbtrans_rx-bracket::before {
+  border-inline-start: 1px solid var(--ts-teal);
+  border-start-start-radius: .2rem;
+}
+
+.rbtrans_rx .rbtrans_rx-bracket::after {
+  border-inline-end: 1px solid var(--ts-teal);
+  border-start-end-radius: .2rem;
+}
+
+.rbtrans_rx .rbtrans_rx-step {
+  grid-row: 2;
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: .2rem;
+  min-block-size: 4.5rem;
+  padding: .5rem .4rem;
+  border: 1px solid var(--ts-teal);
+  border-radius: .55rem;
+  background: var(--ts-teal-s);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.rbtrans_rx .rbtrans_rx-step-first {
+  background: var(--ts-teal);
+  color: var(--ts-paper);
+}
+
+.rbtrans_rx .rbtrans_rx-action {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.rbtrans_rx .rbtrans_rx-detail {
+  font-size: .82rem;
+}
+
+.rbtrans_rx .rbtrans_rx-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(100% + 1px);
+  inline-size: var(--rbtrans_rx-step-gap);
+  block-size: .65rem;
+  transform: translateY(-50%);
+  background: var(--ts-teal);
+  clip-path: polygon(14% 42%, 63% 42%, 63% 0, 91% 50%, 63% 100%, 63% 58%, 14% 58%);
+}
+
+.rbtrans_rx .rbtrans_rx-branch-title {
+  position: relative;
+  padding-block: .55rem .4rem;
+  color: var(--ts-ink);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.rbtrans_rx .rbtrans_rx-branch-title::before {
+  content: "";
+  position: absolute;
+  inset-block: 0 -1px;
+  /* Center of the fourth step, including its share of the column gaps. */
+  inset-inline-start: calc(88.333333% + .35 * var(--rbtrans_rx-step-gap));
+  border-inline-start: 1px solid var(--ts-sub);
+}
+
+.rbtrans_rx .rbtrans_rx-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--rbtrans_rx-card-gap);
+  margin: 0;
+  padding: var(--rbtrans_rx-drop) 0 0;
+  list-style: none;
+}
+
+.rbtrans_rx .rbtrans_rx-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: .5rem;
+  min-inline-size: 0;
+  padding: .55rem .4rem .4rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .55rem;
+  background: var(--ts-paper);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.rbtrans_rx .rbtrans_rx-card::before,
+.rbtrans_rx .rbtrans_rx-card::after {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(-1 * var(--rbtrans_rx-drop) - 1px);
+}
+
+.rbtrans_rx .rbtrans_rx-card::before {
+  inset-inline-start: 50%;
+  block-size: calc(var(--rbtrans_rx-drop) + 1px);
+  border-inline-start: 1px solid var(--ts-sub);
+}
+
+.rbtrans_rx .rbtrans_rx-card::after {
+  inset-inline: calc(-1px - var(--rbtrans_rx-card-gap) / 2);
+  border-block-start: 1px solid var(--ts-sub);
+}
+
+.rbtrans_rx .rbtrans_rx-card:where(:first-child)::after {
+  inset-inline-start: 50%;
+}
+
+.rbtrans_rx .rbtrans_rx-card:where(:last-child)::after {
+  inset-inline-end: calc(50% - 1px);
+}
+
+.rbtrans_rx .rbtrans_rx-clue {
+  align-self: center;
+  font-size: .88rem;
+  font-weight: 600;
+}
+
+.rbtrans_rx .rbtrans_rx-qualifier {
+  display: block;
+  color: var(--ts-sub);
+  font-size: .82rem;
+  font-weight: 400;
+}
+
+.rbtrans_rx .rbtrans_rx-reaction {
+  display: grid;
+  place-items: center;
+  min-block-size: 2.95rem;
+  padding: .22rem .2rem;
+  border-radius: .32rem;
+  background: var(--ts-orange-s);
+  color: var(--ts-ink);
+  font-size: .84rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.rbtrans_rx .rbtrans_rx-reaction-danger {
+  background: var(--ts-red);
+  color: var(--ts-paper);
+}
+
+.rbtrans_rx .rbtrans_rx-note {
+  margin-block-start: .65rem;
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+@media screen and (max-width: 600px) {
+  .rbtrans_rx {
+    --rbtrans_rx-rail: .4rem;
+    --rbtrans_rx-indent: 1.05rem;
+    --rbtrans_rx-card-gap: .45rem;
+  }
+
+  .rbtrans_rx .rbtrans_rx-steps {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: .8rem;
+  }
+
+  .rbtrans_rx .rbtrans_rx-bracket {
+    grid-column: 1;
+    margin-block-end: -.55rem;
+  }
+
+  .rbtrans_rx .rbtrans_rx-step {
+    grid-row: auto;
+    min-block-size: 3.65rem;
+  }
+
+  .rbtrans_rx .rbtrans_rx-step:not(:last-child)::after {
+    inset-block-start: calc(100% + 1px);
+    inset-inline-start: 50%;
+    inline-size: .8rem;
+    transform: translate(-50%, .075rem) rotate(90deg);
+  }
+
+  .rbtrans_rx .rbtrans_rx-branch-title {
+    padding: .95rem 0 .35rem var(--rbtrans_rx-indent);
+  }
+
+  .rbtrans_rx .rbtrans_rx-branch-title::before {
+    inset-block: .55rem 0;
+    inset-inline: var(--rbtrans_rx-rail) 50%;
+    border-block-start: 1px solid var(--ts-sub);
+    border-start-start-radius: .2rem;
+  }
+
+  .rbtrans_rx .rbtrans_rx-branch-title::after {
+    content: "";
+    position: absolute;
+    inset-block: 0 auto;
+    inset-inline-start: 50%;
+    block-size: calc(.55rem + 1px);
+    border-inline-start: 1px solid var(--ts-sub);
+  }
+
+  .rbtrans_rx .rbtrans_rx-cards {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+    padding: 0 0 0 var(--rbtrans_rx-indent);
+  }
+
+  .rbtrans_rx .rbtrans_rx-card {
+    grid-template: 1fr / minmax(0, 1fr) minmax(0, 7.4rem);
+    align-items: stretch;
+    padding: .35rem .4rem .35rem .55rem;
+    text-align: start;
+  }
+
+  .rbtrans_rx .rbtrans_rx-card::before {
+    inset-block: calc(-1px - var(--rbtrans_rx-card-gap)) calc(-1px - var(--rbtrans_rx-card-gap));
+    inset-inline-start: calc(var(--rbtrans_rx-rail) - var(--rbtrans_rx-indent) - 1px);
+    block-size: auto;
+  }
+
+  .rbtrans_rx .rbtrans_rx-card:first-child::before {
+    inset-block-start: -1px;
+  }
+
+  .rbtrans_rx .rbtrans_rx-card:last-child::before {
+    inset-block-end: 50%;
+  }
+
+  .rbtrans_rx .rbtrans_rx-card::after {
+    inset-block-start: 50%;
+    inset-inline: calc(var(--rbtrans_rx-rail) - var(--rbtrans_rx-indent) - 1px) 100%;
+  }
+
+  .rbtrans_rx .rbtrans_rx-reaction {
+    min-block-size: 2.4rem;
+  }
+}
 figure.fig.cx-fig svg{filter:none !important}
 </style>
 <style id="rs-fluid">
@@ -3459,7 +3746,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <h1 id="top">ICUの輸血戦略</h1>
 <p class="sub">最初に出血の有無を問い、非出血はHb 7〜8で1単位ずつ、例外は3つの集団だけ、血小板とFFPは場面で使い、貧血は作らない — 最初の問い・赤血球輸血・輸血の害・血小板とFFPとDIC・大量出血とTIC・PBM・特殊な場面・落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-04</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-05</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3904,11 +4191,59 @@ figure.fig.cx-fig svg{filter:none !important}
 
 <h3 id="rs-s3-3">3-3. 輸血反応を疑ったら：止めて、セットを替えて、見分ける</h3>
 <p class="rd-lead">輸血中か輸血後に発熱や血圧低下や呼吸の悪化、発疹や尿の色の変化が出たら、まず輸血を止めます。輸血セットを新しいものに替えて生理食塩液か細胞外液に切り替え、それからバッグと患者の照合をやり直して輸血部門に知らせます（図4、表13）<span class="src ext">輸血実施指針2020</span>。</p>
-<figure class="fig">
-<div class="nf"><div class="nf-flow" role="img" aria-label="輸血反応を疑ったときの流れ。止める、替える、照らす、分けるの4段。分ける段から、急性溶血、アナフィラキシー、細菌汚染、TACO、TRALIの5つに分かれる"><div class="nf-steps is-chain is-text"><div class="nf-step"><div class="nf-q">止める</div><div class="nf-note">輸血を止める。ラインは残す</div></div><div class="nf-step"><div class="nf-q">替える</div><div class="nf-note">輸血セットを替えて生理食塩液へ</div></div><div class="nf-step is-check"><div class="nf-q">照らす</div><div class="nf-note">バッグと患者の照合、バイタル、尿の色</div></div><div class="nf-step is-check"><div class="nf-q">分ける</div><div class="nf-note">下の手がかりで見当をつける</div></div></div><div class="nf-join"></div><div class="nf-group"><div class="nf-gh">手がかり → 疑う反応</div><div class="nf-cards"><div class="nf-card"><div class="nf-q">血圧低下とヘモグロビン尿</div><div class="nf-a"><span class="nf-chip is-danger">急性溶血</span></div></div><div class="nf-card"><div class="nf-q">血圧低下と気道狭窄か発疹</div><div class="nf-a"><span class="nf-chip is-danger">アナフィラキシー</span></div></div><div class="nf-card"><div class="nf-q">高熱と悪寒</div><div class="nf-a"><span class="nf-chip">細菌汚染</span></div></div><div class="nf-card"><div class="nf-q">血圧上昇と肺水腫</div><div class="nf-a"><span class="nf-chip">TACO</span></div></div><div class="nf-card"><div class="nf-q">低酸素と両側の浸潤影</div><div class="nf-a"><span class="nf-chip">TRALI</span></div><div class="nf-note">左房圧は高くない</div></div></div></div></div></div>
+<figure class="fig ts-fig cx-fig" data-mo="none">
+<div class="rbtrans_rx">
+  <div class="rbtrans_rx-steps">
+    <div class="rbtrans_rx-bracket"><span>どの反応でも先に済ませる</span></div>
+
+    <div class="rbtrans_rx-step rbtrans_rx-step-first">
+      <p class="rbtrans_rx-action">止める</p>
+      <p class="rbtrans_rx-detail">輸血を止める。ラインは残す</p>
+    </div>
+    <div class="rbtrans_rx-step rbtrans_rx-step-first">
+      <p class="rbtrans_rx-action">替える</p>
+      <p class="rbtrans_rx-detail">輸血セットを替えて生理食塩液へ</p>
+    </div>
+    <div class="rbtrans_rx-step">
+      <p class="rbtrans_rx-action">照らす</p>
+      <p class="rbtrans_rx-detail">バッグと患者の照合、バイタル、尿の色</p>
+    </div>
+    <div class="rbtrans_rx-step">
+      <p class="rbtrans_rx-action">分ける</p>
+      <p class="rbtrans_rx-detail">下の手がかりで見当をつける</p>
+    </div>
+  </div>
+
+  <div class="rbtrans_rx-branches">
+    <p class="rbtrans_rx-branch-title">手がかり → 疑う反応</p>
+    <ul class="rbtrans_rx-cards">
+      <li class="rbtrans_rx-card">
+        <p class="rbtrans_rx-clue">血圧低下とヘモグロビン尿</p>
+        <p class="rbtrans_rx-reaction rbtrans_rx-reaction-danger">急性溶血</p>
+      </li>
+      <li class="rbtrans_rx-card">
+        <p class="rbtrans_rx-clue">血圧低下と気道狭窄か発疹</p>
+        <p class="rbtrans_rx-reaction rbtrans_rx-reaction-danger">アナフィラキシー</p>
+      </li>
+      <li class="rbtrans_rx-card">
+        <p class="rbtrans_rx-clue">高熱と悪寒</p>
+        <p class="rbtrans_rx-reaction">細菌汚染</p>
+      </li>
+      <li class="rbtrans_rx-card">
+        <p class="rbtrans_rx-clue">血圧上昇と肺水腫</p>
+        <p class="rbtrans_rx-reaction">TACO</p>
+      </li>
+      <li class="rbtrans_rx-card">
+        <p class="rbtrans_rx-clue">低酸素と両側の浸潤影<span class="rbtrans_rx-qualifier">（左房圧は高くない）</span></p>
+        <p class="rbtrans_rx-reaction">TRALI</p>
+      </li>
+    </ul>
+  </div>
+
+  <p class="rbtrans_rx-note">TACO＝輸血関連循環過負荷、<wbr>TRALI＝輸血関連急性肺障害</p>
+</div>
 <figcaption>図4. 輸血反応を疑ったときの流れ — 止めて替えて照らしてから、手がかりで分ける。 略語：TACO＝輸血関連循環過負荷、TRALI＝輸血関連急性肺障害。</figcaption>
 </figure>
-
 <p class="figread"><strong>図の読み方</strong> — 上の左2段（止める、替える）はどの反応でも同じで、手がかりを見る前に済ませます。下の5つは表13の手がかりを短くしたもので、最初の対応は表で確かめます<span class="src ext">輸血実施指針2020</span>。</p>
 <div class="tablewrap">
 <table class="wide">

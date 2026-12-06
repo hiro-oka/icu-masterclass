@@ -7389,6 +7389,56 @@ figure.fig.cx-fig svg{filter:none !important}
 .sf-dose-k b{font-size:1.15rem;color:var(--ts-rose);font-variant-numeric:tabular-nums}
 .sf-dose-k small{font-size:.74rem;font-weight:700;color:var(--ts-sub);margin-left:.2em}
 @media screen and (max-width:640px){.sf-dose-g{grid-template-columns:1fr}}
+
+/* EVD の高さ（図20a）と閉じて読む（図20b）（2026-12-06 作り直し） */
+.sf-ev{max-width:600px;margin:0 auto}
+.sf-ev svg{display:block;width:100%;height:auto;font-family:inherit;overflow:visible}
+.sf-ev text{font-size:21px;font-weight:700;fill:var(--ts-ink)}
+.sf-ev .sm{font-size:18px;font-weight:600;fill:var(--ts-sub)}
+.sf-ev .b{font-weight:800}
+.sf-ev .k-teal{fill:var(--ts-teal)}.sf-ev .k-rose{fill:var(--ts-rose)}.sf-ev .k-orange{fill:var(--ts-orange)}
+.sf-ev .halo{paint-order:stroke;stroke:var(--ts-paper);stroke-width:6px;stroke-linejoin:round}
+.sf-ev .head{fill:var(--ts-paper);stroke:var(--ts-sub);stroke-width:2.5}
+.sf-ev .vent{fill:var(--ts-violet-s);stroke:var(--ts-violet);stroke-width:2}
+.sf-ev .cath{fill:none;stroke:var(--ts-teal);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.sf-ev .cath.off{stroke:var(--ts-line)}
+.sf-ev .liq{fill:none;stroke:var(--ts-teal);stroke-opacity:.28;stroke-width:14;stroke-linecap:round}
+.sf-ev .press{fill:none;stroke:var(--ts-rose);stroke-width:10;stroke-linecap:round;stroke-linejoin:round;opacity:.38}
+.sf-ev .part{fill:var(--ts-paper);stroke:var(--ts-sub);stroke-width:2}
+.sf-ev .chm{fill:var(--ts-teal-s);stroke:var(--ts-teal);stroke-width:2.5}
+.sf-ev .zero{stroke:var(--ts-sub);stroke-width:1.6;stroke-dasharray:6 6;fill:none}
+.sf-ev .lvl{stroke:var(--ts-teal);stroke-width:2.5;stroke-dasharray:10 6;fill:none}
+.sf-ev .arw{stroke:var(--ts-teal);stroke-width:3;fill:none}
+.sf-ev .ax{stroke:var(--ts-sub);stroke-width:1.6;fill:none}
+.sf-ev .ldr{stroke:var(--ts-sub);stroke-width:1.4;fill:none}
+.sf-ev .clamp{stroke:var(--ts-rose);stroke-width:4.5;stroke-linecap:round}
+.sf-ev .mon{fill:var(--ts-paper);stroke:var(--ts-ink);stroke-width:2.5}
+.sf-ev .wave{fill:none;stroke:var(--ts-rose);stroke-width:2.5;stroke-linejoin:round}
+.sf-ev-ctl{display:grid;gap:.25rem;max-width:600px;margin:.4rem auto 0;padding:.55rem .9rem .65rem;border:1.5px solid var(--ts-teal);border-radius:12px;background:var(--ts-teal-s)}
+.sf-ev-ctl span{font-size:max(12px,.86rem);font-weight:700;color:var(--ts-ink)}
+.sf-ev-ctl input[type=range]{width:100%;accent-color:var(--ts-teal)}
+@media print{.sf-ev-ctl{display:none}}
+/* 髄液の流れ（図18）と EVD と脳実質センサー（図25）：名前を絵の横に直接置く（2026-12-06 作り直し） */
+.sf-lab{position:relative;margin:0 auto}
+.sf-lab>svg{display:block;width:100%;height:auto;font-family:inherit;overflow:hidden}
+.sf-lab text{font-weight:800;fill:#1f2a30;paint-order:stroke;stroke:#fff;stroke-linejoin:round}
+.sf-lab text.k-teal{fill:#0f6f73}.sf-lab text.k-orange{fill:#b85a12}.sf-lab text.k-rose{fill:#b0345a}
+.sf-lab .ldr{stroke:#5d646b;fill:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sf-lab{background:#fff;border-radius:10px;padding:.3rem}}
+:root[data-theme="dark"] .sf-lab{background:#fff;border-radius:10px;padding:.3rem}
+.sf-lab-note{list-style:none;margin:.55rem auto 0;padding:0;display:grid;gap:.3rem;font-size:.9rem;line-height:1.55;color:var(--ts-ink)}
+.sf-lab-note b{font-weight:800;color:var(--ts-teal)}
+.sf-il2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}
+.sf-il2 .p{margin:0;min-width:0}
+.sf-il2 .h{margin:0 0 .4rem;padding:.3rem .6rem;border-radius:8px;background:var(--ts-teal-s);color:var(--ts-ink);font-weight:800;font-size:.95rem;text-align:center;line-height:1.4}
+.sf-ox{margin:.5rem 0 0;display:grid;gap:.3rem}
+.sf-ox p{margin:0;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.35rem .7rem;border:1.5px solid var(--ts-line);border-radius:8px;font-size:.9rem;font-weight:700;color:var(--ts-ink);line-height:1.4}
+.sf-ox p b{font-size:1.25rem;font-weight:800;line-height:1;white-space:nowrap}
+.sf-ox p.y{border-color:var(--ts-teal);background:var(--ts-teal-s)}.sf-ox p.y b{color:var(--ts-teal)}
+.sf-ox p.n b{color:var(--ts-rose)}
+.sf-ox p small{font-size:.78rem;font-weight:700;color:var(--ts-sub);margin-left:.3rem}
+@media screen and (max-width:640px){.sf-il2{grid-template-columns:1fr;gap:1.5rem}}
+@media print{.sf-il2,.sf-lab{break-inside:avoid}}
 </style>
 <style id="vf-css">
 /* */
@@ -8373,7 +8423,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <tbody>
 <tr><td class="rs-nw">1</td><td class="rs-nw">心拍数</td><td>洞調律で毎分50〜100</td><td>頻脈か徐脈か。徐脈なら §4 へ</td></tr>
 <tr><td class="rs-nw">2</td><td class="rs-nw">リズム</td><td>規則的。P 波の後に必ず QRS 波</td><td>洞調律かどうか。不規則なら心房細動か期外収縮か</td></tr>
-<tr><td class="rs-nw">3</td><td class="rs-nw">P 波</td><td>II で上向き、aVR で下向き。幅0.12秒未満、高さ2.5 mm 未満</td><td>心房の拡大、接合部調律、異所性の心房調律</td></tr>
+<tr><td class="rs-nw">3</td><td class="rs-nw">P 波</td><td>II で上向き、aVR で下向き。幅0.12秒未満、高さ2.5 mm 以下</td><td>心房の拡大、接合部調律、異所性の心房調律</td></tr>
 <tr><td class="rs-nw">4</td><td class="rs-nw">PR 間隔</td><td>0.12〜0.20秒</td><td>長い：房室ブロック。短い：早期興奮（WPW）。PR の下降：心膜炎</td></tr>
 <tr><td class="rs-nw">5</td><td class="rs-nw">QRS 波</td><td>幅0.12秒未満</td><td>広い：脚ブロック、心室調律、高K血症、Na チャネル遮断薬。高さ：肥大、低電位</td></tr>
 <tr><td class="rs-nw">6</td><td class="rs-nw">電気軸</td><td>−30°〜＋90°</td><td>左軸偏位：左脚前枝ブロック。右軸偏位：右室負荷、左脚後枝ブロック</td></tr>
@@ -8409,7 +8459,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 
 <h3 id="rs-s2-3">2-3. P 波</h3>
 <p class="rd-lead">P 波は II 誘導で形を、V1 で左右の心房の成分を見ます。</p>
-<p>P 波の前半は右房、後半は左房の興奮です。V1 は右房の真上にあり、P 波が二相性に見えやすい誘導です。右房の負荷では、II の P 波が 2.5 mm 以上に高く尖り、V1 の P 波の前半も高くなります。左房の負荷では、II の P 波の幅が0.12秒以上になって二こぶになり、V1 の P 波の後半の陰性の部分が深く広くなります。V1 の陰性の部分の幅（秒）と深さ（mm）を掛けた値が0.04以上なら、左房の負荷と読みます<span class="src ext">藤澤 HeartView2025</span>。</p>
+<p>P 波の前半は右房、後半は左房の興奮です。V1 は右房の真上にあり、P 波が二相性に見えやすい誘導です。右房の負荷では、II の P 波が 2.5 mm を超えて高く尖ります。V1 か V2 の P 波の前半の上向きの部分も 1.5 mm 以上になります<span class="src ext">Hancock JACC2009</span>。左房の負荷では、II の P 波の幅が0.12秒以上になって二こぶになり、V1 の P 波の後半の陰性の部分が深く広くなります。V1 の陰性の部分の幅（秒）と深さ（mm）を掛けた値が0.04以上なら、左房の負荷と読みます<span class="src ext">藤澤 HeartView2025</span>。</p>
 <p>左房の拡大は、心房細動の起こりやすさや拡張障害と結びつきます。ICU では、P 波の形より「P 波があるか、QRS 波とつながっているか」の方が大切な場面が多くあります。</p>
 <p><strong>P 波があるだけで洞調律と言いません。まず II と aVR で P 波の向きを見ます。</strong>QRS 波の前に P 波があっても、下壁誘導（II と III と aVF）で下向きで aVR で上向きなら、心房を下から上へ逆向きに興奮させた P 波（逆行性 P 波）です。接合部調律や低位の心房の調律で出ます。PR が短いと、洞調律の P 波と見誤りやすくなります。</p>
 <p>接合部調律では、房室接合部から出た電気が心室へ下りるのと同時に、心房へも逆向きに上ります。どちらが先に着くかで、逆行性 P 波の位置が3通りになります（図4）。QRS 波の前に出て PR が0.12秒未満のとき、QRS 波に隠れて見えないとき、QRS 波の後ろ（ST 部分の始まり）に出るときです。QRS 波はどれも狭いままです。</p>
@@ -8987,7 +9037,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <caption>表10｜心房と心室の拡大の心電図</caption>
 <thead><tr><th class="rs-nw">拡大する部屋</th><th>主な所見</th><th>考える病気</th></tr></thead>
 <tbody>
-<tr><td class="rs-nw">右房</td><td>II、III、aVF の P 波が 2.5 mm 以上に高く尖る。V1 の P 波も高い</td><td>肺高血圧、COPD、肺塞栓、三尖弁の病気</td></tr>
+<tr><td class="rs-nw">右房</td><td>II（III と aVF でも）の P 波が 2.5 mm を超えて高く尖る。V1 か V2 の P 波の前半の上向きの部分が 1.5 mm 以上</td><td>肺高血圧、COPD、肺塞栓、三尖弁の病気</td></tr>
 <tr><td class="rs-nw">左房</td><td>II の P 波の幅0.12秒以上で二こぶ。V1 の P 波の後半の陰性部分の幅（秒）×深さ（mm）が0.04以上（幅0.04秒以上で深さ 1 mm 以上が目安）</td><td>僧帽弁の病気、高血圧、心不全、心房細動の素地</td></tr>
 <tr><td class="rs-nw">左室</td><td>SV1＋RV5（または RV6）が 35 mm 以上、aVL の R 波 11 mm 以上、Cornell 基準。側壁誘導のストレイン型の ST-T</td><td>高血圧、大動脈弁狭窄、肥大型心筋症</td></tr>
 <tr><td class="rs-nw">右室</td><td>右軸偏位。V1 の R 波が大きく R/S が1を超える。V5、V6 の深い S 波。V1〜V3 のストレイン型の ST-T</td><td>肺高血圧、肺動脈弁狭窄、先天性心疾患</td></tr>
@@ -9041,7 +9091,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
           </svg>
         </div>
         <ul class="ecgf14-tags">
-          <li class="ecgf14-tag ecgf14-tag-rose">2.5 mm 以上に高く尖る</li>
+          <li class="ecgf14-tag ecgf14-tag-rose">2.5 mm を超えて高く尖る</li>
         </ul>
       </section>
 
@@ -9571,12 +9621,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td class="rs-nw">広い ST 低下と aVR の上昇</td><td>6誘導以上で 1 mm 以上の ST 低下に、aVR か V1 の ST 上昇を伴う</td><td>左主幹部か多枝の虚血。血行動態が崩れていれば特に<span class="src ext">Byrne EHJ2023</span></td></tr>
 <tr><td class="rs-nw">Wellens 型</td><td>胸痛が治まった時期に、V2 と V3 の二相性か深い左右対称の陰性 T 波</td><td>左前下行枝の近位の高度狭窄。痛みが戻ると T 波が上向きに戻り、正常に見える</td></tr>
 <tr><td class="rs-nw">Aslanger 型</td><td>III だけの ST 上昇（隣の II と aVF には無い）に、V4〜V6 のどれかの ST 低下（T 波は上向き）を伴う</td><td>下壁の梗塞に、ほかの冠動脈の高度狭窄が重なる形。非 STEMI とされた966人の6.3%に見られ、梗塞は大きく、院内死亡は下壁の STEMI と同じくらいだった（5%と4%）<span class="src vault">UDMI5 Circulation2026</span><span class="src ext">Aslanger JElectrocardiol2020</span></td></tr>
-<tr><td class="rs-nw">南アフリカ国旗サイン</td><td>I、aVL、V2 の ST 上昇と、III の ST 低下</td><td>高位側壁の梗塞<span class="src vault">UDMI5 Circulation2026</span></td></tr>
+<tr><td class="rs-nw">南アフリカ国旗サイン</td><td>I、aVL、V2 の ST 上昇と、III の ST 低下</td><td>第1対角枝（D1）の閉塞による高位側壁の梗塞。I と aVL と V2 は並びで隣り合わないので見落としやすい。III と aVF の ST 低下だけが目立つと、非 STEMI と取り違えやすい。左回旋枝の側壁の梗塞と読み違えることもある<span class="src vault">UDMI5 Circulation2026</span><span class="src ext">Rajendran QJM2021</span></td></tr>
 <tr><td class="rs-nw">新しい脚ブロック、ペーシング</td><td>ST の評価が難しい</td><td>他の虚血のサインがあれば STEMI と同じに扱う（<a href="#rs-s3-4">3-4</a>）</td></tr>
 </tbody>
 </table>
 </div>
-<p class="nf-foot">出典：Fifth UDMI Circulation 2026、ESC ACS ガイドライン Eur Heart J 2023、de Winter NEJM 2008、de Zwaan Am Heart J 1982、Aslanger J Electrocardiol 2020。略語：aVR＝右上から見る肢誘導</p>
+<p class="nf-foot">出典：Fifth UDMI Circulation 2026、ESC ACS ガイドライン Eur Heart J 2023、de Winter NEJM 2008、de Zwaan Am Heart J 1982、Aslanger J Electrocardiol 2020、Rajendran QJM 2021。略語：aVR＝右上から見る肢誘導</p>
 <p>Wellens 型は、今閉じている所見ではありません。閉じかけた近位部の狭窄が、いったん開いた後の所見です。最初の報告では、不安定狭心症で入院した145例の18%にこの形が見られ、手術をしなかった16例のうち12例（75%）が数週のうちに広い前壁梗塞を起こしました<span class="src ext">de Zwaan AHJ1982</span>。負荷試験に回さず、循環器内科に早く造影を相談します。</p>
 <p>aVR の ST 上昇には注意が要ります。広い心内膜下の虚血を映した所見で、左主幹部の閉塞そのものを意味するとは限りません。ICU では、ショックや頻脈、高度の貧血で心筋への酸素が足りなくなっても、同じ形が出ます。原因を治しても戻らなければ、冠動脈の病気を考え直します<span class="src vault">UDMI5 Circulation2026</span>。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
@@ -14775,6 +14825,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Smith SW, et al. Diagnosis of ST-elevation myocardial infarction in the presence of left bundle branch block with the ST-elevation to S-wave ratio in a modified Sgarbossa rule. Ann Emerg Med. 2012;60:766-776. doi:10.1016/j.annemergmed.2012.07.119</li>
 <li>de Winter RJ, et al. A new ECG sign of proximal LAD occlusion. N Engl J Med. 2008;359:2071-2073. doi:10.1056/NEJMc0804737</li>
 <li>Aslanger E, Yıldırımtürk Ö, Şimşek B, et al. A new electrocardiographic pattern indicating inferior myocardial infarction. J Electrocardiol. 2020;61:41-46. doi:10.1016/j.jelectrocard.2020.04.008</li>
+<li>Rajendran G, Mahalingam S, Kagne R, Nathan B. The South African flag sign—an electrocardiographic sign to predict the culprit artery. QJM. 2021;114(9):665-666. doi:10.1093/qjmed/hcab137</li>
 <li>de Zwaan C, et al. Characteristic electrocardiographic pattern indicating a critical stenosis high in left anterior descending coronary artery in patients admitted because of impending myocardial infarction. Am Heart J. 1982;103:730-736. doi:10.1016/0002-8703(82)90480-x</li>
 <li>川越康仁, 安田聡. 非ST上昇型急性冠症候群の心電図. 循環器ジャーナル. 2021;69(2)</li>
 <li>Surawicz B, et al. AHA/ACCF/HRS recommendations for the standardization and interpretation of the electrocardiogram: part III: intraventricular conduction disturbances. J Am Coll Cardiol. 2009;53:976-981. doi:10.1016/j.jacc.2008.12.013</li>

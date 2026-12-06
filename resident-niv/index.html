@@ -3340,17 +3340,21 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
   background: var(--ts-paper);
 }
 
-.rbniv11 .rbniv11-wave {
+.rbniv11 .rbniv11-diagram {
   display: block;
   width: 100%;
-  max-width: 620px;
   height: auto;
   margin: 0 auto;
+}
+
+.rbniv11 .rbniv11-vertical {
+  display: none;
 }
 
 .rbniv11 .rbniv11-pressure-panel,
 .rbniv11 .rbniv11-flow-panel {
   stroke: var(--ts-line);
+  stroke-width: 1;
 }
 
 .rbniv11 .rbniv11-pressure-panel {
@@ -3364,15 +3368,13 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
 .rbniv11 .rbniv11-rule,
 .rbniv11 .rbniv11-guide,
 .rbniv11 .rbniv11-pressure-line,
-.rbniv11 .rbniv11-rise,
 .rbniv11 .rbniv11-flow-line,
-.rbniv11 .rbniv11-threshold,
-.rbniv11 .rbniv11-threshold-increase,
-.rbniv11 .rbniv11-flow-leader,
+.rbniv11 .rbniv11-rise,
+.rbniv11 .rbniv11-rise-bracket,
 .rbniv11 .rbniv11-trigger-leader,
-.rbniv11 .rbniv11-rise-leader,
 .rbniv11 .rbniv11-cycle-leader,
-.rbniv11 .rbniv11-inspiration-span,
+.rbniv11 .rbniv11-threshold,
+.rbniv11 .rbniv11-limit-span,
 .rbniv11 .rbniv11-limit-line {
   fill: none;
   stroke-linecap: round;
@@ -3386,7 +3388,7 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
 
 .rbniv11 .rbniv11-guide {
   stroke: var(--ts-sub);
-  stroke-width: 1.5;
+  stroke-width: 1.25;
   stroke-dasharray: 1 6;
 }
 
@@ -3397,21 +3399,13 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
 
 .rbniv11 .rbniv11-pressure-line,
 .rbniv11 .rbniv11-trigger-leader,
-.rbniv11 .rbniv11-trigger-point,
-.rbniv11 .rbniv11-trigger-tag circle,
-.rbniv11 .rbniv11-inspiration-span {
+.rbniv11 .rbniv11-trigger-point {
   stroke: var(--ts-teal);
 }
 
 .rbniv11 .rbniv11-flow-line,
-.rbniv11 .rbniv11-flow-leader,
-.rbniv11 .rbniv11-peak-label {
-  stroke: var(--ts-violet);
-}
-
 .rbniv11 .rbniv11-rise,
-.rbniv11 .rbniv11-rise-leader,
-.rbniv11 .rbniv11-rise-tag circle {
+.rbniv11 .rbniv11-rise-bracket {
   stroke: var(--ts-violet);
 }
 
@@ -3420,11 +3414,9 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
 }
 
 .rbniv11 .rbniv11-threshold,
-.rbniv11 .rbniv11-threshold-increase,
-.rbniv11 .rbniv11-threshold-label,
 .rbniv11 .rbniv11-cycle-leader,
 .rbniv11 .rbniv11-cycle-point,
-.rbniv11 .rbniv11-cycle-tag circle {
+.rbniv11 .rbniv11-threshold-label {
   stroke: var(--ts-orange);
 }
 
@@ -3433,17 +3425,13 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
   stroke-dasharray: 5 5;
 }
 
-.rbniv11 .rbniv11-threshold-increase {
-  stroke-width: 1.75;
+.rbniv11 .rbniv11-threshold-label {
+  fill: var(--ts-orange-s);
+  stroke-width: 1;
 }
 
-.rbniv11 .rbniv11-higher-threshold,
-.rbniv11 .rbniv11-earlier-cycle-point {
-  stroke: color-mix(in srgb, var(--ts-orange) 76%, var(--ts-paper));
-}
-
-.rbniv11 .rbniv11-limit-line,
-.rbniv11 .rbniv11-limit-tag circle {
+.rbniv11 .rbniv11-limit-span,
+.rbniv11 .rbniv11-limit-line {
   stroke: var(--ts-rose);
 }
 
@@ -3451,14 +3439,13 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
   stroke-dasharray: 6 4;
 }
 
-.rbniv11 .rbniv11-limit-line,
-.rbniv11 .rbniv11-inspiration-span,
-.rbniv11 .rbniv11-flow-leader,
 .rbniv11 .rbniv11-trigger-leader,
-.rbniv11 .rbniv11-rise-leader,
+.rbniv11 .rbniv11-rise-bracket,
 .rbniv11 .rbniv11-cycle-leader,
 .rbniv11 .rbniv11-trigger-point,
-.rbniv11 .rbniv11-cycle-point {
+.rbniv11 .rbniv11-cycle-point,
+.rbniv11 .rbniv11-limit-span,
+.rbniv11 .rbniv11-limit-line {
   stroke-width: 2.5;
 }
 
@@ -3467,43 +3454,44 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
   fill: var(--ts-paper);
 }
 
-.rbniv11 .rbniv11-trigger-tag circle {
-  fill: var(--ts-teal-s);
-}
-
-.rbniv11 .rbniv11-rise-tag circle,
-.rbniv11 .rbniv11-peak-label {
-  fill: var(--ts-violet-s);
-}
-
-.rbniv11 .rbniv11-cycle-tag circle,
-.rbniv11 .rbniv11-threshold-label {
-  fill: var(--ts-orange-s);
-}
-
-.rbniv11 .rbniv11-limit-tag circle {
-  fill: var(--ts-rose-s);
-}
-
-.rbniv11 .rbniv11-panel-label,
-.rbniv11 .rbniv11-small-label,
-.rbniv11 .rbniv11-number {
+.rbniv11 .rbniv11-panel-label {
   fill: var(--ts-ink);
-  font-weight: 700;
-}
-
-.rbniv11 .rbniv11-panel-label,
-.rbniv11 .rbniv11-number {
   font-size: 24px;
-}
-
-.rbniv11 .rbniv11-small-label,
-.rbniv11 .rbniv11-axis-label {
-  font-size: 22px;
+  font-weight: 700;
 }
 
 .rbniv11 .rbniv11-axis-label {
   fill: var(--ts-sub);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.rbniv11 .rbniv11-event-name {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.rbniv11 .rbniv11-trigger-name {
+  fill: var(--ts-teal);
+}
+
+.rbniv11 .rbniv11-rise-name {
+  fill: var(--ts-violet);
+}
+
+.rbniv11 .rbniv11-cycle-name {
+  fill: var(--ts-orange);
+}
+
+.rbniv11 .rbniv11-limit-name {
+  fill: var(--ts-rose);
+}
+
+.rbniv11 .rbniv11-copy,
+.rbniv11 .rbniv11-threshold-copy {
+  fill: var(--ts-ink);
+  font-size: 20px;
+  font-weight: 400;
 }
 
 .rbniv11 .rbniv11-note {
@@ -3513,84 +3501,37 @@ table.key.vals td:nth-child(2) strong{display:inline-block; font-size:1.18em; fo
   line-height: 1.55;
 }
 
-.rbniv11 .rbniv11-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: .65rem;
-}
-
-.rbniv11 .rbniv11-card {
-  box-sizing: border-box;
-  min-width: 0;
-  padding: .65rem .85rem .75rem;
-  border: 1px solid var(--ts-line);
-  border-inline-start: 3px solid var(--rbniv11-accent);
-  border-radius: .55rem;
-  background: var(--rbniv11-tint);
-}
-
-.rbniv11 .rbniv11-trigger-card {
-  --rbniv11-accent: var(--ts-teal);
-  --rbniv11-tint: var(--ts-teal-s);
-}
-
-.rbniv11 .rbniv11-rise-card {
-  --rbniv11-accent: var(--ts-violet);
-  --rbniv11-tint: var(--ts-violet-s);
-}
-
-.rbniv11 .rbniv11-cycle-card {
-  --rbniv11-accent: var(--ts-orange);
-  --rbniv11-tint: var(--ts-orange-s);
-}
-
-.rbniv11 .rbniv11-limit-card {
-  --rbniv11-accent: var(--ts-rose);
-  --rbniv11-tint: var(--ts-rose-s);
-}
-
-.rbniv11 .rbniv11-card-title {
-  display: flex;
-  align-items: baseline;
-  gap: .4rem;
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.5;
-}
-
-.rbniv11 .rbniv11-card-number {
-  flex: none;
-}
-
-.rbniv11 .rbniv11-card-copy {
-  margin: .2rem 0 0;
-  font-size: .9rem;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
-}
-
 @media screen and (max-width: 600px) {
-  .rbniv11 {
-    display: flex;
-    flex-direction: column;
-    gap: .45rem;
+  .rbniv11 .rbniv11-horizontal {
+    display: none;
   }
 
-  .rbniv11 .rbniv11-note {
-    order: 1;
-    margin: 0;
+  .rbniv11 .rbniv11-vertical {
+    display: block;
+  }
+}
+
+.rbniv11 .rbniv11-vertical .rbniv11-panel-label {
+  font-size: 19px;
+}
+
+.rbniv11 .rbniv11-vertical .rbniv11-event-name {
+  font-size: 17px;
+}
+
+.rbniv11 .rbniv11-vertical .rbniv11-axis-label,
+.rbniv11 .rbniv11-vertical .rbniv11-copy,
+.rbniv11 .rbniv11-vertical .rbniv11-threshold-copy {
+  font-size: 15px;
+}
+
+@media print {
+  .rbniv11 .rbniv11-horizontal {
+    display: block;
   }
 
-  .rbniv11 .rbniv11-cards {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: auto;
-    gap: .45rem;
-  }
-
-  .rbniv11 .rbniv11-card {
-    padding-block: .5rem;
+  .rbniv11 .rbniv11-vertical {
+    display: none;
   }
 }
 /* rbniv12 */
@@ -10283,90 +10224,90 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>波形を読む前提として、1回の呼吸に4つの節目があることを押さえます（図32）。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbniv11">
-  <svg class="rbniv11-wave" xmlns="http://www.w3.org/2000/svg" width="600" height="486" viewBox="0 0 600 486" role="img" aria-labelledby="rbniv11-pressure rbniv11-flow rbniv11-time" aria-describedby="rbniv11-trigger-copy">
-    <rect class="rbniv11-pressure-panel" x="1" y="1" width="598" height="177" rx="13" />
-    <rect class="rbniv11-flow-panel" x="1" y="188" width="598" height="201" rx="13" />
+  <svg class="rbniv11-diagram rbniv11-horizontal" xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-label="S/Tモードの1呼吸。吸気トリガー、立ち上がり時間、呼気サイクリング、最大吸気時間の4つの節目">
+    <rect class="rbniv11-pressure-panel" x="8" y="8" width="984" height="210" rx="12" />
+    <rect class="rbniv11-flow-panel" x="8" y="228" width="984" height="126" rx="12" />
 
-    <path class="rbniv11-rule" d="M76 82H577 M76 146H577 M76 325H577 M76 470H472" />
-    <path class="rbniv11-guide" d="M151 82V407 M393 82V407" />
+    <path class="rbniv11-rule" d="M390 114H974 M390 188H974 M90 310H974 M90 432H570" />
+    <path class="rbniv11-guide" d="M260 198V310 M620 114V278" />
+    <text class="rbniv11-panel-label" x="24" y="38">圧</text>
+    <text class="rbniv11-axis-label" x="24" y="121">IPAP</text>
+    <text class="rbniv11-axis-label" x="24" y="195">EPAP</text>
+    <text class="rbniv11-panel-label" x="24" y="258">流量</text>
+    <text class="rbniv11-axis-label" x="670" y="434" text-anchor="end">時間 →</text>
 
-    <text class="rbniv11-panel-label" id="rbniv11-pressure" x="16" y="37">圧</text>
-    <text class="rbniv11-axis-label" x="16" y="89">IPAP</text>
-    <text class="rbniv11-axis-label" x="16" y="153">EPAP</text>
-    <text class="rbniv11-panel-label" id="rbniv11-flow" x="16" y="222">流量</text>
-    <text class="rbniv11-axis-label" x="48" y="332">0</text>
-    <text class="rbniv11-axis-label" id="rbniv11-time" x="577" y="477" text-anchor="end">時間 →</text>
+    <path class="rbniv11-pressure-line" d="M90 188H228 C243 188 248 198 260 198 C270 198 280 185 296 164 L347 127 Q362 114 380 114 H620 C630 114 642 158 658 177 Q668 188 688 188 H974" />
+    <path class="rbniv11-rise" d="M260 198 C270 198 280 185 296 164 L347 127 Q362 114 380 114" />
+    <path class="rbniv11-rise-bracket" d="M260 94V84H380V94" />
+    <text class="rbniv11-event-name rbniv11-rise-name" x="285" y="36">立ち上がり時間</text>
+    <text class="rbniv11-copy" x="285" y="64">設定圧まで上げる速さ</text>
 
-    <path class="rbniv11-threshold rbniv11-higher-threshold" d="M76 244H236 M236 250V276" />
-    <path class="rbniv11-threshold" d="M76 279H393 M294 279V288" />
-    <path class="rbniv11-threshold-increase" d="M99 272V251 M94 256L99 251L104 256" />
+    <text class="rbniv11-event-name rbniv11-trigger-name" x="96" y="102">吸気トリガー</text>
+    <text class="rbniv11-copy" x="96" y="131"><tspan x="96">吸い始めの小さな変化で</tspan><tspan x="96" dy="26">送気を始める</tspan></text>
+    <path class="rbniv11-trigger-leader" d="M222 162L256 192" />
 
-    <path class="rbniv11-trigger-leader" d="M136 126L151 155" />
-    <path class="rbniv11-pressure-line" d="M76 146H125 C137 146 142 155 151 155 C158 155 164 145 174 130 L202 92 Q211 82 224 82 H393 C400 82 407 120 420 137 Q427 146 446 146 H577" />
-    <path class="rbniv11-rise" d="M151 155 C158 155 164 145 174 130 L202 92 Q211 82 224 82" />
-    <path class="rbniv11-flow-line" d="M76 325H151 C161 325 170 252 188 215 C197 222 217 237 244 247 C290 264 346 266 393 279 C406 283 410 351 432 369 C453 386 481 341 523 332 Q547 326 577 325" />
+    <path class="rbniv11-threshold" d="M90 278H620" />
+    <path class="rbniv11-flow-line" d="M90 310H260 C274 310 286 261 304 234 C318 243 346 252 382 258 C450 270 542 270 620 278 C637 284 642 330 666 342 C699 361 742 324 798 316 Q870 311 974 310" />
+    <rect class="rbniv11-threshold-label" x="420" y="285" width="184" height="30" rx="6" />
+    <text class="rbniv11-threshold-copy" x="432" y="307">ピークの設定割合</text>
 
-    <path class="rbniv11-flow-leader" d="M188 215H212" />
-    <rect class="rbniv11-peak-label" x="212" y="193" width="87" height="34" rx="7" />
-    <text class="rbniv11-small-label" x="255.5" y="218" text-anchor="middle">ピーク</text>
+    <text class="rbniv11-event-name rbniv11-cycle-name" x="674" y="252">呼気サイクリング</text>
+    <text class="rbniv11-copy" x="674" y="279"><tspan x="674">流量がピークの設定割合まで</tspan><tspan x="674" dy="26">下がったら呼気へ</tspan></text>
+    <path class="rbniv11-cycle-leader" d="M626 274L660 252" />
+    <circle class="rbniv11-trigger-point" cx="260" cy="198" r="5" />
+    <circle class="rbniv11-trigger-point" cx="260" cy="310" r="5" />
+    <circle class="rbniv11-cycle-point" cx="620" cy="278" r="6" />
 
-    <rect class="rbniv11-threshold-label" x="198" y="288" width="192" height="33" rx="7" />
-    <text class="rbniv11-small-label" x="294" y="312" text-anchor="middle">ピークの設定割合</text>
+    <path class="rbniv11-limit-span" d="M260 318V397H686" />
+    <path class="rbniv11-limit-line" d="M270 389L260 397L270 405 M676 389L686 397L676 405 M686 386V408" />
+    <text class="rbniv11-event-name rbniv11-limit-name" x="708" y="379">最大吸気時間</text>
+    <text class="rbniv11-copy" x="708" y="406"><tspan x="708">リークで流量が下がりきらない</tspan><tspan x="708" dy="26">とき、送気を打ち切る上限</tspan></text>
+  </svg>
 
-    <path class="rbniv11-rise-leader" d="M151 70V60H224V70" />
-    <path class="rbniv11-cycle-leader" d="M393 279L412 260" />
-    <circle class="rbniv11-trigger-point" cx="151" cy="155" r="5" />
-    <circle class="rbniv11-trigger-point" cx="151" cy="325" r="5" />
-    <circle class="rbniv11-cycle-point rbniv11-earlier-cycle-point" cx="236" cy="244" r="4.5" />
-    <circle class="rbniv11-cycle-point" cx="393" cy="279" r="6" />
+  <svg class="rbniv11-diagram rbniv11-vertical" xmlns="http://www.w3.org/2000/svg" width="360" height="716" viewBox="0 0 360 716" role="img" aria-label="S/Tモードの1呼吸。吸気トリガー、立ち上がり時間、呼気サイクリング、最大吸気時間の4つの節目">
+    <rect class="rbniv11-pressure-panel" x="4" y="4" width="352" height="288" rx="10" />
+    <rect class="rbniv11-flow-panel" x="4" y="306" width="352" height="262" rx="10" />
 
-    <g class="rbniv11-trigger-tag">
-      <circle cx="126" cy="111" r="18" />
-      <text class="rbniv11-number" x="126" y="119" text-anchor="middle">①</text>
-    </g>
-    <g class="rbniv11-rise-tag">
-      <circle cx="187.5" cy="41" r="18" />
-      <text class="rbniv11-number" x="187.5" y="49" text-anchor="middle">②</text>
-    </g>
-    <g class="rbniv11-cycle-tag">
-      <circle cx="425" cy="247" r="18" />
-      <text class="rbniv11-number" x="425" y="255" text-anchor="middle">③</text>
-    </g>
+    <path class="rbniv11-rule" d="M160 112H344 M160 178H344 M58 486H344 M58 685H344" />
+    <path class="rbniv11-guide" d="M113 188V486 M230 112V198" />
+    <text class="rbniv11-panel-label" x="16" y="31">圧</text>
+    <text class="rbniv11-axis-label" x="12" y="118">IPAP</text>
+    <text class="rbniv11-axis-label" x="12" y="184">EPAP</text>
+    <text class="rbniv11-panel-label" x="16" y="333">流量</text>
+    <text class="rbniv11-axis-label" x="344" y="707" text-anchor="end">時間 →</text>
 
-    <path class="rbniv11-inspiration-span" d="M151 401V413 M151 407H393 M393 401V413" />
-    <path class="rbniv11-limit-line rbniv11-limit-span" d="M151 441H501 M151 416V441" />
-    <path class="rbniv11-limit-line" d="M162 433L151 441L162 449 M490 433L501 441L490 449 M501 431V451" />
-    <g class="rbniv11-limit-tag">
-      <circle cx="323" cy="441" r="18" />
-      <text class="rbniv11-number" x="323" y="449" text-anchor="middle">④</text>
-    </g>
-    <text class="rbniv11-panel-label" x="515" y="449">上限</text>
+    <path class="rbniv11-pressure-line" d="M58 178H103 C107 178 109 188 113 188 C116 188 120 176 125 159 L142 124 Q147 112 152 112 H230 C233 112 237 151 242 168 Q245 178 252 178 H344" />
+    <path class="rbniv11-rise" d="M113 188 C116 188 120 176 125 159 L142 124 Q147 112 152 112" />
+    <path class="rbniv11-rise-bracket" d="M113 88V78H152V88" />
+    <text class="rbniv11-event-name rbniv11-rise-name" x="144" y="36">立ち上がり時間</text>
+    <text class="rbniv11-copy" x="144" y="60">設定圧まで上げる速さ</text>
+
+    <text class="rbniv11-event-name rbniv11-trigger-name" x="128" y="222">吸気トリガー</text>
+    <text class="rbniv11-copy" x="128" y="247"><tspan x="128">吸い始めの小さな変化で</tspan><tspan x="128" dy="23">送気を始める</tspan></text>
+    <path class="rbniv11-trigger-leader" d="M116 194L123 205" />
+
+    <text class="rbniv11-event-name rbniv11-cycle-name" x="128" y="326">呼気サイクリング</text>
+    <text class="rbniv11-copy" x="128" y="350"><tspan x="128">流量がピークの設定割合まで</tspan><tspan x="128" dy="24">下がったら呼気へ</tspan></text>
+    <path class="rbniv11-cycle-leader" d="M230 386V441" />
+    <path class="rbniv11-threshold" d="M58 448H230" />
+    <path class="rbniv11-flow-line" d="M58 486H113 C117 486 121 427 137 395 C142 406 151 416 162 424 C184 438 205 437 230 448 C235 455 237 510 245 525 C255 549 269 513 287 498 Q311 487 344 486" />
+    <rect class="rbniv11-threshold-label" x="134" y="454" width="80" height="48" rx="6" />
+    <text class="rbniv11-threshold-copy" x="144" y="473"><tspan x="144">ピークの</tspan><tspan x="144" dy="21">設定割合</tspan></text>
+    <circle class="rbniv11-trigger-point" cx="113" cy="188" r="4.5" />
+    <circle class="rbniv11-trigger-point" cx="113" cy="486" r="4.5" />
+    <circle class="rbniv11-cycle-point" cx="230" cy="448" r="5" />
+
+    <path class="rbniv11-limit-span" d="M113 494V611H292" />
+    <path class="rbniv11-limit-line" d="M121 605L113 611L121 617 M284 605L292 611L284 617 M292 601V621" />
+    <text class="rbniv11-event-name rbniv11-limit-name" x="234" y="591">最大吸気時間</text>
+    <text class="rbniv11-copy" x="98" y="643"><tspan x="98">リークで流量が下がりきらない</tspan><tspan x="98" dy="23">とき、送気を打ち切る上限</tspan></text>
   </svg>
 
   <p class="rbniv11-note">上段は圧、下段は流量。模式図。Hamilton Medical 2023 を参考に作図</p>
-
-  <div class="rbniv11-cards">
-    <div class="rbniv11-card rbniv11-trigger-card">
-      <p class="rbniv11-card-title"><span class="rbniv11-card-number">①</span>吸気トリガー</p>
-      <p class="rbniv11-card-copy" id="rbniv11-trigger-copy">吸い始めの流量（または圧）の小さな変化を装置が感知し、送気を始める</p>
-    </div>
-    <div class="rbniv11-card rbniv11-rise-card">
-      <p class="rbniv11-card-title"><span class="rbniv11-card-number">②</span>立ち上がり時間</p>
-      <p class="rbniv11-card-copy">設定圧まで上げる速さ</p>
-    </div>
-    <div class="rbniv11-card rbniv11-cycle-card">
-      <p class="rbniv11-card-title"><span class="rbniv11-card-number">③</span>呼気サイクリング</p>
-      <p class="rbniv11-card-copy">吸気流量がピークの設定割合（破線）まで下がったら呼気へ移る。割合を上げるほど吸気は早く終わる</p>
-    </div>
-    <div class="rbniv11-card rbniv11-limit-card">
-      <p class="rbniv11-card-title"><span class="rbniv11-card-number">④</span>最大吸気時間</p>
-      <p class="rbniv11-card-copy">リークで③に届かないときに吸気を打ち切る上限</p>
-    </div>
-  </div>
 </div>
-<figcaption>図32. S/Tモードの1呼吸の4つの節目。略語：S/T＝spontaneous/timed（自発呼吸に同調し、無呼吸ならバックアップ回数で送るモード）</figcaption>
+<figcaption>図32. S/Tモードの1呼吸の4つの節目。略語：EPAP＝expiratory positive airway pressure（呼気時の陽圧）、IPAP＝inspiratory positive airway pressure（吸気時の陽圧）、S/T＝spontaneous/timed（自発呼吸に同調し、無呼吸ならバックアップ回数で送るモード）</figcaption>
 </figure>
-<p class="figread"><strong>図の読み方</strong> — ③の割合を上げるほど吸気は早く終わります<span class="src ext">Hamilton Medical 2023</span>。非同調（図33・表31）は、このどれかの節目が患者の呼吸とずれた状態です。</p>
+<p class="figread"><strong>図の読み方</strong> — 呼気サイクリングの設定割合を上げるほど、送気は早く終わります<span class="src ext">Hamilton Medical 2023</span>。非同調（図33・表31）は、このどれかの節目が患者の呼吸とずれた状態です。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbniv12">
   <div class="rbniv12-key">

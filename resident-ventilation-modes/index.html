@@ -3334,38 +3334,37 @@ table.rs-cards tr.md-basic td{background:color-mix(in srgb,var(--ts-line) 35%,tr
 
 .mdf7 .mdf7-pressure {
   bottom: 0;
-  left: 52.4%;
+  left: 53.42%;
   transform: translateX(-50%);
 }
 
 .mdf7 .mdf7-limit {
-  top: 10%;
+  bottom: 76.08%;
   padding: .1rem .25rem;
   border-radius: .25rem;
   transform: translateX(-50%);
   background: var(--ts-rose-s);
   font-weight: 700;
+  text-align: center;
   white-space: nowrap;
 }
 
 .mdf7 .mdf7-limit-low {
-  left: 18.4375%;
+  left: 18.79%;
 }
 
 .mdf7 .mdf7-limit-high {
-  left: 68.28125%;
+  left: 69.59%;
 }
 
 .mdf7 .mdf7-limit-owner {
-  top: 19%;
-  left: 43.359375%;
-  transform: translateX(-50%);
+  display: block;
   color: var(--ts-sub);
-  white-space: nowrap;
+  font-size: .82rem;
+  font-weight: 400;
 }
 
-.mdf7 .mdf7-rise-label,
-.mdf7 .mdf7-fall-oxygen {
+.mdf7 .mdf7-rise-label {
   padding-inline-start: .28rem;
   border-inline-start: 2px solid var(--ts-teal);
 }
@@ -3375,25 +3374,33 @@ table.rs-cards tr.md-basic td{background:color-mix(in srgb,var(--ts-line) 35%,tr
 }
 
 .mdf7 .mdf7-rise-label {
-  top: 29%;
-  left: 20.9375%;
-  width: 27.5%;
+  top: 33.4%;
+  left: 21.34%;
+  width: 28.03%;
   box-sizing: border-box;
   background: color-mix(in srgb, var(--ts-rose-s) 46%, var(--ts-paper));
 }
 
-.mdf7 .mdf7-fall-oxygen {
-  top: 47%;
-  left: 71.5%;
-  max-width: 27%;
-  border-color: var(--ts-rose);
-  background: var(--ts-paper);
+.mdf7 .mdf7-map .mdf7-fall-oxygen {
+  top: 61.65%;
+  right: 36.62%;
+  display: grid;
+  justify-items: end;
+  padding-inline-end: .12rem;
+  border-inline-end: 2px solid var(--ts-rose);
+  line-height: 1.08;
+  text-align: end;
   white-space: nowrap;
 }
 
+.mdf7 .mdf7-fall-oxygen > strong,
+.mdf7 .mdf7-fall-oxygen > span {
+  background: color-mix(in srgb, var(--ts-rose-s) 46%, var(--ts-paper));
+}
+
 .mdf7 .mdf7-fall-pressure {
-  top: 76.5%;
-  left: 41.328125%;
+  top: 78.35%;
+  left: 42.12%;
   transform: translateX(-50%);
   background: color-mix(in srgb, var(--ts-rose-s) 46%, var(--ts-paper));
   font-weight: 700;
@@ -3421,18 +3428,10 @@ table.rs-cards tr.md-basic td{background:color-mix(in srgb,var(--ts-line) 35%,tr
   .mdf7 .mdf7-map .mdf7-pressure {
     font-size: 1rem;
   }
+}
 
-  .mdf7 .mdf7-map .mdf7-limit-owner {
-    font-size: .82rem;
-  }
-
-  .mdf7 .mdf7-limit {
-    top: 15%;
-  }
-
-  .mdf7 .mdf7-fall-oxygen strong {
-    display: inline;
-  }
+.mdf7 .mdf7-fall-oxygen > strong {
+  color: var(--ts-rose);
 }
 figure.fig.cx-fig svg{filter:none !important}
 
@@ -5229,7 +5228,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="mdf7">
   <div class="mdf7-map" role="group" aria-labelledby="mdf7-oxygen mdf7-pressure">
-    <svg class="mdf7-plot" viewBox="0 0 640 455" width="640" height="455">
+    <svg class="mdf7-plot" viewBox="0 -30 628 485" width="628" height="485">
       <rect class="mdf7-band" x="118" y="124" width="319" height="262" />
       <path class="mdf7-grid" d="M60 124H611 M60 190H611 M60 256H611 M60 323H611 M205 124V386 M350 124V386 M495 124V386 M611 124V386" />
       <path class="mdf7-limit-lines" d="M118 90V386 M437 90V386" />
@@ -5257,16 +5256,15 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 
     <p class="mdf7-oxygen" id="mdf7-oxygen">酸素濃度（%）</p>
     <p class="mdf7-pressure" id="mdf7-pressure">PEEP（cmH₂O）</p>
-    <p class="mdf7-limit mdf7-limit-low">PEEP の下限</p>
-    <p class="mdf7-limit mdf7-limit-high">PEEP の上限</p>
-    <p class="mdf7-limit-owner">（人が決める）</p>
+    <p class="mdf7-limit mdf7-limit-low">PEEP の下限<span class="mdf7-limit-owner">（人が決める）</span></p>
+    <p class="mdf7-limit mdf7-limit-high">PEEP の上限<span class="mdf7-limit-owner">（人が決める）</span></p>
 
     <p class="mdf7-rise-label"><strong>上げる道：</strong>PEEP と酸素濃度を一緒に</p>
-    <p class="mdf7-fall-oxygen"><strong>下げる道：</strong>①酸素濃度</p>
+    <p class="mdf7-fall-oxygen"><strong>下げる道</strong><span>①まず酸素濃度</span></p>
     <p class="mdf7-fall-pressure">②次に PEEP</p>
   </div>
 
-  <p class="mdf7-note">模式図。道の形と PEEP の上限と下限の位置は模式で、実際の道筋は取扱説明書の図。上げるときは ARDS Network の PEEP と FiO₂ の表に沿い、下げるときは酸素濃度を先に下げる。PEEP が自動で動く範囲は 5〜24 cmH₂O。略語：PEEP＝呼気終末陽圧、FiO₂＝吸入酸素濃度、ARDS＝急性呼吸窮迫症候群。出典：iASV 取説 2024</p>
+  <p class="mdf7-note">略語：PEEP＝呼気終末陽圧、FiO₂＝吸入酸素濃度、ARDS＝急性呼吸窮迫症候群、INTELLiVENT-ASV＝ASV で人が決めていた %MinVol、PEEP、酸素濃度を人工呼吸器が調節するモード、iASV＝INTELLiVENT-ASV。模式図。道の形と PEEP の上限と下限の位置は模式で、実際の道筋は取扱説明書の図。上げるときは ARDS Network の PEEP と FiO₂ の表に沿い、下げるときは酸素濃度を先に下げる。PEEP が自動で動く範囲は 5〜24 cmH₂O。出典：iASV 取説 2024</p>
 </div>
 <figcaption>図7. <b>酸素化の調節の地図（INTELLiVENT-ASV）</b></figcaption>
 </figure>
@@ -5900,301 +5898,177 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>スペインの多施設 RCT（急性呼吸不全の 306 例）では、人工呼吸器なしの日数が 22 対 18 日（差 4 日、95%CI 0〜8、P=0.016）、院内死亡は 25.5% 対 30.7%（P=0.31）でした<span class="src ext">Kacmarek ICM2020</span>。S3 2025 は使用の検討を提案しています（弱い推奨、確かさ ＋）。人工呼吸器なしの日数は平均 3.42 日多くなります（95%CI 1.21〜5.62）。非盲検で、機種と専用の胃管が要ることが実行の壁になります<span class="src ext">S3 2025</span>。ネットワークメタ解析では、PSV と比べて、離脱の成功 RR 1.13（1.00〜1.27）、非同調指数 −7.77 ポイント、院内死亡 RR 0.59（0.40〜0.86、3試験）で、確かさは低い結果です<span class="src ext">NMA CritCare2026</span>。同調は良くなります。人工呼吸の期間が短くなる可能性はありますが、死亡が減るとは示されていません。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <style id="cx-mdad2">.mdad2 {
-  --mdad2-arrow-gap: 1.75rem;
-  display: grid;
-  gap: .9rem;
-  min-inline-size: 0;
-  color: var(--ts-ink);
-  font-size: .94rem;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
-.mdad2 p,
-.mdad2 .mdad2-flow {
-  margin: 0;
+.mdad2 .mdad2-desktop,
+.mdad2 .mdad2-mobile {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.mdad2 .mdad2-pav {
-  --mdad2-accent: var(--ts-teal);
-  --mdad2-tint: var(--ts-teal-s);
-  --mdad2-recommendation: var(--ts-sub);
+.mdad2 .mdad2-mobile {
+  display: none;
 }
 
 .mdad2 .mdad2-nava {
   --mdad2-accent: var(--ts-violet);
   --mdad2-tint: var(--ts-violet-s);
-  --mdad2-recommendation: var(--ts-violet);
 }
 
-.mdad2 .mdad2-flow {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: auto auto;
-  gap: .55rem var(--mdad2-arrow-gap);
-  padding: 0;
-  list-style: none;
+.mdad2 .mdad2-pav {
+  --mdad2-accent: var(--ts-teal);
+  --mdad2-tint: var(--ts-teal-s);
 }
 
-.mdad2 .mdad2-step {
-  position: relative;
-  display: grid;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
-  min-inline-size: 0;
-}
-
-.mdad2 .mdad2-node {
-  position: relative;
-  display: grid;
-  place-items: center;
-  padding: .6rem .75rem;
-  border: 1px solid var(--mdad2-accent, var(--ts-line));
-  border-radius: .45rem;
-  background: var(--mdad2-tint, var(--ts-paper));
-  font-size: .94rem;
-  font-weight: 700;
-  text-align: center;
-}
-
-.mdad2 .mdad2-step:not(:last-child) > .mdad2-node::before,
-.mdad2 .mdad2-step:not(:last-child) > .mdad2-node::after {
-  position: absolute;
-  inset-block-start: 50%;
-  content: "";
-}
-
-.mdad2 .mdad2-step:not(:last-child) > .mdad2-node::before {
-  inset-inline-start: calc(100% + .25rem);
-  inline-size: calc(var(--mdad2-arrow-gap) - .5rem);
-  block-size: 2px;
-  background: var(--ts-sub);
-  transform: translateY(-50%);
-}
-
-.mdad2 .mdad2-step:not(:last-child) > .mdad2-node::after {
-  inset-inline-start: calc(100% + var(--mdad2-arrow-gap) - .73rem);
-  inline-size: .38rem;
-  block-size: .38rem;
-  border-block-start: 2px solid var(--ts-sub);
-  border-inline-end: 2px solid var(--ts-sub);
-  transform: translateY(-50%) rotate(45deg);
+.mdad2 .mdad2-box {
+  fill: var(--ts-paper);
+  stroke: var(--ts-line);
+  stroke-width: 1.5;
 }
 
 .mdad2 .mdad2-pickup {
-  position: relative;
-  display: grid;
-  place-items: center;
-  padding: .35rem .55rem;
-  border-radius: .35rem;
-  background: var(--mdad2-accent);
-  color: var(--ts-paper);
-  font-size: .82rem;
-  font-weight: 700;
-  text-align: center;
+  stroke: var(--mdad2-accent);
+  stroke-width: 3;
 }
 
-.mdad2 .mdad2-pickup::before {
-  position: absolute;
-  inset-block-end: 100%;
-  inset-inline-start: calc(50% - 1px);
-  inline-size: 2px;
-  block-size: .55rem;
-  background: var(--mdad2-accent);
-  content: "";
+.mdad2 .mdad2-tag {
+  fill: var(--mdad2-tint);
+  stroke: var(--mdad2-accent);
+  stroke-width: 1.5;
 }
 
-.mdad2 .mdad2-shared {
-  padding: .6rem .8rem;
-  border: 1px solid var(--ts-line);
-  border-radius: .45rem;
-  background: var(--ts-paper);
-  font-size: .9rem;
-  font-weight: 700;
-  text-align: center;
+.mdad2 .mdad2-ventilator {
+  stroke: var(--ts-ink);
+  stroke-width: 2;
 }
 
-.mdad2 .mdad2-comparison {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(4, auto);
-  column-gap: .8rem;
+.mdad2 .mdad2-arrow {
+  fill: none;
+  stroke: var(--mdad2-accent, var(--ts-sub));
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.mdad2 .mdad2-card {
-  display: grid;
-  grid-row: span 4;
-  grid-template-rows: subgrid;
-  min-inline-size: 0;
-  border: 1px solid var(--ts-line);
-  border-radius: .55rem;
-  background: var(--ts-paper);
+.mdad2 .mdad2-text {
+  fill: var(--ts-ink);
+  font-size: 22px;
+  font-weight: 500;
+  text-anchor: middle;
+  dominant-baseline: central;
 }
 
-.mdad2 .mdad2-card-title {
-  padding: .4rem .75rem;
-  border-block-end: 2px solid var(--mdad2-accent);
-  border-start-start-radius: .5rem;
-  border-start-end-radius: .5rem;
-  background: var(--mdad2-tint);
-  color: var(--mdad2-accent);
-  font-size: 1.15rem;
-  font-weight: 800;
+.mdad2 .mdad2-tag-text {
+  font-size: 21px;
 }
 
-.mdad2 .mdad2-card-row {
-  display: grid;
-  grid-template-columns: 4.1rem minmax(0, 1fr);
-  align-items: start;
-  gap: .65rem;
-  padding: .6rem .75rem;
-}
-
-.mdad2 .mdad2-card-row + .mdad2-card-row {
-  border-block-start: 1px solid var(--ts-line);
-}
-
-.mdad2 .mdad2-row-label {
-  padding: .1rem .2rem;
-  border-radius: .25rem;
-  background: var(--mdad2-tint);
-  color: var(--ts-ink);
-  font-size: .82rem;
-  font-weight: 700;
-  text-align: center;
-}
-
-.mdad2 .mdad2-recommendation {
-  color: var(--mdad2-recommendation);
+.mdad2 .mdad2-name {
+  fill: var(--mdad2-accent);
   font-weight: 700;
 }
 
-.mdad2 .mdad2-abbreviations {
-  color: var(--ts-sub);
-  font-size: .82rem;
+.mdad2 .mdad2-ventilator-text {
+  font-weight: 600;
 }
 
-@media screen and (max-width:600px) {
-  .mdad2 .mdad2-flow,
-  .mdad2 .mdad2-comparison {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
+@media screen and (max-width: 600px) {
+  .mdad2 .mdad2-desktop {
+    display: none;
   }
 
-  .mdad2 .mdad2-flow {
-    row-gap: var(--mdad2-arrow-gap);
+  .mdad2 .mdad2-mobile {
+    display: block;
   }
 
-  .mdad2 .mdad2-step,
-  .mdad2 .mdad2-card {
-    grid-row: auto;
-    grid-template-rows: none;
-  }
-
-  .mdad2 .mdad2-step {
-    row-gap: .55rem;
-  }
-
-  .mdad2 .mdad2-step:not(:last-child) > .mdad2-node::before,
-  .mdad2 .mdad2-step:not(:last-child) > .mdad2-node::after {
-    content: none;
-  }
-
-  .mdad2 .mdad2-step:not(:last-child)::before,
-  .mdad2 .mdad2-step:not(:last-child)::after {
-    position: absolute;
-    content: "";
-  }
-
-  .mdad2 .mdad2-step:not(:last-child)::before {
-    inset-block-start: calc(100% + .25rem);
-    inset-inline-start: calc(50% - 1px);
-    inline-size: 2px;
-    block-size: calc(var(--mdad2-arrow-gap) - .5rem);
-    background: var(--ts-sub);
-  }
-
-  .mdad2 .mdad2-step:not(:last-child)::after {
-    inset-block-start: calc(100% + var(--mdad2-arrow-gap) - .73rem);
-    inset-inline-start: 50%;
-    inline-size: .38rem;
-    block-size: .38rem;
-    border-block-end: 2px solid var(--ts-sub);
-    border-inline-end: 2px solid var(--ts-sub);
-    transform: translateX(-50%) rotate(45deg);
-  }
-
-  .mdad2 .mdad2-comparison {
-    row-gap: .8rem;
-  }
-
-  .mdad2 .mdad2-card-row {
-    padding-inline: .55rem;
-    column-gap: .55rem;
+  .mdad2 .mdad2-text {
+    font-size: 15px;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
-<div class="mdad2">
-  <ol class="mdad2-flow" role="list">
-    <li class="mdad2-step">
-      <p class="mdad2-node">脳からの指令</p>
-    </li>
-    <li class="mdad2-step mdad2-nava">
-      <p class="mdad2-node">横隔膜の電気的な活動（EAdi）</p>
-      <p class="mdad2-pickup">NAVA が拾う：電極の付いた専用の胃管</p>
-    </li>
-    <li class="mdad2-step">
-      <p class="mdad2-node">横隔膜が縮む</p>
-    </li>
-    <li class="mdad2-step mdad2-pav">
-      <p class="mdad2-node">患者が吸う流量と量</p>
-      <p class="mdad2-pickup">PAV+ が推定する</p>
-    </li>
-  </ol>
+<div class="mdad2" role="img" aria-label="PAV+ と NAVA は、吸気努力を拾う場所が違う。NAVA は横隔膜の電気的な活動、PAV+ は流量と量">
+  <svg class="mdad2-desktop" xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" aria-hidden="true">
+    <g class="mdad2-arrow">
+      <path d="M201 48H224 M217 42L224 48L217 54"/>
+      <path d="M485 48H512 M505 42L512 48L505 54"/>
+      <path d="M712 48H740 M733 42L740 48L733 54"/>
+    </g>
+    <g class="mdad2-arrow mdad2-nava">
+      <path d="M357 83V109 M351 102L357 109L363 102"/>
+      <path d="M357 183V222 M351 215L357 222L363 215"/>
+    </g>
+    <g class="mdad2-arrow mdad2-pav">
+      <path d="M867 83V109 M861 102L867 109L873 102"/>
+      <path d="M867 183V222 M861 215L867 222L873 215"/>
+    </g>
 
-  <p class="mdad2-shared">どちらも、拾った努力の大きさに比例した圧で支える。強く吸えば圧が上がり、弱ければ下がる</p>
+    <rect class="mdad2-box" x="8" y="14" width="193" height="68" rx="12"/>
+    <rect class="mdad2-box mdad2-pickup mdad2-nava" x="228" y="14" width="258" height="68" rx="12"/>
+    <rect class="mdad2-box" x="516" y="14" width="196" height="68" rx="12"/>
+    <rect class="mdad2-box mdad2-pickup mdad2-pav" x="744" y="14" width="246" height="68" rx="12"/>
+    <rect class="mdad2-tag mdad2-nava" x="228" y="112" width="258" height="72" rx="12"/>
+    <rect class="mdad2-tag mdad2-pav" x="744" y="112" width="246" height="72" rx="12"/>
+    <rect class="mdad2-box mdad2-ventilator" x="228" y="225" width="762" height="61" rx="12"/>
 
-  <div class="mdad2-comparison">
-    <div class="mdad2-card mdad2-pav" role="group" aria-labelledby="mdad2-pav-title">
-      <p class="mdad2-card-title" id="mdad2-pav-title">PAV+</p>
-      <div class="mdad2-card-row">
-        <p class="mdad2-row-label">特徴</p>
-        <p>リークがあると努力の推定が狂う。自発呼吸が安定していることが前提</p>
-      </div>
-      <div class="mdad2-card-row">
-        <p class="mdad2-row-label">試験</p>
-        <p>PROMIZING（573 例）：離脱に成功するまでの日数 7.3 対 6.8 日（P=0.58）、90 日死亡 29.6% 対 26.6%。差なし</p>
-      </div>
-      <div class="mdad2-card-row mdad2-recommendation">
-        <p class="mdad2-row-label">S3 2025</p>
-        <p>使わないことを弱く提案（確かさ ＋＋）</p>
-      </div>
-    </div>
+    <text class="mdad2-text" x="104.5" y="48">脳からの指令</text>
+    <text class="mdad2-text"><tspan x="357" y="34">横隔膜の電気的な</tspan><tspan x="357" y="62">活動（EAdi）</tspan></text>
+    <text class="mdad2-text" x="614" y="48">横隔膜が縮む</text>
+    <text class="mdad2-text" x="867" y="48">患者が吸う流量と量</text>
+    <text class="mdad2-text mdad2-tag-text mdad2-nava"><tspan x="357" y="133"><tspan class="mdad2-name">NAVA</tspan>：</tspan><tspan x="357" y="162">専用の胃管の電極で拾う</tspan></text>
+    <text class="mdad2-text mdad2-tag-text mdad2-pav"><tspan x="867" y="133"><tspan class="mdad2-name">PAV+</tspan>：</tspan><tspan x="867" y="162">流量と量から推定する</tspan></text>
+    <text class="mdad2-text mdad2-ventilator-text" x="609" y="255.5">人工呼吸器：拾った努力に比例した圧で支える</text>
+  </svg>
 
-    <div class="mdad2-card mdad2-nava" role="group" aria-labelledby="mdad2-nava-title">
-      <p class="mdad2-card-title" id="mdad2-nava-title">NAVA</p>
-      <div class="mdad2-card-row">
-        <p class="mdad2-row-label">特徴</p>
-        <p>リークや auto-PEEP に影響されにくい。Servo の人工呼吸器と専用の胃管が要る</p>
-      </div>
-      <div class="mdad2-card-row">
-        <p class="mdad2-row-label">試験</p>
-        <p>多施設 RCT（306 例）：人工呼吸器なしの日数 22 対 18 日（P=0.016）、院内死亡 25.5% 対 30.7%（P=0.31）</p>
-      </div>
-      <div class="mdad2-card-row mdad2-recommendation">
-        <p class="mdad2-row-label">S3 2025</p>
-        <p>使用の検討を弱く提案（確かさ ＋）</p>
-      </div>
-    </div>
-  </div>
+  <svg class="mdad2-mobile" xmlns="http://www.w3.org/2000/svg" width="360" height="400" viewBox="0 0 360 400" aria-hidden="true">
+    <g class="mdad2-arrow">
+      <path d="M83 54V73 M78 68L83 73L88 68"/>
+      <path d="M83 146V165 M78 160L83 165L88 160"/>
+      <path d="M83 214V233 M78 228L83 233L88 228"/>
+    </g>
+    <g class="mdad2-arrow mdad2-nava">
+      <path d="M159 111H182 M177 106L182 111L177 116"/>
+      <path d="M330 111H338Q346 111 346 119V331 M341 326L346 331L351 326"/>
+    </g>
+    <g class="mdad2-arrow mdad2-pav">
+      <path d="M159 269H182 M177 264L182 269L177 274"/>
+      <path d="M257.5 302V331 M252.5 326L257.5 331L262.5 326"/>
+    </g>
 
-  <p class="mdad2-abbreviations">略語：PAV＝proportional assist ventilation（比例補助換気）、NAVA＝neurally adjusted ventilatory assist、EAdi＝横隔膜の電気的な活動、PEEP＝呼気終末陽圧、RCT＝ランダム化比較試験</p>
+    <rect class="mdad2-box" x="7" y="8" width="152" height="46" rx="9"/>
+    <rect class="mdad2-box mdad2-pickup mdad2-nava" x="7" y="76" width="152" height="70" rx="9"/>
+    <rect class="mdad2-box" x="7" y="168" width="152" height="46" rx="9"/>
+    <rect class="mdad2-box mdad2-pickup mdad2-pav" x="7" y="236" width="152" height="66" rx="9"/>
+    <rect class="mdad2-tag mdad2-nava" x="185" y="76" width="145" height="70" rx="9"/>
+    <rect class="mdad2-tag mdad2-pav" x="185" y="236" width="145" height="66" rx="9"/>
+    <rect class="mdad2-box mdad2-ventilator" x="7" y="334" width="349" height="60" rx="9"/>
+
+    <text class="mdad2-text" x="83" y="31">脳からの指令</text>
+    <text class="mdad2-text"><tspan x="83" y="101">横隔膜の電気的な</tspan><tspan x="83" y="121">活動（EAdi）</tspan></text>
+    <text class="mdad2-text" x="83" y="191">横隔膜が縮む</text>
+    <text class="mdad2-text" x="83" y="269">患者が吸う流量と量</text>
+    <text class="mdad2-text mdad2-tag-text mdad2-nava"><tspan x="257.5" y="92"><tspan class="mdad2-name">NAVA</tspan>：</tspan><tspan x="257.5" y="111">専用の胃管の</tspan><tspan x="257.5" y="130">電極で拾う</tspan></text>
+    <text class="mdad2-text mdad2-tag-text mdad2-pav"><tspan x="257.5" y="250"><tspan class="mdad2-name">PAV+</tspan>：</tspan><tspan x="257.5" y="269">流量と量から</tspan><tspan x="257.5" y="288">推定する</tspan></text>
+    <text class="mdad2-text mdad2-ventilator-text"><tspan x="181.5" y="354">人工呼吸器：</tspan><tspan x="181.5" y="374">拾った努力に比例した圧で支える</tspan></text>
+  </svg>
 </div>
 <figcaption>図11. <b>PAV+ と NAVA は、吸気努力を拾う場所が違う</b></figcaption>
 </figure>
-<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Kacmarek RespirCare2011、Bosma NEJM2025、Kacmarek ICM2020、S3 2025 をもとに作図。</p>
-<p class="figread"><strong>図の読み方</strong> — 上の流れで、NAVA は横隔膜の電気的な活動を、PAV+ は患者が吸う流量と量を見ています。どちらも努力に比例して支えます。下の2枚は、拾う場所の違いから来る弱みと、試験と指針の結果です。</p>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">略語：PAV＝proportional assist ventilation（比例補助換気）、NAVA＝neurally adjusted ventilatory assist、EAdi＝横隔膜の電気的な活動。出典：Kacmarek RespirCare2011、S3 2025 をもとに作図。</p>
+<p class="figread"><strong>図の読み方</strong> — NAVA は横隔膜の電気的な活動を、PAV+ は患者が吸う流量と量を見ています。拾った努力に比例して支える点は同じです。試験と指針の結果は表17に並べました。</p>
 
+<div class="tablewrap">
+<table class="wide rs-cards">
+<caption>表17｜PAV+ と NAVA の試験と指針</caption>
+<thead><tr><th class="rs-nw">項目</th><th>PAV+</th><th>NAVA</th></tr></thead>
+<tbody>
+<tr><td class="rs-nw"><b>特徴</b></td><td data-label="PAV+">リークがあると努力の推定が狂う。自発呼吸が安定していることが前提</td><td data-label="NAVA">リークや auto-PEEP に影響されにくい。Servo の人工呼吸器と専用の胃管が要る</td></tr>
+<tr><td class="rs-nw"><b>試験</b></td><td data-label="PAV+">PROMIZING（573 例）：離脱に成功するまでの日数 7.3 対 6.8 日（P=0.58）、90 日死亡 29.6% 対 26.6%。差なし<span class="src ext">Bosma NEJM2025</span></td><td data-label="NAVA">多施設 RCT（306 例）：人工呼吸器なしの日数 22 対 18 日（P=0.016）、院内死亡 25.5% 対 30.7%（P=0.31）<span class="src ext">Kacmarek ICM2020</span></td></tr>
+<tr><td class="rs-nw"><b>S3 2025</b></td><td data-label="PAV+">使わないことを弱く提案（確かさ ＋＋）</td><td data-label="NAVA">使用の検討を弱く提案（確かさ ＋）</td></tr>
+</tbody>
+</table>
+</div>
+<p class="rd-note">略語：PAV＝proportional assist ventilation（比例補助換気）、NAVA＝neurally adjusted ventilatory assist、PEEP＝呼気終末陽圧、PROMIZING＝PAV+ と PSV を比べた多施設 RCT の名前、RCT＝ランダム化比較試験。出典：Bosma NEJM2025、Kacmarek ICM2020、S3 2025</p>
 
 <h3 id="rs-s5-6">5-6. そのほかの自動の機能</h3>
 <p class="rd-lead">モードの名前ではなく、モードに足して使う自動の機能もあります。</p>
@@ -6203,10 +6077,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p><b>ATC（自動チューブ補正）</b>は、気管チューブの抵抗ぶんの圧を、流量に応じて足す機能です。</p>
 
 <h3 id="rs-s5-7">5-7. 並べて比べる</h3>
-<p class="rd-lead">ここまでのモードを、3T's、自動で調節するもの、患者が強く吸ったときの動き、指針と根拠で並べます（表17）。</p>
+<p class="rd-lead">ここまでのモードを、3T's、自動で調節するもの、患者が強く吸ったときの動き、指針と根拠で並べます（表18）。</p>
 <div class="tablewrap">
 <table class="wide key rs-cards">
-<caption>表17｜モードを並べて比べる</caption>
+<caption>表18｜モードを並べて比べる</caption>
 <thead><tr><th class="rs-nw">モード</th><th>始まり</th><th>保つもの</th><th>終わり</th><th>自動で調節するもの</th><th>患者が強く吸うと</th><th>指針（S3 2025）と根拠</th></tr></thead>
 <tbody>
 <tr class="md-basic"><td class="rs-nw"><b><a href="https://hiro-oka.github.io/icu-masterclass/resident-mechanical-ventilation/#rs-s3-3">VCV</a></b></td><td data-label="始まり">時間か患者</td><td data-label="保つもの">流量</td><td data-label="終わり">量</td><td data-label="自動で調節するもの">なし</td><td data-label="患者が強く吸うと">流量は増えず、圧がへこむ</td><td data-label="指針と根拠">PCV と転帰に差なし（推奨は出さず）</td></tr>

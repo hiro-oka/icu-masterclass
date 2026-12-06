@@ -2864,6 +2864,265 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>ARDSはありふれていて、見逃されています（<a href="#rs-epi">§1-3</a>）。ARDSと決まるのを待たず、P/FかS/Fで拾い上げます。</p>
 <p>S/Fを信用できるのは、SpO₂ 97%以下で、FiO₂が装置で決まるHFNC・NIV・人工呼吸器のときです。97%を超えると酸素解離曲線の平坦部に入り、酸素化の良い側を見分けられません。FiO₂の見積もりも結果を動かし、同じSpO₂ 94%でも、FiO₂を0.35と見るか0.45と見るかでS/Fは269と209になり、重症度が1段ずれます<span class="src vault">Matthay AJRCCM2024</span>。</p>
 <p>S/FはP/Fの代わりではなく、補いです。MIMIC-IVの2,333例では、P/FとS/Fで拾われる患者の分布は違う一方、同じ区分の中の死亡は同等でした<span class="src vault">Qian ICM2024</span>。前向きの敗血症コホートでは、S/Fは38%の症例で重症度を1段重く見せました<span class="src vault">Bennett CritCare2026</span>。腹臥位・筋弛緩・ECMO（体外式膜型人工肺）の閾値は、どれもPaO₂で作られています。ARDSを強く疑うのにSpO₂で基準を満たさないときと、分類の誤りが治療方針を変えるときは、動脈血ガスを取ります<span class="src vault">Matthay AJRCCM2024</span>。</p>
+<figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<style id="cx-ardk1">.ardk1 {
+  color: var(--ts-ink);
+  font-size: .94rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ardk1 p,
+.ardk1 ul {
+  margin: 0;
+}
+
+.ardk1 .ardk1-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.35rem minmax(0, 1fr) 1.35rem minmax(0, 1fr);
+}
+
+.ardk1 .ardk1-stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: .85rem clamp(.6rem, 1.5vw, 1rem);
+  border: 1px solid var(--ts-line);
+  border-inline-start-width: .26rem;
+  border-radius: .55rem;
+  background: var(--ts-paper);
+}
+
+.ardk1 .ardk1-conditions {
+  border-inline-start-color: var(--ts-teal);
+  background: var(--ts-teal-s);
+}
+
+.ardk1 .ardk1-estimate {
+  border-inline-start-color: var(--ts-orange);
+}
+
+.ardk1 .ardk1-blood-gas {
+  border-inline-start-color: var(--ts-rose);
+}
+
+.ardk1 .ardk1-heading {
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-block-end: .7rem;
+}
+
+.ardk1 .ardk1-list,
+.ardk1 .ardk1-branches {
+  padding: 0;
+  list-style: none;
+}
+
+.ardk1 .ardk1-list {
+  display: grid;
+  gap: .42rem;
+  margin-block-end: .75rem;
+}
+
+.ardk1 .ardk1-list li {
+  position: relative;
+  padding-inline-start: 1.13rem;
+}
+
+.ardk1 .ardk1-list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: .16rem;
+}
+
+.ardk1 .ardk1-blood-gas li::before {
+  inset-block-start: .62em;
+  width: .36rem;
+  height: .36rem;
+  border-radius: 50%;
+  background: var(--ts-rose);
+}
+
+.ardk1 .ardk1-conditions li {
+  font-weight: 700;
+}
+
+.ardk1 .ardk1-conditions li::before {
+  inset-block-start: .33em;
+  width: .33rem;
+  height: .58rem;
+  border: solid var(--ts-teal);
+  border-width: 0 .12rem .12rem 0;
+  transform: rotate(45deg);
+}
+
+.ardk1 .ardk1-note {
+  margin-block-start: auto;
+  padding-block-start: .62rem;
+  border-block-start: 1px solid var(--ts-line);
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+.ardk1 .ardk1-arrow {
+  align-self: center;
+  text-align: center;
+  color: var(--ts-sub);
+  font-size: .85rem;
+  line-height: 1;
+}
+
+.ardk1 .ardk1-down {
+  display: none;
+}
+
+.ardk1 .ardk1-source {
+  align-self: center;
+  padding: .18rem .66rem;
+  border: 1px solid var(--ts-orange);
+  border-radius: .35rem;
+  background: var(--ts-orange-s);
+  font-weight: 700;
+}
+
+.ardk1 .ardk1-branches {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  padding-block-start: .9rem;
+  margin-block-end: .62rem;
+  text-align: center;
+}
+
+.ardk1 .ardk1-branches::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 50%;
+  height: .45rem;
+  border-inline-start: 1px solid var(--ts-orange);
+}
+
+.ardk1 .ardk1-branches li {
+  position: relative;
+  padding: .35rem .16rem;
+  border: 1px solid var(--ts-orange);
+  border-radius: .35rem;
+  background: var(--ts-orange-s);
+}
+
+.ardk1 .ardk1-branches li::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 100%;
+  width: calc(50% + .25rem + 1px);
+  height: .45rem;
+  border-block-start: 1px solid var(--ts-orange);
+}
+
+.ardk1 .ardk1-branches li:first-child::before {
+  inset-inline-start: 50%;
+  border-inline-start: 1px solid var(--ts-orange);
+}
+
+.ardk1 .ardk1-branches li:last-child::before {
+  inset-inline-end: 50%;
+  border-inline-end: 1px solid var(--ts-orange);
+}
+
+.ardk1 .ardk1-input {
+  display: block;
+  font-size: .82rem;
+}
+
+.ardk1 .ardk1-result {
+  display: block;
+  font-size: 1rem;
+}
+
+.ardk1 .ardk1-impact {
+  margin-block-start: auto;
+  text-align: center;
+  font-weight: 700;
+}
+
+.ardk1 .ardk1-summary {
+  margin-block-start: .8rem;
+  padding: .55rem .72rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .45rem;
+  background: color-mix(in srgb, var(--ts-sub) 9%, var(--ts-paper));
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+@media screen and (max-width: 600px) {
+  .ardk1 .ardk1-flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ardk1 .ardk1-stage {
+    padding-inline: .85rem;
+  }
+
+  .ardk1 .ardk1-arrow {
+    padding-block: .27rem;
+  }
+
+  .ardk1 .ardk1-right {
+    display: none;
+  }
+
+  .ardk1 .ardk1-down {
+    display: inline;
+  }
+}
+figure.fig.cx-fig svg{filter:none !important}</style>
+<div class="ardk1">
+  <div class="ardk1-flow">
+    <div class="ardk1-stage ardk1-conditions">
+      <p class="ardk1-heading">S/F を信用できる条件</p>
+      <ul class="ardk1-list">
+        <li>SpO₂ 97% 以下</li>
+        <li>FiO₂ が装置で決まる（HFNC・NIV・人工呼吸器）</li>
+      </ul>
+      <p class="ardk1-note">97% を超えると酸素解離曲線の平坦部に入り、酸素化の良い側を見分けられない</p>
+    </div>
+
+    <span class="ardk1-arrow" aria-hidden="true"><span class="ardk1-right">▶</span><span class="ardk1-down">▼</span></span>
+
+    <div class="ardk1-stage ardk1-estimate">
+      <p class="ardk1-heading">FiO₂ の見積もりで動く</p>
+      <p class="ardk1-source">SpO₂ 94%</p>
+      <ul class="ardk1-branches">
+        <li><span class="ardk1-input">FiO₂ 0.35 と見る</span> <strong class="ardk1-result">→ S/F 269</strong></li>
+        <li><span class="ardk1-input">FiO₂ 0.45 と見る</span> <strong class="ardk1-result">→ S/F 209</strong></li>
+      </ul>
+      <p class="ardk1-impact">重症度が1段ずれる</p>
+    </div>
+
+    <span class="ardk1-arrow" aria-hidden="true"><span class="ardk1-right">▶</span><span class="ardk1-down">▼</span></span>
+
+    <div class="ardk1-stage ardk1-blood-gas">
+      <p class="ardk1-heading">動脈血ガスを取る</p>
+      <ul class="ardk1-list">
+        <li>ARDS を強く疑うのに、SpO₂ で基準を満たさないとき</li>
+        <li>分類の誤りが治療方針を変えるとき</li>
+      </ul>
+      <p class="ardk1-note">腹臥位・筋弛緩・ECMO の閾値は、どれも PaO₂ で作られている</p>
+    </div>
+  </div>
+
+  <p class="ardk1-summary">S/F は P/F の代わりではなく、補い</p>
+</div>
+<figcaption>図6. <b>S/F は P/F の補い：信用できる条件と、動脈血ガスを取る場面</b></figcaption>
+</figure>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Matthay AJRCCM 2024 をもとに作図。略語：S/F＝SpO₂/FiO₂、P/F＝PaO₂/FiO₂、SpO₂＝経皮的動脈血酸素飽和度、FiO₂＝吸入酸素濃度、PaO₂＝動脈血酸素分圧、HFNC＝高流量鼻カニュラ、NIV＝非侵襲的換気、ECMO＝体外式膜型人工肺</p>
+<p class="figread"><strong>図の読み方</strong> — 左から、S/F を信じてよい条件、FiO₂ の見積もりで値が動く例、動脈血ガスを取る場面の順です。同じ SpO₂ 94% でも、FiO₂ の見積もり次第で重症度が1段ずれます。</p>
+
 <h3 id="rs-s4-2">3-2. 画像</h3>
 <p class="rd-lead">表1の画像の条件で新しく加わったのが、訓練を受けた術者の肺エコーです<span class="src vault">Matthay AJRCCM2024</span>。</p>
 <p>陰影の出方には幅があります。びまん性で対称のこともあれば、斑状で非対称のことも、限局することもあります<span class="src vault">Calfee NEJM2026</span>。胸部X線は、早い時期にはCTや肺エコーより感度が低く、特異度も高くありません。読む人による違いも大きく、日常の診療でARDSが見逃される理由の1つになっています<span class="src vault">Calfee NEJM2026</span>。</p>
@@ -2895,12 +3154,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li><b>CT</b>上が腹側、下が背側。D：びまん性の分布（non-focal）。E：背側に偏った限局性の分布（focal）</li>
 <li><b>肺エコー</b>F：BラインとAラインが混ざる（①胸膜線、②Aライン、③Bライン）。G：Bラインと胸膜の異常（④不規則な胸膜線、⑤胸膜下のコンソリデーション、⑥Bライン）</li>
 </ul>
-<figcaption>図6. <b>ARDSに合う胸部画像（模式図）</b>　実際の患者の画像ではなく、見る所を単純化して描いた図です。出典：Calfee CS, McAuley DF. N Engl J Med 2026;395:2027-42 の図2をもとに作図</figcaption>
+<figcaption>図7. <b>ARDSに合う胸部画像（模式図）</b>　実際の患者の画像ではなく、見る所を単純化して描いた図です。出典：Calfee CS, McAuley DF. N Engl J Med 2026;395:2027-42 の図2をもとに作図</figcaption>
 </figure>
 <p class="figread">X線ではAとCのように肺全体に広がることも、Bのように限局することもあります。CTのDはびまん型（non-focal）、Eは背側に偏った限局型（focal）で、<a href="#rs-s10-1">§4-2</a>の画像の型にあたります。肺エコーのGの胸膜の乱れは、心原性肺水腫との見分けに使います。</p>
 <figure class="fig ts-fig nejm-fig" data-mo="none" data-private-omitted="1">
 <p class="rd-note">この図は版権のため公開版では省略しています（出典の原図をご覧ください）。</p>
-<figcaption>参考図. <b>ARDSに合う胸部画像（図6の原図）</b>　A：非挿管の患者のびまん性の両側陰影。B：挿管した患者の限局した両側陰影。C：挿管した患者のびまん性の両側陰影。D：CT、びまん性の分布。E：CT、限局した分布。F：肺エコー、Bラインと Aラインが混ざる。G：肺エコー、Bラインと胸膜の異常（胸膜下のコンソリデーション）。出典：Calfee CS, McAuley DF. N Engl J Med 2026;395:2027-42（原図、改変なし。著作権は出版社）</figcaption>
+<figcaption>参考図. <b>ARDSに合う胸部画像（図7の原図）</b>　A：非挿管の患者のびまん性の両側陰影。B：挿管した患者の限局した両側陰影。C：挿管した患者のびまん性の両側陰影。D：CT、びまん性の分布。E：CT、限局した分布。F：肺エコー、Bラインと Aラインが混ざる。G：肺エコー、Bラインと胸膜の異常（胸膜下のコンソリデーション）。出典：Calfee CS, McAuley DF. N Engl J Med 2026;395:2027-42（原図、改変なし。著作権は出版社）</figcaption>
 </figure>
 <p>肺エコーは、ARDSを確かめるには強く、否定するには弱い検査です。CTと比べた特異度は0.942、感度は0.631で、軽症や早期では見落としが出ます<span class="src vault">Fang EurJMedRes2026</span>。心原性肺水腫では両側に均一なBラインが出るのに対し、ARDSでは、重力に関係なく不均一に分布するBライン、正常な領域の残存、胸膜線の肥厚、lung slidingの低下、胸膜下や肺葉全体のコンソリデーションが手がかりになります。左室の機能・左側の胸水・下大静脈を心エコーで加えると、見分けやすくなります<span class="src vault">Fang EurJMedRes2026</span>。</p>
 <p>肺エコースコア（12領域・各0〜3点）は、診断ではなく、同じ患者の経過を同じ手順で追う道具です<span class="src vault">Volpicelli ICM2026</span>。</p>
@@ -2923,7 +3182,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-s3-2">3-4. ミミッカー</h3>
 <p class="rd-lead">ARDSの約8%は古典的な誘因が見つからず、治療できる別の病気（ミミッカー）が隠れています<span class="src vault">Bay ICM2026</span>。</p>
 <p>日本の10施設の後ろ向き研究では、人工呼吸中にベルリン定義を満たした272例のうち、びまん性肺疾患の専門医が見直すと33%（特発性肺線維症8%、それ以外のびまん性肺疾患25%）が、びまん性肺疾患の新規の発症か急性増悪でした。この90例の35%は、集中治療医の最終診断ではARDSとされていました<span class="src vault">Norisue ERJOpenRes2025</span>。</p>
-<p>疑うきっかけは、亜急性の発症（7〜30日）、皮膚・関節・筋・腎などの肺外症状、免疫疾患や肺毒性のある薬の既往、抗菌薬で改善しない肺炎です。原因検索は段階を踏んで進めます（図7）<span class="src vault">Bay JIntensiveMed2025</span>。</p>
+<p>疑うきっかけは、亜急性の発症（7〜30日）、皮膚・関節・筋・腎などの肺外症状、免疫疾患や肺毒性のある薬の既往、抗菌薬で改善しない肺炎です。原因検索は段階を踏んで進めます（図8）<span class="src vault">Bay JIntensiveMed2025</span>。</p>
 <div class="ar-howto"><b>使い方</b>図が画面に入ると、よくある原因を外すところから最後の手段までの4つの段が0.5秒ごとに1段ずつ出ます。「前へ」「次へ」で1段ずつ動かせます。「もう一度」で最初から出し直し、「全部」で4段が一度に出ます。印刷では4段とも出ます。</div>
 <figure class="fig ts-fig ts-step" data-mo="none" data-auto="500" data-labels='["よくある原因を外す","微生物を網羅的に調べる","まれな原因を1セットで調べる","最後の手段"]'>
 <div class="mm-ctl" role="group" aria-label="図の段送り"><button type="button" data-mm="prev">◀ 前へ</button><span class="mm-stage" aria-live="polite"></span><button type="button" data-mm="next">次へ ▶</button><button type="button" data-mm="replay">↻ もう一度</button><button type="button" data-mm="all">全部</button></div>
@@ -2937,7 +3196,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="tf-card t-orange" data-st="4"><h5>開胸肺生検</h5><p>診断率84%、合併症25〜35%。非侵襲的な評価を尽くしても詰め切れず、ステロイドを使っても悪化する挿管患者に、多職種で決める</p></div>
 </div>
 <p class="nf-foot">出典：Bay JIntensiveMed 2025</p>
-<figcaption>図7. <b>原因が見つからないときの3段階の検索</b>　略語：BAL＝気管支肺胞洗浄、HRCT＝高分解能CT、CT＝コンピュータ断層撮影</figcaption>
+<figcaption>図8. <b>原因が見つからないときの3段階の検索</b>　略語：BAL＝気管支肺胞洗浄、HRCT＝高分解能CT、CT＝コンピュータ断層撮影</figcaption>
 </figure>
 <p>J-ARDS 2021は、CRPとプロカルシトニンだけで細菌性肺炎と決めないこと、ニューモシスチス肺炎には血清β-D-グルカン、侵襲性肺アスペルギルス症には血液と気管支肺胞洗浄（BAL）液のガラクトマンナンを使うことを、それぞれ弱く推奨しています（GRADE 2D）<span class="src vault">J-ARDS2021</span>。</p>
 <p>まれな原因は、4つの群に分けて考えます（表6）。</p>
@@ -2986,7 +3245,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-note">出典：Calfee NEJM 2026、ESICM 2023、Meyer Lancet 2021。略語：PEEP＝呼気終末陽圧、P/F＝PaO₂/FiO₂。LIVE、PEGASUS、PANTHER、PRACTICAL は試験名</p>
 <p>どの軸も予後を分けることは示されていますが、型で治療を選んで転帰が良くなることを前向きに示した試験は、まだありません<span class="src vault">Calfee NEJM2026</span><span class="src vault">ESICM2023</span>。</p>
 <h3 id="rs-s10-1">4-2. 画像の型</h3>
-<p class="rd-lead">画像の型で換気を変えたLIVE試験（400例）は、focal型をVT 8・低PEEP・腹臥位、non-focal型をVT 6・リクルートメント・高PEEPで換気しましたが、90日死亡は両群とも27%でした。現場での型の誤分類は21%（400例中85例）あり、誤分類された患者では個別化の群の死亡が高くなりました（図8）<span class="src vault">LIVE LancetRM2019</span>。</p>
+<p class="rd-lead">画像の型で換気を変えたLIVE試験（400例）は、focal型をVT 8・低PEEP・腹臥位、non-focal型をVT 6・リクルートメント・高PEEPで換気しましたが、90日死亡は両群とも27%でした。現場での型の誤分類は21%（400例中85例）あり、誤分類された患者では個別化の群の死亡が高くなりました（図9）<span class="src vault">LIVE LancetRM2019</span>。</p>
 <figure class="fig ts-fig" data-mo="none">
 <div class="ar-bars">
 <div class="ar-bar-ax"><span></span><div class="ar-bar-t"><span style="left:0">0</span><span style="left:28.57%">20</span><span style="left:57.14%">40</span><span class="is-end" style="left:100%">70%</span></div><span></span></div>
@@ -3002,7 +3261,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="ar-bar-key"><span><i style="background:#9aa3ad"></i>一律の低PEEP（VT 6・低PEEP表・早期の腹臥位）</span><span><i style="background:var(--ts-teal)"></i>型に合わせた換気</span></div>
 </div>
 <p class="nf-foot">棒は90日死亡。正しく当てた患者のHR 0.6（0.37〜0.99）、誤分類した患者のHR 2.8（1.5〜5.1）。出典：Constantin LancetRespirMed 2019</p>
-<figcaption>図8. <b>LIVE試験：型を外すと害になる</b>　略語：VT＝一回換気量（mL/kg PBW）、PEEP＝呼気終末陽圧、HR＝ハザード比。LIVE は試験名</figcaption>
+<figcaption>図9. <b>LIVE試験：型を外すと害になる</b>　略語：VT＝一回換気量（mL/kg PBW）、PEEP＝呼気終末陽圧、HR＝ハザード比。LIVE は試験名</figcaption>
 </figure>
 <p>リクルートされにくい肺に高PEEPとリクルートメントを当てると害になる、と読めます。画像の型だけで高PEEPを決めず、リクルートされるかを測ってから上げます（<a href="#s6">§9</a>）<span class="src vault">LIVE LancetRM2019</span>。</p>
 <h3 id="rs-s10-2">4-3. 血液の型</h3>
@@ -3028,6 +3287,210 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>エラスタンスは ΔP ÷（一回換気量 ÷ PBW）で計算し、単位は cmH₂O/(mL/kg) です。受動換気でΔPを測れていれば計算できます（ΔPを信じてよい条件は<a href="#rs-s5-2">§8-3</a>）。</p>
 <p>低い一回換気量と高い一回換気量を比べた5試験の1,096例では、低一回換気量の利益がエラスタンスで変わる事後確率は93%でした。エラスタンスが低い群（2未満）、中間の群（2〜3）、高い群（3超）で、死亡の絶対リスクが1%以上下がる事後確率は、それぞれ55%、82%、92%です<span class="src vault">Goligher AJRCCM2021</span>。筋弛緩では、ROSEの二次解析で、利益がエラスタンスで変わる事後確率は92%でした。エラスタンス2以上では、利益の事後確率96%、絶対リスク減少の中央値9%です<span class="src vault">Zalucky AJRCCM2025</span>。</p>
 <p>一方、PROSEVAの事後解析では、腹臥位の効果はエラスタンスで変わりませんでした<span class="src vault">Zalucky CritCare2026</span>。硬さで効き方が変わるかは、治療ごとに違います。エラスタンスで層別してΔPを抑える換気と従来の低一回換気量を比べるPRACTICAL、肺エコーの画像の型で換気を変えるPEGASUSが進行中です<span class="src vault">Calfee NEJM2026</span>。どれも事後解析で、エラスタンスで治療を選ぶ根拠には、まだなりません。</p>
+<figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<style id="cx-ardk2">.ardk2 {
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+  color: var(--ts-ink);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ardk2 p {
+  margin: 0;
+}
+
+.ardk2 .ardk2-formula {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--ts-line);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--ts-sub) 8%, var(--ts-paper));
+}
+
+.ardk2 .ardk2-formula-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+}
+
+.ardk2 .ardk2-equation {
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.ardk2 .ardk2-unit,
+.ardk2 .ardk2-formula-note,
+.ardk2 .ardk2-source {
+  color: var(--ts-sub);
+  font-size: 0.82rem;
+}
+
+.ardk2 .ardk2-treatments {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.7rem;
+}
+
+.ardk2 .ardk2-treatment {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--ts-line);
+  border-top: 0.2rem solid var(--ts-teal);
+  border-radius: 0.6rem;
+  background: var(--ts-paper);
+}
+
+.ardk2 .ardk2-treatment-header {
+  display: grid;
+  justify-items: start;
+  gap: 0.35rem;
+}
+
+.ardk2 .ardk2-treatment-title {
+  color: var(--ts-teal);
+  font-size: 1.16rem;
+  font-weight: 700;
+}
+
+.ardk2 .ardk2-verdict {
+  padding: 0.14rem 0.5rem;
+  border-radius: 0.3rem;
+  background: var(--ts-teal-s);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.ardk2 .ardk2-treatment-neutral {
+  border-top-color: var(--ts-sub);
+}
+
+.ardk2 .ardk2-treatment-neutral .ardk2-treatment-title {
+  color: var(--ts-sub);
+}
+
+.ardk2 .ardk2-treatment-neutral .ardk2-verdict {
+  background: color-mix(in srgb, var(--ts-sub) 12%, var(--ts-paper));
+}
+
+.ardk2 .ardk2-evidence {
+  font-size: 0.94rem;
+}
+
+.ardk2 .ardk2-values {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.ardk2 .ardk2-value {
+  padding: 0.35rem 0.2rem;
+  border: 1px solid var(--ts-line);
+  border-radius: 0.35rem;
+  background: color-mix(in srgb, var(--ts-teal-s) 45%, var(--ts-paper));
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.ardk2 .ardk2-value:nth-child(2) {
+  background: color-mix(in srgb, var(--ts-teal-s) 75%, var(--ts-paper));
+}
+
+.ardk2 .ardk2-value:nth-child(3) {
+  background: var(--ts-teal-s);
+}
+
+.ardk2 .ardk2-value strong {
+  display: block;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ardk2 .ardk2-value-note {
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+}
+
+.ardk2 .ardk2-source {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--ts-line);
+}
+
+.ardk2 .ardk2-conclusion {
+  padding: 0.65rem 0.85rem;
+  border-inline-start: 0.2rem solid var(--ts-orange);
+  border-radius: 0.45rem;
+  background: var(--ts-orange-s);
+  font-size: 0.94rem;
+  font-weight: 700;
+}
+
+@media screen and (max-width:600px) {
+  .ardk2 .ardk2-treatments {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+figure.fig.cx-fig svg{filter:none !important}</style>
+<div class="ardk2">
+  <div class="ardk2-formula">
+    <div class="ardk2-formula-line">
+      <p class="ardk2-equation">エラスタンス ＝ ΔP ÷（一回換気量 ÷ PBW）</p>
+      <p class="ardk2-unit">単位 cmH₂O/(mL/kg)</p>
+    </div>
+    <p class="ardk2-formula-note">受動換気で ΔP を測れていれば計算できる</p>
+  </div>
+
+  <div class="ardk2-treatments">
+    <section class="ardk2-treatment" aria-labelledby="ardk2-low-volume">
+      <div class="ardk2-treatment-header">
+        <p class="ardk2-treatment-title" id="ardk2-low-volume">低一回換気量</p>
+        <p class="ardk2-verdict">硬いほど効く方向</p>
+      </div>
+      <div class="ardk2-evidence">
+        <div class="ardk2-values">
+          <div class="ardk2-value">2未満 <strong>55%</strong></div>
+          <div class="ardk2-value">2〜3 <strong>82%</strong></div>
+          <div class="ardk2-value">3超 <strong>92%</strong></div>
+        </div>
+        <p class="ardk2-value-note">死亡の絶対リスクが1%以上下がる事後確率</p>
+      </div>
+      <p class="ardk2-source">5試験 1,096例（Goligher 2021）</p>
+    </section>
+
+    <section class="ardk2-treatment" aria-labelledby="ardk2-muscle-relaxation">
+      <div class="ardk2-treatment-header">
+        <p class="ardk2-treatment-title" id="ardk2-muscle-relaxation">筋弛緩</p>
+        <p class="ardk2-verdict">硬いほど効く方向</p>
+      </div>
+      <p class="ardk2-evidence"><strong>エラスタンス 2以上：</strong>利益の事後確率 <strong>96%</strong>、絶対リスク減少の中央値 <strong>9%</strong></p>
+      <p class="ardk2-source">ROSE の二次解析（Zalucky 2025）</p>
+    </section>
+
+    <section class="ardk2-treatment ardk2-treatment-neutral" aria-labelledby="ardk2-prone">
+      <div class="ardk2-treatment-header">
+        <p class="ardk2-treatment-title" id="ardk2-prone">腹臥位</p>
+        <p class="ardk2-verdict">変わらない</p>
+      </div>
+      <p class="ardk2-evidence">効果はエラスタンスで変わらなかった</p>
+      <p class="ardk2-source">PROSEVA の事後解析（Zalucky 2026）</p>
+    </section>
+  </div>
+
+  <p class="ardk2-conclusion">どれも事後解析。エラスタンスで治療を選ぶ根拠には、まだならない（PRACTICAL・PEGASUS が進行中）</p>
+</div>
+<figcaption>図10. <b>肺の硬さで効き方が変わるかは、治療ごとに違う</b></figcaption>
+</figure>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Goligher AJRCCM 2021、Zalucky AJRCCM 2025、Zalucky CritCare 2026、Calfee NEJM 2026 をもとに作図。数値は事後確率（ベイズ解析）。略語：ΔP＝駆動圧、PBW＝予測体重</p>
+<p class="figread"><strong>図の読み方</strong> — 上の式で硬さ（エラスタンス）を出します。低一回換気量と筋弛緩は硬いほど利益の確率が高く、腹臥位は硬さで効果が変わりませんでした。どれも事後解析なので、硬さで治療を選ぶ根拠にはまだなりません。</p>
+
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
 </section>
@@ -3051,7 +3514,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="ar-sev-n"><p><b>P/F 200以下</b>　リクルートされる肺かを測り、高めのPEEPを探る（<a href="#s6">§9</a>）</p><p><b>P/F 150未満</b>　腹臥位と筋弛緩を考える（<a href="#s8">§11</a>）</p></div>
 </div>
 <p class="nf-foot">点線は治療の分かれ目。S/FはSpO₂ 97%以下のときだけ。出典：Matthay AJRCCM 2024、Bellani JAMA 2016、Morris ICM 2026</p>
-<figcaption>図9. <b>重症度の区分と治療の分かれ目</b>　略語：P/F＝PaO₂/FiO₂、S/F＝SpO₂/FiO₂、SpO₂＝経皮的動脈血酸素飽和度、PEEP＝呼気終末陽圧</figcaption>
+<figcaption>図11. <b>重症度の区分と治療の分かれ目</b>　略語：P/F＝PaO₂/FiO₂、S/F＝SpO₂/FiO₂、SpO₂＝経皮的動脈血酸素飽和度、PEEP＝呼気終末陽圧</figcaption>
 </figure>
 <p>P/FはPEEP・FiO₂・直前の吸引やリクルートメントで動きます。試験の多くは、換気設定をそろえてから重症度を判定しています。腹臥位やECMOを決める前は、鎮静・PEEP・FiO₂を整えてから血液ガスを取り直します<span class="src vault">Morris ICM2026</span>。PEEPを掛け算したPaO₂/(FiO₂×PEEP)も提案され、メタ解析（5研究4,454例）では死亡予測の特異度0.90・感度0.55でしたが、研究ごとに尺度と区切りが違い、重症度の正式な区分には使えません<span class="src vault">Prabhu IJCCM2026</span>。P/Fを伝えるときは「P/F 150、PEEP 14」のようにPEEPを必ず添えます。</p>
 <p>重症度は、基準を満たした時点で決まりきるものではありません。ARDSNetの6試験では、診断から24時間以内にP/Fが300を超えるか抜管できた「早く良くなるARDS」が1割を超えていました。換気を整えた後にもう一度測り、その値で次の治療を考えます<span class="src vault">ESICM2023</span>。J-ARDS 2021は、P/F（100、200の区切り）だけで予後を予測しないことを弱く推奨しています（GRADE 2D）<span class="src vault">J-ARDS2021</span>。</p>
@@ -3079,7 +3542,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h2 id="s-map"><span class="no">§6</span>治療の全体像</h2>
 
 <h3 id="rs-s8-1">6-1. 治療の地図</h3>
-<p class="rd-lead">ARDSの治療の柱は、原因を治すこと、換気で肺を傷めないこと、水をためないことの3つです。そのうえで、低酸素の重さに応じて治療を足します（図10、表10）<span class="src vault">Calfee NEJM2026</span>。</p>
+<p class="rd-lead">ARDSの治療の柱は、原因を治すこと、換気で肺を傷めないこと、水をためないことの3つです。そのうえで、低酸素の重さに応じて治療を足します（図12、表10）<span class="src vault">Calfee NEJM2026</span>。</p>
 <p>この図で見るのは、下の段を続けたまま、上の段を足していく流れです。</p>
 <div class="ar-howto"><b>使い方</b>図が画面に入ると、全員にする治療から上に足していく5つの段が0.5秒ごとに1段ずつ出ます。「前へ」「次へ」で1段ずつ動かせます。「もう一度」で最初から出し直し、「全部」で5段が一度に出ます。印刷では5段とも出ます。</div>
 <figure class="fig ts-fig ts-step" data-mo="none" data-auto="500" data-labels='["全員","P/F 200以下","P/F 150未満","EOLIAの基準","下の段は外さない"]'>
@@ -3092,7 +3555,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <div class="tf-concl ar-gap" data-st="5">上の段に進んでも、下の段の肺保護換気は続けます。段を上がる前に、P/Fを同じ条件で測り直します（<a href="#rs-s4-3">§5-1</a>）。</div>
 <p class="nf-foot">吸入血管拡張薬は酸素化を上げても予後を変えないので、段に入れていない（<a href="#rs-s8-5">§11-4</a>）。出典：Morris ICM 2026、Grieco ICM 2026</p>
-<figcaption>図10. <b>重症度で上がる治療の階段</b>　略語：PBW＝予測体重、Pplat＝プラトー圧、ΔP＝駆動圧、P/F＝PaO₂/FiO₂、PEEP＝呼気終末陽圧、VV-ECMO＝静脈脱血・静脈送血の体外式膜型人工肺。EOLIA は試験名</figcaption>
+<figcaption>図12. <b>重症度で上がる治療の階段</b>　略語：PBW＝予測体重、Pplat＝プラトー圧、ΔP＝駆動圧、P/F＝PaO₂/FiO₂、PEEP＝呼気終末陽圧、VV-ECMO＝静脈脱血・静脈送血の体外式膜型人工肺。EOLIA は試験名</figcaption>
 </figure>
 <div class="tablewrap">
 <table class="wide key">
@@ -3207,6 +3670,180 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>HFNCやNIVで呼吸を補っている間も同じ機序で肺は傷み、低酸素と速い呼吸にさらされた時間は、Crsの悪化と比例します<span class="src vault">Roca ICM2024</span>。挿管の遅れは転帰の悪化と関連し、挿管後にΔPを保護的な値に保つことも難しくします。非侵襲的な補助の失敗の見極めは<a href="https://hiro-oka.github.io/icu-masterclass/resident-hfnc/">HFNC</a>と<a href="https://hiro-oka.github.io/icu-masterclass/resident-niv/">NIV・NPPV</a>で扱います。</p>
 </div>
 <p>LUNG SAFEのNIVの解析では、ARDS 2,813例の15.5%がNIVで管理され、NIVの失敗は軽症22.2%、中等症42.3%、重症47.1%でした。院内死亡は、成功した患者16.1%、失敗した患者45.4%です。P/F 150未満では、傾向スコアをそろえた比較で、NIVの患者のICU死亡が挿管した患者より高くなりました<span class="src vault">Bellani AJRCCM2017</span>。</p>
+<figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<style id="cx-ardk3">.ardk3 {
+  display: grid;
+  gap: .75rem;
+  min-width: 0;
+  color: var(--ts-ink);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ardk3 .ardk3-context {
+  margin: 0;
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+.ardk3 .ardk3-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+.ardk3 .ardk3-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  min-width: 0;
+  padding: .65rem .55rem .35rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .6rem;
+  background: var(--ts-paper);
+}
+
+.ardk3 .ardk3-title {
+  margin: 0;
+  color: var(--ts-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ardk3 .ardk3-chart {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin-inline: auto;
+  fill: var(--ts-ink);
+  font-size: 16px;
+}
+
+.ardk3 .ardk3-grid {
+  fill: none;
+  stroke: var(--ts-line);
+}
+
+.ardk3 .ardk3-axis {
+  fill: none;
+  stroke: var(--ts-sub);
+}
+
+.ardk3 .ardk3-axis-label,
+.ardk3 .ardk3-ticks {
+  fill: var(--ts-sub);
+}
+
+.ardk3 .ardk3-value {
+  font-weight: 700;
+}
+
+.ardk3 .ardk3-bar-light {
+  fill: color-mix(in srgb, var(--ts-sub) 44%, var(--ts-paper));
+}
+
+.ardk3 .ardk3-bar-neutral {
+  fill: var(--ts-sub);
+}
+
+.ardk3 .ardk3-bar-teal {
+  fill: var(--ts-teal);
+}
+
+.ardk3 .ardk3-bar-rose {
+  fill: var(--ts-rose);
+}
+
+.ardk3 .ardk3-takeaway {
+  padding: .65rem .8rem;
+  border-inline-start: .22rem solid var(--ts-teal);
+  border-radius: .4rem;
+  background: var(--ts-teal-s);
+  color: var(--ts-ink);
+  font-size: .9rem;
+}
+
+.ardk3 .ardk3-takeaway p {
+  margin: 0;
+}
+
+.ardk3 .ardk3-takeaway .ardk3-action {
+  margin-block-start: .18rem;
+  font-weight: 700;
+}
+
+@media screen and (max-width:600px) {
+  .ardk3 .ardk3-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+figure.fig.cx-fig svg{filter:none !important}</style>
+<div class="ardk3">
+  <p class="ardk3-context">LUNG SAFE：ARDS 2,813例のうち 15.5% が NIV で管理された（Bellani 2017）</p>
+
+  <div class="ardk3-charts">
+    <div class="ardk3-card">
+      <p class="ardk3-title" id="ardk3-failure-title">NIV の失敗（重症度ごと）</p>
+      <svg class="ardk3-chart" width="360" height="222" viewBox="0 0 360 222" role="img" aria-labelledby="ardk3-failure-title" aria-describedby="ardk3-failure-desc">
+        <desc id="ardk3-failure-desc">失敗した割合（%）。軽症 22.2%、中等症 42.3%、重症 47.1%</desc>
+        <path class="ardk3-grid" d="M65 36.5H350 M65 109H350" />
+        <path class="ardk3-axis" d="M65 36.5V181.5H350" />
+        <text class="ardk3-axis-label" transform="translate(16 109) rotate(-90)" text-anchor="middle">失敗した割合（%）</text>
+        <g class="ardk3-ticks" text-anchor="end" dominant-baseline="middle">
+          <text x="56" y="36.5">50</text>
+          <text x="56" y="109">25</text>
+          <text x="56" y="181.5">0</text>
+        </g>
+        <g text-anchor="middle">
+          <rect class="ardk3-bar-light" x="87" y="117.12" width="46" height="64.38" />
+          <text class="ardk3-value" x="110" y="109.12">22.2%</text>
+          <text x="110" y="206">軽症</text>
+          <rect class="ardk3-bar-neutral" x="184" y="58.83" width="46" height="122.67" />
+          <text class="ardk3-value" x="207" y="50.83">42.3%</text>
+          <text x="207" y="206">中等症</text>
+          <rect class="ardk3-bar-teal" x="281" y="44.91" width="46" height="136.59" />
+          <text class="ardk3-value" x="304" y="36.91">47.1%</text>
+          <text x="304" y="206">重症</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="ardk3-card">
+      <p class="ardk3-title" id="ardk3-mortality-title">院内死亡</p>
+      <svg class="ardk3-chart" width="360" height="222" viewBox="0 0 360 222" role="img" aria-labelledby="ardk3-mortality-title" aria-describedby="ardk3-mortality-desc">
+        <desc id="ardk3-mortality-desc">院内死亡（%）。NIV が成功 16.1%、NIV が失敗 45.4%</desc>
+        <path class="ardk3-grid" d="M65 36.5H350 M65 109H350" />
+        <path class="ardk3-axis" d="M65 36.5V181.5H350" />
+        <text class="ardk3-axis-label" transform="translate(16 109) rotate(-90)" text-anchor="middle">院内死亡（%）</text>
+        <g class="ardk3-ticks" text-anchor="end" dominant-baseline="middle">
+          <text x="56" y="36.5">50</text>
+          <text x="56" y="109">25</text>
+          <text x="56" y="181.5">0</text>
+        </g>
+        <g text-anchor="middle">
+          <rect class="ardk3-bar-neutral" x="113" y="134.81" width="46" height="46.69" />
+          <text class="ardk3-value" x="136" y="126.81">16.1%</text>
+          <text x="136" y="206">NIV が成功</text>
+          <rect class="ardk3-bar-rose" x="256" y="49.84" width="46" height="131.66" />
+          <text class="ardk3-value" x="279" y="41.84">45.4%</text>
+          <text x="279" y="206">NIV が失敗</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="ardk3-takeaway">
+    <p>P/F 150未満では、NIV の患者の ICU 死亡が挿管した患者より高かった</p>
+    <p class="ardk3-action">見極めの時刻と基準を先に決め、良くならなければ挿管へ</p>
+  </div>
+</div>
+<figcaption>図13. <b>NIV の失敗は重症ほど多く、失敗した患者の死亡は高い（LUNG SAFE）</b></figcaption>
+</figure>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Bellani AJRCCM 2017 をもとに作図。略語：NIV＝非侵襲的換気、P/F＝PaO₂/FiO₂、ICU＝集中治療室</p>
+<p class="figread"><strong>図の読み方</strong> — 左のグラフのとおり、重症ほど NIV の失敗が多くなります。右のグラフでは、失敗した患者の院内死亡が 45.4% と、成功した患者の 16.1% より高くなります。挿管の時期を比べた試験は無いので、見極めの時刻と基準を先に決めておきます。</p>
+
 <p>挿管の時期を比べた試験はありません。P-SILIの臨床の根拠は間接的で、P-SILIの危険と、挿管と人工呼吸の危険を比べて決めることになります<span class="src vault">Calfee NEJM2026</span>。見極めの時刻と基準を先に決めておき、良くならなければ挿管へ進みます。基準は<a href="https://hiro-oka.github.io/icu-masterclass/resident-hfnc/#s6">HFNC §6</a>と<a href="https://hiro-oka.github.io/icu-masterclass/resident-niv/#s5">NIV・NPPV §5</a>、挿管の手技は<a href="https://hiro-oka.github.io/icu-masterclass/resident-airway/">重症患者の気道管理・挿管</a>で扱います。</p>
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
@@ -3239,6 +3876,165 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-lead">一回換気量は、実体重ではなく予測体重（PBW）あたり6 mL（4〜8）にします。ARMA試験（861例）は、6 mL/kgと12 mL/kgを比べ、院内死亡を39.8%から31.0%へ下げました<span class="src vault">ARMA NEJM2000</span><span class="src vault">ATS2024</span>。</p>
 <p>ATS 2024（米国胸部学会の指針）は、この推奨を強い推奨のまま据え置いています<span class="src vault">ATS2024</span>。ARMAを再現する単独の確認試験はありませんが、2017年のガイドラインの感度解析（9試験・1,629例）はRR（リスク比）0.80（0.66〜0.98）でした<span class="src vault">Nieman JMechVent2026</span>。救急外来から肺保護換気を始めた前後比較では、ARDSと人工呼吸器関連合併症が14.5%から7.4%に減りました<span class="src vault">LOV-ED AnnEmergMed2017</span>。挿管したら、身長を測ってPBWを計算し、カルテに書きます。</p>
 <p>計算例：身長175 cmの男性では、PBW ＝ 50 ＋ 0.91 ×（175 − 152.4）＝ 70.6 kgで、6 mL/kgは420 mLです。</p>
+<figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<style id="cx-ardk4">.ardk4 {
+  --ardk4-gap: 1.65rem;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ts-ink);
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ardk4 .ardk4-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1.3fr) minmax(0, 1.25fr);
+  gap: var(--ardk4-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ardk4 .ardk4-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .55rem;
+  margin: 0;
+  padding: .8rem;
+  border: 1px solid var(--ts-line);
+  border-block-start: .2rem solid var(--ts-teal);
+  border-radius: .65rem;
+  background: var(--ts-paper);
+}
+
+.ardk4 p {
+  margin: 0;
+}
+
+.ardk4 .ardk4-heading {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ardk4 .ardk4-formulas {
+  font-size: .85rem;
+}
+
+.ardk4 .ardk4-example {
+  padding: .2rem .45rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .35rem;
+  background: var(--ts-teal-s);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.ardk4 .ardk4-note,
+.ardk4 .ardk4-footer {
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+.ardk4 .ardk4-step-pressure {
+  border-color: var(--ts-teal);
+  background: var(--ts-teal);
+  color: var(--ts-paper);
+}
+
+.ardk4 .ardk4-limits {
+  display: grid;
+  align-self: stretch;
+  gap: .3rem;
+  padding-block-start: .45rem;
+  border-block-start: 1px solid color-mix(in srgb, var(--ts-paper) 55%, var(--ts-teal));
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.ardk4 .ardk4-arrow {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(100% + 1px);
+  display: grid;
+  width: var(--ardk4-gap);
+  place-items: center;
+  color: var(--ts-teal);
+  font-size: .9rem;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.ardk4 .ardk4-arrow::before {
+  content: "▶";
+}
+
+.ardk4 .ardk4-footer {
+  margin-block-start: .65rem;
+  padding-block-start: .55rem;
+  border-block-start: 1px solid var(--ts-line);
+}
+
+@media screen and (max-width:600px) {
+  .ardk4 .ardk4-steps {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+  }
+
+  .ardk4 .ardk4-arrow {
+    inset-block-start: calc(100% + 1px);
+    inset-inline-start: 50%;
+    width: auto;
+    height: var(--ardk4-gap);
+    transform: translateX(-50%);
+  }
+
+  .ardk4 .ardk4-arrow::before {
+    content: "▼";
+  }
+}
+figure.fig.cx-fig svg{filter:none !important}</style>
+<div class="ardk4">
+  <ol class="ardk4-steps" role="list">
+    <li class="ardk4-step">
+      <p class="ardk4-heading">身長を測る</p>
+      <p class="ardk4-example">175 cm の男性</p>
+      <span class="ardk4-arrow" aria-hidden="true"></span>
+    </li>
+    <li class="ardk4-step">
+      <p class="ardk4-heading">PBW を計算する</p>
+      <div class="ardk4-formulas">
+        <p>男性 50 ＋ 0.91 ×（身長cm − 152.4）</p>
+        <p>女性 45.5 ＋ 0.91 ×（身長cm − 152.4）</p>
+      </div>
+      <p class="ardk4-example">＝ 70.6 kg</p>
+      <p class="ardk4-note">実体重は使わない。カルテに書く</p>
+      <span class="ardk4-arrow" aria-hidden="true"></span>
+    </li>
+    <li class="ardk4-step">
+      <p class="ardk4-heading">6 mL/kg PBW（4〜8）</p>
+      <p class="ardk4-example">＝ 420 mL</p>
+      <p class="ardk4-note">安全な量ではなく、出発点</p>
+      <span class="ardk4-arrow" aria-hidden="true"></span>
+    </li>
+    <li class="ardk4-step ardk4-step-pressure">
+      <p class="ardk4-heading">圧で確かめる</p>
+      <div class="ardk4-limits">
+        <p>Pplat 30 cmH₂O 未満</p>
+        <p>ΔP 15 cmH₂O 未満</p>
+      </div>
+    </li>
+  </ol>
+  <p class="ardk4-footer">ARMA（861例）：6 mL/kg と 12 mL/kg を比べ、院内死亡 39.8% → 31.0%</p>
+</div>
+<figcaption>図14. <b>一回換気量は、身長から決めて、圧で確かめる</b></figcaption>
+</figure>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ARMA NEJM 2000、ATS 2024、Amato NEJM 2015、Boyle ICM 2026 をもとに作図。略語：PBW＝予測体重、Pplat＝プラトー圧、ΔP＝駆動圧</p>
+<p class="figread"><strong>図の読み方</strong> — 左から順に進みます。実体重ではなく身長から PBW を出し、6 mL/kg を出発点にします。最後の段で、その量で肺がどれだけ伸びたかを Pplat と ΔP で確かめます。</p>
+
 <p>6 mL/kg PBWは安全な量ではなく、出発点です<span class="src vault">von Wedel ICM2026b</span>。式を替えるより、全員のΔPを15未満に抑えるほうが現実的、という論説があります<span class="src vault">Boyle ICM2026</span>。</p>
 <details class="rd-ev"><summary>根拠を見る（PBWの式と性差）</summary><p>女性ではPBWの式が肺を大きく見積もり、同じmL/kg PBWでも高いΔPが4.2%多く、CTの肺容量は343 mL小さいという解析があります<span class="src vault">von Wedel ICM2026</span>。一方、ARDSNetの7試験・5,367例では、PBWで一回換気量を決めれば性差による転帰の違いは消えました<span class="src vault">Mohamed CritCare2026</span>。</p></details>
 <div class="box warn">
@@ -3248,7 +4044,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-s5-2">8-3. プラトー圧と駆動圧</h3>
 <p class="rd-lead">一回換気量を決めたら、その量で肺がどれだけ伸びたかを圧で確かめます。受動換気中のPplatは30 cmH₂O未満に保ち、ΔPは15 cmH₂O未満を上限の目安にします<span class="src vault">ATS2024</span><span class="src vault">Amato NEJM2015</span><span class="src vault">Boyle ICM2026</span><span class="src vault">S3 2025</span>。</p>
 <p>9つのランダム化比較試験（RCT）・3,562例の個別患者データを統合した解析では、一回換気量・PEEP・PplatのうちΔPが死亡といちばん強く関連し、試験で見られた死亡の低下を媒介していました<span class="src vault">Amato NEJM2015</span>。ただし、ΔPの閾値を前向きに確かめたRCTはまだありません（DRIVE試験が進行中）<span class="src vault">Morris ICM2026</span>。ΔPはPEEPを決める根拠ではなく、一回換気量を決めるときの上限として使います<span class="src vault">Morris ICM2026</span>。</p>
-<p>同じ6 mL/kg PBWでも、baby lungの小さい患者ではΔPが大きくなります（図11）<span class="src vault">Morris ICM2026</span>。</p>
+<p>同じ6 mL/kg PBWでも、baby lungの小さい患者ではΔPが大きくなります（図15）<span class="src vault">Morris ICM2026</span>。</p>
 <figure class="fig ts-fig" data-mo="none">
 <div class="ar-bars">
 <div class="ar-bar-ax"><span></span><div class="ar-bar-t"><span style="left:0">0</span><span style="left:20%">5</span><span style="left:40%">10</span><span style="left:60%">15</span><span style="left:80%">20</span><span class="is-end" style="left:100%">25</span></div><span></span></div>
@@ -3257,7 +4053,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="ar-bar-key"><span><i style="background:color-mix(in srgb,var(--ts-teal) 14%,transparent);border:1.5px dashed var(--ts-teal)"></i>目標域（ΔP 15未満）</span></div>
 </div>
 <p class="nf-foot">計算例。2人とも身長が同じ（PBW 70 kg）で、一回換気量420 mL（6 mL/kg PBW）。ΔP ＝ 一回換気量 ÷ Crs</p>
-<figcaption>図11. <b>同じ6 mL/kg PBWでも、ΔPは2.5倍違う</b>　略語：PBW＝予測体重、ΔP＝駆動圧、Crs＝呼吸系コンプライアンス</figcaption>
+<figcaption>図15. <b>同じ6 mL/kg PBWでも、ΔPは2.5倍違う</b>　略語：PBW＝予測体重、ΔP＝駆動圧、Crs＝呼吸系コンプライアンス</figcaption>
 </figure>
 <p class="figread">違うのはCrs（baby lungの大きさ）だけです。患者Bは一回換気量を4〜6 mL/kgへ下げる側、患者Aは無理に下げなくてよい側にいます。低一回換気量の利益は呼吸系エラスタンスで変わり、エラスタンスが3 cmH₂O/(mL/kg)を超える患者ほど大きいという解析があります<span class="src vault">Goligher AJRCCM2021</span><span class="src vault">Roca ICM2024</span>（<a href="#rs-pheno-ers">§4-4</a>）。</p>
 <div class="box warn">
@@ -3266,7 +4062,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <p>PEEPを整えてもΔPが高ければ、一回換気量をさらに下げて呼吸数で補います。ただし呼吸数を1回増やすごとにCO₂を出す効率は0.95 mL CO₂/L下がり、PaCO₂は計算ほど下がらないことがあるので、血液ガスで確かめます<span class="src vault">Jung ICM2026</span>。一回換気量が小さいほど器械の死腔が効くので、人工鼻ではなく加温加湿器を使います<span class="src vault">Wongtirawit ICM2026</span>。</p>
 <h3 id="rs-s5-3">8-4. 呼吸数とメカニカルパワー</h3>
-<p class="rd-lead">一回換気量を絞った分、CO₂を出すには呼吸数が要ります。呼吸数はpHとPaCO₂に合わせて後から決める値と考え、18〜22回/分あたりから調整します<span class="src vault">Wongtirawit ICM2026</span>。呼吸数を上げる操作も、肺に入るエネルギーを増やします（図12）<span class="src vault">Gattinoni ICM2016</span>。</p>
+<p class="rd-lead">一回換気量を絞った分、CO₂を出すには呼吸数が要ります。呼吸数はpHとPaCO₂に合わせて後から決める値と考え、18〜22回/分あたりから調整します<span class="src vault">Wongtirawit ICM2026</span>。呼吸数を上げる操作も、肺に入るエネルギーを増やします（図16）<span class="src vault">Gattinoni ICM2016</span>。</p>
 <figure class="fig ts-fig" data-mo="none">
 <div class="ar-bars">
 <div class="ar-bar-ax"><span></span><div class="ar-bar-t"><span style="left:0">0</span><span style="left:25%">10</span><span style="left:50%">20</span><span style="left:75%">30</span><span class="is-end" style="left:100%">40%</span></div><span></span></div>
@@ -3277,7 +4073,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="ar-bar-r"><span class="ar-bar-n">PEEP<small>1乗で効く</small></span><div class="ar-bar-k"><span class="ar-bar-b is-sub" style="width:14.25%"></span></div><b>＋5.7%</b></div>
 </div>
 <p class="nf-foot">それぞれを20%上げたときのメカニカルパワーの増え方（1つずつ動かした感度解析）。出典：Gattinoni ICM 2016</p>
-<figcaption>図12. <b>どのつまみがメカニカルパワーを増やすか</b>　略語：ΔP＝駆動圧、PEEP＝呼気終末陽圧</figcaption>
+<figcaption>図16. <b>どのつまみがメカニカルパワーを増やすか</b>　略語：ΔP＝駆動圧、PEEP＝呼気終末陽圧</figcaption>
 </figure>
 <p>メカニカルパワーが16〜18 J/分を超える状態が続くと死亡が多いものの、MPの値を目標に設定を決めて転帰がよくなるという根拠はまだありません<span class="src vault">Pasledni EurRespirRev2026</span>。肺保護試験6本の後ろ向き解析では、ΔPと呼吸数だけのモデルがMPより死亡をよく予測し、ΔPの影響は呼吸数の4倍でした<span class="src vault">Costa AJRCCM2021</span>。</p>
 <details class="rd-ev"><summary>根拠を見る（ΔPと呼吸数の重み）</summary><p>この重みから、同じ分時換気量を得る組み合わせを比べるときは「4 × ΔP ＋ 呼吸数」が小さいほうを選ぶ、という考え方が提案されています。たとえば一回換気量400 mL・呼吸数22.5回でΔP 14なら78.5、350 mL・25.7回でΔP 12なら73.7です<span class="src vault">Morris ICM2026</span>。予後との関連から出た参考の指標で、設定の方法として検証されたものではありません。</p></details>
@@ -3285,6 +4081,407 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-lead">酸素は高すぎても低すぎても害があります。目標の幅は文献で少し違い、総説はPaO₂ 60〜80 mmHg（SpO₂ 90〜95%）、ドイツなどの S3 ガイドライン 2025はSpO₂ 92〜96%・PaO₂ 70〜90 mmHgとしています<span class="src vault">Morris ICM2026</span><span class="src vault">S3 2025</span>。</p>
 <p>許容的な低酸素を認める保守的な群を置いたLOCO₂試験では、保守的な群に害が出ました<span class="src vault">LOCO2 NEJM2020</span>。人工呼吸中の成人16,500例のUK-ROXでは、SpO₂ 90%（88〜92%）を目標にする保守的な酸素療法と通常の酸素療法で、90日死亡は35.4%対34.9%で差がありませんでした（ARDSに限った試験ではない）<span class="src vault">UK-ROX JAMA2025</span>。J-ARDS 2021は、低すぎるSpO₂（PaO₂）を目標にする管理に弱く反対しています（GRADE 2D）<span class="src vault">J-ARDS2021</span>。HOT-ICUではPaO₂の目標60と90 mmHgで90日死亡に差がなく、今の目標の幅は最適値ではなく安全域です<span class="src vault">Morris ICM2026</span>。SpO₂が97%を超える目標は、酸素解離曲線の平坦部に入り、悪化に気づけなくなります<span class="src vault">Wongtirawit ICM2026</span>。</p>
 <p>CO₂は、pH 7.25を超える範囲で高くなるのを許します<span class="src vault">Morris ICM2026</span>。ただしPaCO₂ 50 mmHg以上は中等症〜重症のARDSで死亡と独立に関連し（重症度による交絡が残る可能性あり）、循環が不安定・右室機能障害・頭蓋内圧亢進の患者は急な高CO₂に耐えにくい、という点に注意します<span class="src vault">Morris ICM2026</span>。急性脳損傷を伴うときは、ΔPとPplatの枠を守ったうえで、PaCO₂を脳に許される範囲（頭蓋内圧亢進がなければ35〜45 mmHg）に戻します<span class="src vault">Robba ICM2026</span>。酸素の目標は<a href="https://hiro-oka.github.io/icu-masterclass/resident-oxygen-targets/">酸素化目標と高酸素の害</a>で扱います。</p>
+<figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<style id="cx-ardk5">.ardk5 {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  border: 1px solid var(--ts-line);
+  border-radius: .9rem;
+  background: var(--ts-paper);
+  color: var(--ts-ink);
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.ardk5 *,
+.ardk5 *::before,
+.ardk5 *::after {
+  box-sizing: border-box;
+}
+
+.ardk5 p {
+  margin: 0;
+}
+
+.ardk5 .ardk5-section {
+  padding: 1rem 1.25rem;
+}
+
+.ardk5 .ardk5-section + .ardk5-section {
+  border-block-start: 1px solid var(--ts-line);
+}
+
+.ardk5 .ardk5-title {
+  margin-block-end: .55rem;
+  font-size: 1.12rem;
+  font-weight: 750;
+}
+
+.ardk5 .ardk5-scale {
+  display: grid;
+  grid-template-columns: 9.25rem minmax(0, 1fr);
+  grid-template-rows: 1.85rem 1.85rem 1.65rem;
+  padding-inline-end: var(--ardk5-axis-end);
+  isolation: isolate;
+}
+
+.ardk5 .ardk5-scale-spo2 {
+  --ardk5-axis-end: 1.9rem;
+  --ardk5-min: 86;
+  --ardk5-span: 14;
+  --ardk5-review-start: 90;
+  --ardk5-review-end: 95;
+  --ardk5-s3-start: 92;
+  --ardk5-s3-end: 96;
+}
+
+.ardk5 .ardk5-scale-pao2 {
+  --ardk5-axis-end: 3.65rem;
+  --ardk5-min: 50;
+  --ardk5-span: 50;
+  --ardk5-review-start: 60;
+  --ardk5-review-end: 80;
+  --ardk5-s3-start: 70;
+  --ardk5-s3-end: 90;
+}
+
+.ardk5 .ardk5-zone {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  margin-inline-start: calc((97 - var(--ardk5-min)) * 100% / var(--ardk5-span));
+  border-inline-start: 1px dashed var(--ts-red);
+  border-start-end-radius: .35rem;
+  background: var(--ts-red-s);
+  z-index: -1;
+}
+
+.ardk5 .ardk5-scale-label {
+  grid-column: 1;
+  align-self: center;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.ardk5 .ardk5-scale-label-review,
+.ardk5 .ardk5-track-review {
+  grid-row: 1;
+}
+
+.ardk5 .ardk5-scale-label-s3,
+.ardk5 .ardk5-track-s3 {
+  grid-row: 2;
+}
+
+.ardk5 .ardk5-track {
+  position: relative;
+  grid-column: 2;
+  align-self: center;
+  block-size: .7rem;
+}
+
+.ardk5 .ardk5-track::before {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(50% - .5px);
+  border-block-start: 1px solid var(--ts-line);
+  content: "";
+}
+
+.ardk5 .ardk5-track-review {
+  --ardk5-start: var(--ardk5-review-start);
+  --ardk5-end: var(--ardk5-review-end);
+  --ardk5-range-color: var(--ts-teal);
+}
+
+.ardk5 .ardk5-track-s3 {
+  --ardk5-start: var(--ardk5-s3-start);
+  --ardk5-end: var(--ardk5-s3-end);
+  --ardk5-range-color: var(--ts-violet);
+}
+
+.ardk5 .ardk5-range {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc((var(--ardk5-start) - var(--ardk5-min)) * 100% / var(--ardk5-span));
+  inline-size: calc((var(--ardk5-end) - var(--ardk5-start)) * 100% / var(--ardk5-span));
+  border-radius: .15rem;
+  background: var(--ardk5-range-color);
+}
+
+.ardk5 .ardk5-axis {
+  position: relative;
+  grid-column: 2;
+  grid-row: 3;
+  border-block-start: 1px solid var(--ts-sub);
+  color: var(--ts-sub);
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.ardk5 .ardk5-tick {
+  position: absolute;
+  top: 0;
+  left: calc((var(--ardk5-value) - var(--ardk5-min)) * 100% / var(--ardk5-span));
+  transform: translateX(-50%);
+  padding-block-start: .45rem;
+}
+
+.ardk5 .ardk5-tick::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  block-size: .3rem;
+  border-inline-start: 1px solid var(--ts-sub);
+  content: "";
+}
+
+.ardk5 .ardk5-axis-unit {
+  position: absolute;
+  inset-block-start: .45rem;
+  inset-inline-start: calc(100% + 1rem);
+}
+
+.ardk5 .ardk5-scale-spo2 .ardk5-tick {
+  --ardk5-value: calc(88 + 2 * var(--ardk5-tick-index));
+}
+
+.ardk5 .ardk5-scale-pao2 .ardk5-tick {
+  --ardk5-value: calc(50 + 10 * var(--ardk5-tick-index));
+}
+
+.ardk5 .ardk5-tick:nth-child(1) {
+  --ardk5-tick-index: 0;
+}
+
+.ardk5 .ardk5-tick:nth-child(2) {
+  --ardk5-tick-index: 1;
+}
+
+.ardk5 .ardk5-tick:nth-child(3) {
+  --ardk5-tick-index: 2;
+}
+
+.ardk5 .ardk5-tick:nth-child(4) {
+  --ardk5-tick-index: 3;
+}
+
+.ardk5 .ardk5-tick:nth-child(5) {
+  --ardk5-tick-index: 4;
+}
+
+.ardk5 .ardk5-tick:nth-child(6) {
+  --ardk5-tick-index: 5;
+}
+
+.ardk5 .ardk5-tick:nth-child(7) {
+  --ardk5-tick-index: 6;
+}
+
+.ardk5 .ardk5-legend {
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+.ardk5 .ardk5-warnings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  justify-content: space-between;
+  gap: .5rem;
+  margin-block-start: .45rem;
+}
+
+.ardk5 .ardk5-warning {
+  padding: .45rem .65rem;
+  border-inline-start: 2px solid var(--ts-red);
+  border-radius: .3rem;
+  background: var(--ts-red-s);
+  font-size: .82rem;
+  overflow-wrap: anywhere;
+}
+
+.ardk5 .ardk5-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 1.45fr));
+  gap: .65rem;
+}
+
+.ardk5 .ardk5-card {
+  padding: .65rem .75rem .75rem;
+  border-block-start: 3px solid var(--ardk5-card-color);
+  border-radius: .4rem;
+  background: var(--ardk5-card-fill);
+  overflow-wrap: anywhere;
+}
+
+.ardk5 .ardk5-card strong {
+  display: block;
+  margin-block-end: .15rem;
+}
+
+.ardk5 .ardk5-card-allow {
+  --ardk5-card-color: var(--ts-teal);
+  --ardk5-card-fill: var(--ts-teal-s);
+}
+
+.ardk5 .ardk5-card-caution {
+  --ardk5-card-color: var(--ts-orange);
+  --ardk5-card-fill: var(--ts-orange-s);
+}
+
+.ardk5 .ardk5-card-brain {
+  --ardk5-card-color: var(--ts-rose);
+  --ardk5-card-fill: var(--ts-rose-s);
+}
+
+.ardk5 .ardk5-summary {
+  padding: .65rem .75rem;
+  border-block-start: 1px solid var(--ts-line);
+  border-end-start-radius: calc(.9rem - 1px);
+  border-end-end-radius: calc(.9rem - 1px);
+  background: color-mix(in srgb, var(--ts-line) 40%, var(--ts-paper));
+  font-size: .95rem;
+  font-weight: 750;
+  text-align: center;
+}
+
+@media screen and (max-width: 600px) {
+  .ardk5 .ardk5-section {
+    padding: .8rem .7rem;
+  }
+
+  .ardk5 .ardk5-scale {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1.1rem auto 1.1rem 1.65rem;
+    padding-inline-start: .9rem;
+  }
+
+  .ardk5 .ardk5-zone,
+  .ardk5 .ardk5-track,
+  .ardk5 .ardk5-axis {
+    grid-column: 1;
+  }
+
+  .ardk5 .ardk5-zone {
+    grid-row: 1 / 5;
+  }
+
+  .ardk5 .ardk5-track-review {
+    grid-row: 2;
+  }
+
+  .ardk5 .ardk5-scale-label-s3 {
+    grid-row: 3;
+  }
+
+  .ardk5 .ardk5-track-s3 {
+    grid-row: 4;
+  }
+
+  .ardk5 .ardk5-axis {
+    grid-row: 5;
+  }
+
+  .ardk5 .ardk5-warnings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ardk5 .ardk5-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .5rem;
+  }
+
+  .ardk5 .ardk5-card-copy {
+    font-size: .82rem;
+    word-break: auto-phrase;
+  }
+
+  .ardk5 .ardk5-card-continuation {
+    display: block;
+    text-wrap: balance;
+  }
+}
+figure.fig.cx-fig svg{filter:none !important}</style>
+<div class="ardk5">
+  <section class="ardk5-section" aria-labelledby="ardk5-spo2-title">
+    <p class="ardk5-title" id="ardk5-spo2-title">SpO₂（%）</p>
+    <div class="ardk5-scale ardk5-scale-spo2">
+      <div class="ardk5-zone" aria-hidden="true"></div>
+      <p class="ardk5-scale-label ardk5-scale-label-review">総説 90〜95%</p>
+      <div class="ardk5-track ardk5-track-review" aria-hidden="true">
+        <span class="ardk5-range"></span>
+      </div>
+      <p class="ardk5-scale-label ardk5-scale-label-s3">S3 2025 92〜96%</p>
+      <div class="ardk5-track ardk5-track-s3" aria-hidden="true">
+        <span class="ardk5-range"></span>
+      </div>
+      <div class="ardk5-axis">
+        <span class="ardk5-tick">88</span>
+        <span class="ardk5-tick">90</span>
+        <span class="ardk5-tick">92</span>
+        <span class="ardk5-tick">94</span>
+        <span class="ardk5-tick">96</span>
+        <span class="ardk5-tick">98</span>
+        <span class="ardk5-tick">100</span>
+        <span class="ardk5-axis-unit">%</span>
+      </div>
+    </div>
+    <p class="ardk5-legend">棒＝文献ごとの目標の幅</p>
+    <div class="ardk5-warnings">
+      <p class="ardk5-warning"><strong>低すぎる目標は避ける：</strong>LOCO₂ で保守的な群に害</p>
+      <p class="ardk5-warning"><strong>SpO₂ 97% を超える目標は避ける：</strong>平坦部で悪化に気づけない</p>
+    </div>
+  </section>
+
+  <section class="ardk5-section" aria-labelledby="ardk5-pao2-title">
+    <p class="ardk5-title" id="ardk5-pao2-title">PaO₂（mmHg）</p>
+    <div class="ardk5-scale ardk5-scale-pao2">
+      <p class="ardk5-scale-label ardk5-scale-label-review">総説 60〜80</p>
+      <div class="ardk5-track ardk5-track-review" aria-hidden="true">
+        <span class="ardk5-range"></span>
+      </div>
+      <p class="ardk5-scale-label ardk5-scale-label-s3">S3 2025 70〜90</p>
+      <div class="ardk5-track ardk5-track-s3" aria-hidden="true">
+        <span class="ardk5-range"></span>
+      </div>
+      <div class="ardk5-axis">
+        <span class="ardk5-tick">50</span>
+        <span class="ardk5-tick">60</span>
+        <span class="ardk5-tick">70</span>
+        <span class="ardk5-tick">80</span>
+        <span class="ardk5-tick">90</span>
+        <span class="ardk5-tick">100</span>
+        <span class="ardk5-axis-unit">mmHg</span>
+      </div>
+    </div>
+    <p class="ardk5-legend">棒＝文献ごとの目標の幅</p>
+  </section>
+
+  <section class="ardk5-section" aria-labelledby="ardk5-co2-title">
+    <p class="ardk5-title" id="ardk5-co2-title">CO₂：pH を見て高くなるのを許す</p>
+    <div class="ardk5-cards">
+      <div class="ardk5-card ardk5-card-allow">
+        <strong>許す：</strong>
+        <p class="ardk5-card-copy">pH 7.25 を超える範囲</p>
+      </div>
+      <div class="ardk5-card ardk5-card-caution">
+        <strong>注意：</strong>
+        <p class="ardk5-card-copy">PaCO₂ 50 mmHg 以上は死亡と関連。<span class="ardk5-card-continuation">循環が不安定・右室機能障害・頭蓋内圧亢進は急な高 CO₂ に耐えにくい</span></p>
+      </div>
+      <div class="ardk5-card ardk5-card-brain">
+        <strong>急性脳損傷：</strong>
+        <p class="ardk5-card-copy">ΔP と Pplat の枠を守り、PaCO₂ 35〜45 mmHg に戻す（頭蓋内圧亢進がなければ）</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="ardk5-summary">目標の幅は最適値ではなく、安全域</p>
+</div>
+<figcaption>図17. <b>酸素と CO₂ の目標：幅は安全域で、その外側に注意がある</b></figcaption>
+</figure>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Morris ICM 2026、S3 ガイドライン 2025、LOCO₂ NEJM 2020、Wongtirawit ICM 2026、Robba ICM 2026 をもとに作図。略語：SpO₂＝経皮的動脈血酸素飽和度、PaO₂＝動脈血酸素分圧、PaCO₂＝動脈血二酸化炭素分圧、ΔP＝駆動圧、Pplat＝プラトー圧</p>
+<p class="figread"><strong>図の読み方</strong> — 上の2段は文献ごとの酸素の目標の幅で、少しずつずれています。SpO₂ 97% を超える目標と、低すぎる目標はどちらも避けます。下の段の CO₂ は、pH を見て許しながら、耐えにくい患者を見分けます。</p>
+
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
 </section>
@@ -3329,7 +4526,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>ATS 2024は、リクルートメント手技を伴わない高PEEPを、中等症〜重症のARDSに条件付きで推奨しました（死亡RR 0.77、95%CrI 0.60〜0.96）。軽症では個別患者データの統合で利益がなく、害の傾向（調整RR 1.29）でした<span class="src vault">ATS2024</span>。ESICM 2023は、高いPEEPと低いPEEPのどちらを勧めるかも、呼吸メカニクスで決める方法を勧めるかも、推奨を出していません。J-ARDS 2021は高いPEEPを弱く推奨しています（GRADE 2D）<span class="src vault">ESICM2023</span><span class="src vault">J-ARDS2021</span>。</p>
 <p>挿管直後の出発点は、2004年のARDSNetのPEEP試験で使われたPEEP/FiO₂表（低PEEP表・高PEEP表）です。表は簡便ですが、最良のPEEPではなく範囲しか示しません<span class="src vault">Morris ICM2026</span>。総説は、P/F 150〜300なら低PEEP表から始めてPEEPが10を超えたらR/Iを測り、P/F 150未満なら鎮静して高PEEP表を考え、PEEPがAOP＋2以上かを確かめる流れを示しています<span class="src vault">Morris ICM2026</span>。</p>
 <h3 id="rs-s6-3">9-3. リクルートされる肺かを測る</h3>
-<p class="rd-lead">総説は、AOPを確かめたうえでR/I ratioを測り、リクルートされやすい肺（目安は0.5以上）で高めのPEEPを探り、Pplat・吸気終末の経肺圧・右室の3つの上限の内側にとどめる手順を示しています（図13）<span class="src vault">Grieco ICM2026</span>。ATS 2024の高PEEPの推奨は、R/Iの測定を条件にしていません<span class="src vault">ATS2024</span>。R/IやAOPを測れないときは、PEEP/FiO₂表を起点に、Crs・ΔP・循環の反応を見て上級医と調整します。</p>
+<p class="rd-lead">総説は、AOPを確かめたうえでR/I ratioを測り、リクルートされやすい肺（目安は0.5以上）で高めのPEEPを探り、Pplat・吸気終末の経肺圧・右室の3つの上限の内側にとどめる手順を示しています（図18）<span class="src vault">Grieco ICM2026</span>。ATS 2024の高PEEPの推奨は、R/Iの測定を条件にしていません<span class="src vault">ATS2024</span>。R/IやAOPを測れないときは、PEEP/FiO₂表を起点に、Crs・ΔP・循環の反応を見て上級医と調整します。</p>
 <div class="ar-howto"><b>使い方</b>図が画面に入ると、AOPの測定から上げた後の確認までの5つの段が0.5秒ごとに1段ずつ出ます。「前へ」「次へ」で1段ずつ動かせます。「もう一度」で最初から出し直し、「全部」で5段が一度に出ます。印刷では5段とも出ます。</div>
 <figure class="fig ts-fig ts-step" data-mo="none" data-auto="500" data-labels='["全例：AOPを測る","P/Fで分ける","R/Iで分ける","上限は3つ","上げたら確かめる"]'>
 <div class="mm-ctl" role="group" aria-label="図の段送り"><button type="button" data-mm="prev">◀ 前へ</button><span class="mm-stage" aria-live="polite"></span><button type="button" data-mm="next">次へ ▶</button><button type="button" data-mm="replay">↻ もう一度</button><button type="button" data-mm="all">全部</button></div>
@@ -3354,7 +4551,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="tf-concl" data-st="5">上げたら、Crs・ΔP・PetCO₂・血圧（右室）を並べて読みます（<a href="#rs-s6-4">§9-4</a>）。腹臥位など体位を変えたら、評価からやり直します。</div>
 </div>
 <p class="nf-foot">R/I 0.5は参考の値で、前向きには検証されていない。出典：Grieco ICM 2026、Cecconi ICM 2026</p>
-<figcaption>図13. <b>PEEPの決め方</b>　略語：AOP＝気道開放圧、R/I＝recruitment-to-inflation ratio、Pplat＝プラトー圧、Crs＝呼吸系コンプライアンス、ΔP＝駆動圧、PetCO₂＝呼気終末CO₂分圧、P/F＝PaO₂/FiO₂、PEEP＝呼気終末陽圧</figcaption>
+<figcaption>図18. <b>PEEPの決め方</b>　略語：AOP＝気道開放圧、R/I＝recruitment-to-inflation ratio、Pplat＝プラトー圧、Crs＝呼吸系コンプライアンス、ΔP＝駆動圧、PetCO₂＝呼気終末CO₂分圧、P/F＝PaO₂/FiO₂、PEEP＝呼気終末陽圧</figcaption>
 </figure>
 <p>R/I ratioの45例での分布は中央値0.5（0〜2.0）で、0.5以上の患者だけが高PEEPで酸素化が改善し、0.5未満の患者だけ収縮期血圧が下がりました<span class="src vault">Chen AJRCCM2020</span>。リクルートされやすさの評価法を表17にまとめます。どの閾値も前向きには検証されていません<span class="src vault">Morris ICM2026</span>。</p>
 <div class="tablewrap">
@@ -3374,7 +4571,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>技術でPEEPを個別化しても、転帰が良くなる確かな根拠はまだありません。</p>
 <details class="rd-ev"><summary>根拠を見る（技術でPEEPを決めた34試験）</summary><p>EIT・食道内圧・圧容量曲線・閉ループで技術的にPEEPを個別化した34のRCTのメタ解析では、人工呼吸期間は短くならず、28日死亡のRR 0.69は確実性が非常に低いものでした。下がったのはΔP（−1.38 cmH₂O）とメカニカルパワー（−1.75 J/分）で、コンプライアンス最良点を探す前に長いリクルートメント手技を置く手順は気胸を増やしました（RR 2.28）<span class="src vault">Boulton CCM2026</span>。</p></details>
 <h3 id="rs-s6-4">9-4. 上げたら何を見るか</h3>
-<p class="rd-lead">PEEPで入った空気が、つぶれた肺を開いたのか、開いている肺をさらに伸ばしたのかは、Crs・ΔP・血圧（右室）を同じ操作の中で並べて見分けます（図14）<span class="src vault">Cecconi ICM2026</span><span class="src vault">Grieco ICM2026</span>。</p>
+<p class="rd-lead">PEEPで入った空気が、つぶれた肺を開いたのか、開いている肺をさらに伸ばしたのかは、Crs・ΔP・血圧（右室）を同じ操作の中で並べて見分けます（図19）<span class="src vault">Cecconi ICM2026</span><span class="src vault">Grieco ICM2026</span>。</p>
 <figure class="fig ts-fig" data-mo="none">
 <div class="nj-heads"><p><b>A</b>つぶれた肺が開く</p><p><b>B</b>開いている肺が伸びすぎる</p></div>
 <div class="nj-wrap">
@@ -3393,7 +4590,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <div class="tf-concl ar-gap">どちらでもPaO₂は上がりえます。P/Fだけで「PEEPを上げてよかった」と判断しません。</div>
 <p class="nf-foot">出典：Grieco ICM 2026、Cecconi ICM 2026、Vieillard-Baron ICM 2026</p>
-<figcaption>図14. <b>PEEPを上げたときの2つの行き先</b>　略語：PEEP＝呼気終末陽圧、Crs＝呼吸系コンプライアンス、ΔP＝駆動圧、PaO₂＝動脈血酸素分圧、P/F＝PaO₂/FiO₂</figcaption>
+<figcaption>図19. <b>PEEPを上げたときの2つの行き先</b>　略語：PEEP＝呼気終末陽圧、Crs＝呼吸系コンプライアンス、ΔP＝駆動圧、PaO₂＝動脈血酸素分圧、P/F＝PaO₂/FiO₂</figcaption>
 </figure>
 <p class="figread">肺容量と肺血管抵抗の関係はU字で、つぶれすぎても伸びすぎても右室の後負荷が上がります<span class="src vault">Vieillard-Baron ICM2026</span>。PEEPで心拍出量が下がると、シャントを流れる血液も減るため、PaO₂は上がるのに全身への酸素の運搬はかえって減ることがあります<span class="src vault">Menga ICM2026</span>。</p>
 <p>自発呼吸が残っていると、もう1つの読み違いがあります。</p>
@@ -3402,6 +4599,238 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>食道内圧でPEEPを決める方法は、全例に当てた試験（EPVent-2）では経験的な高PEEP表に勝てませんでした<span class="src vault">Beitler JAMA2019</span>。</p>
 <details class="rd-ev"><summary>根拠を見る（EPVent-2の再解析と肥満）</summary><p>再解析では、割り付けにかかわらず呼気終末の経肺圧が0（±2）cmH₂Oの患者の生存が最もよく、APACHE IIが低い患者では食道内圧を使うほうが有利でした<span class="src vault">Sarge AJRCCM2021</span>。高度の肥満でも胸壁そのものが硬いわけではなく（胸壁コンプライアンスは非肥満と差がない）、高い食道内圧の正体は胸壁の重さと呼気の気道閉塞で、BMI 40以上のARDSの65%に完全気道閉塞がありました<span class="src vault">Barrau ICM2026</span>。</p></details>
 <p>J-ARDS 2021は、経肺圧をPEEPの設定に日常的に使うことに弱く反対しています（GRADE 2B）<span class="src vault">J-ARDS2021</span>。食道バルーンは全例に入れるものではなく、肥満や腹腔内圧の上昇など、胸壁の影響が大きい患者を選んで使います<span class="src vault">Marini ICM2026</span>。</p>
+<figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<style id="cx-ardk6">.ardk6 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas:
+    "all arrow selected"
+    ". . note";
+  gap: .65rem;
+  color: var(--ts-ink);
+  font-size: .94rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ardk6 p,
+.ardk6 ul {
+  margin: 0;
+}
+
+.ardk6 .ardk6-all,
+.ardk6 .ardk6-selected,
+.ardk6 .ardk6-note {
+  min-width: 0;
+  padding: .85rem 1rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .55rem;
+}
+
+.ardk6 .ardk6-all {
+  grid-area: all;
+  border-inline-start: .25rem solid var(--ts-sub);
+  background: var(--ts-paper);
+}
+
+.ardk6 .ardk6-selected {
+  grid-area: selected;
+  border-inline-start: .25rem solid var(--ts-teal);
+  background: var(--ts-teal-s);
+}
+
+.ardk6 .ardk6-heading {
+  margin-bottom: .65rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.ardk6 .ardk6-label {
+  margin-bottom: .35rem;
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+.ardk6 .ardk6-evidence {
+  padding: 0;
+  border-block-start: 1px solid var(--ts-line);
+  list-style: none;
+}
+
+.ardk6 .ardk6-evidence > li {
+  padding-block: .5rem;
+}
+
+.ardk6 .ardk6-evidence > li + li {
+  padding-block-end: 0;
+  border-block-start: 1px solid var(--ts-line);
+}
+
+.ardk6 .ardk6-transition {
+  grid-area: arrow;
+  display: grid;
+  justify-items: center;
+  place-self: center;
+  gap: .35rem;
+  max-inline-size: 10rem;
+  text-align: center;
+}
+
+.ardk6 .ardk6-transition-label {
+  color: var(--ts-teal);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.ardk6 .ardk6-arrow {
+  color: var(--ts-teal);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ardk6 .ardk6-tags {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .7rem;
+  padding: 0 0 .45rem;
+  list-style: none;
+}
+
+.ardk6 .ardk6-tags > li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: .35rem .2rem;
+  border: 1px solid var(--ts-teal);
+  border-radius: .35rem;
+  background: var(--ts-paper);
+  font-weight: 700;
+  text-align: center;
+}
+
+.ardk6 .ardk6-tags > li::after,
+.ardk6 .ardk6-patients::before {
+  position: absolute;
+  inset-inline-start: 50%;
+  width: 1px;
+  height: .45rem;
+  background: var(--ts-teal);
+  content: "";
+}
+
+.ardk6 .ardk6-tags > li::after {
+  inset-block-start: calc(100% + 1px);
+}
+
+.ardk6 .ardk6-tags::after {
+  position: absolute;
+  inset-inline: calc(25% - .175rem);
+  inset-block-end: 0;
+  border-block-end: 1px solid var(--ts-teal);
+  content: "";
+}
+
+.ardk6 .ardk6-patients {
+  position: relative;
+  padding-block-start: .5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ardk6 .ardk6-patients::before {
+  inset-block-start: 0;
+}
+
+.ardk6 .ardk6-note {
+  grid-area: note;
+  border-inline-start: .25rem solid var(--ts-orange);
+  background: var(--ts-orange-s);
+  font-size: .88rem;
+}
+
+.ardk6 .ardk6-note-heading {
+  margin-bottom: .35rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ardk6 .ardk6-reasons {
+  display: grid;
+  gap: .2rem;
+  margin-top: .3rem;
+  padding-inline-start: 1.25em;
+  list-style: disc outside;
+}
+
+.ardk6 .ardk6-reasons > li::marker {
+  color: var(--ts-orange);
+}
+
+@media screen and (max-width: 600px) {
+  .ardk6 {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "all"
+      "arrow"
+      "selected"
+      "note";
+    gap: .5rem;
+  }
+
+  .ardk6 .ardk6-arrow {
+    transform: rotate(90deg);
+  }
+
+  .ardk6 .ardk6-transition {
+    max-inline-size: 100%;
+  }
+
+  .ardk6 .ardk6-trial-description {
+    display: block;
+  }
+}
+figure.fig.cx-fig svg{filter:none !important}</style>
+<div class="ardk6">
+  <div class="ardk6-all">
+    <p class="ardk6-heading">全例に当てる</p>
+    <p class="ardk6-label">食道内圧（経肺圧）で PEEP を決める方法</p>
+    <ul class="ardk6-evidence">
+      <li><strong>EPVent-2</strong>：<span class="ardk6-trial-description">経験的な高 PEEP 表に勝てなかった</span></li>
+      <li><strong>J-ARDS 2021</strong>：経肺圧を日常的に使うことに弱く反対（GRADE 2B）</li>
+    </ul>
+  </div>
+
+  <div class="ardk6-transition">
+    <p class="ardk6-transition-label">全例では勝てなかった → 胸壁の影響が大きい患者に絞る</p>
+    <span class="ardk6-arrow" aria-hidden="true">→</span>
+  </div>
+
+  <div class="ardk6-selected">
+    <p class="ardk6-heading">選んで使う</p>
+    <p class="ardk6-label">例</p>
+    <ul class="ardk6-tags">
+      <li>肥満</li>
+      <li>腹腔内圧の上昇</li>
+    </ul>
+    <p class="ardk6-patients">胸壁の影響が大きい患者</p>
+  </div>
+
+  <div class="ardk6-note">
+    <p class="ardk6-note-heading">高度の肥満で食道内圧が高く出る理由</p>
+    <p class="ardk6-note-intro">胸壁そのものが硬いのではない</p>
+    <ul class="ardk6-reasons">
+      <li><strong>胸壁の重さ</strong></li>
+      <li><strong>呼気の気道閉塞</strong>（BMI 40 以上の ARDS の <strong>65%</strong> に完全気道閉塞）</li>
+    </ul>
+  </div>
+</div>
+<figcaption>図20. <b>食道内圧で PEEP を決めるのは、選んだ患者だけ</b></figcaption>
+</figure>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Beitler JAMA 2019（EPVent-2）、J-ARDS 2021、Barrau ICM 2026、Marini ICM 2026 をもとに作図。略語：PEEP＝呼気終末陽圧、BMI＝体格指数、J-ARDS＝日本の ARDS 診療ガイドライン</p>
+<p class="figread"><strong>図の読み方</strong> — 左は全例に当てる使い方で、試験でも指針でも支持されていません。右のとおり、肥満や腹腔内圧の上昇など、胸壁の影響が大きい患者に絞って使います。</p>
+
 <h3 id="rs-s6-5">9-5. リクルートメント手技</h3>
 <p class="rd-lead">PEEPを探るときに、つぶれた肺を高い圧で一気に開こうとする手技があります。PEEPを段階的に上げて気道内圧を35 cmH₂O以上にし、60秒を超えて保つ長いリクルートメント手技は行いません。手技なしの高PEEPと比べて死亡が増え（RR 1.37、95%信用区間1.04〜1.81）、ATS 2024は強く反対しています<span class="src vault">ATS2024</span>。ESICM 2023も長い手技に強く反対し、1分に満たない短い手技のルーチンの使用にも弱く反対しています。J-ARDS 2021はリクルートメント手技のルーチンの使用に弱く反対です（GRADE 2D）<span class="src vault">ESICM2023</span><span class="src vault">J-ARDS2021</span>。</p>
 <p>ART試験では死亡と圧損傷が増えました（表16）<span class="src vault">ART JAMA2017</span>。総説は、今のルーチンの診療ではどのリクルートメント手技にも役割はない、としています<span class="src vault">Morris ICM2026</span>。</p>
@@ -3699,7 +5128,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="arda2-note">ART 試験では死亡と圧損傷が増えた。総説は、今のルーチンの診療ではどのリクルートメント手技にも役割はない、としている</p>
 </div>
-<figcaption>図15. <b>リクルートメント手技：3つの指針はそろってルーチンに反対</b></figcaption>
+<figcaption>図21. <b>リクルートメント手技：3つの指針はそろってルーチンに反対</b></figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ATS 2024、ESICM 2023、J-ARDS 2021、ART JAMA 2017、Morris ICM 2026 をもとに作図。略語：ATS＝米国胸部学会、ESICM＝欧州集中治療医学会、J-ARDS＝日本の ARDS 診療ガイドライン、GRADE＝推奨の強さとエビデンスの確実性の評価法、PEEP＝呼気終末陽圧、RR＝リスク比</p>
 <p class="figread"><strong>図の読み方</strong> — 色が濃いほど強い反対です。長い手技には2つの指針が強く反対し、短い手技やルーチンの使用にも弱く反対しています。勧める指針はありません。</p>
@@ -3890,13 +5319,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p class="arda3-note">LUNG SAFE の 1,756例：早期 ARDS の 58% に自発呼吸。<strong>補正後は死亡と関連しなかった</strong>（ICU 死亡 OR 1.17、95%CI 0.92〜1.49）</p>
   </div>
 </div>
-<figcaption>図16. <b>自発呼吸は、測ってから残す</b></figcaption>
+<figcaption>図22. <b>自発呼吸は、測ってから残す</b></figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Richard ICM 2026、van Haren CCM 2019 をもとに作図。略語：ΔP＝駆動圧、P-SILI＝patient self-inflicted lung injury（患者自身の吸気努力による肺傷害）、P0.1＝呼気終末閉塞で最初の0.1秒の圧の下がり、ΔPocc＝呼気終末閉塞での圧の振れ、PMI＝pressure muscle index、ARDS＝急性呼吸窮迫症候群、OR＝オッズ比、CI＝信頼区間</p>
 <p class="figread"><strong>図の読み方</strong> — 左は自発呼吸を残して得るもの、右は危うさです。どちらかに決めるのではなく、下の帯の指標で努力を測ってから残します。</p>
 
 <h3 id="rs-s7-2">10-2. 努力を測る</h3>
-<p class="rd-lead">吸気努力の害はU字で、強すぎればP-SILIと横隔膜の損傷、弱すぎれば横隔膜の萎縮と無気肺を招きます（図17）。呼気終末閉塞（P0.1・ΔPocc）と吸気ホールド（PMI）で、専用の機器なしに測れます（表18）<span class="src vault">Plens ICM2026</span><span class="src vault">Tonelli CritCare2025</span>。</p>
+<p class="rd-lead">吸気努力の害はU字で、強すぎればP-SILIと横隔膜の損傷、弱すぎれば横隔膜の萎縮と無気肺を招きます（図23）。呼気終末閉塞（P0.1・ΔPocc）と吸気ホールド（PMI）で、専用の機器なしに測れます（表18）<span class="src vault">Plens ICM2026</span><span class="src vault">Tonelli CritCare2025</span>。</p>
 <div class="tablewrap">
 <table class="wide">
 <caption>表18｜自発呼吸の言葉</caption>
@@ -3929,7 +5358,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="tf-card t-rose"><h5>強すぎる</h5><p>P-SILI（局所の過伸展・肺水腫）と、横隔膜の筋の損傷</p></div>
 </div>
 <p class="nf-foot">模式図。数値は専門家の合意の目安で、前向きに検証された閾値ではない。出典：Plens ICM 2026、Tonelli CritCare 2025</p>
-<figcaption>図17. <b>吸気努力の害はU字</b>　略語：P0.1＝呼気終末閉塞で最初の0.1秒の圧の下がり、ΔPocc＝呼気終末閉塞での圧の振れ、PMI＝pressure muscle index、P-SILI＝患者自身の吸気努力による肺傷害</figcaption>
+<figcaption>図23. <b>吸気努力の害はU字</b>　略語：P0.1＝呼気終末閉塞で最初の0.1秒の圧の下がり、ΔPocc＝呼気終末閉塞での圧の振れ、PMI＝pressure muscle index、P-SILI＝患者自身の吸気努力による肺傷害</figcaption>
 </figure>
 <div class="tablewrap">
 <table class="wide">
@@ -3951,6 +5380,238 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-s7-3">10-3. 非同調と鎮静</h3>
 <p class="rd-lead">自発呼吸が戻ると、患者の呼吸と人工呼吸器の送気のずれ（非同調）も出てきます。非同調は、鎮静を深める前に型を見分け、まず人工呼吸器の設定で直します。鎮静薬は深さではなく、呼吸のパターンへの作用で選びます<span class="src vault">Wongtirawit ICM2026</span><span class="src vault">Plens ICM2026</span>。</p>
 <p>ARDSで問題になるのは、呼気の途中で次の送気が入って肺の容量が積み上がる二段呼吸（breath stacking）と、規則的な送気に呼吸中枢が引き込まれるリバーストリガーです。リバーストリガーは深い鎮静の調節換気でも約45%に起こり、二段呼吸の原因になる一方、補助換気へ移れる合図にもなります<span class="src vault">Rodrigues AJRCCM2023</span>。非同調の型と対処は<a href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/">人工呼吸器関連合併症の予防と管理</a>で扱います。</p>
+<figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<style id="cx-ardk7">.ardk7 {
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+  color: var(--ts-ink);
+  font-size: 0.94rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.ardk7 .ardk7-card p,
+.ardk7 .ardk7-step p {
+  margin: 0;
+}
+
+.ardk7 .ardk7-types {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: 0.8rem;
+}
+
+.ardk7 .ardk7-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.8rem;
+  border: 1px solid var(--ts-line);
+  border-inline-start-width: 0.25rem;
+  border-radius: 0.65rem;
+  background: var(--ts-paper);
+}
+
+.ardk7 .ardk7-stacking {
+  border-inline-start-color: var(--ts-rose);
+}
+
+.ardk7 .ardk7-reverse {
+  border-inline-start-color: var(--ts-violet);
+}
+
+.ardk7 .ardk7-title {
+  font-size: 1.12rem;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.ardk7 .ardk7-sequence {
+  display: grid;
+  flex: 1;
+  grid-template-rows: repeat(2, 1fr);
+  border: 1px solid var(--ts-line);
+  border-radius: 0.45rem;
+  background: var(--ts-rose-s);
+}
+
+.ardk7 .ardk7-sequence p {
+  display: grid;
+  align-content: center;
+  padding: 0.55rem 0.7rem;
+}
+
+.ardk7 .ardk7-sequence p + p {
+  border-block-start: 1px solid var(--ts-line);
+  font-weight: 700;
+}
+
+.ardk7 .ardk7-description {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.45rem;
+  background: var(--ts-violet-s);
+}
+
+.ardk7 .ardk7-outcomes {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  gap: 0.45rem;
+}
+
+.ardk7 .ardk7-outcomes-title,
+.ardk7 .ardk7-outcome-label {
+  color: var(--ts-sub);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.ardk7 .ardk7-outcomes-title {
+  grid-column: 1 / -1;
+}
+
+.ardk7 .ardk7-outcome {
+  display: grid;
+  align-content: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.55rem;
+  border-radius: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.ardk7 .ardk7-cause {
+  background: var(--ts-red-s);
+}
+
+.ardk7 .ardk7-transition {
+  background: var(--ts-teal-s);
+}
+
+.ardk7 .ardk7-reference {
+  padding-block-start: 0.2rem;
+  border-block-start: 1px solid var(--ts-line);
+  font-size: 0.82rem;
+}
+
+.ardk7 .ardk7-steps {
+  --ardk7-step-gap: 1.4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--ardk7-step-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ardk7 .ardk7-step {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--ts-line);
+  border-radius: 0.5rem;
+  background: var(--ts-teal-s);
+  font-weight: 700;
+  text-align: center;
+}
+
+.ardk7 .ardk7-arrow {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 100%;
+  display: grid;
+  place-items: center;
+  inline-size: var(--ardk7-step-gap);
+  transform: translateY(-50%);
+  color: var(--ts-teal);
+  font-size: 0.82rem;
+  line-height: 1;
+}
+
+@media screen and (max-width: 600px) {
+  .ardk7 .ardk7-types,
+  .ardk7 .ardk7-outcomes,
+  .ardk7 .ardk7-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ardk7 .ardk7-outcomes {
+    grid-template-rows: auto repeat(2, 1fr);
+  }
+
+  .ardk7 .ardk7-outcome p {
+    white-space: nowrap;
+  }
+
+  .ardk7 .ardk7-steps {
+    grid-auto-rows: 1fr;
+  }
+
+  .ardk7 .ardk7-arrow {
+    inset-block-start: 100%;
+    inset-inline-start: 50%;
+    block-size: var(--ardk7-step-gap);
+    transform: translateX(-50%) rotate(90deg);
+  }
+}
+figure.fig.cx-fig svg{filter:none !important}</style>
+<div class="ardk7">
+  <div class="ardk7-types">
+    <div class="ardk7-card ardk7-stacking">
+      <p class="ardk7-title">二段呼吸（breath stacking）</p>
+      <div class="ardk7-sequence">
+        <p>呼気の途中で次の送気が入る</p>
+        <p>肺の容量が積み上がる</p>
+      </div>
+    </div>
+
+    <div class="ardk7-card ardk7-reverse">
+      <p class="ardk7-title">リバーストリガー</p>
+      <div class="ardk7-description">
+        <p>規則的な送気に呼吸中枢が引き込まれる</p>
+        <p>起こる割合：深い鎮静の調節換気でも約<strong>45%</strong></p>
+      </div>
+      <div class="ardk7-outcomes">
+        <p class="ardk7-outcomes-title">1つの現象に2つの顔</p>
+        <div class="ardk7-outcome ardk7-cause">
+          <p class="ardk7-outcome-label">害の側</p>
+          <p>二段呼吸の原因になる</p>
+          <p class="ardk7-reference">→ 二段呼吸</p>
+        </div>
+        <div class="ardk7-outcome ardk7-transition">
+          <p class="ardk7-outcome-label">使える側</p>
+          <p>補助換気へ移れる合図にもなる</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ol class="ardk7-steps" role="list">
+    <li class="ardk7-step">
+      <p>① 型を見分ける</p>
+      <span class="ardk7-arrow" aria-hidden="true">▶</span>
+    </li>
+    <li class="ardk7-step">
+      <p>② まず人工呼吸器の設定で直す</p>
+      <span class="ardk7-arrow" aria-hidden="true">▶</span>
+    </li>
+    <li class="ardk7-step">
+      <p>③ 鎮静薬は呼吸のパターンへの作用で選ぶ</p>
+    </li>
+  </ol>
+</div>
+<figcaption>図24. <b>ARDS で問題になる2つの非同調と、直す順番</b></figcaption>
+</figure>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Rodrigues AJRCCM 2023、Wongtirawit ICM 2026、Plens ICM 2026 をもとに作図。略語：ARDS＝急性呼吸窮迫症候群</p>
+<p class="figread"><strong>図の読み方</strong> — 上の2枚が ARDS で問題になる型です。リバーストリガーは二段呼吸の原因になる一方、補助換気へ移れる合図にもなります。下の流れのとおり、鎮静を深める前に型を見分け、まず設定で直します。</p>
+
 <p>プロポフォールは呼吸数を保ったまま努力を下げます。オピオイドは呼吸数を落として一回換気量を大きくし、呼気筋の活動とも関連します。デクスメデトミジンとケタミンはドライブと努力を保つので、離脱期に向きます<span class="src vault">Plens ICM2026</span>。薬ごとの表は<a href="https://hiro-oka.github.io/icu-masterclass/resident-respiratory-drive/#rs-s9-3">呼吸ドライブ 9-5（表17）</a>にまとめています。</p>
 <p>吸入麻酔薬での鎮静は、ARDSでは勧められません。中等症〜重症の早期ARDS 687例でセボフルランとプロポフォールを比べたSESARでは、28日の人工呼吸器フリー日数がセボフルランで少なく（差の中央値 −2.1日）、90日生存は47.1%対55.7%でした（死亡のハザード比1.31、95%CI 1.05〜1.62）<span class="src vault">SESAR JAMA2025</span>。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
@@ -4229,7 +5890,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
   </div>
 </div>
-<figcaption>図18. <b>鎮静薬は、呼吸のパターンへの作用で選ぶ</b></figcaption>
+<figcaption>図25. <b>鎮静薬は、呼吸のパターンへの作用で選ぶ</b></figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Plens ICM 2026、Wongtirawit ICM 2026、SESAR JAMA 2025 をもとに作図。略語：ARDS＝急性呼吸窮迫症候群、CI＝信頼区間</p>
 <p class="figread"><strong>図の読み方</strong> — 上の帯のとおり、非同調はまず設定で直します。そのうえで薬を選ぶときは、呼吸数と努力のどちらを動かすかを見ます。最後の行の吸入麻酔薬は ARDS では使いません。</p>
@@ -4242,7 +5903,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <section class="rd">
 <h2 id="s8"><span class="no">§11</span>補助療法</h2>
 
-<p>肺保護換気とPEEPを整えてもP/F 150未満が続けば、重症度に応じて治療を足します（<a href="#rs-s8-1">§6-1</a> の図10と表10）<span class="src vault">Morris ICM2026</span><span class="src vault">Grieco ICM2026</span>。</p>
+<p>肺保護換気とPEEPを整えてもP/F 150未満が続けば、重症度に応じて治療を足します（<a href="#rs-s8-1">§6-1</a> の図12と表10）<span class="src vault">Morris ICM2026</span><span class="src vault">Grieco ICM2026</span>。</p>
 <h3 id="rs-s8-2">11-1. 腹臥位</h3>
 <p class="rd-lead">換気を整えたあともP/F 150未満（FiO₂ 0.6以上・PEEP 5以上）が続けば、挿管から36時間以内に、1回16時間以上の腹臥位を始めます。PROSEVA（466例）では、28日死亡が32.8%から16.0%に下がりました<span class="src vault">PROSEVA NEJM2013</span>。ESICM 2023は、換気を整えてもP/F 150未満が続く患者に、挿管の後に早く始め、1回16時間以上続けることを強く推奨しています。ATS 2024は重症のARDSに1日12時間を超える腹臥位を強く推奨し、J-ARDS 2021は中等症〜重症に長時間（12時間を超える）の腹臥位を弱く推奨しています（GRADE 2D）<span class="src vault">ESICM2023</span><span class="src vault">ATS2024</span><span class="src vault">J-ARDS2021</span>。</p>
 <p>酸素化が良くならなくても、腹臥位はやめません。PROSEVAで腹臥位により酸素化がむしろ悪化した43例のうち、39例（91%）が28日生存しました<span class="src vault">Albert AJRCCM2014</span>。仰臥位に戻して4時間後にP/F 150以上・PEEP 10以下・FiO₂ 0.6以下なら終えます<span class="src vault">Morris ICM2026</span>。回し方・腹臥位中の管理・禁忌は<a href="https://hiro-oka.github.io/icu-masterclass/resident-prone/">腹臥位療法</a>で扱います。</p>
@@ -4437,7 +6098,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="arda5-result">PROSEVA（466例）：28日死亡 <strong>32.8% → 16.0%</strong></p>
 </div>
-<figcaption>図19. <b>腹臥位は、早く始め、長く続け、決めた条件で終える</b></figcaption>
+<figcaption>図26. <b>腹臥位は、早く始め、長く続け、決めた条件で終える</b></figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：PROSEVA NEJM 2013、Albert AJRCCM 2014、Morris ICM 2026 をもとに作図。略語：P/F＝PaO₂/FiO₂、FiO₂＝吸入酸素濃度、PEEP＝呼気終末陽圧（単位 cmH₂O）</p>
 <p class="figread"><strong>図の読み方</strong> — 左から時間の順です。始める条件、続け方、終える条件を1枚にしました。真ん中の段のとおり、酸素化が良くならないことはやめる理由になりません。</p>
@@ -4457,13 +6118,323 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <p class="rd-note">略語：P/F＝PaO₂/FiO₂、PEEP＝呼気終末陽圧、HR＝ハザード比。ACURASYS、ROSE は試験名</p>
 <p>差は筋弛緩薬ではなく、対照の診療にあると読まれています。ATS 2024のメタ解析でも、死亡の低下は深い鎮静と比べたとき（RR 0.72）にだけ見られ、浅い鎮静と比べたROSEでは消えました（RR 0.99）<span class="src vault">ATS2024</span>。筋弛緩で圧損傷は減り（リスク比0.55、95%CI 0.35〜0.85）、ICU獲得性筋力低下は増える方向でした（リスク比1.16、0.98〜1.37）<span class="src vault">ATS2024</span>。推奨は割れています。ATS 2024は発症48時間以内のP/F 100未満に条件付きで推奨し、SCCM 2026（米国集中治療医学会の指針）はP/F 150未満で換気と鎮静を整えても目標に届かない例に条件付きで提案、ドイツなどの S3 ガイドライン 2025は中等症〜重症の早期の筋弛緩に反対しています<span class="src vault">ATS2024</span><span class="src vault">SCCM CCM2026</span><span class="src vault">S3 2025</span>。ESICM 2023は、COVID-19以外の中等症〜重症のARDSで、筋弛緩薬の持続投与をルーチンに使うことに強く反対しています。J-ARDS 2021は、中等症〜重症の早期に48時間以内で使うことを弱く推奨しています（GRADE 2D）<span class="src vault">ESICM2023</span><span class="src vault">J-ARDS2021</span>。</p>
+<figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<style id="cx-ardk8">.ardk8 {
+  box-sizing: border-box;
+  display: grid;
+  gap: 1.2rem;
+  min-width: 0;
+  padding: clamp(.6rem, 2vw, 1.25rem);
+  border: 1px solid var(--ts-line);
+  border-radius: .85rem;
+  background: var(--ts-paper);
+  color: var(--ts-ink);
+  font-size: .88rem;
+  line-height: 1.55;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.ardk8 p {
+  margin: 0;
+}
+
+.ardk8 .ardk8-comparison-title {
+  margin-bottom: .45rem;
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.ardk8 .ardk8-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, auto);
+  gap: .55rem;
+}
+
+.ardk8 .ardk8-comparison-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: .15rem;
+  padding: .55rem .75rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .45rem;
+  font-size: .82rem;
+}
+
+.ardk8 .ardk8-comparison-deep {
+  border-color: var(--ts-teal);
+  background: var(--ts-teal-s);
+}
+
+.ardk8 .ardk8-comparison-light {
+  background: color-mix(in srgb, var(--ts-sub) 9%, var(--ts-paper));
+}
+
+.ardk8 .ardk8-result {
+  display: block;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ardk8 .ardk8-comparison-note {
+  align-self: center;
+  padding-inline: .55rem .2rem;
+  border-inline-start: 2px solid var(--ts-line);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.ardk8 .ardk8-scale {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "note note" "start end" "guidelines guidelines";
+  row-gap: .3rem;
+}
+
+.ardk8 .ardk8-scale-note {
+  grid-area: note;
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+.ardk8 .ardk8-scale-start {
+  grid-area: start;
+  color: var(--ts-teal);
+  font-weight: 700;
+}
+
+.ardk8 .ardk8-scale-end {
+  grid-area: end;
+  justify-self: end;
+  color: var(--ts-rose);
+  font-weight: 700;
+}
+
+.ardk8 .ardk8-guidelines {
+  position: relative;
+  display: grid;
+  grid-area: guidelines;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ardk8 .ardk8-guidelines::before {
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: 2px;
+  background: linear-gradient(to right, var(--ts-teal), var(--ts-line) 62%, var(--ts-rose));
+  content: "";
+}
+
+.ardk8 .ardk8-guideline {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: .75rem 0 0;
+}
+
+.ardk8 .ardk8-guideline::before {
+  position: absolute;
+  inset: 0 auto auto 50%;
+  inline-size: .38rem;
+  block-size: .38rem;
+  border-radius: 50%;
+  background: var(--ardk8-accent);
+  transform: translate(-50%, calc(1px - 50%));
+  content: "";
+}
+
+.ardk8 .ardk8-guideline-card {
+  flex: 1;
+  min-width: 0;
+  padding: .55rem .65rem;
+  border: 1px solid var(--ardk8-accent);
+  border-radius: .45rem;
+  background: var(--ardk8-fill);
+  color: var(--ardk8-text);
+  font-size: .82rem;
+}
+
+.ardk8 .ardk8-guideline-name {
+  display: block;
+  color: var(--ardk8-text);
+  margin-bottom: .25rem;
+  font-size: .9rem;
+}
+
+.ardk8 .ardk8-guideline-teal .ardk8-guideline-name,
+.ardk8 .ardk8-guideline-rose .ardk8-guideline-name {
+  color: var(--ts-paper) !important;
+}
+
+.ardk8 .ardk8-guideline-teal {
+  --ardk8-accent: var(--ts-teal);
+  --ardk8-fill: var(--ts-teal);
+  --ardk8-text: var(--ts-paper);
+}
+
+.ardk8 .ardk8-guideline-teal-soft {
+  --ardk8-accent: var(--ts-teal);
+  --ardk8-fill: var(--ts-teal-s);
+  --ardk8-text: var(--ts-ink);
+}
+
+.ardk8 .ardk8-guideline-rose {
+  --ardk8-accent: var(--ts-rose);
+  --ardk8-fill: var(--ts-rose);
+  --ardk8-text: var(--ts-paper);
+}
+
+.ardk8 .ardk8-guideline-rose-soft {
+  --ardk8-accent: var(--ts-rose);
+  --ardk8-fill: var(--ts-rose-s);
+  --ardk8-text: var(--ts-ink);
+}
+
+.ardk8 .ardk8-effects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--ts-line);
+}
+
+.ardk8 .ardk8-effect-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: .45rem .65rem;
+  border: 1px solid var(--ardk8-accent);
+  border-radius: .45rem;
+  background: var(--ardk8-fill);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.ardk8 .ardk8-effect-teal {
+  --ardk8-accent: var(--ts-teal);
+  --ardk8-fill: var(--ts-teal-s);
+}
+
+.ardk8 .ardk8-effect-red {
+  --ardk8-accent: var(--ts-red);
+  --ardk8-fill: var(--ts-red-s);
+}
+
+.ardk8 .ardk8-effect-ratio {
+  font-variant-numeric: tabular-nums;
+}
+
+@media screen and (max-width:600px) {
+  .ardk8 .ardk8-comparison-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ardk8 .ardk8-comparison-card {
+    padding-inline: .5rem;
+  }
+
+  .ardk8 .ardk8-comparison-note {
+    grid-column: 1 / -1;
+  }
+
+  .ardk8 .ardk8-scale {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "note" "start" "guidelines" "end";
+  }
+
+  .ardk8 .ardk8-scale-end {
+    justify-self: start;
+  }
+
+  .ardk8 .ardk8-guidelines {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ardk8 .ardk8-guidelines::before {
+    inset: 0 auto 0 .25rem;
+    inline-size: 2px;
+    block-size: auto;
+    background: linear-gradient(to bottom, var(--ts-teal), var(--ts-line) 62%, var(--ts-rose));
+  }
+
+  .ardk8 .ardk8-guideline {
+    padding: 0 0 0 .95rem;
+  }
+
+  .ardk8 .ardk8-guideline::before {
+    inset: 50% auto auto .25rem;
+    transform: translate(calc(1px - 50%), -50%);
+  }
+
+  .ardk8 .ardk8-guideline-card {
+    padding-block: .35rem;
+  }
+
+  .ardk8 .ardk8-guideline-name {
+    margin-bottom: .15rem;
+  }
+}
+figure.fig.cx-fig svg{filter:none !important}</style>
+<div class="ardk8">
+  <div class="ardk8-comparison">
+    <p class="ardk8-comparison-title">筋弛緩薬を使った群の死亡（リスク比）：比べた相手で変わる</p>
+    <div class="ardk8-comparison-grid">
+      <p class="ardk8-comparison-card ardk8-comparison-deep">
+        <span>深い鎮静の対照と比べる</span>
+        <strong class="ardk8-result">→ RR 0.72</strong>
+      </p>
+      <p class="ardk8-comparison-card ardk8-comparison-light">
+        <span>浅い鎮静の対照と比べる（ROSE）</span>
+        <strong class="ardk8-result">→ RR 0.99</strong>
+      </p>
+      <p class="ardk8-comparison-note">差は対照の診療にあると読まれている</p>
+    </div>
+  </div>
+
+  <div class="ardk8-scale">
+    <p class="ardk8-scale-note">対象と条件は指針ごとに違う。強さの順ではなく、立場の並び</p>
+    <p class="ardk8-scale-start">推奨・提案</p>
+    <ol class="ardk8-guidelines" role="list">
+      <li class="ardk8-guideline ardk8-guideline-teal">
+        <p class="ardk8-guideline-card"><strong class="ardk8-guideline-name">ATS 2024：</strong>発症 48時間以内の P/F 100未満に条件付きで推奨</p>
+      </li>
+      <li class="ardk8-guideline ardk8-guideline-teal-soft">
+        <p class="ardk8-guideline-card"><strong class="ardk8-guideline-name">SCCM 2026：</strong>P/F 150未満で換気と鎮静を整えても目標に届かない例に条件付きで提案</p>
+      </li>
+      <li class="ardk8-guideline ardk8-guideline-teal-soft">
+        <p class="ardk8-guideline-card"><strong class="ardk8-guideline-name">J-ARDS 2021：</strong>中等症〜重症の早期に 48時間以内で弱く推奨（GRADE 2D）</p>
+      </li>
+      <li class="ardk8-guideline ardk8-guideline-rose">
+        <p class="ardk8-guideline-card"><strong class="ardk8-guideline-name">ESICM 2023：</strong>COVID-19 以外の中等症〜重症で、持続投与のルーチンに強く反対</p>
+      </li>
+      <li class="ardk8-guideline ardk8-guideline-rose-soft">
+        <p class="ardk8-guideline-card"><strong class="ardk8-guideline-name">S3 2025：</strong>中等症〜重症の早期の筋弛緩に反対</p>
+      </li>
+    </ol>
+    <p class="ardk8-scale-end">反対</p>
+  </div>
+
+  <div class="ardk8-effects">
+    <p class="ardk8-effect-card ardk8-effect-teal">圧損傷は減る<span class="ardk8-effect-ratio">（リスク比 0.55、95%CI 0.35〜0.85）</span></p>
+    <p class="ardk8-effect-card ardk8-effect-red">ICU 獲得性筋力低下は増える方向<span class="ardk8-effect-ratio">（リスク比 1.16、95%CI 0.98〜1.37）</span></p>
+  </div>
+</div>
+<figcaption>図27. <b>筋弛緩：比べた相手で結果が変わり、指針の推奨は割れている</b></figcaption>
+</figure>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ATS 2024、SCCM CCM 2026、ESICM 2023、J-ARDS 2021、S3 ガイドライン 2025 をもとに作図。略語：RR＝リスク比、P/F＝PaO₂/FiO₂、ATS＝米国胸部学会、SCCM＝米国集中治療医学会、ESICM＝欧州集中治療医学会、J-ARDS＝日本の ARDS 診療ガイドライン、GRADE＝推奨の強さとエビデンスの確実性の評価法、ICU＝集中治療室</p>
+<p class="figread"><strong>図の読み方</strong> — 上の対比のとおり、死亡が減ったのは深い鎮静と比べたときだけでした。下の物差しは、左ほど使う側、右ほど反対の側です。使うなら対象を絞り、48時間以内で見直します。</p>
+
 <p>害は3つあります。横隔膜の緊張が失われて背側の無気肺が悪化しうること、併用する深い鎮静が転帰の悪化と循環の不安定に関連すること、ICU獲得性筋力低下の危険です<span class="src vault">Morris ICM2026</span>。始める前と投与中は鎮痛・鎮静が十分であることを確かめ、止めた後は筋弛緩が残っていないかを評価します<span class="src vault">SCCM CCM2026</span>。</p>
 <div class="box">
 <span class="label">日本の添付文書</span>
 <p>ACURASYSとROSEで使われたシサトラクリウムは、国内の医療用医薬品として見つかりません（国内未承認の可能性）。J-ARDS 2021は、国内で代わりに使う薬としてロクロニウムとベクロニウムを挙げ、ICU獲得性筋力低下が増える危険と、ステロイドとの併用に注意するよう書いています<span class="src vault">J-ARDS2021</span>。ロクロニウム臭化物（エスラックス静注）の効能・効果は「麻酔時の筋弛緩、気管挿管時の筋弛緩」で、ARDSは含まれません。持続注入は7 μg/kg/分で始め、筋弛緩モニタリング装置を用いて注入速度を調節する、と書かれています<span class="src jp">添付文書</span>。</p>
 </div>
 <h3 id="rs-s8-4">11-3. VV-ECMO</h3>
-<p class="rd-lead">換気を整え、腹臥位などの補助療法を行ってもなお重い低酸素か呼吸性アシドーシスが続けば、ECMOセンターに相談します。悪化が速ければ、補助療法と並行して早めに相談します。目安はEOLIA試験の組み入れ基準です（図20）<span class="src vault">ANZ CritCareResusc2026</span><span class="src vault">EOLIA NEJM2018</span>。</p>
+<p class="rd-lead">換気を整え、腹臥位などの補助療法を行ってもなお重い低酸素か呼吸性アシドーシスが続けば、ECMOセンターに相談します。悪化が速ければ、補助療法と並行して早めに相談します。目安はEOLIA試験の組み入れ基準です（図28）<span class="src vault">ANZ CritCareResusc2026</span><span class="src vault">EOLIA NEJM2018</span>。</p>
 <div class="ar-howto"><b>使い方</b>図が画面に入ると、試験の対象からECMOセンターへの相談までの3つの段が0.5秒ごとに1段ずつ出ます。「前へ」「次へ」で1段ずつ動かせます。「もう一度」で最初から出し直し、「全部」で3段が一度に出ます。印刷では3段とも出ます。</div>
 <figure class="fig ts-fig ts-step" data-mo="none" data-auto="500" data-labels='["試験の対象と換気の条件","生理学的な基準：1つ以上","相談する"]'>
 <div class="mm-ctl" role="group" aria-label="図の段送り"><button type="button" data-mm="prev">◀ 前へ</button><span class="mm-stage" aria-live="polite"></span><button type="button" data-mm="next">次へ ▶</button><button type="button" data-mm="replay">↻ もう一度</button><button type="button" data-mm="all">全部</button></div>
@@ -4482,7 +6453,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="tf-concl" data-st="3">これは試験の組み入れ基準で、相談の目安です。満たすまで待つ条件ではなく、悪化が速いときや腹臥位ができないときは、早めにECMOセンターに相談します。</div>
 </div>
 <p class="nf-foot">EOLIA試験の組み入れ基準（豪州・NZガイドライン2026の再掲）。出典：Combes NEJM 2018、Newman CritCareResusc 2026</p>
-<figcaption>図20. <b>VV-ECMOを相談する基準（EOLIA）</b>　略語：FiO₂＝吸入酸素濃度、PBW＝予測体重、PEEP＝呼気終末陽圧、P/F＝PaO₂/FiO₂、Pplat＝プラトー圧、PaCO₂＝動脈血CO₂分圧、ECMO＝体外式膜型人工肺。EOLIA は試験名</figcaption>
+<figcaption>図28. <b>VV-ECMOを相談する基準（EOLIA）</b>　略語：FiO₂＝吸入酸素濃度、PBW＝予測体重、PEEP＝呼気終末陽圧、P/F＝PaO₂/FiO₂、Pplat＝プラトー圧、PaCO₂＝動脈血CO₂分圧、ECMO＝体外式膜型人工肺。EOLIA は試験名</figcaption>
 </figure>
 <p>EOLIA（249例）の60日死亡は35%対46%で有意差に届きませんでしたが、対照群の28%がECMOへ移っており、利益が大きかったのは呼吸性アシドーシスが残る患者でした。CESARでは、ECMOセンターへの搬送で6か月の重い障害のない生存が63%対47%でした。CESARとEOLIAの個別患者データの統合では、移行を治療失敗として扱うと、90日死亡または治療失敗が有意に減りました<span class="src vault">Fernando ICM2026</span>。</p>
 <p>推奨の強さはガイドラインで違います。ESICM 2023は強い推奨（確実性 中）、ATS 2024は条件付き（確実性 低、死亡RR 0.76）、豪州・NZ 2026は条件付き（確実性 非常に低い）です<span class="src vault">Fernando ICM2026</span><span class="src vault">ATS2024</span><span class="src vault">ANZ CritCareResusc2026</span>。J-ARDS 2021は弱い推奨です（GRADE 2B）<span class="src vault">J-ARDS2021</span>。導入後は肺を休ませる換気にし、一回換気量4 mL/kg PBW未満・呼吸数10回/分前後・PEEP 10前後・Pplat 25以下とします<span class="src vault">Wongtirawit ICM2026</span>。導入から離脱までは<a href="https://hiro-oka.github.io/icu-masterclass/vv-ecmo/">VV-ECMO 実戦管理ガイド</a>で扱います。</p>
@@ -4517,7 +6488,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s9-1">12-1. 輸液</h3>
 <p class="rd-lead">ARDSの肺は血管の透過性が上がっているので、普通なら許される充満圧でも肺水腫が増えます。ショックがなければ、後で利尿をかけるより、早くから累積の水分バランスを中立に近づける保守的な輸液にします。FACTTでは60日死亡は変わりませんでした（25.5% 対 28.4%）が、酸素化・人工呼吸器フリー日数・ICU日数が改善しました<span class="src vault">FACTT NEJM2006</span><span class="src vault">Morris ICM2026</span>。最初の7日間の正味の水分バランスは、保守的な群でほぼ0、自由に入れる群で約 +7 Lでした<span class="src vault">Calfee NEJM2026</span>。J-ARDS 2021は、輸液を絞る管理を弱く推奨しています（GRADE 2B）<span class="src vault">J-ARDS2021</span>。保守的な輸液の利益は型で違うという事後解析があります（<a href="#rs-s10-2">§4-3</a>）。反応性の測り方と除水は<a href="https://hiro-oka.github.io/icu-masterclass/resident-fluids/">輸液の判断</a>で扱います。</p>
-<p>入れすぎは肺胞の水腫と右室機能障害を悪くし、絞りすぎは腎の低灌流と循環の破綻を招きます。いまどの相にいるかを言葉にすると、「いつ絞るか」を決めやすくなります（図21）<span class="src vault">Sbaraini JClinMed2025</span>。</p>
+<p>入れすぎは肺胞の水腫と右室機能障害を悪くし、絞りすぎは腎の低灌流と循環の破綻を招きます。いまどの相にいるかを言葉にすると、「いつ絞るか」を決めやすくなります（図29）<span class="src vault">Sbaraini JClinMed2025</span>。</p>
 <div class="ar-howto"><b>使い方</b>図が画面に入ると、輸液の4相とARDSでの注意の5つの段が0.5秒ごとに1段ずつ出ます。「前へ」「次へ」で1段ずつ動かせます。「もう一度」で最初から出し直し、「全部」で5段が一度に出ます。印刷では5段とも出ます。</div>
 <figure class="fig ts-fig ts-step" data-mo="none" data-auto="500" data-labels='["蘇生","最適化","安定化","除水","ARDSでは"]'>
 <div class="mm-ctl" role="group" aria-label="図の段送り"><button type="button" data-mm="prev">◀ 前へ</button><span class="mm-stage" aria-live="polite"></span><button type="button" data-mm="next">次へ ▶</button><button type="button" data-mm="replay">↻ もう一度</button><button type="button" data-mm="all">全部</button></div>
@@ -4530,7 +6501,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <div class="tf-concl ar-gap" data-st="5">ARDSでは、ショックが落ち着いたら早く3と4へ進みます。</div>
 <p class="nf-foot">左から右へ時間が進む。出典：Sbaraini Zernini JClinMed 2025、Morris ICM 2026</p>
-<figcaption>図21. <b>輸液の4相</b></figcaption>
+<figcaption>図29. <b>輸液の4相</b></figcaption>
 </figure>
 <p>肺水腫の量は経肺熱希釈で測れ、肺血管外水分量（EVLWi）が10 mL/kgを超えれば肺水腫あり、肺血管透過性係数（PVPI）が2未満なら静水圧性、3を超えれば透過性亢進型と読みます。ただし値に合わせて治療を変えて転帰がよくなるという根拠はなく、侵襲的なので、除水をどこまで進めるか迷う重症例に絞ります<span class="src vault">Schippers CritCare2026</span>。</p>
 <div class="box warn">
@@ -4560,6 +6531,198 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-s9-3">12-3. ステロイド</h3>
 <p class="rd-lead">ステロイドは、病因が決まればその病気で確立したレジメンを使います。病因を問わないARDSへのルーチンの使用は、文献で評価が割れています<span class="src vault">ATS2024</span><span class="src vault">Morris ICM2026</span>。</p>
 <p>ATS 2024は全ARDSに条件付きで推奨しました（死亡RR 0.84、確実性 中）が、薬とレジメンは指定していません<span class="src vault">ATS2024</span>。総説は、ルーチンの使用を支持する根拠は不十分としています<span class="src vault">Morris ICM2026</span>。SCCM 2024もARDSの重症患者に条件付きで推奨し、薬、量、期間は決められないとしています。J-ARDS 2021は低用量（メチルプレドニゾロン換算で1〜2 mg/kg/日）を強く推奨し（GRADE 1B）、高用量（同30 mg/kg）には弱く反対しています（2C）。NEJM 2026の総説は、COVID-19以外のARDSへのステロイドを「研究の段階」に置いています<span class="src vault">SCCM CCM2024</span><span class="src vault">J-ARDS2021</span><span class="src vault">Calfee NEJM2026</span>。COVID-19、HIV患者のニューモシスチス肺炎、器質化肺炎は確立した適応で、インフルエンザには勧められていません<span class="src vault">Morris ICM2026</span><span class="src vault">Daoud ICM2026</span>。重症市中肺炎では、SCCM 2024が重症の細菌性市中肺炎で入院した成人に強い推奨（確実性 中）<span class="src vault">SCCM CCM2024</span>、ATS 2025が重症市中肺炎で入院した成人に条件付きの推奨とし、インフルエンザによる重症市中肺炎を対象から外しています<span class="src vault">ATS CAP2025</span>。</p>
+<figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<style id="cx-ardk9">.ardk9 {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 13fr);
+  gap: 0.8rem;
+  color: var(--ts-ink);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.ardk9 .ardk9-panel :is(p, ul, dl, dt, dd) {
+  margin: 0;
+}
+
+.ardk9 .ardk9-panel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.75rem;
+  padding: clamp(0.65rem, 2vw, 1rem);
+  border: 1px solid var(--ts-line);
+  border-radius: 0.75rem;
+  background: var(--ts-paper);
+}
+
+.ardk9 .ardk9-heading {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.55rem 0.7rem;
+  border-inline-start: 0.24rem solid var(--ts-orange);
+  border-radius: 0.35rem;
+  background: var(--ts-orange-s);
+}
+
+.ardk9 .ardk9-cause .ardk9-heading {
+  border-inline-start-color: var(--ts-teal);
+  background: var(--ts-teal-s);
+}
+
+.ardk9 .ardk9-title {
+  font-size: 1.16rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ardk9 .ardk9-lead {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.ardk9 .ardk9-indications {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 0.45rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ardk9 .ardk9-indications li {
+  display: grid;
+  align-items: center;
+  padding: 0.6rem 0.7rem;
+  border-radius: 0.35rem;
+  background: var(--ts-teal-s);
+  font-weight: 600;
+}
+
+.ardk9 .ardk9-influenza {
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--ts-line);
+  color: var(--ts-sub);
+}
+
+.ardk9 .ardk9-groups {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.ardk9 .ardk9-group,
+.ardk9 .ardk9-positions {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.ardk9 .ardk9-group-title {
+  padding-inline-start: 0.6rem;
+  border-inline-start: 0.2rem solid var(--ts-sub);
+  font-weight: 700;
+}
+
+.ardk9 .ardk9-guidelines .ardk9-group-title {
+  border-inline-start-color: var(--ts-teal);
+}
+
+.ardk9 .ardk9-position {
+  display: grid;
+  grid-template-columns: minmax(0, 29%) minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: baseline;
+  padding: 0.45rem 0.6rem;
+  border-inline-start: 0.2rem solid var(--ts-sub);
+  border-radius: 0.3rem;
+  background: color-mix(in srgb, var(--ts-paper) 72%, var(--ts-line));
+}
+
+.ardk9 .ardk9-recommended {
+  border-inline-start-color: var(--ts-teal);
+  background: var(--ts-teal-s);
+}
+
+.ardk9 .ardk9-position dt {
+  font-weight: 700;
+}
+
+.ardk9 .ardk9-trials {
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--ts-line);
+  color: var(--ts-sub);
+  font-size: 0.82rem;
+}
+
+@media screen and (max-width: 600px) {
+  .ardk9 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ardk9 .ardk9-position {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+}
+figure.fig.cx-fig svg{filter:none !important}</style>
+<div class="ardk9">
+  <section class="ardk9-panel ardk9-cause" aria-labelledby="ardk9-cause-title">
+    <div class="ardk9-heading">
+      <p class="ardk9-title" id="ardk9-cause-title">病因が決まっている</p>
+      <p class="ardk9-lead">その病気で確立したレジメンを使う</p>
+    </div>
+    <ul class="ardk9-indications" role="list">
+      <li>COVID-19</li>
+      <li>HIV 患者のニューモシスチス肺炎</li>
+      <li>器質化肺炎</li>
+    </ul>
+    <p class="ardk9-influenza">確立した適応ではない：インフルエンザ（勧められていない）</p>
+  </section>
+
+  <section class="ardk9-panel ardk9-ards" aria-labelledby="ardk9-ards-title">
+    <div class="ardk9-heading">
+      <p class="ardk9-title" id="ardk9-ards-title">病因を問わない ARDS</p>
+      <p class="ardk9-lead">ルーチンの使用は評価が割れている</p>
+    </div>
+    <div class="ardk9-groups">
+      <section class="ardk9-group ardk9-guidelines" aria-labelledby="ardk9-guidelines-title">
+        <p class="ardk9-group-title" id="ardk9-guidelines-title">指針</p>
+        <dl class="ardk9-positions">
+          <div class="ardk9-position ardk9-recommended">
+            <dt>ATS 2024</dt>
+            <dd>条件付きで推奨（死亡 RR 0.84）。薬とレジメンは指定せず</dd>
+          </div>
+          <div class="ardk9-position ardk9-recommended">
+            <dt>SCCM 2024</dt>
+            <dd>条件付きで推奨。薬、量、期間は決められない</dd>
+          </div>
+          <div class="ardk9-position ardk9-recommended">
+            <dt>J-ARDS 2021</dt>
+            <dd>低用量（メチルプレドニゾロン換算 1〜2 mg/kg/日）を強く推奨（1B）。高用量（30 mg/kg）に弱く反対（2C）</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="ardk9-group" aria-labelledby="ardk9-reviews-title">
+        <p class="ardk9-group-title" id="ardk9-reviews-title">総説</p>
+        <dl class="ardk9-positions">
+          <div class="ardk9-position">
+            <dt>総説（Morris 2026）</dt>
+            <dd>支持する根拠は不十分</dd>
+          </div>
+          <div class="ardk9-position">
+            <dt>NEJM 2026 の総説</dt>
+            <dd>COVID-19 以外は研究の段階</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+    <p class="ardk9-trials">病因を問わない ARDS への利益は、進行中の GuARDS と CORT-E2 で確かめられる予定</p>
+  </section>
+</div>
+<figcaption>図30. <b>ステロイド：病因が決まれば確立したレジメン、病因を問わない ARDS では評価が割れる</b></figcaption>
+</figure>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ATS 2024、SCCM CCM 2024、J-ARDS 2021、Morris ICM 2026、Calfee NEJM 2026、Daoud ICM 2026 をもとに作図。略語：ARDS＝急性呼吸窮迫症候群、RR＝リスク比、ATS＝米国胸部学会、SCCM＝米国集中治療医学会、J-ARDS＝日本の ARDS 診療ガイドライン、HIV＝ヒト免疫不全ウイルス</p>
+<p class="figread"><strong>図の読み方</strong> — 左は病因が決まっているときで、その病気のレジメンを使います。右は病因を問わない ARDS で、指針と総説の立場が分かれています。薬と量は表23にまとめています。</p>
+
 <p>DEXA-ARDS（277例）は中等症〜重症のARDSにデキサメタゾンを使い、28日の人工呼吸器フリー日数を12.3日対7.5日に延ばし、60日死亡を21%対36%に下げました。ただし登録が遅れて予定の88%で早く止めた非盲検の試験です。高血糖は数の上では多かったものの、有害事象の割合に有意差はありませんでした<span class="src vault">DEXA-ARDS LancetRM2020</span>。COVID-19の中等症〜重症ARDS（299例）のCoDEXでは、同じ量で人工呼吸器フリー日数が6.6日対4.0日に増えましたが、28日死亡は差がありませんでした<span class="src vault">CoDEX JAMA2020</span>。病因を問わないARDSへの利益は、進行中のGuARDSとCORT-E2で確かめられる予定です<span class="src vault">Morris ICM2026</span>。</p>
 <div class="tablewrap">
 <table class="wide">
@@ -4618,7 +6781,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <thead><tr><th class="rs-nw">確かめること</th><th>見るもの</th><th>次の一手</th></tr></thead>
 <tbody>
 <tr><td class="rs-nw">原因の治療は足りているか</td><td>感染源が残っていないか、抗菌薬は当たっているか、新しい感染（VAP）はないか</td><td>培養の取り直し、画像、感染源の制御</td></tr>
-<tr><td class="rs-nw">診断は合っているか</td><td>誘因がはっきりしない、亜急性の経過、肺外の症状</td><td>ミミッカーの検索（<a href="#rs-s3-2">§3-4</a> の図7）。BAL、HRCT、自己抗体、薬歴</td></tr>
+<tr><td class="rs-nw">診断は合っているか</td><td>誘因がはっきりしない、亜急性の経過、肺外の症状</td><td>ミミッカーの検索（<a href="#rs-s3-2">§3-4</a> の図8）。BAL、HRCT、自己抗体、薬歴</td></tr>
 <tr><td class="rs-nw">水は引けているか</td><td>累積の水分バランス、体重、肺エコー</td><td>絞る、引く（<a href="#rs-s9-1">§12-1</a>）</td></tr>
 <tr><td class="rs-nw">換気が肺を傷めていないか</td><td>ΔP、一回換気量、吸気努力、非同調</td><td><a href="#rs-s5-2">§8-3</a>、<a href="#rs-s7-2">§10-2</a></td></tr>
 <tr><td class="rs-nw">右室は耐えているか</td><td>心エコー</td><td><a href="#rs-s9-2">§12-2</a></td></tr>
@@ -4633,7 +6796,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>長引いてから「念のため」ステロイドを始めることはしません。始めるなら早い時期に、診断を詰めたうえで決めます（<a href="#rs-s9-3">§12-3</a>）。</p>
 <h3 id="rs-s11-1">13-2. 補助換気へ移る</h3>
 <p class="rd-lead">酸素化だけを理由に待たず、努力と肺保護が保てるかを確かめて、早めに補助換気へ移ります。補助換気への切り替えをP/F 250まで待つ運用は、P/F 150を超えたら切り替える運用より、抜管が平均2.3日遅れ、死亡は同じでした<span class="src vault">Reep CritCare2026</span>。</p>
-<p>単施設の後ろ向きのデータで、戦略の差も小さいので、「P/F 150で切り替える」は数値の目標ではなく、方向づけとして読みます。移行は図22の順に進めます。</p>
+<p>単施設の後ろ向きのデータで、戦略の差も小さいので、「P/F 150で切り替える」は数値の目標ではなく、方向づけとして読みます。移行は図31の順に進めます。</p>
 <div class="ar-howto"><b>使い方</b>図が画面に入ると、調節換気から抜管後の補助までの4つの段が0.5秒ごとに1段ずつ出ます。「前へ」「次へ」で1段ずつ動かせます。「もう一度」で最初から出し直し、「全部」で4段が一度に出ます。印刷では4段とも出ます。</div>
 <figure class="fig ts-fig ts-step" data-mo="none" data-auto="500" data-labels='["調節換気","補助換気へ","SBT","抜管後の補助"]'>
 <div class="mm-ctl" role="group" aria-label="図の段送り"><button type="button" data-mm="prev">◀ 前へ</button><span class="mm-stage" aria-live="polite"></span><button type="button" data-mm="next">次へ ▶</button><button type="button" data-mm="replay">↻ もう一度</button><button type="button" data-mm="all">全部</button></div>
@@ -4647,11 +6810,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="tf-card t-teal" data-st="4"><h5>抜管後の補助</h5><p>再挿管のリスクで、HFNCかNIV＋HFNCかを先に決める</p></div>
 </div>
 <p class="nf-foot">出典：Richard ICM 2026、Plens ICM 2026、Thille AnnIntensiveCare 2025</p>
-<figcaption>図22. <b>調節換気から抜管まで</b>　略語：P0.1＝呼気終末閉塞で最初の0.1秒の圧の下がり、ΔPocc＝呼気終末閉塞での圧の振れ、SBT＝自発呼吸トライアル、PSV＝圧支持換気、PEEP＝呼気終末陽圧、HFNC＝高流量鼻カニュラ、NIV＝非侵襲的換気</figcaption>
+<figcaption>図31. <b>調節換気から抜管まで</b>　略語：P0.1＝呼気終末閉塞で最初の0.1秒の圧の下がり、ΔPocc＝呼気終末閉塞での圧の振れ、SBT＝自発呼吸トライアル、PSV＝圧支持換気、PEEP＝呼気終末陽圧、HFNC＝高流量鼻カニュラ、NIV＝非侵襲的換気</figcaption>
 </figure>
 <p>補助換気に移った後も、PEEP・ΔPは病態の変化に合わせて見直し続け、決めた値を固定しません<span class="src vault">Wang ICM2026</span>。</p>
 <h3 id="rs-s11-2">13-3. SBTと抜管後の補助</h3>
-<p class="rd-lead">SBT（自発呼吸トライアル）は低いPSV（圧支持換気。5〜8 cmH₂O）で30分行います（図22）。SBT中のPEEPは研究されておらず、引用した2025年の総説が第一選択とするのはPEEPなしのPSVです<span class="src vault">Thille AnnIntensiveCare2025</span>。</p>
+<p class="rd-lead">SBT（自発呼吸トライアル）は低いPSV（圧支持換気。5〜8 cmH₂O）で30分行います（図31）。SBT中のPEEPは研究されておらず、引用した2025年の総説が第一選択とするのはPEEPなしのPSVです<span class="src vault">Thille AnnIntensiveCare2025</span>。</p>
 <p>Tピースのような厳しいSBTは再挿管を減らさず、PEEPなしの低いPSVは合格しやすく、抜管を早めても再挿管を増やしませんでした<span class="src vault">Thille AnnIntensiveCare2025</span>。SBTの手技と抜管の判断は<a href="https://hiro-oka.github.io/icu-masterclass/resident-weaning/">人工呼吸からの離脱・抜管・気管切開</a>で扱います。</p>
 <p>抜管後の呼吸補助は、再挿管のリスクで先に決めます（表26）<span class="src vault">Yasuda CritCare2021</span><span class="src vault">HIGH-WEAN JAMA2019</span>。</p>
 <div class="tablewrap">
@@ -4669,8 +6832,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>日本の95施設・21,443例の解析では、再挿管率が13.8%を超えて初めて標準化死亡比が悪くなりました。再挿管率を低くしすぎる目標は抜管を遅らせるので、人工呼吸期間とあわせて見ます<span class="src vault">Arita ChestCritCare2025</span>。</p>
 <p>人工呼吸が長引くときの気管切開の時期と決め方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-weaning/">人工呼吸からの離脱・抜管・気管切開</a>で扱います。</p>
 <h3 id="rs-death">13-4. 死亡と死因</h3>
-<p class="rd-lead">ARDSの患者の多くは、低酸素そのものではなく、敗血症と多臓器不全で亡くなります。院内死亡は重症度とともに上がります（<a href="#rs-s4-3">§5-1</a>の図9）。</p>
-<p>1982〜1998年の単施設のコホートでは、死因でいちばん多いのは多臓器不全を伴う敗血症（30〜50%）で、呼吸不全による死亡は13〜19%でした<span class="src vault">Stapleton Chest2005</span>。2016〜2017年の単施設のコホート（急性低酸素性呼吸不全で亡くなった385例、うちARDS 127例）では、主な死因は敗血症26%、肺の機能不全22%、神経の機能不全19%でした（図23）。亡くなる時点で70%に多臓器不全がありました。酸素化か換気を保てなかったのは2%で、85%は生命維持治療の中止の後に亡くなっています。ARDSの患者では、肺の機能不全が主な死因だった割合が28%で、ARDSでない患者の19%より高くなりました<span class="src vault">Ketcham CritCare2020</span>。</p>
+<p class="rd-lead">ARDSの患者の多くは、低酸素そのものではなく、敗血症と多臓器不全で亡くなります。院内死亡は重症度とともに上がります（<a href="#rs-s4-3">§5-1</a>の図11）。</p>
+<p>1982〜1998年の単施設のコホートでは、死因でいちばん多いのは多臓器不全を伴う敗血症（30〜50%）で、呼吸不全による死亡は13〜19%でした<span class="src vault">Stapleton Chest2005</span>。2016〜2017年の単施設のコホート（急性低酸素性呼吸不全で亡くなった385例、うちARDS 127例）では、主な死因は敗血症26%、肺の機能不全22%、神経の機能不全19%でした（図32）。亡くなる時点で70%に多臓器不全がありました。酸素化か換気を保てなかったのは2%で、85%は生命維持治療の中止の後に亡くなっています。ARDSの患者では、肺の機能不全が主な死因だった割合が28%で、ARDSでない患者の19%より高くなりました<span class="src vault">Ketcham CritCare2020</span>。</p>
 <figure class="fig ts-fig" data-mo="none">
 <div class="ar-bars">
 <div class="ar-bar-ax"><span></span><div class="ar-bar-t"><span style="left:0">0</span><span style="left:33.33%">10</span><span style="left:66.67%">20</span><span class="is-end" style="left:100%">30%</span></div><span></span></div>
@@ -4680,7 +6843,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <div class="tf-concl ar-gap">酸素化か換気を保てなかったのは2%。85%は生命維持治療の中止の後に亡くなりました。</div>
 <p class="nf-foot">急性低酸素性呼吸不全で亡くなった385例（うちARDS 127例）の主な死因。単施設、2016〜2017年。出典：Ketcham CritCare 2020</p>
-<figcaption>図23. <b>ARDSの患者は何で亡くなるか</b></figcaption>
+<figcaption>図32. <b>ARDSの患者は何で亡くなるか</b></figcaption>
 </figure>
 <p>酸素化の数字を良くすることが、そのまま救命にはつながりません。原因の治療、肺を傷めない換気、治療の目標の話し合いが、同じ重さを持ちます。治療の目標の話し合いは<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/">ICUの臨床倫理と終末期の意思決定</a>で扱います。</p>
 <p>肺保護換気の効果は長く残ります。急性肺傷害485例の前向きコホートでは、肺保護換気を守った設定が1回増えるごとに、2年死亡のハザード比は0.97（95%CI 0.95〜0.99）でした。全部の設定で守った場合、2年死亡の絶対リスクは7.8%下がると推定されています<span class="src vault">Needham BMJ2012</span>。</p>

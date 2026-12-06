@@ -3303,6 +3303,7 @@ table.rs-cards.mp-map tr{grid-template-columns:minmax(0,1fr) auto}table.rs-cards
 .sf-ev .vent{fill:var(--ts-violet-s);stroke:var(--ts-violet);stroke-width:2}
 .sf-ev .cath{fill:none;stroke:var(--ts-teal);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
 .sf-ev .cath.off{stroke:var(--ts-line)}
+.sf-ev .liq{fill:none;stroke:var(--ts-teal);stroke-opacity:.28;stroke-width:14;stroke-linecap:round}
 .sf-ev .press{fill:none;stroke:var(--ts-rose);stroke-width:10;stroke-linecap:round;stroke-linejoin:round;opacity:.38}
 .sf-ev .part{fill:var(--ts-paper);stroke:var(--ts-sub);stroke-width:2}
 .sf-ev .chm{fill:var(--ts-teal-s);stroke:var(--ts-teal);stroke-width:2.5}
@@ -5741,36 +5742,72 @@ window.addEventListener('afterprint',function(){draw(+r.value);});
 <figcaption>図20a. <b>EVD の高さは外耳孔から点滴筒までの cm で、その cmH₂O で髄液が流れ出す</b></figcaption>
 </figure>
 <figure class="fig ts-fig" data-mo="none">
-<div class="sf-ev sf-evB"><svg viewBox="0 0 670 350" role="img" aria-label="ICP を読む模式図。三方活栓の排液側を閉じると髄液の流れが止まり、脳室の圧がそのままモニターに届く">
-<ellipse class="head" cx="80" cy="150" rx="66" ry="60"/>
-<path class="vent" d="M48 132 q18 -18 44 -4 q8 9 -4 14 q-15 -6 -28 5 q-10 4 -12 -15 z"/>
-<text class="b" x="74" y="176" text-anchor="middle">脳室</text>
-<ellipse cx="141" cy="185" rx="8" ry="13" fill="var(--ts-paper)" stroke="var(--ts-sub)" stroke-width="2"/>
-<circle cx="141" cy="185" r="5" fill="var(--ts-orange)"/>
-<path class="zero" d="M150 185 H193"/>
-<path class="press" d="M70 123 V89 Q70 71 88 71 H187 Q205 71 205 89 V262 Q205 280 223 280 H330"/>
-<path class="cath" d="M70 123 V89 Q70 71 88 71 H187 Q205 71 205 89 V173"/>
-<path class="cath off" d="M217 185 H262 Q278 185 278 169 V64 Q278 48 294 48 H330"/><rect x="330" y="30" width="30" height="36" rx="6" fill="var(--ts-paper)" stroke="var(--ts-line)" stroke-width="2.5"/>
-<path class="clamp" d="M236 173 l16 24 M252 173 l-16 24"/>
-<text class="b k-rose" x="296" y="128">排液側（閉）</text><text class="sm" x="296" y="154">流れが止まる</text>
-<rect class="part" x="193" y="173" width="24" height="24" rx="3"/><path class="cath" d="M197 185 H213 M205 177 V193"/>
-<text class="b" x="186" y="232" text-anchor="end">三方活栓</text>
-<path class="cath" d="M205 197 V262 Q205 280 223 280 H330"/>
-<rect class="mon" x="330" y="218" width="270" height="112" rx="12"/>
-<text class="b k-rose" x="350" y="266">ICP</text><text class="b k-rose" x="580" y="270" text-anchor="end" style="font-size:36px">15 mmHg</text>
-<path class="wave" d="M350 306 h22 l7 -14 l7 9 l5 -6 l9 11 h24 l7 -14 l7 9 l5 -6 l9 11 h24 l7 -14 l7 9 l5 -6 l9 11 h24 l7 -14 l7 9 l5 -6 l9 11 h12"/>
-<text class="b" x="465" y="210" text-anchor="middle">モニター</text>
-<text class="sm" x="20" y="300"><tspan x="20">流れが0なので、</tspan><tspan x="20" dy="24">脳室の圧がそのまま届く</tspan></text>
+<div class="sf-ev sf-evB"><svg viewBox="0 64 670 436" role="img" aria-label="ICP を液面の高さで読む模式図。三方活栓の先の排液側（点滴筒への流れ）を閉じると髄液の流れが止まり、回路の液面は脳室の圧と釣り合う高さで止まる。外耳孔の高さを0として、液面の高さを目盛りで読む。例では20 cmH2O、約15 mmHg">
+<defs><marker id="sf-evb-ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--ts-teal)"/></marker></defs>
+<path class="ax" d="M580 380 V135.0"/>
+<path class="ax" d="M580 380.0 h7"/>
+<path class="ax" d="M580 345.0 h7"/>
+<path class="ax" d="M580 310.0 h7"/>
+<path class="ax" d="M580 275.0 h7"/>
+<path class="ax" d="M580 240.0 h7"/>
+<path class="ax" d="M580 205.0 h7"/>
+<path class="ax" d="M580 170.0 h7"/>
+<path class="ax" d="M580 135.0 h7"/>
+<text class="sm halo" x="590" y="386.0">0</text>
+<text class="sm halo" x="590" y="316.0">10</text>
+<text class="sm halo" x="590" y="246.0">20</text>
+<text class="sm halo" x="590" y="176.0">30</text>
+<text class="sm" x="611" y="117.0" text-anchor="end">cmH₂O</text>
+<path class="ax" d="M625 380 V135.0"/>
+<path class="ax" d="M625 380.0 h7"/>
+<text class="sm halo" x="635" y="386.0">0</text>
+<path class="ax" d="M625 332.4 h7"/>
+<text class="sm halo" x="635" y="338.4">5</text>
+<path class="ax" d="M625 284.8 h7"/>
+<text class="sm halo" x="635" y="290.8">10</text>
+<path class="ax" d="M625 237.3 h7"/>
+<text class="sm halo" x="635" y="243.3">15</text>
+<path class="ax" d="M625 189.7 h7"/>
+<text class="sm halo" x="635" y="195.7">20</text>
+<path class="ax" d="M625 142.1 h7"/>
+<text class="sm halo" x="635" y="148.1">25</text>
+<text class="sm" x="621" y="117.0" text-anchor="start">mmHg</text>
+<path class="zero" d="M150 380 H193 M245 380 H280 M300 380 H637"/>
+<path class="lvl" d="M245 240.0 H281 M299 240.0 H577"/>
+<ellipse class="head" cx="80" cy="345" rx="66" ry="60"/>
+<path class="vent" d="M48 327 q18 -18 44 -4 q8 9 -4 14 q-15 -6 -28 5 q-10 4 -12 -15 z"/>
+<text class="b" x="74" y="371" text-anchor="middle">脳室</text>
+<ellipse cx="141" cy="380" rx="8" ry="13" fill="var(--ts-paper)" stroke="var(--ts-sub)" stroke-width="2"/>
+<circle cx="141" cy="380" r="5" fill="var(--ts-orange)"/>
+<path class="ldr" d="M141 395 V411"/><text class="b k-orange" x="126" y="431" text-anchor="middle">外耳孔</text>
+<path class="cath" d="M70 318 V284 Q70 266 88 266 H187 Q205 266 205 284 V368"/>
+<rect class="part" x="193" y="368" width="24" height="24" rx="3"/><path class="cath" d="M197 380 H213 M205 372 V380"/>
+<text class="b" x="178" y="420">三方活栓</text>
+<path class="cath off" d="M235 240.0 V189.0 Q235 177.0 247 177.0 H278 Q290 177.0 290 189.0 V269.0"/>
+<path class="liq" d="M217 380 Q235 380 235 364 V240.0"/>
+<path class="cath" d="M217 380 Q235 380 235 364 V240.0"/>
+<path d="M226 240.0 H244" stroke="var(--ts-teal)" stroke-width="3.5" stroke-linecap="round"/>
+<text class="b k-teal" x="222" y="247.0" text-anchor="end">液面</text>
+<text class="sm" x="222" y="214.0" text-anchor="end">呼吸と拍動で上下</text>
+<path class="clamp" d="M280 197.0 l20 20 M300 197.0 l-20 20"/>
+<text class="b k-rose" x="310" y="214.0">排液側を閉じる</text>
+<g transform="translate(0 275.0)"><rect class="chm" x="273" y="-6" width="34" height="40" rx="6"/><path d="M285 -6 h10 l-3 6 h-4 z" fill="var(--ts-teal)"/></g>
+<text class="b k-teal" x="316" y="297.0">点滴筒</text>
+<path class="cath off" d="M290 309.0 V425"/>
+<rect class="part" x="268" y="425" width="44" height="50" rx="7"/><text class="b" x="322" y="458">排液バッグ</text>
+<path class="arw" d="M560 376 V244.0" marker-start="url(#sf-evb-ar)" marker-end="url(#sf-evb-ar)"/>
+<text class="b k-teal halo" x="548" y="332.0" text-anchor="end">ICP ＝ 20 cmH₂O</text>
+<text class="b k-teal halo" x="548" y="358.0" text-anchor="end">≒ 15 mmHg</text>
 </svg></div>
-<p class="nf-foot">模式図。排液側だけを閉じ、脳室と三方活栓はつないだまま読む。値は例。読んだらすぐに開け直す。当院ではトランスデューサーをつながず、閉じたときの回路の液面の高さ（cmH₂O）で読む（下の本文）</p>
+<p class="nf-foot">模式図。目盛りは図20a と同じ（0 は外耳孔の高さ、左が cmH₂O、右が mmHg）。排液側を閉じると流れが止まり、液面は脳室の圧と釣り合う高さで止まる。点滴筒の高さ（ここでは15 cm）を超える圧も読める。値は例で、読んだらすぐに開け直す。当院はこの読み方で、圧トランスデューサーはつながない。トランスデューサーをつなぐ方法では、同じく排液側を閉じてモニターの値（mmHg）で読む（下の本文）</p>
 <p class="nf-foot">略語：ICP＝頭蓋内圧</p>
-<figcaption>図20b. <b>ICP は排液側を閉じて読む</b></figcaption>
+<figcaption>図20b. <b>ICP は排液側を閉じ、液面が止まった高さで読む</b></figcaption>
 </figure>
 <p class="figread">EVD の高さ（外耳孔から点滴筒の滴下口までの高さ。15 cm なら15 cmH₂O）が、髄液が流れ出し始める圧にあたります（この圧を開放圧と呼ぶこともあります）。開いたまま表示される ICP は、EVD の高さを mmHg に直した値に近くなるので、本当の値は閉じて読みます<span class="src vault">Addis NeurocritCare2023</span>。</p>
 <p><strong>閉じて ICP を読む方法は2通りあります</strong>。どちらも、排液側（点滴筒への流れ）を閉じて髄液の流れを止めるのが要点です。流れが0なら管の途中で圧が落ちないので、脳室の圧がそのまま回路の先まで伝わります。</p>
 <ul>
-<li><b>トランスデューサーをつなぐ</b>：外耳孔の高さに置いた三方活栓に圧トランスデューサーをつなぎ、そこでゼロ点を取ります。排液側を閉じると、モニターに ICP が mmHg の数値と波形で出ます（図20b）。高さ合わせ（三方活栓を外耳孔の高さに置く）と、ゼロ校正（トランスデューサーを大気に開いてモニターを0にする）は別の操作です<span class="src vault">Addis NeurocritCare2023</span>。</li>
-<li><b>液面の高さで読む（トランスデューサーをつながない）</b>：排液側を閉じ、外耳孔の高さを0として、回路の液面が止まった高さを目盛りで読みます。液の柱そのものが圧力計になり、その高さが cmH₂O で表した ICP です。1 mmHg ≒ 1.36 cmH₂O なので、20 cmH₂O なら約15 mmHg です（表9）<span class="src ext">NIST SP811</span>。液面が呼吸と拍動に合わせて上下していれば、カテーテルが脳室とつながっている目安になります。</li>
+<li><b>トランスデューサーをつなぐ</b>：外耳孔の高さに置いた三方活栓に圧トランスデューサーをつなぎ、そこでゼロ点を取ります。排液側を閉じると、モニターに ICP が mmHg の数値と波形で出ます。高さ合わせ（三方活栓を外耳孔の高さに置く）と、ゼロ校正（トランスデューサーを大気に開いてモニターを0にする）は別の操作です<span class="src vault">Addis NeurocritCare2023</span>。</li>
+<li><b>液面の高さで読む（トランスデューサーをつながない）</b>：排液側を閉じ、外耳孔の高さを0として、回路の液面が止まった高さを目盛りで読みます（図20b）。液の柱そのものが圧力計になり、その高さが cmH₂O で表した ICP です。1 mmHg ≒ 1.36 cmH₂O なので、20 cmH₂O なら約15 mmHg です（表9）<span class="src ext">NIST SP811</span>。液面が呼吸と拍動に合わせて上下していれば、カテーテルが脳室とつながっている目安になります。</li>
 </ul>
 <p>開いている間は、点滴筒の高さが読める上限です。それより高い圧は排液で逃げるので、本当の値は分かりません。閉じている間は髄液を抜けないので、読んだらすぐに開け直します。液面で読む値は閉じたときの1回ごとの値で、連続した ICP や波形は追えません。連続して見たいときは、トランスデューサーをつなぐか、脳実質の ICP センサー（3-3）を考えます。</p>
 <p class="rd-note">当院の運用：EVD に圧トランスデューサーはつながず、排液側を閉じて回路の液面の高さ（cmH₂O）で ICP を読みます。ICP はモニターの連続した値ではなく、閉じて読む1回ごとの値です。</p>
@@ -7112,7 +7149,7 @@ new IntersectionObserver(function(es){es.forEach(function(e){run=e.isIntersectin
 <text class="sm sh-pu-pop" data-t="0.25" x="72.7" y="244.8">潜時</text>
 <text class="sm sh-pu-pop" data-t="0.6" x="117.8" y="274.0" text-anchor="end">縮瞳</text>
 <text class="b k-teal sh-pu-pop" data-t="1.2" x="178.0" y="321.6" text-anchor="middle">最小径</text>
-<text class="sm sh-pu-pop" data-t="2.0" x="313.0" y="287.0" text-anchor="middle">回復（散瞳）</text>
+<text class="sm sh-pu-pop" data-t="2.0" x="313.0" y="313.6" text-anchor="middle">回復（散瞳）</text>
 <text class="b k-teal sh-pu-pop" data-t="3.0" x="367.0" y="261.0" text-anchor="middle">正常</text>
 <text class="b k-rose sh-pu-pop" data-t="1.9" x="241.0" y="203.0">反応が鈍い</text>
 </svg>

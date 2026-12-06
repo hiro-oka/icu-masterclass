@@ -3239,7 +3239,12 @@ table.rs-cards tr.md-basic td{background:color-mix(in srgb,var(--ts-line) 35%,tr
   width: 100%;
   max-width: 49rem;
   margin-inline: auto;
+  padding-top: 3.7rem;
   background: var(--ts-paper);
+}
+
+.mdf7 .mdf7-plotbox {
+  position: relative;
 }
 
 .mdf7 .mdf7-plot {
@@ -3270,6 +3275,12 @@ table.rs-cards tr.md-basic td{background:color-mix(in srgb,var(--ts-line) 35%,tr
   stroke: var(--ts-rose);
   stroke-width: 2;
   stroke-dasharray: 5 7;
+}
+
+.mdf7 .mdf7-break {
+  fill: none;
+  stroke: var(--ts-sub);
+  stroke-width: 2;
 }
 
 .mdf7 .mdf7-axes {
@@ -3328,18 +3339,19 @@ table.rs-cards tr.md-basic td{background:color-mix(in srgb,var(--ts-line) 35%,tr
 }
 
 .mdf7 .mdf7-oxygen {
-  top: 1%;
-  left: 2%;
+  bottom: calc(98.04% + 2.35rem);
+  left: 0;
 }
 
-.mdf7 .mdf7-pressure {
-  bottom: 0;
-  left: 53.42%;
+.mdf7 .mdf7-map .mdf7-pressure {
+  position: static;
+  width: max-content;
+  margin: .1rem 0 0 53.42%;
   transform: translateX(-50%);
 }
 
 .mdf7 .mdf7-limit {
-  bottom: 76.08%;
+  bottom: 98.04%;
   padding: .1rem .25rem;
   border-radius: .25rem;
   transform: translateX(-50%);
@@ -3350,11 +3362,11 @@ table.rs-cards tr.md-basic td{background:color-mix(in srgb,var(--ts-line) 35%,tr
 }
 
 .mdf7 .mdf7-limit-low {
-  left: 18.79%;
+  left: 23.41%;
 }
 
 .mdf7 .mdf7-limit-high {
-  left: 69.59%;
+  left: 83.44%;
 }
 
 .mdf7 .mdf7-limit-owner {
@@ -3374,16 +3386,16 @@ table.rs-cards tr.md-basic td{background:color-mix(in srgb,var(--ts-line) 35%,tr
 }
 
 .mdf7 .mdf7-rise-label {
-  top: 33.4%;
-  left: 21.34%;
-  width: 28.03%;
+  top: 5.23%;
+  left: 25.48%;
+  width: 28%;
   box-sizing: border-box;
   background: color-mix(in srgb, var(--ts-rose-s) 46%, var(--ts-paper));
 }
 
 .mdf7 .mdf7-map .mdf7-fall-oxygen {
-  top: 61.65%;
-  right: 36.62%;
+  top: 43.46%;
+  right: 22.13%;
   display: grid;
   justify-items: end;
   padding-inline-end: .12rem;
@@ -3399,8 +3411,8 @@ table.rs-cards tr.md-basic td{background:color-mix(in srgb,var(--ts-line) 35%,tr
 }
 
 .mdf7 .mdf7-fall-pressure {
-  top: 78.35%;
-  left: 42.12%;
+  top: 76.47%;
+  left: 50.96%;
   transform: translateX(-50%);
   background: color-mix(in srgb, var(--ts-rose-s) 46%, var(--ts-paper));
   font-weight: 700;
@@ -3427,6 +3439,24 @@ table.rs-cards tr.md-basic td{background:color-mix(in srgb,var(--ts-line) 35%,tr
   .mdf7 .mdf7-map .mdf7-oxygen,
   .mdf7 .mdf7-map .mdf7-pressure {
     font-size: 1rem;
+  }
+
+  .mdf7 .mdf7-map {
+    padding-top: 4rem;
+  }
+
+  .mdf7 .mdf7-oxygen {
+    bottom: calc(98.04% + 2.6rem);
+  }
+}
+
+@container (min-width: 720px) {
+  .mdf7 .mdf7-map {
+    padding-top: 2.6rem;
+  }
+
+  .mdf7 .mdf7-oxygen {
+    bottom: 98.04%;
   }
 }
 
@@ -5228,43 +5258,46 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="mdf7">
   <div class="mdf7-map" role="group" aria-labelledby="mdf7-oxygen mdf7-pressure">
-    <svg class="mdf7-plot" viewBox="0 -30 628 485" width="628" height="485">
-      <rect class="mdf7-band" x="118" y="124" width="319" height="262" />
-      <path class="mdf7-grid" d="M60 124H611 M60 190H611 M60 256H611 M60 323H611 M205 124V386 M350 124V386 M495 124V386 M611 124V386" />
-      <path class="mdf7-limit-lines" d="M118 90V386 M437 90V386" />
-      <path class="mdf7-axes" d="M60 124V386H611 M53 124H60 M53 190H60 M53 256H60 M53 323H60 M53 386H60 M60 386V393 M205 386V393 M350 386V393 M495 386V393 M611 386V393" />
+    <div class="mdf7-plotbox">
+    <svg class="mdf7-plot" viewBox="0 112 628 306" width="628" height="306">
+      <rect class="mdf7-band" x="147" y="124" width="377" height="256" />
+      <path class="mdf7-grid" d="M60 124H611 M60 190H611 M60 256H611 M60 323H611 M205 124V380 M350 124V380 M495 124V380 M611 124V380" />
+      <path class="mdf7-limit-lines" d="M147 118V380 M524 118V380" />
+      <path class="mdf7-axes" d="M60 124V358 M60 368V380H611 M53 124H60 M53 190H60 M53 256H60 M53 323H60 M53 380H60 M60 380V387 M205 380V387 M350 380V387 M495 380V387 M611 380V387" />
+      <path class="mdf7-break" d="M50 361L70 354 M50 369L70 362" />
 
       <g class="mdf7-ticks mdf7-ticks-y">
-        <text x="50" y="124">100</text>
-        <text x="50" y="190">80</text>
-        <text x="50" y="256">60</text>
-        <text x="50" y="323">40</text>
-        <text x="50" y="386">21</text>
+        <text x="46" y="124">100</text>
+        <text x="46" y="190">80</text>
+        <text x="46" y="256">60</text>
+        <text x="46" y="323">40</text>
+        <text x="46" y="380">21</text>
       </g>
       <g class="mdf7-ticks mdf7-ticks-x">
-        <text x="60" y="416">5</text>
-        <text x="205" y="416">10</text>
-        <text x="350" y="416">15</text>
-        <text x="495" y="416">20</text>
-        <text x="611" y="416">24</text>
+        <text x="60" y="410">5</text>
+        <text x="205" y="410">10</text>
+        <text x="350" y="410">15</text>
+        <text x="495" y="410">20</text>
+        <text x="611" y="410">24</text>
       </g>
 
-      <path class="mdf7-rise" d="M118 309H161V287H205V270H254V248H316V215H361V171H411 M399 162L411 171L399 180" />
-      <path class="mdf7-fall" d="M411 171V335H118" />
-      <path class="mdf7-fall-tips" d="M403 323L411 335L419 323 M130 327L118 335L130 343" />
+      <path class="mdf7-rise" d="M147 323H190V290H240V256H292V223H344V190H404V157H483 M471 148L483 157L471 166" />
+      <path class="mdf7-fall" d="M495 157V340H147" />
+      <path class="mdf7-fall-tips" d="M487 328L495 340L503 328 M159 332L147 340L159 348" />
     </svg>
 
     <p class="mdf7-oxygen" id="mdf7-oxygen">酸素濃度（%）</p>
-    <p class="mdf7-pressure" id="mdf7-pressure">PEEP（cmH₂O）</p>
     <p class="mdf7-limit mdf7-limit-low">PEEP の下限<span class="mdf7-limit-owner">（人が決める）</span></p>
     <p class="mdf7-limit mdf7-limit-high">PEEP の上限<span class="mdf7-limit-owner">（人が決める）</span></p>
 
     <p class="mdf7-rise-label"><strong>上げる道：</strong>PEEP と酸素濃度を一緒に</p>
     <p class="mdf7-fall-oxygen"><strong>下げる道</strong><span>①まず酸素濃度</span></p>
     <p class="mdf7-fall-pressure">②次に PEEP</p>
+    </div>
+    <p class="mdf7-pressure" id="mdf7-pressure">PEEP（cmH₂O）</p>
   </div>
 
-  <p class="mdf7-note">略語：PEEP＝呼気終末陽圧、FiO₂＝吸入酸素濃度、ARDS＝急性呼吸窮迫症候群、INTELLiVENT-ASV＝ASV で人が決めていた %MinVol、PEEP、酸素濃度を人工呼吸器が調節するモード、iASV＝INTELLiVENT-ASV。模式図。道の形と PEEP の上限と下限の位置は模式で、実際の道筋は取扱説明書の図。上げるときは ARDS Network の PEEP と FiO₂ の表に沿い、下げるときは酸素濃度を先に下げる。PEEP が自動で動く範囲は 5〜24 cmH₂O。出典：iASV 取説 2024</p>
+  <p class="mdf7-note">略語：INTELLiVENT-ASV＝ASV で人が決めていた %MinVol、PEEP、酸素濃度を人工呼吸器が調節するモード、iASV＝INTELLiVENT-ASV、PEEP＝呼気終末陽圧、FiO₂＝吸入酸素濃度、ARDS＝急性呼吸窮迫症候群。模式図。道の形と PEEP の上限と下限の位置は模式で、実際の道筋は取扱説明書の図。縦軸の波線の部分は詰めて描いた。上げるときは ARDS Network の PEEP と FiO₂ の表に沿い、下げるときは酸素濃度を先に下げる。PEEP が自動で動く範囲は 5〜24 cmH₂O。出典：iASV 取説 2024</p>
 </div>
 <figcaption>図7. <b>酸素化の調節の地図（INTELLiVENT-ASV）</b></figcaption>
 </figure>

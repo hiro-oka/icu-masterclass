@@ -3795,6 +3795,56 @@ figure.fig.cx-fig svg{filter:none !important}
 .sf-dose-k b{font-size:1.15rem;color:var(--ts-rose);font-variant-numeric:tabular-nums}
 .sf-dose-k small{font-size:.74rem;font-weight:700;color:var(--ts-sub);margin-left:.2em}
 @media screen and (max-width:640px){.sf-dose-g{grid-template-columns:1fr}}
+
+/* EVD の高さ（図20a）と閉じて読む（図20b）（2026-12-06 作り直し） */
+.sf-ev{max-width:600px;margin:0 auto}
+.sf-ev svg{display:block;width:100%;height:auto;font-family:inherit;overflow:visible}
+.sf-ev text{font-size:21px;font-weight:700;fill:var(--ts-ink)}
+.sf-ev .sm{font-size:18px;font-weight:600;fill:var(--ts-sub)}
+.sf-ev .b{font-weight:800}
+.sf-ev .k-teal{fill:var(--ts-teal)}.sf-ev .k-rose{fill:var(--ts-rose)}.sf-ev .k-orange{fill:var(--ts-orange)}
+.sf-ev .halo{paint-order:stroke;stroke:var(--ts-paper);stroke-width:6px;stroke-linejoin:round}
+.sf-ev .head{fill:var(--ts-paper);stroke:var(--ts-sub);stroke-width:2.5}
+.sf-ev .vent{fill:var(--ts-violet-s);stroke:var(--ts-violet);stroke-width:2}
+.sf-ev .cath{fill:none;stroke:var(--ts-teal);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.sf-ev .cath.off{stroke:var(--ts-line)}
+.sf-ev .liq{fill:none;stroke:var(--ts-teal);stroke-opacity:.28;stroke-width:14;stroke-linecap:round}
+.sf-ev .press{fill:none;stroke:var(--ts-rose);stroke-width:10;stroke-linecap:round;stroke-linejoin:round;opacity:.38}
+.sf-ev .part{fill:var(--ts-paper);stroke:var(--ts-sub);stroke-width:2}
+.sf-ev .chm{fill:var(--ts-teal-s);stroke:var(--ts-teal);stroke-width:2.5}
+.sf-ev .zero{stroke:var(--ts-sub);stroke-width:1.6;stroke-dasharray:6 6;fill:none}
+.sf-ev .lvl{stroke:var(--ts-teal);stroke-width:2.5;stroke-dasharray:10 6;fill:none}
+.sf-ev .arw{stroke:var(--ts-teal);stroke-width:3;fill:none}
+.sf-ev .ax{stroke:var(--ts-sub);stroke-width:1.6;fill:none}
+.sf-ev .ldr{stroke:var(--ts-sub);stroke-width:1.4;fill:none}
+.sf-ev .clamp{stroke:var(--ts-rose);stroke-width:4.5;stroke-linecap:round}
+.sf-ev .mon{fill:var(--ts-paper);stroke:var(--ts-ink);stroke-width:2.5}
+.sf-ev .wave{fill:none;stroke:var(--ts-rose);stroke-width:2.5;stroke-linejoin:round}
+.sf-ev-ctl{display:grid;gap:.25rem;max-width:600px;margin:.4rem auto 0;padding:.55rem .9rem .65rem;border:1.5px solid var(--ts-teal);border-radius:12px;background:var(--ts-teal-s)}
+.sf-ev-ctl span{font-size:max(12px,.86rem);font-weight:700;color:var(--ts-ink)}
+.sf-ev-ctl input[type=range]{width:100%;accent-color:var(--ts-teal)}
+@media print{.sf-ev-ctl{display:none}}
+/* 髄液の流れ（図18）と EVD と脳実質センサー（図25）：名前を絵の横に直接置く（2026-12-06 作り直し） */
+.sf-lab{position:relative;margin:0 auto}
+.sf-lab>svg{display:block;width:100%;height:auto;font-family:inherit;overflow:hidden}
+.sf-lab text{font-weight:800;fill:#1f2a30;paint-order:stroke;stroke:#fff;stroke-linejoin:round}
+.sf-lab text.k-teal{fill:#0f6f73}.sf-lab text.k-orange{fill:#b85a12}.sf-lab text.k-rose{fill:#b0345a}
+.sf-lab .ldr{stroke:#5d646b;fill:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sf-lab{background:#fff;border-radius:10px;padding:.3rem}}
+:root[data-theme="dark"] .sf-lab{background:#fff;border-radius:10px;padding:.3rem}
+.sf-lab-note{list-style:none;margin:.55rem auto 0;padding:0;display:grid;gap:.3rem;font-size:.9rem;line-height:1.55;color:var(--ts-ink)}
+.sf-lab-note b{font-weight:800;color:var(--ts-teal)}
+.sf-il2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}
+.sf-il2 .p{margin:0;min-width:0}
+.sf-il2 .h{margin:0 0 .4rem;padding:.3rem .6rem;border-radius:8px;background:var(--ts-teal-s);color:var(--ts-ink);font-weight:800;font-size:.95rem;text-align:center;line-height:1.4}
+.sf-ox{margin:.5rem 0 0;display:grid;gap:.3rem}
+.sf-ox p{margin:0;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.35rem .7rem;border:1.5px solid var(--ts-line);border-radius:8px;font-size:.9rem;font-weight:700;color:var(--ts-ink);line-height:1.4}
+.sf-ox p b{font-size:1.25rem;font-weight:800;line-height:1;white-space:nowrap}
+.sf-ox p.y{border-color:var(--ts-teal);background:var(--ts-teal-s)}.sf-ox p.y b{color:var(--ts-teal)}
+.sf-ox p.n b{color:var(--ts-rose)}
+.sf-ox p small{font-size:.78rem;font-weight:700;color:var(--ts-sub);margin-left:.3rem}
+@media screen and (max-width:640px){.sf-il2{grid-template-columns:1fr;gap:1.5rem}}
+@media print{.sf-il2,.sf-lab{break-inside:avoid}}
 </style>
 <style id="vf-css">
 /* */
@@ -4452,7 +4502,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <h1 id="top">脳出血のICU管理</h1>
 <p class="sub">定義と重症度から、最初の数時間の降圧と止血、手術とドレナージ、けいれん、VTE、予後、再発予防まで</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-06</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-07</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -4464,7 +4514,7 @@ figure[data-gx] .vf-svg .vf-lab.is-hi{fill:var(--vf-gx)}
 <div class="box good">
 <span class="label">あわせて開く資料</span>
 <ul>
-<li><a href="https://hiro-oka.github.io/icu-masterclass/resident-stroke-sah/"><b>脳卒中・SAHのICU管理</b></a>（総論）：CT で病型を見分ける、最初の1時間、血圧の早見表、抗血栓薬の中和の表、3病型に共通する全身管理、神経所見が悪化したとき</li>
+<li><a href="https://hiro-oka.github.io/icu-masterclass/resident-stroke-sah/"><b>脳卒中のICU管理</b></a>（総論）：CT で病型を見分ける、最初の1時間、血圧の早見表、抗血栓薬の中和の表、3病型に共通する全身管理、神経所見が悪化したとき</li>
 <li><a href="https://hiro-oka.github.io/icu-masterclass/resident-ischemic-stroke/"><b>脳梗塞のICU管理</b></a>：再灌流療法、その前後の血圧、抗血栓薬を始める日、大きな梗塞の減圧開頭</li>
 <li><a href="https://hiro-oka.github.io/icu-masterclass/resident-sah/"><b>重症くも膜下出血のICU管理</b></a>：水頭症と EVD（高さ、ゼロ点、排液の管理）、遅発性脳虚血（DCI）の見張り、体温管理</li>
 </ul>
@@ -4797,7 +4847,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s2-2">2-2. 抗血栓薬の中和</h3>
 <p class="rd-lead">中和も早いほどよく、来院から30分以内の投与を目標にする提案があります<span class="src ext">Parry-Jones EurStrokeJ2024</span>。お薬手帳、家族、薬局で、薬の名前と最後に飲んだ時刻を確かめ、薬を止めます。</p>
-<p>薬ごとの中和薬（日本の指針）、根拠の試験（INCH、ANNEXA-I、PATCH）、Xa 阻害薬の中和で日本と海外の指針の向きが違う点は、総論の<a href="https://hiro-oka.github.io/icu-masterclass/resident-stroke-sah/#rs-s3-1">脳卒中・SAHのICU管理 表1</a>にまとめています。中和薬の使い方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-anticoagulation/">抗凝固療法</a>にあります。</p>
+<p>薬ごとの中和薬（日本の指針）、根拠の試験（INCH、ANNEXA-I、PATCH）、Xa 阻害薬の中和で日本と海外の指針の向きが違う点は、<a href="https://hiro-oka.github.io/icu-masterclass/resident-stroke-sah/#rs-s3-1">脳卒中のICU管理（総論）の表1</a>にまとめています。中和薬の使い方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-anticoagulation/">抗凝固療法</a>にあります。</p>
 
 <h3 id="rs-s2-3">2-3. 止血薬</h3>
 <p class="rd-lead">抗血栓薬を飲んでいない脳出血に、転帰をよくすると示された止血薬はまだありません。</p>
@@ -5142,7 +5192,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s3-5">3-5. 頭蓋内圧</h3>
 <p class="rd-lead">頭蓋内圧（ICP：intracranial pressure）のモニターは、脳出血での利益が確かでありません。重い占拠性の出血で、診察だけでは見張れないとき（深い鎮静など）に考慮し、入れるなら髄液を抜ける脳室内の測定を選びます（ESO・EANS 2025、合意）<span class="src ext">Steiner EurStrokeJ2025</span>。</p>
-<p>高浸透圧療法は、頭蓋内圧と浮腫を下げますが、転帰をよくするという証拠はありません。脳出血では高張食塩水をマンニトールより優先します（条件付き推奨）<span class="src vault">Cook NeurocritCare2020</span>。段階的な治療は<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#s3">頭蓋内圧管理と重症頭部外傷 §3</a>にあります。</p>
+<p>高浸透圧療法は、頭蓋内圧と浮腫を下げますが、転帰をよくするという証拠はありません。脳出血では高張食塩水をマンニトールより優先します（条件付き推奨）<span class="src vault">Cook NeurocritCare2020</span>。段階的な治療は<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#s3">頭蓋内圧管理 §3</a>にあります。</p>
 <p>ステロイドなどの抗炎症の治療は使いません（ESO・EANS 2025、強い非推奨。対象はステロイド、デフェロキサミン、エダラボン、フィンゴリモド、ミノサイクリンなど）<span class="src ext">Steiner EurStrokeJ2025</span>。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <style id="cx-ichS6">.ichS6 {
@@ -6401,7 +6451,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-note">略語：HR＝ハザード比、DOAC＝直接経口抗凝固薬。日本の指針：抗血栓薬の再開は、再出血のリスクを勘案して考慮してよい（C・高）。再開の時期は脳神経外科・循環器内科と決める。</p>
 <p>ICU を出るときの申し送りに、長期の血圧の目標と、抗血栓薬をいつ誰が再検討するかを書きます。</p>
 
-<p class="rd-note">関連する資料：<a href="https://hiro-oka.github.io/icu-masterclass/resident-stroke-sah/">脳卒中・SAHのICU管理</a>（総論）、<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/">頭蓋内圧管理と重症頭部外傷</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-anticoagulation/">抗凝固療法</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-status-epilepticus/">てんかん重積のICU管理</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/">ICUの臨床倫理と終末期の意思決定</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-severity-scores/">重症度スコアと予後予測</a>。</p>
+<p class="rd-note">関連する資料：<a href="https://hiro-oka.github.io/icu-masterclass/resident-stroke-sah/">脳卒中のICU管理（総論）</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/">頭蓋内圧管理</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-tbi/">重症頭部外傷のICU管理</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-anticoagulation/">抗凝固療法</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-status-epilepticus/">てんかん重積のICU管理</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/">ICUの臨床倫理と終末期の意思決定</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-severity-scores/">重症度スコアと予後予測</a>。</p>
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
 </section>

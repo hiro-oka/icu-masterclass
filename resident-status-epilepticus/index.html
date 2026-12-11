@@ -6053,7 +6053,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h4>画面の目盛りと Hz の数え方</h4>
 <p>横は時間です。1画面に表示するのは10〜20秒が標準です。この資料の図では、縦の線を1秒ごとに入れています（図12）。縦は電位の大きさで、波の大きさは目盛り（この資料の図では「50 μV」の棒）と比べて読みます<span class="src vault">Sinha JCN2016</span>。</p>
 <p>Hz は、1秒のあいだに同じ波が何回出るかです<span class="src vault">Kane CNP2017</span>。1秒に3回なら 3 Hz です。遅い波は10秒で数えて、10で割ります。10秒に15回なら 1.5 Hz です。<a href="#rs-s4-3">§4-3</a> の「2.5 Hz」の線は、この数え方で判定します。10秒に25回を超えるかどうかです。</p>
-<p>表示の感度やフィルタを変えると、同じ波でも見え方が変わります。標準の感度は 5〜10 μV/mm です。フィルタは、低域を 1 Hz 以下に、高域を 70 Hz 以上にします。高域のフィルタを 70 Hz より下げると、筋電図が棘波のように見えることがあります<span class="src vault">Sinha JCN2016</span>。波の大きさや速さを人に伝えるときは、設定も一緒に確かめます。</p>
+<p>表示の感度やフィルタを変えると、同じ波でも見え方が変わります。標準の感度は 5〜10 μV/mm です。フィルタは、低域を 1 Hz 以下に、高域を 70 Hz 以上にします。当院のヘッドセットの設定は <a href="#rs-s4-6">§4-6</a> の「フィルタ」を見ます。高域のフィルタを 70 Hz より下げると、筋電図が棘波のように見えることがあります<span class="src vault">Sinha JCN2016</span>。波の大きさや速さを人に伝えるときは、設定も一緒に確かめます。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <div class="rbseb rbseb-one">
   <div class="rbseb-panel">
@@ -10152,7 +10152,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tbody>
 <tr><td>SEF</td><td>spectral edge frequency</td><td>パワーの決まった割合（文献では95%など）が、それより下に入る周波数。遅い波が増えると下がる</td></tr>
 <tr><td>MDF</td><td>median frequency</td><td>パワーを、上と下で半分ずつに分ける周波数。遅い波が増えると下がる</td></tr>
-<tr><td>PPF</td><td>peak power frequency</td><td>意味は、手元の取扱説明書の抜粋と確かめた文献に説明が無い</td></tr>
+<tr><td>PPF</td><td>peak power frequency</td><td>名前のとおりなら、パワーが最も大きい周波数。このモニタでの計算の仕方は、手元の取扱説明書の抜粋に説明が無い</td></tr>
 <tr><td>TP</td><td>total power</td><td>すべての周波数のパワーの合計</td></tr>
 <tr><td>Abs Delta など</td><td>取扱説明書では「バンド振幅」</td><td>周波数の帯ごとの大きさ</td></tr>
 <tr><td>% Delta など</td><td>取扱説明書では「バンド比率」</td><td>周波数の帯ごとの割合</td></tr>
@@ -10165,7 +10165,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>［詳細設定］のタブには、3つのフィルタがあります（補足表3、補足図13 の5〜7）<span class="src vault">CSM 取扱説明書</span>。ローカットフィルタは、設定より遅い揺れを削ります。ハイカットフィルタは、設定より速い成分を削ります。ハムフィルタは、電源の交流から入る雑音を削ります。</p>
 <p class="rd-note">注意：ハイカットを 70 Hz より低くすると、棘波のようなとがった波がゆがんだり小さくなったりして、見分けにくくなります<span class="src vault">Sinha JCN2016</span>。読む前に、画面のフィルタの設定を確かめます。</p>
 <p class="rd-note">当院の運用：ハイカットフィルタは 60 Hz を標準にします。時定数は 0.1 秒か 0.3 秒にします。このモニタのローカットフィルタでは、1.6 Hz か 0.53 Hz にあたります。</p>
-<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">時定数とローカットフィルタの周波数は、周波数＝1÷（2×π×時定数）の関係です。0.3 秒は約 0.53 Hz、0.1 秒は約 1.6 Hz になります。</p>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">時定数とローカットフィルタの周波数は、周波数＝1÷（2×π×時定数）の関係です。0.3 秒は約 0.53 Hz、0.1 秒は約 1.6 Hz になります。1 Hz は時定数 0.16 秒にあたります<span class="src vault">Sinha JCN2016</span>。</p>
+<p>一般の基準は、低い方が 1 Hz 以下、高い方が 70 Hz 以上です<span class="src vault">Sinha JCN2016</span>。このモニタで選べるハイカットは 60 Hz までで、当院の標準の 60 Hz は選べる中で一番高い設定です<span class="src vault">CSM 取扱説明書</span>。ローカットを 1.6 Hz（時定数 0.1 秒）にすると基線の揺れは減りますが、遅い波は小さく見えます<span class="src vault">Sinha JCN2016</span>。0.53 Hz（時定数 0.3 秒）のほうが、遅い波は元の大きさに近く見えます<span class="src vault">Sinha JCN2016</span>。</p>
 <p><a href="#rs-s4-eeg">§4-2</a> の「画面の目盛りと Hz の数え方」で見た標準の設定は、低い方のフィルタが 1 Hz 以下、高い方が 70 Hz 以上でした<span class="src vault">Sinha JCN2016</span>。このモニタでは、ローカットは 0.53 Hz を選ぶとこの範囲に入ります。ハイカットの選択肢は、60 Hz までです<span class="src vault">CSM 取扱説明書</span>。§4-2 のとおり、高い方のフィルタを下げると、筋電図が棘波に見えることがあります。</p>
 <p>画面に出たチャンネルの名前から、どの2つの電極の差かを読みます。ここまでできたら、<a href="#rs-s4-eeg">§4-2</a> の最後の「読む順番」のとおりに読みます。</p>
 </details>

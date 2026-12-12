@@ -4460,7 +4460,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">感染症の教科書 ② カテーテル関連血流感染（CRBSI）</h1>
 <p class="sub">CRBSI と CLABSI の定義、入り口（外側と内腔）、危険因子、血液培養の採り方と DTP、抜くか残すか、菌ごとの治療、予防</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-10</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-13</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -8595,13 +8595,24 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .crbb8 .crbb8-label {
-  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 .55rem;
+  min-width: 0;
   padding: .13rem .5rem;
   border-radius: .3rem;
   background: var(--ts-teal-s);
   color: var(--ts-ink);
   font-size: .9rem;
   font-weight: 700;
+}
+
+.crbb8 .crbb8-condition {
+  padding-inline-start: .5rem;
+  border-inline-start: 1px solid var(--ts-line);
+  font-size: .82rem;
+  white-space: nowrap;
 }
 
 .crbb8 .crbb8-guideline-cdc .crbb8-label {
@@ -8694,10 +8705,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .crbb8 .crbb8-heading-domestic {
+  grid-column: span 2;
   margin-top: .75rem;
 }
 
 .crbb8 .crbb8-formulation {
+  grid-row: 2;
   position: relative;
   display: flex;
   min-width: 0;
@@ -8765,6 +8778,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   font-size: .88rem;
 }
 
+.crbb8 .crbb8-mobile-tick {
+  display: none;
+}
+
 @media screen and (max-width: 600px) {
   .crbb8 {
     padding: .65rem;
@@ -8774,18 +8791,61 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     font-size: 1rem;
   }
 
+  .crbb8 .crbb8-guideline-cdc .crbb8-label {
+    margin-inline-start: min(var(--crbb8-inset), max(0px, calc(100% - 16rem)));
+  }
+
+  .crbb8 .crbb8-axis > span:nth-child(-n+2)::after {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: .42rem;
+    height: .42rem;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: var(--ts-orange);
+    content: "";
+  }
+
+  .crbb8 .crbb8-formulations {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .4rem;
+  }
+
+  .crbb8 .crbb8-heading-domestic {
+    grid-column: auto;
+    margin-bottom: 0;
+  }
+
   .crbb8 .crbb8-formulation {
-    padding-inline: .14rem;
+    grid-row: auto;
+    padding: 0;
+  }
+
+  .crbb8 .crbb8-formulation::before {
+    content: none;
+  }
+
+  .crbb8 .crbb8-formulation::after {
+    inset: 1rem auto auto .6rem;
+    width: .42rem;
+    height: .42rem;
+    transform: none;
   }
 
   .crbb8 .crbb8-card {
-    padding: .4rem .26rem;
-    font-size: .82rem;
+    padding: .55rem .65rem .55rem 1.35rem;
+    border-top-width: 1px;
+    border-inline-start: 2px solid var(--crbb8-marker);
+  }
+
+  .crbb8 .crbb8-mobile-tick {
+    display: inline;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="crbb8">
-  <p class="crbb8-title">クロルヘキシジンの濃度：指針の求める濃度と、国内で使える製剤</p>
+  <p class="crbb8-title">クロルヘキシジンの濃度：指針の求める濃度と、日本の RCT で使われた製剤</p>
 
   <p class="crbb8-heading">指針が求める濃度</p>
   <div class="crbb8-plot">
@@ -8793,15 +8853,24 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <span></span><span></span><span></span>
     </div>
     <div class="crbb8-guideline crbb8-guideline-cdc">
-      <span class="crbb8-label">CDC2011：0.5%超</span>
+      <span class="crbb8-label">
+        <span>CDC2011：0.5%超</span>
+        <span class="crbb8-condition">濃度 &gt; 0.5%</span>
+      </span>
       <span class="crbb8-track" aria-hidden="true"></span>
     </div>
     <div class="crbb8-guideline crbb8-guideline-srlf">
-      <span class="crbb8-label">SRLF2020：2%</span>
+      <span class="crbb8-label">
+        <span>SRLF2020：2%</span>
+        <span class="crbb8-condition">濃度 = 2%</span>
+      </span>
       <span class="crbb8-track" aria-hidden="true"></span>
     </div>
     <div class="crbb8-guideline crbb8-guideline-shea">
-      <span class="crbb8-label">SHEA2022：2%以上</span>
+      <span class="crbb8-label">
+        <span>SHEA2022：2%以上</span>
+        <span class="crbb8-condition">濃度 ≥ 2%</span>
+      </span>
       <span class="crbb8-track" aria-hidden="true"></span>
     </div>
     <div class="crbb8-axis">
@@ -8809,8 +8878,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
   </div>
 
-  <p class="crbb8-heading crbb8-heading-domestic">国内の日本の RCT で使われた製剤</p>
   <div class="crbb8-formulations">
+    <p class="crbb8-heading crbb8-heading-domestic">日本の RCT で使われた製剤</p>
     <div class="crbb8-formulation">
       <p class="crbb8-card"><strong>0.5%：</strong>CDC2011 の境目。SHEA と SRLF には届かない</p>
     </div>
@@ -8818,7 +8887,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <p class="crbb8-card"><strong>1%：</strong>CDC2011 の 0.5%超は満たす。SHEA と SRLF には届かない</p>
     </div>
     <div class="crbb8-formulation crbb8-formulation-unapproved">
-      <p class="crbb8-card">国内では皮膚消毒用の2%製剤が承認されていない</p>
+      <p class="crbb8-card"><strong class="crbb8-mobile-tick">2%：</strong>国内では皮膚消毒用の2%製剤が承認されていない</p>
     </div>
   </div>
 

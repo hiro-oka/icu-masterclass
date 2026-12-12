@@ -3998,18 +3998,14 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .rbhfnc12 .rbhfnc12-tiers {
   display: grid;
   grid-column: 1 / -1;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.35fr) repeat(2, minmax(0, 1fr));
-  column-gap: 0.45rem;
-  row-gap: 0.35rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 3.75fr);
+  gap: 0.45rem;
 }
 
 .rbhfnc12 .rbhfnc12-high {
   display: grid;
-  grid-column: 3 / -1;
-  grid-row: 1 / span 3;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr;
-  gap: 0.35rem;
+  grid-template-columns: minmax(0, 1.43fr) minmax(0, 2fr);
+  gap: 0.45rem;
   min-width: 0;
   padding: 0.42rem;
   border: 1px solid var(--ts-rose);
@@ -4018,19 +4014,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   --rbhfnc12-tint: var(--ts-rose-s);
 }
 
-.rbhfnc12 .rbhfnc12-high-head {
-  display: flex;
-  grid-column: 1 / -1;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.08rem 0.35rem;
-}
-
 .rbhfnc12 .rbhfnc12-tier {
   display: grid;
-  grid-row: span 3;
-  grid-template-rows: subgrid;
   align-content: start;
+  gap: 0.35rem;
   min-width: 0;
   padding: 0.62rem;
   border: 1px solid var(--ts-line);
@@ -4046,12 +4033,6 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   --rbhfnc12-tint: color-mix(in srgb, var(--ts-paper) 75%, var(--ts-rose-s));
 }
 
-.rbhfnc12 .rbhfnc12-default {
-  grid-row: auto;
-  grid-template-rows: auto;
-  gap: 0.35rem;
-}
-
 .rbhfnc12 .rbhfnc12-high .rbhfnc12-tier {
   --rbhfnc12-accent: var(--ts-rose);
   --rbhfnc12-tint: var(--ts-rose-s);
@@ -4062,53 +4043,16 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbhfnc12 .rbhfnc12-branches {
-  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(3, auto);
-  column-gap: var(--rbhfnc12-branch-column-gap);
-  margin-block-start: var(--rbhfnc12-branch-offset);
-  --rbhfnc12-branch-column-gap: 0.45rem;
-  --rbhfnc12-branch-offset: 0.8rem;
-}
-
-.rbhfnc12 .rbhfnc12-branches::before {
-  position: absolute;
-  inset-block-start: calc(-1 * (var(--rbhfnc12-branch-offset) + 0.35rem));
-  inset-inline-start: 50%;
-  height: calc(var(--rbhfnc12-branch-offset) + 0.35rem - 0.5rem);
-  border-inline-start: 1px solid var(--ts-rose);
-  content: "";
-}
-
-.rbhfnc12 .rbhfnc12-branch {
-  position: relative;
-  row-gap: 0.35rem;
-}
-
-.rbhfnc12 .rbhfnc12-branch::before {
-  position: absolute;
-  inset-block-start: calc(-0.5rem - 0.22rem);
-  inset-block-end: 100%;
-  inset-inline-start: calc(var(--rbhfnc12-branch-column-gap) / -2 - 1px);
-  inset-inline-end: 50%;
-  border-block-start: 1px solid var(--ts-rose);
-  border-inline-end: 1px solid var(--ts-rose);
-  content: "";
-}
-
-.rbhfnc12 .rbhfnc12-branch:first-child::before {
-  inset-inline-start: 50%;
-  inset-inline-end: calc(var(--rbhfnc12-branch-column-gap) / -2 - 1px);
-  border-inline-start: 1px solid var(--ts-rose);
-  border-inline-end: 0;
+  gap: 0.45rem;
 }
 
 .rbhfnc12 .rbhfnc12-tier-head {
   display: grid;
   justify-items: start;
   align-content: start;
-  gap: 0.28rem;
+  gap: 0.12rem;
 }
 
 .rbhfnc12 .rbhfnc12-badge {
@@ -4123,12 +4067,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   align-self: start;
   padding-top: 0.45rem;
   border-top: 1px solid var(--ts-line);
+  color: var(--ts-teal);
   font-size: 1rem;
-}
-
-.rbhfnc12 .rbhfnc12-default > .rbhfnc12-treatment {
-  padding-top: 0;
-  border-top: 0;
 }
 
 .rbhfnc12 .rbhfnc12-branch > .rbhfnc12-treatment {
@@ -4198,7 +4138,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 @media screen and (max-width:600px) {
   .rbhfnc12 .rbhfnc12-matrix {
     grid-template-columns: 0.64rem minmax(0, 1fr);
-    column-gap: 0.35rem;
+    gap: 0.4rem 0.35rem;
   }
 
   .rbhfnc12 .rbhfnc12-axis-label {
@@ -4208,13 +4148,13 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
   .rbhfnc12 .rbhfnc12-axis {
     grid-column: 1;
-    grid-row: 2 / 4;
+    grid-row: 2 / 5;
     align-self: stretch;
     justify-self: center;
     width: 0.28rem;
     height: auto;
     margin-inline-end: 0;
-    margin-block-end: -1.65rem;
+    margin-block-end: 0.4rem;
     background: linear-gradient(to bottom, var(--ts-sub), var(--ts-rose));
   }
 
@@ -4232,9 +4172,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   }
 
   .rbhfnc12 .rbhfnc12-tier {
-    grid-row: auto;
-    grid-template-rows: none;
-    gap: 0.35rem;
+    gap: 0.24rem;
+    padding: 0.4rem 0.55rem;
     border-top-width: 1px;
     border-inline-start: 0.22rem solid var(--rbhfnc12-accent);
   }
@@ -4246,41 +4185,46 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   .rbhfnc12 .rbhfnc12-high {
     grid-column: 2;
     grid-row: 4;
-    grid-template-rows: none;
-    gap: 0.45rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  .rbhfnc12 .rbhfnc12-default > .rbhfnc12-tier-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.12rem 0.35rem;
   }
 
   .rbhfnc12 .rbhfnc12-branches {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: none;
-    gap: 0.45rem;
-    margin-block-start: 0;
-    padding-inline-start: 1.05rem;
-    --rbhfnc12-branch-rail: 0.72rem;
+    gap: 0.35rem;
+    padding-inline-start: 0.8rem;
+    --rbhfnc12-branch-rail: 0.55rem;
   }
 
-  .rbhfnc12 .rbhfnc12-branches::before {
-    content: none;
+  .rbhfnc12 .rbhfnc12-branch {
+    position: relative;
   }
 
-  .rbhfnc12 .rbhfnc12-branch::before,
-  .rbhfnc12 .rbhfnc12-branch:first-child::before {
-    inset-block-start: calc(-0.45rem - 1px);
+  .rbhfnc12 .rbhfnc12-branch::before {
+    position: absolute;
+    inset-block-start: calc(-0.35rem - 2px);
     inset-block-end: auto;
     inset-inline-start: calc(-1 * var(--rbhfnc12-branch-rail) - 0.22rem);
     inset-inline-end: 100%;
-    height: calc(1.6rem + 0.45rem + 1px);
-    border: 0;
+    height: calc(1.25rem + 0.35rem + 1px);
     border-inline-start: 1px solid var(--ts-rose);
+    content: "";
   }
 
   .rbhfnc12 .rbhfnc12-branch:first-child::before {
-    height: calc(100% + 0.45rem + 2px);
+    height: calc(100% + 0.35rem + 2px);
   }
 
   .rbhfnc12 .rbhfnc12-branch::after {
     position: absolute;
-    inset-block-start: calc(1.6rem - 1px);
+    inset-block-start: calc(1.25rem - 1px);
     inset-inline-start: calc(-1 * var(--rbhfnc12-branch-rail) - 0.22rem);
     inset-inline-end: 100%;
     border-block-start: 1px solid var(--ts-rose);
@@ -11187,11 +11131,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
           <p class="rbhfnc12-detail">24時間</p>
         </div>
         <section class="rbhfnc12-high" aria-labelledby="rbhfnc12-high-title">
-          <div class="rbhfnc12-high-head">
-            <p class="rbhfnc12-badge" id="rbhfnc12-high-title">高リスク</p>
-            <p class="rbhfnc12-detail">65歳超・慢性心肺疾患</p>
-          </div>
           <div class="rbhfnc12-tier rbhfnc12-default">
+            <div class="rbhfnc12-tier-head">
+              <p class="rbhfnc12-badge" id="rbhfnc12-high-title">高リスク</p>
+              <p class="rbhfnc12-detail">65歳超・慢性心肺疾患</p>
+            </div>
             <p class="rbhfnc12-treatment"><strong>予防的 NIV＋休止中 HFNC</strong></p>
             <p class="rbhfnc12-detail"><span>NIV 1日12時間以上</span><span>＋休止中 HFNC 50 L/分を48時間以上</span></p>
           </div>
@@ -15630,7 +15574,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="figread"><strong>図の読み方</strong> — 左は HFNC だけで始めた患者の割合の変化で、10年で大きく増えました。右の転帰の2組は、どちらも差がありません。後ろ向きの研究なので、どちらが良いかはこの図から言えません。</p>
 
 <p>後ろ向きの研究で、どちらが良いかは分かりません。死亡が高い集団なので、始める前に治療の上限を話し合います（<a href="#rs-s9-3">§9-6</a>）。</p>
-<p>膠原病に伴う間質性肺疾患の急性増悪について、2026年の総説は線維化型、炎症型、肺高血圧優位型、肺胞出血優位型の4つに分けて呼吸補助を選ぶ枠組みを提案しました。HFNCを第一選択にして、1〜2時間で呼吸数や呼吸努力、ガス交換を見直します。間質性肺疾患の急性増悪では、12時間後のROX指数が5.82を超えると30日死亡が低いという関連がありました（AUC 0.76、<a href="#rs-s6-2">§6-2</a>）。線維化型でNIVに進むときは、酸素化を上げるためでなく呼吸努力を下げるために低い圧から使います。48〜72時間で治療を続けるかを見直す期限つきのICU治療を勧めていますが、どの数値も前向きには検証されていません<span class="src vault">Tonelli CritCare2026</span>。</p>
 
 <h3 id="rs-bronch">9-5. 気管支鏡</h3>
 <p class="rd-lead">気管支鏡のあいだのHFNCは通常の酸素より脱飽和を減らしますが、重い低酸素ではNIVのほうが酸素化を保てます。</p>

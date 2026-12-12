@@ -3833,6 +3833,56 @@ details.inf-abd > summary{cursor:pointer;font-weight:700;color:var(--accent)}
 .sf-dose-k b{font-size:1.15rem;color:var(--ts-rose);font-variant-numeric:tabular-nums}
 .sf-dose-k small{font-size:.74rem;font-weight:700;color:var(--ts-sub);margin-left:.2em}
 @media screen and (max-width:640px){.sf-dose-g{grid-template-columns:1fr}}
+
+/* EVD の高さ（図20a）と閉じて読む（図20b）（2026-12-06 作り直し） */
+.sf-ev{max-width:600px;margin:0 auto}
+.sf-ev svg{display:block;width:100%;height:auto;font-family:inherit;overflow:visible}
+.sf-ev text{font-size:21px;font-weight:700;fill:var(--ts-ink)}
+.sf-ev .sm{font-size:18px;font-weight:600;fill:var(--ts-sub)}
+.sf-ev .b{font-weight:800}
+.sf-ev .k-teal{fill:var(--ts-teal)}.sf-ev .k-rose{fill:var(--ts-rose)}.sf-ev .k-orange{fill:var(--ts-orange)}
+.sf-ev .halo{paint-order:stroke;stroke:var(--ts-paper);stroke-width:6px;stroke-linejoin:round}
+.sf-ev .head{fill:var(--ts-paper);stroke:var(--ts-sub);stroke-width:2.5}
+.sf-ev .vent{fill:var(--ts-violet-s);stroke:var(--ts-violet);stroke-width:2}
+.sf-ev .cath{fill:none;stroke:var(--ts-teal);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.sf-ev .cath.off{stroke:var(--ts-line)}
+.sf-ev .liq{fill:none;stroke:var(--ts-teal);stroke-opacity:.28;stroke-width:14;stroke-linecap:round}
+.sf-ev .press{fill:none;stroke:var(--ts-rose);stroke-width:10;stroke-linecap:round;stroke-linejoin:round;opacity:.38}
+.sf-ev .part{fill:var(--ts-paper);stroke:var(--ts-sub);stroke-width:2}
+.sf-ev .chm{fill:var(--ts-teal-s);stroke:var(--ts-teal);stroke-width:2.5}
+.sf-ev .zero{stroke:var(--ts-sub);stroke-width:1.6;stroke-dasharray:6 6;fill:none}
+.sf-ev .lvl{stroke:var(--ts-teal);stroke-width:2.5;stroke-dasharray:10 6;fill:none}
+.sf-ev .arw{stroke:var(--ts-teal);stroke-width:3;fill:none}
+.sf-ev .ax{stroke:var(--ts-sub);stroke-width:1.6;fill:none}
+.sf-ev .ldr{stroke:var(--ts-sub);stroke-width:1.4;fill:none}
+.sf-ev .clamp{stroke:var(--ts-rose);stroke-width:4.5;stroke-linecap:round}
+.sf-ev .mon{fill:var(--ts-paper);stroke:var(--ts-ink);stroke-width:2.5}
+.sf-ev .wave{fill:none;stroke:var(--ts-rose);stroke-width:2.5;stroke-linejoin:round}
+.sf-ev-ctl{display:grid;gap:.25rem;max-width:600px;margin:.4rem auto 0;padding:.55rem .9rem .65rem;border:1.5px solid var(--ts-teal);border-radius:12px;background:var(--ts-teal-s)}
+.sf-ev-ctl span{font-size:max(12px,.86rem);font-weight:700;color:var(--ts-ink)}
+.sf-ev-ctl input[type=range]{width:100%;accent-color:var(--ts-teal)}
+@media print{.sf-ev-ctl{display:none}}
+/* 髄液の流れ（図18）と EVD と脳実質センサー（図25）：名前を絵の横に直接置く（2026-12-06 作り直し） */
+.sf-lab{position:relative;margin:0 auto}
+.sf-lab>svg{display:block;width:100%;height:auto;font-family:inherit;overflow:hidden}
+.sf-lab text{font-weight:800;fill:#1f2a30;paint-order:stroke;stroke:#fff;stroke-linejoin:round}
+.sf-lab text.k-teal{fill:#0f6f73}.sf-lab text.k-orange{fill:#b85a12}.sf-lab text.k-rose{fill:#b0345a}
+.sf-lab .ldr{stroke:#5d646b;fill:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sf-lab{background:#fff;border-radius:10px;padding:.3rem}}
+:root[data-theme="dark"] .sf-lab{background:#fff;border-radius:10px;padding:.3rem}
+.sf-lab-note{list-style:none;margin:.55rem auto 0;padding:0;display:grid;gap:.3rem;font-size:.9rem;line-height:1.55;color:var(--ts-ink)}
+.sf-lab-note b{font-weight:800;color:var(--ts-teal)}
+.sf-il2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}
+.sf-il2 .p{margin:0;min-width:0}
+.sf-il2 .h{margin:0 0 .4rem;padding:.3rem .6rem;border-radius:8px;background:var(--ts-teal-s);color:var(--ts-ink);font-weight:800;font-size:.95rem;text-align:center;line-height:1.4}
+.sf-ox{margin:.5rem 0 0;display:grid;gap:.3rem}
+.sf-ox p{margin:0;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.35rem .7rem;border:1.5px solid var(--ts-line);border-radius:8px;font-size:.9rem;font-weight:700;color:var(--ts-ink);line-height:1.4}
+.sf-ox p b{font-size:1.25rem;font-weight:800;line-height:1;white-space:nowrap}
+.sf-ox p.y{border-color:var(--ts-teal);background:var(--ts-teal-s)}.sf-ox p.y b{color:var(--ts-teal)}
+.sf-ox p.n b{color:var(--ts-rose)}
+.sf-ox p small{font-size:.78rem;font-weight:700;color:var(--ts-sub);margin-left:.3rem}
+@media screen and (max-width:640px){.sf-il2{grid-template-columns:1fr;gap:1.5rem}}
+@media print{.sf-il2,.sf-lab{break-inside:avoid}}
 </style>
 <style id="vf-css">
 /* */
@@ -4501,7 +4551,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">感染症の教科書 ④ CD腸炎（C. difficile 感染）</h1>
 <p class="sub">芽胞から毒素まで、危険因子と PPI、2段階検査、重症度、初発と再発の治療、劇症と外科、FMT、感染対策</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-10</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-13</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -7002,6 +7052,17 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   background: var(--ts-sub);
 }
 
+.inf4a10 .inf4a10-legend-gap::before {
+  content: none;
+}
+
+.inf4a10 .inf4a10-legend-gap svg {
+  flex: 0 0 12px;
+  width: 12px;
+  height: 14px;
+  margin: 0;
+}
+
 .inf4a10 .inf4a10-axis-title {
   margin: 0;
   color: var(--ts-sub);
@@ -7012,10 +7073,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 .inf4a10 .inf4a10-horizontal-title {
   margin-inline: 9.5% 2%;
   text-align: center;
-}
-
-.inf4a10 .inf4a10-plot {
-  position: relative;
 }
 
 .inf4a10 .inf4a10-chart {
@@ -7040,13 +7097,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   fill: var(--ts-sub);
 }
 
-.inf4a10 .inf4a10-marker {
+.inf4a10 .inf4a10-gaps,
+.inf4a10 .inf4a10-legend-gap svg {
+  fill: none;
   stroke: var(--ts-teal);
   stroke-width: 1.5px;
-  stroke-dasharray: 2 4;
 }
 
-.inf4a10 .inf4a10-chart .inf4a10-bar {
+.inf4a10 .inf4a10-chart .inf4a10-bar,
+.inf4a10 .inf4a10-chart .inf4a10-gap {
   width: 1px;
   height: 216px;
   overflow: visible;
@@ -7071,20 +7130,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .inf4a10 .inf4a10-end {
-  position: absolute;
-  top: 16px;
-  left: 19%;
-  transform: translateX(-50%);
-  box-sizing: border-box;
-  width: min(20%, 12rem);
-  margin: 0;
-  padding: .3rem .2rem;
+  margin: .5rem 0 0;
+  padding: .4rem .65rem;
   border: 1px solid var(--ts-teal);
   border-radius: .3rem;
   background: var(--ts-teal-s);
   font-size: .82rem;
   line-height: 1.3;
-  text-align: center;
   overflow-wrap: anywhere;
 }
 
@@ -7109,27 +7161,23 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   background: var(--ts-orange-s);
 }
 
+.inf4a10 .inf4a10-aligned-label {
+  display: block;
+  margin-top: .25rem;
+}
+
 .inf4a10 .inf4a10-secondary {
   background: color-mix(in srgb, var(--ts-sub) 8%, var(--ts-paper));
 }
 
 @media screen and (max-width:600px) {
   .inf4a10 .inf4a10-bar rect {
-    x: -17px;
-    width: 34px;
+    x: -15px;
+    width: 30px;
   }
 
   .inf4a10 .inf4a10-horizontal-title {
     margin-inline: 0;
-  }
-
-  .inf4a10 .inf4a10-end {
-    position: static;
-    transform: none;
-    width: auto;
-    margin-top: .5rem;
-    padding: .4rem .65rem;
-    text-align: start;
   }
 
   .inf4a10 .inf4a10-notes {
@@ -7142,6 +7190,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   <ul class="inf4a10-legend">
     <li class="inf4a10-legend-pulse">漸減パルス法（計31日）</li>
     <li class="inf4a10-legend-ten">バンコマイシン10日</li>
+    <li class="inf4a10-legend-gap">
+      <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true">
+        <path d="M2 2H10 M6 2V12 M2 12H10"/>
+      </svg>
+      差
+    </li>
   </ul>
 
   <p class="inf4a10-axis-title">再発（%）</p>
@@ -7164,52 +7218,64 @@ figure.fig.cx-fig svg{filter:none !important}</style>
         <text x="7.5%" y="176">10</text>
         <text x="7.5%" y="216">0</text>
       </g>
-      <line class="inf4a10-marker" x1="19%" x2="19%" y1="16" y2="216"/>
       <g class="inf4a10-axes">
         <line x1="9.5%" x2="9.5%" y1="16" y2="216"/>
         <line x1="9.5%" x2="98%" y1="216" y2="216"/>
       </g>
 
+      <g class="inf4a10-gaps" aria-hidden="true">
+        <svg class="inf4a10-gap" x="24.25%" width="1" height="216">
+          <path d="M-4 76H4 M0 76V158 M-4 158H4"/>
+        </svg>
+        <svg class="inf4a10-gap" x="54%" width="1" height="216">
+          <path d="M-4 41.6H4 M0 41.6V106 M-4 106H4"/>
+        </svg>
+        <svg class="inf4a10-gap" x="83.75%" width="1" height="216">
+          <path d="M-4 41.6H4 M0 41.6V80.8 M-4 80.8H4"/>
+        </svg>
+      </g>
+
       <g class="inf4a10-values" text-anchor="middle">
-        <svg class="inf4a10-bar" x="34%" width="1" height="216">
+        <svg class="inf4a10-bar" x="17.5%" width="1" height="216">
           <rect class="inf4a10-bar-pulse" y="158" height="58"/>
           <text y="151">14.5%</text>
         </svg>
-        <svg class="inf4a10-bar" x="46%" width="1" height="216">
+        <svg class="inf4a10-bar" x="31%" width="1" height="216">
           <rect class="inf4a10-bar-ten" y="76" height="140"/>
           <text y="69">35.0%</text>
         </svg>
-        <svg class="inf4a10-bar" x="57%" width="1" height="216">
+        <svg class="inf4a10-bar" x="47.25%" width="1" height="216">
           <rect class="inf4a10-bar-pulse" y="106" height="110"/>
           <text y="99">27.5%</text>
         </svg>
-        <svg class="inf4a10-bar" x="69%" width="1" height="216">
+        <svg class="inf4a10-bar" x="60.75%" width="1" height="216">
           <rect class="inf4a10-bar-ten" y="41.6" height="174.4"/>
           <text y="34.6">43.6%</text>
         </svg>
-        <svg class="inf4a10-bar" x="80%" width="1" height="216">
+        <svg class="inf4a10-bar" x="77%" width="1" height="216">
           <rect class="inf4a10-bar-pulse" y="80.8" height="135.2"/>
           <text y="73.8">33.8%</text>
         </svg>
-        <svg class="inf4a10-bar" x="92%" width="1" height="216">
+        <svg class="inf4a10-bar" x="90.5%" width="1" height="216">
           <rect class="inf4a10-bar-ten" y="41.6" height="174.4"/>
           <text y="34.6">43.6%</text>
         </svg>
       </g>
       <g class="inf4a10-periods" text-anchor="middle">
-        <text x="40%" y="237">38日まで</text>
-        <text x="63%" y="237">59日まで</text>
-        <text x="86%" y="237">90日まで</text>
+        <text x="24.25%" y="237">38日まで</text>
+        <text x="54%" y="237">59日まで</text>
+        <text x="83.75%" y="237">90日まで</text>
       </g>
     </svg>
-    <p class="inf4a10-axis-title inf4a10-horizontal-title" id="inf4a10-horizontal-title">再発を数えた期間（治療開始からの日数）</p>
-    <p class="inf4a10-end"><strong>31日目：</strong>漸減パルス法の服薬が終わる（バンコマイシンは10日目で終わる）</p>
+    <p class="inf4a10-axis-title inf4a10-horizontal-title" id="inf4a10-horizontal-title">再発を数えた期間（治療開始から各時点まで）</p>
+    <p class="inf4a10-end"><strong>31日目：</strong>漸減パルス法の服薬が終わる</p>
   </div>
 
   <div class="inf4a10-notes">
     <p class="inf4a10-aligned">
-      別の見方：漸減パルス法は31日目まで飲むので、59日目では治療後の観察が28日しかない<br>
-      治療の終了から28日でそろえた、下痢が治まったままの割合：<strong>58.9% 対 50.0%</strong>（差 8.9ポイント、95% CI −6.9〜24.8）
+      漸減パルス法は、59日目では治療後の観察が28日しかない<br>
+      <span class="inf4a10-aligned-label">治療の終了から28日でそろえた、下痢が治まったままの割合</span>
+      <strong>58.9% 対 50.0%</strong>（差 8.9ポイント、95% CI −6.9〜24.8）
     </p>
     <p class="inf4a10-secondary">再発の比較は副次評価で、多重性を調整していない</p>
   </div>

@@ -3754,7 +3754,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">ICUの輸血戦略</h1>
 <p class="sub">最初に出血の有無を問い、非出血はHb 7〜8で1単位ずつ、例外は3つの集団だけ、血小板とFFPは場面で使い、貧血は作らない — 最初の問い・赤血球輸血・輸血の害・血小板とFFPとDIC・大量出血とTIC・PBM・特殊な場面・落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-10</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-13</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -6733,11 +6733,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .rbtz5 .rbtz5-scale {
-  --rbtz5-label-width: 3rem;
-  --rbtz5-connector-width: 1.25rem;
-  --rbtz5-tick-height: 1.5rem;
-  --rbtz5-level-gap: 1.05rem;
-  --rbtz5-bracket-width: .4rem;
+  --rbtz5-label-width: 3.3rem;
+  --rbtz5-connector-width: .7rem;
+  --rbtz5-level-gap: .85rem;
 }
 
 .rbtz5 .rbtz5-unit,
@@ -6752,7 +6750,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   margin-block-end: .55rem;
   color: var(--ts-sub);
   font-size: .82rem;
-  text-align: end;
+  text-align: center;
 }
 
 .rbtz5 .rbtz5-level {
@@ -6768,51 +6766,44 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 .rbtz5 .rbtz5-tick {
   position: relative;
   align-self: start;
-  padding-block-start: calc(var(--rbtz5-tick-height) - .75rem);
+  box-sizing: border-box;
+  padding: .2rem .35rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .38rem;
+  background: color-mix(in srgb, var(--ts-line) 28%, var(--ts-paper));
   color: var(--ts-ink);
   font-size: 1rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  line-height: 1.5rem;
-  text-align: end;
+  line-height: 1.35;
+  text-align: center;
   white-space: nowrap;
 }
 
 .rbtz5 .rbtz5-tick::after {
   position: absolute;
-  inset-block-start: var(--rbtz5-tick-height);
-  inset-inline-start: calc(100% + .2rem);
-  inline-size: calc(var(--rbtz5-connector-width) - .2rem);
-  border-block-start: 1px solid var(--ts-sub);
+  inset-block-start: 50%;
+  inset-inline-start: 100%;
+  inline-size: calc(var(--rbtz5-connector-width) + 1px);
+  border-block-start: 1px solid var(--ts-line);
   content: "";
 }
 
 .rbtz5 .rbtz5-cards {
-  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .45rem;
   min-inline-size: 0;
-  padding-inline-start: calc(var(--rbtz5-bracket-width) + .2rem);
-}
-
-.rbtz5 .rbtz5-cards::before {
-  position: absolute;
-  inset-block: .15rem;
-  inset-inline-start: 0;
-  inline-size: var(--rbtz5-bracket-width);
-  border-block: 1px solid var(--ts-sub);
-  border-inline-start: 1px solid var(--ts-sub);
-  content: "";
 }
 
 .rbtz5 .rbtz5-card {
   box-sizing: border-box;
   display: grid;
   align-content: center;
+  gap: .15rem;
   min-inline-size: 0;
-  min-block-size: calc(2 * var(--rbtz5-tick-height));
-  padding: .55rem .72rem;
+  min-block-size: 2.65rem;
+  padding: .48rem .7rem;
   border: 1px solid color-mix(in srgb, var(--ts-teal) 32%, var(--ts-line));
   border-radius: .48rem;
   background: var(--ts-teal-s);
@@ -6822,19 +6813,25 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .rbtz5 .rbtz5-context {
-  display: block;
-  color: var(--ts-sub);
+  display: inline-block;
+  margin-inline-end: .4rem;
+  padding-inline: .3rem;
+  border-radius: .22rem;
+  background: var(--ts-paper);
+  color: var(--ts-ink);
   font-size: .82rem;
-  font-weight: 600;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
-.rbtz5 .rbtz5-comparison {
-  display: block;
-  margin-block-start: .35rem;
-  padding-block-start: .35rem;
-  border-block-start: 1px solid var(--ts-line);
-  font-size: .85rem;
-  font-weight: 400;
+.rbtz5 .rbtz5-guideline {
+  color: var(--ts-sub);
+  font-size: .82rem;
+}
+
+.rbtz5 .rbtz5-card-treatment {
+  border-color: color-mix(in srgb, var(--ts-violet) 32%, var(--ts-line));
+  background: var(--ts-violet-s);
 }
 
 .rbtz5 .rbtz5-card-wide {
@@ -6871,13 +6868,39 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 @media screen and (max-width:600px) {
   .rbtz5 .rbtz5-scale {
-    --rbtz5-label-width: 2.45rem;
-    --rbtz5-connector-width: .95rem;
     --rbtz5-level-gap: .82rem;
   }
 
+  .rbtz5 .rbtz5-level {
+    grid-template-columns: var(--rbtz5-label-width) minmax(0, 1fr);
+    column-gap: 0;
+    row-gap: .35rem;
+  }
+
+  .rbtz5 .rbtz5-tick::after {
+    content: none;
+  }
+
+  .rbtz5 .rbtz5-level::before {
+    grid-area: 1 / 2;
+    align-self: center;
+    border-block-start: 1px solid var(--ts-line);
+    content: "";
+  }
+
+  .rbtz5 .rbtz5-tick {
+    grid-area: 1 / 1;
+  }
+
   .rbtz5 .rbtz5-cards {
+    grid-column: 1 / -1;
     grid-template-columns: minmax(0, 1fr);
+    gap: .32rem;
+  }
+
+  .rbtz5 .rbtz5-card {
+    min-block-size: 0;
+    padding: .38rem .58rem;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
@@ -6889,8 +6912,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <p class="rbtz5-tick" id="rbtz5-10">10万</p>
       <div class="rbtz5-cards">
         <p class="rbtz5-card rbtz5-card-wide rbtz5-card-alert">
-          <span class="rbtz5-context">治療</span>
-          <strong>外傷性頭蓋内出血</strong>
+          <span><span class="rbtz5-context">治療</span>外傷性頭蓋内出血</span>
           <span>10万以上を保つ</span>
         </p>
         <p class="rbtz5-card rbtz5-card-wide rbtz5-note">
@@ -6903,8 +6925,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <div class="rbtz5-level" role="group" aria-labelledby="rbtz5-5" aria-describedby="rbtz5-unit">
       <p class="rbtz5-tick" id="rbtz5-5">5万</p>
       <div class="rbtz5-cards">
-        <p class="rbtz5-card"><span class="rbtz5-context">予防</span>手術の前</p>
-        <p class="rbtz5-card"><span class="rbtz5-context">治療</span>活動性出血</p>
+        <p class="rbtz5-card"><span><span class="rbtz5-context">予防</span>手術の前</span></p>
+        <p class="rbtz5-card rbtz5-card-treatment">
+          <span><span class="rbtz5-context">治療</span>活動性出血</span>
+          <span>5万以上</span>
+        </p>
         <p class="rbtz5-card">治療の量の抗凝固中（血液腫瘍）</p>
       </div>
     </div>
@@ -6912,19 +6937,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <div class="rbtz5-level" role="group" aria-labelledby="rbtz5-2" aria-describedby="rbtz5-unit">
       <p class="rbtz5-tick" id="rbtz5-2">2万</p>
       <div class="rbtz5-cards">
-        <p class="rbtz5-card"><span class="rbtz5-context">予防</span>CVC の前（2万未満なら輸血）</p>
         <p class="rbtz5-card">
-          <span class="rbtz5-context">予防</span>
-          <strong>腰椎穿刺</strong>
-          <span class="rbtz5-comparison">
-            <span class="rbtz5-context">従来</span>50 G/L超（5万/µL超）
-          </span>
-          <span class="rbtz5-comparison">
-            <span class="rbtz5-context">国内の2025年ガイドライン</span>
-            2万未満なら輸血、2〜5万は出血リスクで個別に判断
-          </span>
+          <span><span class="rbtz5-context">予防</span>CVC の前</span>
+          <span>2万未満なら輸血</span>
         </p>
-        <p class="rbtz5-card"><span class="rbtz5-context">予防</span>血液腫瘍で出血の危険因子がある</p>
+        <p class="rbtz5-card">
+          <span><span class="rbtz5-context">予防</span>腰椎穿刺</span>
+          <span class="rbtz5-guideline">国内の2025年ガイドライン</span>
+          <span>2万未満なら輸血、2〜5万は出血リスクで個別に判断</span>
+        </p>
+        <p class="rbtz5-card"><span><span class="rbtz5-context">予防</span>血液腫瘍で出血の危険因子がある</span></p>
       </div>
     </div>
 
@@ -6932,7 +6954,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <p class="rbtz5-tick" id="rbtz5-1">1万</p>
       <div class="rbtz5-cards">
         <p class="rbtz5-card">非出血の ICU 患者の予防</p>
-        <p class="rbtz5-card"><span class="rbtz5-context">予防</span>AML の強い治療の間</p>
+        <p class="rbtz5-card">
+          <span>AML の強い治療の間</span>
+          <span>1万未満で予防</span>
+        </p>
       </div>
     </div>
   </div>
@@ -9528,7 +9553,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   color: var(--ts-ink);
   font-size: .94rem;
   line-height: 1.5;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 
 .rbtz12,
@@ -9606,6 +9631,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   height: var(--rbtz12-plot-height);
 }
 
+.rbtz12 .rbtz12-plot::before {
+  position: absolute;
+  inset-block: 0;
+  left: calc(100% * 2 / 3);
+  border-inline-start: 1px dashed var(--ts-sub);
+  content: "";
+}
+
 .rbtz12 .rbtz12-gridlines,
 .rbtz12 .rbtz12-baseline {
   fill: none;
@@ -9656,6 +9689,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   font-size: .82rem;
 }
 
+.rbtz12 .rbtz12-icu-label {
+  grid-column: span 2;
+  margin: .35rem .3rem 0;
+  padding-top: .2rem;
+  border-top: 1px solid var(--ts-line);
+  color: var(--ts-sub);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
 .rbtz12 .rbtz12-value {
   position: absolute;
   inset-inline: 0;
@@ -9685,8 +9728,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   text-align: center;
 }
 
-.rbtz12 .rbtz12-chart::after,
-.rbtz12 .rbtz12-type::before,
 .rbtz12 .rbtz12-type::after,
 .rbtz12 .rbtz12-assessment::before,
 .rbtz12 .rbtz12-handoff::before {
@@ -9698,18 +9739,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   content: "";
 }
 
-.rbtz12 .rbtz12-chart::after,
 .rbtz12 .rbtz12-type::after {
   top: 100%;
 }
 
-.rbtz12 .rbtz12-type::before,
 .rbtz12 .rbtz12-assessment::before,
 .rbtz12 .rbtz12-handoff::before {
   bottom: 100%;
 }
 
-.rbtz12 .rbtz12-types::before,
 .rbtz12 .rbtz12-types::after {
   position: absolute;
   left: calc((100% - var(--rbtz12-gap)) / 4);
@@ -9717,10 +9755,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   height: 1px;
   background: var(--rbtz12-connector);
   content: "";
-}
-
-.rbtz12 .rbtz12-types::before {
-  top: calc(-1 * var(--rbtz12-gap) / 2);
 }
 
 .rbtz12 .rbtz12-types::after {
@@ -9743,6 +9777,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   padding: .18rem .45rem;
   border-inline-start: .18rem solid var(--ts-red);
   background: var(--ts-red-s);
+}
+
+.rbtz12 .rbtz12-phrase {
+  white-space: nowrap;
 }
 
 .rbtz12 .rbtz12-handoff {
@@ -9774,27 +9812,22 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     padding: .45rem .5rem;
   }
 
-  .rbtz12 .rbtz12-type::before,
   .rbtz12 .rbtz12-type::after {
     content: none;
   }
 
-  .rbtz12 .rbtz12-types::before,
   .rbtz12 .rbtz12-types::after {
+    top: 100%;
+    bottom: auto;
     left: 50%;
     right: auto;
     width: 1px;
     height: calc(var(--rbtz12-gap) / 2 + 1px);
   }
 
-  .rbtz12 .rbtz12-types::before {
-    top: auto;
-    bottom: 100%;
-  }
-
-  .rbtz12 .rbtz12-types::after {
-    top: 100%;
-    bottom: auto;
+  .rbtz12 .rbtz12-caution {
+    width: 100%;
+    padding-block: .35rem;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
@@ -9828,9 +9861,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
             <span class="rbtz12-value">約95%</span>
           </div>
           <div class="rbtz12-period rbtz12-period-followup">
-            <span class="rbtz12-period-label">退院12か月後</span>
+            <span class="rbtz12-period-label">退院<wbr><span class="rbtz12-phrase">12か月後</span></span>
             <span class="rbtz12-value">45%</span>
           </div>
+          <span class="rbtz12-icu-label">ICU</span>
         </div>
       </div>
     </div>
@@ -9841,14 +9875,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <span>ヘプシジン高値、EPO 低値</span>
     </p>
     <p class="rbtz12-type">
-      <strong>鉄欠乏（少数で見逃されやすい）</strong>
+      <strong>鉄欠乏（少数・見逃されやすい）</strong>
     </p>
   </div>
-  <p class="rbtz12-assessment">
-    <span class="rbtz12-tests"><strong>型を見分ける：</strong>TSAT、網状赤血球ヘモグロビン含量、sTfR。</span>
-    <span class="rbtz12-caution">フェリチンは炎症で上がるので否定に使わない</span>
-  </p>
-  <p class="rbtz12-handoff">退室時に貧血と鉄の状態を評価して申し送る</p>
+  <div class="rbtz12-assessment">
+    <p class="rbtz12-tests">
+      <strong class="rbtz12-phrase">型を見分ける：</strong><span class="rbtz12-phrase">TSAT、</span><wbr><span class="rbtz12-phrase">網状赤血球ヘモグロビン含量、</span><wbr><span class="rbtz12-phrase">sTfR</span><wbr><span class="rbtz12-phrase">（測れるならヘプシジン）</span>
+    </p>
+    <p class="rbtz12-caution"><span class="rbtz12-phrase">フェリチンは炎症で上がるので、</span><wbr><span class="rbtz12-phrase">鉄欠乏の否定には使わない</span></p>
+  </div>
+  <p class="rbtz12-handoff"><span class="rbtz12-phrase">退室時に貧血と鉄の状態を</span><wbr><span class="rbtz12-phrase">評価して申し送る</span></p>
 </div>
 <figcaption>図26. ICU の貧血は長く続き、型を見分けて退室時に申し送る</figcaption>
 </figure>

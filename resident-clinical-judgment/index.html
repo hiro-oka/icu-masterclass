@@ -4644,17 +4644,27 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .jgE3 .jgE3-card-title {
+  grid-row: 1;
   align-self: end;
   font-size: 1rem;
   font-weight: 700;
 }
 
+.jgE3 .jgE3-register-scope {
+  display: block;
+  color: var(--ts-sub);
+  font-size: .86rem;
+  font-weight: 400;
+}
+
 .jgE3 .jgE3-card-description {
+  grid-row: 2;
   color: var(--ts-sub);
   font-size: .86rem;
 }
 
 .jgE3 .jgE3-value {
+  grid-row: 3;
   color: var(--jgE3-accent);
   font-size: clamp(2.65rem, 6vw, 4rem);
   font-weight: 800;
@@ -4668,8 +4678,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   grid-template-columns: .65rem auto .65rem;
   align-items: center;
   align-self: center;
-  font-size: .95rem;
-  font-weight: 700;
+  color: var(--ts-sub);
+  font-size: .86rem;
   white-space: nowrap;
 }
 
@@ -4687,12 +4697,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .jgE3 .jgE3-details {
-  grid-area: 4 / 3;
+  grid-row: 4;
   display: grid;
   justify-items: center;
   gap: .18rem;
-  margin-inline: calc(var(--jgE3-card-padding-inline) + 1px);
-  margin-block-end: calc(.9rem + 1px);
   padding-block-start: .45rem;
   border-block-start: 1px solid var(--ts-line);
   font-size: .86rem;
@@ -4729,44 +4737,44 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 @media screen and (max-width: 600px) {
   .jgE3 .jgE3-comparison {
-    --jgE3-card-padding-inline: .5rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto auto auto auto auto;
-    column-gap: .5rem;
+    --jgE3-card-padding-inline: .75rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+  }
+
+  .jgE3 .jgE3-card {
+    grid-column: 1;
+    grid-template-rows: none;
+    row-gap: .35rem;
+  }
+
+  .jgE3 .jgE3-card-live {
+    grid-row: 1;
   }
 
   .jgE3 .jgE3-card-autopsy {
-    grid-column: 2;
-  }
-
-  .jgE3 .jgE3-card-title {
-    grid-row: 2;
-    font-size: .9rem;
-  }
-
-  .jgE3 .jgE3-card-description {
     grid-row: 3;
   }
 
-  .jgE3 .jgE3-value {
-    grid-row: 4;
+  .jgE3 .jgE3-card-title,
+  .jgE3 .jgE3-card-description,
+  .jgE3 .jgE3-value,
+  .jgE3 .jgE3-details {
+    grid-row: auto;
   }
 
   .jgE3 .jgE3-ratio {
-    grid-area: 1 / 1 / 2 / -1;
-    z-index: 1;
+    grid-area: 2 / 1;
+    grid-template-columns: auto;
     justify-self: center;
-    margin-block-start: calc(.9rem + .24rem);
-    font-size: .86rem;
   }
 
-  .jgE3 .jgE3-details {
-    grid-area: 5 / 1 / 6 / -1;
-    margin: 0;
-    padding: .45rem .5rem;
-    border: 1px solid var(--ts-line);
-    border-radius: .5rem;
-    background: var(--ts-violet-s);
+  .jgE3 .jgE3-ratio::before,
+  .jgE3 .jgE3-ratio::after {
+    justify-self: center;
+    block-size: .35rem;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--ts-line);
   }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
@@ -4775,21 +4783,20 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   <div class="jgE3-comparison">
     <div class="jgE3-card jgE3-card-live">
       <p class="jgE3-card-title">生前のELSOの登録</p>
-      <p class="jgE3-card-description">生前の登録で拾えた頻度</p>
       <p class="jgE3-value">4.5%</p>
     </div>
-    <div class="jgE3-ratio"><span>物差しが違うと約5倍</span></div>
+    <div class="jgE3-ratio"><span>約5倍</span></div>
     <div class="jgE3-card jgE3-card-autopsy">
-      <p class="jgE3-card-title">ドイツの剖検登録<wbr>（29施設、COVID-19剖検1,129例）</p>
-      <p class="jgE3-card-description">死亡例を剖検で見た頻度</p>
+      <p class="jgE3-card-title">ドイツの剖検登録<span class="jgE3-register-scope">（29施設、COVID-19剖検1,129例）</span></p>
+      <p class="jgE3-card-description">死亡例だけの剖検</p>
       <p class="jgE3-value">21%</p>
-    </div>
-    <div class="jgE3-details">
-      <p>非ECMO例は3%</p>
-      <p>ECMO例の78%で直接死因か原死因</p>
+      <div class="jgE3-details">
+        <p>非ECMO例は3%</p>
+        <p><strong>ECMO例の78%</strong>で直接死因か原死因</p>
+      </div>
     </div>
   </div>
-  <p class="jgE3-note">2つの値は対象と調べ方が違う。剖検は死亡例だけで、生存例を含むECMO患者全体の発生率ではない</p>
+  <p class="jgE3-note">死亡例だけの剖検で、生存例を含むECMO患者全体の発生率ではない</p>
   <div class="jgE3-conclusion">
     <p class="jgE3-conclusion-title">剖検率が下がる＝見る手段が減る</p>
     <p class="jgE3-conclusion-text">剖検、カルテレビュー、レジストリはそれぞれ別の物差しとして育てる</p>
@@ -5753,6 +5760,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   background-color: var(--ts-teal-s);
 }
 
+.jgS2 .jgS2-spread-label {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, auto);
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--ts-sub);
+  font-size: 0.82rem;
+  font-weight: 400;
+}
+
 .jgS2 .jgS2-spread {
   position: relative;
   inline-size: 3rem;
@@ -5827,40 +5844,25 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
-  margin: 0.5rem 0 1.5rem;
-  padding: 0;
+  margin: 0.5rem 0 1rem;
+  padding: 0.375rem;
+  border: 1px solid var(--ts-teal);
+  border-radius: 0.6rem;
   list-style: none;
 }
 
-.jgS2 .jgS2-conditions-list::before,
-.jgS2 .jgS2-conditions-list::after,
-.jgS2 .jgS2-condition::after {
+.jgS2 .jgS2-conditions-list::after {
   position: absolute;
+  inset: 100% auto auto 50%;
+  block-size: 0.65rem;
+  border-inline-start: 1px solid var(--ts-teal);
   content: "";
 }
 
-.jgS2 .jgS2-conditions-list::before {
-  inset: calc(100% + 0.5rem) calc(100% / 6 - 0.5rem / 3) auto;
-  border-block-start: 1px solid var(--ts-teal);
-}
-
-.jgS2 .jgS2-conditions-list::after {
-  inset: calc(100% + 0.5rem) auto auto 50%;
-  block-size: 0.65rem;
-  border-inline-start: 1px solid var(--ts-teal);
-}
-
 .jgS2 .jgS2-condition {
-  position: relative;
   margin: 0;
   min-block-size: 2.5rem;
   font-size: 0.9rem;
-}
-
-.jgS2 .jgS2-condition::after {
-  inset: 100% auto auto 50%;
-  block-size: calc(0.5rem + 1px);
-  border-inline-start: 1px solid var(--ts-teal);
 }
 
 @media screen and (max-width: 600px) {
@@ -5880,44 +5882,35 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     grid-auto-rows: 1fr;
     gap: 0.375rem;
   }
-
-  .jgS2 .jgS2-conditions-list::before {
-    inset: 1.25rem 50% -0.5rem -0.5rem;
-    border-block-start: 0;
-    border-block-end: 1px solid var(--ts-teal);
-    border-inline-start: 1px solid var(--ts-teal);
-  }
-
-  .jgS2 .jgS2-condition::after {
-    inset: 50% 100% auto auto;
-    inline-size: calc(0.5rem + 1px);
-    block-size: 0;
-    border-inline-start: 0;
-    border-block-start: 1px solid var(--ts-teal);
-  }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="jgS2">
   <div class="jgS2-relations">
     <div class="jgS2-relation">
       <div class="jgS2-node">
-        人の予測に乗るばらつき
-        <span class="jgS2-spread" aria-hidden="true"></span>
+        人の予測のばらつき
+        <span class="jgS2-spread-label">
+          <span class="jgS2-spread" aria-hidden="true"></span>
+          人の予測
+        </span>
       </div>
       <span class="jgS2-arrow" aria-hidden="true"></span>
       <div class="jgS2-node jgS2-result">
         モデルの一貫性で抑え
-        <span class="jgS2-spread jgS2-spread-narrow" aria-hidden="true"></span>
+        <span class="jgS2-spread-label">
+          <span class="jgS2-spread jgS2-spread-narrow" aria-hidden="true"></span>
+          モデルの予測
+        </span>
       </div>
     </div>
     <div class="jgS2-relation">
       <div class="jgS2-node">モデルに無い情報</div>
       <span class="jgS2-arrow" aria-hidden="true"></span>
-      <div class="jgS2-node jgS2-result">人が足す</div>
+      <div class="jgS2-node jgS2-result">人が予測に足す</div>
     </div>
   </div>
   <div class="jgS2-conditions">
-    <p class="jgS2-conditions-title">勝ち負けは</p>
+    <p class="jgS2-conditions-title">医師とスコアの予測を比べた勝ち負けは</p>
     <ul class="jgS2-conditions-list" role="list">
       <li class="jgS2-condition">比べたスコアの世代</li>
       <li class="jgS2-condition">医師が使えた情報</li>
@@ -6687,6 +6680,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   --jgS4-accent: var(--ts-teal);
   --jgS4-tint: var(--ts-teal-s);
   --jgS4-link: 2rem;
+  --jgS4-border: color-mix(in srgb, var(--jgS4-accent) 55%, var(--ts-line));
   display: grid;
   grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
   gap: var(--jgS4-link);
@@ -6705,7 +6699,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   align-content: center;
   min-height: 4.6rem;
   padding: .8rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--jgS4-accent) 55%, var(--ts-line));
+  border: 1px solid var(--jgS4-border);
   border-radius: .65rem;
   overflow-wrap: anywhere;
 }
@@ -6796,43 +6790,53 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   }
 
   .jgS4 .jgS4-row {
-    --jgS4-link: .55rem;
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border: 1px solid var(--jgS4-border);
+    border-radius: .65rem;
   }
 
   .jgS4 .jgS4-step,
   .jgS4 .jgS4-meaning {
     min-height: 0;
-    padding: .6rem .75rem;
+    padding: .5rem .7rem;
+    border: 0;
+  }
+
+  .jgS4 .jgS4-step {
+    border-radius: calc(.65rem - 1px) calc(.65rem - 1px) 0 0;
   }
 
   .jgS4 .jgS4-meaning {
-    text-align: center;
+    border-block-start: 1px solid var(--jgS4-border);
+    border-radius: 0 0 calc(.65rem - 1px) calc(.65rem - 1px);
   }
 
   .jgS4 .jgS4-meaning::before {
-    inset-block-start: auto;
-    inset-block-end: 100%;
-    inset-inline-start: 50%;
-    inset-inline-end: auto;
-    inline-size: 0;
-    block-size: var(--jgS4-link);
-    border-block-start: 0;
-    border-inline-start: 1px solid var(--jgS4-accent);
+    content: none;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="jgS4">
+  <div class="jgS4-row jgS4-row--violet">
+    <div class="jgS4-step">
+      <p class="jgS4-step-label">ROSC後72時間以降</p>
+      <p class="jgS4-detail">鎮静などの影響を除外し、GCS運動反応が6未満なら、予後不良を示す6項目を確認する</p>
+    </div>
+    <div class="jgS4-meaning">
+      <p class="jgS4-point">情報が出そろう前に結論を固定しない</p>
+      <p class="jgS4-detail">アンカリングへの予防線</p>
+    </div>
+  </div>
   <div class="jgS4-row">
     <div class="jgS4-step">
       <p class="jgS4-detail">予後不良を示す6項目のうち</p>
       <p class="jgS4-step-label">2つ以上</p>
     </div>
     <div class="jgS4-meaning">
-      <p class="jgS4-point">横方向</p>
-      <p class="jgS4-detail">平均化でノイズが減る</p>
-      <p class="jgS4-decision">複数の所見が一致すれば、神経学的予後不良の可能性が高いと判断する</p>
-      <p class="jgS4-decision">該当が0〜1個なら、予後不良の判断を保留して再評価する</p>
+      <p class="jgS4-point">複数の所見の一致</p>
+      <p class="jgS4-decision">2つ以上が該当すれば、神経学的予後不良の可能性が高いと判断する</p>
+      <p class="jgS4-decision">該当が0〜1個なら、予後不良の判断を保留し、観察を続けて時間をおいて再評価する</p>
     </div>
   </div>
   <div class="jgS4-row">
@@ -6841,18 +6845,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <p class="jgS4-detail">神経診察は毎日行い、ROSC後72時間以降に所見を総合する</p>
     </div>
     <div class="jgS4-meaning">
-      <p class="jgS4-point">時間方向の平均化</p>
-      <p class="jgS4-detail">時間をおいて所見の推移を確かめ、予後予測に反映する。判断を保留した場合も観察を続けて再評価する</p>
-    </div>
-  </div>
-  <div class="jgS4-row jgS4-row--violet">
-    <div class="jgS4-step">
-      <p class="jgS4-step-label">ROSC後72時間以降</p>
-      <p class="jgS4-detail">GCS運動反応が6未満で、鎮静などの影響を除外したうえで予後を評価する</p>
-    </div>
-    <div class="jgS4-meaning">
-      <p class="jgS4-point">情報が出そろう前に結論を固定しない</p>
-      <p class="jgS4-detail">アンカリングへの予防線</p>
+      <p class="jgS4-point">所見の推移</p>
+      <p class="jgS4-detail">時間をおいて所見の推移を確かめ、予後予測に反映する</p>
     </div>
   </div>
   <div class="jgS4-row jgS4-row--violet">
@@ -6882,7 +6876,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   background: var(--ts-paper);
   font-size: 1rem;
   line-height: 1.55;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  line-break: strict;
+  text-wrap: pretty;
 }
 
 .jgE6 .jgE6-premise,
@@ -6903,7 +6899,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   background: var(--ts-teal-s);
 }
 
-.jgE6 .jgE6-prevalence {
+.jgE6 .jgE6-prevalence,
+.jgE6 .jgE6-phrase {
   white-space: nowrap;
 }
 
@@ -6915,10 +6912,18 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 .jgE6 .jgE6-comparison-title {
   font-size: 1.05rem;
   font-weight: 700;
+  text-wrap: balance;
+}
+
+.jgE6 .jgE6-scope {
+  display: block;
+  margin-block-end: .15rem;
+  color: var(--ts-sub);
+  font-size: .9rem;
+  font-weight: 600;
 }
 
 .jgE6 .jgE6-comparison-title::after,
-.jgE6 .jgE6-note::before,
 .jgE6 .jgE6-response::before {
   display: block;
   inline-size: 0;
@@ -7013,7 +7018,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 .jgE6 .jgE6-count {
   display: inline-block;
-  font-size: .95rem;
+  font-size: 1.05rem;
+  font-weight: 600;
 }
 
 .jgE6 .jgE6-response {
@@ -7025,7 +7031,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   background: var(--ts-teal-s);
 }
 
-.jgE6 .jgE6-note::before,
 .jgE6 .jgE6-response::before {
   position: absolute;
   inset-block-end: calc(100% + 1px);
@@ -7058,21 +7063,17 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   border-radius: .4rem;
   background: var(--ts-paper);
   text-align: center;
+  text-wrap: balance;
   font-size: .95rem;
   font-weight: 600;
 }
 
 .jgE6 .jgE6-note {
-  position: relative;
   padding: .55rem .8rem;
   border-inline-start: .2rem solid var(--ts-orange);
   border-radius: .25rem;
   background: var(--ts-orange-s);
   font-size: .85rem;
-}
-
-.jgE6 .jgE6-note::before {
-  inset-inline-start: calc(50% - .1rem);
 }
 
 @media screen and (max-width:600px) {
@@ -7082,22 +7083,30 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   .jgE6 .jgE6-cards {
     --jgE6-card-gap: .55rem;
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 0;
+  }
+
+  .jgE6 .jgE6-cards::before,
+  .jgE6 .jgE6-cards::after,
+  .jgE6 .jgE6-card::before,
+  .jgE6 .jgE6-card::after {
+    content: none;
   }
 
   .jgE6 .jgE6-card {
     padding-block: .55rem .65rem;
   }
-
-  .jgE6 .jgE6-count {
-    display: block;
-  }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="jgE6" lang="ja">
-  <p class="jgE6-premise">行動で反応しない急性脳損傷患者の<strong class="jgE6-prevalence">15〜25%</strong>に、脳波やfMRIでしか分からない<strong>隠れた意識（CMD：認知運動解離）</strong>がある</p>
+  <p class="jgE6-premise">行動で反応しない急性脳損傷患者の<strong class="jgE6-prevalence">15〜25%</strong>に、脳波やfMRIでしか分からない<strong>隠れた意識（CMD）</strong>がある</p>
 
   <div class="jgE6-comparison" role="group" aria-labelledby="jgE6-comparison-title">
-    <p class="jgE6-comparison-title" id="jgE6-comparison-title">急性脳損傷患者で、12か月で自立に戻った割合</p>
+    <p class="jgE6-comparison-title" id="jgE6-comparison-title">
+      <span class="jgE6-scope">行動で反応しない急性脳損傷患者</span>
+      12か月で自立に<span class="jgE6-phrase">戻った割合</span>
+    </p>
     <dl class="jgE6-cards">
       <div class="jgE6-card jgE6-card-present">
         <dt class="jgE6-label">CMDあり</dt>
@@ -7110,16 +7119,18 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </dl>
   </div>
 
-  <p class="jgE6-note">既存の予後データ自体が、早期の治療中止で悪いほうへ偏っている</p>
-
   <div class="jgE6-response" role="group" aria-labelledby="jgE6-response-title">
     <p class="jgE6-response-title" id="jgE6-response-title">だから</p>
     <ul class="jgE6-actions" role="list">
       <li>『反応がない＝意識がない、ではない』と伝える</li>
-      <li>72時間以内の断定を避ける</li>
-      <li>CRS-R（意識回復の評価尺度）で時間をおいて繰り返し評価する</li>
+      <li>
+        <div><span class="jgE6-scope">心停止後の予後予測</span>72時間以内の断定を避ける</div>
+      </li>
+      <li>CRS-Rで時間をおいて繰り返し評価する</li>
     </ul>
   </div>
+
+  <p class="jgE6-note">既存の予後データ自体が、早期の治療中止で悪いほうへ偏っている</p>
 </div>
 <figcaption>図19. 反応がない＝意識がない、ではない。</figcaption>
 </figure>
@@ -7209,7 +7220,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>対象を人工呼吸AI全体（挿管31、設定30、非同調16、離脱24、NIV〔noninvasive ventilation：非侵襲的換気〕失敗3の104研究）に広げても構図は同じで、AUC 0.80超の報告が並ぶ一方、大半は後ろ向き、単施設で、外部検証と前向き評価が乏しく、RCTはほぼありません。最も現場に近い非同調の自動検出（F1〔適合率と再現率の調和平均〕0.96超の報告あり）も、使う機種と患者での検証は別に要ります。導入を考えるときはAUCではなく「外部検証（較正曲線まで）、閾値と行動ルール、アウトカムの測定」を確かめ、まず表示しないサイレント運用で実測します（表15の#12）。デザインの書かれていない単独の効果の数字（「AIで挿管期間が21時間短縮」など）は効果の証拠として読みません。ナラティブレビューで新しいデータはありません<span class="src vault">人工呼吸AI JTD2026</span>。</p>
 <p>予測が当たることと、予測を使って転帰が良くなることは別の問いです。「正確な予測→早期介入→転帰改善」という前提は未証明なだけでなく構造的に欠陥があり、モデルの検証と前向きの効果検証試験のあいだを既存データの因果分析（§6-2の層）で埋めるべきだ、という意見論文があります（ECMO中の抗凝固を例に論じる）<span class="src vault">予測と意思決定npjAI2026</span>。「何を当てているか」も確かめます。病院到着前の情報で外傷の輸血量を予測するベイズネットワークは、外的検証で大量輸血のAUROC 0.87と識別は良好でしたが、24時間の輸血量が実測の±3単位以内に収まったのは39%で、外的検証は米軍のデータだけでした。二値のAUROCが高くても量の予測は粗いことがあり、転帰への効果はまだ示されていません<span class="src vault">外傷輸血BN CC2026</span>。</p>
 <p>判断そのものを正解ラベルにしたAIにも、同じ問題があります。ICU入室のように医師の判断で付くラベルで学習したモデルは医師全体の平均にそろうので、ノイズは減ってもバイアスは残ります。仮想例では、医師ごとの入室率0〜24%の平均12%にモデルがそろい、最も適切に判断している医師の8%との差、4ポイント分の入れすぎがそのまま残ります。訓練データを事前に定義した最良の医師の判断に絞る案が出されていますが、データ解析のない意見論文で、「最良」の定義は施設によって変わり、見かけの優秀さが患者の重症度の偏りによる可能性もあると著者自身が書いています<span class="src vault">最良医師AI ICM2026</span>。</p>
-<p>血行動態の AI でも、作れる段階と現場で使える段階のあいだに壁があります<span class="src vault">Pinsky ICM2026</span>。後ろ向きデータではアーチファクトの除去や記録の時間差が解消済みですが、現場のリアルタイムのデータでは済んでいないので、精度はそのまま再現しません。推奨を出す型の CDSS（clinical decision support system：臨床判断支援システム）は「推奨どおりにしていたら」が観察できないため、効果はコホート単位の試験でしか示せません。予測アラートを検討するときは、精度より先に3点を確かめます。リアルタイムのデータで動くか、外部で検証されたか、使う人が最初から関わっているかです。新しいデータのない短報です。</p>
 </details>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <style id="cx-jgE7">.jgE7 {
@@ -10254,7 +10264,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>連携されたICUデータと欧州保健データスペース（ナラティブレビュー）. <em>Intensive Care Med</em>. 2026. doi:10.1007/s00134-025-08284-3（EHDS ICM2026）</li>
 <li>必要なときだけランダム化する強化学習が集中治療AIの第3の波（What's New）. <em>Intensive Care Med</em>. 2026. doi:10.1007/s00134-026-08576-2（第3の波ICM2026）</li>
 <li>AIエージェントが科学的発見を自動化する. <em>Nature</em>. 2026／AIは人間なしでは良い科学ができない（エディトリアル）. <em>Nature</em>. 2026（研究AI Nature2026）</li>
-<li>Pinsky MR, et al. 血行動態の機械学習による判断支援は作るより使う段階が壁（What's New）. <em>Intensive Care Med</em>. 2026. doi:10.1007/s00134-026-08679-w（Pinsky ICM2026）</li>
 </ul>
 
 <style id="rbjudge-css">

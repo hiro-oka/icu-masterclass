@@ -4493,7 +4493,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">血液腫瘍の教科書 ② 白血病</h1>
 <p class="sub">AML、APL、ALL、MDS、CML と骨髄増殖性腫瘍、CLL：病態、分類、検査、治療、合併症、ICU との接点</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-10</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-13</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -4556,17 +4556,46 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
   overflow-wrap: anywhere;
 }
 
-.hm2O1 .hm2O1-metrics,
+.hm2O1 .hm2O1-icu-metrics,
 .hm2O1 .hm2O1-factor-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .hm2O1 .hm2O1-metrics {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   column-gap: 1.5rem;
+  row-gap: .55rem;
+}
+
+.hm2O1 .hm2O1-cohort {
+  --hm2O1-accent: var(--ts-teal);
+  --hm2O1-tint: var(--ts-teal-s);
+  position: relative;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  min-inline-size: 0;
+  padding: .65rem;
+  border: 1px solid var(--ts-line);
+  border-block-start: .2rem solid var(--hm2O1-accent);
+  border-radius: .5rem;
+  background: var(--hm2O1-tint);
+}
+
+.hm2O1 .hm2O1-cohort-label {
+  align-self: center;
+  margin: 0;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.hm2O1 .hm2O1-icu-metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem;
 }
 
 .hm2O1 .hm2O1-metric {
@@ -4574,20 +4603,33 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
   align-content: start;
   gap: .5rem;
   margin: 0;
-  padding: .85rem 1rem 1rem;
+  padding: .65rem .8rem;
   border: 1px solid var(--ts-line);
-  border-block-start: .2rem solid var(--ts-teal);
-  border-radius: .5rem;
+  border-radius: .35rem;
+  background: var(--ts-paper);
+}
+
+.hm2O1 .hm2O1-metric-ventilation {
+  position: relative;
+  border-inline-start: .2rem solid var(--ts-teal);
   background: var(--ts-teal-s);
 }
 
-.hm2O1 .hm2O1-metric-jipad {
-  position: relative;
-  border-block-start-color: var(--ts-violet);
-  background: var(--ts-violet-s);
+.hm2O1 .hm2O1-metric-ventilation::before {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: calc(100% + .2rem);
+  inline-size: calc(.9rem + 1px);
+  border-block-start: 1px solid var(--ts-teal);
+  content: "";
 }
 
-.hm2O1 .hm2O1-metric-jipad::before {
+.hm2O1 .hm2O1-cohort-jipad {
+  --hm2O1-accent: var(--ts-violet);
+  --hm2O1-tint: var(--ts-violet-s);
+}
+
+.hm2O1 .hm2O1-cohort-jipad::before {
   position: absolute;
   inset-block: 0;
   inset-inline-start: -.75rem;
@@ -4615,7 +4657,13 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
   font-weight: 700;
 }
 
+.hm2O1 .hm2O1-factors {
+  padding-block-start: .8rem;
+  border-block-start: 1px solid var(--ts-line);
+}
+
 .hm2O1 .hm2O1-factor-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .65rem;
 }
 
@@ -4647,16 +4695,56 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 
 @media screen and (max-width:600px) {
   .hm2O1 .hm2O1-metrics,
+  .hm2O1 .hm2O1-icu-metrics,
   .hm2O1 .hm2O1-factor-list {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .hm2O1 .hm2O1-metrics {
-    gap: .65rem;
-    grid-auto-rows: 1fr;
+    row-gap: .9rem;
   }
 
-  .hm2O1 .hm2O1-metric-jipad::before {
+  .hm2O1 .hm2O1-cohort {
+    grid-row: auto;
+    grid-template-rows: auto auto;
+    gap: .4rem;
+    padding: .45rem .55rem;
+  }
+
+  .hm2O1 .hm2O1-icu-metrics {
+    grid-auto-rows: 1fr;
+    gap: .45rem;
+  }
+
+  .hm2O1 .hm2O1-metric {
+    gap: .15rem;
+    padding: .35rem .55rem;
+  }
+
+  .hm2O1 .hm2O1-value {
+    font-size: 1.75rem;
+  }
+
+  .hm2O1 .hm2O1-description {
+    font-size: .85rem;
+    line-height: 1.45;
+  }
+
+  .hm2O1 .hm2O1-metric-ventilation {
+    margin-inline-start: .7rem;
+  }
+
+  .hm2O1 .hm2O1-metric-ventilation::before {
+    inset-block: calc(-.45rem - 1px) 50%;
+    inset-inline: -.65rem auto;
+    inline-size: .45rem;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--ts-teal);
+    border-block-end: 1px solid var(--ts-teal);
+    border-end-start-radius: .2rem;
+  }
+
+  .hm2O1 .hm2O1-cohort-jipad::before {
     inset-block: -.525rem auto;
     inset-inline: 0;
     border-inline-start: 0;
@@ -4669,20 +4757,28 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="hm2O1">
-  <ul class="hm2O1-metrics">
-    <li class="hm2O1-metric">
-      <strong class="hm2O1-value">45%</strong>
-      <p class="hm2O1-description">ICU 死亡（19か国55の ICU の成人2,003人）</p>
-    </li>
-    <li class="hm2O1-metric">
-      <strong class="hm2O1-value">66%</strong>
-      <p class="hm2O1-description">侵襲的人工呼吸を受けた患者の ICU 死亡（同じ2,003人）</p>
-    </li>
-    <li class="hm2O1-metric hm2O1-metric-jipad">
-      <strong class="hm2O1-value">46.2%</strong>
-      <p class="hm2O1-description">院内死亡（日本の JIPAD、血液悪性腫瘍の1,700人）</p>
-    </li>
-  </ul>
+  <div class="hm2O1-metrics">
+    <div class="hm2O1-cohort" role="group" aria-labelledby="hm2O1-icu-cohort">
+      <p class="hm2O1-cohort-label" id="hm2O1-icu-cohort">19か国55の ICU の成人2,003人</p>
+      <ul class="hm2O1-icu-metrics" role="list">
+        <li class="hm2O1-metric">
+          <strong class="hm2O1-value">45%</strong>
+          <p class="hm2O1-description">ICU 死亡</p>
+        </li>
+        <li class="hm2O1-metric hm2O1-metric-ventilation">
+          <strong class="hm2O1-value">66%</strong>
+          <p class="hm2O1-description">侵襲的人工呼吸を受けた患者の ICU 死亡</p>
+        </li>
+      </ul>
+    </div>
+    <div class="hm2O1-cohort hm2O1-cohort-jipad" role="group" aria-labelledby="hm2O1-jipad-cohort">
+      <p class="hm2O1-cohort-label" id="hm2O1-jipad-cohort">日本の JIPAD、血液悪性腫瘍の1,700人</p>
+      <div class="hm2O1-metric">
+        <strong class="hm2O1-value">46.2%</strong>
+        <p class="hm2O1-description">院内死亡</p>
+      </div>
+    </div>
+  </div>
 
   <div class="hm2O1-factors">
     <p class="hm2O1-heading">独立して死亡と関係した因子（オッズ比）</p>
@@ -9036,6 +9132,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 .hm2O12 .hm2O12-diseases {
   grid-column: 3;
+  grid-template-rows: auto auto;
   padding-top: .75rem;
   text-align: center;
   font-size: .88rem;
@@ -9043,12 +9140,30 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   line-height: 1.4;
 }
 
-.hm2O12 .hm2O12-diseases > span {
+.hm2O12 .hm2O12-diseases > div {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: .25rem;
   padding-inline: .15rem;
 }
 
+.hm2O12 .hm2O12-disease-name > span,
+.hm2O12 .hm2O12-disease-range {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hm2O12 .hm2O12-disease-range {
+  color: var(--ts-sub);
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+
 .hm2O12 .hm2O12-endpoint-highlight,
-.hm2O12 .hm2O12-disease-highlight {
+.hm2O12 .hm2O12-disease-highlight,
+.hm2O12 .hm2O12-disease-highlight .hm2O12-disease-range {
   color: var(--ts-teal);
   font-weight: 700;
 }
@@ -9068,7 +9183,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   margin: 0;
 }
 
-.hm2O12 .hm2O12-note > p + p {
+.hm2O12 .hm2O12-note-title {
+  font-weight: 700;
+}
+
+.hm2O12 .hm2O12-note .hm2O12-note-treatment {
   padding-top: .65rem;
   border-top: 1px solid var(--ts-line);
 }
@@ -9088,6 +9207,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   .hm2O12 .hm2O12-endpoint-highlight > .hm2O12-value:first-child {
     inset-inline-start: auto;
     inset-inline-end: 56%;
+  }
+
+  .hm2O12 .hm2O12-disease-name > span {
+    display: block;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
@@ -9135,14 +9258,24 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       </div>
     </div>
     <div class="hm2O12-diseases">
-      <span>本態性<wbr>血小板血症</span>
-      <span>真性多血症</span>
-      <span class="hm2O12-disease-highlight">原発性<wbr>骨髄線維症</span>
+      <div>
+        <span class="hm2O12-disease-name"><span>本態性</span><span>血小板血症</span></span>
+        <span class="hm2O12-disease-range">0.7〜3.8%</span>
+      </div>
+      <div>
+        <span class="hm2O12-disease-name"><span>真性多血症</span></span>
+        <span class="hm2O12-disease-range">2.3〜6.8%</span>
+      </div>
+      <div class="hm2O12-disease-highlight">
+        <span class="hm2O12-disease-name"><span>原発性</span><span>骨髄線維症</span></span>
+        <span class="hm2O12-disease-range">3.9〜20.6%</span>
+      </div>
     </div>
   </div>
   <div class="hm2O12-note">
-    <p>移ったあとの生存期間の中央値：<strong>3〜5か月</strong></p>
-    <p>治す方法は同種移植だけだが、行えるのは一部の患者</p>
+    <p class="hm2O12-note-title">急性白血病へ移ったあと</p>
+    <p>生存期間の中央値：<strong>3〜5か月</strong></p>
+    <p class="hm2O12-note-treatment">治す方法は同種移植だけだが、行えるのは一部の患者</p>
   </div>
 </div>
 <figcaption>図26. 急性白血病へ移る累積のリスクは、原発性骨髄線維症で最も高い。</figcaption>

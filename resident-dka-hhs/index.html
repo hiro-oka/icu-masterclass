@@ -8753,7 +8753,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：コンセンサス DiabetesCare2024、IntJEmergMed2025 をもとに作図。</p>
 <p class="figread"><strong>図の読み方</strong> — 左のリンは、枠内の条件を両方満たすときに下へ進みます。右のマグネシウムは、症候性か高度なら補充します。</p>
-<p>チアミン（ビタミンB1）はルーチンには足しません。DKAの成人100例の二重盲検RCTでは、200 mgを12時間ごとに48時間静注しても、24時間の重炭酸は変わりませんでした（p=0.343）<span class="src vault">DKAT CritCare2026</span>。ICU在室は中央値1.2日対1.5日と短かったものの副次項目で、著者も探索的としています（同）。大量飲酒などチアミン欠乏を疑う患者は試験から除かれているので、そうした患者には従来どおり投与を考えてください（同）。</p>
 
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
@@ -10398,18 +10397,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   line-height: 1.5;
 }
 
-.dkA15 .dkA15-title {
-  margin: 0 0 1rem;
-  padding-block-end: .75rem;
-  border-block-end: 1px solid var(--ts-line);
-  font-size: 1.3rem;
-  font-weight: 700;
-  text-wrap: balance;
-}
-
 .dkA15 .dkA15-flow {
   --dkA15-gap: 2.5rem;
-  --dkA15-support-height: 4.5rem;
+  --dkA15-tip-size: .56rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--dkA15-gap) minmax(0, 1fr) var(--dkA15-gap) minmax(0, 1fr);
   grid-template-rows: 1fr auto 1fr;
@@ -10447,107 +10437,94 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 .dkA15 .dkA15-start {
   grid-column: 1;
-  grid-row: 1 / -1;
-  align-self: center;
   border-block-start: 3px solid var(--ts-teal);
   text-wrap: balance;
 }
 
-.dkA15 .dkA15-continue {
-  grid-column: 3;
-}
-
-.dkA15 .dkA15-ketones {
-  grid-column: 5;
-}
-
+.dkA15 .dkA15-continue,
 .dkA15 .dkA15-condition {
-  --dkA15-tint: var(--ts-paper);
   grid-column: 3;
 }
 
+.dkA15 .dkA15-ketones,
 .dkA15 .dkA15-increase {
   grid-column: 5;
 }
 
+.dkA15 .dkA15-ketone-method {
+  display: block;
+  font-size: .88rem;
+  font-weight: 500;
+}
+
+.dkA15 .dkA15-condition {
+  --dkA15-tint: var(--ts-paper);
+}
+
 .dkA15 .dkA15-next::before,
 .dkA15 .dkA15-next::after,
-.dkA15 .dkA15-branch::before,
-.dkA15 .dkA15-branch::after,
-.dkA15 .dkA15-branch span,
-.dkA15 .dkA15-branch span::after,
+.dkA15 .dkA15-main-link::before,
+.dkA15 .dkA15-main-link::after,
 .dkA15 .dkA15-support::before,
-.dkA15 .dkA15-support::after,
-.dkA15 .dkA15-tip {
+.dkA15 .dkA15-support::after {
   position: absolute;
   box-sizing: border-box;
   content: "";
 }
 
-.dkA15 .dkA15-branch {
-  --dkA15-branch-inset: calc((100% - var(--dkA15-support-height)) / 4);
-  position: relative;
-  grid-column: 2;
-  grid-row: 1 / -1;
+.dkA15 .dkA15-support-tip {
+  position: absolute;
+  box-sizing: border-box;
 }
 
-.dkA15 .dkA15-branch::before {
-  inset: 50% 50% auto 0;
-  border-block-start: 2px solid var(--ts-sub);
-}
-
-.dkA15 .dkA15-branch::after {
-  inset: var(--dkA15-branch-inset) 50%;
-  border-inline-start: 2px solid var(--ts-sub);
-}
-
-.dkA15 .dkA15-branch span {
-  inset-inline: 50% .22rem;
+.dkA15 .dkA15-next::after,
+.dkA15 .dkA15-main-link::after,
+.dkA15 .dkA15-support-tip {
+  inline-size: var(--dkA15-tip-size);
+  block-size: var(--dkA15-tip-size);
   border-block-start: 2px solid var(--dkA15-tone);
-}
-
-.dkA15 .dkA15-branch-insulin {
-  --dkA15-tone: var(--ts-teal);
-  inset-block-start: var(--dkA15-branch-inset);
-}
-
-.dkA15 .dkA15-branch-glucose {
-  --dkA15-tone: var(--ts-violet);
-  inset-block-end: var(--dkA15-branch-inset);
-}
-
-.dkA15 .dkA15-branch span::after {
-  inset: -.06rem 0 auto auto;
-  transform: translateY(-50%) rotate(45deg);
-}
-
-.dkA15 .dkA15-branch-inlet,
-.dkA15 .dkA15-start::before,
-.dkA15 .dkA15-start::after {
-  display: none;
+  border-inline-end: 2px solid var(--dkA15-tone);
 }
 
 .dkA15 .dkA15-next::before {
   inset-block-start: 50%;
   inset-inline-start: 100%;
-  inline-size: calc(var(--dkA15-gap) - .22rem);
+  inline-size: calc(var(--dkA15-gap) - .25rem);
   border-block-start: 2px solid var(--dkA15-tone);
   transform: translateY(-50%);
-}
-
-.dkA15 .dkA15-next::after,
-.dkA15 .dkA15-branch span::after,
-.dkA15 .dkA15-tip {
-  inline-size: .56rem;
-  block-size: .56rem;
-  border-block-start: 2px solid var(--dkA15-tone);
-  border-inline-end: 2px solid var(--dkA15-tone);
 }
 
 .dkA15 .dkA15-next::after {
   inset-block-start: 50%;
   inset-inline-start: calc(100% + var(--dkA15-gap) - .78rem);
   transform: translateY(-50%) rotate(45deg);
+}
+
+.dkA15 .dkA15-main-link {
+  --dkA15-tone: var(--ts-teal);
+  position: relative;
+  grid-column: 1 / 3;
+  grid-row: 1;
+}
+
+.dkA15 .dkA15-main-link::before {
+  inset-block: calc(50% - 1px) 0;
+  inset-inline: calc((100% - var(--dkA15-gap)) / 2 - 1px) .25rem;
+  border-block-start: 2px solid var(--dkA15-tone);
+  border-inline-start: 2px solid var(--dkA15-tone);
+}
+
+.dkA15 .dkA15-main-link::after {
+  inset-block-start: 50%;
+  inset-inline-end: .26rem;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.dkA15 .dkA15-main-stem {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: center;
+  border-inline-start: 2px solid var(--ts-teal);
 }
 
 .dkA15 .dkA15-support {
@@ -10558,34 +10535,36 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   grid-column: 3 / -1;
   grid-row: 2;
   grid-template-columns: minmax(0, 1fr) var(--dkA15-gap) minmax(0, 1fr);
-  align-items: end;
-  block-size: var(--dkA15-support-height);
+  align-items: center;
+  min-block-size: 4.5rem;
 }
 
 .dkA15 .dkA15-support::before {
   inset-block: 50% 0;
-  inset-inline: var(--dkA15-node-center);
-  border-block-start: 2px dashed var(--dkA15-tone);
-  border-inline-end: 2px dashed var(--dkA15-tone);
+  inset-inline: calc(var(--dkA15-node-center) - 1px);
+  border-block-start: 2px solid var(--dkA15-tone);
+  border-inline-end: 2px solid var(--dkA15-tone);
 }
 
 .dkA15 .dkA15-support::after {
-  inset-block: .35rem calc(50% - 2px);
-  inset-inline-start: var(--dkA15-node-center);
-  border-inline-start: 2px dashed var(--dkA15-tone);
+  inset-block: .27rem calc(50% - 2px);
+  inset-inline-start: calc(var(--dkA15-node-center) - 1px);
+  border-inline-start: 2px solid var(--dkA15-tone);
 }
 
-.dkA15 .dkA15-tip {
-  inset-block-start: .3rem;
-  inset-inline-start: calc(var(--dkA15-node-center) + 1px);
+.dkA15 .dkA15-support-tip {
+  inset-block-start: .28rem;
+  inset-inline-start: var(--dkA15-node-center);
   transform: translateX(-50%) rotate(-45deg);
 }
 
 .dkA15 .dkA15-note {
   position: relative;
-  grid-column: 2 / 4;
-  justify-self: end;
-  margin: .25rem 0 .4rem;
+  grid-column: 3;
+  justify-self: center;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  margin: .45rem 0;
   padding: .3rem .65rem;
   border: 1px solid var(--ts-violet);
   border-radius: .45rem;
@@ -10596,20 +10575,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 @media screen and (max-width:600px) {
-  .dkA15 .dkA15-title {
-    font-size: 1.12rem;
-  }
-
   .dkA15 .dkA15-flow {
     --dkA15-gap: 1.5rem;
-    --dkA15-rail-width: 1.25rem;
-    grid-template-columns: minmax(0, 1fr) var(--dkA15-rail-width);
-    grid-template-rows: none;
-  }
-
-  .dkA15 .dkA15-flow > * {
-    grid-column: 1;
-    grid-row: auto;
+    --dkA15-rail: 1.4rem;
+    grid-template-columns: var(--dkA15-rail) minmax(0, 1fr);
+    grid-template-rows: repeat(6, auto);
   }
 
   .dkA15 .dkA15-node {
@@ -10617,53 +10587,33 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     padding-inline: .5rem;
   }
 
-  .dkA15 .dkA15-start {
-    grid-column: 1 / -1;
-  }
-
-  .dkA15 .dkA15-start::before,
-  .dkA15 .dkA15-start::after {
-    display: block;
-  }
-
-  .dkA15 .dkA15-flow > .dkA15-branch {
-    grid-column: 2;
-    grid-row: 2 / 5;
-  }
-
-  .dkA15 .dkA15-branch::before {
-    inset: calc(-1 * var(--dkA15-gap)) auto 0 50%;
-    border-block-start: 0;
-    border-inline-start: 2px solid var(--ts-teal);
-  }
-
-  .dkA15 .dkA15-branch::after,
-  .dkA15 .dkA15-branch span {
-    display: none;
-  }
-
-  .dkA15 .dkA15-branch-inlet {
-    position: absolute;
-    display: block;
-    inset: -3px auto 50% 100%;
-    inline-size: calc(var(--dkA15-rail-width) / 2 + 1px);
-    border-inline-end: 2px solid var(--ts-teal);
-    border-block-end: 2px solid var(--ts-teal);
-  }
-
-  .dkA15 .dkA15-branch-inlet::after {
-    position: absolute;
-    inset: auto auto 0 .23rem;
-    inline-size: .45rem;
-    block-size: .45rem;
-    border-block-start: 2px solid var(--ts-teal);
-    border-inline-end: 2px solid var(--ts-teal);
-    content: "";
-    transform: translateY(calc(50% + 1px)) rotate(-135deg);
-  }
-
   .dkA15 .dkA15-next {
     margin-block-end: var(--dkA15-gap);
+  }
+
+  .dkA15 .dkA15-start {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .dkA15 .dkA15-condition {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .dkA15 .dkA15-increase {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .dkA15 .dkA15-continue {
+    grid-column: 1 / -1;
+    grid-row: 5;
+  }
+
+  .dkA15 .dkA15-ketones {
+    grid-column: 1 / -1;
+    grid-row: 6;
   }
 
   .dkA15 .dkA15-next::before {
@@ -10684,25 +10634,39 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   .dkA15 .dkA15-start::before,
   .dkA15 .dkA15-start::after {
-    inset-inline-start: calc((100% - var(--dkA15-rail-width)) / 2);
+    inset-inline-start: calc(50% + var(--dkA15-rail) / 2);
+  }
+
+  .dkA15 .dkA15-main-link {
+    grid-column: 1;
+    grid-row: 2 / 5;
+  }
+
+  .dkA15 .dkA15-main-link::before {
+    inset: calc(-1 * var(--dkA15-gap)) auto .30rem 50%;
+    border-block-start: 0;
+    transform: translateX(-50%);
+  }
+
+  .dkA15 .dkA15-main-link::after {
+    inset: auto auto .27rem 50%;
+    transform: translateX(-50%) rotate(135deg);
+  }
+
+  .dkA15 .dkA15-main-stem {
+    display: none;
   }
 
   .dkA15 .dkA15-support {
+    grid-column: 2;
+    grid-row: 4;
     grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    min-block-size: 4.5rem;
-    block-size: auto;
-  }
-
-  .dkA15 .dkA15-note {
-    grid-column: 1;
-    justify-self: center;
-    margin: .4rem 0 1rem;
   }
 
   .dkA15 .dkA15-support::before {
-    inset: 0 auto .35rem 50%;
-    border-block-start: 0;
+    inset: 0 auto .30rem 50%;
+    border: 0;
+    border-inline-start: 2px solid var(--dkA15-tone);
     transform: translateX(-50%);
   }
 
@@ -10710,28 +10674,30 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     content: none;
   }
 
-  .dkA15 .dkA15-tip {
-    inset: auto auto .3rem 50%;
+  .dkA15 .dkA15-support-tip {
+    inset: auto auto .27rem 50%;
     transform: translateX(-50%) rotate(135deg);
+  }
+
+  .dkA15 .dkA15-note {
+    grid-column: 1;
+    margin: .4rem 0 1rem;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="dkA15">
-  
   <div class="dkA15-flow">
     <p class="dkA15-node dkA15-glucose dkA15-start dkA15-next">インスリンと同時にブドウ糖を始め</p>
-    <div class="dkA15-branch" aria-hidden="true">
-      <span class="dkA15-branch-insulin"></span>
-      <span class="dkA15-branch-glucose"></span>
-    </div>
+    <div class="dkA15-main-link" aria-hidden="true"></div>
+    <div class="dkA15-main-stem" aria-hidden="true"></div>
     <p class="dkA15-node dkA15-glucose dkA15-condition dkA15-next">血糖が下がったら</p>
     <p class="dkA15-node dkA15-glucose dkA15-increase">ブドウ糖を増やす</p>
     <div class="dkA15-support">
-      <span class="dkA15-tip" aria-hidden="true"></span>
+      <span class="dkA15-support-tip" aria-hidden="true"></span>
       <p class="dkA15-note">インスリンを止めないために入れます</p>
     </div>
-    <p class="dkA15-node dkA15-insulin dkA15-continue dkA15-next">インスリンを続ける<span class="dkA15-branch-inlet" aria-hidden="true"></span></p>
-    <p class="dkA15-node dkA15-insulin dkA15-ketones">インスリンでケトンを止める</p>
+    <p class="dkA15-node dkA15-insulin dkA15-continue dkA15-next">インスリンを続ける</p>
+    <p class="dkA15-node dkA15-insulin dkA15-ketones"><span><span class="dkA15-ketone-method">インスリンで</span>ケトンを止める</span></p>
   </div>
 </div>
 <figcaption>図35. 血糖が下がったらブドウ糖を増やし、インスリンを続ける。</figcaption>
@@ -14022,6 +13988,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   gap: 0.85rem;
 }
 
+.dkA23 .dkA23-reference {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
 @media screen and (max-width:600px) {
   .dkA23,
   .dkA23 .dkA23-comparison {
@@ -14061,7 +14032,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="dkA23" role="group" aria-labelledby="dkA23-title">
-  
+  <p class="dkA23-title" id="dkA23-title">目標血糖は150〜200 mg/dLに合わせる。</p>
 
   <div class="dkA23-card dkA23-standard">
     <p class="dkA23-heading"><span class="dkA23-badge">基準</span>コンセンサス</p>
@@ -14069,12 +14040,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p class="dkA23-guidance">解消まで保つ</p>
   </div>
 
-  <div class="dkA23-comparison">
+  <div class="dkA23-comparison" role="group" aria-labelledby="dkA23-reference">
+    <p class="dkA23-guidance dkA23-reference" id="dkA23-reference">参考にとどめます</p>
     <div class="dkA23-card">
       <p class="dkA23-heading">米国施設のプロトコル</p>
       <p class="dkA23-value">140〜180 mg/dL</p>
       <div class="dkA23-note">
-        <p class="dkA23-guidance">参考にとどめます</p>
         <p class="dkA23-detail">成績のデータもまだありません</p>
       </div>
     </div>
@@ -14082,9 +14053,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <div class="dkA23-card">
       <p class="dkA23-heading">中等度強度のインスリン療法の研究</p>
       <p class="dkA23-value">200〜300 mg/dL</p>
-      <div class="dkA23-note">
-        <p class="dkA23-guidance">参考にとどめます</p>
-      </div>
     </div>
   </div>
 </div>
@@ -15752,6 +15720,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   --dkW19-step-gap: 1.5rem;
   --dkW19-note-gap: .8rem;
   --dkW19-arrow-size: .38rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 2.25fr) minmax(0, 2.6fr) minmax(0, 2.35fr) minmax(0, 1.45fr);
+  gap: var(--dkW19-note-gap) var(--dkW19-step-gap);
   color: var(--ts-ink);
   font-size: .94rem;
   line-height: 1.55;
@@ -15759,8 +15730,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 .dkW19 .dkW19-flow {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 2.25fr) minmax(0, 2.6fr) minmax(0, 2.35fr) minmax(0, 1.45fr);
-  gap: var(--dkW19-note-gap) var(--dkW19-step-gap);
+  grid-column: 1 / -1;
+  grid-row: 1 / span 2;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -15807,6 +15780,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 .dkW19 .dkW19-stage-follow {
   background: var(--ts-teal-s);
+}
+
+.dkW19 .dkW19-stage-exception {
+  padding-inline: .35rem;
+  border-radius: .25rem;
+  background: var(--ts-violet-s);
+  font-size: .86rem;
 }
 
 .dkW19 .dkW19-step:not(:last-child) .dkW19-stage::before,
@@ -15858,12 +15838,20 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   background: var(--ts-violet-s);
 }
 
+.dkW19 .dkW19-note-evidence {
+  grid-column: 2;
+  grid-row: 2;
+}
+
 .dkW19 .dkW19-note-discharge {
+  grid-column: 4;
+  grid-row: 2;
   background: var(--ts-orange-s);
 }
 
 .dkW19 .dkW19-summary {
-  margin-block-start: .9rem;
+  grid-column: 1 / -1;
+  margin-block-start: .1rem;
   padding: .55rem .75rem;
   border-inline-start: .2rem solid var(--ts-teal);
   background: var(--ts-teal-s);
@@ -15871,9 +15859,30 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 @media screen and (max-width:600px) {
-  .dkW19 .dkW19-flow {
+  .dkW19 {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dkW19 .dkW19-flow {
+    grid-row: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     row-gap: var(--dkW19-step-gap);
+  }
+
+  .dkW19 .dkW19-note-evidence,
+  .dkW19 .dkW19-note-discharge {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .dkW19 .dkW19-note-evidence {
+    margin-block-start: .1rem;
+  }
+
+  .dkW19 .dkW19-note-evidence::before,
+  .dkW19 .dkW19-note-discharge::before {
+    content: none;
   }
 
   .dkW19 .dkW19-step {
@@ -15943,21 +15952,21 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <p class="dkW19-stage dkW19-stage-stop"><strong>入院時：</strong><span>正常血糖DKAでは中止</span></p>
     </li>
     <li class="dkW19-step">
-      <p class="dkW19-stage dkW19-stage-stop"><strong>入院中（ICU）：</strong><span>開始も継続もしない</span></p>
-      <p class="dkW19-note"><strong class="dkW19-evidence-lead">重症の入院患者に新しく始めても転帰は良くならなかった：</strong>DEFENDER 507例 win ratio 1.01、COVID-19 575例の試験は無益で早期に終了</p>
+      <p class="dkW19-stage dkW19-stage-stop"><strong>入院中（ICU）：</strong><span>開始も継続もしない</span><span class="dkW19-stage-exception">例外：心不全</span></p>
     </li>
     <li class="dkW19-step dkW19-step-recovery">
       <p class="dkW19-stage"><strong>回復後</strong><span>正常血糖DKAの後は、再開の時期を循環器と相談</span></p>
       <p class="dkW19-note dkW19-note-exception"><strong>例外：</strong>心不全で入院した2型糖尿病は、禁忌がなく回復した後なら入院中に開始、継続してよい（推奨等級A）。</p>
     </li>
     <li class="dkW19-step">
-      <p class="dkW19-stage dkW19-stage-follow"><strong>退院時：</strong><span>再開するかどうかを決め、退院サマリーに理由とともに書く</span></p>
-      <p class="dkW19-note dkW19-note-discharge">中止したまま退院すると、心不全や腎臓のための薬が戻らない</p>
+      <p class="dkW19-stage dkW19-stage-follow"><strong>退院時：</strong><span>再開せず、外来で再評価する方向で調整</span><span>退院サマリーに理由とともに書く</span><span>患者への休薬時期とシックデイ対応の説明</span></p>
     </li>
     <li class="dkW19-step">
-      <p class="dkW19-stage dkW19-stage-follow"><strong>外来で再評価</strong></p>
+      <p class="dkW19-stage dkW19-stage-follow"><strong>外来で再評価</strong><span>再開するかどうか</span></p>
     </li>
   </ol>
+  <p class="dkW19-note dkW19-note-evidence"><strong class="dkW19-evidence-lead">重症の入院患者に新しく始めても転帰は良くならなかった：</strong>DEFENDER 507例 win ratio 1.01、COVID-19 575例の試験は無益で早期に終了</p>
+  <p class="dkW19-note dkW19-note-discharge">中止したまま退院すると、心不全や腎臓のための薬が戻らない</p>
   <p class="dkW19-summary">コンセンサスは<strong>ルーチンの再開を勧めない</strong>：退院時は再開せず、外来で再評価する方向で</p>
 </div>
 <figcaption>図62. SGLT2阻害薬をいつ再開するか — 入院中は始めず、退院時に決めて書き、外来で再評価する。</figcaption>
@@ -16356,7 +16365,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Imagawa A, et al. Report of the Committee of the Japan Diabetes Society on the Research of Fulminant and Acute-onset Type 1 Diabetes Mellitus: New diagnostic criteria of fulminant type 1 diabetes mellitus (2012). J Diabetes Investig. 2012;3(6):536-539. doi:10.1111/jdi.12024</li>
 <li>Imagawa A, Hanafusa T. Fulminant Type 1 Diabetes—East and West. J Clin Endocrinol Metab. 2023;108(12):e1473-e1478. doi:10.1210/clinem/dgad329</li>
 <li>Abady E, Tamvakologos PI, Mourid MR, et al. A narrative review of the diabetic ketoacidosis and hyperosmolar hyperglycemic state overlap syndrome. Int J Emerg Med. 2025;18:244. doi:10.1186/s12245-025-01078-w</li>
-<li>Lee JH, Vine J, Berg KM, et al. Thiamine as adjunct therapy in diabetic ketoacidosis (DKAT): a double-blind, randomized, placebo-controlled trial. Crit Care. 2026;30:641. doi:10.1186/s13054-026-05952-8</li>
 <li>Miyazaki R, Okano H, Goto S, Tanaka H, Okamoto H. Severity and Clinical Outcomes Among ICU Patients With Diabetic Ketoacidosis: An Analysis of the Japanese Intensive Care Patient Database. Crit Care Explor. 2026;8(8):e1449. doi:10.1097/CCE.0000000000001449</li>
 <li>及川洋一, 島田朗, ほか. Hospitalist. 2016;4(1)（特集：代謝内分泌）.</li>
 <li>Bonora BM, Avogaro A, Fadini GP. Euglycemic Ketoacidosis. Curr Diab Rep. 2020;20:25. doi:10.1007/s11892-020-01307-x</li>

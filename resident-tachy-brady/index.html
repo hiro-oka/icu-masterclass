@@ -2778,7 +2778,7 @@ p.nf-foot.ecg-real-src{overflow-wrap:anywhere}
 figure.fig.ecg-real .ecg-real-sc:focus-visible{outline:2px solid var(--ts-teal);outline-offset:2px}
 figure.fig.ecg-real .ecg-real-sc img{display:block;width:100%;max-width:none;height:auto;border:0;border-radius:0}
 @media screen and (max-width:760px){figure.fig.ecg-real .ecg-real-sc img{width:720px}figure.fig.ecg-real.ecg-real-wide .ecg-real-sc img{width:980px}figure.fig.ecg-real.ecg-real-fit .ecg-real-sc img{width:100%}}
-/* 図13 の凡例の小さな見本（× と破線）を文字の前に置く。殻の figure.fig svg{display:block;width:100%} を打ち消す */
+/* 図14 の凡例の小さな見本（× と破線）を文字の前に置く。殻の figure.fig svg{display:block;width:100%} を打ち消す */
 figure.fig .ecgfblk svg.ecgfblk-sample{display:inline-block;width:auto;height:.9em;margin:0 .2rem 0 0;vertical-align:-.1em}
 /* 写真の問題の答えに添える模式の動く帯（ecgsim）と、覚え方の1行 */
 .ecg-a .ecg-sim{margin:.4rem 0 .2rem}.ecg-a .ecg-sim p.ecg-mo-cap{margin:.2rem 0 0;font-size:.82rem;color:var(--ts-sub)}
@@ -2937,11 +2937,22 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
 
 .tbf1 .tbf1-signs {
   width: fit-content;
-  margin-inline-start: .35rem;
+  position: relative;
+  margin-inline-start: .65rem;
   padding: .25rem .5rem;
-  border-inline-start: var(--tbf1-line-width) solid var(--ts-line);
+  border: 1px solid var(--ts-line);
+  border-radius: .35rem;
   color: var(--ts-sub);
   font-size: .82rem;
+}
+
+.tbf1 .tbf1-signs::before {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: calc(.65rem + 1px);
+  border-top: 1px solid var(--ts-sub);
+  content: "";
 }
 
 .tbf1 .tbf1-signs span {
@@ -3077,8 +3088,10 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
   top: 50%;
   right: 100%;
   width: calc(.55rem + 3px);
-  height: var(--tbf1-line-width);
+  height: .48rem;
   background: var(--tbf1-accent);
+  clip-path: polygon(0 calc(50% - 1px), 55% calc(50% - 1px), 55% 0, 100% 50%, 55% 100%, 55% calc(50% + 1px), 0 calc(50% + 1px));
+  transform: translateY(-50%);
   content: "";
 }
 
@@ -3265,6 +3278,10 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
   font-size: .88rem;
 }
 
+.tbf1 .tbf1-block-degrees {
+  white-space: nowrap;
+}
+
 .tbf1 .tbf1-route::after {
   position: absolute;
   top: 100%;
@@ -3339,12 +3356,25 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
 }
 
 .tbf1 .tbf1-next {
-  margin-top: .65rem;
+  position: relative;
+  margin-top: 1.12rem;
   padding: .18rem .65rem;
   border: 1px solid var(--ts-orange);
   border-radius: .35rem;
   font-size: .86rem;
   font-weight: 700;
+}
+
+.tbf1 .tbf1-next::before {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: calc(2 * var(--tbf1-arrow-size));
+  height: calc(1.12rem + 1px);
+  background: var(--tbf1-return);
+  clip-path: polygon(calc(50% - 1px) 0, calc(50% + 1px) 0, calc(50% + 1px) 70%, 100% 70%, 50% 100%, 0 70%, calc(50% - 1px) 70%);
+  transform: translateX(-50%);
+  content: "";
 }
 
 .tbf1 .tbf1-note {
@@ -3357,21 +3387,22 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
 
 @media screen and (max-width:600px) {
   .tbf1 {
-    --tbf1-inset: .8rem;
+    --tbf1-inset: .9rem;
     --tbf1-mobile-rail: .35rem;
+    --tbf1-decision-x: 21%;
+    --tbf1-path-padding: .6rem;
   }
 
   .tbf1 .tbf1-decision {
-    grid-template-columns: 42% minmax(0, 1fr);
+    grid-template-columns: calc(2 * var(--tbf1-decision-x)) minmax(0, 1fr);
   }
 
   .tbf1 .tbf1-diamond {
     grid-column: 1;
-    width: min(100%, 7rem);
-    justify-self: center;
+    width: 100%;
   }
 
-  .tbf1 .tbf1-start::after {
+  .tbf1 .tbf1-pulse::after {
     position: absolute;
     top: 100%;
     left: 50%;
@@ -3382,8 +3413,8 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
 
   .tbf1 .tbf1-decision::before {
     top: .42rem;
-    left: 21%;
-    width: calc(29% + var(--tbf1-line-width));
+    left: var(--tbf1-decision-x);
+    width: calc(50% - var(--tbf1-decision-x) + var(--tbf1-line-width));
     height: .43rem;
     border-top: var(--tbf1-line-width) solid var(--ts-sub);
     border-left: var(--tbf1-line-width) solid var(--ts-sub);
@@ -3391,112 +3422,129 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
   }
 
   .tbf1 .tbf1-decision::after {
-    left: 21%;
-  }
-
-  .tbf1 .tbf1-signs {
-    margin-inline-start: 0;
+    left: var(--tbf1-decision-x);
   }
 
   .tbf1 .tbf1-paths {
+    position: relative;
     grid-template-columns: minmax(0, 1fr);
     padding-inline: var(--tbf1-inset);
-    container-type: inline-size;
+    row-gap: .6rem;
   }
 
-  .tbf1 .tbf1-urgent,
-  .tbf1 .tbf1-stable {
-    padding-inline: var(--tbf1-inset);
-  }
-
-  .tbf1 .tbf1-urgent::before {
+  .tbf1 .tbf1-paths::before {
     position: absolute;
-    inset: 0 auto 0 calc(-1 * var(--tbf1-mobile-rail));
-    border-left: var(--tbf1-line-width) solid var(--ts-teal);
-    content: "";
-  }
-
-  .tbf1 .tbf1-urgent::after {
-    position: absolute;
-    top: 0;
-    left: calc(-1 * var(--tbf1-mobile-rail));
-    width: calc(21cqw - .58 * var(--tbf1-inset) + var(--tbf1-mobile-rail));
+    top: .85rem;
+    left: var(--tbf1-mobile-rail);
+    width: calc(var(--tbf1-decision-x) - var(--tbf1-mobile-rail) + 2px);
     border-top: var(--tbf1-line-width) solid var(--ts-teal);
     content: "";
   }
 
+  .tbf1 .tbf1-urgent,
+  .tbf1 .tbf1-stable {
+    padding-inline: var(--tbf1-path-padding);
+  }
+
+  .tbf1 .tbf1-urgent::before,
+  .tbf1 .tbf1-stable::before {
+    position: absolute;
+    left: calc(var(--tbf1-mobile-rail) - var(--tbf1-inset));
+    border-left: var(--tbf1-line-width) solid var(--ts-teal);
+    content: "";
+  }
+
+  .tbf1 .tbf1-urgent::before {
+    inset-block: 0 -.6rem;
+  }
+
+  .tbf1 .tbf1-stable::before {
+    top: 0;
+    height: .95rem;
+  }
+
+  .tbf1 .tbf1-stable .tbf1-branch {
+    align-self: start;
+    padding: 0;
+  }
+
+  .tbf1 .tbf1-stable .tbf1-branch::before {
+    top: .95rem;
+    right: 100%;
+    width: calc(var(--tbf1-inset) - var(--tbf1-mobile-rail) + var(--tbf1-path-padding));
+    height: 0;
+    border-right: 0;
+  }
+
+  .tbf1 .tbf1-stable .tbf1-branch::after {
+    top: .95rem;
+    left: 0;
+    border: var(--tbf1-arrow-size) solid transparent;
+    border-right: 0;
+    border-left-color: var(--tbf1-accent);
+    transform: translate(-100%, calc(-50% + 1px));
+  }
+
   .tbf1 .tbf1-urgent .tbf1-branch::before {
     right: 50%;
-    left: calc(21cqw - 1.58 * var(--tbf1-inset));
+    left: calc(var(--tbf1-decision-x) - .58 * (var(--tbf1-inset) + var(--tbf1-path-padding)));
     width: auto;
     border-right: var(--tbf1-branch-width) solid var(--tbf1-accent);
     border-left: 0;
   }
 
-  .tbf1 .tbf1-stable .tbf1-branch {
-    align-self: flex-start;
-    padding: .55rem 0 0 .5rem;
+  .tbf1 .tbf1-urgent {
+    --tbf1-exit-width: calc(var(--tbf1-inset) + var(--tbf1-path-padding) - var(--tbf1-mobile-rail) + 1px);
   }
 
-  .tbf1 .tbf1-stable .tbf1-branch::before {
-    top: 0;
-    right: 100%;
-    bottom: .82rem;
-    width: calc(var(--tbf1-inset) + var(--tbf1-mobile-rail));
-    height: auto;
-    border: 0;
-    border-bottom: var(--tbf1-line-width) solid var(--tbf1-accent);
-    border-left: var(--tbf1-line-width) solid var(--tbf1-accent);
+  .tbf1 .tbf1-action::after {
+    width: var(--tbf1-exit-width);
+    border-top: 0;
   }
 
-  .tbf1 .tbf1-stable .tbf1-branch::after {
-    top: auto;
-    bottom: calc(.82rem - var(--tbf1-arrow-size) + 1px);
-    left: 0;
-    border: var(--tbf1-arrow-size) solid transparent;
-    border-right: 0;
-    border-left-color: var(--tbf1-accent);
-    transform: none;
-  }
-
-  .tbf1 .tbf1-stable .tbf1-branch span::after {
-    position: absolute;
-    top: 100%;
-    left: 2.5rem;
-    height: .28rem;
-    border-left: var(--tbf1-line-width) solid var(--tbf1-accent);
-    content: "";
-  }
-
-  .tbf1 .tbf1-action::after,
+  .tbf1 .tbf1-action > :last-child::after,
   .tbf1 .tbf1-action + .tbf1-action > :last-child::after {
-    width: calc(var(--tbf1-inset) + var(--tbf1-mobile-rail) + 1px);
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: var(--tbf1-exit-width);
+    height: .48rem;
+    border: 0;
+    background: var(--tbf1-return);
+    clip-path: polygon(0 calc(50% - 1px), calc(100% - .34rem) calc(50% - 1px), calc(100% - .34rem) 0, 100% 50%, calc(100% - .34rem) 100%, calc(100% - .34rem) calc(50% + 1px), 0 calc(50% + 1px));
+    transform: translateY(-50%);
+    content: "";
   }
 
   .tbf1 .tbf1-stable::after {
     position: absolute;
-    inset: 0 calc(-1 * var(--tbf1-mobile-rail)) 0 auto;
+    inset: -.6rem calc(var(--tbf1-mobile-rail) - var(--tbf1-inset)) 0 auto;
     border-right: var(--tbf1-line-width) solid var(--tbf1-return);
     content: "";
   }
 
   .tbf1 .tbf1-stable-paths {
     grid-template-columns: minmax(0, 1fr);
-    gap: .85rem;
+    gap: .65rem;
     padding: .65rem 0 0 .65rem;
   }
 
   .tbf1 .tbf1-stable-paths::before {
-    top: .25rem;
+    top: .28rem;
     left: 0;
-    width: calc(2.5rem + var(--tbf1-line-width));
-    height: .4rem;
+    width: calc(2rem + 1px);
+    height: .37rem;
     border-top: var(--tbf1-line-width) solid var(--tbf1-accent);
   }
 
-  .tbf1 .tbf1-stable-paths::after,
-  .tbf1 .tbf1-route::after {
-    content: none;
+  .tbf1 .tbf1-stable-paths::after {
+    top: 0;
+    right: auto;
+    left: 2rem;
+    width: 0;
+    height: .28rem;
+    border-right: 0;
+    border-top: 0;
   }
 
   .tbf1 .tbf1-route {
@@ -3508,48 +3556,64 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
     top: 50%;
     right: 100%;
     width: calc(.65rem + 1px);
-    border-top: var(--tbf1-line-width) solid var(--tbf1-accent);
+    height: .48rem;
+    background: var(--tbf1-accent);
+    clip-path: polygon(0 calc(50% - 1px), 65% calc(50% - 1px), 65% 0, 100% 50%, 65% 100%, 65% calc(50% + 1px), 0 calc(50% + 1px));
+    transform: translateY(-50%);
     content: "";
   }
 
   .tbf1 .tbf1-route:first-child::before,
   .tbf1 .tbf1-route:last-child .tbf1-route-title::after {
     position: absolute;
-    top: 0;
-    bottom: -.85rem;
+    inset-block: 0 -.65rem;
     left: -.65rem;
     border-left: var(--tbf1-line-width) solid var(--tbf1-accent);
     content: "";
   }
 
   .tbf1 .tbf1-route:last-child .tbf1-route-title::after {
-    top: -1px;
-    bottom: 50%;
+    inset-block: -1px 50%;
     left: calc(-.65rem - 1px);
   }
 
-  .tbf1 .tbf1-matrix::after,
-  .tbf1 .tbf1-rhythm::after {
-    position: absolute;
-    top: 50%;
-    left: 100%;
-    width: calc(var(--tbf1-inset) + var(--tbf1-mobile-rail) + 1px);
-    border-top: var(--tbf1-line-width) solid var(--tbf1-return);
-    content: "";
+  .tbf1 .tbf1-route::after {
+    top: auto;
+    right: calc(var(--tbf1-mobile-rail) - var(--tbf1-inset) - var(--tbf1-path-padding));
+    bottom: .45rem;
+    left: auto;
+    width: calc(var(--tbf1-inset) + var(--tbf1-path-padding) - var(--tbf1-mobile-rail) + 1px);
+    height: .48rem;
+    clip-path: polygon(0 calc(50% - 1px), calc(100% - .34rem) calc(50% - 1px), calc(100% - .34rem) 0, 100% 50%, calc(100% - .34rem) 100%, calc(100% - .34rem) calc(50% + 1px), 0 calc(50% + 1px));
+    transform: none;
   }
 
   .tbf1 .tbf1-matrix {
     grid-template-columns: minmax(3.75rem, .62fr) repeat(2, minmax(0, 1fr));
   }
 
+  .tbf1 .tbf1-merge {
+    padding-top: .7rem;
+  }
+
   .tbf1 .tbf1-merge::before {
     top: 0;
-    right: calc(var(--tbf1-inset) - var(--tbf1-mobile-rail));
-    left: 50%;
-    height: calc(.8rem + var(--tbf1-line-width));
+    right: var(--tbf1-mobile-rail);
+    left: auto;
+    width: var(--tbf1-line-width);
+    height: .7rem;
     border: 0;
-    border-right: var(--tbf1-line-width) solid var(--tbf1-return);
-    border-bottom: var(--tbf1-line-width) solid var(--tbf1-return);
+    background: var(--tbf1-return);
+  }
+
+  .tbf1 .tbf1-merge::after {
+    content: none;
+  }
+
+  .tbf1 .tbf1-cause::before {
+    right: calc(var(--tbf1-mobile-rail) - 1px);
+    left: auto;
+    transform: translateX(calc(50% - 1px));
   }
 }
 
@@ -3588,6 +3652,10 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
 .tbfaf {
   --tbfaf-stroke: 2px;
   --tbfaf-branch-height: 1rem;
+  --tbfaf-route-height: 2.8rem;
+  --tbfaf-rail: .9rem;
+  --tbfaf-outcome-inset: .4rem;
+  --tbfaf-outcome-link: calc(var(--tbfaf-rail) / 2 + var(--tbfaf-outcome-inset));
   --tbfaf-route-color: var(--ts-teal);
   --tbfaf-center-column: minmax(0, 1.8fr);
   --tbfaf-side-column: minmax(0, 1fr);
@@ -3614,6 +3682,16 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
 .tbfaf p,
 .tbfaf ul {
   margin: 0;
+}
+
+.tbfaf .tbfaf-map {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--tbfaf-rail) minmax(0, 1fr) var(--tbfaf-rail);
+}
+
+.tbfaf .tbfaf-map > * {
+  grid-column: 2;
 }
 
 .tbfaf .tbfaf-node {
@@ -3653,7 +3731,7 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: var(--ts-teal);
+  background: var(--tbfaf-route-color);
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   content: "";
 }
@@ -3661,6 +3739,10 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
 .tbfaf .tbfaf-decision::after {
   inset: 2px 5px;
   background: var(--ts-paper);
+}
+
+.tbfaf .tbfaf-decision-unstable {
+  --tbfaf-route-color: var(--ts-rose);
 }
 
 .tbfaf .tbfaf-decision-wpw {
@@ -3707,7 +3789,8 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
 }
 
 .tbfaf .tbfaf-exit {
-  width: calc(100% - .8rem);
+  isolation: isolate;
+  width: calc(100% - 2 * var(--tbfaf-outcome-inset));
   justify-self: center;
 }
 
@@ -3722,7 +3805,7 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
 .tbfaf .tbfaf-exit::before {
   position: absolute;
   top: 0;
-  width: calc((100% + .8rem) * 1.4);
+  width: calc((100% + 2 * var(--tbfaf-outcome-inset)) * 1.4);
   height: var(--tbfaf-stroke);
   background: var(--tbfaf-route-color);
   content: "";
@@ -3752,7 +3835,7 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
 
 .tbfaf .tbfaf-route {
   flex: 1 0 auto;
-  min-height: 2.8rem;
+  min-height: var(--tbfaf-route-height);
 }
 
 .tbfaf .tbfaf-link,
@@ -3795,6 +3878,26 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
   background: var(--ts-paper);
   font-size: .82rem;
   font-weight: 700;
+}
+
+.tbfaf .tbfaf-bypass {
+  display: none;
+}
+
+.tbfaf .tbfaf-strategy {
+  color: var(--tbfaf-route-color);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.tbfaf .tbfaf-rate {
+  width: fit-content;
+  margin-inline: auto;
+  padding: .2rem .6rem;
+  border: 1px solid var(--ts-teal);
+  border-radius: .35rem;
+  color: var(--ts-ink);
+  background: var(--ts-teal-s);
 }
 
 .tbfaf .tbfaf-alert {
@@ -3934,7 +4037,48 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
   font-size: 1rem;
 }
 
+.tbfaf .tbfaf-exit::after {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--tbfaf-route-height) + 1rem);
+  height: var(--tbfaf-stroke);
+  background: var(--ts-sub);
+  content: "";
+}
+
+.tbfaf .tbfaf-stage-left .tbfaf-exit::after {
+  inset-inline: calc(-1 * var(--tbfaf-outcome-link)) 50%;
+}
+
+.tbfaf .tbfaf-stage-right .tbfaf-exit::after {
+  inset-inline: 50% calc(-1 * var(--tbfaf-outcome-link));
+}
+
+.tbfaf .tbfaf-map > .tbfaf-trace {
+  position: absolute;
+  inset: calc(var(--tbfaf-branch-height) + var(--tbfaf-route-height) + 1rem) auto .675rem 50%;
+  width: var(--tbfaf-stroke);
+  background: var(--ts-sub);
+  transform: translateX(-50%);
+}
+
+/* The side rails start at the shock and observation forks and join below the target. */
+.tbfaf .tbfaf-map > .tbfaf-trace-left {
+  grid-area: 4 / 1 / 17 / 2;
+}
+
+.tbfaf .tbfaf-map > .tbfaf-trace-right {
+  grid-area: 7 / 3 / 17 / 4;
+}
+
+.tbfaf .tbfaf-map > .tbfaf-follow-link {
+  grid-column: 1 / -1;
+  background: linear-gradient(var(--ts-sub), var(--ts-sub))
+    center / calc(100% - var(--tbfaf-rail)) var(--tbfaf-stroke) no-repeat;
+}
+
 .tbfaf .tbfaf-follow {
+  width: 100%;
   font-weight: 600;
 }
 
@@ -3949,102 +4093,195 @@ figure.fig .tb-chartbox svg.tb-chart{display:block;width:100%;height:auto}
 
 @media screen and (max-width:600px) {
   .tbfaf {
-    --tbfaf-rail: .45rem;
-    --tbfaf-rail-gap: 1.15rem;
+    --tbfaf-rail: .55rem;
+    --tbfaf-outcome-inset: 0rem;
     padding: .65rem;
   }
 
-  .tbfaf .tbfaf-fork,
-  .tbfaf .tbfaf-options {
-    display: flex;
-    flex-direction: column;
+  .tbfaf .tbfaf-fork {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .tbfaf .tbfaf-fork::after,
-  .tbfaf .tbfaf-options::after {
+  .tbfaf .tbfaf-fork::after {
     position: absolute;
-    inset: var(--tbfaf-branch-height) 50% auto var(--tbfaf-rail);
+    inset: var(--tbfaf-branch-height) 25% auto;
     height: var(--tbfaf-stroke);
     background: var(--ts-teal);
     content: "";
   }
 
-  .tbfaf .tbfaf-exit {
-    width: auto;
-    margin-inline-start: var(--tbfaf-rail-gap);
-    padding-block: .65rem .75rem;
-  }
-
-  .tbfaf .tbfaf-stage .tbfaf-exit::before {
-    inset: .65rem 50% auto calc(var(--tbfaf-rail) - var(--tbfaf-rail-gap));
-    width: auto;
-  }
-
-  .tbfaf .tbfaf-exit::after,
-  .tbfaf .tbfaf-option::before {
-    position: absolute;
-    inset: 0 auto 0 calc(var(--tbfaf-rail) - var(--tbfaf-rail-gap));
-    width: var(--tbfaf-stroke);
-    background: var(--ts-teal);
-    content: "";
-  }
-
-  .tbfaf .tbfaf-continue::before {
-    position: absolute;
-    inset: 0 50% auto var(--tbfaf-rail);
-    height: var(--tbfaf-stroke);
-    background: var(--ts-teal);
-    content: "";
-  }
-
-  .tbfaf .tbfaf-options {
-    width: 100%;
-  }
-
+  .tbfaf .tbfaf-exit,
+  .tbfaf .tbfaf-continue,
   .tbfaf .tbfaf-option {
-    margin-inline: var(--tbfaf-rail-gap);
-    padding: .65rem 0 0;
+    display: contents;
   }
 
-  .tbfaf .tbfaf-option:last-child::before {
-    bottom: auto;
-    height: calc(.65rem + var(--tbfaf-stroke));
+  .tbfaf .tbfaf-exit::before,
+  .tbfaf .tbfaf-exit::after {
+    content: none;
   }
 
-  .tbfaf .tbfaf-option .tbfaf-route {
-    isolation: isolate;
+  .tbfaf .tbfaf-fork .tbfaf-route,
+  .tbfaf .tbfaf-options .tbfaf-route {
+    grid-row: 1;
   }
 
-  .tbfaf .tbfaf-option .tbfaf-route::before {
-    inset: 0 50% 0 calc(var(--tbfaf-rail) - var(--tbfaf-rail-gap));
-    width: auto;
-    border-top: var(--tbfaf-stroke) solid var(--ts-teal);
-    border-right: var(--tbfaf-stroke) solid var(--ts-teal);
-    background: none;
-    transform: none;
+  .tbfaf .tbfaf-stage-left .tbfaf-exit .tbfaf-route,
+  .tbfaf .tbfaf-stage-right .tbfaf-continue .tbfaf-route,
+  .tbfaf .tbfaf-option:first-child .tbfaf-route {
+    grid-column: 1;
   }
 
-  .tbfaf .tbfaf-option:first-child .tbfaf-return::after,
-  .tbfaf .tbfaf-option:last-child .tbfaf-return::after {
-    inset: auto calc(var(--tbfaf-rail) - var(--tbfaf-rail-gap)) 0 50%;
-    width: auto;
+  .tbfaf .tbfaf-stage-right .tbfaf-exit .tbfaf-route,
+  .tbfaf .tbfaf-stage-left .tbfaf-continue .tbfaf-route,
+  .tbfaf .tbfaf-option:last-child .tbfaf-route {
+    grid-column: 2;
   }
 
-  .tbfaf .tbfaf-option:last-child::after {
+  .tbfaf .tbfaf-exit .tbfaf-route {
+    z-index: 1;
+    background: linear-gradient(var(--tbfaf-route-color), var(--tbfaf-route-color))
+      left top / 50% var(--tbfaf-stroke) no-repeat;
+  }
+
+  .tbfaf .tbfaf-stage-left .tbfaf-exit .tbfaf-route {
+    background-position: right top;
+  }
+
+  .tbfaf .tbfaf-continue .tbfaf-route::after,
+  .tbfaf .tbfaf-option:last-child .tbfaf-route::after {
+    content: none;
+  }
+
+  .tbfaf .tbfaf-outcome,
+  .tbfaf .tbfaf-drug {
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: calc(75% - .5rem);
+    margin-inline: 0;
+  }
+
+  .tbfaf .tbfaf-stage-right .tbfaf-outcome,
+  .tbfaf .tbfaf-option:last-child .tbfaf-drug {
+    justify-self: end;
+  }
+
+  .tbfaf .tbfaf-outcome::after {
     position: absolute;
-    inset: 0 calc(var(--tbfaf-rail) - var(--tbfaf-rail-gap)) 0 auto;
-    width: var(--tbfaf-stroke);
+    top: calc(1rem - 1px);
+    right: 100%;
+    width: calc(var(--tbfaf-outcome-link) + 1px);
+    height: var(--tbfaf-stroke);
+    background: var(--ts-sub);
+    content: "";
+  }
+
+  .tbfaf .tbfaf-stage-right .tbfaf-outcome::after {
+    right: auto;
+    left: 100%;
+  }
+
+  .tbfaf .tbfaf-bypass {
+    position: relative;
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    pointer-events: none;
+  }
+
+  .tbfaf .tbfaf-fork .tbfaf-bypass {
+    grid-row: 2 / 4;
+    border-bottom: var(--tbfaf-stroke) solid var(--ts-teal);
+  }
+
+  .tbfaf .tbfaf-stage-left .tbfaf-bypass {
+    margin-inline: 50% calc(25% - var(--tbfaf-stroke) / 2);
+    border-right: var(--tbfaf-stroke) solid var(--ts-teal);
+  }
+
+  .tbfaf .tbfaf-stage-right .tbfaf-bypass {
+    margin-inline: calc(25% - var(--tbfaf-stroke) / 2) 50%;
+    border-left: var(--tbfaf-stroke) solid var(--ts-teal);
+  }
+
+  .tbfaf .tbfaf-fork {
+    grid-template-rows: auto auto .65rem 1rem auto;
+  }
+
+  .tbfaf .tbfaf-continue::after {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    justify-self: center;
+    width: .56rem;
+    background: var(--ts-teal);
+    clip-path: polygon(calc(50% - var(--tbfaf-stroke) / 2) 0,
+      calc(50% + var(--tbfaf-stroke) / 2) 0,
+      calc(50% + var(--tbfaf-stroke) / 2) calc(100% - .4rem),
+      100% calc(100% - .4rem), 50% 100%, 0 calc(100% - .4rem),
+      calc(50% - var(--tbfaf-stroke) / 2) calc(100% - .4rem));
+    content: "";
+  }
+
+  .tbfaf .tbfaf-causes {
+    grid-column: 1 / -1;
+    grid-row: 5;
+  }
+
+  .tbfaf .tbfaf-options {
+    grid-template-rows: auto auto .9rem auto 1.35rem;
+  }
+
+  .tbfaf .tbfaf-option:last-child .tbfaf-drug {
+    grid-row: 4;
+  }
+
+  .tbfaf .tbfaf-options .tbfaf-bypass {
+    grid-column: 2;
+    grid-row: 2 / 4;
+  }
+
+  .tbfaf .tbfaf-options .tbfaf-bypass::before,
+  .tbfaf .tbfaf-options .tbfaf-bypass::after {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
     background: var(--ts-teal);
     content: "";
   }
 
-  .tbfaf .tbfaf-merge::before {
-    inset: calc(-1 * var(--tbfaf-stroke)) var(--tbfaf-rail) 0 50%;
-    width: auto;
-    border-top: var(--tbfaf-stroke) solid var(--ts-teal);
-    border-left: var(--tbfaf-stroke) solid var(--ts-teal);
-    background: none;
-    transform: none;
+  .tbfaf .tbfaf-options .tbfaf-bypass::before {
+    inset-block: 0;
+    width: var(--tbfaf-stroke);
+  }
+
+  .tbfaf .tbfaf-options .tbfaf-bypass::after {
+    bottom: 0;
+    width: .56rem;
+    height: .4rem;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  .tbfaf .tbfaf-option:first-child .tbfaf-return {
+    grid-column: 1;
+    grid-row: 3 / 6;
+  }
+
+  .tbfaf .tbfaf-option:last-child .tbfaf-return {
+    grid-column: 2;
+    grid-row: 5;
+  }
+
+  .tbfaf .tbfaf-return::after {
+    width: 50%;
+  }
+
+  .tbfaf .tbfaf-option:first-child .tbfaf-return::after {
+    right: 0;
+  }
+
+  .tbfaf .tbfaf-option:last-child .tbfaf-return::after {
+    left: 0;
   }
 }
 /* tbfbr */
@@ -5001,6 +5238,56 @@ figure.fig.cx-fig svg{filter:none !important}
 .sf-dose-k b{font-size:1.15rem;color:var(--ts-rose);font-variant-numeric:tabular-nums}
 .sf-dose-k small{font-size:.74rem;font-weight:700;color:var(--ts-sub);margin-left:.2em}
 @media screen and (max-width:640px){.sf-dose-g{grid-template-columns:1fr}}
+
+/* EVD の高さ（図20a）と閉じて読む（図20b）（2026-12-06 作り直し） */
+.sf-ev{max-width:600px;margin:0 auto}
+.sf-ev svg{display:block;width:100%;height:auto;font-family:inherit;overflow:visible}
+.sf-ev text{font-size:21px;font-weight:700;fill:var(--ts-ink)}
+.sf-ev .sm{font-size:18px;font-weight:600;fill:var(--ts-sub)}
+.sf-ev .b{font-weight:800}
+.sf-ev .k-teal{fill:var(--ts-teal)}.sf-ev .k-rose{fill:var(--ts-rose)}.sf-ev .k-orange{fill:var(--ts-orange)}
+.sf-ev .halo{paint-order:stroke;stroke:var(--ts-paper);stroke-width:6px;stroke-linejoin:round}
+.sf-ev .head{fill:var(--ts-paper);stroke:var(--ts-sub);stroke-width:2.5}
+.sf-ev .vent{fill:var(--ts-violet-s);stroke:var(--ts-violet);stroke-width:2}
+.sf-ev .cath{fill:none;stroke:var(--ts-teal);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.sf-ev .cath.off{stroke:var(--ts-line)}
+.sf-ev .liq{fill:none;stroke:var(--ts-teal);stroke-opacity:.28;stroke-width:14;stroke-linecap:round}
+.sf-ev .press{fill:none;stroke:var(--ts-rose);stroke-width:10;stroke-linecap:round;stroke-linejoin:round;opacity:.38}
+.sf-ev .part{fill:var(--ts-paper);stroke:var(--ts-sub);stroke-width:2}
+.sf-ev .chm{fill:var(--ts-teal-s);stroke:var(--ts-teal);stroke-width:2.5}
+.sf-ev .zero{stroke:var(--ts-sub);stroke-width:1.6;stroke-dasharray:6 6;fill:none}
+.sf-ev .lvl{stroke:var(--ts-teal);stroke-width:2.5;stroke-dasharray:10 6;fill:none}
+.sf-ev .arw{stroke:var(--ts-teal);stroke-width:3;fill:none}
+.sf-ev .ax{stroke:var(--ts-sub);stroke-width:1.6;fill:none}
+.sf-ev .ldr{stroke:var(--ts-sub);stroke-width:1.4;fill:none}
+.sf-ev .clamp{stroke:var(--ts-rose);stroke-width:4.5;stroke-linecap:round}
+.sf-ev .mon{fill:var(--ts-paper);stroke:var(--ts-ink);stroke-width:2.5}
+.sf-ev .wave{fill:none;stroke:var(--ts-rose);stroke-width:2.5;stroke-linejoin:round}
+.sf-ev-ctl{display:grid;gap:.25rem;max-width:600px;margin:.4rem auto 0;padding:.55rem .9rem .65rem;border:1.5px solid var(--ts-teal);border-radius:12px;background:var(--ts-teal-s)}
+.sf-ev-ctl span{font-size:max(12px,.86rem);font-weight:700;color:var(--ts-ink)}
+.sf-ev-ctl input[type=range]{width:100%;accent-color:var(--ts-teal)}
+@media print{.sf-ev-ctl{display:none}}
+/* 髄液の流れ（図18）と EVD と脳実質センサー（図25）：名前を絵の横に直接置く（2026-12-06 作り直し） */
+.sf-lab{position:relative;margin:0 auto}
+.sf-lab>svg{display:block;width:100%;height:auto;font-family:inherit;overflow:hidden}
+.sf-lab text{font-weight:800;fill:#1f2a30;paint-order:stroke;stroke:#fff;stroke-linejoin:round}
+.sf-lab text.k-teal{fill:#0f6f73}.sf-lab text.k-orange{fill:#b85a12}.sf-lab text.k-rose{fill:#b0345a}
+.sf-lab .ldr{stroke:#5d646b;fill:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sf-lab{background:#fff;border-radius:10px;padding:.3rem}}
+:root[data-theme="dark"] .sf-lab{background:#fff;border-radius:10px;padding:.3rem}
+.sf-lab-note{list-style:none;margin:.55rem auto 0;padding:0;display:grid;gap:.3rem;font-size:.9rem;line-height:1.55;color:var(--ts-ink)}
+.sf-lab-note b{font-weight:800;color:var(--ts-teal)}
+.sf-il2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}
+.sf-il2 .p{margin:0;min-width:0}
+.sf-il2 .h{margin:0 0 .4rem;padding:.3rem .6rem;border-radius:8px;background:var(--ts-teal-s);color:var(--ts-ink);font-weight:800;font-size:.95rem;text-align:center;line-height:1.4}
+.sf-ox{margin:.5rem 0 0;display:grid;gap:.3rem}
+.sf-ox p{margin:0;display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.35rem .7rem;border:1.5px solid var(--ts-line);border-radius:8px;font-size:.9rem;font-weight:700;color:var(--ts-ink);line-height:1.4}
+.sf-ox p b{font-size:1.25rem;font-weight:800;line-height:1;white-space:nowrap}
+.sf-ox p.y{border-color:var(--ts-teal);background:var(--ts-teal-s)}.sf-ox p.y b{color:var(--ts-teal)}
+.sf-ox p.n b{color:var(--ts-rose)}
+.sf-ox p small{font-size:.78rem;font-weight:700;color:var(--ts-sub);margin-left:.3rem}
+@media screen and (max-width:640px){.sf-il2{grid-template-columns:1fr;gap:1.5rem}}
+@media print{.sf-il2,.sf-lab{break-inside:avoid}}
 </style>
 <style id="vf-css">
 /* */
@@ -5679,7 +5966,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">頻脈・徐脈の初期対応</h1>
 <p class="sub">ICU のベッドサイドで、不安定かを見て、電気か薬かを選び、原因を直すまで。心房細動を中心に</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-10</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-13</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -5740,8 +6027,8 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
   <p class="tbf1-pulse"><b>まず脈を触れる</b><span>触れなければ → 心停止の手順へ</span></p>
 
   <div class="tbf1-decision">
-    <p class="tbf1-diamond">不安定か</p>
-    <p class="tbf1-signs">
+    <p class="tbf1-diamond" aria-describedby="tbf1-signs">不安定か</p>
+    <p class="tbf1-signs" id="tbf1-signs">
       <span>低血圧／意識障害／</span><span>ショック／胸痛／心不全</span>
     </p>
   </div>
@@ -5750,11 +6037,11 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
     <section class="tbf1-urgent" aria-labelledby="tbf1-yes">
       <p class="tbf1-branch"><span id="tbf1-yes">はい</span></p>
       <p class="tbf1-priority">診断より先に手を動かす</p>
-      <div class="tbf1-actions">
-        <p class="tbf1-action">
+      <div class="tbf1-actions" role="list">
+        <p class="tbf1-action" role="listitem">
           <span class="tbf1-action-type">頻脈</span><span>→ 同期電気ショック</span>
         </p>
-        <p class="tbf1-action">
+        <p class="tbf1-action" role="listitem">
           <span class="tbf1-action-type">徐脈</span><span>→ アトロピン</span><span>→ 経皮ペーシング</span>
         </p>
       </div>
@@ -5789,7 +6076,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
           <p class="tbf1-route-title" id="tbf1-slow">徐脈</p>
           <p class="tbf1-step">型を読む</p>
           <p class="tbf1-rhythm">
-            <span>洞徐脈／</span><span>房室ブロック<wbr>（1度、2度、3度）／</span><span>接合部調律</span>
+            <span>洞徐脈／</span><span>房室ブロック<wbr><span class="tbf1-block-degrees">（1度、2度、3度）／</span></span><span>接合部調律</span>
           </p>
         </section>
       </div>
@@ -5801,8 +6088,8 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
       <p class="tbf1-cause-title">原因を探して直す</p>
       <p class="tbf1-cause-list"><span>K と Mg／</span><span>酸素／</span><span>体液量／</span><span>薬／</span><span>痛みと離脱／</span><span>感染／</span><span>体温</span></p>
     </div>
+    <p class="tbf1-next">次の一手と相談（§6）</p>
   </div>
-  <p class="tbf1-next">次の一手と相談（§6）</p>
   <p class="tbf1-note"><span>QRS＝心室の興奮の波、</span><span>VT＝心室頻拍、</span><span>WPW＝早期興奮症候群、</span><span>K＝カリウム、</span><span>Mg＝マグネシウム</span></p>
 </div>
 <figcaption>図1. <b>不安定なら手を動かし、安定なら型を読む。どの道も最後は原因を直す</b></figcaption>
@@ -5999,21 +6286,23 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <p class="rd-lead">原因を直しても速く、それが循環に響いていれば薬を使います。心拍数を下げるか（レートコントロール）、洞調律に戻すか（リズムコントロール）を選びます（図4）。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="tbfaf">
-  <p class="tbfaf-node tbfaf-start">新しい心房細動</p>
-  <div class="tbfaf-link" aria-hidden="true"></div>
+  <div class="tbfaf-map">
+    <p class="tbfaf-node tbfaf-start">新しい心房細動</p>
+    <div class="tbfaf-link" aria-hidden="true"></div>
 
-  <div class="tbfaf-stage tbfaf-stage-left">
-    <p class="tbfaf-decision"><span>不安定か</span></p>
-    <div class="tbfaf-fork">
+    <p class="tbfaf-decision tbfaf-decision-unstable"><span>不安定か</span></p>
+    <div class="tbfaf-fork tbfaf-stage-left">
       <div class="tbfaf-exit tbfaf-rose">
         <div class="tbfaf-route"><span>はい</span></div>
-        <div class="tbfaf-node tbfaf-alert">
+        <div class="tbfaf-node tbfaf-outcome tbfaf-alert">
+          <p class="tbfaf-strategy">リズムコントロール</p>
           <p>同期電気ショック</p>
           <p class="tbfaf-note">再発が多い → 原因の是正と薬を足す</p>
         </div>
       </div>
       <div class="tbfaf-continue">
         <div class="tbfaf-route"><span>いいえ</span></div>
+        <div class="tbfaf-bypass" aria-hidden="true"></div>
         <div class="tbfaf-node tbfaf-causes">
           <div class="tbfaf-cause-heading">
             <p>① まず原因を直す</p>
@@ -6030,61 +6319,65 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="tbfaf-link" aria-hidden="true"></div>
-  <div class="tbfaf-stage tbfaf-stage-right">
-    <p class="tbfaf-decision"><span>まだ速いか</span></p>
-    <div class="tbfaf-fork">
+    <div class="tbfaf-link" aria-hidden="true"></div>
+    <p class="tbfaf-decision"><span>原因を直しても<br>まだ速いか</span></p>
+    <div class="tbfaf-fork tbfaf-stage-right">
       <div class="tbfaf-exit tbfaf-neutral">
         <div class="tbfaf-route"><span>いいえ</span></div>
-        <p class="tbfaf-node tbfaf-observe">経過を見る</p>
+        <p class="tbfaf-node tbfaf-outcome tbfaf-observe">経過を見る</p>
       </div>
       <div class="tbfaf-continue">
         <div class="tbfaf-route"><span>はい</span></div>
+        <div class="tbfaf-bypass" aria-hidden="true"></div>
       </div>
     </div>
-  </div>
 
-  <div class="tbfaf-stage tbfaf-stage-right">
     <p class="tbfaf-decision tbfaf-decision-wpw"><span>WPW か<br>（速く、幅広く、<br>不規則）</span></p>
-    <div class="tbfaf-fork">
+    <div class="tbfaf-fork tbfaf-stage-right">
       <div class="tbfaf-exit tbfaf-rose">
         <div class="tbfaf-route"><span>はい</span></div>
-        <p class="tbfaf-node tbfaf-alert">房室結節を止める<br>薬は使わない<br>→ <span class="tbfaf-term">電気ショックか</span><wbr><span class="tbfaf-term">プロカインアミド</span></p>
+        <div class="tbfaf-node tbfaf-outcome tbfaf-alert">
+          <p class="tbfaf-strategy">リズムコントロール</p>
+          <p>房室結節を止める<br>薬は使わない<br>→ <span class="tbfaf-term">電気ショックか</span><wbr><span class="tbfaf-term">プロカインアミド</span></p>
+        </div>
       </div>
       <div class="tbfaf-continue">
         <div class="tbfaf-route"><span>いいえ</span></div>
+        <div class="tbfaf-bypass" aria-hidden="true"></div>
       </div>
     </div>
-  </div>
 
-  <div class="tbfaf-stage">
-    <p class="tbfaf-decision"><span>心臓が弱い／<br>血圧が低い</span></p>
+    <p class="tbfaf-strategy tbfaf-rate">レートコントロール</p>
+    <div class="tbfaf-link" aria-hidden="true"></div>
+    <p class="tbfaf-decision"><span>心臓が弱いか／<br>血圧が低いか</span></p>
     <div class="tbfaf-options">
       <div class="tbfaf-option">
         <div class="tbfaf-route"><span>はい</span></div>
         <div class="tbfaf-node tbfaf-drug">
-          <p>アミオダロン／<br>ランジオロール（少量から）</p>
+          <p>アミオダロン／<br><span class="tbfaf-term">ランジオロール</span><wbr><span class="tbfaf-term">（少量から）</span></p>
           <p class="tbfaf-note">Ca 拮抗薬は使わない</p>
         </div>
         <div class="tbfaf-return" aria-hidden="true"></div>
       </div>
       <div class="tbfaf-option">
         <div class="tbfaf-route"><span>いいえ</span></div>
+        <div class="tbfaf-bypass" aria-hidden="true"></div>
         <div class="tbfaf-node tbfaf-drug">
-          <p>β遮断薬（ランジオロール）／<br>Ca 拮抗薬</p>
+          <p>β遮断薬<wbr><span class="tbfaf-term">（ランジオロール）／</span><br>Ca 拮抗薬</p>
           <p class="tbfaf-note">ジゴキシンは遅い、補助に</p>
         </div>
         <div class="tbfaf-return" aria-hidden="true"></div>
       </div>
     </div>
     <div class="tbfaf-link tbfaf-merge" aria-hidden="true"></div>
-  </div>
 
-  <p class="tbfaf-node tbfaf-wide tbfaf-target">目標は心拍数110未満</p>
-  <div class="tbfaf-link tbfaf-neutral" aria-hidden="true"></div>
-  <p class="tbfaf-node tbfaf-wide tbfaf-follow">抗凝固は一律に始めない → 退院の後も追う（CHA2DS2-VA）</p>
+    <p class="tbfaf-node tbfaf-wide tbfaf-target">目標は心拍数110未満</p>
+    <div class="tbfaf-link tbfaf-neutral tbfaf-follow-link" aria-hidden="true"></div>
+    <div class="tbfaf-trace tbfaf-trace-left" aria-hidden="true"></div>
+    <div class="tbfaf-trace tbfaf-trace-right" aria-hidden="true"></div>
+    <p class="tbfaf-node tbfaf-wide tbfaf-follow">抗凝固は一律に始めない → 退院の後も追う（CHA2DS2-VA）</p>
+  </div>
 
   <p class="tbfaf-glossary">WPW＝早期興奮症候群、K＝カリウム、Mg＝マグネシウム、Ca＝カルシウム、CHA2DS2-VA＝心房細動の脳梗塞の危険の点数</p>
 </div>

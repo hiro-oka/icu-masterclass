@@ -5440,7 +5440,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Latronico CritCare2023、Pierre AnnIntensiveCare2026 をもとに作図。略語：CIW＝重症疾患関連筋力低下、ICAP、ALTOS、EPaNIC＝研究の名前、ARDS＝急性呼吸窮迫症候群、VO₂peak＝最高酸素摂取量、MRC sum score＝6筋群の筋力を左右合わせて0〜60点で表す点数</p>
 <p class="figread"><strong>図の読み方</strong> — 左はCIWと診断される割合で、2年で9%まで減ります。右は5年後の体力で、歩く距離も最高酸素摂取量も対照の7割台にとどまります。筋力の点数が満点に戻っても体力は戻りきらないので、退室後は天井効果の少ない尺度で見ます。</p>
 
-<p>数年単位の追跡では、身体の障害は年を追っても戻りきりません。ARDSの生存者は5年たっても6分間歩行が436 m（予測値の76%）で、SF-36の身体の点数（PCS）は41点でした<span class="src vault">Herridge NEJM2011</span>。肺機能はほぼ正常に戻っており、残る障害は筋力低下など肺の外にあります。退院後の身体はスパイロメトリーではなく、6分間歩行とQOLで評価します<span class="src vault">Herridge NEJM2011</span>。重い敗血症のあとでは中等度以上の認知障害が10.6ポイント増え（OR 3.34）、発症前に機能の制限が無かった人に平均1.57個の新しい制限が加わり、少なくとも8年続きました<span class="src vault">Iwashyna JAMA2010</span>。英国の300例では、身体のQOLは3か月で下がって12か月で戻り、2.5〜5年で再び下がりました。5年のEQ-5Dは0.677で、著者はICU入室を伴う重い病気を「生涯の診断」として扱うよう求めています<span class="src vault">Cuthbertson CritCare2010</span>。21研究7,320例の系統的レビューでは、ICU生存者のQOLは入室前から一般人口より低く、退院後に良くなっても一般人口には戻りませんでした。身体機能は年齢と重症度で予測できましたが、精神的健康は予測できませんでした<span class="src vault">Dowdy ICM2005</span>。退院後のQOLは入室前の暮らしと比べて読むので、入室前の状態を家族から聞いて記録に残します。退院後の1日歩数は、退院時の約1,400歩から6か月で約2,800歩に増えましたが、推奨の8,000歩には遠いままでした。3時点そろった人の約2割は6か月で歩数が減っていました<span class="src vault">Fresenko CCM2026</span>。回復は一直線ではないことを、退院前に本人と家族へ伝えておきます。離床の側から見た退院後の障害は<a href="https://hiro-oka.github.io/icu-masterclass/resident-early-mobilization/#rs-s1-5">早期離床 1-6</a>にあります。</p>
+<p>数年単位の追跡では、身体の障害は年を追っても戻りきりません。ARDSの生存者は5年たっても6分間歩行が436 m（予測値の76%）で、SF-36の身体の点数（PCS）は41点でした<span class="src vault">Herridge NEJM2011</span>。重い敗血症のあとでは中等度以上の認知障害が10.6ポイント増え（OR 3.34）、発症前に機能の制限が無かった人に平均1.57個の新しい制限が加わり、少なくとも8年続きました<span class="src vault">Iwashyna JAMA2010</span>。英国の300例では、身体のQOLは3か月で下がって12か月で戻り、2.5〜5年で再び下がりました。5年のEQ-5Dは0.677で、著者はICU入室を伴う重い病気を「生涯の診断」として扱うよう求めています<span class="src vault">Cuthbertson CritCare2010</span>。離床の側から見た退院後の障害は<a href="https://hiro-oka.github.io/icu-masterclass/resident-early-mobilization/#rs-s1-5">早期離床 1-6</a>にあります。</p>
 <div class="tablewrap">
 <table class="wide">
 <caption>表6｜何年残るか — 原著の長期追跡</caption>
@@ -7894,9 +7894,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   background-color: color-mix(in srgb, var(--ts-line) 45%, var(--ts-paper));
 }
 
-.pcsb7 .pcsb7-chart-note {
+.pcsb7 .pcsb7-chart-note,
+.pcsb7 .pcsb7-result-detail,
+.pcsb7 .pcsb7-band-performance {
   color: var(--ts-sub);
   font-size: .82rem;
+}
+
+.pcsb7 .pcsb7-result-detail,
+.pcsb7 .pcsb7-note-action {
+  display: block;
 }
 
 .pcsb7 .pcsb7-note {
@@ -7905,6 +7912,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   border-radius: .3rem;
   background-color: var(--ts-orange-s);
   font-size: .82rem;
+}
+
+.pcsb7 .pcsb7-note-action {
+  margin-block-start: .2rem;
+  font-size: .9rem;
 }
 
 .pcsb7 .pcsb7-band {
@@ -7920,17 +7932,37 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .pcsb7 .pcsb7-band-action {
+  padding-block-start: .35rem;
+  border-block-start: 1px solid var(--ts-line);
   font-weight: 700;
 }
 
 @media screen and (max-width:600px) {
+  .pcsb7,
+  .pcsb7 .pcsb7-panels {
+    gap: .65rem;
+  }
+
   .pcsb7 .pcsb7-panels {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .pcsb7 .pcsb7-panel,
   .pcsb7 .pcsb7-band {
-    padding-inline: .75rem;
+    padding: .65rem .75rem;
+  }
+
+  .pcsb7 .pcsb7-panel {
+    gap: .45rem;
+  }
+
+  .pcsb7 .pcsb7-results {
+    grid-auto-rows: auto;
+  }
+
+  .pcsb7 .pcsb7-result,
+  .pcsb7 .pcsb7-note {
+    padding: .4rem .55rem;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
@@ -7938,6 +7970,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   <div class="pcsb7-panels">
     <section class="pcsb7-panel" aria-labelledby="pcsb7-survival-heading">
       <p class="pcsb7-heading" id="pcsb7-survival-heading"><span>5年後に自立して生存している確率</span><span class="pcsb7-heading-detail">（60代、ドイツの全数データ）</span></p>
+      <p class="pcsb7-chart-note" id="pcsb7-chart-note">同じ60代の一般人口と比べた値</p>
       <div class="pcsb7-chart" role="img" aria-labelledby="pcsb7-axis-label pcsb7-population-label pcsb7-population-value pcsb7-survivors-label pcsb7-survivors-value" aria-describedby="pcsb7-chart-note">
         <span class="pcsb7-axis-label" id="pcsb7-axis-label">確率</span>
         <svg class="pcsb7-plot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 160" width="360" height="160">
@@ -7951,22 +7984,21 @@ figure.fig.cx-fig svg{filter:none !important}</style>
         <span class="pcsb7-population-label" id="pcsb7-population-label">一般人口</span>
         <span class="pcsb7-survivors-label" id="pcsb7-survivors-label"><span>人工呼吸を受けた</span><span>生存者</span></span>
       </div>
-      <p class="pcsb7-chart-note" id="pcsb7-chart-note">同じ60代の一般人口と比べた値</p>
     </section>
     <section class="pcsb7-panel" aria-labelledby="pcsb7-rehab-heading">
       <p class="pcsb7-heading" id="pcsb7-rehab-heading"><span>リハビリの効果は FCI（併存疾患の指標）で分かれた</span><span class="pcsb7-heading-detail">（4つの RCT、810例の解析）</span></p>
       <div class="pcsb7-results">
-        <p class="pcsb7-result pcsb7-result-benefit"><strong>FCI 2以上：</strong><span>SF-36 PCS（身体の QOL） が約5.8点高い（最小重要差 2点を超える）</span></p>
-        <p class="pcsb7-result pcsb7-result-neutral"><strong>FCI 1以下：</strong><span>差なし</span></p>
+        <p class="pcsb7-result pcsb7-result-benefit"><strong>FCI 2以上：</strong><span>SF-36 PCS（身体の QOL）が<strong>約5.8点高い</strong><span class="pcsb7-result-detail">（最小重要差 2点を超える）</span></span></p>
+        <p class="pcsb7-result pcsb7-result-neutral"><strong>FCI 1以下：</strong><span>「差なし」</span></p>
       </div>
-      <p class="pcsb7-note"><strong>逆向きの報告もある：</strong>TEAM 試験の二次解析では、FCI が低いほど早期離床の恩恵を受けやすい。一律にはしない</p>
+      <p class="pcsb7-note">TEAM 試験の二次解析では、FCI が低いほど早期離床の恩恵を受けやすいという逆向きの報告<strong class="pcsb7-note-action">一律にはしない</strong></p>
     </section>
   </div>
   <section class="pcsb7-band" aria-labelledby="pcsb7-score-heading">
-    <p class="pcsb7-heading" id="pcsb7-score-heading">退室後2か月の PICS（不安・抑うつ）を判別する4因子の点数（せん妄、ICU の負の体験、既往の認知障害、腎補助）</p>
+    <p class="pcsb7-heading" id="pcsb7-score-heading">退室後2か月の PICS（不安・抑うつ）を判別する4因子の点数<span class="pcsb7-heading-detail">（せん妄、ICU の負の体験、既往の認知障害、腎補助）</span></p>
     <div class="pcsb7-band-copy">
-      <p>AUC 0.913 は開発データでの見かけの性能（90例、外部検証なし）</p>
       <p class="pcsb7-band-action">フォロー対象を決める会話の起点に使い、点数だけで介入を決めない</p>
+      <p class="pcsb7-band-performance">AUC 0.913 は開発データでの見かけの性能（90例、外部検証なし）</p>
     </div>
   </section>
 </div>
@@ -8015,8 +8047,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .pcsa9 .pcsa9-timeline {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 10.6rem) minmax(0, 1fr);
+  grid-template-rows: repeat(5, auto);
   gap: .38rem .65rem;
 }
 
@@ -8026,6 +8060,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 .pcsa9 .pcsa9-scale,
 .pcsa9 .pcsa9-track,
+.pcsa9 .pcsa9-guides,
 .pcsa9 .pcsa9-screening {
   display: grid;
   grid-column: 2;
@@ -8075,6 +8110,20 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 .pcsa9 .pcsa9-month6 { grid-column: 13; }
 .pcsa9 .pcsa9-month12 { grid-column: 23; }
 
+.pcsa9 .pcsa9-guides {
+  position: absolute;
+  inset: 0;
+  grid-row: 2 / -2;
+  align-items: stretch;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.pcsa9 .pcsa9-guides span,
+.pcsa9 .pcsa9-marker::before {
+  border-inline-start: 1px dashed color-mix(in srgb, var(--ts-teal) 56%, var(--ts-paper));
+}
+
 .pcsa9 .pcsa9-name {
   display: flex;
   grid-column: 1;
@@ -8094,7 +8143,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .pcsa9 .pcsa9-ptsd {
+  grid-template-rows: .38rem auto;
+  row-gap: .35rem;
+  padding-block-end: .4rem;
   background: var(--ts-rose-s);
+}
+
+.pcsa9 .pcsa9-window-band {
+  grid-area: 1 / 3 / 2 / 8;
+  align-self: stretch;
+  background: var(--ts-rose);
 }
 
 .pcsa9 .pcsa9-window,
@@ -8113,25 +8171,33 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .pcsa9 .pcsa9-window {
-  grid-column: 3 / 8;
+  grid-area: 2 / 2 / 3 / 12;
+  justify-self: center;
+  align-self: center;
+  z-index: 2;
+  padding: .32rem .6rem;
+  border-radius: .32rem;
   background: var(--ts-rose);
+  overflow-wrap: normal;
+}
+
+.pcsa9 .pcsa9-source {
+  white-space: nowrap;
 }
 
 .pcsa9 .pcsa9-later {
   display: grid;
-  grid-row: 1;
-  grid-column: 9 / 20;
+  grid-area: 2 / 12 / 3 / 24;
+  justify-self: center;
+  z-index: 2;
   gap: .15rem;
-  margin-block: .35rem;
+  padding: .22rem .5rem;
+  border: 1px dashed var(--ts-rose);
+  border-radius: .32rem;
+  background: var(--ts-rose-s);
   font-size: .82rem;
   line-height: 1.4;
   text-align: center;
-}
-
-.pcsa9 .pcsa9-later-label {
-  padding: .22rem .12rem;
-  border: 1px dashed var(--ts-rose);
-  border-radius: .32rem;
 }
 
 .pcsa9 .pcsa9-detail {
@@ -8153,23 +8219,56 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   background: var(--ts-violet);
 }
 
+.pcsa9 .pcsa9-duration > span {
+  justify-self: center;
+  z-index: 2;
+  background: var(--ts-violet);
+}
+
 .pcsa9 .pcsa9-dignity {
-  background: color-mix(in srgb, var(--ts-line) 42%, var(--ts-paper));
+  --pcsa9-dignity-background: color-mix(in srgb, var(--ts-line) 42%, var(--ts-paper));
+  container-type: inline-size;
+  background: var(--pcsa9-dignity-background);
 }
 
 .pcsa9 .pcsa9-value,
 .pcsa9 .pcsa9-persistence {
   grid-row: 1;
+  justify-self: center;
+  z-index: 2;
+  background: var(--pcsa9-dignity-background);
 }
 
 .pcsa9 .pcsa9-value {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  justify-self: start;
+  position: relative;
+  width: max-content;
+  max-width: 16.66cqi;
+  column-gap: .24rem;
+  transform: translateX(-50%);
   font-size: 1rem;
   line-height: 1.35;
   text-align: center;
+  white-space: nowrap;
 }
 
-.pcsa9 .pcsa9-value.pcsa9-month1 { grid-column: 3 / 7; }
-.pcsa9 .pcsa9-value.pcsa9-month12 { grid-column: 21 / 25; }
+.pcsa9 .pcsa9-value::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 50%;
+  height: .38rem;
+  border-inline-start: 1px solid var(--ts-sub);
+}
+
+.pcsa9 .pcsa9-value.pcsa9-month1 {
+  grid-column: 4 / 5;
+  margin-inline-start: 66.6667%;
+}
 
 .pcsa9 .pcsa9-value-time {
   font-size: .82rem;
@@ -8200,6 +8299,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   background: var(--ts-teal);
 }
 
+.pcsa9 .pcsa9-marker::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: 100%;
+  height: .6rem;
+}
+
 .pcsa9 .pcsa9-repeat {
   grid-area: 2 / 8 / 3 / 24;
   font-weight: 700;
@@ -8224,11 +8331,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 @media screen and (max-width:600px) {
   .pcsa9 .pcsa9-timeline {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(8, auto);
     gap: .3rem;
   }
 
   .pcsa9 .pcsa9-scale,
   .pcsa9 .pcsa9-track,
+  .pcsa9 .pcsa9-guides,
   .pcsa9 .pcsa9-screening {
     grid-column: 1;
   }
@@ -8238,17 +8347,26 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     padding: .06rem .4rem;
   }
 
+  .pcsa9 .pcsa9-guides {
+    grid-row-start: 3;
+  }
+
   .pcsa9 .pcsa9-track {
     min-height: 4.3rem;
   }
 
+  .pcsa9 .pcsa9-ptsd {
+    grid-template-rows: .38rem auto auto;
+  }
+
   .pcsa9 .pcsa9-window {
+    grid-column: 2 / 24;
     font-size: .82rem;
     line-height: 1.4;
   }
 
   .pcsa9 .pcsa9-later {
-    grid-column: 9 / 22;
+    grid-area: 3 / 2 / 4 / 24;
   }
 
   .pcsa9 .pcsa9-repeat {
@@ -8266,15 +8384,22 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <span class="pcsa9-tick pcsa9-month12">12か月</span>
     </div>
 
+    <div class="pcsa9-guides" aria-hidden="true">
+      <span class="pcsa9-month3"></span>
+      <span class="pcsa9-month6"></span>
+      <span class="pcsa9-month12"></span>
+    </div>
+
     <div class="pcsa9-row">
       <p class="pcsa9-name pcsa9-ptsd-name">PTSD症状</p>
       <div class="pcsa9-track pcsa9-ptsd">
+        <span class="pcsa9-window-band" aria-hidden="true"></span>
         <span class="pcsa9-window">
-          <span>手当ての窓：退室後早期</span>
-          <span class="pcsa9-detail">PTSD症状の性差は3か月で消えた（RECOVER）</span>
+          <span>手当ての窓は退室後早期</span>
+          <span class="pcsa9-detail">PTSD症状の性差は3か月で消えた<span class="pcsa9-source">（RECOVER）</span></span>
         </span>
         <span class="pcsa9-later">
-          <span class="pcsa9-later-label">後から発症する群 <strong>26%</strong><br>（退院時は症状が乏しい）</span>
+          <span>後から発症する群 <strong>26%</strong><br>（退院時は症状が乏しい）</span>
           <span class="pcsa9-detail">時期は模式</span>
         </span>
       </div>
@@ -8293,9 +8418,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <div class="pcsa9-row">
       <p class="pcsa9-name">尊厳の障害（PDI&gt;48）</p>
       <div class="pcsa9-track pcsa9-dignity">
-        <strong class="pcsa9-value pcsa9-month1"><span class="pcsa9-value-time">1か月</span> 33%</strong>
+        <strong class="pcsa9-value pcsa9-month1"><span class="pcsa9-value-time">1か月</span> <span>33%</span></strong>
         <span class="pcsa9-persistence">ほとんど下がらない</span>
-        <strong class="pcsa9-value pcsa9-month12"><span class="pcsa9-value-time">12か月</span> 29%</strong>
+        <strong class="pcsa9-value pcsa9-month12"><span class="pcsa9-value-time">12か月</span> <span>29%</span></strong>
       </div>
     </div>
 
@@ -8459,58 +8584,37 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .pcsb8 .pcsb8-findings,
-.pcsb8 .pcsb8-conclusion {
+.pcsb8 .pcsb8-interpretation {
   display: grid;
-  flex: 1;
   align-content: center;
   padding: .72rem .78rem;
   border-radius: .55rem;
 }
 
 .pcsb8 .pcsb8-findings {
+  flex: 1;
   gap: .34rem;
   background: color-mix(in srgb, var(--ts-line) 28%, var(--ts-paper));
   border: 1px solid var(--ts-line);
 }
 
+.pcsb8 .pcsb8-findings p {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .45rem;
+}
+
 .pcsb8 .pcsb8-findings p + p {
   padding-top: .34rem;
   border-top: 1px solid var(--ts-line);
-  font-weight: 700;
-}
-
-.pcsb8 .pcsb8-connector {
-  position: relative;
-  flex: 0 0 1.32rem;
-}
-
-.pcsb8 .pcsb8-connector::before,
-.pcsb8 .pcsb8-connector::after {
-  position: absolute;
-  left: 50%;
-  content: "";
-}
-
-.pcsb8 .pcsb8-connector::before {
-  top: 0;
-  bottom: .3rem;
-  width: 1px;
-  background: var(--ts-sub);
-}
-
-.pcsb8 .pcsb8-connector::after {
-  bottom: .3rem;
-  width: .34rem;
-  height: .34rem;
-  border-right: 1px solid var(--ts-sub);
-  border-bottom: 1px solid var(--ts-sub);
-  transform: translateX(-50%) rotate(45deg);
 }
 
 .pcsb8 .pcsb8-metrics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .5rem;
+  margin-top: .5rem;
 }
 
 .pcsb8 .pcsb8-metric {
@@ -8537,9 +8641,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   font-size: .86rem;
 }
 
-.pcsb8 .pcsb8-conclusion {
+.pcsb8 .pcsb8-interpretation {
+  margin-top: .9rem;
   border: 2px solid var(--ts-teal);
   background: var(--ts-teal-s);
+}
+
+.pcsb8 .pcsb8-conclusion {
+  padding-top: .34rem;
+  border-top: 1px solid var(--ts-line);
   font-weight: 750;
 }
 
@@ -8554,8 +8664,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 .pcsb8 .pcsb8-panel .pcsb8-chart-context {
   margin-bottom: .78rem;
+  padding-inline-start: .5rem;
+  border-inline-start: 2px solid var(--ts-line);
   color: var(--ts-sub);
   font-size: .82rem;
+}
+
+.pcsb8 .pcsb8-chart-context strong {
+  color: var(--ts-ink);
 }
 
 .pcsb8 .pcsb8-axis,
@@ -8603,9 +8719,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 .pcsb8 .pcsb8-country dt {
   grid-row: 2;
-  padding: .42rem .08rem 0;
+  margin-inline: 8%;
+  padding-top: .42rem;
   border-top: 1px solid var(--ts-sub);
   overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .pcsb8 .pcsb8-country dd {
@@ -8633,33 +8751,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     white-space: nowrap;
   }
 
-  .pcsb8 .pcsb8-country dt {
-    position: relative;
-    min-height: 2.7em;
-  }
-
-  .pcsb8 .pcsb8-country dt span {
-    position: absolute;
-    inset-block-start: .42rem;
-    inset-inline-start: 50%;
-    transform: translateX(-50%);
-    white-space: nowrap;
-  }
-
-  .pcsb8 .pcsb8-country:nth-child(even) dt span {
-    inset-block-start: calc(.42rem + 1.35em);
-  }
-
-  .pcsb8 .pcsb8-country:first-child dt span {
-    inset-inline-start: max(0px, calc(50% - 2em));
-    transform: none;
-  }
-
-  .pcsb8 .pcsb8-country:last-child dt span {
-    inset-inline: auto max(0px, calc(50% - 3.5em));
-    transform: none;
-  }
-
   .pcsb8 .pcsb8-country dd {
     white-space: nowrap;
   }
@@ -8667,15 +8758,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="pcsb8">
   <div class="pcsb8-panel pcsb8-reading">
-    <p class="pcsb8-heading">Suivi-Rea の読み直し：外来が効かないのではなく、実装できていない</p>
+    <p class="pcsb8-heading">Suivi-Rea の読み直し</p>
     <div class="pcsb8-flow">
       <p class="pcsb8-subheading">結果</p>
       <div class="pcsb8-findings">
-        <p>機能、心理、認知のスコアに群間差なし</p>
-        <p>複合主要評価項目だけが悪化</p>
+        <p><span>機能、心理、認知のスコア</span><strong>群間差なし</strong></p>
+        <p><span>複合主要評価項目</span><strong>悪化</strong></p>
       </div>
-      <div class="pcsb8-connector" aria-hidden="true"></div>
-      <p class="pcsb8-subheading">ESICM 部会の読み直し：実装不全</p>
       <div class="pcsb8-metrics">
         <p class="pcsb8-metric">
           <span>外来で治療の変更が起きた割合</span>
@@ -8686,18 +8775,26 @@ figure.fig.cx-fig svg{filter:none !important}</style>
           <strong class="pcsb8-number">58%</strong>
         </p>
       </div>
-      <div class="pcsb8-connector" aria-hidden="true"></div>
+    </div>
+    <div class="pcsb8-interpretation">
+      <p class="pcsb8-subheading">ESICM 部会の読み直し：実装不全</p>
       <p class="pcsb8-conclusion"><span><span>単一の</span><wbr><span>外来中心モデルを</span><wbr><span>全生存者に</span><wbr><span>当てない</span></span></p>
     </div>
   </div>
   <div class="pcsb8-panel pcsb8-chart">
     <p class="pcsb8-heading">国別の post-ICU ケアの実装率（%）</p>
-    <p class="pcsb8-chart-context">各国の報告（調査の時期と単位は国ごとに違う）</p>
+    <p class="pcsb8-chart-context">各国の報告<br><strong>調査の時期と単位は国ごとに違う</strong></p>
     <p class="pcsb8-axis">実装率（%）</p>
     <div class="pcsb8-plot">
       <svg class="pcsb8-bars" width="600" height="100" viewBox="0 0 600 100"
            preserveAspectRatio="none" aria-hidden="true">
-        <path class="pcsb8-guides" d="M0 0H600 M0 25H600 M0 50H600 M0 75H600"
+        <path class="pcsb8-guides"
+              d="M8 0h84 M8 25h84 M8 50h84 M8 75h84
+                 M108 0h84 M108 25h84 M108 50h84 M108 75h84
+                 M208 0h84 M208 25h84 M208 50h84 M208 75h84
+                 M308 0h84 M308 25h84 M308 50h84 M308 75h84
+                 M408 0h84 M408 25h84 M408 50h84 M408 75h84
+                 M508 0h84 M508 25h84 M508 50h84 M508 75h84"
               vector-effect="non-scaling-stroke"/>
         <g class="pcsb8-columns">
           <rect x="26" y="2.8" width="48" height="97.2"/>
@@ -8729,7 +8826,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
         </div>
       </dl>
     </div>
-    <p class="pcsb8-note">障壁：PICS 専用の診断コードがない（算定と人員配置）</p>
+    <p class="pcsb8-note">算定と人員配置の障壁：PICS 専用の診断コードがない</p>
   </div>
 </div>
 <figcaption>図21. Suivi-Rea は「外来が効かない」ではなく「実装できていない」と読む。</figcaption>
@@ -10510,8 +10607,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Herridge MS, Tansey CM, Matté A, et al. Functional disability 5 years after acute respiratory distress syndrome. <em>N Engl J Med</em>. 2011;364(14):1293-1304. doi:10.1056/NEJMoa1011802</li>
 <li>Iwashyna TJ, Ely EW, Smith DM, Langa KM. Long-term cognitive impairment and functional disability among survivors of severe sepsis. <em>JAMA</em>. 2010;304(16):1787-1794. doi:10.1001/jama.2010.1553</li>
 <li>Cuthbertson BH, Roughton S, Jenkinson D, et al. Quality of life in the five years after intensive care: a cohort study. <em>Crit Care</em>. 2010;14(1):R6. doi:10.1186/cc8848</li>
-<li>Dowdy DW, Eid MP, Sedrakyan A, et al. Quality of life in adult survivors of critical illness: a systematic review of the literature. <em>Intensive Care Med</em>. 2005;31:611-620. doi:10.1007/s00134-005-2592-6</li>
-<li>Fresenko LE, González-Seguel F, Johnson AM, et al. Low physical activity and reported barriers among survivors of critical illness: a mixed-method study. <em>Crit Care Med</em>. 2026. doi:10.1097/CCM.0000000000007437</li>
 <li>Herridge MS, Azoulay É. Outcomes after critical illness. <em>N Engl J Med</em>. 2023;388(10):913-924. doi:10.1056/NEJMra2104669（さらに読む）</li>
 <li>Barnes-Daly MA, Phillips G, Ely EW. Improving hospital survival and reducing brain dysfunction at seven California community hospitals: implementing PAD guidelines via the ABCDEF bundle in 6,064 patients. <em>Crit Care Med</em>. 2017;45(2):171-178. doi:10.1097/CCM.0000000000002149</li>
 <li>Shehabi Y, Howe BD, Bellomo R, et al. Early sedation with dexmedetomidine in critically ill patients（SPICE III）. <em>N Engl J Med</em>. 2019;380(26):2506-2517.</li>

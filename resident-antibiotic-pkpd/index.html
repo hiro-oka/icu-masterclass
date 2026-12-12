@@ -2317,7 +2317,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">重症患者の抗菌薬PK／PD</h1>
 <p class="sub">初回は減らさず、2日目から腎機能と回路で合わせ、多すぎる側を毎日探す</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-10</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-13</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -4594,19 +4594,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   padding: 0;
 }
 
-.pka6 .pka6-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: clamp(.75rem, 2vw, 1.25rem);
-}
-
-.pka6 .pka6-target {
+.pka6 .pka6-guide {
   margin-block-end: .5rem;
-  margin-inline-start: calc(3 * var(--pka6-indent));
-  padding: .5rem .75rem;
-  border: 1px solid var(--ts-teal);
-  border-radius: .375rem;
-  background: var(--ts-teal-s);
+  color: var(--ts-sub);
   font-size: .82rem;
   font-weight: 700;
 }
@@ -4617,41 +4607,73 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   list-style: none;
 }
 
-.pka6 .pka6-step {
+.pka6 .pka6-stage {
+  --pka6-offset: 0%;
   display: grid;
-  gap: .375rem;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  column-gap: clamp(.75rem, 2vw, 1.25rem);
   min-inline-size: 0;
-  padding: .6rem .75rem;
-  border: 1px solid var(--ts-line);
 }
 
-.pka6 .pka6-step + .pka6-step {
+.pka6 .pka6-step {
+  display: grid;
+  align-content: center;
+  gap: .375rem;
+  min-inline-size: 0;
+  margin-inline-start: var(--pka6-offset);
+  padding: .6rem .75rem;
+  border: 1px solid var(--ts-line);
+  background: var(--pka6-step-background);
+}
+
+.pka6 .pka6-stage + .pka6-stage .pka6-step {
   border-block-start: 0;
 }
 
-.pka6 .pka6-step-meta {
-  margin-inline-start: calc(3 * var(--pka6-indent));
+.pka6 .pka6-stage-meta {
+  --pka6-offset: calc(3 * var(--pka6-indent));
+  --pka6-step-background: var(--ts-teal);
+}
+
+.pka6 .pka6-stage-meta .pka6-step {
+  gap: 0;
+  padding: 0;
   border-color: var(--ts-teal);
   border-start-start-radius: .375rem;
   border-start-end-radius: .375rem;
-  background: var(--ts-teal);
+}
+
+.pka6 .pka6-target {
+  padding: .5rem .75rem;
+  background: var(--ts-teal-s);
+  border-start-start-radius: calc(.375rem - 1px);
+  border-start-end-radius: calc(.375rem - 1px);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.pka6 .pka6-stage-meta .pka6-step-name {
+  padding: .6rem .75rem;
   color: var(--ts-paper);
 }
 
-.pka6 .pka6-step-rct {
-  margin-inline-start: calc(2 * var(--pka6-indent));
-  background: color-mix(in srgb, var(--ts-teal-s) 82%, var(--ts-teal));
+.pka6 .pka6-stage-rct {
+  --pka6-offset: calc(2 * var(--pka6-indent));
+  --pka6-step-background: color-mix(in srgb, var(--ts-teal-s) 82%, var(--ts-teal));
 }
 
-.pka6 .pka6-step-observation {
-  margin-inline-start: var(--pka6-indent);
-  background: var(--ts-teal-s);
+.pka6 .pka6-stage-observation {
+  --pka6-offset: var(--pka6-indent);
+  --pka6-step-background: var(--ts-teal-s);
 }
 
-.pka6 .pka6-step-vitro {
+.pka6 .pka6-stage-vitro {
+  --pka6-step-background: color-mix(in srgb, var(--ts-paper) 72%, var(--ts-line));
+}
+
+.pka6 .pka6-stage-vitro .pka6-step {
   border-end-start-radius: .375rem;
   border-end-end-radius: .375rem;
-  background: color-mix(in srgb, var(--ts-paper) 72%, var(--ts-line));
 }
 
 .pka6 .pka6-step-name {
@@ -4670,6 +4692,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 .pka6 .pka6-notes {
   grid-auto-rows: 1fr;
   gap: .5rem;
+  padding-block: .25rem;
 }
 
 .pka6 .pka6-note {
@@ -4678,11 +4701,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   min-inline-size: 0;
   padding: .625rem .75rem;
   border: 1px solid var(--ts-line);
+  border-inline-start: .3rem solid var(--ts-teal);
   border-radius: .375rem;
+  background: var(--ts-paper);
 }
 
 .pka6 .pka6-note-observation {
-  border-inline-start: .3rem solid var(--ts-orange);
+  border-inline-start-color: var(--ts-orange);
   background: var(--ts-orange-s);
 }
 
@@ -4696,45 +4721,70 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   font-weight: 700;
 }
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width:600px) {
   .pka6 {
     --pka6-indent: 3%;
   }
 
-  .pka6 .pka6-layout {
+  .pka6 .pka6-stage {
     grid-template-columns: minmax(0, 1fr);
+    margin-inline-start: var(--pka6-offset);
+  }
+
+  .pka6 .pka6-step {
+    margin-inline-start: 0;
+  }
+
+  .pka6 .pka6-stage-rct .pka6-step,
+  .pka6 .pka6-stage-observation .pka6-step {
+    border-block-end: 0;
+  }
+
+  .pka6 .pka6-notes {
+    grid-auto-rows: auto;
+    padding: 0 .75rem .6rem;
+    border: 1px solid var(--ts-line);
+    border-block-start: 0;
+    background: var(--pka6-step-background);
   }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="pka6">
-  <div class="pka6-layout">
-    <div class="pka6-staircase">
-      <p class="pka6-target">100% fT&gt;MIC も 4〜5×MIC も、RCT で検証された標的ではない</p>
-      <ol class="pka6-steps" reversed role="list">
-        <li class="pka6-step pka6-step-meta">
-          <p class="pka6-step-name">大規模RCTのメタ解析</p>
-        </li>
-        <li class="pka6-step pka6-step-rct">
-          <p class="pka6-step-name">小規模RCT</p>
-          <p class="pka6-example">βラクタムのTDM：TARGET、DOLPHIN で差なし</p>
-        </li>
-        <li class="pka6-step pka6-step-observation">
-          <p class="pka6-step-name">観察研究</p>
-          <p class="pka6-example">定常状態濃度/MIC 5以下が微生物学的失敗の予測因子（単施設）</p>
-          <p class="pka6-example">バンコマイシン持続投与のAKI減少（観察研究中心のメタ解析で OR 0.47）</p>
-        </li>
-        <li class="pka6-step pka6-step-vitro">
-          <p class="pka6-step-name">in vitro</p>
-          <p class="pka6-example">Cmin/MIC 1.7対6（緑膿菌のモデル）</p>
-        </li>
-      </ol>
-    </div>
-    <ul class="pka6-notes" role="list">
-      <li class="pka6-note pka6-note-observation">観察研究は交絡で効果が大きく見える</li>
-      <li class="pka6-note">RCT は交絡を断つが、数百例では死亡の差を検出できない</li>
-      <li class="pka6-note">ARC、KRT、ECMO の患者を1つの試験に混ぜると、平均の効果は「差がない」に近づく</li>
-    </ul>
-  </div>
+  <p class="pka6-guide">下の段ほど、ヒトの転帰に直接当てはめにくい</p>
+  <ol class="pka6-steps" reversed role="list">
+    <li class="pka6-stage pka6-stage-meta">
+      <div class="pka6-step">
+        <p class="pka6-target">100% fT&gt;MIC も 4〜5×MIC も、RCT で検証された標的ではない</p>
+        <p class="pka6-step-name">大規模RCTのメタ解析</p>
+      </div>
+    </li>
+    <li class="pka6-stage pka6-stage-rct">
+      <div class="pka6-step">
+        <p class="pka6-step-name">小規模RCT</p>
+        <p class="pka6-example"><strong>βラクタムのTDM</strong>：TARGET、DOLPHIN で差なし</p>
+      </div>
+      <ul class="pka6-notes" role="list">
+        <li class="pka6-note">RCT は交絡を断つが、数百例では効果の大きさによって死亡の差を検出できないことがある</li>
+        <li class="pka6-note">ARC、KRT、ECMO の患者を1つの試験に混ぜると、平均の効果が「差がない」に近づくことがある</li>
+      </ul>
+    </li>
+    <li class="pka6-stage pka6-stage-observation">
+      <div class="pka6-step">
+        <p class="pka6-step-name">観察研究</p>
+        <p class="pka6-example">定常状態濃度/MIC 5以下が微生物学的失敗の予測因子（単施設）</p>
+        <p class="pka6-example"><strong>バンコマイシン持続投与</strong>のAKI減少（観察研究中心のメタ解析で OR 0.47）</p>
+      </div>
+      <ul class="pka6-notes" role="list">
+        <li class="pka6-note pka6-note-observation">観察研究は交絡で効果が大きく見える</li>
+      </ul>
+    </li>
+    <li class="pka6-stage pka6-stage-vitro">
+      <div class="pka6-step">
+        <p class="pka6-step-name">in vitro</p>
+        <p class="pka6-example">Cmin/MIC 1.7対6（緑膿菌のモデル）</p>
+      </div>
+    </li>
+  </ol>
   <p class="pka6-conclusion">食い違ったら RCT を重く見たうえで、症例数と信頼区間の幅を確かめる</p>
 </div>
 <figcaption>図12. 標的値の出どころを聞き分ける — 観察研究とRCTが食い違ったら。</figcaption>

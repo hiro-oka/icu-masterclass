@@ -4534,7 +4534,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">脳梗塞のICU管理</h1>
 <p class="sub">再灌流療法とその後の24時間、出血性変化、抗血栓薬を始める日、大きな梗塞と脳底動脈閉塞、予後の話し方まで</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-10</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-13</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -6089,6 +6089,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <style id="cx-isa2">.isa2 {
   --isa2-gray: color-mix(in srgb, var(--ts-line) 46%, var(--ts-paper));
   --isa2-radius: 0.42rem;
+  --isa2-time-columns: [onset] minmax(0, 15fr) [week] minmax(0, 23fr) [day21] minmax(0, 18fr) [month] minmax(0, 23fr) [month3] minmax(0, 21fr) [end];
   max-inline-size: 100%;
   color: var(--ts-ink);
   font-size: 0.92rem;
@@ -6112,8 +6113,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 .isa2 .isa2-timeline {
   display: grid;
-  grid-template-columns: [onset] 15fr [week] 23fr [day21] 18fr [month] 23fr [month3] 21fr [end];
-  grid-template-rows: [aha] auto [japan] auto [point] auto [axis] auto [duration] auto [results] auto;
+  grid-template-columns: var(--isa2-time-columns);
+  grid-template-rows: [aha] auto [japan] auto [point] auto [axis] auto [end];
 }
 
 .isa2 .isa2-band {
@@ -6140,7 +6141,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .isa2 .isa2-aha {
-  --isa2-band-fill: var(--ts-teal);
+  --isa2-band-fill: color-mix(in srgb, var(--ts-teal) 76%, var(--ts-ink));
   grid-area: aha / onset / japan / day21;
   color: var(--ts-paper);
 }
@@ -6172,7 +6173,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   justify-self: start;
   margin-block: 0.64rem 0.42rem;
   padding: 0.23rem 0.5rem;
-  border: 1px solid var(--ts-line);
+  border: 1px solid var(--ts-teal);
   border-radius: 0 var(--isa2-radius) var(--isa2-radius) 0;
   background: var(--ts-paper);
   color: var(--ts-ink);
@@ -6184,13 +6185,18 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   inset-block-start: 100%;
   inset-inline-start: -1px;
   block-size: calc(0.42rem + 1px);
-  border-inline-start: 1px solid var(--ts-sub);
+  border-inline-start: 1px solid var(--ts-teal);
   content: "";
 }
 
 .isa2 .isa2-axis {
-  grid-area: axis / onset / duration / end;
+  grid-area: axis / onset / end / end;
   border-block-start: 1px solid var(--ts-sub);
+}
+
+.isa2 .isa2-first-week {
+  grid-area: axis / onset / end / week;
+  border-block-start: 3px solid var(--ts-teal);
 }
 
 .isa2 .isa2-tick {
@@ -6214,6 +6220,20 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 .isa2 .isa2-day21 { grid-column: day21; }
 .isa2 .isa2-month { grid-column: month; }
 .isa2 .isa2-month3 { grid-column: month3; }
+
+.isa2 .isa2-onset::before,
+.isa2 .isa2-week::before {
+  border-color: var(--ts-teal);
+}
+
+.isa2 .isa2-analysis {
+  display: grid;
+  grid-template-columns: var(--isa2-time-columns);
+  grid-template-rows: [duration] auto [results] auto;
+  margin-block-start: 0.28rem;
+  padding-block-start: 0.56rem;
+  border-block-start: 1px solid var(--ts-line);
+}
 
 .isa2 .isa2-duration {
   grid-area: duration / onset / results / end;
@@ -6257,46 +6277,70 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   padding: 0.54rem 0.68rem;
   border-radius: var(--isa2-radius);
   background: var(--isa2-gray);
-  color: var(--ts-sub);
-  font-size: 0.82rem;
+  color: var(--ts-ink);
+  font-size: 0.92rem;
+}
+
+.isa2 .isa2-scope p + p {
+  margin-block-start: 0.4rem;
+  padding-block-start: 0.4rem;
+  border-block-start: 1px solid var(--ts-line);
 }
 
 @media screen and (max-width:600px) {
   .isa2 .isa2-timeline {
     --isa2-rail-size: 0.42rem;
     --isa2-column-gap: 0.34rem;
-    grid-template-columns: [axis] 3.25rem [first] var(--isa2-rail-size) [second] var(--isa2-rail-size) [content] minmax(0, 1fr) [end];
-    grid-template-rows: [onset] auto [japan-label] auto [week] auto [day21] auto [month] auto [duration] auto [short] auto [middle] auto [month3] auto [end];
-    column-gap: var(--isa2-column-gap);
+    --isa2-rail-space: calc(var(--isa2-rail-size) + var(--isa2-column-gap));
+    grid-template-columns: [labels] 2.75rem [axis] var(--isa2-column-gap) [first] var(--isa2-rail-space) [second] var(--isa2-rail-space) [content] minmax(0, 1fr) [end];
+    grid-template-rows: [onset] auto [japan-label] auto [week] auto [day21] auto [month] auto [month3] auto [end];
   }
 
   .isa2 .isa2-axis {
     grid-area: onset / axis / end / first;
     border: 0;
-    border-inline-end: 1px solid var(--ts-sub);
+    border-inline-start: 1px solid var(--ts-sub);
+  }
+
+  .isa2 .isa2-first-week {
+    grid-area: onset / axis / week / first;
+    border: 0;
+    border-inline-start: 3px solid var(--ts-teal);
   }
 
   .isa2 .isa2-tick {
-    grid-column: axis;
+    grid-column: labels;
     align-self: start;
-    padding: 0 0.48rem 0 0;
+    padding: 0 0.42rem 0 0;
     text-align: end;
   }
 
   .isa2 .isa2-tick::before {
-    inset: 0 0 auto auto;
-    inline-size: 0.34rem;
+    inset: 0 auto auto calc(100% - 0.28rem);
+    inline-size: calc(0.28rem + var(--isa2-column-gap) + 2 * var(--isa2-rail-space));
     block-size: 0;
     border: 0;
     border-block-start: 1px solid var(--ts-sub);
   }
 
-  .isa2 .isa2-week::before,
-  .isa2 .isa2-day21::before,
-  .isa2 .isa2-month::before,
-  .isa2 .isa2-month3::before {
-    inset-inline: auto calc(-2 * var(--isa2-rail-size) - 3 * var(--isa2-column-gap));
-    inline-size: calc(0.34rem + 2 * var(--isa2-rail-size) + 3 * var(--isa2-column-gap));
+  .isa2 .isa2-onset::before,
+  .isa2 .isa2-week::before {
+    border-color: var(--ts-teal);
+  }
+
+  .isa2 .isa2-day21::after,
+  .isa2 .isa2-month::after {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: 0;
+    inset-inline-start: calc(100% + var(--isa2-column-gap));
+    inline-size: var(--isa2-rail-size);
+    border-block-start: 2px solid var(--ts-teal);
+    content: "";
+  }
+
+  .isa2 .isa2-month::after {
+    inset-inline-start: calc(100% + var(--isa2-column-gap) + var(--isa2-rail-space));
   }
 
   .isa2 .isa2-onset { grid-row: onset; }
@@ -6313,19 +6357,22 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     position: relative;
     z-index: 1;
     grid-area: var(--isa2-rail);
+    margin-inline-end: var(--isa2-column-gap);
     background: var(--isa2-band-fill);
     content: "";
   }
 
   .isa2 .isa2-band p {
+    position: relative;
     grid-area: var(--isa2-label) / content / auto / end;
     margin-block-end: 0.35rem;
     padding: 0.38rem 0.52rem;
-    border-radius: var(--isa2-radius);
+    border-radius: 0 var(--isa2-radius) var(--isa2-radius) var(--isa2-radius);
     background: var(--isa2-band-fill);
   }
 
   .isa2 .isa2-aha {
+    --isa2-band-fill: var(--ts-teal);
     --isa2-rail: onset / first / day21 / second;
     --isa2-label: onset;
   }
@@ -6349,6 +6396,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     border: 1px solid var(--ts-teal);
   }
 
+  .isa2 .isa2-japan p::before {
+    position: absolute;
+    inset: 0 100% auto auto;
+    inline-size: var(--isa2-column-gap);
+    border-block-start: 1px solid var(--ts-teal);
+    content: "";
+  }
+
   .isa2 .isa2-single::before {
     border-inline: 1px solid var(--ts-line);
   }
@@ -6365,20 +6420,27 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     grid-area: week / content / day21 / end;
     justify-self: stretch;
     margin-block: 0 0.4rem;
-    border-radius: var(--isa2-radius);
+    border-radius: 0 var(--isa2-radius) var(--isa2-radius) var(--isa2-radius);
   }
 
   .isa2 .isa2-point::after {
     content: none;
   }
 
-  .isa2 .isa2-duration {
-    grid-area: duration / content / short / end;
-    margin-block-start: 0.26rem;
+  .isa2 .isa2-analysis {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 0.35rem;
+    margin-block-start: 0.56rem;
+  }
+
+  .isa2 .isa2-duration,
+  .isa2 .isa2-result {
+    grid-area: auto;
+    margin: 0;
   }
 
   .isa2 .isa2-result {
-    margin: 0 0 0.35rem;
     padding: 0.4rem 0.52rem;
     border-block-start: 0;
     border-inline-start: 2px solid var(--ts-rose);
@@ -6386,15 +6448,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   }
 
   .isa2 .isa2-short {
-    grid-area: short / content / middle / end;
     border-color: var(--ts-teal);
-  }
-
-  .isa2 .isa2-middle { grid-area: middle / content / month3 / end; }
-
-  .isa2 .isa2-long {
-    grid-area: month3 / content / end / end;
-    margin-block-end: 0;
   }
 }
 
@@ -6418,21 +6472,27 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <p><strong class="isa2-guideline">日本の指針</strong><span class="isa2-switch-time">1か月以内を目安</span> <span aria-hidden="true">→</span> 単剤に戻す</p>
     </div>
 
-    <p class="isa2-point">POINT でも虚血イベントの多くは最初の1週間</p>
+    <p class="isa2-point"><strong>POINT</strong> でも虚血イベントの多くは最初の1週間</p>
 
     <div class="isa2-axis" aria-hidden="true"></div>
+    <div class="isa2-first-week" aria-hidden="true"></div>
     <p class="isa2-tick isa2-onset">発症</p>
     <p class="isa2-tick isa2-week">1週</p>
     <p class="isa2-tick isa2-day21">21日</p>
     <p class="isa2-tick isa2-month">1か月</p>
     <p class="isa2-tick isa2-month3">3か月</p>
+  </div>
 
-    <p class="isa2-duration">メタ解析でみた2剤の治療期間</p>
+  <div class="isa2-analysis" role="group" aria-labelledby="isa2-duration">
+    <p class="isa2-duration" id="isa2-duration">メタ解析でみた2剤の治療期間</p>
     <p class="isa2-result isa2-short"><strong>1か月以内：</strong>大出血を増やさずに再発を減らす</p>
     <p class="isa2-result isa2-middle"><strong>1〜3か月：</strong>大出血が増える</p>
     <p class="isa2-result isa2-long"><strong>3か月以上：</strong>大出血が増える</p>
   </div>
-  <p class="isa2-scope">対象は溶解療法をしていない軽症の非心原性脳梗塞（NIHSS 3〜5以下）と、高リスクの TIA。心原性の塞栓、大きな梗塞、溶解療法の24時間以内は結果の外</p>
+  <div class="isa2-scope">
+    <p>対象は軽症（NIHSS 3〜5以下）で溶解療法をしていない患者。</p>
+    <p><strong>心原性の塞栓、大きな梗塞、溶解療法の24時間以内は結果の外</strong></p>
+  </div>
 </div>
 <figcaption>図19. 2剤（DAPT）は早く始めて短く使う。</figcaption>
 </figure>

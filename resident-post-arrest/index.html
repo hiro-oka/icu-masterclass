@@ -5965,30 +5965,19 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .rbpcaa3 .rbpcaa3-plot {
-  --rbpcaa3-floor-position: 16.71875%;
-  --rbpcaa3-label-indent: calc(var(--rbpcaa3-floor-position) + .52rem);
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 19fr) minmax(0, 54fr) minmax(0, 27fr);
+  grid-template-columns: minmax(0, 21fr) minmax(0, 52fr) minmax(0, 27fr);
   column-gap: .8rem;
 }
 
-.rbpcaa3 .rbpcaa3-plot::before {
-  content: "";
-  position: absolute;
-  grid-column: 2 / 3;
-  inset-block: 0;
-  inset-inline-start: var(--rbpcaa3-floor-position);
-  width: 3.5px;
-  transform: translateX(-50%);
-  background: var(--ts-teal);
-  z-index: 1;
-}
-
+.rbpcaa3 .rbpcaa3-panel,
 .rbpcaa3 .rbpcaa3-row {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
+}
+
+.rbpcaa3 .rbpcaa3-row {
   align-items: center;
 }
 
@@ -6002,18 +5991,32 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .rbpcaa3 .rbpcaa3-heading {
-  grid-column: 2;
-  padding: .35rem 0 .35rem var(--rbpcaa3-label-indent);
+  grid-column: 1 / -1;
+  padding-block: .35rem;
   font-weight: 700;
 }
 
-.rbpcaa3 .rbpcaa3-axis {
+.rbpcaa3 .rbpcaa3-guidelines {
   border-block-end: 1px solid var(--ts-line);
+  padding-block-end: .4rem;
+}
+
+.rbpcaa3 .rbpcaa3-guideline {
+  color: var(--ts-violet);
 }
 
 .rbpcaa3 .rbpcaa3-name,
 .rbpcaa3 .rbpcaa3-result {
-  padding-block: .45rem;
+  grid-row: 1;
+  padding-block: .28rem;
+}
+
+.rbpcaa3 .rbpcaa3-name {
+  grid-column: 1;
+}
+
+.rbpcaa3 .rbpcaa3-result {
+  grid-column: 3;
 }
 
 .rbpcaa3 .rbpcaa3-name,
@@ -6021,33 +6024,22 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   font-weight: 700;
 }
 
-.rbpcaa3 .rbpcaa3-guideline {
-  color: var(--ts-violet);
-}
-
 .rbpcaa3 .rbpcaa3-track {
   position: relative;
-  z-index: 2;
-  align-self: stretch;
-  min-height: 2.2rem;
-}
-
-.rbpcaa3 .rbpcaa3-track svg,
-.rbpcaa3 .rbpcaa3-axis-plot svg {
-  display: block;
-  width: 100%;
-  max-width: none;
+  grid-column: 2;
+  grid-row: 1;
 }
 
 .rbpcaa3 .rbpcaa3-track svg {
-  position: absolute;
-  inset: 0;
-  height: 100%;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 1.35rem;
 }
 
-.rbpcaa3 .rbpcaa3-axis-plot {
-  grid-column: 2;
-  padding-block-start: .28rem;
+.rbpcaa3 .rbpcaa3-axis {
+  border-block-end: 1px solid var(--ts-line);
+  padding-block-start: .55rem;
 }
 
 .rbpcaa3 .rbpcaa3-axis-plot svg {
@@ -6055,39 +6047,45 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .rbpcaa3 .rbpcaa3-floor-label {
-  grid-column: 2;
   width: fit-content;
-  margin-inline-start: var(--rbpcaa3-floor-position);
+  margin-inline-start: 16.71875%;
   padding: .22rem .52rem;
-  border-radius: 0 .35rem .35rem 0;
+  border-inline-start: 2px solid var(--ts-teal);
+  border-radius: .35rem .35rem .35rem 0;
   background: var(--ts-teal-s);
-  color: var(--ts-ink);
   font-size: .86rem;
   font-weight: 700;
 }
 
 .rbpcaa3 .rbpcaa3-axis-line,
+.rbpcaa3 .rbpcaa3-floor-line,
 .rbpcaa3 .rbpcaa3-arrow,
 .rbpcaa3 .rbpcaa3-trial-line,
-.rbpcaa3 .rbpcaa3-trial-dot {
+.rbpcaa3 .rbpcaa3-trial-dot,
+.rbpcaa3 .rbpcaa3-research-mark {
   fill: none;
   vector-effect: non-scaling-stroke;
 }
 
 .rbpcaa3 .rbpcaa3-axis-line,
-.rbpcaa3 .rbpcaa3-trial-line {
+.rbpcaa3 .rbpcaa3-trial-line,
+.rbpcaa3 .rbpcaa3-research-mark {
   stroke: var(--ts-sub);
   stroke-width: 1.25;
 }
 
+.rbpcaa3 .rbpcaa3-floor-line {
+  stroke: var(--ts-teal);
+  stroke-width: 3.5;
+}
+
 .rbpcaa3 .rbpcaa3-axis-text {
   fill: var(--ts-ink);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .rbpcaa3 .rbpcaa3-floor-value {
   fill: var(--ts-teal);
-  font-size: 14px;
   font-weight: 700;
 }
 
@@ -6102,18 +6100,40 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   stroke-linejoin: round;
 }
 
+.rbpcaa3 .rbpcaa3-trials {
+  padding-block: .32rem;
+}
+
+.rbpcaa3 .rbpcaa3-trial {
+  padding-block: .26rem;
+}
+
 .rbpcaa3 .rbpcaa3-trial + .rbpcaa3-trial {
   border-block-start: 1px solid var(--ts-line);
 }
 
 .rbpcaa3 .rbpcaa3-trial .rbpcaa3-result {
-  padding: .28rem .48rem;
+  padding-inline: .48rem;
   border-radius: .35rem;
   background: color-mix(in srgb, var(--ts-sub) 12%, var(--ts-paper));
 }
 
-.rbpcaa3 .rbpcaa3-value {
+.rbpcaa3 .rbpcaa3-trial-track {
+  padding-block-start: 1.23rem;
+}
+
+.rbpcaa3 .rbpcaa3-value,
+.rbpcaa3 .rbpcaa3-mark-label {
   white-space: nowrap;
+}
+
+.rbpcaa3 .rbpcaa3-mark-label {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--rbpcaa3-position);
+  transform: translateX(-50%);
+  color: var(--ts-sub);
+  font-size: .82rem;
 }
 
 .rbpcaa3 .rbpcaa3-trial-band {
@@ -6133,12 +6153,30 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   stroke-dasharray: 4 4;
 }
 
+.rbpcaa3 .rbpcaa3-research {
+  border-block-start: 1px solid var(--ts-line);
+  padding-block-start: .45rem;
+}
+
+.rbpcaa3 .rbpcaa3-research-track svg {
+  height: 1rem;
+}
+
+.rbpcaa3 .rbpcaa3-research::after {
+  content: "";
+  grid-column: 2 / -1;
+  grid-row: 2;
+  align-self: start;
+  border-block-start: 1px solid var(--ts-line);
+}
+
 .rbpcaa3 .rbpcaa3-note {
-  width: min(100%, 23rem);
-  margin: .65rem 0 0 auto;
-  padding-inline-start: .58rem;
-  border-inline-start: 2px solid var(--ts-line);
+  grid-column: 2 / -1;
+  justify-self: end;
+  grid-row: 2;
   box-sizing: border-box;
+  width: min(100%, 25rem);
+  padding: .35rem 0 0 .58rem;
   color: var(--ts-sub);
   font-size: .82rem;
 }
@@ -6153,130 +6191,156 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 @media screen and (max-width: 600px) {
   .rbpcaa3 .rbpcaa3-plot {
-    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
-    column-gap: .45rem;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .rbpcaa3 .rbpcaa3-plot::before,
-  .rbpcaa3 .rbpcaa3-heading,
-  .rbpcaa3 .rbpcaa3-floor-label {
-    grid-column: 1 / -1;
+  .rbpcaa3 .rbpcaa3-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: .45rem;
   }
 
   .rbpcaa3 .rbpcaa3-name,
   .rbpcaa3 .rbpcaa3-result {
-    align-self: start;
-    padding-block: .24rem 0;
-  }
-
-  .rbpcaa3 .rbpcaa3-name {
-    padding-inline-start: calc(var(--rbpcaa3-floor-position) / .55 + .6rem);
+    font-size: .82rem;
   }
 
   .rbpcaa3 .rbpcaa3-result {
     grid-column: 2;
-    grid-row: 1;
     text-align: end;
-    font-size: .82rem;
+  }
+
+  .rbpcaa3 .rbpcaa3-guideline {
+    align-items: start;
+  }
+
+  .rbpcaa3 .rbpcaa3-guideline .rbpcaa3-value {
+    display: block;
   }
 
   .rbpcaa3 .rbpcaa3-track,
-  .rbpcaa3 .rbpcaa3-axis-plot {
+  .rbpcaa3 .rbpcaa3-research::after,
+  .rbpcaa3 .rbpcaa3-note {
     grid-column: 1 / -1;
   }
 
   .rbpcaa3 .rbpcaa3-track {
-    min-height: 1.75rem;
+    grid-row: 2;
   }
 
-  .rbpcaa3 .rbpcaa3-extra-tick {
-    display: none;
+  .rbpcaa3 .rbpcaa3-box-trial .rbpcaa3-result {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: start;
+    text-align: start;
+  }
+
+  .rbpcaa3 .rbpcaa3-axis-plot,
+  .rbpcaa3 .rbpcaa3-research-track {
+    grid-row: 1;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="rbpcaa3">
   <div class="rbpcaa3-plot">
-    <p class="rbpcaa3-heading">指針の目標</p>
-    <p class="rbpcaa3-floor-label">共通の線：65 mmHgを下回らない（どの指針も下限はここより上）</p>
+    <div class="rbpcaa3-panel rbpcaa3-guidelines">
+      <p class="rbpcaa3-heading">指針の目標</p>
 
-    <div class="rbpcaa3-row rbpcaa3-guideline">
-      <p class="rbpcaa3-name">ERC・ESICM 2025</p>
-      <div class="rbpcaa3-track">
-        <svg width="320" height="32" viewBox="0 0 320 32" preserveAspectRatio="none" aria-hidden="true">
-          <rect class="rbpcaa3-guideline-range" x="18" y="10" width="35.5" height="12" rx="2" />
-          <path class="rbpcaa3-arrow" d="M18 16H305M298 10L305 16L298 22" />
-        </svg>
+      <div class="rbpcaa3-row rbpcaa3-guideline">
+        <p class="rbpcaa3-name">ERC・ESICM 2025</p>
+        <p class="rbpcaa3-result">60〜65 mmHg超</p>
+        <div class="rbpcaa3-track">
+          <svg width="320" height="24" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
+            <rect class="rbpcaa3-guideline-range" x="18" y="6" width="35.5" height="12" rx="2" />
+            <path class="rbpcaa3-arrow" d="M18 12H305M298 6L305 12L298 18" />
+          </svg>
+        </div>
       </div>
-      <p class="rbpcaa3-result">60〜65 mmHg超</p>
-    </div>
 
-    <div class="rbpcaa3-row rbpcaa3-guideline">
-      <p class="rbpcaa3-name">AHA・NCS 2024</p>
-      <div class="rbpcaa3-track">
-        <svg width="320" height="32" viewBox="0 0 320 32" preserveAspectRatio="none" aria-hidden="true">
-          <path class="rbpcaa3-arrow" d="M160 16H305M298 10L305 16L298 22" />
-        </svg>
+      <div class="rbpcaa3-row rbpcaa3-guideline">
+        <p class="rbpcaa3-name">AHA・NCS 2024</p>
+        <p class="rbpcaa3-result"><span class="rbpcaa3-value">80 mmHg超</span><span class="rbpcaa3-value">（専門家の合意）</span></p>
+        <div class="rbpcaa3-track">
+          <svg width="320" height="24" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
+            <path class="rbpcaa3-arrow" d="M160 12H305M298 6L305 12L298 18" />
+          </svg>
+        </div>
       </div>
-      <p class="rbpcaa3-result">80 mmHg超（専門家の合意）</p>
     </div>
 
     <div class="rbpcaa3-row rbpcaa3-axis">
-      <div class="rbpcaa3-axis-plot">
+      <div class="rbpcaa3-track rbpcaa3-axis-plot">
+        <p class="rbpcaa3-floor-label">共通の線：65 mmHgを下回らない</p>
         <svg width="320" height="58" viewBox="0 0 320 58" role="img" aria-labelledby="rbpcaa3-axis-title">
-          <path class="rbpcaa3-axis-line" d="M18 17H302M18 12V22M160 12V22M302 12V22" />
-          <path class="rbpcaa3-axis-line rbpcaa3-extra-tick" d="M89 12V22M231 12V22" />
+          <path class="rbpcaa3-axis-line" d="M18 17H302M18 12V22M89 12V22M160 12V22M231 12V22M302 12V22" />
+          <path class="rbpcaa3-floor-line" d="M53.5 1V23" />
           <g class="rbpcaa3-axis-text" text-anchor="middle">
-            <text x="18" y="36">60</text>
-            <text class="rbpcaa3-floor-value" x="57" y="36" text-anchor="start">65</text>
-            <text class="rbpcaa3-extra-tick" x="89" y="36">70</text>
-            <text x="160" y="36">80</text>
-            <text class="rbpcaa3-extra-tick" x="231" y="36">90</text>
-            <text x="302" y="36">100</text>
+            <text x="18" y="37">60</text>
+            <text class="rbpcaa3-floor-value" x="53.5" y="37">65</text>
+            <text x="89" y="37">70</text>
+            <text x="160" y="37">80</text>
+            <text x="231" y="37">90</text>
+            <text x="302" y="37">100</text>
             <text id="rbpcaa3-axis-title" x="160" y="54">MAP（mmHg）</text>
           </g>
         </svg>
       </div>
     </div>
 
-    <p class="rbpcaa3-heading">無作為化試験の比べた目標（MAP）と転帰</p>
+    <div class="rbpcaa3-panel rbpcaa3-trials">
+      <p class="rbpcaa3-heading">無作為化試験の比べた目標（MAP）と転帰</p>
 
-    <div class="rbpcaa3-row rbpcaa3-trial">
-      <p class="rbpcaa3-name">COMACARE（120例）</p>
-      <div class="rbpcaa3-track">
-        <svg width="320" height="32" viewBox="0 0 320 32" preserveAspectRatio="none" aria-hidden="true">
-          <path class="rbpcaa3-trial-line" d="M124.5 16H160" />
-          <rect class="rbpcaa3-trial-band" x="53.5" y="11" width="71" height="10" />
-          <rect class="rbpcaa3-trial-band" x="160" y="11" width="142" height="10" />
-        </svg>
+      <div class="rbpcaa3-row rbpcaa3-trial">
+        <p class="rbpcaa3-name">COMACARE（120例）</p>
+        <div class="rbpcaa3-track rbpcaa3-trial-track">
+          <span class="rbpcaa3-mark-label" style="--rbpcaa3-position: 27.8125%">65〜75</span>
+          <span class="rbpcaa3-mark-label" style="--rbpcaa3-position: 72.1875%">80〜100</span>
+          <svg width="320" height="24" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
+            <path class="rbpcaa3-trial-line" d="M124.5 12H160" />
+            <rect class="rbpcaa3-trial-band" x="53.5" y="7" width="71" height="10" />
+            <rect class="rbpcaa3-trial-band" x="160" y="7" width="142" height="10" />
+          </svg>
+        </div>
+        <p class="rbpcaa3-result">差なし</p>
       </div>
-      <p class="rbpcaa3-result">65〜75 と <span class="rbpcaa3-value">80〜100</span>：差なし</p>
+
+      <div class="rbpcaa3-row rbpcaa3-trial rbpcaa3-box-trial">
+        <p class="rbpcaa3-name">BOX（789例）</p>
+        <div class="rbpcaa3-track rbpcaa3-trial-track">
+          <span class="rbpcaa3-mark-label" style="--rbpcaa3-position: 12.28125%">63：32%</span>
+          <span class="rbpcaa3-mark-label" style="--rbpcaa3-position: 43.34375%">77：34%</span>
+          <svg width="320" height="24" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
+            <path class="rbpcaa3-trial-line" d="M39.3 12H138.7" />
+            <path class="rbpcaa3-trial-dot" d="M39.3 12h0M138.7 12h0" />
+          </svg>
+        </div>
+        <p class="rbpcaa3-result">90日の死亡または重い障害に差なし</p>
+      </div>
+
+      <div class="rbpcaa3-row rbpcaa3-trial">
+        <p class="rbpcaa3-name">STEPCARE（進行中）</p>
+        <div class="rbpcaa3-track rbpcaa3-trial-track">
+          <span class="rbpcaa3-mark-label" style="--rbpcaa3-position: 16.71875%">65以上</span>
+          <span class="rbpcaa3-mark-label" style="--rbpcaa3-position: 61.09375%">85以上</span>
+          <svg width="320" height="24" viewBox="0 0 320 24" preserveAspectRatio="none" aria-hidden="true">
+            <path class="rbpcaa3-trial-line rbpcaa3-trial-dashed" d="M53.5 12H195.5" />
+            <path class="rbpcaa3-trial-dot" d="M53.5 12h0M195.5 12h0" />
+          </svg>
+        </div>
+        <p class="rbpcaa3-result">進行中</p>
+      </div>
     </div>
 
-    <div class="rbpcaa3-row rbpcaa3-trial">
-      <p class="rbpcaa3-name">BOX<span class="rbpcaa3-value">（789例）</span></p>
-      <div class="rbpcaa3-track">
-        <svg width="320" height="32" viewBox="0 0 320 32" preserveAspectRatio="none" aria-hidden="true">
-          <path class="rbpcaa3-trial-line" d="M39.3 16H138.7" />
-          <path class="rbpcaa3-trial-dot" d="M39.3 16h0M138.7 16h0" />
+    <div class="rbpcaa3-row rbpcaa3-research">
+      <div class="rbpcaa3-track rbpcaa3-research-track">
+        <svg width="320" height="20" viewBox="0 0 320 20" preserveAspectRatio="none" aria-hidden="true">
+          <path class="rbpcaa3-research-mark" d="M223.9 1L227.3 5L223.9 9L220.5 5ZM223.9 9V20" />
         </svg>
       </div>
-      <p class="rbpcaa3-result">63 と 77：死亡または重い障害 <span class="rbpcaa3-value">32% 対 34%</span></p>
-    </div>
-
-    <div class="rbpcaa3-row rbpcaa3-trial">
-      <p class="rbpcaa3-name">STEPCARE（進行中）</p>
-      <div class="rbpcaa3-track">
-        <svg width="320" height="32" viewBox="0 0 320 32" preserveAspectRatio="none" aria-hidden="true">
-          <path class="rbpcaa3-trial-line rbpcaa3-trial-dashed" d="M53.5 16H195.5" />
-          <path class="rbpcaa3-trial-dot" d="M53.5 16h0M195.5 16h0" />
-        </svg>
-      </div>
-      <p class="rbpcaa3-result">65以上 と 85以上：進行中</p>
+      <p class="rbpcaa3-note">最適MAPは平均89 mmHg（10例の探索的研究）。超えても脳の酸素化は伸びない</p>
     </div>
   </div>
 
   <p class="rbpcaa3-action">上げるなら上限と見直す時刻を決め、乳酸、尿量、意識で確かめる</p>
-  <p class="rbpcaa3-note">別の研究（脳の侵襲的モニタリング、10例）：最適MAPは平均89 mmHg（10例の探索的研究）。超えても脳の酸素化は伸びない</p>
 </div>
 <figcaption>図11. ROSC後の血圧は、65 mmHgを下回らないことが共通の線。高い目標で転帰は良くならなかった。</figcaption>
 </figure>
@@ -7655,7 +7719,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>VA-ECMO（veno-arterial extracorporeal membrane oxygenation：静脈脱血・動脈送血の体外式膜型人工肺）中は回路の熱交換器で管理し、機器を二重に出さない</li>
 <li>シバリングを毎シフト点数で記録し、段階的に抑える（§5-5）。体温目標のためだけに覚醒患者を鎮静したり挿管したりしない</li>
 <li>昇圧薬が増え続けたら、目標温度が低すぎないかを疑う（33℃は36℃より徐脈、高乳酸、昇圧薬の増量が多い）</li>
-<li>早く冷やそうとして冷たい輸液を急速に入れない。病院前に冷却を始めたRCT（randomized controlled trial：ランダム化比較試験）7本・3,288例のメタ解析では、33℃への到達は97分早まったのに良好な神経転帰は変わらず（OR〔odds ratio：オッズ比〕0.98）、再心停止（OR 1.33）と肺水腫（OR 1.66）が増えた。冷やすなら機器で行う<span class="src vault">ICMx2026</span></li>
 </ol>
 </div>
 <p class="rd-note">熱中症と偶発性低体温の体温管理は目標も速さも違い、<a href="https://hiro-oka.github.io/icu-masterclass/resident-thermal-emergencies/">体温の救急（熱中症・低体温）</a>で扱います。病態ごとの目標の対比は<a href="https://hiro-oka.github.io/icu-masterclass/resident-icu-fever/#rs-s7-8">ICUの発熱 4-3</a>にあります。</p>
@@ -7972,7 +8035,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-s6-2">6-2. 発作と脳波の監視</h3>
 <p class="rd-lead">発作は予防せず、見つけて治します。意識が戻らない患者ではROSC後早くから脳波を始めて72〜120時間続け、発作があればレベチラセタムかバルプロ酸を使います<span class="src vault">Resuscitation2025</span><span class="src vault">Circulation2024</span>。</p>
 <p>予防の抗てんかん薬は使いません。持続脳波がなければ、72〜120時間は毎日とります。臨床的なけいれんを見たら、脳波で電気的な発作かどうかを確かめ、治療の効果も脳波で見ます。第一選択のレベチラセタムかバルプロ酸は、鎮静薬に加えて使います<span class="src vault">Resuscitation2025</span>。治療の強さは、治療の目標と合うかぎり、ほかの原因の発作や重積と同じ基準にします。重積の治療目標は、発作の抑制かバーストサプレッションを少なくとも24時間です。発作が脳波上で止まった後も、意識が戻らなければ少なくとも24時間は脳波を続けます<span class="src vault">Circulation2024</span>。</p>
-<p>治療しないものもあります。散発するてんかん性放電と、脳波に対応する変化のないミオクローヌスです（人工呼吸の妨げになるなど、ケアに支障があるときを除く）。筋弛緩薬の使用中は発作が見えません。発作や重積を止める目的で低体温を続けません<span class="src vault">Circulation2024</span>。誰でも装着できる簡易脳波の自動検出は、心停止後21例のうち4例（19.0%）の発作を見逃しました。自動判定だけで「発作なし」とせず、専門医の判読で確かめます<span class="src vault">CritCare2024</span>。</p>
+<p>治療しないものもあります。散発するてんかん性放電と、脳波に対応する変化のないミオクローヌスです（人工呼吸の妨げになるなど、ケアに支障があるときを除く）。筋弛緩薬の使用中は発作が見えません。発作や重積を止める目的で低体温を続けません<span class="src vault">Circulation2024</span>。</p>
 <p>TELSTARでは、律動性・周期性のパターンを積極的な抗発作療法で56%（対照2%）完全に抑えても、3か月の神経学的転帰は変わらず、不良転帰は治療群90%、対照群92%でした<span class="src ext">NEJM2022</span>。波形を止めることと脳を救うことは別です。ただし他に決定的な不良所見がない患者での利益は決まっていません。心停止後のてんかん重積の扱いは「<a href="https://hiro-oka.github.io/icu-masterclass/resident-status-epilepticus/#rs-s8-4">てんかん重積のICU管理</a>」の資料が正本です。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <style id="cx-rbpcaa7">.rbpcaa7 {
@@ -8963,7 +9026,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h4>体性感覚誘発電位（SSEP）</h4>
 <p>手首で正中神経を刺激し、約20ミリ秒後に反対側の頭皮で記録される皮質の波がN20です。低体温と鎮静薬に強く（深い鎮静では振幅が下がることがあります）、両側の消失はほぼ必ず重い脳の傷害を示しますが、感度は40%を超えないことが多い検査です。筋の活動がアーチファクトになるので、記録のときは筋弛緩薬を使います<span class="src vault">ICM2021</span>。</p>
 <h4>脳波</h4>
-<p>全体の振幅が10 µV未満のものを抑制、抑制と活動の群発が交代し、群発が記録の50%未満のものをバーストサプレッションと呼びます。highly malignantは、抑制（周期性放電を伴うものを含む）とバーストサプレッションです<span class="src vault">ICM2021</span>。抑制した背景に周期性放電が乗るパターンは、どの時点でも偽陽性0%でした<span class="src vault">CritCare2024</span>。</p>
+<p>全体の振幅が10 µV未満のものを抑制、抑制と活動の群発が交代し、群発が記録の50%未満のものをバーストサプレッションと呼びます。highly malignantは、抑制（周期性放電を伴うものを含む）とバーストサプレッションです<span class="src vault">ICM2021</span>。</p>
 <p>ROSC後12〜24時間は良好に回復する患者でも抑制のパターンが出るので、highly malignant EEG（electroencephalogram：脳波）は24時間より後に、他の不良所見と組み合わせて使い、1つだけでWLSTを決めません<span class="src vault">ICM2022a</span>。</p>
 <p>不良の判定を24時間以降にすることと、記録を24時間まで待つことは別です。不良パターンの感度は12、24、36時間で47%、30%、22%と時間とともに消えていき、良好な背景の特異度も12〜24時間（86〜95%）のほうが72時間（65〜78%）より高いので、初回の脳波は12〜24時間にとり、改善がなければ48〜72時間で再検します。鎮静はプロポフォールの軽〜中等量にとどめ、2剤併用の深い鎮静で良好な背景を隠さないようにします<span class="src vault">AnnIntensiveCare2026</span>。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
@@ -10262,7 +10325,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-lead">生きて退院した人の約8割は自立していますが、記憶の低下と疲労は検査に出にくく、家族のほうがよく気づきます。退院前に身体、認知、気持ちの面を評価し、3か月以内の外来で同じ項目をもう一度見ます<span class="src vault">ICM2021</span>。</p>
 <p>ERC・ESICM 2025は、生存者には退院前に身体、認知、情動の機能を評価して、退院後3か月以内にフォローアップを組むことを推奨しています。同じ出来事を経験した家族（co-survivor）もフォローの対象です。入院中から、早期離床、せん妄への対応、ICU日記を行います<span class="src vault">Resuscitation2025</span>。</p>
 <p>生きて退院する患者の約80%は、神経学的に良好（CPC 1〜2）です。ただし治療の中止が行われない地域では50%まで下がり、退院時または1か月の時点で39%が遷延性意識障害だったという報告があります。機能は退院後も良くなるので、評価は退院時だけでなく、3か月、6か月、できれば1年でも行います<span class="src vault">ICM2021</span>。</p>
-<p>見えにくい障害が残ります。多いのは記憶で、次に注意と遂行機能です。TTM試験の939例では、簡単な認知の検査が正常でも、家族は31%で中等度以上の低下、30%で軽い低下を報告していました。疲労も多く、1つの研究では52%が一般の人より強い疲労を感じていました。心停止の前に働いていた人の復職は62〜75%で、前と同じ働き方に戻れたのは半数未満という報告があります。転帰の尺度は、CPCよりmRS（modified Rankin Scale）が勧められています<span class="src vault">ICM2021</span>。2026年の総説では生存者の40〜50%に長期の認知障害が残り、それを予測できる血液マーカーはまだありません。退室時か退室後のフォローで、認知機能を一度は評価します<span class="src vault">AnnIntensiveCare2026</span>。原因に応じた心臓リハビリテーションを行います<span class="src vault">Resuscitation2025</span>。</p>
+<p>見えにくい障害が残ります。多いのは記憶で、次に注意と遂行機能です。TTM試験の939例では、簡単な認知の検査が正常でも、家族は31%で中等度以上の低下、30%で軽い低下を報告していました。疲労も多く、1つの研究では52%が一般の人より強い疲労を感じていました。心停止の前に働いていた人の復職は62〜75%で、前と同じ働き方に戻れたのは半数未満という報告があります。転帰の尺度は、CPCよりmRS（modified Rankin Scale）が勧められています<span class="src vault">ICM2021</span>。原因に応じた心臓リハビリテーションを行います<span class="src vault">Resuscitation2025</span>。</p>
 <p>原因がはっきりしない心停止は、トキシコロジーと遺伝学的検査の採血、デバイスからのデータ回収、心臓MRIなどを含む精査を組み、退院サマリーに「原因不明・要精査」と書き残します<span class="src vault">Resuscitation2025</span>。遺伝性の病気が確かめられたら、対象を絞った遺伝学的検査へ進みます。不整脈の再発が多いので、長くフォローします<span class="src vault">Resuscitation2025</span>。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <style id="cx-rbpcaa12">.rbpcaa12 {

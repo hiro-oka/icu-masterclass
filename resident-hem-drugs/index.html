@@ -3500,77 +3500,114 @@ figure.dg2-figure .dg2-mobile{display:none}
 .is2-figure figcaption small{font-size:12px}
 .is2-figure .src{font-size:inherit}
 .is2-figure a[data-hem]{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-/* 図8：阻害のT字は通常の接続線より太く描く。 */
-.is2-inhibit{display:block;position:relative;width:20px;height:20px;flex:none;color:var(--ic,var(--fg))}
-.is2-inhibit::before{content:"";position:absolute;left:2px;right:0;top:9px;border-top:3px solid currentColor}
-.is2-inhibit::after{content:"";position:absolute;left:2px;top:2px;height:17px;border-left:4px solid currentColor}
-.is2-reading{display:flex;align-items:center;gap:7px;margin:10px 0 12px!important}
-.is2-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:12px}
-.is2-stage{position:relative;padding:12px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);display:grid;grid-template-rows:auto 110px 1fr;align-content:start}
-.is2-stage+.is2-stage::before{content:"→";position:absolute;left:-18px;top:14px;width:18px;text-align:center;color:var(--muted);font-size:17px;font-weight:600}
-.is2-figure .is2-stage .is2-h3{font-size:16px;white-space:nowrap}
-.is2-figure .is2-stage-text{font-size:13px;color:var(--muted);padding:8px 0 12px;line-height:1.7}
-.is2-stage-mechanism{align-self:start}
-.is2-process,.is2-organs{padding:7px 5px;border:1px solid var(--line);border-radius:5px;font-size:12.5px;text-align:center;background:var(--code)}
-.is2-signal-and{text-align:center;font-size:12px;color:var(--muted);padding-top:5px}
-.is2-block{display:grid;grid-template-columns:48px 20px minmax(0,1fr);align-items:center;margin:10px 0;font-size:12px;line-height:1.65}
-.is2-target{padding:5px 3px;border:1px solid var(--line);border-radius:4px;background:var(--code);text-align:center;font-size:12px}
-.is2-drug{background:var(--soft);border-left:3px solid var(--ic);border-radius:4px;padding:7px 6px;font-size:12px}
-.is2-drug b{font-weight:700}
-.is2-detail{display:block;font-size:12px;color:var(--muted);margin-top:3px;line-height:1.7}
-.is2-stage:first-child .is2-block,.is2-stage .is2-block.is2-anti{grid-template-columns:1fr;justify-items:center}
-.is2-stage:first-child .is2-drug,.is2-stage .is2-anti .is2-drug{width:100%}
-.is2-stage:first-child .is2-target,.is2-stage .is2-anti .is2-target{width:fit-content;padding:5px 9px}
-.is2-stage:first-child .is2-inhibit,.is2-stage .is2-anti .is2-inhibit{transform:rotate(-90deg)}
-.is2-cni-flow{display:flex;flex-direction:column;align-items:flex-start;font-size:12.5px}
-.is2-molecule{padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--code);text-align:center;width:140px;font-weight:600}
-.is2-gate{position:relative;width:100%;padding:12px 0}
-.is2-gate::after{content:"";position:absolute;left:70px;top:50%;width:20px;border-top:3px solid var(--ic)}
-.is2-flow-arrow{display:block;position:relative;width:1px;height:25px;border-left:2px solid var(--muted);margin:0 auto}
-.is2-flow-arrow::after{content:"";position:absolute;bottom:1px;left:-5px;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg)}
-.is2-gate>.is2-flow-arrow{position:absolute;left:70px;top:0;height:100%;border:0;background:linear-gradient(to bottom,var(--muted) 50%,color-mix(in srgb,var(--muted) 35%,var(--bg)) 50%)}
-.is2-gate>.is2-flow-arrow::after{border-color:color-mix(in srgb,var(--muted) 35%,var(--bg))}
-.is2-gate>.is2-inhibit{position:absolute;left:60px;top:calc(50% - 10px);transform:rotate(-90deg);z-index:1}
-.is2-gate .is2-drug{margin-left:90px;text-align:left}
-.is2-stopped{display:flex;flex-direction:column;align-items:center;width:140px}
-.is2-stopped .is2-flow-arrow{opacity:.35}
-.is2-use-condition{display:block;border:1px solid var(--line);border-radius:4px;padding:5px;margin-top:6px;background:var(--bg);color:var(--muted);font-size:12px}
-.is2-steroid-band{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;background:var(--soft);border-left:4px solid var(--ic);padding:10px 12px;border-radius:5px;margin-top:14px;font-size:13px}
-.is2-steroid-band .is2-tag{margin:0}
-.is2-depletion{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:7px}
-.is2-depletion-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:9px}
-.is2-depletion-pair>div{padding:9px 12px;border-left:3px solid var(--ic);background:var(--soft);border-radius:4px;font-size:13px}
-.is2-depletion-pair p{margin-top:5px;color:var(--muted)}
-/* 図9：Day 0〜7を広げ、6列の境界を全ての型でそろえる。 */
-.is2-plan{--label-width:240px;--pre:12%;--day7:42%;--day30:56.5%;--day100:71%;--day180:85.5%}
-.is2-plan-summary{padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--code);font-size:13px;line-height:1.8}
-.is2-day0-label{font-size:12px;color:var(--muted);margin-bottom:8px!important}
+/* 4段階と、それぞれの段で薬が止める場所。 */
+.is2-figure.is2-map{font-size:.88rem;line-height:1.48}
+.is2-figure.is2-map .is2-nw{display:inline;white-space:normal}
+.is2-figure.is2-map .is2-lead{font-size:1.15rem;line-height:1.4;margin-bottom:.75rem}
+.is2-figure.is2-map .is2-h3{font-size:1rem;line-height:1.35}
+.is2-map .is2-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
+.is2-map .is2-stage{position:relative;padding:.65rem;border:1px solid var(--line);border-radius:8px;break-inside:avoid}
+.is2-map .is2-stage+.is2-stage::before{content:"→";position:absolute;left:-1.25rem;top:.6rem;width:1.25rem;text-align:center;color:var(--fg);font-size:1rem;font-weight:700}
+.is2-map .is2-stage-text{margin:.35rem 0 .55rem;color:var(--muted)}
+.is2-map .is2-stage-mechanism{display:grid;gap:.4rem}
+.is2-map .is2-drug{background:var(--soft);border-inline-start:3px solid var(--ic);border-radius:4px;padding:.35rem .45rem;overflow-wrap:anywhere}
+.is2-map .is2-drug-name{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .35rem}
+.is2-map .is2-detail,.is2-map .is2-use-condition{font-size:.82rem;margin-top:.12rem}
+.is2-map .is2-use-condition{color:var(--muted)}
+.is2-map .is2-tag{flex:none;margin:0;padding:0 .25rem;font-size:.82rem;line-height:1.35;color:var(--fg)}
+.is2-map .is2-combination{display:flex;align-items:baseline;gap:.45rem;margin-top:.65rem;padding:.4rem .55rem;border:1px solid var(--line);border-radius:5px;background:var(--accent-soft);font-weight:700}
+.is2-map .is2-steroid-band{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .65rem;background:var(--soft);border-inline-start:3px solid var(--ic);padding:.45rem .55rem;border-radius:5px;margin-top:.65rem}
+.is2-map .is2-small{font-size:.82rem}
+.is2-map .is2-depletion{margin-top:.65rem;padding:.55rem;border:1px solid var(--line);border-radius:7px}
+.is2-map .is2-depletion-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin-top:.4rem}
+.is2-map .is2-depletion-pair>div{padding:.4rem .5rem;border-inline-start:3px solid var(--ic);background:var(--soft);border-radius:4px}
+.is2-map .is2-depletion-pair .is2-tag{margin-inline-start:.35rem}
+.is2-map .is2-depletion-pair p{margin-top:.2rem;color:var(--muted);font-size:.82rem}
+.is2-figure.is2-map figcaption,.is2-figure.is2-map figcaption small{font-size:.82rem;line-height:1.55}
+@media (max-width:840px){
+  .is2-map .is2-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .is2-map .is2-stage:nth-child(3){grid-column:2;grid-row:2}
+  .is2-map .is2-stage:nth-child(3)::before{content:"↓";left:0;top:-1.25rem;width:100%}
+  .is2-map .is2-stage:nth-child(4){grid-column:1;grid-row:2}
+  .is2-map .is2-stage:nth-child(4)::before{content:"←";left:auto;right:-1.25rem}
+}
+@media (max-width:600px){
+  .is2-figure.is2-map{padding:.55rem;font-size:.82rem}
+  .is2-map .is2-stage{padding:.4rem}
+  .is2-map .is2-steroid-band{gap:.2rem .4rem}
+}
+/* 図15：全ての型で列の境界をそろえ、投与日は各列の中で日数に合わせる。 */
+.is2-figure.is2-plan{
+  --label-width:240px;
+  --day0:15%;
+  --day8:45%;
+  --day31:58.75%;
+  --day101:72.5%;
+  --day181:86.25%;
+  --early-day:calc((var(--day8) - var(--day0))/8);
+  --next-day:calc((var(--day31) - var(--day8))/23);
+  font-size:.88rem;
+}
+.is2-figure.is2-plan .is2-h3{font-size:1rem}
+.is2-figure.is2-plan .is2-lead{font-size:1.125rem}
+.is2-figure.is2-plan .is2-legend,
+.is2-figure.is2-plan .is2-small,
+.is2-figure.is2-plan .is2-exception,
+.is2-figure.is2-plan figcaption,
+.is2-figure.is2-plan figcaption small{font-size:.82rem}
+.is2-plan-summary{padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--code);line-height:1.8}
+.is2-plan .is2-day0-label,.is2-plan .is2-plan-scale,.is2-plan .is2-plan-end-note{font-size:.82rem;color:var(--muted)}
+.is2-plan .is2-day0-label{margin-bottom:4px}
+.is2-plan .is2-plan-scale{margin-bottom:10px}
+.is2-plan .is2-plan-end-note{margin-top:8px}
 .is2-timeline{display:grid;gap:14px}
 .is2-plan-group{padding:12px;border:1px solid var(--line);border-radius:7px;break-inside:avoid}
-.is2-plan-sub{color:var(--muted);font-size:12.5px;margin:2px 0 12px!important}
+.is2-plan-sub{color:var(--muted);font-size:.82rem;margin:2px 0 12px!important}
 .is2-axis-row,.is2-time-row{display:grid;grid-template-columns:var(--label-width) minmax(0,1fr);align-items:center}
-.is2-time-axis{display:grid;grid-template-columns:12fr 30fr repeat(4,14.5fr);align-items:stretch;font-size:12px;line-height:1.4;margin-bottom:10px}
-.is2-time-axis>span{white-space:nowrap;text-align:center;border-bottom:1px solid var(--line);padding:4px 0}
-.is2-time-axis>span:nth-child(2){border-left:3px solid var(--muted)}
+.is2-time-axis{display:grid;grid-template-columns:15fr 30fr repeat(4,13.75fr);align-items:stretch;font-size:.82rem;line-height:1.4;margin-bottom:10px}
+.is2-time-axis>span{text-align:center;border-bottom:1px solid var(--line);padding:4px 0}
+.is2-time-axis>span:nth-child(2){box-shadow:inset 3px 0 var(--muted)}
 .is2-time-row{margin-bottom:12px}
 .is2-time-row:last-child{margin-bottom:0}
-.is2-time-name{font-size:13px;line-height:1.65;padding-right:12px}
-.is2-time-name small{display:block;font-size:12px;color:var(--muted)}
-.is2-track{position:relative;height:30px;background:linear-gradient(to right,var(--line) 1px,var(--bg) 1px);border-right:1px solid var(--line)}
-.is2-track::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,var(--line),var(--line)) var(--day7) 0/1px 100% no-repeat,linear-gradient(to right,var(--line),var(--line)) var(--day30) 0/1px 100% no-repeat,linear-gradient(to right,var(--line),var(--line)) var(--day100) 0/1px 100% no-repeat,linear-gradient(to right,var(--line),var(--line)) var(--day180) 0/1px 100% no-repeat;pointer-events:none}
-.is2-track::before{content:"";position:absolute;left:var(--pre);top:0;bottom:0;border-left:3px solid var(--muted);z-index:1}
-.is2-cni-band,.is2-open-band,.is2-atg-band{position:absolute;top:9px;height:12px;border-radius:6px;z-index:2}
-.is2-cni-band{left:10%;right:14.5%;background:linear-gradient(to right,var(--accent) 0 62%,var(--bg) 100%)}
-.is2-cni-labels{display:grid;grid-template-columns:52% 25% 23%;align-items:start;font-size:12px;line-height:1.6;padding-bottom:6px}
-.is2-cni-labels>span{padding-right:4px}
-.is2-dots{height:56px}
-.is2-dot{position:absolute;top:32px;display:flex;flex-direction:column;align-items:center;width:0;line-height:1;font-size:12px;color:var(--ic);z-index:2}
+.is2-time-name{line-height:1.65;padding-right:12px}
+.is2-time-name small{display:block;font-size:.82rem;color:var(--muted)}
+.is2-track{position:relative;height:30px;background:linear-gradient(to right,var(--line) 1px,var(--bg) 1px)}
+.is2-track::after{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(var(--line),var(--line)) var(--day8) 0/1px 100% no-repeat,
+    linear-gradient(var(--line),var(--line)) var(--day31) 0/1px 100% no-repeat,
+    linear-gradient(var(--line),var(--line)) var(--day101) 0/1px 100% no-repeat,
+    linear-gradient(var(--line),var(--line)) var(--day181) 0/1px 100% no-repeat,
+    linear-gradient(var(--line),var(--line)) right/1px 100% no-repeat;
+  pointer-events:none
+}
+.is2-track::before{content:"";position:absolute;left:var(--day0);top:0;bottom:0;border-left:3px solid var(--muted);z-index:1}
+.is2-cni-band,.is2-atg-band{position:absolute;top:9px;height:12px;border-radius:6px;z-index:2}
+.is2-cni-band{
+  --day50:calc(var(--day31) + (var(--day101) - var(--day31))*19/70);
+  inset-inline:0;
+  background:linear-gradient(to right,var(--accent) var(--day50),var(--bg) var(--day181));
+  clip-path:inset(0 calc(100% - var(--day181)) 0 calc(var(--day0) - var(--early-day)) round 6px)
+}
+.is2-cni-labels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;font-size:.82rem;line-height:1.55;padding-bottom:6px}
+.is2-cni-labels>span{border-inline-start:2px solid var(--line);padding-inline-start:.35rem}
+.is2-dots{height:48px}
+.is2-dot{
+  position:absolute;top:30px;display:flex;flex-direction:column;align-items:center;width:0;line-height:1;z-index:2;
+  left:calc(var(--day0) + min(var(--day),8)*var(--early-day) + max(0,var(--day) - 8)*var(--next-day))
+}
 .is2-dot i{display:block;width:8px;height:8px;border-radius:50%;background:var(--ic)}
-.is2-dot>span{position:absolute;white-space:nowrap;color:var(--fg);font-size:12px;bottom:17px}
-/* Cの帯はPLANSの列1〜3の範囲で終了し、末端をぼかす。 */
-.is2-open-band{left:33%;right:29%;background:linear-gradient(to right,var(--accent) 0 65%,var(--bg) 100%);border-radius:6px 0 0 6px}
-.is2-atg-band{left:2%;width:8%;background:var(--ic)}
+.is2-dot>span{position:absolute;white-space:nowrap;color:var(--fg);font-size:.82rem;bottom:14px}
+.is2-start-mark{
+  position:absolute;top:50%;left:calc(var(--day0) + 5*var(--early-day));transform:translate(-50%,-50%);
+  font-size:1rem;line-height:1;font-weight:700;color:var(--accent);z-index:2
+}
+.is2-atg-band{left:2%;width:11%;background:var(--ic)}
 .is2-plan-notes{display:grid;gap:8px;margin-top:12px}
+@media (max-width:840px){
+  .is2-cni-labels{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 /* 図10：谷は目標の帯の中、C2は灰色の小さな印。 */
 .is2-target-difference{font-size:13px;background:var(--code);border:1px solid var(--line);border-radius:5px;padding:8px 10px;margin-bottom:12px}
 .is2-methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -3594,86 +3631,79 @@ figure.dg2-figure .dg2-mobile{display:none}
 .is2-dose-key{display:inline-block;width:3px;height:13px;background:var(--warn);margin-left:10px}
 .is2-c2-key{display:inline-block;width:7px;height:7px;background:var(--muted);margin-left:10px}
 .is2-figure .is2-common-note{margin-top:12px}
-/* 図11：使用期間の面と、端から端まで続く2本の縦線。 */
-.is2-azole-svg{display:block;width:100%;height:auto;font-size:24px}
-.is2-mobile{display:none}
-.is2-azole-period{fill:var(--warn-soft);stroke:none}
-.is2-event{fill:none;stroke:var(--muted);stroke-width:1.5}
-.is2-az-no{fill:none;stroke:var(--danger);stroke-width:3.5;stroke-dasharray:10 7}
-.is2-az-low{fill:none;stroke:var(--warn);stroke-width:3.5;stroke-dasharray:1 8;stroke-linecap:round}
-.is2-az-fit{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round}
-.is2-figure svg .is2-danger-text{fill:var(--danger)}
-.is2-line-no{border-top:3px dashed var(--danger)}
-.is2-line-low{border-top:3px dotted var(--warn)}
-.is2-line-fit{border-top:4px solid var(--accent)}
-.is2-line-descriptions{margin:6px 0 14px;font-size:13px}
-.is2-line-descriptions p{display:flex;align-items:baseline;gap:9px;margin-top:10px}
-.is2-line-descriptions i{display:inline-block;width:26px;flex:none;transform:translateY(-3px)}
-.is2-azole-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
-.is2-azole-actions>div{padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--code);font-size:13px}
-.is2-azole-actions p+p{margin-top:5px}
-.is2-azole-actions .is2-h3{font-size:14px}
+/* 図17：開始と中止を日数軸に示し、曲線の横に結果を置く。 */
+.is2-figure.is2-azole{font-size:.88rem}
+.is2-figure.is2-azole .is2-lead{font-size:1.125rem;margin-bottom:.65rem}
+.is2-figure.is2-azole .is2-h3{font-size:1rem}
+.is2-figure.is2-azole .is2-exception,
+.is2-figure.is2-azole figcaption,
+.is2-figure.is2-azole figcaption small{font-size:.82rem}
+.is2-azole-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-bottom:1rem}
+.is2-azole-actions>div{padding:.55rem .7rem;border:1px solid var(--line);border-radius:6px;background:var(--accent-soft)}
+.is2-azole-actions p+p{margin-top:.2rem}
+.is2-azole-heading,.is2-azole-keys{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .85rem}
+.is2-azole-heading{font-size:.88rem}
+.is2-azole-heading .is2-axis-title{font-size:1rem}
+.is2-azole-keys{margin:.4rem 0 .7rem;font-size:.82rem}
+.is2-azole-keys span{display:inline-flex;align-items:center;gap:.35rem}
+.is2-azole-keys i{width:1rem;height:.65rem;border-radius:2px;flex:none}
+.is2-azole-goal-key{background:var(--good-soft);border:1px solid var(--good)}
+.is2-azole-period-key{background:var(--warn-soft);border:1px solid var(--muted)}
+.is2-azole-chart{
+  display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);
+  grid-template-rows:repeat(3,minmax(4.25rem,1fr)) auto auto;column-gap:.6rem;margin-bottom:.75rem
+}
+.is2-azole-plot{grid-area:1 / 1 / 4 / 2;position:relative}
+.is2-azole .is2-azole-svg{position:absolute;inset:0;display:block;width:100%;height:100%}
+.is2-azole-svg path,.is2-azole-svg rect{vector-effect:non-scaling-stroke}
+.is2-azole-period{fill:var(--warn-soft)}
+.is2-event{fill:none;stroke:var(--muted);stroke-width:1}
+.is2-az-no{fill:none;stroke:var(--danger);stroke-width:2.5;stroke-dasharray:7 5}
+.is2-az-low{fill:none;stroke:var(--warn);stroke-width:2.5;stroke-dasharray:1 6;stroke-linecap:round}
+.is2-az-fit{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round}
+.is2-azole-line{grid-column:2;align-self:center;padding:.3rem 0;font-size:.82rem;line-height:1.45;overflow-wrap:anywhere}
+.is2-azole-line b{display:block;font-size:.9rem}
+.is2-line-no b{color:var(--danger)}
+.is2-azole-ticks{grid-column:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));text-align:center;font-size:.82rem;padding-top:.25rem}
+.is2-azole-days{grid-column:1;text-align:end;font-size:.82rem}
+.is2-azole-caption-break{display:block;margin-top:.4rem}
+@media screen and (max-width:600px){
+  .is2-figure.is2-azole{padding:.6rem}
+  .is2-azole-actions{grid-template-columns:1fr}
+  .is2-azole-chart{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media screen and (min-width:601px) and (max-width:1200px){
-  .is2-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
-  .is2-stage{grid-template-rows:auto 85px 1fr}
-  .is2-stage:nth-child(3)::before{content:"↓";left:0;top:-26px;width:100%}
-  .is2-stage:nth-child(3){grid-column:2;grid-row:2}
-  .is2-stage:nth-child(4){grid-column:1;grid-row:2}
-  .is2-stage:nth-child(4)::before{content:"←";left:auto;right:-18px}
-  .is2-plan{--label-width:190px}
-  .is2-azole-svg{font-size:26px}
+  .is2-figure.is2-plan{--label-width:190px}
 }
 @media screen and (min-width:601px) and (max-width:800px){
   .is2-methods{grid-template-columns:1fr}
   .is2-method .is2-h3{min-height:0}
-  .is2-plan{--label-width:145px}
+  .is2-figure.is2-plan{--label-width:145px}
 }
 @media screen and (max-width:600px){
   .is2-figure{padding:15px;font-size:13px;margin:20px auto;border-radius:9px}
   .is2-figure .is2-lead{font-size:16px;margin-bottom:12px}
   .is2-legend{gap:5px 12px;font-size:12px}
-  .is2-steps{grid-template-columns:1fr;gap:26px}
-  .is2-stage{padding:12px;grid-template-rows:auto auto 1fr}
-  .is2-stage+.is2-stage::before{content:"↓";left:0;top:-27px;width:100%;font-size:18px}
-  .is2-figure .is2-stage-text{font-size:13px}
-  .is2-depletion{padding:10px}.is2-depletion-pair{grid-template-columns:1fr}
-  .is2-steroid-band{gap:5px 10px}
-  .is2-plan{--label-width:0px}
+  .is2-figure.is2-plan{--label-width:0px}
   .is2-plan-group{padding:10px 6px}
   .is2-axis-row,.is2-time-row{grid-template-columns:1fr}
   .is2-axis-row>span{display:none}
-  .is2-time-axis{font-size:12px}
   .is2-time-name{padding:2px 0 6px}
   .is2-time-row{margin-bottom:14px}
-  .is2-cni-labels{padding-top:2px;grid-template-columns:46% 29% 25%}
-  .is2-methods,.is2-azole-actions{grid-template-columns:1fr}
+  .is2-methods{grid-template-columns:1fr}
   .is2-method{padding:8px}
   .is2-method .is2-h3{min-height:0;font-size:15px}
   .is2-trough-svg{font-size:24px}
-  .is2-desktop{display:none}.is2-mobile{display:block}
-  .is2-azole-svg{font-size:13px}
-  .is2-az-no{stroke-width:2.5;stroke-dasharray:7 5}
-  .is2-az-low{stroke-width:2.5;stroke-dasharray:1 6}
-  .is2-az-fit{stroke-width:4}
-  .is2-azole-actions{gap:10px}
 }
 @media print{
   .is2-figure{border-radius:0;margin:12pt 0;max-width:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:auto}
-  .is2-steps{grid-template-columns:1fr;gap:22px}
-  .is2-stage{grid-template-rows:auto auto 1fr;break-inside:avoid}
-  .is2-stage+.is2-stage::before{content:"↓";left:0;top:-24px;width:100%}
-  .is2-plan{--label-width:180px}
+  .is2-figure.is2-plan{--label-width:180px}
   .is2-methods{grid-template-columns:1fr}
   .is2-method{break-inside:avoid}
   .is2-method .is2-h3{min-height:0}
-  .is2-mobile{display:none}.is2-desktop{display:block}
-  .is2-azole-actions,.is2-depletion-pair{grid-template-columns:1fr 1fr}
+  .is2-azole-chart{break-inside:avoid}
   .is2-figure svg,.is2-exception{break-inside:avoid}
 }
-/* 本文の figure svg{display:block} に負けないよう、PC とスマホの切り替えを強める */
-figure.is2-figure .is2-mobile{display:none}
-@media screen and (max-width:600px){figure.is2-figure .is2-mobile{display:block}figure.is2-figure .is2-desktop{display:none}}
-@media print{figure.is2-figure .is2-mobile{display:none}figure.is2-figure .is2-desktop{display:block}}
 
 /* 共通の殻の .rs-tw>table{min-width:460px} を打ち消す（スマホで横スクロールさせない） */
 .rs-tw>table.dg3-table{min-width:0!important;width:100%!important}
@@ -3683,91 +3713,106 @@ figure.is2-figure .is2-mobile{display:none}
 .dg3-f-ab{--dg3-fg:var(--note);--dg3-soft:var(--note-soft)}
 .dg3-f-cell{--dg3-fg:var(--good);--dg3-soft:var(--good-soft)}
 .dg3-figure,.dg3-figure *{box-sizing:border-box}
-.dg3-figure{width:100%;max-width:1200px;margin:24px auto;padding:0;font-family:inherit;
-  font-size:14px;line-height:1.65;color:var(--fg);background:var(--bg)}
-.dg3-figure .dg3-lead{margin:0 0 14px;font-size:20px;font-weight:400;line-height:1.6}
+.dg3-figure{width:100%;max-width:1200px;margin:24px auto;padding:0;
+  font-size:.9rem;line-height:1.65;color:var(--fg);background:var(--bg);overflow-wrap:anywhere}
+.dg3-figure .dg3-lead{margin:0 0 14px;font-size:1.25rem;font-weight:400;line-height:1.6}
+.dg3-overview-label{margin:0 0 6px;font-size:.9rem;font-weight:600}
+.dg3-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+  list-style:none;margin:0 0 18px;padding:0}
+.dg3-overview .dg3-overview-item{margin:0;padding:9px 12px;border-left:3px solid var(--accent);
+  background:var(--accent-soft)}
+.dg3-overview-item strong,.dg3-overview-scope,.dg3-overview-detail{display:block}
+.dg3-overview-item strong{font-size:1rem;font-weight:700}
+.dg3-overview-scope{margin-top:3px;font-weight:600}
+.dg3-overview-detail{margin-top:3px;font-size:.82rem}
 .dg3-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 18px}
-.dg3-legend-text{margin:0;font-size:12px;color:var(--muted)}
+.dg3-legend-text{margin:0;font-size:.82rem;color:var(--muted)}
 .dg3-families{list-style:none;display:flex;flex-wrap:wrap;gap:6px 10px;padding:0;margin:0}
-.dg3-families .dg3-family{margin:0;font-size:12px;line-height:1.7}
+.dg3-families .dg3-family{margin:0;font-size:.82rem;line-height:1.7}
 .dg3-figure .dg3-table{width:100%;table-layout:fixed;border-collapse:collapse;border:0;
-  margin:0;font-size:14px;background:var(--bg);color:var(--fg)}
+  margin:0;font-size:.9rem;background:var(--bg);color:var(--fg)}
 .dg3-table>caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .dg3-col-place{width:18%}.dg3-col-class{width:25%}.dg3-col-drug{width:28%}.dg3-col-tox{width:29%}
 .dg3-table th,.dg3-table td{padding:14px 12px;text-align:left;vertical-align:top;
   border:0;border-bottom:1px solid var(--line);background:var(--bg);font-size:inherit;line-height:inherit}
-.dg3-head th{padding:10px 12px;font-size:13px;font-weight:600;color:var(--muted);background:var(--code)}
+.dg3-head th{padding:10px 12px;font-size:.85rem;font-weight:600;color:var(--muted);background:var(--code)}
 .dg3-group + .dg3-group{border-top:1px solid var(--muted)}
 .dg3-table .dg3-place{background:var(--code);font-weight:400;border-right:1px solid var(--line)}
-.dg3-place-name{margin:0;font-size:15px;font-weight:600;line-height:1.6}
+.dg3-place-kind{display:block;margin:0 0 3px;color:var(--muted);font-size:.82rem}
+.dg3-group-common{margin:6px 0 0;font-size:.82rem;font-weight:600;color:var(--accent)}
+.dg3-place-name{margin:0;font-size:.95rem;font-weight:600;line-height:1.6}
 .dg3-common{margin:0 0 8px;padding:5px 7px;border-left:3px solid var(--accent);
-  color:var(--fg);background:var(--accent-soft);font-size:12px;line-height:1.7}
-/* この縦線は二重特異性抗体から CAR-T まで。ICI の升には付けない。 */
-.dg3-table .dg3-shared-start,.dg3-table .dg3-shared-end{border-left:3px solid var(--accent)}
-.dg3-table .dg3-shared-end{border-bottom:3px solid var(--accent)}
-.dg3-shared-start .dg3-common{border-left:0}
+  color:var(--fg);background:var(--accent-soft);font-size:.82rem;line-height:1.7}
 .dg3-tag{display:inline-block;max-width:100%;border:1px solid var(--dg3-fg);border-radius:4px;
-  padding:3px 6px;color:var(--dg3-fg);background:var(--dg3-soft);font-size:13px;line-height:1.6;font-weight:400}
+  padding:3px 6px;color:var(--dg3-fg);background:var(--dg3-soft);font-size:.85rem;line-height:1.6;font-weight:400}
 .dg3-identity a[data-hem]{color:inherit;text-decoration:none;cursor:pointer}
 .dg3-identity a[data-hem] .dg3-tag{text-decoration:underline;text-underline-offset:3px}
 .dg3-identity a[data-hem]:hover .dg3-tag{border-style:dashed}
 .dg3-identity a[data-hem]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
-.dg3-target{margin:5px 0 0;font-size:12px;color:var(--muted);line-height:1.7;font-weight:400}
+.dg3-target{margin:5px 0 0;font-size:.82rem;color:var(--muted);line-height:1.7;font-weight:400}
 .dg3-items{margin:0;padding:0;line-height:1.8}
-.dg3-word{display:inline-block;white-space:nowrap}
+.dg3-word{white-space:nowrap}
 .dg3-mobile-label{display:none}
-.dg3-exception{margin:9px 0 0;padding:0;color:var(--muted);font-size:12px;line-height:1.8}
+.dg3-exception{margin:9px 0 0;padding:0;color:var(--muted);font-size:.82rem;line-height:1.8}
 .dg3-figure figcaption{margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--line);
-  color:var(--muted);font-size:13px;line-height:1.85}
+  color:var(--muted);font-size:.85rem;line-height:1.85}
 .dg3-figure figcaption b{color:var(--fg);font-weight:400}
-.dg3-figure figcaption small{font-size:12px}
-@media screen and (min-width:601px) and (max-width:900px){
+.dg3-figure figcaption small{display:block;font-size:.82rem}
+.dg3-caption-family,.dg3-caption-label,.dg3-caption-sources{display:block}
+.dg3-caption-label{color:var(--fg);font-weight:600}
+.dg3-caption-family,.dg3-abbreviations{margin-bottom:8px}
+.dg3-abbreviations{display:flex;flex-wrap:wrap;gap:3px 10px}
+.dg3-abbreviation{max-width:100%}
+.dg3-caption-sources{padding-top:7px;border-top:1px solid var(--line)}
+@media screen and (min-width:761px) and (max-width:900px){
   .dg3-col-place{width:13%}.dg3-col-class{width:20%}.dg3-col-drug{width:36%}.dg3-col-tox{width:31%}
   .dg3-table th,.dg3-table td{padding:12px 8px}
-  .dg3-figure .dg3-table{font-size:12px}
-  .dg3-tag{font-size:12px;padding:3px 4px}
-  .dg3-place-name{font-size:13px}
+  .dg3-figure .dg3-table{font-size:.82rem}
+  .dg3-tag{font-size:.82rem;padding:3px 4px}
+  .dg3-place-name{font-size:.85rem}
 }
-@media screen and (max-width:600px){
-  .dg3-figure{margin:20px auto;font-size:14px}
-  .dg3-figure .dg3-lead{font-size:18px;line-height:1.65;margin-bottom:12px}
+@media screen and (max-width:760px){
+  .dg3-figure{margin:20px auto;font-size:.9rem}
+  .dg3-figure .dg3-lead{font-size:1.125rem;line-height:1.65;margin-bottom:12px}
+  .dg3-overview{grid-template-columns:minmax(0,1fr)}
   .dg3-legend{display:block;margin-bottom:18px}
-  .dg3-legend-text{margin:0 0 8px;font-size:12px}
+  .dg3-legend-text{margin:0 0 8px;font-size:.82rem}
   .dg3-families{gap:6px}
   .dg3-figure .dg3-table,.dg3-group{display:block;width:100%}
   .dg3-head,.dg3-table colgroup{display:none}
   .dg3-row{display:contents}
   .dg3-group + .dg3-group{margin-top:22px;border-top:1px solid var(--line)}
-  .dg3-table .dg3-place{display:block;position:sticky;top:0;z-index:3;
+  .dg3-table .dg3-place{display:block;
     padding:12px 12px 10px;margin:0;border:0;background:var(--bg)}
-  .dg3-place-name{font-size:16px;font-weight:600}
-  .dg3-common{margin:0 0 7px;font-size:12px}
+  .dg3-place-name{font-size:1rem;font-weight:600}
+  .dg3-common{margin:0 0 7px;font-size:.82rem}
   .dg3-table td{display:block;width:100%;border:0;border-left:1px solid var(--line);
-    border-right:1px solid var(--line);padding:0 12px 10px;background:var(--bg);font-size:14px}
+    border-right:1px solid var(--line);padding:0 12px 10px;background:var(--bg);font-size:.9rem}
   .dg3-table .dg3-identity{padding-top:12px;border-top:1px solid var(--line);border-radius:6px 6px 0 0}
   .dg3-table .dg3-tox{padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid var(--line);border-radius:0 0 6px 6px}
-  .dg3-tag{font-size:13px;padding:3px 6px}
-  .dg3-target{font-size:12px;margin-top:5px}
-  .dg3-mobile-label{display:inline;font-size:12px;color:var(--muted);line-height:1.8;margin:0}
+  .dg3-tag{font-size:.85rem;padding:3px 6px}
+  .dg3-target{font-size:.82rem;margin-top:5px}
+  .dg3-mobile-label{display:inline;font-size:.82rem;color:var(--muted);line-height:1.8;margin:0}
   .dg3-items{display:inline;line-height:1.8}
   .dg3-exception{margin-top:7px}
   .dg3-figure figcaption{margin-top:18px}
 }
 @media print{
-  .dg3-figure{max-width:1200px;width:100%;margin:0 auto;font-size:12px;
+  .dg3-figure{max-width:1200px;width:100%;margin:0 auto;font-size:.82rem;
     print-color-adjust:exact;-webkit-print-color-adjust:exact}
-  .dg3-figure .dg3-lead{font-size:17px}
-  .dg3-figure .dg3-table{display:table;font-size:10px}
+  .dg3-figure .dg3-lead{font-size:1.06rem}
+  .dg3-figure .dg3-table{display:table;font-size:.82rem}
   .dg3-head{display:table-header-group}
+  .dg3-overview-item{break-inside:avoid}
   .dg3-group{display:table-row-group;break-inside:avoid}
   .dg3-row{display:table-row;break-inside:avoid}
   .dg3-table th,.dg3-table td{display:table-cell;padding:8px 6px}
-  .dg3-tag,.dg3-target,.dg3-common{font-size:10px}
-  .dg3-place-name{font-size:12px}
-  .dg3-exception{font-size:10px;padding:5px}
-  .dg3-figure figcaption,.dg3-figure figcaption small{font-size:10px}
+  .dg3-tag,.dg3-target,.dg3-common{font-size:.82rem}
+  .dg3-place-name{font-size:.82rem}
+  .dg3-exception{font-size:.82rem;padding:5px}
+  .dg3-figure figcaption,.dg3-figure figcaption small{font-size:.82rem}
   .dg3-legend{gap:6px 12px;margin-bottom:12px}
-  .dg3-family{font-size:10px}
+  .dg3-family{font-size:.82rem}
   .dg3-figure figcaption{break-inside:avoid}
 }
 
@@ -5041,7 +5086,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">血液腫瘍の教科書 ⑤ 抗がん剤と移植</h1>
 <p class="sub">薬の系統の地図、ICU で出会う毒性、化学療法の考え方、レジメン、分子標的薬、抗体、CAR-T、造血幹細胞移植、移植後の免疫抑制薬</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-10</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-13</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -5066,8 +5111,8 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <div class="box plain hm-terms"><p><strong>この節の言葉</strong></p><dl><dt>分子標的薬</dt><dd>腫瘍の細胞が増えるのに頼っている特定の分子（酵素、受容体など）をふさぐ薬。ふつう飲み薬で、名前の語尾は「〜ニブ」が多い</dd><dt>抗体薬</dt><dd>細胞の表面の目印に結合する蛋白の薬。名前の語尾は「〜マブ」</dd><dt>標的（目印）</dt><dd>薬が結合する相手。CD19、CD20 など、細胞の表面の目印には番号（CD）が付いている（<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-basics/#flow">各論①</a>）</dd></dl></div>
 
 <figure class="fig dg3-figure" data-mo="none">
-<p class="dg3-lead">効く場所が分かれば、ICU で見る副作用の見当がつく</p><div class="dg3-legend"><p class="dg3-legend-text">札の色＝薬の家族（4つ）。行のまとまり＝効く場所（6つ）</p><ul class="dg3-families" aria-label="札の色で示す4つの家族"><li class="dg3-family dg3-tag dg3-f-cyto">殺細胞性の抗がん剤</li><li class="dg3-family dg3-tag dg3-f-small">小分子の分子標的薬</li><li class="dg3-family dg3-tag dg3-f-ab">抗体の仲間</li><li class="dg3-family dg3-tag dg3-f-cell">免疫の細胞を使う治療</li></ul></div><table class="dg3-table" role="table"><caption>効く場所、薬の系統、代表薬、ICU で見る主な副作用の対応</caption><colgroup><col class="dg3-col-place"><col class="dg3-col-class"><col class="dg3-col-drug"><col class="dg3-col-tox"></colgroup><thead class="dg3-head" role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="dg3-col-place">効く場所</th><th scope="col" role="columnheader" id="dg3-col-class">薬の系統</th><th scope="col" role="columnheader" id="dg3-col-drug">代表薬</th><th scope="col" role="columnheader" id="dg3-col-tox">ICU で見る主な副作用</th></tr></thead><tbody class="dg3-group" role="rowgroup"><tr class="dg3-row" role="row"><th class="dg3-place" scope="rowgroup" role="rowheader" rowspan="3" id="dg3-place-dna"><p class="dg3-place-name">核の <span class="dg3-word">DNA</span></p></th><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-dna"><a href="#cytotoxic"><span class="dg3-tag dg3-f-cyto"><span class="dg3-word">DNA</span> を傷つける薬</span></a><p class="dg3-target">標的：<span class="dg3-word">DNA</span></p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-dna"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">シクロホスファミド</span>、</span><span class="dg3-word"><span class="dg3-word">ドキソルビシン</span>、</span><span class="dg3-word"><span class="dg3-word">エトポシド</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-dna"><p class="dg3-common">この群に共通：骨髄抑制と感染</p><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items"><span class="dg3-word">アントラサイクリン</span>の心筋症、<span class="dg3-word">シクロホスファミド</span>の出血性膀胱炎。</p></td></tr><tr class="dg3-row" role="row"><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-dna"><a href="#cytotoxic"><span class="dg3-tag dg3-f-cyto">代謝拮抗薬</span></a><p class="dg3-target">標的：<span class="dg3-word">DNA</span> の材料</p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-dna"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">シタラビン</span>、</span><span class="dg3-word"><span class="dg3-word">メトトレキサート</span>、</span><span class="dg3-word"><span class="dg3-word">フルダラビン</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-dna"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items">粘膜炎と骨髄抑制、大量<span class="dg3-word">メトトレキサート</span>の<span class="dg3-word"><span class="dg3-word">急性腎障害</span>。</span></p></td></tr><tr class="dg3-row" role="row"><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-dna"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#mds"><span class="dg3-tag dg3-f-cyto">低メチル化薬</span></a><p class="dg3-target">標的：<span class="dg3-word">DNA</span> のメチル化</p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-dna"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">アザシチジン</span>、</span><span class="dg3-word"><span class="dg3-word">デシタビン</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-dna"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items">血球の減少と感染。</p></td></tr></tbody><tbody class="dg3-group" role="rowgroup"><tr class="dg3-row" role="row"><th class="dg3-place" scope="rowgroup" role="rowheader" rowspan="1" id="dg3-place-micro"><p class="dg3-place-name">細胞質の微小管</p></th><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-micro"><a href="#cytotoxic"><span class="dg3-tag dg3-f-cyto">微小管に効く薬</span></a><p class="dg3-target">標的：微小管</p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-micro"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">ビンクリスチン</span>、</span><span class="dg3-word"><span class="dg3-word">ビンブラスチン</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-micro"><p class="dg3-common">この群に共通：骨髄抑制と感染</p><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">末梢神経障害</span>、</span>便秘と<span class="dg3-word"><span class="dg3-word">麻痺性イレウス</span>。</span></p></td></tr></tbody><tbody class="dg3-group" role="rowgroup"><tr class="dg3-row" role="row"><th class="dg3-place" scope="rowgroup" role="rowheader" rowspan="4" id="dg3-place-enzyme"><p class="dg3-place-name">細胞の中の酵素と蛋白</p></th><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-enzyme"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#cml-mpn"><span class="dg3-tag dg3-f-small">チロシンキナーゼ阻害薬</span></a><p class="dg3-target">標的：<span class="dg3-word"><span class="dg3-word">BCR::ABL1</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">FLT3</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">BTK</span>、</span><wbr><span class="dg3-word">JAK</span></p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-enzyme"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word">BCR::ABL1</span>：<span class="dg3-word"><span class="dg3-word">ダサチニブ</span>、</span><span class="dg3-word">FLT3</span>：<span class="dg3-word"><span class="dg3-word">ギルテリチニブ</span>、</span><span class="dg3-word">BTK</span>：<span class="dg3-word"><span class="dg3-word">イブルチニブ</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-enzyme"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items"><span class="dg3-word">ダサチニブ</span>の胸水、<span class="dg3-word">FLT3</span> 阻害薬の <span class="dg3-word">QT</span> 延長、<span class="dg3-word">BTK</span> 阻害薬の出血。</p></td></tr><tr class="dg3-row" role="row"><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-enzyme"><a href="#targeted"><span class="dg3-tag dg3-f-small">プロテアソーム阻害薬</span></a><p class="dg3-target">標的：プロテアソーム</p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-enzyme"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">ボルテゾミブ</span>、</span><span class="dg3-word"><span class="dg3-word">カルフィルゾミブ</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-enzyme"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items"><span class="dg3-word">ボルテゾミブ</span>の<span class="dg3-word"><span class="dg3-word">末梢神経障害</span>、</span><span class="dg3-word">カルフィルゾミブ</span>の心不全と<span class="dg3-word"><span class="dg3-word">急性腎障害</span>。</span></p></td></tr><tr class="dg3-row" role="row"><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-enzyme"><a href="#targeted"><span class="dg3-tag dg3-f-small">免疫調節薬</span></a><p class="dg3-target">標的：セレブロン</p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-enzyme"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">サリドマイド</span>、</span><span class="dg3-word"><span class="dg3-word">レナリドミド</span>、</span><span class="dg3-word"><span class="dg3-word">ポマリドミド</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-enzyme"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items">静脈と動脈の血栓、血球の減少、皮疹。</p></td></tr><tr class="dg3-row" role="row"><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-enzyme"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#cll"><span class="dg3-tag dg3-f-small"><span class="dg3-word">BCL-2</span> 阻害薬</span></a><p class="dg3-target">標的：<span class="dg3-word">BCL-2</span></p><p class="dg3-target">ミトコンドリア</p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-enzyme"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">ベネトクラクス</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-enzyme"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">腫瘍崩壊症候群</span>、</span>長い<span class="dg3-word"><span class="dg3-word">好中球減少</span>。</span></p></td></tr></tbody><tbody class="dg3-group" role="rowgroup"><tr class="dg3-row" role="row"><th class="dg3-place" scope="rowgroup" role="rowheader" rowspan="1" id="dg3-place-mature"><p class="dg3-place-name">成熟の仕組み</p></th><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-mature"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#aml"><span class="dg3-tag dg3-f-small">成熟を進める薬</span></a><p class="dg3-target">標的：<span class="dg3-word"><span class="dg3-word">IDH1</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">IDH2</span>、</span><wbr>メニンと <span class="dg3-word"><span class="dg3-word">KMT2A</span>、</span><wbr><span class="dg3-word">PML::RARA</span></p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-mature"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word">IDH1</span>：<span class="dg3-word"><span class="dg3-word">イボシデニブ</span>、</span>メニン：<span class="dg3-word"><span class="dg3-word">レブメニブ</span>、</span><span class="dg3-word">PML::RARA</span>：<span class="dg3-word"><span class="dg3-word">ATRA</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-mature"><p class="dg3-common">共通：<span class="dg3-word">分化症候群</span></p><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items"><span class="dg3-word">QT</span> 延長。</p></td></tr></tbody><tbody class="dg3-group" role="rowgroup"><tr class="dg3-row" role="row"><th class="dg3-place" scope="rowgroup" role="rowheader" rowspan="2" id="dg3-place-surface"><p class="dg3-place-name">細胞の表面の目印</p></th><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-surface"><a href="#antibodies"><span class="dg3-tag dg3-f-ab">裸の抗体</span></a><p class="dg3-target">標的：<span class="dg3-word"><span class="dg3-word">CD20</span>、</span><wbr><span class="dg3-word">CD38</span></p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-surface"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word">CD20</span>：<span class="dg3-word"><span class="dg3-word">リツキシマブ</span>、</span><span class="dg3-word">CD38</span>：<span class="dg3-word"><span class="dg3-word">ダラツムマブ</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-surface"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items">インフュージョンリアクション、<span class="dg3-word">CD20</span> の <span class="dg3-word">B型肝炎</span>再活性化、<span class="dg3-word">CD20</span> の<span class="dg3-word"><span class="dg3-word">低ガンマグロブリン血症</span>。</span></p></td></tr><tr class="dg3-row" role="row"><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-surface"><a href="#antibodies"><span class="dg3-tag dg3-f-ab">抗体薬物複合体</span></a><p class="dg3-target">標的：<span class="dg3-word"><span class="dg3-word">CD30</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">CD79b</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">CD22</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">CD33</span>、</span><wbr>微小管、<wbr><span class="dg3-word">DNA</span></p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-surface"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word">CD30</span>：<span class="dg3-word"><span class="dg3-word">ブレンツキシマブ ベドチン</span>、</span><span class="dg3-word">CD79b</span>：<span class="dg3-word"><span class="dg3-word">ポラツズマブ ベドチン</span>、</span><span class="dg3-word">CD22</span>：<span class="dg3-word"><span class="dg3-word">イノツズマブ オゾガマイシン</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-surface"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items"><span class="dg3-word">ベドチン</span>の<span class="dg3-word"><span class="dg3-word">末梢神経障害</span>、</span><span class="dg3-word">オゾガマイシン</span>の<span class="dg3-word"><span class="dg3-word">類洞閉塞症候群</span>。</span></p></td></tr></tbody><tbody class="dg3-group" role="rowgroup"><tr class="dg3-row" role="row"><th class="dg3-place" scope="rowgroup" role="rowheader" rowspan="3" id="dg3-place-tcell"><p class="dg3-place-name"><span class="dg3-word">T細胞</span>を使う</p></th><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-tcell"><a href="#antibodies"><span class="dg3-tag dg3-f-ab">二重特異性抗体</span></a><p class="dg3-target">標的：<span class="dg3-word"><span class="dg3-word">CD3</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">CD19</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">CD20</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">BCMA</span>、</span><wbr><span class="dg3-word">GPRC5D</span></p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-tcell"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word">CD19</span>：<span class="dg3-word"><span class="dg3-word">ブリナツモマブ</span>、</span><span class="dg3-word">CD20</span>：<span class="dg3-word"><span class="dg3-word">エプコリタマブ</span>、</span><span class="dg3-word">BCMA</span>：<span class="dg3-word"><span class="dg3-word">テクリスタマブ</span>。</span></p></td><td class="dg3-tox dg3-shared-start" role="cell" headers="dg3-col-tox dg3-place-tcell"><p class="dg3-common">二重特異性抗体と <span class="dg3-word">CAR-T</span> に共通：<span class="dg3-word">CRS</span> と <span class="dg3-word">ICANS</span></p><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items">感染。</p></td></tr><tr class="dg3-row" role="row"><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-tcell"><a href="#car-t"><span class="dg3-tag dg3-f-cell"><span class="dg3-word">CAR-T</span> 細胞療法</span></a><p class="dg3-target">標的：<span class="dg3-word"><span class="dg3-word">CD3</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">CD19</span>、</span><wbr><span class="dg3-word">BCMA</span></p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-tcell"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word">CD19</span>：<span class="dg3-word"><span class="dg3-word">アキシカブタゲン シロルユーセル</span>、</span><span class="dg3-word">BCMA</span>：<span class="dg3-word"><span class="dg3-word">イデカブタゲン ビクルユーセル</span>。</span></p></td><td class="dg3-tox dg3-shared-end" role="cell" headers="dg3-col-tox dg3-place-tcell"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items"><span class="dg3-word">CRS</span> と <span class="dg3-word">ICANS</span>（神経毒性）、長く続く血球の減少。</p></td></tr><tr class="dg3-row" role="row"><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-tcell"><a href="#checkpoint"><span class="dg3-tag dg3-f-cell">免疫チェックポイント阻害薬</span></a><p class="dg3-target">標的：<span class="dg3-word"><span class="dg3-word">PD-1</span>、</span><wbr><span class="dg3-word">PD-L1</span></p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-tcell"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">ニボルマブ</span>、</span><span class="dg3-word"><span class="dg3-word">ペムブロリズマブ</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-tcell"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items">免疫関連有害事象（肺臓炎、大腸炎、心筋炎など）。</p><p class="dg3-exception">ほかの血液腫瘍ではふつう効かない（<span class="dg3-word">ホジキンリンパ腫</span>で使う）</p></td></tr></tbody></table>
-<figcaption>図1. <b>薬の系統の対応表：効く場所から、代表薬と ICU で見る副作用へ</b><br><small>札の色は4つの家族（殺細胞性、小分子の分子標的薬、抗体の仲間、免疫の細胞を使う治療）で、表1の札の色と同じ。略語：<span class="dg3-word">ICU</span>＝集中治療室、<span class="dg3-word">DNA</span>＝デオキシリボ核酸、<span class="dg3-word">CD</span>＝細胞の表面の目印の番号、<span class="dg3-word">BCMA</span>＝<span class="dg3-word">B細胞</span>成熟抗原、<span class="dg3-word">GPRC5D</span>＝骨髄腫の細胞に多い受容体の1つ、<span class="dg3-word">FLT3</span>＝<span class="dg3-word">FMS</span> 様チロシンキナーゼ3、<span class="dg3-word">BCR::ABL1</span>＝フィラデルフィア染色体でできる融合遺伝子、<span class="dg3-word">BTK</span>＝ブルトン型チロシンキナーゼ、<span class="dg3-word">JAK</span>＝ヤヌスキナーゼ、<span class="dg3-word"><span class="dg3-word">IDH1</span>、</span><span class="dg3-word">IDH2</span>＝イソクエン酸脱水素酵素1、2、<span class="dg3-word">KMT2A</span>＝白血病で再構成が起きる遺伝子、<span class="dg3-word">PML::RARA</span>＝<span class="dg3-word">APL</span> の融合遺伝子、<span class="dg3-word">BCL-2</span>＝細胞死を止める蛋白、<span class="dg3-word">PD-1</span>＝<span class="dg3-word">T細胞</span>のブレーキの受容体、<span class="dg3-word">PD-L1</span>＝<span class="dg3-word">PD-1</span> に結合する分子、<span class="dg3-word">ATRA</span>＝全トランス型レチノイン酸、<span class="dg3-word">APL</span>＝急性前骨髄球性白血病、<span class="dg3-word">CAR-T</span>＝キメラ抗原受容体<span class="dg3-word">T細胞</span>療法、<span class="dg3-word">CRS</span>＝サイトカイン放出症候群、<span class="dg3-word">ICANS</span>＝免疫エフェクター細胞関連神経毒性症候群、<span class="dg3-word">QT</span>＝心電図の <span class="dg3-word">QT</span> 間隔。出典：<span class="dg3-word">MSD</span> マニュアル プロフェッショナル版 <span class="dg3-word">Systemic</span> <span class="dg3-word">Cancer</span> <span class="dg3-word">Therapy</span> 2026、米国の添付文書（<span class="dg3-word">FDA</span> <span class="dg3-word"><span class="dg3-word">label</span>、</span><span class="dg3-word"><span class="dg3-word">DailyMed</span>）、</span>日本血液学会 造血器腫瘍診療ガイドライン 2024、<span class="dg3-word">D</span>ö<span class="dg3-word">hner</span> <span class="dg3-word">Blood</span> 2022、<span class="dg3-word">June</span> <span class="dg3-word">N</span> <span class="dg3-word">Engl</span> <span class="dg3-word">J</span> <span class="dg3-word">Med</span> 2018、<span class="dg3-word">Kr</span>ö<span class="dg3-word">nke</span> <span class="dg3-word">Science</span> 2014、<span class="dg3-word">Lu</span> <span class="dg3-word">Science</span> 2014、各薬の主な試験（文献の一覧）。</small></figcaption>
+<p class="dg3-lead">効く場所が分かれば、ICU で見る副作用の見当がつく</p><p class="dg3-overview-label" id="dg3-overview-label">共通の毒性</p><ul class="dg3-overview" aria-labelledby="dg3-overview-label"><li class="dg3-overview-item"><strong>骨髄抑制と感染</strong><span class="dg3-overview-scope">核の <span class="dg3-word">DNA</span>・細胞質の微小管</span><span class="dg3-overview-detail"><span class="dg3-word">DNA</span> を傷つける薬、代謝拮抗薬、低メチル化薬、微小管に効く薬</span></li><li class="dg3-overview-item"><strong><span class="dg3-word">分化症候群</span></strong><span class="dg3-overview-scope">成熟を進める薬</span><span class="dg3-overview-detail">標的：<span class="dg3-word"><span class="dg3-word">IDH1</span>、</span><span class="dg3-word"><span class="dg3-word">IDH2</span>、</span>メニンと <span class="dg3-word"><span class="dg3-word">KMT2A</span>、</span><span class="dg3-word">PML::RARA</span></span></li><li class="dg3-overview-item"><strong><span class="dg3-word">CRS</span> と <span class="dg3-word">ICANS</span></strong><span class="dg3-overview-scope">二重特異性抗体と <span class="dg3-word">CAR-T</span></span></li></ul><div class="dg3-legend"><p class="dg3-legend-text">札の色＝薬の家族（4つ）。行のまとまり＝効く場所・効き方（6つ）</p><ul class="dg3-families" aria-label="札の色で示す4つの家族"><li class="dg3-family dg3-tag dg3-f-cyto">殺細胞性の抗がん剤</li><li class="dg3-family dg3-tag dg3-f-small">小分子の分子標的薬</li><li class="dg3-family dg3-tag dg3-f-ab">抗体の仲間</li><li class="dg3-family dg3-tag dg3-f-cell">免疫の細胞を使う治療</li></ul></div><table class="dg3-table" role="table"><caption>効く場所・効き方、薬の系統、代表薬、ICU で見る主な副作用の対応</caption><colgroup><col class="dg3-col-place"><col class="dg3-col-class"><col class="dg3-col-drug"><col class="dg3-col-tox"></colgroup><thead class="dg3-head" role="rowgroup"><tr role="row"><th scope="col" role="columnheader" id="dg3-col-place">効く場所・効き方</th><th scope="col" role="columnheader" id="dg3-col-class">薬の系統</th><th scope="col" role="columnheader" id="dg3-col-drug">代表薬</th><th scope="col" role="columnheader" id="dg3-col-tox">ICU で見る主な副作用</th></tr></thead><tbody class="dg3-group" role="rowgroup"><tr class="dg3-row" role="row"><th class="dg3-place" scope="rowgroup" role="rowheader" rowspan="3" id="dg3-place-dna"><span class="dg3-place-kind">効く場所</span><p class="dg3-place-name">核の <span class="dg3-word">DNA</span></p><p class="dg3-group-common">共通：骨髄抑制と感染</p></th><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-dna"><a href="#cytotoxic"><span class="dg3-tag dg3-f-cyto"><span class="dg3-word">DNA</span> を傷つける薬</span></a><p class="dg3-target">標的：<span class="dg3-word">DNA</span></p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-dna"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">シクロホスファミド</span>、</span><span class="dg3-word"><span class="dg3-word">ドキソルビシン</span>、</span><span class="dg3-word"><span class="dg3-word">エトポシド</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-dna"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items"><span class="dg3-word">アントラサイクリン</span>の心筋症、<span class="dg3-word">シクロホスファミド</span>の出血性膀胱炎。</p></td></tr><tr class="dg3-row" role="row"><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-dna"><a href="#cytotoxic"><span class="dg3-tag dg3-f-cyto">代謝拮抗薬</span></a><p class="dg3-target">標的：<span class="dg3-word">DNA</span> の材料</p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-dna"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">シタラビン</span>、</span><span class="dg3-word"><span class="dg3-word">メトトレキサート</span>、</span><span class="dg3-word"><span class="dg3-word">フルダラビン</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-dna"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items">粘膜炎と骨髄抑制、大量<span class="dg3-word">メトトレキサート</span>の<span class="dg3-word"><span class="dg3-word">急性腎障害</span>。</span></p></td></tr><tr class="dg3-row" role="row"><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-dna"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#mds"><span class="dg3-tag dg3-f-cyto">低メチル化薬</span></a><p class="dg3-target">標的：<span class="dg3-word">DNA</span> のメチル化</p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-dna"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">アザシチジン</span>、</span><span class="dg3-word"><span class="dg3-word">デシタビン</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-dna"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items">血球の減少と感染。</p></td></tr></tbody><tbody class="dg3-group" role="rowgroup"><tr class="dg3-row" role="row"><th class="dg3-place" scope="rowgroup" role="rowheader" rowspan="1" id="dg3-place-micro"><span class="dg3-place-kind">効く場所</span><p class="dg3-place-name">細胞質の微小管</p><p class="dg3-group-common">共通：骨髄抑制と感染</p></th><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-micro"><a href="#cytotoxic"><span class="dg3-tag dg3-f-cyto">微小管に効く薬</span></a><p class="dg3-target">標的：微小管</p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-micro"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">ビンクリスチン</span>、</span><span class="dg3-word"><span class="dg3-word">ビンブラスチン</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-micro"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">末梢神経障害</span>、</span>便秘と<span class="dg3-word"><span class="dg3-word">麻痺性イレウス</span>。</span></p></td></tr></tbody><tbody class="dg3-group" role="rowgroup"><tr class="dg3-row" role="row"><th class="dg3-place" scope="rowgroup" role="rowheader" rowspan="4" id="dg3-place-enzyme"><span class="dg3-place-kind">効く場所</span><p class="dg3-place-name">細胞の中の酵素と蛋白</p></th><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-enzyme"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#cml-mpn"><span class="dg3-tag dg3-f-small">チロシンキナーゼ阻害薬</span></a><p class="dg3-target">標的：<span class="dg3-word"><span class="dg3-word">BCR::ABL1</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">FLT3</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">BTK</span>、</span><wbr><span class="dg3-word">JAK</span></p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-enzyme"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word">BCR::ABL1</span>：<span class="dg3-word"><span class="dg3-word">ダサチニブ</span>、</span><span class="dg3-word">FLT3</span>：<span class="dg3-word"><span class="dg3-word">ギルテリチニブ</span>、</span><span class="dg3-word">BTK</span>：<span class="dg3-word"><span class="dg3-word">イブルチニブ</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-enzyme"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items"><span class="dg3-word">ダサチニブ</span>の胸水、<span class="dg3-word">FLT3</span> 阻害薬の <span class="dg3-word">QT</span> 延長、<span class="dg3-word">BTK</span> 阻害薬の出血。</p></td></tr><tr class="dg3-row" role="row"><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-enzyme"><a href="#targeted"><span class="dg3-tag dg3-f-small">プロテアソーム阻害薬</span></a><p class="dg3-target">標的：プロテアソーム</p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-enzyme"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">ボルテゾミブ</span>、</span><span class="dg3-word"><span class="dg3-word">カルフィルゾミブ</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-enzyme"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items"><span class="dg3-word">ボルテゾミブ</span>の<span class="dg3-word"><span class="dg3-word">末梢神経障害</span>、</span><span class="dg3-word">カルフィルゾミブ</span>の心不全と<span class="dg3-word"><span class="dg3-word">急性腎障害</span>。</span></p></td></tr><tr class="dg3-row" role="row"><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-enzyme"><a href="#targeted"><span class="dg3-tag dg3-f-small">免疫調節薬</span></a><p class="dg3-target">標的：セレブロン</p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-enzyme"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">サリドマイド</span>、</span><span class="dg3-word"><span class="dg3-word">レナリドミド</span>、</span><span class="dg3-word"><span class="dg3-word">ポマリドミド</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-enzyme"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items">静脈と動脈の血栓、血球の減少、皮疹。</p></td></tr><tr class="dg3-row" role="row"><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-enzyme"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#cll"><span class="dg3-tag dg3-f-small"><span class="dg3-word">BCL-2</span> 阻害薬</span></a><p class="dg3-target">標的：<span class="dg3-word">BCL-2</span></p><p class="dg3-target">ミトコンドリア</p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-enzyme"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">ベネトクラクス</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-enzyme"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">腫瘍崩壊症候群</span>、</span>長い<span class="dg3-word"><span class="dg3-word">好中球減少</span>。</span></p></td></tr></tbody><tbody class="dg3-group" role="rowgroup"><tr class="dg3-row" role="row"><th class="dg3-place" scope="rowgroup" role="rowheader" rowspan="1" id="dg3-place-mature"><span class="dg3-place-kind">効き方</span><p class="dg3-place-name">成熟の仕組み</p><p class="dg3-group-common">共通：<span class="dg3-word">分化症候群</span></p></th><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-mature"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#aml"><span class="dg3-tag dg3-f-small">成熟を進める薬</span></a><p class="dg3-target">標的：<span class="dg3-word"><span class="dg3-word">IDH1</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">IDH2</span>、</span><wbr>メニンと <span class="dg3-word"><span class="dg3-word">KMT2A</span>、</span><wbr><span class="dg3-word">PML::RARA</span></p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-mature"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word">IDH1</span>：<span class="dg3-word"><span class="dg3-word">イボシデニブ</span>、</span>メニン：<span class="dg3-word"><span class="dg3-word">レブメニブ</span>、</span><span class="dg3-word">PML::RARA</span>：<span class="dg3-word"><span class="dg3-word">ATRA</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-mature"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items"><span class="dg3-word">QT</span> 延長。</p></td></tr></tbody><tbody class="dg3-group" role="rowgroup"><tr class="dg3-row" role="row"><th class="dg3-place" scope="rowgroup" role="rowheader" rowspan="2" id="dg3-place-surface"><span class="dg3-place-kind">効く場所</span><p class="dg3-place-name">細胞の表面の目印</p></th><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-surface"><a href="#antibodies"><span class="dg3-tag dg3-f-ab">裸の抗体</span></a><p class="dg3-target">標的：<span class="dg3-word"><span class="dg3-word">CD20</span>、</span><wbr><span class="dg3-word">CD38</span></p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-surface"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word">CD20</span>：<span class="dg3-word"><span class="dg3-word">リツキシマブ</span>、</span><span class="dg3-word">CD38</span>：<span class="dg3-word"><span class="dg3-word">ダラツムマブ</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-surface"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items">インフュージョンリアクション、<span class="dg3-word">CD20</span> の <span class="dg3-word">B型肝炎</span>再活性化、<span class="dg3-word">CD20</span> の<span class="dg3-word"><span class="dg3-word">低ガンマグロブリン血症</span>。</span></p></td></tr><tr class="dg3-row" role="row"><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-surface"><a href="#antibodies"><span class="dg3-tag dg3-f-ab">抗体薬物複合体</span></a><p class="dg3-target">標的：<span class="dg3-word"><span class="dg3-word">CD30</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">CD79b</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">CD22</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">CD33</span>、</span><wbr>微小管、<wbr><span class="dg3-word">DNA</span></p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-surface"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word">CD30</span>：<span class="dg3-word"><span class="dg3-word">ブレンツキシマブ ベドチン</span>、</span><span class="dg3-word">CD79b</span>：<span class="dg3-word"><span class="dg3-word">ポラツズマブ ベドチン</span>、</span><span class="dg3-word">CD22</span>：<span class="dg3-word"><span class="dg3-word">イノツズマブ オゾガマイシン</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-surface"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items"><span class="dg3-word">ベドチン</span>の<span class="dg3-word"><span class="dg3-word">末梢神経障害</span>、</span><span class="dg3-word">オゾガマイシン</span>の<span class="dg3-word"><span class="dg3-word">類洞閉塞症候群</span>。</span></p></td></tr></tbody><tbody class="dg3-group" role="rowgroup"><tr class="dg3-row" role="row"><th class="dg3-place" scope="rowgroup" role="rowheader" rowspan="3" id="dg3-place-tcell"><span class="dg3-place-kind">効き方</span><p class="dg3-place-name"><span class="dg3-word">T細胞</span>を使う</p></th><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-tcell"><a href="#antibodies"><span class="dg3-tag dg3-f-ab">二重特異性抗体</span></a><p class="dg3-target">標的：<span class="dg3-word"><span class="dg3-word">CD3</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">CD19</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">CD20</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">BCMA</span>、</span><wbr><span class="dg3-word">GPRC5D</span></p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-tcell"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word">CD19</span>：<span class="dg3-word"><span class="dg3-word">ブリナツモマブ</span>、</span><span class="dg3-word">CD20</span>：<span class="dg3-word"><span class="dg3-word">エプコリタマブ</span>、</span><span class="dg3-word">BCMA</span>：<span class="dg3-word"><span class="dg3-word">テクリスタマブ</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-tcell"><p class="dg3-common">二重特異性抗体と <span class="dg3-word">CAR-T</span> に共通：<span class="dg3-word">CRS</span> と <span class="dg3-word">ICANS</span></p><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items">感染。</p></td></tr><tr class="dg3-row" role="row"><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-tcell"><a href="#car-t"><span class="dg3-tag dg3-f-cell"><span class="dg3-word">CAR-T</span> 細胞療法</span></a><p class="dg3-target">標的：<span class="dg3-word"><span class="dg3-word">CD3</span>、</span><wbr><span class="dg3-word"><span class="dg3-word">CD19</span>、</span><wbr><span class="dg3-word">BCMA</span></p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-tcell"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word">CD19</span>：<span class="dg3-word"><span class="dg3-word">アキシカブタゲン シロルユーセル</span>、</span><span class="dg3-word">BCMA</span>：<span class="dg3-word"><span class="dg3-word">イデカブタゲン ビクルユーセル</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-tcell"><p class="dg3-common">二重特異性抗体と <span class="dg3-word">CAR-T</span> に共通：<span class="dg3-word">CRS</span> と <span class="dg3-word">ICANS</span>（神経毒性）</p><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items">長く続く血球の減少。</p></td></tr><tr class="dg3-row" role="row"><td class="dg3-identity" role="cell" headers="dg3-col-class dg3-place-tcell"><a href="#checkpoint"><span class="dg3-tag dg3-f-cell">免疫チェックポイント阻害薬</span></a><p class="dg3-target">標的：<span class="dg3-word"><span class="dg3-word">PD-1</span>、</span><wbr><span class="dg3-word">PD-L1</span></p></td><td class="dg3-drugs" role="cell" headers="dg3-col-drug dg3-place-tcell"><span class="dg3-mobile-label" aria-hidden="true">薬：</span><p class="dg3-items"><span class="dg3-word"><span class="dg3-word">ニボルマブ</span>、</span><span class="dg3-word"><span class="dg3-word">ペムブロリズマブ</span>。</span></p></td><td class="dg3-tox" role="cell" headers="dg3-col-tox dg3-place-tcell"><span class="dg3-mobile-label" aria-hidden="true">副作用：</span><p class="dg3-items">免疫関連有害事象（肺臓炎、大腸炎、心筋炎など）。</p><p class="dg3-exception">ほかの血液腫瘍ではふつう効かない（<span class="dg3-word">ホジキンリンパ腫</span>で使う）</p></td></tr></tbody></table>
+<figcaption>図1. <b>薬の系統の対応表：効く場所から、代表薬と ICU で見る副作用へ</b><br><small><span class="dg3-caption-family">札の色は4つの家族（殺細胞性、小分子の分子標的薬、抗体の仲間、免疫の細胞を使う治療）で、表1の札の色と同じ。</span><span class="dg3-caption-label">略語：</span><span class="dg3-abbreviations"><span class="dg3-abbreviation"><span class="dg3-word">ICU</span>＝集中治療室、</span><span class="dg3-abbreviation"><span class="dg3-word">DNA</span>＝デオキシリボ核酸、</span><span class="dg3-abbreviation"><span class="dg3-word">CD</span>＝細胞の表面の目印の番号、</span><span class="dg3-abbreviation"><span class="dg3-word">BCMA</span>＝<span class="dg3-word">B細胞</span>成熟抗原、</span><span class="dg3-abbreviation"><span class="dg3-word">GPRC5D</span>＝骨髄腫の細胞に多い受容体の1つ、</span><span class="dg3-abbreviation"><span class="dg3-word">FLT3</span>＝<span class="dg3-word">FMS</span> 様チロシンキナーゼ3、</span><span class="dg3-abbreviation"><span class="dg3-word">BCR::ABL1</span>＝フィラデルフィア染色体でできる融合遺伝子、</span><span class="dg3-abbreviation"><span class="dg3-word">BTK</span>＝ブルトン型チロシンキナーゼ、</span><span class="dg3-abbreviation"><span class="dg3-word">JAK</span>＝ヤヌスキナーゼ、</span><span class="dg3-abbreviation"><span class="dg3-word"><span class="dg3-word">IDH1</span>、</span></span><span class="dg3-abbreviation"><span class="dg3-word">IDH2</span>＝イソクエン酸脱水素酵素1、2、</span><span class="dg3-abbreviation"><span class="dg3-word">KMT2A</span>＝白血病で再構成が起きる遺伝子、</span><span class="dg3-abbreviation"><span class="dg3-word">PML::RARA</span>＝<span class="dg3-word">APL</span> の融合遺伝子、</span><span class="dg3-abbreviation"><span class="dg3-word">BCL-2</span>＝細胞死を止める蛋白、</span><span class="dg3-abbreviation"><span class="dg3-word">PD-1</span>＝<span class="dg3-word">T細胞</span>のブレーキの受容体、</span><span class="dg3-abbreviation"><span class="dg3-word">PD-L1</span>＝<span class="dg3-word">PD-1</span> に結合する分子、</span><span class="dg3-abbreviation"><span class="dg3-word">ATRA</span>＝全トランス型レチノイン酸、</span><span class="dg3-abbreviation"><span class="dg3-word">APL</span>＝急性前骨髄球性白血病、</span><span class="dg3-abbreviation"><span class="dg3-word">CAR-T</span>＝キメラ抗原受容体<span class="dg3-word">T細胞</span>療法、</span><span class="dg3-abbreviation"><span class="dg3-word">CRS</span>＝サイトカイン放出症候群、</span><span class="dg3-abbreviation"><span class="dg3-word">ICANS</span>＝免疫エフェクター細胞関連神経毒性症候群、</span><span class="dg3-abbreviation"><span class="dg3-word">QT</span>＝心電図の <span class="dg3-word">QT</span> 間隔。</span></span><span class="dg3-caption-sources"><span class="dg3-caption-label">出典：</span><span class="dg3-word">MSD</span> マニュアル プロフェッショナル版 <span class="dg3-word">Systemic</span> <span class="dg3-word">Cancer</span> <span class="dg3-word">Therapy</span> 2026、米国の添付文書（<span class="dg3-word">FDA</span> <span class="dg3-word"><span class="dg3-word">label</span>、</span><span class="dg3-word"><span class="dg3-word">DailyMed</span>）、</span>日本血液学会 造血器腫瘍診療ガイドライン 2024、<span class="dg3-word">D</span>ö<span class="dg3-word">hner</span> <span class="dg3-word">Blood</span> 2022、<span class="dg3-word">June</span> <span class="dg3-word">N</span> <span class="dg3-word">Engl</span> <span class="dg3-word">J</span> <span class="dg3-word">Med</span> 2018、<span class="dg3-word">Kr</span>ö<span class="dg3-word">nke</span> <span class="dg3-word">Science</span> 2014、<span class="dg3-word">Lu</span> <span class="dg3-word">Science</span> 2014、各薬の主な試験（文献の一覧）。</span></small></figcaption>
 </figure>
 <p class="figread">図1で見てほしいのは、場所と毒性の対応です。DNA と微小管を狙う殺細胞性の薬は、分裂の速い正常な細胞（骨髄、粘膜、毛）も傷つけるので、血球の減少と感染が共通の毒性です。成熟を進める薬は、効き方が同じなので分化症候群という共通の毒性をもちます。T細胞を腫瘍へ向ける二重特異性抗体と CAR-T は、T細胞が一度に働くのでサイトカイン放出症候群（CRS）を起こします<span class="src ext">Döhner Blood2022</span><span class="src ext">Lee BBMT2019</span>。</p>
 <p>白血病の新しい薬（FLT3、IDH、メニンの阻害薬、ベネトクラクス、BTK 阻害薬、BCR::ABL1 のチロシンキナーゼ阻害薬）の試験の成績と毒性の頻度は、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#aml">各論②の AML の表1</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#all">ALL の表4</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#cml-mpn">CML の表7</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#cll">CLL の表10</a>にまとめています。この各論では系統として扱います。</p>
@@ -6547,7 +6592,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-immunosuppression-1">11-1. 何を止める薬か：T細胞が働くまでの4つの段</h3>
 <p class="rd-lead">GVHD は、ドナーの T細胞が患者の体を見つけ、スイッチが入り、増えて、臓器を攻撃することで起こります。免疫抑制薬は、この4つの段のどこかを止めます（図14、表9）。</p>
 <figure class="fig is2-figure is2-map" data-mo="none">
-<p class="is2-lead">ドナーの T細胞が患者の体を攻撃するまで（GVHD）</p><div class="is2-legend" aria-label="薬の仲間の色"><span class="is2-key is2-cni"><i></i><span class="is2-nw">カルシニューリン</span>阻害薬</span><span class="is2-key is2-steroid"><i></i><span class="is2-nw">ステロイド</span></span><span class="is2-key is2-jak"><i></i><span class="is2-nw">JAK</span> 阻害薬</span><span class="is2-key is2-mtor"><i></i><span class="is2-nw">mTOR</span> 阻害薬</span><span class="is2-key is2-anti"><i></i>代謝拮抗薬</span><span class="is2-key is2-rock"><i></i><span class="is2-nw">ベルモスジル</span>（<span class="is2-nw">ROCK2</span>）と<span class="is2-nw">アバタセプト</span>（補助の信号）</span><span class="is2-key is2-deplete"><i></i>T細胞を減らす薬</span></div><p class="is2-reading">⊣＝薬がここで止める。矢印＝T細胞が働く順番。薄い矢印＝薬で止まる流れ</p><div class="is2-steps"><section class="is2-stage"><p class="is2-h3">① 見つける</p><p class="is2-stage-text">患者の目印（HLA）を「よそもの」と見つけ、2つの信号がそろうとスイッチが入る</p><div class="is2-stage-mechanism"><div class="is2-process">抗原の信号</div><p class="is2-signal-and">と</p><div class="is2-block is2-rock"><div class="is2-target">補助の信号<br><span class="is2-nw">CD28</span> と <span class="is2-nw">CD80/86</span></div><span class="is2-inhibit" role="img" aria-label="薬がこの部品を止める"></span><div class="is2-drug"><b><span class="is2-nw">アバタセプト</span></b><span class="is2-detail">補助の信号をふさぎ、スイッチが入るのを防ぐ</span><span class="is2-tag">予防</span></div></div></div></section><section class="is2-stage"><p class="is2-h3">② スイッチが入る</p><p class="is2-stage-text"><span class="is2-nw">NFAT</span> が核に入り、<span class="is2-nw">IL-2</span> などの「増えろ」の遺伝子を読ませる</p><div class="is2-stage-mechanism"><div class="is2-cni-flow is2-cni"><div class="is2-molecule"><span class="is2-nw">カルシニューリン</span></div><div class="is2-gate"><span class="is2-flow-arrow" aria-hidden="true"></span><span class="is2-inhibit" role="img" aria-label="薬がここで止める"></span><div class="is2-drug"><b><span class="is2-nw">タクロリムス</span>、<span class="is2-nw">シクロスポリン</span></b><span class="is2-detail">カルシニューリンを止める</span><span class="is2-tag">予防</span></div></div><div class="is2-stopped"><span class="is2-flow-arrow" aria-hidden="true"></span><div class="is2-molecule">NFAT</div><span class="is2-flow-arrow" aria-hidden="true"></span><div class="is2-molecule">核に入る</div><span class="is2-flow-arrow" aria-hidden="true"></span><div class="is2-molecule"><span class="is2-nw">IL-2</span> などの遺伝子</div></div></div></div></section><section class="is2-stage"><p class="is2-h3">③ 増える</p><p class="is2-stage-text">サイトカインの信号を受けて分裂する。分裂には DNA の材料が要る</p><div class="is2-stage-mechanism"><div class="is2-block is2-jak"><div class="is2-target">JAK</div><span class="is2-inhibit" role="img" aria-label="薬がこの部品を止める"></span><div class="is2-drug"><b><span class="is2-nw">ルキソリチニブ</span></b><span class="is2-detail"><span class="is2-nw">JAK</span> を止める</span><span class="is2-tag">治療</span><span class="is2-use-condition"><span class="is2-nw">ステロイド</span>が効かない<span class="is2-nw">急性 GVHD</span> と<span class="is2-nw">慢性 GVHD</span> の治療</span></div></div><div class="is2-block is2-mtor"><div class="is2-target">mTOR</div><span class="is2-inhibit" role="img" aria-label="薬がこの部品を止める"></span><div class="is2-drug"><b><span class="is2-nw">シロリムス</span></b><span class="is2-detail"><span class="is2-nw">mTOR</span> を止める</span></div></div><div class="is2-block is2-anti"><div class="is2-target">DNA の材料</div><span class="is2-inhibit" role="img" aria-label="薬がこの部品を止める"></span><div class="is2-drug"><b><span class="is2-nw">メトトレキサート</span>、<wbr><span class="is2-nw">ミコフェノール酸モフェチル</span></b><span class="is2-detail">DNA の材料を断つ</span><span class="is2-tag">予防</span></div></div></div></section><section class="is2-stage"><p class="is2-h3">④ 臓器を攻撃する</p><p class="is2-stage-text">増えた T細胞が臓器を攻撃する。<span class="is2-nw">慢性 GVHD</span> では線維化も進む</p><div class="is2-stage-mechanism"><div class="is2-organs">皮膚と腸と肝臓（<span class="is2-nw">急性 GVHD</span>）</div><div class="is2-block is2-rock"><div class="is2-target">ROCK2</div><span class="is2-inhibit" role="img" aria-label="薬がこの部品を止める"></span><div class="is2-drug"><b><span class="is2-nw">ベルモスジル</span></b><span class="is2-detail"><span class="is2-nw">ROCK2</span> を止め、炎症の T細胞を減らし、線維化の信号も抑える（<span class="is2-nw">慢性 GVHD</span> の治療）</span><span class="is2-tag">治療</span></div></div></div></section></div><div class="is2-steroid-band is2-steroid"><b>ステロイド</b><span>炎症の遺伝子を広く抑える</span><span class="is2-tag">治療</span><span class="is2-small"><span class="is2-nw">急性 GVHD</span> の最初の治療</span></div><section class="is2-depletion is2-deplete"><p class="is2-h3">T細胞そのものを減らす</p><div class="is2-depletion-pair"><div><b><span class="is2-nw">ATG</span>（<span class="is2-nw">抗胸腺細胞グロブリン</span>）</b><span class="is2-tag">予防</span><p>移植の前に使う。体に残った <span class="is2-nw">ATG</span> が、移植されたドナーの T細胞も減らす</p></div><div><b><span class="is2-nw">移植後シクロホスファミド</span>（<span class="is2-nw">PTCy</span>）</b><span class="is2-tag">予防</span><p>移植の3日目と4日目に使い、患者を攻撃しようとして増え始めた T細胞を、増えている最中に減らす</p></div></div></section>
+<p class="is2-lead">ドナーの T細胞が患者の体を攻撃するまで（GVHD）</p><div class="is2-steps"><section class="is2-stage"><p class="is2-h3">① 見つける</p><p class="is2-stage-text">患者の目印（HLA）を「よそもの」と見つける。抗原の信号と補助の信号がそろうとスイッチが入る</p><div class="is2-stage-mechanism"><div class="is2-drug is2-rock"><p class="is2-drug-name"><b><span class="is2-nw">アバタセプト</span></b><span class="is2-tag">予防</span></p><p class="is2-detail">補助の信号（<span class="is2-nw">CD28</span> と <span class="is2-nw">CD80/86</span>）をふさぐ</p></div></div></section><section class="is2-stage"><p class="is2-h3">② スイッチが入る</p><p class="is2-stage-text"><span class="is2-nw">カルシニューリン</span> → <span class="is2-nw">NFAT</span> が核に入る → <span class="is2-nw">IL-2</span> などの遺伝子</p><div class="is2-stage-mechanism"><div class="is2-drug is2-cni"><p class="is2-drug-name"><b><span class="is2-nw">CNI</span>（<span class="is2-nw">カルシニューリン</span>阻害薬）</b><span class="is2-tag">予防の柱</span></p><p class="is2-detail"><span class="is2-nw">カルシニューリン</span>を止める</p><p class="is2-use-condition"><span class="is2-nw">タクロリムス</span>、<span class="is2-nw">シクロスポリン</span></p></div></div></section><section class="is2-stage"><p class="is2-h3">③ 増える</p><p class="is2-stage-text">サイトカインの信号を受けて分裂する。分裂には DNA の材料が要る</p><div class="is2-stage-mechanism"><div class="is2-drug is2-jak"><p class="is2-drug-name"><b><span class="is2-nw">ルキソリチニブ</span></b><span class="is2-tag">治療</span></p><p class="is2-detail"><span class="is2-nw">JAK</span> を止める</p><p class="is2-use-condition"><span class="is2-nw">ステロイド</span>が効かない<span class="is2-nw">急性 GVHD</span> と<span class="is2-nw">慢性 GVHD</span> の治療</p></div><div class="is2-drug is2-mtor"><p class="is2-drug-name"><b><span class="is2-nw">シロリムス</span></b></p><p class="is2-detail"><span class="is2-nw">mTOR</span> 阻害薬</p></div><div class="is2-drug is2-anti"><p class="is2-drug-name"><b><span class="is2-nw">メトトレキサート</span>、<span class="is2-nw">ミコフェノール酸モフェチル</span></b><span class="is2-tag">予防</span></p><p class="is2-detail">DNA の材料を断つ</p></div></div></section><section class="is2-stage"><p class="is2-h3">④ 臓器を攻撃する</p><p class="is2-stage-text">皮膚と腸と肝臓（<span class="is2-nw">急性 GVHD</span>）。<span class="is2-nw">慢性 GVHD</span> では線維化も進む</p><div class="is2-stage-mechanism"><div class="is2-drug is2-rock"><p class="is2-drug-name"><b><span class="is2-nw">ベルモスジル</span></b><span class="is2-tag">治療</span></p><p class="is2-detail"><span class="is2-nw">ROCK2</span> を止める</p><p class="is2-use-condition">炎症の T細胞を減らし、線維化の信号も抑える（<span class="is2-nw">慢性 GVHD</span> の治療）</p></div></div></section></div><p class="is2-combination"><span class="is2-tag">予防</span><span>③ <span class="is2-nw">メトトレキサート</span>、<span class="is2-nw">ミコフェノール酸モフェチル</span>（<span class="is2-nw">MMF</span>）は② <span class="is2-nw">CNI</span> と組み合わせる</span></p><div class="is2-steroid-band is2-steroid"><b>ステロイド</b><span>炎症の遺伝子を広く抑える</span><span class="is2-tag">治療</span><span class="is2-small"><span class="is2-nw">急性 GVHD</span> の最初の治療</span></div><section class="is2-depletion is2-deplete"><p class="is2-h3">T細胞そのものを減らす</p><div class="is2-depletion-pair"><div><b><span class="is2-nw">ATG</span>（<span class="is2-nw">抗胸腺細胞グロブリン</span>）</b><span class="is2-tag">予防</span><p>移植の前に使う。体に残った <span class="is2-nw">ATG</span> が、移植されたドナーの T細胞も減らす</p></div><div><b><span class="is2-nw">移植後シクロホスファミド</span>（<span class="is2-nw">PTCy</span>）</b><span class="is2-tag">予防</span><p>移植の3日目と4日目に使い、患者を攻撃しようとして増え始めた T細胞を、増えている最中に減らす</p></div></div></section>
 <figcaption>図14. <b>T細胞が働くまでの4つの段と、免疫抑制薬が止める場所</b>（簡略化した模式図）<br><small>略語：HLA＝ヒト白血球抗原、<span class="is2-nw">NFAT</span>＝活性化 T細胞核因子、<span class="is2-nw">IL-2</span>＝インターロイキン2、<span class="is2-nw">JAK</span>＝ヤヌスキナーゼ、<span class="is2-nw">mTOR</span>＝哺乳類ラパマイシン標的蛋白、<span class="is2-nw">ROCK2</span>＝Rho 関連キナーゼ2、<span class="is2-nw">ATG</span>＝<span class="is2-nw">抗胸腺細胞グロブリン</span>、<span class="is2-nw">PTCy</span>＝<span class="is2-nw">移植後シクロホスファミド</span>、GVHD＝移植片対宿主病。出典：米国の添付文書（<span class="is2-nw">タクロリムス</span>、<span class="is2-nw">シロリムス</span>、<span class="is2-nw">ミコフェノール酸モフェチル</span>、<span class="is2-nw">アバタセプト</span>、<span class="is2-nw">ルキソリチニブ</span>、<span class="is2-nw">ベルモスジル</span>の作用機序）、日本造血・免疫細胞療法学会 造血細胞移植ガイドライン GVHD 第6版 2025（<span class="is2-nw">ATG</span>、<span class="is2-nw">PTCy</span>、治療の位置づけ）、同 <span class="is2-nw">HLA 不適合</span>血縁者間移植 第3版 2023（<span class="is2-nw">PTCy</span> の日）。</small></figcaption>
 </figure>
 <p class="figread">図14の②の段を止めるのが CNI で、予防の柱です。③の段の DNA の材料を断つのがメトトレキサートとミコフェノール酸モフェチル（MMF）で、CNI と組み合わせます。PTCy と ATG は、T細胞そのものを減らします。ステロイドは急性 GVHD の最初の治療で、ルキソリチニブ（JAK 阻害薬）はステロイドが効かない急性 GVHD の治療の第一の選択になりました（REACH2：28日目の奏効62%対39%）<span class="src ext">Zeiser NEJM2020</span><span class="src ext">JSTCT GL2025</span>。ベルモスジルは慢性 GVHD の治療に使われます<span class="src ext">JSTCT GL2025</span>。</p>
@@ -6565,7 +6610,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-immunosuppression-2">11-2. 予防の型と時間軸：いつ始めて、いつ減らすか</h3>
 <p class="rd-lead">GVHD の予防は、CNI を土台にして、ほかの薬を組み合わせます。日本の標準は CNI と短期のメトトレキサートで、ドナーと幹細胞によって ATG や PTCy を足します（図15）<span class="src ext">JSTCT GL2025</span>。</p>
 <figure class="fig is2-figure is2-plan" data-mo="none">
-<p class="is2-lead">施設と移植の種類で A、B、C のどれかを使う</p><div class="is2-plan-summary"><p>A＝<span class="is2-nw">CNI</span> と短期<span class="is2-nw">メトトレキサート</span></p><p>B＝A に <span class="is2-nw">ATG</span> を足す</p><p>C＝<span class="is2-nw">PTCy</span>、<span class="is2-nw">タクロリムス</span>、<span class="is2-nw">MMF</span></p></div><div class="is2-legend"><span class="is2-key"><i class="is2-key-bar"></i>帯＝続けて使う</span><span class="is2-key">●＝その日だけ使う</span></div><p class="is2-day0-label"><span class="is2-nw">Day 0</span>＝移植の日（太い縦線）</p><div class="is2-timeline"><section class="is2-plan-group"><p class="is2-h3">A. <span class="is2-nw">CNI</span> と短期<span class="is2-nw">メトトレキサート</span></p><p class="is2-plan-sub">日本の標準の型</p><div class="is2-plan-body"><div class="is2-axis-row"><span></span><div class="is2-time-axis"><span>前処置</span><span><span class="is2-nw">Day 0</span><br>〜7</span><span>8<br>〜30</span><span>31<br>〜100</span><span>101<br>〜180</span><span>180日〜</span></div></div><div class="is2-time-row"><div class="is2-time-name"><b><span class="is2-nw">CNI</span>（<span class="is2-nw">タクロリムス</span>か<span class="is2-nw">シクロスポリン</span>）</b><small>移植の前日に始める</small></div><div class="is2-time-data"><div class="is2-cni-labels"><span>続ける<br>（トラフを測る）</span><span><span class="is2-nw">Day 50</span> 前後から<br>減らす</span><span>6か月ごろに<br>止める</span></div><div class="is2-track"><span class="is2-cni-band"></span></div></div></div><div class="is2-time-row"><div class="is2-time-name"><b><span class="is2-nw">メトトレキサート</span></b><small><span class="is2-nw">Day 1</span>、3、6（11）の短期</small></div><div class="is2-time-data"><div class="is2-track is2-dots is2-anti"><span class="is2-dot is2-dot-a" style="left:16%"><i></i><span>1</span></span><span class="is2-dot is2-dot-a" style="left:24%"><i></i><span>3</span></span><span class="is2-dot is2-dot-a" style="left:36%"><i></i><span>6</span></span><span class="is2-dot is2-dot-a" style="left:47%"><i></i><span>（11）</span></span></div></div></div></div></section><section class="is2-plan-group"><p class="is2-h3">B. A に <span class="is2-nw">ATG</span> を足す型</p><p class="is2-plan-sub">非血縁者間、末梢血幹細胞移植など</p><div class="is2-plan-body"><div class="is2-axis-row"><span></span><div class="is2-time-axis"><span>前処置</span><span><span class="is2-nw">Day 0</span><br>〜7</span><span>8<br>〜30</span><span>31<br>〜100</span><span>101<br>〜180</span><span>180日〜</span></div></div><div class="is2-time-row"><div class="is2-time-name"><b><span class="is2-nw">ATG</span></b><small>移植の前に使う</small></div><div class="is2-time-data"><div class="is2-track is2-deplete"><span class="is2-atg-band"></span></div></div></div><div class="is2-time-row"><div class="is2-time-name"><b><span class="is2-nw">CNI</span>（<span class="is2-nw">タクロリムス</span>か<span class="is2-nw">シクロスポリン</span>）</b><small>移植の前日に始める</small></div><div class="is2-time-data"><div class="is2-cni-labels"><span>続ける<br>（トラフを測る）</span><span><span class="is2-nw">Day 50</span> 前後から<br>減らす</span><span>6か月ごろに<br>止める</span></div><div class="is2-track"><span class="is2-cni-band"></span></div></div></div><div class="is2-time-row"><div class="is2-time-name"><b><span class="is2-nw">メトトレキサート</span></b><small><span class="is2-nw">Day 1</span>、3、6（11）の短期</small></div><div class="is2-time-data"><div class="is2-track is2-dots is2-anti"><span class="is2-dot is2-dot-a" style="left:16%"><i></i><span>1</span></span><span class="is2-dot is2-dot-a" style="left:24%"><i></i><span>3</span></span><span class="is2-dot is2-dot-a" style="left:36%"><i></i><span>6</span></span><span class="is2-dot is2-dot-a" style="left:47%"><i></i><span>（11）</span></span></div></div></div></div></section><section class="is2-plan-group"><p class="is2-h3">C. <span class="is2-nw">PTCy</span> を基盤にする型</p><p class="is2-plan-sub"><span class="is2-nw">HLA 半合致</span>移植の標準。HLA 適合でも</p><div class="is2-plan-body"><div class="is2-axis-row"><span></span><div class="is2-time-axis"><span>前処置</span><span><span class="is2-nw">Day 0</span><br>〜7</span><span>8<br>〜30</span><span>31<br>〜100</span><span>101<br>〜180</span><span>180日〜</span></div></div><div class="is2-time-row"><div class="is2-time-name"><b><span class="is2-nw">PTCy</span></b><small><span class="is2-nw">Day 3</span> と <span class="is2-nw">Day 4</span></small></div><div class="is2-time-data"><div class="is2-track is2-dots is2-deplete"><span class="is2-dot is2-dot-a" style="left:24%"><i></i><span>3</span></span><span class="is2-dot is2-dot-a" style="left:31%"><i></i><span>4</span></span></div></div></div><div class="is2-time-row"><div class="is2-time-name"><b><span class="is2-nw">タクロリムス</span></b><small><span class="is2-nw">Day 5</span> から（原法）</small></div><div class="is2-time-data"><div class="is2-track"><span class="is2-open-band"></span></div></div></div><div class="is2-time-row"><div class="is2-time-name"><b><span class="is2-nw">MMF</span></b><small><span class="is2-nw">Day 5</span> から（原法）</small></div><div class="is2-time-data"><div class="is2-track"><span class="is2-open-band"></span></div></div></div></div></section></div><div class="is2-plan-notes"><p class="is2-small">列の幅は期間の長さに比例しない（後ろの列ほど長い期間をまとめた）。「180日〜」はその後も続く</p><p class="is2-small">帯の端のぼかし：止める時期は型と施設で違う</p><div class="is2-exception"><span class="is2-nw">メトトレキサート</span>は11日目も使う型がある</div><div class="is2-exception"><span class="is2-nw">CNI</span>：<span class="is2-nw">急性 GVHD</span> が無ければ週に5〜10%ずつ減らす（<span class="is2-nw">シクロスポリン</span>の例）。末梢血幹細胞移植や <span class="is2-nw">HLA 不適合</span>の移植では、より慎重に減らす</div></div>
+<p class="is2-lead">施設と移植の種類で A、B、C のどれかを使う</p><div class="is2-plan-summary"><p>A＝<span class="is2-nw">CNI</span> と短期<span class="is2-nw">メトトレキサート</span></p><p>B＝A に <span class="is2-nw">ATG</span> を足す</p><p>C＝<span class="is2-nw">PTCy</span> と <span class="is2-nw">CNI</span>（<span class="is2-nw">タクロリムス</span>）と <span class="is2-nw">MMF</span></p></div><div class="is2-legend"><span class="is2-key"><i class="is2-key-bar"></i>帯＝続けて使う</span><span class="is2-key">●＝その日だけ使う</span><span class="is2-key">→＝始める日</span></div><p class="is2-day0-label"><span class="is2-nw">Day 0</span>＝移植の日（太い縦線）</p><p class="is2-plan-scale">列の幅は期間の長さに比例しない（後ろの列ほど長い期間をまとめた）。「180日〜」はその後も続く</p><div class="is2-timeline"><section class="is2-plan-group"><p class="is2-h3">A. <span class="is2-nw">CNI</span> と短期<span class="is2-nw">メトトレキサート</span></p><p class="is2-plan-sub">日本の標準の型</p><div class="is2-plan-body"><div class="is2-axis-row"><span></span><div class="is2-time-axis"><span>前処置</span><span><span class="is2-nw">Day 0</span><br>〜7</span><span>8<br>〜30</span><span>31<br>〜100</span><span>101<br>〜180</span><span>180日<wbr>〜</span></div></div><div class="is2-time-row"><div class="is2-time-name"><b><span class="is2-nw">CNI</span></b><small><span class="is2-nw">タクロリムス</span>か<span class="is2-nw">シクロスポリン</span></small></div><div class="is2-time-data"><div class="is2-cni-labels"><span>移植の前日に<br>始める</span><span>続ける<br>（トラフを測る）</span><span><span class="is2-nw">Day 50 前後から</span><br>減らす</span><span>6か月ごろに<br>止める</span></div><div class="is2-track"><span class="is2-cni-band"></span></div></div></div><div class="is2-time-row"><div class="is2-time-name"><b><span class="is2-nw">メトトレキサート</span></b><small><span class="is2-nw">Day 1</span>、3、6（11）の短期</small></div><div class="is2-time-data"><div class="is2-track is2-dots is2-anti"><span class="is2-dot is2-dot-a" style="--day:1"><i></i><span>1</span></span><span class="is2-dot is2-dot-a" style="--day:3"><i></i><span>3</span></span><span class="is2-dot is2-dot-a" style="--day:6"><i></i><span>6</span></span><span class="is2-dot is2-dot-a" style="--day:11"><i></i><span>（11）</span></span></div></div></div></div></section><section class="is2-plan-group"><p class="is2-h3">B. A に <span class="is2-nw">ATG</span> を足す型</p><p class="is2-plan-sub">非血縁者間、末梢血幹細胞移植など</p><div class="is2-plan-body"><div class="is2-axis-row"><span></span><div class="is2-time-axis"><span>前処置</span><span><span class="is2-nw">Day 0</span><br>〜7</span><span>8<br>〜30</span><span>31<br>〜100</span><span>101<br>〜180</span><span>180日<wbr>〜</span></div></div><div class="is2-time-row"><div class="is2-time-name"><b><span class="is2-nw">ATG</span></b><small>移植の前に使う</small></div><div class="is2-time-data"><div class="is2-track is2-deplete"><span class="is2-atg-band"></span></div></div></div><div class="is2-time-row"><div class="is2-time-name"><b><span class="is2-nw">CNI</span></b><small><span class="is2-nw">タクロリムス</span>か<span class="is2-nw">シクロスポリン</span></small></div><div class="is2-time-data"><div class="is2-cni-labels"><span>移植の前日に<br>始める</span><span>続ける<br>（トラフを測る）</span><span><span class="is2-nw">Day 50 前後から</span><br>減らす</span><span>6か月ごろに<br>止める</span></div><div class="is2-track"><span class="is2-cni-band"></span></div></div></div><div class="is2-time-row"><div class="is2-time-name"><b><span class="is2-nw">メトトレキサート</span></b><small><span class="is2-nw">Day 1</span>、3、6（11）の短期</small></div><div class="is2-time-data"><div class="is2-track is2-dots is2-anti"><span class="is2-dot is2-dot-a" style="--day:1"><i></i><span>1</span></span><span class="is2-dot is2-dot-a" style="--day:3"><i></i><span>3</span></span><span class="is2-dot is2-dot-a" style="--day:6"><i></i><span>6</span></span><span class="is2-dot is2-dot-a" style="--day:11"><i></i><span>（11）</span></span></div></div></div></div></section><section class="is2-plan-group"><p class="is2-h3">C. <span class="is2-nw">PTCy</span> を基盤にする型</p><p class="is2-plan-sub"><span class="is2-nw">HLA 半合致</span>移植の標準。HLA 適合の移植でも、強度を下げた前処置の末梢血幹細胞移植で使う</p><div class="is2-plan-body"><div class="is2-axis-row"><span></span><div class="is2-time-axis"><span>前処置</span><span><span class="is2-nw">Day 0</span><br>〜7</span><span>8<br>〜30</span><span>31<br>〜100</span><span>101<br>〜180</span><span>180日<wbr>〜</span></div></div><div class="is2-time-row"><div class="is2-time-name"><b><span class="is2-nw">PTCy</span></b><small><span class="is2-nw">Day 3</span> と <span class="is2-nw">Day 4</span></small></div><div class="is2-time-data"><div class="is2-track is2-dots is2-deplete"><span class="is2-dot is2-dot-a" style="--day:3"><i></i><span>3</span></span><span class="is2-dot is2-dot-a" style="--day:4"><i></i><span>4</span></span></div></div></div><div class="is2-time-row"><div class="is2-time-name"><b><span class="is2-nw">タクロリムス</span>（<span class="is2-nw">CNI</span>）</b><small><span class="is2-nw">Day 5</span> から（原法）</small></div><div class="is2-time-data"><div class="is2-track"><span class="is2-start-mark" aria-hidden="true">→</span></div></div></div><div class="is2-time-row"><div class="is2-time-name"><b><span class="is2-nw">MMF</span></b><small><span class="is2-nw">Day 5</span> から（原法）</small></div><div class="is2-time-data"><div class="is2-track"><span class="is2-start-mark" aria-hidden="true">→</span></div></div></div><p class="is2-plan-end-note">タクロリムスと MMF を止める時期は型と施設で違う</p></div></section></div><div class="is2-plan-notes"><p class="is2-small">帯の端のぼかし：止める時期は型と施設で違う</p><div class="is2-exception"><span class="is2-nw">メトトレキサート</span>は11日目も使う型がある</div><div class="is2-exception"><span class="is2-nw">CNI</span>：<span class="is2-nw">急性 GVHD</span> が無ければ週に5〜10%ずつ減らす（<span class="is2-nw">シクロスポリン</span>の例）。末梢血幹細胞移植や <span class="is2-nw">HLA 不適合</span>の移植では、より慎重に減らす</div></div>
 <figcaption>図15. <b>GVHD の予防の3つの型と、薬を使う時期</b>（帯は目安。移植の種類と施設で違う）<br><small>減らす速さは、再発の危険、GVHD、HLA の不一致、幹細胞源で変わる。末梢血幹細胞移植や <span class="is2-nw">HLA 不適合</span>の移植では、より慎重に減らす。略語：<span class="is2-nw">CNI</span>＝<span class="is2-nw">カルシニューリン</span>阻害薬、GVHD＝移植片対宿主病、<span class="is2-nw">ATG</span>＝<span class="is2-nw">抗胸腺細胞グロブリン</span>、<span class="is2-nw">PTCy</span>＝<span class="is2-nw">移植後シクロホスファミド</span>、<span class="is2-nw">MMF</span>＝<span class="is2-nw">ミコフェノール酸モフェチル</span>、HLA＝ヒト白血球抗原。出典：日本造血・免疫細胞療法学会 造血細胞移植ガイドライン GVHD 第6版 2025（A と B、減らす時期）、同 <span class="is2-nw">HLA 不適合</span>血縁者間移植 第3版 2023（C）、Bolaños-Meade N Engl J Med 2023（HLA 適合での <span class="is2-nw">PTCy</span>）。</small></figcaption>
 </figure>
 <p class="figread">図15の A が基本の型です。CNI は移植の前日に始め、急性 GVHD が無ければ Day 50 前後から少しずつ減らし、6か月ごろに止めるのが標準とされています（シクロスポリンの例）。早く止めすぎると慢性 GVHD が早く出て、移植関連の死亡が増えました<span class="src ext">JSTCT GL2025</span>。C の PTCy の型は、HLA 半合致移植の標準です。HLA 適合の移植でも、強度を下げた前処置の末梢血幹細胞移植で、PTCy とタクロリムスと MMF の組み合わせが、タクロリムスとメトトレキサートより GVHD と再発の無い生存を延ばしました（1年で52.7%対34.9%）<span class="src ext">Bolaños-Meade NEJM2023</span>。</p>
@@ -6629,40 +6674,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-note">略語：CYP3A＝薬を分解する酵素、CMV＝サイトメガロウイルス、COVID-19＝新型コロナウイルス感染症、SOS＝類洞閉塞症候群、CRP＝C 反応性蛋白、GVHD＝移植片対宿主病。出典は各行に付けた。</p>
 <p>ICU で最も多いのは、アゾール系抗真菌薬を始めるとき、止めるときです。アゾールは CYP3A を強く止めるので、何もしなければ CNI の濃度が何倍にも上がります<span class="src ext">Prata FrontImmunol2026</span>。止めたときは逆に濃度が下がり、GVHD の危険が出ます（図17）<span class="src ext">FDA label</span><span class="src ext">JSTCT 真菌2024</span>。</p>
 <figure class="fig is2-figure is2-azole" data-mo="none">
-<p class="is2-lead">アゾールを始める日も止める日も、CNI の量を合わせる</p><p class="is2-target-name"><i></i>帯＝目標のトラフ</p><svg class="is2-desktop is2-azole-svg" viewBox="0 0 1080 600" role="img"
-        aria-label="アゾールを始めた日と止めた日を通る濃度の変化。3本の線の端に、量をどう変えたかと結果を示す">
-      <text class="is2-axis-title" x="20" y="27">CNI のトラフ（模式）</text>
-      <text x="75" y="65">アゾールを始めた日</text>
-      <text x="360" y="65">アゾールを止めた日</text>
-      <rect class="is2-azole-period" x="190" y="82" width="250" height="463"/>
-      <text x="204" y="112">アゾールを使っている期間</text>
-      <rect class="is2-goal" x="60" y="305" width="540" height="55"/>
-      <path class="is2-event" d="M190 82 V545 M440 82 V545"/>
-      
-      <path class="is2-az-no" d="M60 332 H190 C218 332 242 158 292 155 L440 150 C490 150 555 178 600 185"/>
-      <path class="is2-az-low" d="M60 343 H190 C220 343 240 323 280 328 H440 C470 328 488 495 535 500 L600 465"/>
-      <path class="is2-az-fit" d="M60 332 H190 C220 332 239 322 265 331 S345 333 440 332 H600"/>
-      <path class="is2-axes" d="M60 126 V545 H600"/>
-      <text x="500" y="582">日数 →</text><text class="is2-danger-text" x="622" y="185">①</text><text class="is2-danger-text"><tspan x="656" y="185">始めても CNI を減らさないと</tspan><tspan x="656" y="214">→ 上がりすぎる</tspan><tspan x="656" y="243">（腎障害、PRES、TMA の危険）</tspan></text><text x="622" y="465">②</text><text><tspan x="656" y="465">始めた日に減らし、</tspan><tspan x="656" y="494">止めたあとも減らしたままだと</tspan><tspan x="656" y="523">→ 止めると下がる</tspan><tspan x="656" y="552">（GVHD が出やすくなる）</tspan></text><text x="622" y="310">③</text><text><tspan x="656" y="310">始めた日に減らし、止めたら戻し、</tspan><tspan x="656" y="339">測りながら合わせると → 目標の中</tspan></text>
-    </svg><svg class="is2-mobile is2-azole-svg" viewBox="0 0 300 410" role="img"
-            aria-label="アゾール使用期間を通る3本の濃度の線。線端の①②③は直後の説明に対応する">
-          <text class="is2-axis-title" x="4" y="18">CNI のトラフ（模式）</text>
-          <text x="26" y="44">アゾールを始めた日</text>
-          <text x="145" y="67">止めた日</text>
-          <rect class="is2-azole-period" x="78" y="78" width="99" height="295"/>
-          <text x="83" y="96">アゾールを</text><text x="83" y="114">使っている期間</text>
-          <rect class="is2-goal" x="25" y="223" width="244" height="44"/>
-          <path class="is2-event" d="M78 78 V373 M177 78 V373"/>
-          
-          <path class="is2-az-no" d="M25 245 H78 C90 245 100 140 120 137 L177 134 C199 135 227 155 269 160"/>
-          <path class="is2-az-low" d="M25 252 H78 C100 252 110 239 130 242 H177 C197 242 207 342 230 346 L269 333"/>
-          <path class="is2-az-fit" d="M25 245 H78 C101 245 109 237 127 244 S153 247 177 245 H269"/>
-          <text class="is2-danger-text" x="278" y="165">①</text>
-          <text x="278" y="338">②</text><text x="278" y="250">③</text>
-          <path class="is2-axes" d="M25 124 V373 H269"/>
-          <text x="213" y="402">日数 →</text>
-        </svg><div class="is2-mobile is2-line-descriptions"><p><i class="is2-line-no" aria-hidden="true"></i><span>① 始めても <span class="is2-nw">CNI</span> を減らさないと → 上がりすぎる（<span class="is2-nw">腎障害</span>、<span class="is2-nw">PRES</span>、<span class="is2-nw">TMA</span> の危険）</span></p><p><i class="is2-line-low" aria-hidden="true"></i><span>② 始めた日に減らし、止めたあとも減らしたままだと → 止めると下がる（GVHD が出やすくなる）</span></p><p><i class="is2-line-fit" aria-hidden="true"></i><span>③ 始めた日に減らし、止めたら戻し、測りながら合わせると → 目標の中</span></p></div><div class="is2-azole-actions"><div><p class="is2-h3">アゾールを始めた日</p><p><span class="is2-nw">CYP3A</span> の働きが抑えられ、<span class="is2-nw">CNI</span> の濃度が上がる。始める日に <span class="is2-nw">CNI</span> を減らし、頻回に測る</p></div><div><p class="is2-h3">アゾールを止めた日</p><p>濃度が下がる。量を戻しながら測る</p></div></div><div class="is2-exception">変化の大きさは薬で違う。<span class="is2-nw">イサブコナゾール</span>は濃度を測って調節する</div>
-<figcaption>図17. <b>アゾールを始めた日と止めた日に、<span class="is2-nw">CNI</span> の濃度に何が起こるか</b>（模式図。上がる幅と日数は薬で違う）<br><small>米国の添付文書の目安：<span class="is2-nw">ボリコナゾール</span>を始めるときは<span class="is2-nw">タクロリムス</span>を元の量の3分の1、<span class="is2-nw">シクロスポリン</span>を2分の1に、<span class="is2-nw">ポサコナゾール</span>では<span class="is2-nw">タクロリムス</span>を約3分の1、<span class="is2-nw">シクロスポリン</span>を約4分の3に減らし、頻回に測る。<span class="is2-nw">イサブコナゾール</span>は濃度を測って調節する。<span class="is2-nw">シロリムス</span>は<span class="is2-nw">ボリコナゾール</span>、<span class="is2-nw">ポサコナゾール</span>との併用が禁忌。<span class="is2-nw">シクロスポリン</span>を経口に切り替えるとき、アゾールを併用していれば静注と同じくらいの量を勧める報告もある。量の調節は血液内科と薬剤師が濃度を見て決める。略語：<span class="is2-nw">CNI</span>＝<span class="is2-nw">カルシニューリン</span>阻害薬、<span class="is2-nw">CYP3A</span>＝薬を分解する肝臓などの酵素、GVHD＝移植片対宿主病、<span class="is2-nw">PRES</span>＝可逆性後頭葉白質脳症、<span class="is2-nw">TMA</span>＝血栓性微小血管症。出典：米国の添付文書（<span class="is2-nw">ボリコナゾール</span>、<span class="is2-nw">ポサコナゾール</span>、<span class="is2-nw">イサブコナゾニウム</span>）、日本造血・免疫細胞療法学会 造血細胞移植ガイドライン GVHD 第6版 2025、同 真菌感染症の予防と治療 第3版 2024。</small></figcaption>
+<p class="is2-lead">アゾールを始める日も止める日も、CNI の量を合わせる</p><div class="is2-azole-actions"><div><p class="is2-h3">アゾールを始めた日</p><p><b><span class="is2-nw">CNI</span> を減らし、濃度を頻回に測る</b></p><p><span class="is2-nw">CYP3A</span> の働きが抑えられ、<span class="is2-nw">CNI</span> の濃度が上がる。</p></div><div><p class="is2-h3">アゾールを止めた日</p><p><b>濃度を頻回に測りながら量を戻す</b></p><p>濃度が下がる。</p></div></div><div class="is2-azole-heading"><p class="is2-axis-title">CNI のトラフ濃度（模式図）</p><p>上がる幅と日数は薬で違う</p></div><div class="is2-azole-keys"><span><i class="is2-azole-goal-key"></i>帯＝目標のトラフ</span><span><i class="is2-azole-period-key"></i>アゾールを使っている期間</span></div><div class="is2-azole-chart"><div class="is2-azole-plot"><svg class="is2-azole-svg" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true">
+      <rect class="is2-azole-period" x="75" width="150" height="298"/>
+      <rect class="is2-goal" x="2" y="130" width="298" height="40"/>
+      <path class="is2-event" d="M75 0 V298 M225 0 V298"/>
+      <path class="is2-az-no" d="M2 150 H75 C94 150 113 29 140 26 L225 24 C251 24 273 50 300 50"/>
+      <path class="is2-az-low" d="M2 158 H75 C98 158 110 143 132 145 H225 C249 145 250 266 274 266 L300 250"/>
+      <path class="is2-az-fit" d="M2 150 H75 C99 150 108 141 126 149 S156 152 225 150 H300"/>
+      <path class="is2-axes" d="M2 2 V298 H300 M75 292 V300 M225 292 V300"/>
+    </svg></div><div class="is2-azole-line is2-line-no"><b>上がりすぎる</b><p>始めても <span class="is2-nw">CNI</span> を減らさないと（<span class="is2-nw">腎障害</span>、<span class="is2-nw">PRES</span>、<span class="is2-nw">TMA</span> の危険）</p></div><div class="is2-azole-line is2-line-fit"><b>目標の中</b><p>始めた日に減らし、止めた日は濃度を頻回に測りながら量を戻す</p></div><div class="is2-azole-line is2-line-low"><b>止めると下がる</b><p>始めた日に減らし、止めたあとも減らしたままだと（GVHD が出やすくなる）</p></div><div class="is2-azole-ticks"><span>始めた日</span><span>止めた日</span></div><p class="is2-azole-days">日数 →</p></div><div class="is2-exception">イサブコナゾールは濃度を測って調節する</div>
+<figcaption>図17. <b>アゾールを始めた日と止めた日に、<span class="is2-nw">CNI</span> の濃度に何が起こるか</b>（模式図。上がる幅と日数は薬で違う）<br><small><span class="is2-azole-caption-break"></span>米国の添付文書の目安：<span class="is2-nw">ボリコナゾール</span>を始めるときは<span class="is2-nw">タクロリムス</span>を元の量の3分の1、<span class="is2-nw">シクロスポリン</span>を2分の1に、<span class="is2-nw">ポサコナゾール</span>では<span class="is2-nw">タクロリムス</span>を約3分の1、<span class="is2-nw">シクロスポリン</span>を約4分の3に減らし、頻回に測る。<span class="is2-nw">イサブコナゾール</span>は濃度を測って調節する。<span class="is2-nw">シロリムス</span>は<span class="is2-nw">ボリコナゾール</span>、<span class="is2-nw">ポサコナゾール</span>との併用が禁忌。<span class="is2-nw">シクロスポリン</span>を経口に切り替えるとき、アゾールを併用していれば静注と同じくらいの量を勧める報告もある。量の調節は血液内科と薬剤師が濃度を見て決める。<span class="is2-azole-caption-break"></span>略語：<span class="is2-nw">CNI</span>＝<span class="is2-nw">カルシニューリン</span>阻害薬、<span class="is2-nw">CYP3A</span>＝薬を分解する肝臓などの酵素、GVHD＝移植片対宿主病、<span class="is2-nw">PRES</span>＝可逆性後頭葉白質脳症、<span class="is2-nw">TMA</span>＝血栓性微小血管症。<span class="is2-azole-caption-break"></span>出典：米国の添付文書（<span class="is2-nw">ボリコナゾール</span>、<span class="is2-nw">ポサコナゾール</span>、<span class="is2-nw">イサブコナゾニウム</span>）、日本造血・免疫細胞療法学会 造血細胞移植ガイドライン GVHD 第6版 2025、同 真菌感染症の予防と治療 第3版 2024。</small></figcaption>
 </figure>
 <p class="figread">図17の要点は、「始める日」と「止める日」の両方が危ないことです。アゾールを始める日に CNI の量を減らして頻回に測り、止める日には量を戻しながら測ります。ボリコナゾールからポサコナゾールへ、のように<b>アゾールを替えるとき</b>も、阻害の強さが違うので濃度が動きます（イトラコナゾール、ボリコナゾール、ポサコナゾールは強く、フルコナゾールとイサブコナゾールは中くらい）<span class="src ext">JSTCT 真菌2024</span>。CMV の予防薬のレテルモビルも濃度を上げ、ボリコナゾールと一緒だと上げ下げが打ち消し合って予想しにくくなります<span class="src ext">Prata FrontImmunol2026</span>。</p>
 <p>腎毒性が重なる薬にも注意します。アミノグリコシド、アムホテリシン B、ST 合剤、メルファラン、メトトレキサート、NSAIDs は CNI の腎障害を強め、カリウム保持性利尿薬は高カリウム血症を起こしやすくします<span class="src ext">JSTCT GL2025</span>。</p>

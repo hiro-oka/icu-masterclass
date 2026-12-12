@@ -2369,6 +2369,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .rbecmof7 {
   --rbecmof7-mixed: color-mix(in srgb, var(--ts-orange) 60%, var(--ts-violet));
   --rbecmof7-mixed-s: color-mix(in srgb, var(--ts-orange-s) 60%, var(--ts-violet-s));
+  --rbecmof7-ecmo-width: 9px;
+  --rbecmof7-bypass-width: 6px;
+  --rbecmof7-mixed-width: calc(var(--rbecmof7-ecmo-width) + var(--rbecmof7-bypass-width));
+  --rbecmof7-source-gap: .65rem;
   min-inline-size: 0;
   color: var(--ts-ink);
   background: var(--ts-paper);
@@ -2396,7 +2400,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .rbecmof7 .rbecmof7-sources {
   display: grid;
   grid-template-rows: repeat(2, 1fr);
-  gap: .65rem;
+  gap: var(--rbecmof7-source-gap);
 }
 
 .rbecmof7 .rbecmof7-source {
@@ -2416,6 +2420,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .rbecmof7 .rbecmof7-source-ecmo {
   --rbecmof7-source-color: var(--ts-orange);
   --rbecmof7-source-bg: var(--ts-orange-s);
+  position: relative;
+  padding-inline-end: 3.25rem;
 }
 
 .rbecmof7 .rbecmof7-source-bypass {
@@ -2436,20 +2442,69 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-weight: 700;
 }
 
+.rbecmof7 .rbecmof7-value {
+  white-space: nowrap;
+}
+
 .rbecmof7 .rbecmof7-recirculation {
-  display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr);
-  align-items: start;
-  gap: .35rem;
-  margin-block-start: .15rem;
   color: var(--ts-sub);
   font-size: .82rem;
 }
 
+.rbecmof7 .rbecmof7-flow-label,
+.rbecmof7 .rbecmof7-output-label {
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.rbecmof7 .rbecmof7-flow-label {
+  color: var(--ts-orange);
+}
+
+.rbecmof7 .rbecmof7-flow-label::before,
+.rbecmof7 .rbecmof7-source-bypass .rbecmof7-source-title::before,
+.rbecmof7 .rbecmof7-output-label::before {
+  display: inline-block;
+  inline-size: .7rem;
+  margin-inline-end: .3rem;
+  border-radius: .08rem;
+  vertical-align: middle;
+  content: "";
+}
+
+.rbecmof7 .rbecmof7-flow-label::before {
+  block-size: var(--rbecmof7-ecmo-width);
+  background: var(--ts-orange);
+}
+
+.rbecmof7 .rbecmof7-source-bypass .rbecmof7-source-title::before {
+  block-size: var(--rbecmof7-bypass-width);
+  background: var(--ts-violet);
+}
+
+.rbecmof7 .rbecmof7-output-label {
+  color: color-mix(in srgb, var(--ts-ink) 72%, var(--ts-sub));
+}
+
+.rbecmof7 .rbecmof7-output-label::before {
+  block-size: var(--rbecmof7-mixed-width);
+  background: var(--rbecmof7-mixed);
+}
+
+.rbecmof7 .rbecmof7-return-label {
+  text-decoration: underline dashed var(--ts-sub);
+  text-underline-offset: .18em;
+  white-space: nowrap;
+}
+
 .rbecmof7 .rbecmof7-return {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(50% - 39px);
+  inset-inline-end: -3px;
   display: block;
-  inline-size: 2rem;
-  block-size: 1.3rem;
+  inline-size: 50px;
+  block-size: 42px;
   fill: none;
   stroke: var(--ts-sub);
   stroke-width: 1.7;
@@ -2464,6 +2519,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .rbecmof7 .rbecmof7-desktop-merge {
   position: relative;
   align-self: stretch;
+  margin-block: calc(var(--rbecmof7-source-gap) / -2);
 }
 
 .rbecmof7 .rbecmof7-streams {
@@ -2483,12 +2539,12 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbecmof7 .rbecmof7-stream-ecmo {
   stroke: var(--ts-orange);
-  stroke-width: 9;
+  stroke-width: var(--rbecmof7-ecmo-width);
 }
 
 .rbecmof7 .rbecmof7-stream-bypass {
   stroke: var(--ts-violet);
-  stroke-width: 6;
+  stroke-width: var(--rbecmof7-bypass-width);
 }
 
 .rbecmof7 .rbecmof7-head-ecmo {
@@ -2501,17 +2557,14 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
 .rbecmof7 .rbecmof7-stream-mixed {
   stroke: var(--rbecmof7-mixed);
-  stroke-width: 5;
+  stroke-width: var(--rbecmof7-mixed-width);
 }
 
 .rbecmof7 .rbecmof7-head-mixed {
-  stroke: var(--rbecmof7-mixed);
-  stroke-width: 2;
-  stroke-linecap: round;
+  fill: var(--rbecmof7-mixed);
 }
 
 .rbecmof7 .rbecmof7-mobile-branch,
-.rbecmof7 .rbecmof7-mobile-rail,
 .rbecmof7 .rbecmof7-mobile-merge {
   display: none;
 }
@@ -2569,6 +2622,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbecmof7 .rbecmof7-result strong {
+  color: var(--ts-teal);
   font-size: 1.36rem;
   white-space: nowrap;
 }
@@ -2654,7 +2708,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 
   .rbecmof7 .rbecmof7-sources {
     grid-template-columns: minmax(0, 86fr) minmax(0, 14fr);
-    grid-template-rows: auto auto 2.75rem;
+    grid-template-rows: auto auto 3.75rem;
     gap: 0;
   }
 
@@ -2667,6 +2721,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     margin-block-end: .55rem;
   }
 
+  .rbecmof7 .rbecmof7-return {
+    inset-block-start: calc(2rem + var(--rbecmof7-ecmo-width) / 2 - 40px);
+  }
+
   .rbecmof7 .rbecmof7-source-bypass {
     grid-row: 2;
   }
@@ -2675,24 +2733,15 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
     display: none;
   }
 
-  .rbecmof7 .rbecmof7-mobile-branch,
-  .rbecmof7 .rbecmof7-mobile-rail {
-    display: block;
-    grid-column: 2;
-    inline-size: calc(50% + 9px);
-    border-inline-end: 9px solid var(--ts-orange);
-    transform: translateX(-4.5px);
-  }
-
   .rbecmof7 .rbecmof7-mobile-branch {
-    grid-row: 1;
+    display: block;
+    grid-area: 1 / 2 / 3 / 3;
+    inline-size: calc(50% + var(--rbecmof7-ecmo-width));
     margin-block-start: 2rem;
-    border-block-start: 9px solid var(--ts-orange);
+    border-block-start: var(--rbecmof7-ecmo-width) solid var(--ts-orange);
+    border-inline-end: var(--rbecmof7-ecmo-width) solid var(--ts-orange);
     border-start-end-radius: .7rem;
-  }
-
-  .rbecmof7 .rbecmof7-mobile-rail {
-    grid-row: 2;
+    transform: translateX(calc(var(--rbecmof7-ecmo-width) / -2));
   }
 
   .rbecmof7 .rbecmof7-mobile-merge {
@@ -4257,7 +4306,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">VV-ECMO 実戦管理ガイド</h1>
 <p class="sub">VV-ECMO を<strong>導入前から離脱後まで、時間の順に一本で追える資料</strong>です。「この装置は何をしているのか」から始めて、適応・導入・毎日の管理・トラブル対応・離脱・離脱後まで。</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師・臨床工学技士</span><span>最終更新 2026-12-10</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師・臨床工学技士</span><span>最終更新 2026-12-13</span></p>
 
 <div class="tools">
 <button class="btn sec" type="button" id="rs-copy" data-url="https://hiro-oka.github.io/icu-masterclass/vv-ecmo/">🔗 リンクをコピー</button>
@@ -5712,29 +5761,27 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <div class="rbecmof7-sources">
       <div class="rbecmof7-source rbecmof7-source-ecmo">
         <p class="rbecmof7-source-title">ECMO を通った血</p>
-        <p class="rbecmof7-saturation">飽和度 ほぼ100%</p>
-        <div class="rbecmof7-recirculation">
-          <svg class="rbecmof7-return" width="36" height="24" viewBox="0 0 36 24" aria-hidden="true" focusable="false">
-            <path class="rbecmof7-return-line" d="M5 5h20a7 7 0 0 1 0 14H6"/>
-            <path d="m10 15-4 4 4 4"/>
-          </svg>
-          <p>再循環流量（送った血がすぐ脱血管に戻る分）</p>
-        </div>
+        <p class="rbecmof7-saturation">飽和度 <span class="rbecmof7-value">ほぼ100%</span></p>
+        <p class="rbecmof7-flow-label">ECMO 血流量</p>
+        <p class="rbecmof7-recirculation"><span class="rbecmof7-return-label">再循環流量</span>（送った血がすぐ脱血管に戻る分）</p>
+        <svg class="rbecmof7-return" width="50" height="42" viewBox="0 0 50 42" aria-hidden="true" focusable="false">
+          <path class="rbecmof7-return-line" d="M48 39V17a10 10 0 0 0-10-10H5"/>
+          <path d="m10 3-5 4 5 4"/>
+        </svg>
       </div>
       <div class="rbecmof7-source rbecmof7-source-bypass">
         <p class="rbecmof7-source-title">回路に入らなかった血</p>
-        <p class="rbecmof7-saturation">飽和度 低い（典型的に60〜80%）</p>
+        <p class="rbecmof7-saturation">飽和度 低い（典型的に<span class="rbecmof7-value">60〜80%</span>）</p>
       </div>
       <div class="rbecmof7-mobile-branch" aria-hidden="true"></div>
-      <div class="rbecmof7-mobile-rail" aria-hidden="true"></div>
       <div class="rbecmof7-mobile-merge" aria-hidden="true">
-        <svg class="rbecmof7-streams" width="300" height="48" viewBox="0 0 100 48" preserveAspectRatio="none" focusable="false">
-          <path class="rbecmof7-stream-ecmo" d="M93 0v7c0 21-43 8-43 32"/>
-          <path class="rbecmof7-stream-bypass" d="M43 0v11c0 15 7 15 7 28"/>
-          <path class="rbecmof7-head-ecmo" d="m90.5 3 2.5 10 2.5-10Z"/>
-          <path class="rbecmof7-head-bypass" d="m41 7 2 9 2-9Z"/>
-          <path class="rbecmof7-stream-mixed" d="M50 37v10"/>
-          <path class="rbecmof7-head-mixed" d="m48 40 2 7 2-7"/>
+        <svg class="rbecmof7-streams" width="300" height="64" viewBox="0 0 100 64" preserveAspectRatio="none" focusable="false">
+          <path class="rbecmof7-stream-ecmo" d="M93 0v12c0 20-43 10-43 38"/>
+          <path class="rbecmof7-stream-bypass" d="M33 0v12c0 20 17 10 17 38"/>
+          <path class="rbecmof7-head-ecmo" d="m90.5 7 2.5 10 2.5-10Z"/>
+          <path class="rbecmof7-head-bypass" d="m31 7 2 9 2-9Z"/>
+          <path class="rbecmof7-stream-mixed" d="M50 48v9"/>
+          <path class="rbecmof7-head-mixed" d="M47 55h6l-3 9Z"/>
         </svg>
       </div>
     </div>
@@ -5745,18 +5792,21 @@ figure.fig.cx-fig svg{filter:none !important}</style>
         <path class="rbecmof7-stream-bypass" d="M0 150h20c23 0 20-50 43-50"/>
         <path class="rbecmof7-head-ecmo" d="m12 42 11 8-11 8Z"/>
         <path class="rbecmof7-head-bypass" d="m14 144 9 6-9 6Z"/>
-        <path class="rbecmof7-stream-mixed" d="M60 100h17"/>
-        <path class="rbecmof7-head-mixed" d="m69 94 8 6-8 6"/>
+        <path class="rbecmof7-stream-mixed" d="M62 100h7"/>
+        <path class="rbecmof7-head-mixed" d="M68 94v12l12-6Z"/>
       </svg>
     </div>
 
     <div class="rbecmof7-route">
-      <p class="rbecmof7-stop rbecmof7-atrium">右房で混ざる</p>
+      <p class="rbecmof7-stop rbecmof7-atrium">
+        <span>右房で混ざる</span>
+        <span class="rbecmof7-output-label">心拍出量</span>
+      </p>
       <p class="rbecmof7-stop">右室</p>
       <p class="rbecmof7-stop">肺</p>
       <p class="rbecmof7-stop">動脈血</p>
       <p class="rbecmof7-stop rbecmof7-result">
-        <span>SaO₂</span> <strong>80〜90%</strong>
+        <strong>SaO₂</strong>
       </p>
     </div>
   </div>
@@ -5766,7 +5816,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <p class="rbecmof7-equation">
         <span class="rbecmof7-equation-label">酸素化された血の割合 ≒</span>
         <span class="rbecmof7-fraction">
-          <span class="rbecmof7-numerator">ECMO 血流量 − 再循環流量</span>
+          <span class="rbecmof7-numerator">ECMO 血流量 − <span class="rbecmof7-return-label">再循環流量</span></span>
           <span class="rbecmof7-denominator">心拍出量</span>
         </span>
       </p>

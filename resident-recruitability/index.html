@@ -2840,7 +2840,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">ARDSのリクルータビリティ評価</h1>
 <p class="sub">PEEPを上げる前に、開く肺かどうかを測る</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-10</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-13</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -8499,6 +8499,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .rcb9 .rcb9-plot {
+  --rcb9-nmd-x: 29%;
+  --rcb9-ri-x: 71%;
   position: relative;
   max-inline-size: 46rem;
   block-size: 19rem;
@@ -8533,16 +8535,25 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .rcb9 .rcb9-nmd {
-  --rcb9-axis-x: 29%;
+  --rcb9-axis-x: var(--rcb9-nmd-x);
 }
 
 .rcb9 .rcb9-ri {
-  --rcb9-axis-x: 71%;
+  --rcb9-axis-x: var(--rcb9-ri-x);
+}
+
+.rcb9 .rcb9-interval {
+  position: absolute;
+  inset-block: 29% 43%;
+  inset-inline-start: var(--rcb9-axis-x);
+  inline-size: .42rem;
+  transform: translateX(-50%);
+  background: color-mix(in srgb, var(--ts-violet) 30%, var(--ts-paper));
 }
 
 .rcb9 .rcb9-scale-name {
   position: absolute;
-  inset-block-start: 0;
+  inset-block-start: -.16rem;
   inset-inline-start: var(--rcb9-axis-x);
   transform: translateX(-50%);
   font-size: .94rem;
@@ -8607,20 +8618,52 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .rcb9 .rcb9-nmd .rcb9-label-median {
-  inset-inline: calc(var(--rcb9-axis-x) + .7rem) 35%;
+  inset-block-start: .12rem;
+  inset-inline: calc(var(--rcb9-axis-x) + .7rem) calc(100% - var(--rcb9-ri-x) + .35rem);
+  transform: none;
 }
 
 .rcb9 .rcb9-ri .rcb9-label {
   inset-inline: calc(var(--rcb9-axis-x) + .58rem) 0;
 }
 
-.rcb9 .rcb9-label strong {
+.rcb9 .rcb9-label strong,
+.rcb9 .rcb9-cohort,
+.rcb9 .rcb9-correlation span {
   white-space: nowrap;
+}
+
+.rcb9 .rcb9-label strong {
   font-variant-numeric: tabular-nums;
 }
 
+.rcb9 .rcb9-origin {
+  display: block;
+  font-size: .82rem;
+}
+
+.rcb9 .rcb9-connection {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--rcb9-nmd-x);
+  display: block;
+  width: calc(var(--rcb9-ri-x) - var(--rcb9-nmd-x));
+  height: 100%;
+  margin: 0;
+}
+
+.rcb9 .rcb9-connection path {
+  fill: none;
+  stroke: var(--ts-violet);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
 .rcb9 .rcb9-correlation {
-  margin-block-start: .55rem;
+  position: absolute;
+  inset-block-start: 25%;
+  inset-inline: var(--rcb9-nmd-x) calc(100% - var(--rcb9-ri-x));
   color: var(--ts-violet);
   font-size: .82rem;
   line-height: 1.2;
@@ -8638,42 +8681,18 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 @media screen and (max-width:600px) {
   .rcb9 .rcb9-correlation {
-    letter-spacing: -.055em;
-    word-spacing: -.09em;
+    inset-block-start: 19%;
   }
 
   .rcb9 .rcb9-plot {
+    --rcb9-nmd-x: 34%;
+    --rcb9-ri-x: 66%;
     block-size: 17.5rem;
-  }
-
-  .rcb9 .rcb9-nmd {
-    --rcb9-axis-x: 43%;
-  }
-
-  .rcb9 .rcb9-ri {
-    --rcb9-axis-x: 87%;
   }
 
   .rcb9 .rcb9-label {
     font-size: .82rem;
     font-feature-settings: "palt";
-  }
-
-  .rcb9 .rcb9-mobile-line {
-    display: block;
-  }
-
-  .rcb9 .rcb9-nmd .rcb9-label-median {
-    inset-inline-end: 15%;
-  }
-
-  .rcb9 .rcb9-ri .rcb9-label {
-    inset-inline: 44% calc(100% - var(--rcb9-axis-x) + .7rem);
-    text-align: right;
-  }
-
-  .rcb9 .rcb9-ri .rcb9-label-cutoff {
-    inset-block-start: .65rem;
   }
 
   .rcb9 .rcb9-summary {
@@ -8687,9 +8706,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <span class="rcb9-key"><span class="rcb9-dot-mark" aria-hidden="true"></span>丸＝COVID-19 の33例の中央値</span>
   </div>
 
-  <p class="rcb9-correlation">COVID-19 の33例：NMD と R/I ratio は相関した（rho 0.74）</p>
-
   <div class="rcb9-plot">
+    <svg class="rcb9-connection" width="100" height="1000" viewBox="0 0 100 1000" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 479 100 290" />
+    </svg>
+    <p class="rcb9-correlation">相関した<span>（rho 0.74）</span></p>
+
     <div class="rcb9-scale rcb9-nmd">
       <svg class="rcb9-ruler" width="20" height="1000" viewBox="0 0 20 1000" preserveAspectRatio="none" aria-hidden="true">
         <path class="rcb9-axis" d="M10 80V920" />
@@ -8703,12 +8725,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <div class="rcb9-position" style="--rcb9-y:47.9%">
         <span class="rcb9-marker rcb9-line-mark" aria-hidden="true"></span>
         <span class="rcb9-marker rcb9-dot-mark" aria-hidden="true"></span>
-        <p class="rcb9-label rcb9-label-cutoff">もとの区切り <strong>41%</strong><span class="rcb9-mobile-line">（25例、CT が答え）</span></p>
-        <p class="rcb9-label rcb9-label-median">33例の中央値 <strong class="rcb9-mobile-line">41.0</strong></p>
+        <p class="rcb9-label rcb9-label-cutoff">もとの区切り <strong>41%</strong><span class="rcb9-origin">（25例、CT が答え）</span></p>
+        <p class="rcb9-label rcb9-label-median"><span class="rcb9-cohort">COVID-19</span> 33例の中央値 <strong>41.0</strong></p>
       </div>
     </div>
 
     <div class="rcb9-scale rcb9-ri">
+      <span class="rcb9-interval" aria-hidden="true"></span>
       <svg class="rcb9-ruler" width="20" height="1000" viewBox="0 0 20 1000" preserveAspectRatio="none" aria-hidden="true">
         <path class="rcb9-axis" d="M10 80V920" />
         <path class="rcb9-ticks" d="M0 80h20 M0 220h20 M0 360h20 M0 500h20 M0 640h20 M0 780h20 M0 920h20" />
@@ -8720,11 +8743,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       </div>
       <div class="rcb9-position" style="--rcb9-y:29%">
         <span class="rcb9-marker rcb9-dot-mark" aria-hidden="true"></span>
-        <p class="rcb9-label rcb9-label-median">COVID-19 <span class="rcb9-mobile-line">33例の中央値 <strong>0.90</strong></span></p>
+        <p class="rcb9-label rcb9-label-median"><span class="rcb9-cohort">COVID-19</span> 33例の中央値 <strong>0.90</strong></p>
       </div>
       <div class="rcb9-position" style="--rcb9-y:57%">
         <span class="rcb9-marker rcb9-line-mark" aria-hidden="true"></span>
-        <p class="rcb9-label rcb9-label-cutoff">もとの区切り <strong>0.5</strong><span class="rcb9-mobile-line">（45例の中央値）</span></p>
+        <p class="rcb9-label rcb9-label-cutoff">もとの区切り <strong>0.5</strong><span class="rcb9-origin">（45例の中央値）</span></p>
       </div>
     </div>
   </div>

@@ -4871,7 +4871,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">血液腫瘍の教科書 ④ 骨髄腫と類縁疾患</h1>
 <p class="sub">多発性骨髄腫（MGUS とくすぶり型、SLiM-CRAB、検査、R-ISS と R2-ISS、4剤と自家移植、CAR-T と二重特異性抗体）、AL アミロイドーシス、マクログロブリン血症、POEMS 症候群</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-10</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-13</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -5883,7 +5883,29 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .hm4P3 .hm4P3-factors {
+  position: relative;
   margin-block-start: var(--hm4P3-stem);
+}
+
+.hm4P3 .hm4P3-factors::before {
+  position: absolute;
+  inset-block-start: calc(var(--hm4P3-stem) / -2);
+  inset-inline: calc((100% - var(--hm4P3-gap)) / 4);
+  border-block-start: 1px solid var(--ts-line);
+  content: "";
+}
+
+.hm4P3 .hm4P3-factors::after {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--hm4P3-stem));
+  inset-inline-start: 50%;
+  height: calc(var(--hm4P3-stem) / 2);
+  border-inline-start: 1px solid var(--ts-line);
+  content: "";
+}
+
+.hm4P3 .hm4P3-factor::before {
+  height: calc(var(--hm4P3-stem) / 2);
 }
 
 .hm4P3 .hm4P3-factor {
@@ -5916,11 +5938,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   font-size: .9rem;
 }
 
-.hm4P3 .hm4P3-titleNote {
-  margin-block-start: .35rem;
-  color: var(--ts-sub);
-}
-
 .hm4P3 .hm4P3-unit {
   display: inline-block;
   margin-inline-end: .3em;
@@ -5936,6 +5953,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 @media screen and (max-width:600px) {
+  .hm4P3 .hm4P3-title,
+  .hm4P3 .hm4P3-measure,
+  .hm4P3 .hm4P3-result,
+  .hm4P3 .hm4P3-factor,
+  .hm4P3 .hm4P3-takeaway {
+    word-break: keep-all;
+    text-wrap: balance;
+  }
+
   .hm4P3 .hm4P3-periods,
   .hm4P3 .hm4P3-resultRow,
   .hm4P3 .hm4P3-factors {
@@ -5943,24 +5969,69 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     gap: .45rem;
   }
 
-  .hm4P3 .hm4P3-period:not(.hm4P3-periodRecent)::after,
-  .hm4P3 .hm4P3-factorSofa::before {
+  .hm4P3 .hm4P3-periods,
+  .hm4P3 .hm4P3-factors {
+    position: relative;
+    padding-inline-start: 1.05rem;
+  }
+
+  .hm4P3 .hm4P3-periods::before,
+  .hm4P3 .hm4P3-factors::before {
+    position: absolute;
+    inset-inline: .45rem auto;
+    border: 0;
+    border-inline-start: 1px solid var(--ts-line);
+    content: "";
+  }
+
+  .hm4P3 .hm4P3-periods::before {
+    inset-block: 0 calc(-1 * var(--hm4P3-stem));
+    inset-block-start: 1.45rem;
+  }
+
+  .hm4P3 .hm4P3-factors::before {
+    inset-block: calc(-1 * var(--hm4P3-stem)) auto;
+    height: calc(var(--hm4P3-stem) + 1.45rem + 1px);
+  }
+
+  .hm4P3 .hm4P3-factors::after {
     display: none;
+  }
+
+  .hm4P3 .hm4P3-period::after,
+  .hm4P3 .hm4P3-factor::before {
+    inset: 1.45rem 100% auto auto;
+    width: calc(.6rem + 1px);
+    height: 1px;
+    background: var(--ts-line);
+  }
+
+  .hm4P3 .hm4P3-factorTreatment::after {
+    position: absolute;
+    inset: 1.45rem calc(100% + .6rem) auto auto;
+    height: calc(100% + .45rem + 2px);
+    border-inline-start: 1px solid var(--ts-line);
+    content: "";
   }
 
   .hm4P3 .hm4P3-result {
     grid-column: 1;
   }
 
-  .hm4P3 .hm4P3-factors {
-    grid-auto-rows: 1fr;
+  .hm4P3 .hm4P3-result,
+  .hm4P3 .hm4P3-factor {
+    line-height: 1.45;
+  }
+
+  .hm4P3 .hm4P3-factor {
+    gap: .3rem;
+    padding-block: .55rem;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="hm4P3">
   <div class="hm4P3-heading">
-    <p class="hm4P3-title">治療のライン数と入室時の SOFA を最初に確かめます。</p>
-    <p class="hm4P3-detail hm4P3-titleNote">下段で用いたSOFAは、臓器障害の重症度を表すスコアです。</p>
+    <p class="hm4P3-title">治療のライン数と<wbr>入室時の SOFA を<wbr>最初に確かめます。</p>
   </div>
 
   <div class="hm4P3-comparison">
@@ -5971,10 +6042,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       </p>
       <p class="hm4P3-period hm4P3-periodRecent">2016年以降に入室した患者</p>
     </div>
-    <p class="hm4P3-measure">年齢や重症度をそろえた1年の死亡</p>
+    <p class="hm4P3-measure">年齢や重症度をそろえた<wbr>1年の死亡</p>
     <div class="hm4P3-resultRow">
       <div class="hm4P3-result">
-        <p class="hm4P3-detail">2015年以前に入室した患者を基準に</p>
+        <p>2016年以降に入室した患者</p>
+        <p class="hm4P3-detail">2015年以前に入室した<wbr>患者を基準に</p>
         <p>低くなっていました</p>
         <p class="hm4P3-ratio">ハザード比0.68</p>
       </div>
@@ -5983,28 +6055,28 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <div class="hm4P3-associations">
     <div class="hm4P3-associationsHeading">
-      <p class="hm4P3-cohort">上段で比較した患者のうち、2016年以降の229人を対象に解析</p>
+      <p class="hm4P3-cohort">2016年以降の229人</p>
       <p class="hm4P3-associationsTitle">1年の死亡と関係したのは</p>
     </div>
     <div class="hm4P3-factors">
       <div class="hm4P3-factor hm4P3-factorTreatment">
         <div>
-          <p class="hm4P3-factorName">入室までに受けた治療が2ラインを超えること</p>
-          <p class="hm4P3-detail">入室までの治療が2ライン以下の患者を基準に</p>
+          <p class="hm4P3-factorName">入室までに受けた治療が<wbr>2ラインを超えること</p>
+          <p class="hm4P3-detail">入室までの治療が<wbr>2ライン以下の患者を基準に</p>
         </div>
         <p class="hm4P3-ratio">ハザード比1.77</p>
       </div>
       <div class="hm4P3-factor hm4P3-factorSofa">
         <div>
           <p class="hm4P3-factorName">入室時の SOFA</p>
-          <p class="hm4P3-detail">臓器の障害の点数</p>
+          <p class="hm4P3-detail">臓器障害の重症度を表すスコア</p>
         </div>
         <p><span class="hm4P3-detail hm4P3-unit">1点ごとに</span><span class="hm4P3-ratio">ハザード比1.14</span></p>
       </div>
     </div>
   </div>
 
-  <p class="hm4P3-takeaway">治療のライン数と入室時の臓器障害の数を、血液内科と一緒に最初に確かめます</p>
+  <p class="hm4P3-takeaway">治療のライン数と<wbr>入室時の SOFA を、<wbr>血液内科と一緒に<wbr>最初に確かめます</p>
 </div>
 <figcaption>図9. 治療のライン数と入室時の SOFA を最初に確かめます。</figcaption>
 </figure>
@@ -7101,6 +7173,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   text-align: center;
 }
 
+.hm4P7 .hm4P7-condition-emphasis {
+  font-weight: 900;
+}
+
 .hm4P7 .hm4P7-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -7164,13 +7240,43 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 @media screen and (max-width:600px) {
+  .hm4P7 .hm4P7-title {
+    margin-block-end: .65rem;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+
   .hm4P7 .hm4P7-combination {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hm4P7 .hm4P7-major-list {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: 1fr;
+  .hm4P7 .hm4P7-panel {
+    gap: .4rem;
+    padding: .45rem;
+  }
+
+  .hm4P7 .hm4P7-heading {
+    padding-block-end: .3rem;
+  }
+
+  .hm4P7 .hm4P7-count {
+    padding: .05rem .5rem;
+  }
+
+  .hm4P7 .hm4P7-required,
+  .hm4P7 .hm4P7-additional,
+  .hm4P7 .hm4P7-list {
+    gap: .3rem;
+  }
+
+  .hm4P7 .hm4P7-required {
+    padding: .3rem;
+  }
+
+  .hm4P7 .hm4P7-list > .hm4P7-item {
+    padding: .22rem .18rem;
+    font-size: .82rem;
+    line-height: 1.35;
   }
 
   .hm4P7 .hm4P7-phrase {
@@ -7184,13 +7290,19 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   .hm4P7 .hm4P7-connector::before,
   .hm4P7 .hm4P7-connector::after {
+    flex-basis: .22rem;
     border-block-start: 0;
     border-inline-start: 1px solid var(--ts-sub);
+  }
+
+  .hm4P7 .hm4P7-connector-label {
+    inline-size: 1.55rem;
+    block-size: 1.55rem;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="hm4P7">
-  <p class="hm4P7-context">治療に向けて確認する POEMS 症候群の診断条件</p>
+  <p class="hm4P7-context">POEMS 症候群の診断条件</p>
   <p class="hm4P7-title"><span class="hm4P7-phrase">診断には大項目3つと</span><span class="hm4P7-phrase">小項目1つ以上が要ります。</span></p>
   <div class="hm4P7-combination">
     <div class="hm4P7-panel hm4P7-major" role="group" aria-labelledby="hm4P7-major-label hm4P7-major-count">
@@ -7199,14 +7311,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
         <p class="hm4P7-count" id="hm4P7-major-count">うち3つ</p>
       </div>
       <div class="hm4P7-required" role="group" aria-labelledby="hm4P7-required-label">
-        <p class="hm4P7-required-label" id="hm4P7-required-label">2つは必須</p>
+        <p class="hm4P7-required-label" id="hm4P7-required-label">2つは<strong class="hm4P7-condition-emphasis">必須</strong></p>
         <ul class="hm4P7-list hm4P7-required-list" role="list">
           <li class="hm4P7-item">多発神経炎</li>
           <li class="hm4P7-item"><span><span class="hm4P7-phrase">クローン性の</span><span class="hm4P7-phrase">形質細胞の病気</span></span></li>
         </ul>
       </div>
       <div class="hm4P7-additional" role="group" aria-labelledby="hm4P7-additional-label">
-        <p class="hm4P7-additional-label" id="hm4P7-additional-label">残りの3項目から1つ以上</p>
+        <p class="hm4P7-additional-label" id="hm4P7-additional-label">残りの3項目から<strong class="hm4P7-condition-emphasis">1つ以上</strong></p>
         <ul class="hm4P7-list hm4P7-major-list" role="list">
           <li class="hm4P7-item">硬化性の骨の病変</li>
           <li class="hm4P7-item">VEGF の上昇</li>

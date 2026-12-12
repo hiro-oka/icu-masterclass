@@ -4528,7 +4528,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">血液腫瘍の教科書 ⑥ 合併症と緊急症</h1>
 <p class="sub">合併症の時間軸、発熱性好中球減少症、感染、腫瘍崩壊症候群、白血球うっ滞、DIC、分化症候群、CRS と ICANS、HLH、SOS、移植後の肺合併症、GVHD、移植関連 TMA、高カルシウム血症、圧迫、過粘稠度</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-10</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-13</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -5332,12 +5332,28 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .hm6P1 .hm6P1-flow {
+  container-type: inline-size;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--hm6P1-flow-gap);
+  gap: var(--hm6P1-detail-gap) var(--hm6P1-flow-gap);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.hm6P1 .hm6P1-start-group {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  grid-template: subgrid / minmax(0, 1fr);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.hm6P1 .hm6P1-step-result {
+  grid-column: 3;
+  grid-row: 1;
 }
 
 .hm6P1 .hm6P1-step {
@@ -5354,6 +5370,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   font-size: 1rem;
   font-weight: 700;
   text-align: center;
+}
+
+.hm6P1 .hm6P1-target {
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--ts-teal);
+  text-underline-offset: 0.2em;
 }
 
 .hm6P1 .hm6P1-step-start {
@@ -5379,9 +5402,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   position: relative;
   display: grid;
   gap: var(--hm6P1-detail-gap);
-  max-inline-size: 31rem;
-  margin-block-start: var(--hm6P1-detail-gap);
-  margin-inline: auto;
+  inline-size: min(31rem, 100cqi);
+  justify-self: center;
 }
 
 .hm6P1 .hm6P1-details::before,
@@ -5476,24 +5498,34 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 @media screen and (max-width:600px) {
   .hm6P1 {
     --hm6P1-flow-gap: 1.55rem;
-    --hm6P1-branch-offset: 0.8rem;
-  }
-
-  .hm6P1 .hm6P1-flow,
-  .hm6P1 .hm6P1-details {
-    margin-inline-end: var(--hm6P1-branch-offset);
+    --hm6P1-route-offset: 0.65rem;
   }
 
   .hm6P1 .hm6P1-flow {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--hm6P1-flow-gap);
+    margin-inline-end: calc(2 * var(--hm6P1-route-offset));
+  }
+
+  .hm6P1 .hm6P1-start-group,
+  .hm6P1 .hm6P1-step-result {
+    grid-area: auto;
+  }
+
+  .hm6P1 .hm6P1-start-group {
+    grid-template-rows: auto auto;
+    row-gap: var(--hm6P1-detail-gap);
+  }
+
+  .hm6P1 .hm6P1-details {
+    inline-size: 100%;
   }
 
   .hm6P1 .hm6P1-step {
     min-block-size: 3.25rem;
   }
 
-  .hm6P1 .hm6P1-step-first::after,
-  .hm6P1 .hm6P1-step-start::after {
+  .hm6P1 .hm6P1-step-first::after {
     inset-block-start: calc(100% + 1px + var(--hm6P1-flow-gap) / 2);
     inset-inline-start: 50%;
     inline-size: calc(var(--hm6P1-flow-gap) - 0.35rem);
@@ -5501,35 +5533,52 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     transform: translate(-50%, -50%) rotate(90deg);
   }
 
-  .hm6P1 .hm6P1-step-start::before,
-  .hm6P1 .hm6P1-step-result::before,
-  .hm6P1 .hm6P1-details::before {
-    position: absolute;
-    inset-inline-start: auto;
-    inset-inline-end: calc(1px - var(--hm6P1-branch-offset));
-    inline-size: var(--hm6P1-branch-offset);
-    border-inline-start: 0;
+  /* The main route runs alongside the treatment notes and rejoins above the result. */
+  .hm6P1 .hm6P1-step-start::after {
+    inset-block-start: 50%;
+    inset-block-end: -1px;
+    inset-inline-start: 100%;
+    inline-size: calc(var(--hm6P1-route-offset) + 1px);
+    block-size: auto;
+    margin-inline-start: 0;
+    transform: none;
+    clip-path: none;
+    background: none;
+    border-block-start: 1px solid var(--ts-teal);
     border-inline-end: 1px solid var(--ts-teal);
-    box-sizing: border-box;
+  }
+
+  .hm6P1 .hm6P1-details::after,
+  .hm6P1 .hm6P1-step-result::before,
+  .hm6P1 .hm6P1-step-result::after {
+    position: absolute;
     content: "";
   }
 
-  .hm6P1 .hm6P1-step-start::before {
-    inset-block-start: 50%;
-    inset-block-end: calc(-2px - var(--hm6P1-flow-gap));
-    border-block-start: 1px solid var(--ts-teal);
+  .hm6P1 .hm6P1-details::after {
+    inset-inline-start: calc(100% + var(--hm6P1-route-offset));
+    inset-block-start: calc(-1 * var(--hm6P1-detail-gap));
+    inset-block-end: calc(-0.5 * var(--hm6P1-flow-gap) - 1px);
+    border-inline-start: 1px solid var(--ts-teal);
   }
 
   .hm6P1 .hm6P1-step-result::before {
-    inset-block-start: -1px;
-    inset-block-end: calc(-1px - var(--hm6P1-detail-gap));
+    inset-block-start: calc(-0.5 * var(--hm6P1-flow-gap) - 1px);
+    inset-block-end: 100%;
+    inset-inline-start: 50%;
+    inset-inline-end: calc(-1px - var(--hm6P1-route-offset));
+    border-block-start: 1px solid var(--ts-teal);
+    border-inline-start: 1px solid var(--ts-teal);
   }
 
-  .hm6P1 .hm6P1-details::before {
-    inset-block: 0 auto;
-    inset-inline-end: calc(2px - var(--hm6P1-branch-offset));
-    block-size: 1.5rem;
-    border-block-end: 1px solid var(--ts-teal);
+  .hm6P1 .hm6P1-step-result::after {
+    inset-block-end: calc(100% + 2px);
+    inset-inline-start: calc(50% + 0.5px);
+    inline-size: 0.64rem;
+    block-size: 0.45rem;
+    transform: translateX(-50%);
+    background: var(--ts-teal);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
   }
 
   .hm6P1 .hm6P1-fungi,
@@ -5551,24 +5600,26 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="hm6P1">
   <ol class="hm6P1-flow" role="list">
-    <li class="hm6P1-step hm6P1-step-first">型から病原体を絞って</li>
-    <li class="hm6P1-step hm6P1-step-start" aria-details="hm6P1-details">経験的に始め</li>
+    <li class="hm6P1-step hm6P1-step-first"><span>型から<strong class="hm6P1-target">病原体を絞って</strong></span></li>
+    <li class="hm6P1-start-group">
+      <div class="hm6P1-step hm6P1-step-start" aria-details="hm6P1-details">経験的に始め</div>
+      <div class="hm6P1-details" id="hm6P1-details">
+        <div class="hm6P1-fungi">
+          <p class="hm6P1-fungi-title">糸状菌</p>
+          <div class="hm6P1-fungi-body">
+            <p>疑ったら<strong class="hm6P1-timing">結果を待たずに</strong>治療を始めます</p>
+            <p>抗糸状菌活性のある抗真菌薬</p>
+          </div>
+        </div>
+        <div class="hm6P1-interaction">
+          <p>アゾールを始めたら</p>
+          <span class="hm6P1-interaction-arrow" aria-hidden="true"></span>
+          <p>カルシニューリン阻害薬の<strong class="hm6P1-effect">濃度が上がる</strong></p>
+        </div>
+      </div>
+    </li>
     <li class="hm6P1-step hm6P1-step-result">検体の結果で狭めます</li>
   </ol>
-  <div class="hm6P1-details" id="hm6P1-details">
-    <div class="hm6P1-fungi">
-      <p class="hm6P1-fungi-title">糸状菌</p>
-      <div class="hm6P1-fungi-body">
-        <p>疑ったら<strong class="hm6P1-timing">結果を待たずに</strong>治療を始めます</p>
-        <p>抗糸状菌活性のある抗真菌薬</p>
-      </div>
-    </div>
-    <div class="hm6P1-interaction">
-      <p>アゾールを始めたら</p>
-      <span class="hm6P1-interaction-arrow" aria-hidden="true"></span>
-      <p>カルシニューリン阻害薬の<strong class="hm6P1-effect">濃度が上がる</strong></p>
-    </div>
-  </div>
 </div>
 <figcaption>図4. 型から病原体を絞って経験的に始め、検体の結果で狭めます。</figcaption>
 </figure>
@@ -12519,6 +12570,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   white-space: nowrap;
 }
 
+.hm6P11 .hm6P11-criteria strong {
+  color: var(--ts-teal);
+  font-weight: inherit;
+}
+
 .hm6P11 .hm6P11-exams {
   position: relative;
   grid-column: 3;
@@ -12658,8 +12714,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 @media screen and (max-width:600px) {
   .hm6P11 {
     --hm6P11-rail: calc(var(--hm6P11-route-inset) / 2 - 1px);
-    --hm6P11-mobile-exam-inset: calc(var(--hm6P11-route-inset) + 0.35rem);
-    --hm6P11-exam-gap: 0.8rem;
+    --hm6P11-mobile-exam-inset: calc(var(--hm6P11-route-inset) + 0.9rem);
+    --hm6P11-exam-gap: 1.05rem;
     --hm6P11-symptom-gap: 0.45rem;
     grid-template-columns: minmax(0, 1fr);
   }
@@ -12688,18 +12744,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     transform: none;
   }
 
-  .hm6P11 .hm6P11-symptom > .hm6P11-symptom-label::before {
-    content: "";
-    position: absolute;
-    top: calc(50% + 1px);
-    left: calc(var(--hm6P11-rail) - var(--hm6P11-route-inset));
-    inline-size: 0.36rem;
-    block-size: 0.36rem;
-    border-bottom: var(--hm6P11-stroke) solid var(--ts-teal);
-    border-left: var(--hm6P11-stroke) solid var(--ts-teal);
-    transform: translateY(-50%) rotate(45deg);
-  }
-
   .hm6P11 .hm6P11-symptom::after {
     top: -1px;
     bottom: calc(-1 * (var(--hm6P11-symptom-gap) + 1px));
@@ -12726,6 +12770,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   .hm6P11 .hm6P11-merge::after {
     top: calc(0.85rem - var(--hm6P11-stroke));
+  }
+
+  .hm6P11 .hm6P11-decision-arrow {
+    position: absolute;
+    inset: auto auto 2px var(--hm6P11-axis);
+    inline-size: 0.45rem;
+    block-size: 0.45rem;
+    border-right: var(--hm6P11-stroke) solid currentColor;
+    border-bottom: var(--hm6P11-stroke) solid currentColor;
+    transform: translateX(-50%) rotate(45deg);
   }
 
   .hm6P11 .hm6P11-decision {
@@ -12758,11 +12812,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   }
 
   .hm6P11 .hm6P11-exam:first-child::before {
-    inset: calc(-1 * (var(--hm6P11-exam-gap) + 1px)) auto 100% calc(50% - var(--hm6P11-mobile-exam-inset) / 2);
+    inset: calc(-1 * (var(--hm6P11-exam-gap) + 1px)) auto 100% 50%;
     inline-size: 0;
     border-top: 0;
     border-left: var(--hm6P11-stroke) dashed var(--ts-sub);
-    transform: none;
+    transform: translateX(-50%);
   }
 
   .hm6P11 .hm6P11-exam + .hm6P11-exam::before {
@@ -12817,9 +12871,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <li class="hm6P11-symptom"><span class="hm6P11-symptom-label">視覚の異常</span></li>
     <li class="hm6P11-symptom"><span class="hm6P11-symptom-label">粘膜の出血</span></li>
   </ul>
-  <div class="hm6P11-merge" aria-hidden="true"></div>
+  <div class="hm6P11-merge" aria-hidden="true"><span class="hm6P11-decision-arrow"></span></div>
 
-  <p class="hm6P11-decision"><span><span class="hm6P11-result">結果を待たず、</span><span class="hm6P11-criteria">症状と M蛋白の量</span>で判断します。</span></p>
+  <p class="hm6P11-decision"><span><span class="hm6P11-result">結果を待たず、</span><span class="hm6P11-criteria"><strong>症状</strong>と <strong>M蛋白の量</strong></span>で判断します。</span></p>
   <div class="hm6P11-exams">
     <p class="hm6P11-exam">血清の粘稠度を測ります。</p>
     <p class="hm6P11-exam">眼底の検査を待って治療を遅らせません</p>

@@ -4693,7 +4693,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">血液腫瘍の教科書 ③ リンパ腫</h1>
 <p class="sub">型の地図、診断、病期と IPI、PET の判定、ホジキン、DLBCL、濾胞性、マントル細胞、バーキット、中枢神経原発、血管内、T細胞と NK 細胞、EBV 関連、ATL</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-10</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-13</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -6550,16 +6550,18 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .hm3L5 .hm3L5-chart {
-  --hm3L5-axis-width: 2.25rem;
+  --hm3L5-axis-width: 2rem;
   position: relative;
   min-width: 0;
+  padding: 0.45rem;
+  border: 1px solid var(--ts-line);
+  border-radius: 0.4rem;
 }
 
 .hm3L5 .hm3L5-group-title {
   display: grid;
   align-content: center;
-  min-height: 2.95rem;
-  margin-left: var(--hm3L5-axis-width);
+  min-height: 3.2rem;
   padding: 0.22rem 0.15rem;
   border-bottom: 2px solid var(--ts-teal);
   background: var(--ts-teal-s);
@@ -6666,7 +6668,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 .hm3L5 .hm3L5-bar-labels span {
   display: inline-block;
-  white-space: nowrap;
+  max-width: 100%;
 }
 
 .hm3L5 .hm3L5-chart-description {
@@ -6680,10 +6682,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   white-space: nowrap;
 }
 
-.hm3L5 .hm3L5-chart .hm3L5-takeaway {
-  margin-top: 0.65rem;
-}
-
 .hm3L5 .hm3L5-takeaway {
   margin-top: auto;
   text-align: center;
@@ -6691,32 +6689,19 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .hm3L5 .hm3L5-study-label {
-  margin-bottom: -0.45rem;
   color: var(--ts-sub);
   font-size: 0.82rem;
   font-weight: 600;
 }
 
 .hm3L5 .hm3L5-stages {
-  position: relative;
   display: grid;
   flex: 1;
   grid-template-rows: repeat(2, 1fr);
   gap: 0.65rem;
-  padding-left: 0.75rem;
-}
-
-.hm3L5 .hm3L5-stages::before {
-  position: absolute;
-  top: calc(25% - 0.1625rem);
-  bottom: calc(25% - 0.1625rem);
-  left: 0;
-  border-left: 1px solid var(--ts-line);
-  content: "";
 }
 
 .hm3L5 .hm3L5-stage {
-  position: relative;
   display: grid;
   align-content: center;
   gap: 0.3rem;
@@ -6725,15 +6710,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   border: 1px solid;
   border-left-width: 3px;
   border-radius: 0.5rem;
-}
-
-.hm3L5 .hm3L5-stage::before {
-  position: absolute;
-  top: 50%;
-  right: calc(100% + 3px);
-  width: 0.75rem;
-  border-top: 1px solid var(--ts-line);
-  content: "";
 }
 
 .hm3L5 .hm3L5-stage-first {
@@ -6788,6 +6764,21 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   .hm3L5 .hm3L5-panel {
     padding: 0.7rem;
   }
+
+  .hm3L5 .hm3L5-charts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .hm3L5 .hm3L5-group-title {
+    min-height: 0;
+    padding-block: 0.32rem;
+  }
+
+  .hm3L5 .hm3L5-chart-plot {
+    height: 7.75rem;
+    margin-top: 0.7rem;
+  }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="hm3L5">
@@ -6803,9 +6794,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
         <p class="hm3L5-axis-title" id="hm3L5-axis-title">生存（%）</p>
         <div class="hm3L5-charts">
           <div class="hm3L5-chart" role="group" aria-labelledby="hm3L5-icu-title">
-            <p class="hm3L5-group-title hm3L5-group-icu" id="hm3L5-icu-title">
+            <p class="hm3L5-group-title" id="hm3L5-icu-title">
               ICU に入った患者
-              <span class="hm3L5-group-measures">ICU の生存　病院の生存</span>
             </p>
             <div class="hm3L5-chart-plot" aria-hidden="true">
               <div class="hm3L5-ticks">
@@ -6831,16 +6821,17 @@ figure.fig.cx-fig svg{filter:none !important}</style>
             </div>
             <div class="hm3L5-bar-labels" aria-hidden="true">
               <p><span>ICU</span> <span>の生存</span></p>
-              <p><span>病院の生存</span></p>
+              <p><span>病院の生存</span> <span>（退院）</span></p>
             </div>
             <ul class="hm3L5-chart-description">
               <li>ICU の生存 75.7%</li>
-              <li>病院の生存 70.3%</li>
+              <li>病院の生存（退院）70.3%</li>
             </ul>
           </div>
           <div class="hm3L5-chart" role="group" aria-labelledby="hm3L5-two-year-title">
             <p class="hm3L5-group-title hm3L5-group-two-year" id="hm3L5-two-year-title">
               2年の全生存
+              <span class="hm3L5-group-measures">ICU に入った／入らなかった</span>
             </p>
             <div class="hm3L5-chart-plot" aria-hidden="true">
               <div class="hm3L5-ticks">
@@ -6872,17 +6863,17 @@ figure.fig.cx-fig svg{filter:none !important}</style>
               <li>ICU に入った 40.7%</li>
               <li>入らなかった 72.7%</li>
             </ul>
-            <p class="hm3L5-tag hm3L5-takeaway hm3L5-tag-outline">寛解が続く割合には差が無かった</p>
           </div>
         </div>
       </div>
+      <p class="hm3L5-tag hm3L5-takeaway hm3L5-tag-outline">ICU に入った患者と入らなかった患者で、寛解が続く割合には差が無かった</p>
     </section>
 
     <section class="hm3L5-panel" aria-labelledby="hm3L5-stage-title">
       <p class="hm3L5-heading" id="hm3L5-stage-title">段階で見通しが違う</p>
-      <p class="hm3L5-study-label">別の研究</p>
       <div class="hm3L5-stages">
         <div class="hm3L5-stage hm3L5-stage-first">
+          <p class="hm3L5-study-label">別の研究</p>
           <p class="hm3L5-stage-heading">
             初回の治療中
             <span class="hm3L5-stage-result"><span class="hm3L5-stage-context">45人の研究で</span> ICU の死亡 <strong>33.3%</strong></span>
@@ -6891,7 +6882,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
         </div>
         <div class="hm3L5-stage hm3L5-stage-relapsed">
           <p class="hm3L5-stage-heading">再発と難治</p>
-          <p class="hm3L5-stage-result">ICU を出た後の生存は<strong>0.1〜10か月</strong></p>
+          <p class="hm3L5-stage-result">ICU を出た後の生存は <strong>0.1〜10か月</strong>と短い</p>
         </div>
       </div>
       <p class="hm3L5-tag hm3L5-takeaway hm3L5-tag-accent">今がどの段階かを最初に確かめる</p>
@@ -7823,6 +7814,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   font-weight: 600;
 }
 
+.hm3P4 .hm3P4-term {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
 .hm3P4 .hm3P4-outcome {
   margin: 0 .65rem .65rem;
   padding: .45rem .65rem;
@@ -7837,14 +7833,20 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   --hm3P4-tint: var(--ts-orange-s);
 }
 
+.hm3P4 .hm3P4-outcome-treatment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .65rem;
+}
+
 .hm3P4 .hm3P4-outcome-treatment strong {
   font-weight: 700;
 }
 
 .hm3P4 .hm3P4-surgery {
   display: grid;
-  grid-template-columns: minmax(0, auto) 1.65rem minmax(0, auto) auto;
-  grid-template-areas: "action arrow effect avoid";
+  grid-template-columns: minmax(0, auto) 1.65rem minmax(0, auto);
+  grid-template-areas: "action arrow consequence";
   align-items: center;
   justify-content: center;
   gap: .65rem;
@@ -7881,13 +7883,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   transform: translateY(-50%) rotate(45deg);
 }
 
-.hm3P4 .hm3P4-surgery-effect {
-  grid-area: effect;
+.hm3P4 .hm3P4-surgery-consequence {
+  grid-area: consequence;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .35rem .65rem;
 }
 
 .hm3P4 .hm3P4-surgery-avoid {
-  grid-area: avoid;
-  justify-self: center;
   padding: .16rem .6rem;
   border: 1px solid var(--ts-red);
   border-radius: .3rem;
@@ -7906,11 +7911,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     grid-template-areas:
       "action"
       "arrow"
-      "effect"
-      "avoid";
+      "consequence";
     justify-items: center;
     row-gap: .35rem;
     text-align: center;
+  }
+
+  .hm3P4 .hm3P4-surgery-consequence {
+    flex-direction: column;
   }
 
   .hm3P4 .hm3P4-arrow {
@@ -7939,17 +7947,21 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <div class="hm3P4-test hm3P4-test-marrow">
       <p class="hm3P4-heading">骨髄の検査と髄液の検査</p>
       <div class="hm3P4-details">
-        <p class="hm3P4-method">採ったばかりの髄液の<wbr>フローサイトメトリー</p>
-        <p>少ない浸潤も探す</p>
+        <p class="hm3P4-method">採ったばかりの髄液の<wbr><span class="hm3P4-term">フローサイトメトリー</span></p>
       </div>
-      <p class="hm3P4-outcome hm3P4-outcome-treatment"><strong>治療を変えます</strong></p>
+      <p class="hm3P4-outcome hm3P4-outcome-treatment">
+        <span>少ない浸潤も探す</span>
+        <strong>治療を変えます</strong>
+      </p>
     </div>
   </div>
   <div class="hm3P4-surgery">
     <p class="hm3P4-surgery-action">腫瘍を切り取る手術</p>
     <span class="hm3P4-arrow" aria-hidden="true"></span>
-    <p class="hm3P4-surgery-effect">全身の治療を遅らせる</p>
-    <p class="hm3P4-surgery-avoid">避けます</p>
+    <div class="hm3P4-surgery-consequence">
+      <p>全身の治療を遅らせる</p>
+      <p class="hm3P4-surgery-avoid">避けます</p>
+    </div>
   </div>
 </div>
 <figcaption>図17. 骨髄の検査と髄液の検査が治療を変えます。</figcaption>
@@ -9323,20 +9335,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .hm3P7 .hm3P7-vessel-label,
-.hm3P7 .hm3P7-cell-label,
-.hm3P7 .hm3P7-flow-label {
-  padding-inline: 0.25rem;
-}
-
-.hm3P7 .hm3P7-vessel-label,
 .hm3P7 .hm3P7-cell-label {
+  padding-inline: 0.25rem;
   padding-block-end: 0.18rem;
   align-self: end;
-}
-
-.hm3P7 .hm3P7-flow-label {
-  grid-column: 2;
-  padding-block-start: 0.18rem;
 }
 
 .hm3P7 .hm3P7-diagram {
@@ -9374,30 +9376,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   fill: var(--ts-rose);
 }
 
-.hm3P7 .hm3P7-tissue {
-  position: relative;
-  margin-block-start: 0.75rem;
-  padding: 0.45rem 0.6rem;
-  border-block-start: 1px solid var(--ts-line);
-  color: var(--ts-sub);
-  font-size: 0.92rem;
-  text-wrap: balance;
-}
-
-.hm3P7 .hm3P7-tissue p {
-  width: 70%;
-}
-
-.hm3P7 .hm3P7-tissue::after {
-  content: "";
-  position: absolute;
-  inset-block: -0.65rem -1px;
-  inset-inline-start: 75%;
-  border-inline-start: 2px solid var(--ts-teal);
-}
-
 .hm3P7 .hm3P7-outcomes {
-  position: relative;
   box-sizing: border-box;
   max-width: 44rem;
   margin: 0 auto;
@@ -9406,23 +9385,49 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   border-radius: 0.8rem;
 }
 
-.hm3P7 .hm3P7-outcomes::before {
-  content: "";
-  position: absolute;
-  inset-block-start: -1px;
-  inset-inline-start: 75%;
-  height: calc(0.65rem + 1px);
-  border-inline-start: 2px solid var(--ts-teal);
-}
-
 .hm3P7 .hm3P7-pair {
   display: grid;
+  grid-template-areas: "imaging oxygen";
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
   gap: 0.55rem;
+}
+
+.hm3P7 .hm3P7-imaging-path,
+.hm3P7 .hm3P7-oxygen-path {
+  --hm3P7-arrow-position: 50%;
+  display: grid;
+  grid-row: 1 / span 2;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+
+.hm3P7 .hm3P7-imaging-path {
+  --hm3P7-arrow-color: var(--ts-violet);
+  grid-column: imaging;
+}
+
+.hm3P7 .hm3P7-oxygen-path {
+  --hm3P7-arrow-color: var(--ts-teal);
+  grid-column: oxygen;
+}
+
+.hm3P7 .hm3P7-tissue,
+.hm3P7 .hm3P7-flow-label {
+  align-self: end;
+  padding-inline: 0.15rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.hm3P7 .hm3P7-tissue {
+  color: var(--ts-sub);
 }
 
 .hm3P7 .hm3P7-imaging,
 .hm3P7 .hm3P7-oxygen {
+  position: relative;
   display: grid;
   place-items: center;
   padding: 0.65rem 0.45rem;
@@ -9444,21 +9449,33 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .hm3P7 .hm3P7-oxygen {
-  position: relative;
   background: var(--ts-red-s);
   border-color: var(--ts-red);
 }
 
+.hm3P7 .hm3P7-imaging::before,
 .hm3P7 .hm3P7-oxygen::before {
   content: "";
   position: absolute;
-  inset-block-start: -0.45rem;
-  inset-inline-start: calc(50% + 0.04rem);
-  width: 0.32rem;
-  height: 0.32rem;
-  border-inline-end: 2px solid var(--ts-teal);
-  border-block-end: 2px solid var(--ts-teal);
-  transform: rotate(45deg);
+  inset-block-start: -0.65rem;
+  inset-inline-start: var(--hm3P7-arrow-position);
+  width: 2px;
+  height: 0.35rem;
+  background: var(--hm3P7-arrow-color);
+  transform: translateX(-50%);
+}
+
+.hm3P7 .hm3P7-imaging::after,
+.hm3P7 .hm3P7-oxygen::after {
+  content: "";
+  position: absolute;
+  inset-block-start: -0.55rem;
+  inset-inline-start: var(--hm3P7-arrow-position);
+  width: 0.3rem;
+  height: 0.3rem;
+  border-inline-end: 2px solid var(--hm3P7-arrow-color);
+  border-block-end: 2px solid var(--hm3P7-arrow-color);
+  transform: translateX(-50%) rotate(45deg);
 }
 
 .hm3P7 .hm3P7-ending {
@@ -9473,42 +9490,23 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   }
 
   .hm3P7 .hm3P7-pair {
+    grid-template-areas: "oxygen" "oxygen" "imaging" "imaging";
     grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: 1fr;
+    grid-template-rows: auto 1fr auto 1fr;
   }
 
-  .hm3P7 .hm3P7-outcomes::before {
-    inset-inline-end: 0.325rem;
-    height: 0.325rem;
-    border-block-end: 2px solid var(--ts-teal);
+  .hm3P7 .hm3P7-imaging-path {
+    grid-area: imaging;
+    margin-block-start: 0.2rem;
   }
 
-  .hm3P7 .hm3P7-imaging {
-    position: relative;
+  .hm3P7 .hm3P7-oxygen-path {
+    --hm3P7-arrow-position: calc(75% + 0.325rem + 0.5px);
+    grid-area: oxygen;
   }
 
-  .hm3P7 .hm3P7-imaging::after,
-  .hm3P7 .hm3P7-oxygen::after {
-    content: "";
-    position: absolute;
-    inset-inline-end: -0.325rem;
-    border-inline-end: 2px solid var(--ts-teal);
-  }
-
-  .hm3P7 .hm3P7-imaging::after {
-    inset-block: -0.55rem -0.8rem;
-  }
-
-  .hm3P7 .hm3P7-oxygen::after {
-    inset-block: -0.2rem 50%;
-    width: 0.325rem;
-    border-block-end: 2px solid var(--ts-teal);
-  }
-
-  .hm3P7 .hm3P7-oxygen::before {
-    inset-block-start: calc(50% - 0.32rem);
-    inset-inline: auto -0.24rem;
-    transform: rotate(135deg);
+  .hm3P7 .hm3P7-flow-label {
+    margin-inline-start: calc(50% + 0.65rem + 1px);
   }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
@@ -9544,20 +9542,18 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       </g>
       <path class="hm3P7-cell-leader" d="M450 122V142"/>
     </svg>
-
-    <div class="hm3P7-labels">
-      <p class="hm3P7-flow-label">血流を妨げます</p>
-    </div>
-
-    <div class="hm3P7-tissue">
-      <p>「肺の組織そのものは壊れない」？</p>
-    </div>
   </div>
 
   <div class="hm3P7-outcomes">
     <div class="hm3P7-pair">
-      <p class="hm3P7-imaging">胸部の画像が軽い<span class="hm3P7-imaging-detail">（画像上の異常が軽い）</span></p>
-      <p class="hm3P7-oxygen">酸素が足りない</p>
+      <div class="hm3P7-oxygen-path">
+        <p class="hm3P7-flow-label">血流を妨げます</p>
+        <p class="hm3P7-oxygen">酸素が足りない</p>
+      </div>
+      <div class="hm3P7-imaging-path">
+        <p class="hm3P7-tissue">肺の組織そのものは壊れない</p>
+        <p class="hm3P7-imaging">画像上の異常が軽い<span class="hm3P7-imaging-detail">胸部の画像が軽い</span></p>
+      </div>
     </div>
     <p class="hm3P7-ending">という形をとりえます</p>
   </div>
@@ -9920,8 +9916,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .hm3L11 .hm3L11-outcome strong {
+  color: var(--ts-teal);
   font-size: 1.4rem;
   white-space: nowrap;
+}
+
+.hm3L11 .hm3L11-survival {
+  display: inline-block;
 }
 
 .hm3L11 .hm3L11-band-arrow,
@@ -9935,51 +9936,71 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   line-height: 1;
 }
 
+.hm3L11 .hm3L11-studies {
+  display: grid;
+  gap: .45rem;
+}
+
+.hm3L11 .hm3L11-caution {
+  color: var(--ts-sub);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
 .hm3L11 .hm3L11-results {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: .6rem;
+}
+
+.hm3L11 .hm3L11-card {
+  display: flex;
+  flex-direction: column;
+  gap: .42rem;
   min-inline-size: 0;
+  padding: .65rem .75rem;
   border: 1px solid var(--ts-line);
   border-radius: .65rem;
   background: var(--ts-paper);
   font-size: .88rem;
 }
 
-.hm3L11 .hm3L11-result-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, .9fr) minmax(0, 1.4fr) minmax(3.5rem, .65fr);
-  gap: .6rem;
-  padding: .55rem .75rem;
-  align-items: start;
+.hm3L11 .hm3L11-card-primeur {
+  border-color: var(--ts-teal);
 }
 
-.hm3L11 .hm3L11-result-header {
-  border-radius: .6rem .6rem 0 0;
-  background: var(--ts-teal-s);
+.hm3L11 .hm3L11-study {
   font-weight: 700;
 }
 
-.hm3L11 .hm3L11-result-group {
-  border-block-start: 1px solid var(--ts-line);
+.hm3L11 .hm3L11-study-name,
+.hm3L11 .hm3L11-number {
+  display: inline-block;
 }
 
-.hm3L11 .hm3L11-result-row [role="rowheader"] {
+.hm3L11 .hm3L11-metric {
   font-weight: 700;
 }
 
-.hm3L11 .hm3L11-value {
+.hm3L11 .hm3L11-metric strong {
+  display: block;
+  font-size: 1.55rem;
   font-variant-numeric: lining-nums tabular-nums;
-  white-space: nowrap;
+  line-height: 1.2;
 }
 
-.hm3L11 .hm3L11-result-detail {
-  padding: 0 .75rem .55rem;
+.hm3L11 .hm3L11-detail {
   font-size: .82rem;
 }
 
-.hm3L11 .hm3L11-comparison {
-  display: inline-block;
-  padding: .15rem .45rem;
-  border-radius: .3rem;
-  background: var(--ts-teal-s);
+.hm3L11 .hm3L11-west,
+.hm3L11 .hm3L11-drug {
+  color: var(--ts-teal);
+}
+
+.hm3L11 .hm3L11-drug {
+  font-weight: 700;
 }
 
 .hm3L11 .hm3L11-note {
@@ -10014,76 +10035,54 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     transform: rotate(90deg);
   }
 
+  .hm3L11 .hm3L11-population {
+    display: block;
+  }
+
   .hm3L11 .hm3L11-results {
-    font-size: .82rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem;
   }
 
-  .hm3L11 .hm3L11-result-row {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, .6fr) minmax(5.5rem, 1fr) minmax(2.75rem, .45fr);
-    gap: .35rem;
-    padding-inline: .45rem;
-  }
-
-  .hm3L11 .hm3L11-result-detail {
-    padding-inline: .45rem;
+  .hm3L11 .hm3L11-card {
+    padding-inline: .55rem;
   }
 }
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="hm3L11">
   <div class="hm3L11-band">
     <p class="hm3L11-treatment">治療は DLBCL に準じる</p>
-    <span class="hm3L11-band-arrow">→</span>
-    <p class="hm3L11-outcome">生きているうちに診断できた患者の<strong>約60%</strong>が5年を超えて生存</p>
+    <span class="hm3L11-band-arrow" aria-hidden="true">→</span>
+    <p class="hm3L11-outcome"><span class="hm3L11-population">生きているうちに診断できた患者の</span><span class="hm3L11-survival"><strong>約60%</strong>が5年を超えて生存</span></p>
   </div>
 
-  <div class="hm3L11-results" role="table">
-    <div class="hm3L11-result-row hm3L11-result-header" role="row">
-      <div role="columnheader">研究名</div>
-      <div role="columnheader">対象</div>
-      <div role="columnheader">指標</div>
-      <div role="columnheader">値</div>
-    </div>
-    <div class="hm3L11-result-group" role="rowgroup">
-      <div class="hm3L11-result-row" role="row">
-        <div role="rowheader">PRIMEUR-IVL</div>
-        <div role="cell">日本、37人</div>
-        <div role="cell">2年無増悪生存</div>
-        <div class="hm3L11-value" role="cell">76%</div>
+  <div class="hm3L11-studies">
+    <p class="hm3L11-caution" id="hm3L11-caution">試験の対象が違う</p>
+    <div class="hm3L11-results" role="list" aria-describedby="hm3L11-caution">
+      <div class="hm3L11-card hm3L11-card-primeur" role="listitem" aria-describedby="hm3L11-methotrexate">
+        <p class="hm3L11-study"><span class="hm3L11-study-name">PRIMEUR-IVL</span><span class="hm3L11-study-name">（日本、37人）</span></p>
+        <p class="hm3L11-metric">2年無増悪生存 <strong>76%</strong></p>
+        <p class="hm3L11-detail">R-CHOP＋<wbr><span class="hm3L11-drug">大量メトトレキサート</span>＋<wbr>髄注。治療関連の死亡なし</p>
       </div>
-      <div class="hm3L11-result-detail" role="row">
-        <p role="cell" aria-colspan="4">R-CHOP＋<wbr>大量メトトレキサート＋<wbr>髄注。治療関連の死亡なし</p>
+      <div class="hm3L11-card" role="listitem" aria-describedby="hm3L11-recurrence">
+        <p class="hm3L11-study"><span class="hm3L11-west">西洋の</span> <span class="hm3L11-study-name">R-CHOP</span></p>
+        <p class="hm3L11-metric">完全奏効 <strong>88%</strong></p>
+        <p class="hm3L11-detail">3年全生存 <span class="hm3L11-number">81%</span></p>
       </div>
-    </div>
-    <div class="hm3L11-result-group" role="rowgroup">
-      <div class="hm3L11-result-row" role="row">
-        <div role="rowheader">西洋の R-CHOP</div>
-        <div role="cell">西洋</div>
-        <div role="cell"><p>完全奏効</p><p>3年全生存</p></div>
-        <div class="hm3L11-value" role="cell"><p>88%</p><p>81%</p></div>
+      <div class="hm3L11-card" role="listitem">
+        <p class="hm3L11-study">日本の <span class="hm3L11-study-name">R-CHOP</span> の報告</p>
+        <p class="hm3L11-metric">2年無増悪生存 <strong>56%</strong></p>
+        <p class="hm3L11-detail">全生存 <span class="hm3L11-number">66%</span></p>
       </div>
-    </div>
-    <div class="hm3L11-result-group" role="rowgroup">
-      <div class="hm3L11-result-row" role="row">
-        <div role="rowheader">日本の R-CHOP の報告</div>
-        <div role="cell">日本</div>
-        <div role="cell"><p>2年無増悪生存</p><p>全生存</p></div>
-        <div class="hm3L11-value" role="cell"><p>56%</p><p>66%</p></div>
-      </div>
-    </div>
-    <div class="hm3L11-result-group" role="rowgroup">
-      <div class="hm3L11-result-row" role="row">
-        <div role="rowheader">住民の研究</div>
-        <div role="cell">住民</div>
-        <div role="cell">5年全生存</div>
-        <div class="hm3L11-value" role="cell">46.4%</div>
-      </div>
-      <div class="hm3L11-result-detail" role="row">
-        <p role="cell" aria-colspan="4"><strong class="hm3L11-comparison">DLBCL 46.5% とほぼ同じ</strong></p>
+      <div class="hm3L11-card" role="listitem">
+        <p class="hm3L11-study">住民の研究</p>
+        <p class="hm3L11-metric">5年全生存 <strong>46.4%</strong></p>
+        <p class="hm3L11-detail"><span class="hm3L11-number">DLBCL 46.5%</span> とほぼ同じ</p>
       </div>
     </div>
   </div>
 
-  <p class="hm3L11-note"><strong>西洋の再発は中枢神経が主</strong> <span class="hm3L11-note-arrow">→</span> 中枢神経に届く大量メトトレキサートを足す考え方</p>
+  <p class="hm3L11-note"><strong class="hm3L11-west" id="hm3L11-recurrence">西洋の再発は中枢神経が主</strong> <span class="hm3L11-note-arrow">→</span> <span id="hm3L11-methotrexate">中枢神経に届く<span class="hm3L11-drug">大量メトトレキサート</span>を足す考え方</span></p>
   <p class="hm3L11-source">出典：Shimada LancetOncol2020、JSH GL2024、Matsue BJH2019、Ponzoni Blood2018。<wbr>略語：DLBCL＝びまん性大細胞型B細胞リンパ腫、R-CHOP＝リツキシマブ、シクロホスファミド、ドキソルビシン、ビンクリスチン、プレドニゾロン</p>
 </div>
 <figcaption>図25. <b>血管内リンパ腫は、生きているうちに診断できれば DLBCL とほぼ同じ成績まで治せる</b></figcaption>

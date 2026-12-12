@@ -2728,6 +2728,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   color: var(--ts-sub);
 }
 
+.wnb2 .wnb2-prediction {
+  display: grid;
+  gap: .1rem .35rem;
+}
+
 .wnb2 .wnb2-metric {
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -2749,6 +2754,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   background: var(--ts-red-s);
 }
 
+.wnb2 .wnb2-reading-arrow {
+  color: var(--ts-sub);
+}
+
 .wnb2 .wnb2-mobile-label {
   display: none;
 }
@@ -2768,8 +2777,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 .wnb2 .wnb2-band {
   display: grid;
-  grid-template-columns: minmax(13.3rem, 28%) minmax(0, 1fr);
-  align-items: baseline;
+  grid-template-columns: minmax(13.3rem, 28%) auto minmax(0, 1fr);
+  align-items: center;
   gap: .35rem .85rem;
   padding: .65rem .8rem;
   border: 1px solid var(--ts-line);
@@ -2784,12 +2793,53 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   font-weight: 700;
 }
 
-.wnb2 .wnb2-sbt {
-  border-color: var(--ts-teal);
-  background: var(--ts-teal);
-  color: var(--ts-paper);
+.wnb2 .wnb2-screening {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .5rem;
 }
-.wnb2 .wnb2-sbt strong { color: #fff; }
+
+.wnb2 .wnb2-screening > strong {
+  flex-basis: 100%;
+}
+
+.wnb2 .wnb2-caution {
+  padding: .12rem .35rem;
+  border-radius: .25rem;
+  background: var(--ts-red-s);
+  font-size: .82rem;
+}
+
+.wnb2 .wnb2-flow-arrow {
+  color: var(--ts-sub);
+}
+
+.wnb2 .wnb2-sbt {
+  position: relative;
+  display: grid;
+  align-self: stretch;
+  align-content: center;
+  padding: .65rem .8rem;
+  border-inline-start: .25rem solid var(--ts-teal);
+  border-radius: .35rem;
+  background: var(--ts-teal-s);
+  color: var(--ts-ink);
+}
+
+.wnb2 .wnb2-adjunct {
+  grid-template-columns: minmax(13.3rem, 28%) minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.wnb2 .wnb2-sbt::after {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: .8rem;
+  block-size: calc(.65rem + .55rem + 2px);
+  border-inline-start: 1px solid var(--ts-sub);
+  content: "";
+}
 
 @media screen and (max-width:600px) {
   .wnb2 .wnb2-comparison {
@@ -2823,6 +2873,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     gap: .15rem .75rem;
   }
 
+  .wnb2 .wnb2-outcome .wnb2-mobile-label {
+    flex-basis: 100%;
+  }
+
+  .wnb2 .wnb2-prediction {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
   .wnb2 .wnb2-reading {
     grid-row: 7;
   }
@@ -2838,6 +2897,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .wnb2 .wnb2-flow-arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+
   .wnb2 .wnb2-band-label {
     display: flex;
     align-items: baseline;
@@ -2847,7 +2911,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="wnb2">
   <div class="wnb2-panel" role="group" aria-labelledby="wnb2-accuracy">
     <p class="wnb2-heading wnb2-heading-with-subtitle" id="wnb2-accuracy">RSBIの精度</p>
-    <p class="wnb2-subtitle">抜管の成否を予測する精度</p>
+    <p class="wnb2-subtitle">抜管の成否・抜管成功を予測する精度</p>
 
     <div class="wnb2-comparison" role="table" aria-labelledby="wnb2-accuracy">
       <div class="wnb2-comparison-row wnb2-column-headings" role="row">
@@ -2858,10 +2922,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
         <div class="wnb2-cell" role="columnheader">読み方</div>
       </div>
       <div class="wnb2-comparison-row" role="row">
-        <div class="wnb2-cell wnb2-study" role="rowheader">アンブレラレビュー <span class="wnb2-count">79研究13,170例</span><br><strong>RSBI</strong></div>
+        <div class="wnb2-cell wnb2-study" role="rowheader">アンブレラレビュー <span class="wnb2-count">79研究13,170例</span></div>
         <div class="wnb2-cell wnb2-outcome" role="cell">
           <span class="wnb2-mobile-label" aria-hidden="true">何を予測したか</span>
-          <span>抜管の成否</span>
+          <span class="wnb2-prediction"><span>RSBI</span><strong><span aria-hidden="true">→ </span>抜管の成否</strong></span>
         </div>
         <div class="wnb2-cell wnb2-metric wnb2-sensitivity" role="cell">
           <span class="wnb2-mobile-label" aria-hidden="true">感度</span>
@@ -2873,15 +2937,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
         </div>
         <div class="wnb2-cell wnb2-reading" role="cell" aria-rowspan="2">
           <span class="wnb2-mobile-label" aria-hidden="true">読み方</span>
-          <strong>どちらも高くない</strong>
-          <span>関門にすると離脱できる患者を足止めしうる</span>
+          <strong>感度・特異度は<br>どちらも高くない</strong>
+          <span class="wnb2-reading-arrow" aria-hidden="true">↓</span>
+          <span><strong>RSBIを関門にすると</strong><br>離脱できる患者を足止めしうる</span>
         </div>
       </div>
       <div class="wnb2-comparison-row" role="row">
-        <div class="wnb2-cell wnb2-study" role="rowheader">メタ解析 <span class="wnb2-count">48研究10,946例</span><br><strong>RSBI 105未満</strong></div>
+        <div class="wnb2-cell wnb2-study" role="rowheader">メタ解析 <span class="wnb2-count">48研究10,946例</span></div>
         <div class="wnb2-cell wnb2-outcome" role="cell">
           <span class="wnb2-mobile-label" aria-hidden="true">何を予測したか</span>
-          <span>抜管成功</span>
+          <span class="wnb2-prediction"><span>RSBI 105未満</span><strong><span aria-hidden="true">→ </span>抜管成功</strong></span>
         </div>
         <div class="wnb2-cell wnb2-metric wnb2-sensitivity" role="cell">
           <span class="wnb2-mobile-label" aria-hidden="true">感度</span>
@@ -2900,13 +2965,18 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   <div class="wnb2-panel" role="group" aria-labelledby="wnb2-usage">
     <p class="wnb2-heading" id="wnb2-usage">使い方</p>
     <div class="wnb2-bands">
-      <p class="wnb2-band wnb2-sbt">
-        <span class="wnb2-band-label">スクリーニングを満たしたら <span aria-hidden="true">→</span></span>
-        <strong>SBTそのもので確かめる</strong>
-      </p>
+      <div class="wnb2-band">
+        <div class="wnb2-screening">
+          <strong>スクリーニングを満たしたら</strong>
+          <span>RSBI 105未満</span>
+          <span class="wnb2-caution">RSBIを関門にしない</span>
+        </div>
+        <span class="wnb2-flow-arrow" aria-hidden="true">→</span>
+        <strong class="wnb2-sbt">SBTそのもので確かめる</strong>
+      </div>
       <p class="wnb2-band wnb2-adjunct">
         <strong class="wnb2-band-label">SBTで迷う例だけ <span aria-hidden="true">→</span></strong>
-        <span>肺エコー（スコア17以上）・<wbr>横隔膜版RSBI・<wbr>SBT中のScvO₂低下・<wbr>BNP上昇を並べて見る<wbr>（5〜9研究の小規模データ）</span>
+        <span><strong>離脱準備を評価する材料に</strong><br>肺エコー（スコア17以上）・<wbr>横隔膜版RSBI・<wbr>SBT中のScvO₂低下・<wbr>BNP上昇を並べて見る<wbr>（5〜9研究の小規模データ）</span>
       </p>
     </div>
   </div>

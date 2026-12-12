@@ -2522,16 +2522,20 @@ details.rs-q-a{margin:.4rem 0 0}details.rs-q-a .vf-acc-b p{margin:.55rem 0;line-
 .drvf10 {
   box-sizing: border-box;
   min-width: 0;
-  padding: clamp(.75rem, 2%, 1.15rem);
-  border: 1px solid var(--ts-line);
-  border-radius: .65rem;
-  background: var(--ts-paper);
   color: var(--ts-ink);
   font-size: .88rem;
   line-height: 1.6;
   text-align: start;
   line-break: strict;
   overflow-wrap: anywhere;
+}
+
+.drvf10 .drvf10-panel {
+  padding: clamp(.75rem, 2%, 1.15rem);
+  border: 1px solid var(--ts-line);
+  border-radius: .65rem;
+  background: var(--ts-paper);
+  container-type: inline-size;
 }
 
 .drvf10 *,
@@ -2619,6 +2623,10 @@ details.rs-q-a{margin:.4rem 0 0}details.rs-q-a .vf-acc-b p{margin:.55rem 0;line-
   color: var(--ts-teal);
 }
 
+.drvf10 .drvf10-criterion-title {
+  display: block;
+}
+
 .drvf10 .drvf10-term {
   white-space: nowrap;
 }
@@ -2656,6 +2664,16 @@ details.rs-q-a{margin:.4rem 0 0}details.rs-q-a .vf-acc-b p{margin:.55rem 0;line-
   border: 1px solid var(--ts-line);
   border-radius: .3rem;
   background: color-mix(in srgb, var(--ts-teal-s) 28%, var(--ts-paper));
+}
+
+.drvf10 .drvf10-stage {
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.drvf10 .drvf10-step .drvf10-detail {
+  padding-block-start: .3rem;
+  border-block-start: 1px solid var(--ts-line);
 }
 
 .drvf10 .drvf10-transition {
@@ -2761,7 +2779,24 @@ details.rs-q-a{margin:.4rem 0 0}details.rs-q-a .vf-acc-b p{margin:.55rem 0;line-
   font-size: .82rem;
 }
 
+.drvf10 .drvf10-note strong {
+  display: block;
+  color: var(--ts-ink);
+}
+
+.drvf10 .drvf10-foot {
+  margin-block-start: .5rem;
+  color: var(--ts-sub);
+  font-size: .88rem;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
 @media screen and (max-width: 600px) {
+  .drvf10 .drvf10-foot {
+    text-align: start;
+  }
+
   .drvf10 .drvf10-title {
     font-size: 1.22rem;
     text-wrap: wrap;
@@ -2789,10 +2824,6 @@ details.rs-q-a{margin:.4rem 0 0}details.rs-q-a .vf-acc-b p{margin:.55rem 0;line-
 }
 
 /* */
-.drvf10 {
-  container-type: inline-size;
-}
-
 .drvf10 .drvf10-value {
   white-space: nowrap;
 }
@@ -5404,7 +5435,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">呼吸ドライブと吸気努力の測り方</h1>
 <p class="sub">P0.1・ΔPocc・PMI・食道内圧・横隔膜エコー — 指令から圧までの生理と、測る・読む・動かす</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-10</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-13</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -7009,69 +7040,73 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-lead">測らずに設定した補助換気では、努力は弱すぎるか強すぎるかのどちらかに外れていることが多く、外れていても設定は変えられていません（図14）<span class="src ext">Chaba ChestCritCare2025</span><span class="src vault">Dianti CritCare2022</span>。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="drvf10" role="group" aria-labelledby="drvf10-title">
-  <p class="drvf10-title" id="drvf10-title">測らないと、外れたままになる</p>
-  <p class="drvf10-summary">3つは別々の研究で、対象も数え方も違う。どの研究でも、目標から外れている患者が多い</p>
+  <div class="drvf10-panel">
+    <p class="drvf10-title" id="drvf10-title">測らないと、外れたままになる</p>
+    <p class="drvf10-summary">3つの研究は対象も数え方も違う</p>
 
-  <div class="drvf10-studies">
-    <section class="drvf10-study" aria-labelledby="drvf10-dianti">
-      <p class="drvf10-label" id="drvf10-dianti">Dianti 2022</p>
-      <p class="drvf10-population">早期の急性低酸素性呼吸不全 30例</p>
-      <p class="drvf10-count-unit">数えたもの：患者</p>
-      <p class="drvf10-criterion"><strong>目標域：</strong><span class="drvf10-term">ΔPes 3〜8</span> かつ <span class="drvf10-term">ΔPL,dyn 15以下</span>（cmH₂O）</p>
-      <div class="drvf10-sequence">
-        <div class="drvf10-step">
-          <p class="drvf10-value drvf10-value-first">30人中 0人</p>
-          <p class="drvf10-detail">登録の時点で目標域にいた患者。全員が努力の無い側</p>
-        </div>
-        <div class="drvf10-transition">
-          <span class="drvf10-arrow" aria-hidden="true"></span>
-          <p>鎮静を減らすと、弱い側から強い側へ一気に振れる</p>
-        </div>
-        <div class="drvf10-step">
-          <p class="drvf10-value">30人中 6人</p>
-          <p class="drvf10-detail">自発呼吸を戻した直後に目標域にいた患者。多くは努力が強い側へ</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="drvf10-study" aria-labelledby="drvf10-devries">
-      <p class="drvf10-label" id="drvf10-devries">de Vries 2022</p>
-      <p class="drvf10-population">補助換気中の 40例（ふだんの診療の群）</p>
-      <p class="drvf10-count-unit">数えたもの：呼吸（患者ごとの割合の中央値）</p>
-      <p class="drvf10-criterion"><strong>目標の範囲：</strong><span class="drvf10-term">ΔPdi 3〜12</span>（cmH₂O）</p>
-      <div class="drvf10-single">
-        <p class="drvf10-value">35%</p>
-        <p class="drvf10-detail">横隔膜の努力が目標の範囲に入っていた呼吸の割合（中央値）</p>
-      </div>
-    </section>
-
-    <section class="drvf10-study" aria-labelledby="drvf10-chaba">
-      <p class="drvf10-label" id="drvf10-chaba">Chaba 2025</p>
-      <p class="drvf10-population">圧支持換気が24時間を超えた 80例、539測定</p>
-      <p class="drvf10-count-unit">数えたもの：測定と患者</p>
-      <p class="drvf10-criterion"><strong>基準：</strong>強い努力＝<span class="drvf10-term">ΔPocc</span> から推定した呼吸筋圧 15以上、高いドライブ＝<span class="drvf10-term">P0.1 4以上</span>（cmH₂O）</p>
-      <div class="drvf10-counts">
-        <p class="drvf10-count-heading">測定の数で数えた割合</p>
-        <div class="drvf10-measurements">
-          <div class="drvf10-measurement">
-            <p class="drvf10-value">30%</p>
-            <p class="drvf10-detail">強い努力<wbr><span class="drvf10-term">（539測定中159）</span></p>
+    <div class="drvf10-studies">
+      <section class="drvf10-study" aria-labelledby="drvf10-dianti">
+        <p class="drvf10-label" id="drvf10-dianti">Dianti 2022</p>
+        <p class="drvf10-population">早期の急性低酸素性呼吸不全 30例</p>
+        <p class="drvf10-count-unit">数えたもの：目標域にいた患者</p>
+        <p class="drvf10-criterion"><strong class="drvf10-criterion-title">目標域</strong>自発呼吸の努力（ΔPes）3〜8<br>かつ <span class="drvf10-term">ΔPL,dyn 15以下</span>（cmH₂O）</p>
+        <div class="drvf10-sequence">
+          <div class="drvf10-step">
+            <p class="drvf10-stage">登録の時点</p>
+            <p class="drvf10-value drvf10-value-first">30人中 0人</p>
+            <p class="drvf10-detail">全員が努力の無い側</p>
           </div>
-          <div class="drvf10-measurement">
-            <p class="drvf10-value">36%</p>
-            <p class="drvf10-detail">高いドライブ<wbr><span class="drvf10-term">（539測定中193）</span></p>
+          <div class="drvf10-transition">
+            <span class="drvf10-arrow" aria-hidden="true"></span>
+            <p>鎮静を減らすと、弱い側から強い側へ一気に振れる</p>
+          </div>
+          <div class="drvf10-step">
+            <p class="drvf10-stage">自発呼吸を戻した直後</p>
+            <p class="drvf10-value">30人中 6人</p>
+            <p class="drvf10-detail">多くは努力が強い側へ</p>
           </div>
         </div>
-        <div class="drvf10-patients">
-          <p class="drvf10-value">41%</p>
-          <p class="drvf10-detail">患者の数で数えると、80例中33例に強い努力が1回以上あった</p>
+      </section>
+
+      <section class="drvf10-study" aria-labelledby="drvf10-devries">
+        <p class="drvf10-label" id="drvf10-devries">de Vries 2022</p>
+        <p class="drvf10-population">補助換気中の 40例</p>
+        <p class="drvf10-count-unit">数えたもの：呼吸（患者ごとの割合の中央値）</p>
+        <p class="drvf10-criterion"><strong class="drvf10-criterion-title">横隔膜の努力の目標範囲</strong><span class="drvf10-term">ΔPdi 3〜12</span>（cmH₂O）</p>
+        <div class="drvf10-single">
+          <p class="drvf10-value">35%</p>
+          <p class="drvf10-detail">ふだんの診療で、横隔膜の努力が目標の範囲に入っていた呼吸の割合（中央値）</p>
         </div>
-        <p class="drvf10-note">担当医には測定値を伏せていた。設定はほとんど変えられていなかった</p>
-      </div>
-    </section>
+      </section>
+
+      <section class="drvf10-study" aria-labelledby="drvf10-chaba">
+        <p class="drvf10-label" id="drvf10-chaba">Chaba 2025</p>
+        <p class="drvf10-population">圧支持換気が24時間を超えた 80例、539測定</p>
+        <p class="drvf10-count-unit">数えたもの：測定と患者</p>
+        <p class="drvf10-criterion"><strong>基準：</strong>強い努力＝<span class="drvf10-term">ΔPocc</span> から推定した呼吸筋圧 15以上、高いドライブ＝<span class="drvf10-term">P0.1 4以上</span>（cmH₂O）</p>
+        <div class="drvf10-counts">
+          <p class="drvf10-count-heading">測定の数で数えた割合</p>
+          <div class="drvf10-measurements">
+            <div class="drvf10-measurement">
+              <p class="drvf10-value">30%</p>
+              <p class="drvf10-detail">強い努力<wbr><span class="drvf10-term">（539測定中159）</span></p>
+            </div>
+            <div class="drvf10-measurement">
+              <p class="drvf10-value">36%</p>
+              <p class="drvf10-detail">高いドライブ<wbr><span class="drvf10-term">（539測定中193）</span></p>
+            </div>
+          </div>
+          <div class="drvf10-patients">
+            <p class="drvf10-value">41%</p>
+            <p class="drvf10-detail">患者の数で数えると、80例中33例に強い努力が1回以上あった</p>
+          </div>
+          <p class="drvf10-note">担当医には測定値を伏せていた。<strong>強い努力があっても、設定はほとんど変えられていなかった</strong></p>
+        </div>
+      </section>
+    </div>
   </div>
+  <p class="nf-foot drvf10-foot">Dianti J, et al. Crit Care 2022（<a href="https://doi.org/10.1186/s13054-022-04123-9">doi:10.1186/s13054-022-04123-9</a>）、de Vries HJ, et al. Crit Care Med 2022（<a href="https://doi.org/10.1097/CCM.0000000000005395">doi:10.1097/CCM.0000000000005395</a>）、Chaba A, et al. CHEST Crit Care 2025（<a href="https://doi.org/10.1016/j.chstcc.2025.100147">doi:10.1016/j.chstcc.2025.100147</a>）のデータを元に作図</p>
 </div>
-<p class="nf-foot">Dianti J, et al. Crit Care 2022（<a href="https://doi.org/10.1186/s13054-022-04123-9">doi:10.1186/s13054-022-04123-9</a>）、de Vries HJ, et al. Crit Care Med 2022（<a href="https://doi.org/10.1097/CCM.0000000000005395">doi:10.1097/CCM.0000000000005395</a>）、Chaba A, et al. CHEST Crit Care 2025（<a href="https://doi.org/10.1016/j.chstcc.2025.100147">doi:10.1016/j.chstcc.2025.100147</a>）のデータを元に作図</p>
 <figcaption>図14. <b>測らないと、外れたままになる</b></figcaption>
 </figure>
 <p class="rd-note">略語：ΔPes＝食道内圧の振れ、ΔPL,dyn＝動的経肺駆動圧、ΔPdi＝経横隔膜圧の振れ、ΔPocc＝呼気終末閉塞での気道内圧の下がり、P0.1＝閉塞して吸い始めてから0.1秒の気道内圧の下がり。目標と基準は研究ごとに違い、各枠の帯に書いた（単位は cmH₂O）</p>
@@ -7542,6 +7577,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   margin-bottom: .5rem;
   font-size: .94rem;
   font-weight: 700;
+  text-wrap: balance;
 }
 
 .drvb4 .drvb4-zero-label {
@@ -7559,7 +7595,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 .drvb4 .drvb4-zero-line {
   position: absolute;
   z-index: -1;
-  grid-column: 2;
+  grid-column: 2 / 3;
   grid-row: 3 / 6;
   inset: 0 auto 0 var(--drvb4-zero);
   border-left: 1px dashed var(--ts-sub);
@@ -7574,17 +7610,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .drvb4 .drvb4-study-label {
-  display: flex;
-  align-items: center;
-  gap: .35rem;
+  align-self: center;
   font-size: .94rem;
   font-weight: 700;
-}
-
-.drvb4 .drvb4-study-label::after {
-  flex: 1;
-  border-top: 1px dotted var(--ts-line);
-  content: "";
 }
 
 .drvb4 .drvb4-result {
@@ -7603,33 +7631,39 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 }
 
 .drvb4 .drvb4-point {
-  display: grid;
+  position: relative;
   grid-row: 1;
-  grid-template-columns: var(--drvb4-zero) minmax(0, 1fr);
-  align-items: center;
   min-height: 1.5rem;
 }
 
-.drvb4 .drvb4-point::after {
-  position: absolute;
-  top: 50%;
-  right: 100%;
-  width: var(--drvb4-column-gap);
+.drvb4 .drvb4-row:has(> .drvb4-point) .drvb4-study-label {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.drvb4 .drvb4-row:has(> .drvb4-point) .drvb4-study-label::after,
+.drvb4 .drvb4-row > .drvb4-point::after {
+  flex: 1;
   border-top: 1px dotted var(--ts-line);
   content: "";
 }
 
-.drvb4 .drvb4-mean {
-  grid-column: 2;
-  padding-inline-start: .55rem;
+.drvb4 .drvb4-row > .drvb4-point::after {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: var(--drvb4-column-gap);
 }
 
 .drvb4 .drvb4-interval {
-  grid-row: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
 }
 
 .drvb4 .drvb4-endpoints {
   position: relative;
+  margin-bottom: -.25rem;
   min-height: 1.5em;
   font-variant-numeric: tabular-nums;
 }
@@ -7646,21 +7680,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 .drvb4 .drvb4-endpoint-max {
   left: var(--drvb4-endpoint-max);
-}
-
-.drvb4 .drvb4-interval-line {
-  position: relative;
-  height: 12px;
-}
-
-.drvb4 .drvb4-interval-note {
-  position: relative;
-  text-align: center;
-}
-
-.drvb4 .drvb4-interval-note span {
-  padding-inline: .2em;
-  background: var(--ts-paper);
 }
 
 .drvb4 .drvb4-plot {
@@ -7763,10 +7782,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   font-size: .82rem;
 }
 
-.drvb4 .drvb4-band-summary {
-  margin-top: .35rem;
-}
-
 .drvb4 .drvb4-takeaway {
   padding: .55rem .75rem;
   border-radius: .45rem;
@@ -7786,36 +7801,35 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   }
 
   .drvb4 .drvb4-zero-line {
-    display: none;
+    grid-column: 1 / 2;
   }
 
   .drvb4 .drvb4-row {
     display: block;
-    padding-block: .4rem .5rem;
+    padding-block: .4rem;
   }
 
-  .drvb4 .drvb4-row + .drvb4-row {
-    border-top: 1px solid var(--ts-line);
+  .drvb4 .drvb4-row:has(> .drvb4-point) .drvb4-study-label {
+    display: block;
+  }
+
+  .drvb4 .drvb4-row:has(> .drvb4-point) .drvb4-study-label::after,
+  .drvb4 .drvb4-row > .drvb4-point::after {
+    display: none;
   }
 
   .drvb4 .drvb4-row:has(+ .drvb4-axis) {
     padding-bottom: 0;
   }
 
-  .drvb4 .drvb4-study-label {
-    display: block;
+  .drvb4 .drvb4-study-label span,
+  .drvb4 .drvb4-result span {
+    background: var(--ts-paper);
+    box-shadow: .2em 0 var(--ts-paper), -.2em 0 var(--ts-paper);
   }
 
-  .drvb4 .drvb4-study-label::after,
-  .drvb4 .drvb4-point::after {
-    display: none;
-  }
-
-  .drvb4 .drvb4-track::before {
-    position: absolute;
-    inset: 0 auto 0 var(--drvb4-zero);
-    border-left: 1px dashed var(--ts-sub);
-    content: "";
+  .drvb4 .drvb4-track {
+    margin-top: .2rem;
   }
 
   .drvb4 .drvb4-values {
@@ -7825,13 +7839,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="drvb4">
   <div class="drvb4-chart">
-    <p class="drvb4-chart-title">研究ごとの、基準の P0.1 との差（画面の値 − 基準）</p>
+    <p class="drvb4-chart-title">基準との差（画面の値 − 研究ごとの基準の P0.1）</p>
     <div class="drvb4-zero-label">差なし</div>
     <div class="drvb4-zero-line" aria-hidden="true"></div>
 
     <div class="drvb4-row">
-      <p class="drvb4-study-label">肺シミュレータの研究</p>
-      <p class="drvb4-result">平均 2.1 低い</p>
+      <p class="drvb4-study-label"><span>肺シミュレータの研究</span></p>
+      <p class="drvb4-result"><span>平均 2.1 低い</span></p>
       <div class="drvb4-track drvb4-point">
         <svg class="drvb4-plot" width="640" height="44" aria-hidden="true">
           <line class="drvb4-guide" x1="0" x2="37.35%" y1="50%" y2="50%" />
@@ -7841,33 +7855,28 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
 
     <div class="drvb4-row">
-      <p class="drvb4-study-label">計算を改めた新しいソフトウェア</p>
-      <div class="drvb4-track drvb4-point">
-        <svg class="drvb4-plot" width="640" height="44" aria-hidden="true">
-          <line class="drvb4-guide" x1="0" x2="61.5%" y1="50%" y2="50%" />
-          <circle class="drvb4-dot" cx="61.5%" cy="50%" r="5.5" />
-        </svg>
-        <p class="drvb4-mean">平均の差 ほぼ0</p>
-      </div>
+      <p class="drvb4-study-label"><span>計算を改めた新しいソフトウェア</span></p>
+      <p class="drvb4-result"><span>平均の差はほぼ0、<wbr>一致の幅 ±2.4</span></p>
       <div class="drvb4-track drvb4-interval">
         <div class="drvb4-endpoints">
           <span class="drvb4-endpoint-min">−2.4</span>
           <span class="drvb4-endpoint-max">＋2.4</span>
         </div>
-        <div class="drvb4-interval-line">
-          <svg class="drvb4-plot" width="640" height="12" aria-hidden="true">
+        <div class="drvb4-point">
+          <svg class="drvb4-plot" width="640" height="44" aria-hidden="true">
+            <line class="drvb4-guide" x1="0" x2="33.9%" y1="50%" y2="50%" />
             <line class="drvb4-agreement" x1="33.9%" x2="89.1%" y1="50%" y2="50%" />
             <rect class="drvb4-agreement-cap" x="33.9%" y="50%" width="2" height="10" transform="translate(-1 -5)" />
             <rect class="drvb4-agreement-cap" x="89.1%" y="50%" width="2" height="10" transform="translate(-1 -5)" />
+            <circle class="drvb4-dot" cx="61.5%" cy="50%" r="5.5" />
           </svg>
         </div>
-        <p class="drvb4-interval-note"><span>一致の幅（個々の差がおさまる範囲）</span></p>
       </div>
     </div>
 
     <div class="drvb4-row">
-      <p class="drvb4-study-label">長い回路</p>
-      <p class="drvb4-result">平均 1.3 高い</p>
+      <p class="drvb4-study-label"><span>長い回路</span></p>
+      <p class="drvb4-result"><span>平均 1.3 高い</span></p>
       <div class="drvb4-track drvb4-point">
         <svg class="drvb4-plot" width="640" height="44" aria-hidden="true">
           <line class="drvb4-guide" x1="0" x2="76.45%" y1="50%" y2="50%" />
@@ -7900,7 +7909,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <p>食道の 4.0 → 画面の 1.00</p>
     </div>
     <p class="drvb4-note">すべての患者に使える補正式ではない</p>
-    <p class="drvb4-note drvb4-band-summary">閉塞法の 3.5 は画面では1前後。C6 の画面で高いドライブの目安は約1.0</p>
   </div>
 
   <p class="drvb4-takeaway"><strong>閾値を機種の間で使い回さない</strong></p>

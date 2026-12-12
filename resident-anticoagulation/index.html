@@ -3259,15 +3259,10 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 /* rbacvte7 */
 .rbacvte7 {
-  --rbacvte7-gap: .35rem;
-  --rbacvte7-arrow-space: 1.25rem;
-  --rbacvte7-connector-space: 1.7rem;
-  --rbacvte7-branch-offset: .75rem;
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr) var(--rbacvte7-arrow-space)
-    repeat(4, minmax(0, 1fr)) var(--rbacvte7-arrow-space) repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(4, auto);
-  column-gap: var(--rbacvte7-gap);
+  grid-template-columns: minmax(0, 1fr) 1.25rem minmax(0, 2fr) 1.25rem minmax(0, 1fr);
+  grid-template-rows: repeat(7, auto);
+  gap: .55rem .35rem;
   box-sizing: border-box;
   padding: .9rem;
   border: 1px solid var(--ts-line);
@@ -3284,104 +3279,108 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbacvte7 .rbacvte7-labels {
-  display: contents;
-}
-
-.rbacvte7 .rbacvte7-label {
-  grid-column: 1;
-  align-self: center;
-  margin-inline-end: .3rem;
+  grid-area: 1 / 1 / 2 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem 1rem;
   color: var(--ts-sub);
   font-size: .82rem;
-  font-weight: 700;
 }
 
-.rbacvte7 .rbacvte7-label-drug {
-  grid-row: 1;
-  margin-block-end: var(--rbacvte7-connector-space);
-}
-
-.rbacvte7 .rbacvte7-label-flow {
-  grid-row: 2;
+.rbacvte7 .rbacvte7-labels strong {
+  color: inherit;
 }
 
 .rbacvte7 .rbacvte7-action {
   display: block;
-  margin-block-start: .15rem;
-  font-weight: 400;
 }
 
-.rbacvte7 .rbacvte7-label-reversal {
-  grid-row: 3;
-  margin-block-start: var(--rbacvte7-connector-space);
-}
-
-.rbacvte7 .rbacvte7-group,
-.rbacvte7 .rbacvte7-pair {
+.rbacvte7 .rbacvte7-key {
   display: grid;
-  grid-template-rows: subgrid;
-  grid-row: 1 / -1;
-  min-inline-size: 0;
+  gap: .15rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.rbacvte7 .rbacvte7-key-drug,
+.rbacvte7 .rbacvte7-key-reversal {
+  padding: .1rem .45rem;
+  border-radius: .2rem;
+}
+
+.rbacvte7 .rbacvte7-key-drug {
+  background: var(--ts-violet-s);
+  color: var(--ts-ink);
+}
+
+.rbacvte7 .rbacvte7-key-reversal {
+  background: var(--ts-teal-s);
+  color: var(--ts-teal);
 }
 
 .rbacvte7 .rbacvte7-group {
-  grid-template-columns: subgrid;
-}
-
-.rbacvte7 .rbacvte7-pair::after {
-  grid-area: 1 / 1 / 4 / 2;
-  margin-block: .45rem;
-  margin-inline: .2rem;
-  border-inline: 1px solid var(--ts-line);
-  background: color-mix(in srgb, var(--ts-teal-s) 55%, var(--ts-paper));
-  content: "";
-}
-
-.rbacvte7 .rbacvte7-pair:nth-child(2) {
-  grid-column: 1;
-}
-
-.rbacvte7 .rbacvte7-pair:nth-child(3) {
-  grid-column: 2;
-}
-
-.rbacvte7 .rbacvte7-pair:nth-child(4) {
-  grid-column: 3;
-}
-
-.rbacvte7 .rbacvte7-pair:nth-child(5) {
-  grid-column: 4;
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: 2 / 7;
+  min-inline-size: 0;
 }
 
 .rbacvte7 .rbacvte7-liver {
-  grid-column: 2;
+  grid-column: 1;
 }
 
 .rbacvte7 .rbacvte7-xa {
-  grid-column: 4 / 8;
+  grid-column: 3;
 }
 
 .rbacvte7 .rbacvte7-thrombin {
-  grid-column: 9 / 11;
+  grid-column: 5;
+}
+
+.rbacvte7 .rbacvte7-pairs {
+  display: grid;
+  grid-row: 2 / -1;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.rbacvte7 .rbacvte7-xa-pairs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: .55rem;
+}
+
+.rbacvte7 .rbacvte7-pair {
+  position: relative;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: .55rem;
+  min-inline-size: 0;
+  padding: .35rem;
+  border: 1px solid var(--ts-line);
+  border-radius: .55rem;
+  background: color-mix(in srgb, var(--ts-teal-s) 45%, var(--ts-paper));
 }
 
 .rbacvte7 .rbacvte7-stage,
 .rbacvte7 .rbacvte7-drug,
-.rbacvte7 .rbacvte7-reversal {
+.rbacvte7 .rbacvte7-reversal,
+.rbacvte7 .rbacvte7-pcc {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   min-inline-size: 0;
-  padding: .52rem .2rem;
+  padding: .45rem .3rem;
   border: 1px solid var(--ts-line);
   border-radius: .45rem;
   text-align: center;
 }
 
 .rbacvte7 .rbacvte7-stage {
-  grid-area: 2 / 1 / 3 / -1;
-  z-index: 1;
+  grid-row: 1;
   min-block-size: 4.25rem;
   border-color: var(--ts-teal);
   background: var(--ts-teal);
@@ -3389,28 +3388,34 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-size: 1.02rem;
 }
 
+.rbacvte7 .rbacvte7-stage strong,
+.rbacvte7 .rbacvte7-reversal strong,
+.rbacvte7 .rbacvte7-pcc strong {
+  color: inherit;
+}
+
+.rbacvte7 .rbacvte7-drug strong {
+  color: var(--ts-teal);
+}
+
 .rbacvte7 .rbacvte7-drug {
   position: relative;
-  z-index: 2;
-  grid-column: 1;
-  grid-row: 1;
-  margin-block-end: var(--rbacvte7-connector-space);
   background: var(--ts-violet-s);
   color: var(--ts-ink);
 }
 
-.rbacvte7 .rbacvte7-reversal {
-  position: relative;
-  z-index: 2;
-  grid-column: 1;
-  grid-row: 3;
-  margin-block-start: var(--rbacvte7-connector-space);
-  background: var(--ts-teal-s);
-  color: var(--ts-teal);
+.rbacvte7 .rbacvte7-drug::after {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 50%;
+  block-size: calc(.55rem + 2px);
+  border-inline-start: 1px solid var(--ts-sub);
+  content: "";
 }
 
-.rbacvte7 .rbacvte7-reversal strong {
-  color: inherit;
+.rbacvte7 .rbacvte7-reversal {
+  background: var(--ts-teal-s);
+  color: var(--ts-teal);
 }
 
 .rbacvte7 .rbacvte7-none {
@@ -3424,40 +3429,32 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
   font-size: .82rem;
 }
 
-.rbacvte7 .rbacvte7-reference {
-  grid-area: 4 / 1;
-  padding: .25rem .2rem 0;
-  color: var(--ts-sub);
-  font-size: .82rem;
-  text-align: center;
-}
-
-.rbacvte7 .rbacvte7-xa-names {
-  max-inline-size: calc(100% + .4rem);
-  margin-inline: -.2rem;
-  letter-spacing: -.02em;
+.rbacvte7 .rbacvte7-response {
+  display: grid;
+  gap: .25rem;
+  min-inline-size: 0;
 }
 
 .rbacvte7 .rbacvte7-pcc {
-  display: inline-block;
-  max-inline-size: 100%;
+  background: var(--ts-paper);
+  color: var(--ts-ink);
 }
 
-.rbacvte7 .rbacvte7-drug::after,
-.rbacvte7 .rbacvte7-reversal::before {
-  position: absolute;
-  inset-inline-start: 50%;
-  block-size: var(--rbacvte7-connector-space);
-  border-inline-start: 1px solid var(--ts-sub);
+.rbacvte7 .rbacvte7-branch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  margin-block-start: .25rem;
+  color: var(--ts-violet);
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+.rbacvte7 .rbacvte7-branch::before {
+  flex: 0 0 .8rem;
+  border-block-start: 2px dotted var(--ts-violet);
   content: "";
-}
-
-.rbacvte7 .rbacvte7-drug::after {
-  inset-block-start: calc(100% + 1px);
-}
-
-.rbacvte7 .rbacvte7-reversal::before {
-  inset-block-end: calc(100% + 1px);
 }
 
 .rbacvte7 .rbacvte7-arrow {
@@ -3469,238 +3466,73 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbacvte7 .rbacvte7-arrow-xa {
-  grid-column: 3;
+  grid-column: 2;
 }
 
 .rbacvte7 .rbacvte7-arrow-thrombin {
-  grid-column: 8;
+  grid-column: 4;
 }
 
-.rbacvte7 .rbacvte7-branch {
-  /* The span contains five drug columns, one arrow column and five gaps. */
-  --rbacvte7-drug-width: calc((100% - var(--rbacvte7-arrow-space) - 5 * var(--rbacvte7-gap)) / 5);
-  grid-area: 2 / 4 / 3 / 10;
-  position: relative;
-  z-index: 3;
-  align-self: start;
-  block-size: var(--rbacvte7-connector-space);
-  margin-inline-start: calc(var(--rbacvte7-drug-width) / 2 + var(--rbacvte7-branch-offset));
-  margin-inline-end: calc(var(--rbacvte7-drug-width) * .76);
-  transform: translateY(-100%);
-  pointer-events: none;
+.rbacvte7 .rbacvte7-extra {
+  grid-area: 7 / 1 / 8 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  padding-block-start: .55rem;
+  border-block-start: 1px solid var(--ts-line);
 }
 
-.rbacvte7 .rbacvte7-branch::before,
-.rbacvte7 .rbacvte7-branch::after {
-  position: absolute;
-  content: "";
-}
-
-.rbacvte7 .rbacvte7-branch::before {
-  inset: 50% 0 0;
-  border-block-start: 2px dotted var(--ts-violet);
-  border-inline-end: 2px dotted var(--ts-violet);
-}
-
-.rbacvte7 .rbacvte7-branch::after {
-  inset-block: 0 50%;
-  inset-inline-start: 0;
-  border-inline-start: 2px dotted var(--ts-violet);
-}
-
-.rbacvte7 .rbacvte7-ufh .rbacvte7-drug::before {
-  position: absolute;
-  z-index: 1;
-  inset-block-end: -1px;
-  inset-inline-start: calc(50% + var(--rbacvte7-branch-offset) + 1px);
-  inline-size: .37rem;
-  block-size: .37rem;
-  transform: translate(-50%, 50%);
-  border-radius: 50%;
-  background: var(--ts-violet);
-  content: "";
-}
-
-.rbacvte7 .rbacvte7-branch-tip {
-  position: absolute;
-  inset-block-end: -.14rem;
-  inset-inline-end: 1px;
-  inline-size: .68rem;
-  block-size: .58rem;
-  transform: translateX(50%);
-  background: var(--ts-violet);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+.rbacvte7 .rbacvte7-extra .rbacvte7-pair {
+  grid-row: auto;
+  grid-template-rows: repeat(2, auto);
+  inline-size: min(100%, 14rem);
 }
 
 @media screen and (max-width:600px) {
   .rbacvte7 {
-    --rbacvte7-gap: .55rem;
-    grid-template-columns: minmax(0, 1fr) .65rem;
-    grid-template-rows: repeat(3, auto) .65rem repeat(5, auto) .65rem repeat(3, auto);
-    row-gap: var(--rbacvte7-gap);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     padding: .65rem;
   }
 
-  .rbacvte7 .rbacvte7-labels {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .3rem;
-    grid-area: 1 / 1;
+  .rbacvte7 .rbacvte7-labels,
+  .rbacvte7 .rbacvte7-group,
+  .rbacvte7 .rbacvte7-arrow,
+  .rbacvte7 .rbacvte7-extra {
+    grid-area: auto / 1;
   }
 
-  .rbacvte7 .rbacvte7-label {
-    margin: 0;
+  .rbacvte7 .rbacvte7-group,
+  .rbacvte7 .rbacvte7-pairs,
+  .rbacvte7 .rbacvte7-pair {
+    grid-row: auto;
+    grid-template-rows: none;
   }
 
-  .rbacvte7 .rbacvte7-label-flow {
-    margin-inline-end: auto;
-  }
-
-  .rbacvte7 .rbacvte7-label-drug::after {
-    margin-inline-start: .3rem;
-    content: "→";
-  }
-
-  .rbacvte7 .rbacvte7-group {
-    grid-column: 1;
+  .rbacvte7 .rbacvte7-xa-pairs {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .rbacvte7 .rbacvte7-liver {
-    grid-row: 2 / 4;
-  }
-
-  .rbacvte7 .rbacvte7-xa {
-    grid-row: 5 / 10;
-  }
-
-  .rbacvte7 .rbacvte7-thrombin {
-    grid-row: 11 / 14;
+  .rbacvte7 .rbacvte7-group,
+  .rbacvte7 .rbacvte7-pairs {
+    row-gap: .4rem;
   }
 
   .rbacvte7 .rbacvte7-stage {
-    grid-area: 1 / 1;
     min-block-size: 3.25rem;
   }
 
-  .rbacvte7 .rbacvte7-pair:nth-child(n) {
-    grid-row: auto;
-    grid-column: 1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto;
-    column-gap: 1.05rem;
-  }
-
-  .rbacvte7 .rbacvte7-pair::after {
-    content: none;
-  }
-
-  .rbacvte7 .rbacvte7-reference {
-    grid-area: 2 / 2;
-  }
-
-  .rbacvte7 .rbacvte7-drug,
-  .rbacvte7 .rbacvte7-reversal {
-    grid-row: 1;
-    margin: 0;
-  }
-
-  .rbacvte7 .rbacvte7-drug {
-    grid-column: 1;
-  }
-
-  .rbacvte7 .rbacvte7-reversal {
-    grid-column: 2;
-  }
-
-  .rbacvte7 .rbacvte7-drug::after {
-    inset-block-start: 50%;
-    inset-inline-start: calc(100% + .2rem);
-    inline-size: .75rem;
-    block-size: .58rem;
-    transform: translateY(-50%);
-    border: 0;
-    background: var(--ts-sub);
-    clip-path: polygon(0 40%, 63% 40%, 63% 9%, 100% 50%, 63% 91%, 63% 60%, 0 60%);
-  }
-
-  .rbacvte7 .rbacvte7-reversal::before {
-    content: none;
-  }
-
   .rbacvte7 .rbacvte7-arrow {
-    grid-column: 1;
     justify-self: center;
     inline-size: .8rem;
     block-size: 1.3rem;
     clip-path: polygon(32% 0, 68% 0, 68% 65%, 100% 65%, 50% 100%, 0 65%, 32% 65%);
   }
 
-  .rbacvte7 .rbacvte7-arrow-xa {
-    grid-row: 4;
-  }
-
-  .rbacvte7 .rbacvte7-arrow-thrombin {
-    grid-row: 10;
-  }
-
-  .rbacvte7 .rbacvte7-branch {
-    grid-area: 7 / 1 / 12 / 3;
-    position: relative;
-    align-self: stretch;
-    block-size: auto;
-    margin: calc(-1 * var(--rbacvte7-gap) / 2) .22rem 1.4rem calc(25% - .5625rem);
-    transform: none;
-    border: 0;
-    border-inline-end: 2px dotted var(--ts-violet);
-  }
-
-  .rbacvte7 .rbacvte7-branch::before,
-  .rbacvte7 .rbacvte7-branch::after {
-    inset-inline-end: -2px;
-    border-block-start: 2px dotted var(--ts-violet);
-    border-inline: 0;
-  }
-
-  .rbacvte7 .rbacvte7-branch::before {
-    inset-block-start: 0;
-    inset-block-end: auto;
-    inset-inline-start: 0;
-    block-size: calc(var(--rbacvte7-gap) / 2);
-  }
-
-  .rbacvte7 .rbacvte7-ufh::before {
-    grid-area: 1 / 1;
-    justify-self: center;
-    align-self: end;
-    block-size: calc(var(--rbacvte7-gap) / 2);
-    transform: translateY(100%);
-    border-inline-start: 2px dotted var(--ts-violet);
-    content: "";
-  }
-
-  .rbacvte7 .rbacvte7-ufh .rbacvte7-drug::before {
-    inset-inline-start: 50%;
-  }
-
-  .rbacvte7 .rbacvte7-branch::after {
-    inset-block-start: auto;
-    inset-block-end: 0;
-    inset-inline-start: auto;
-    inline-size: 1.02rem;
-  }
-
-  .rbacvte7 .rbacvte7-branch-tip {
-    inset-block-end: 1px;
-    inset-inline-end: .3rem;
-    transform: translateY(50%);
-    clip-path: polygon(100% 0, 100% 100%, 0 50%);
+  .rbacvte7 .rbacvte7-extra .rbacvte7-pair {
+    inline-size: 100%;
   }
 }
-
-/* */
-.rbacvte7 .rbacvte7-stage strong{color:var(--ts-paper)}
 figure.fig.cx-fig svg{filter:none !important}
 </style>
 <style id="rs-fluid">
@@ -6213,7 +6045,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>ECMO</td><td>現代のレジストリでDVT率50%超。臨床試験では過小代表で、エビデンスの空白と明記すべき領域。抗凝固とスクリーニングの方針を施設として明示する<span class="src vault">ICM2023</span></td></tr>
 <tr><td>妊娠・産後の重症患者</td><td>エビデンスが乏しく、ガイドラインの推奨の外側にある集団として扱う<span class="src vault">ICM2023</span></td></tr>
 <tr><td>肝硬変</td><td>VTEのリスクは非肝硬変の2倍（0.5〜6.3%）なのに凝固検査の異常で予防が差し控えられがち。予防で出血は増えず、一般のガイドラインに従う<span class="src vault">IntJLabHematol2022</span>。肝硬変は自然に抗凝固された状態ではなく、入院中のVTEは対照の約2倍（29研究のメタ解析でRR 2.11）。PT-INRの延長だけで予防を外さず、肝疾患の重症度ではなく、がん・感染・心不全・呼吸不全などの合併で一般の入院患者と同じように評価する。重症患者（特にACLF）は症例ごとに判断する（ISTH 2022）<span class="src vault">DigLiverDis2026</span>。詳細は<a href="https://hiro-oka.github.io/icu-masterclass/resident-liver-failure/#rs-s11-4">ICUの肝障害と肝不全</a></td></tr>
-<tr><td>外傷</td><td>止血から24時間以内に血栓予防を始める。TICは出血の病気で始まり血栓の病気で終わる<span class="src vault">ICM2022</span>。観察研究では、24時間以内に始めた群のVTEは3.0%で、72時間を超えると9%だった。24時間を超える遅れはVTEの約2倍と関連する。薬はLMWHが第一選択で、腎機能が低ければUFHを使う<span class="src vault">AnnIntensiveCare2025</span></td></tr>
+<tr><td>外傷</td><td>止血から24時間以内に血栓予防を始める。TICは出血の病気で始まり血栓の病気で終わる<span class="src vault">ICM2022</span></td></tr>
 <tr><td>歩ける整形外科処置後</td><td>膝関節鏡・下腿ギプスはルーチン予防をしない。残すなら高齢・ホルモン使用・VTE既往・血栓性素因・悪性腫瘍で絞る<span class="src vault">POT-KAST/CAST</span></td></tr>
 </tbody>
 </table>
@@ -9275,10 +9107,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-lead">第1層で重症度（ISTH基準）と薬剤（何を・最終服用から何時間・eGFR）を確かめ、第2層でダビガトランにはイダルシズマブ5 g、Xa阻害薬には4F-PCC 25〜50 IU/kg、ワルファリンには4F-PCC＋ビタミンKを使い、止血したら48〜72時間で再開を計画します（図23、表21）<span class="src vault">RE-VERSE AD</span><span class="src ext">CritCare2023</span>。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbacvte7" role="group" aria-label="抗凝固薬が止める場所と、それぞれに効く中和薬">
-  <div class="rbacvte7-labels" aria-hidden="true">
-    <span class="rbacvte7-label rbacvte7-label-flow">凝固の流れ<span class="rbacvte7-action">薬の作用点</span></span>
-    <span class="rbacvte7-label rbacvte7-label-drug">薬</span>
-    <span class="rbacvte7-label rbacvte7-label-reversal">中和薬</span>
+  <div class="rbacvte7-labels">
+    <div><strong>凝固の流れ</strong><span class="rbacvte7-action">薬の作用点</span></div>
+    <div class="rbacvte7-key">
+      <span class="rbacvte7-key-drug">薬</span>
+      <span class="rbacvte7-key-reversal">中和薬</span>
+    </div>
   </div>
 
   <div class="rbacvte7-group rbacvte7-liver" role="group" aria-labelledby="rbacvte7-liver-title">
@@ -9286,70 +9120,87 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <strong id="rbacvte7-liver-title">肝での合成</strong>
       <span class="rbacvte7-note">第II、VII、IX、X因子</span>
     </div>
-    <div class="rbacvte7-pair">
-      <div class="rbacvte7-drug"><strong>ワルファリン</strong></div>
-      <div class="rbacvte7-reversal"><strong>ビタミンK＋<wbr><span class="rbacvte7-pcc">4F-PCC</span></strong></div>
+    <div class="rbacvte7-pairs">
+      <div class="rbacvte7-pair">
+        <div class="rbacvte7-drug"><strong>ワルファリン</strong></div>
+        <div class="rbacvte7-reversal"><strong>ビタミンK＋<wbr>4F-PCC</strong></div>
+      </div>
     </div>
   </div>
+
+  <div class="rbacvte7-arrow rbacvte7-arrow-xa" aria-hidden="true"></div>
 
   <div class="rbacvte7-group rbacvte7-xa" role="group" aria-labelledby="rbacvte7-xa-title">
     <div class="rbacvte7-stage">
       <strong id="rbacvte7-xa-title">第Xa因子</strong>
     </div>
-    <div class="rbacvte7-pair rbacvte7-ufh">
-      <div class="rbacvte7-drug">
-        <strong>UFH</strong>
-        <span class="rbacvte7-note">（アンチトロンビンを介してXaとトロンビン）</span>
+    <div class="rbacvte7-pairs rbacvte7-xa-pairs">
+      <div class="rbacvte7-pair">
+        <div class="rbacvte7-drug">
+          <strong>UFH</strong>
+          <span class="rbacvte7-note">（アンチトロンビンを介してXaとトロンビン）</span>
+          <span class="rbacvte7-branch" aria-hidden="true">トロンビン</span>
+        </div>
+        <div class="rbacvte7-reversal"><strong>プロタミン</strong></div>
       </div>
-      <div class="rbacvte7-reversal"><strong>プロタミン</strong></div>
-    </div>
-    <div class="rbacvte7-pair">
-      <div class="rbacvte7-drug">
-        <strong>LMWH</strong>
-        <span class="rbacvte7-note">（主にXa）</span>
+      <div class="rbacvte7-pair">
+        <div class="rbacvte7-drug">
+          <strong>LMWH</strong>
+          <span class="rbacvte7-note">（主にXa）</span>
+        </div>
+        <div class="rbacvte7-reversal">
+          <strong>プロタミン</strong>
+          <span class="rbacvte7-note">（一部だけ）</span>
+        </div>
       </div>
-      <div class="rbacvte7-reversal">
-        <strong>プロタミン</strong>
-        <span class="rbacvte7-note">（一部だけ）</span>
+      <div class="rbacvte7-pair">
+        <div class="rbacvte7-drug"><strong>フォンダパリヌクス</strong></div>
+        <div class="rbacvte7-reversal rbacvte7-none"><strong>中和薬なし</strong></div>
       </div>
-    </div>
-    <div class="rbacvte7-pair">
-      <div class="rbacvte7-drug"><strong>フォンダパリヌクス</strong></div>
-      <div class="rbacvte7-reversal rbacvte7-none"><strong>中和薬なし</strong></div>
-    </div>
-    <div class="rbacvte7-pair">
-      <div class="rbacvte7-drug">
-        <strong>Xa阻害薬</strong>
-        <span class="rbacvte7-note rbacvte7-xa-names">アピキサバン<br>リバーロキサバン<br>エドキサバン</span>
+      <div class="rbacvte7-pair">
+        <div class="rbacvte7-drug">
+          <strong>Xa阻害薬</strong>
+          <span class="rbacvte7-note">アピキサバン<br>リバーロキサバン<br>エドキサバン</span>
+        </div>
+        <div class="rbacvte7-response">
+          <div class="rbacvte7-reversal">
+            <strong>中和薬</strong>
+            <span class="rbacvte7-note">アンデキサネットは5-4</span>
+          </div>
+          <div class="rbacvte7-pcc"><strong>4F-PCC</strong></div>
+        </div>
       </div>
-      <div class="rbacvte7-reversal">
-        <strong>4F-PCC</strong>
-      </div>
-      <div class="rbacvte7-reference">（アンデキサネットは5-4）</div>
     </div>
   </div>
+
+  <div class="rbacvte7-arrow rbacvte7-arrow-thrombin" aria-hidden="true"></div>
 
   <div class="rbacvte7-group rbacvte7-thrombin" role="group" aria-labelledby="rbacvte7-thrombin-title">
     <div class="rbacvte7-stage">
       <strong id="rbacvte7-thrombin-title">トロンビン</strong>
       <span class="rbacvte7-note">フィブリンを作る</span>
     </div>
-    <div class="rbacvte7-pair">
-      <div class="rbacvte7-drug"><strong>ダビガトラン</strong></div>
-      <div class="rbacvte7-reversal"><strong>イダルシズマブ</strong></div>
-    </div>
-    <div class="rbacvte7-pair">
-      <div class="rbacvte7-drug"><strong>アルガトロバン</strong></div>
-      <div class="rbacvte7-reversal rbacvte7-none">
-        <strong>中和薬なし</strong>
-        <span class="rbacvte7-note">（止めて待つ）</span>
+    <div class="rbacvte7-pairs">
+      <div class="rbacvte7-pair">
+        <div class="rbacvte7-drug"><strong>ダビガトラン</strong></div>
+        <div class="rbacvte7-reversal"><strong>イダルシズマブ</strong></div>
+      </div>
+      <div class="rbacvte7-pair">
+        <div class="rbacvte7-drug"><strong>アルガトロバン</strong></div>
+        <div class="rbacvte7-reversal rbacvte7-none">
+          <strong>中和薬なし</strong>
+          <span class="rbacvte7-note">（止めて待つ）</span>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="rbacvte7-arrow rbacvte7-arrow-xa" aria-hidden="true"></div>
-  <div class="rbacvte7-arrow rbacvte7-arrow-thrombin" aria-hidden="true"></div>
-  <div class="rbacvte7-branch" aria-hidden="true"><span class="rbacvte7-branch-tip"></span></div>
+  <div class="rbacvte7-extra">
+    <div class="rbacvte7-pair">
+      <div class="rbacvte7-drug"><strong>ダナパロイド</strong></div>
+      <div class="rbacvte7-reversal rbacvte7-none"><strong>中和薬なし</strong></div>
+    </div>
+  </div>
 </div>
 <figcaption>図23. 抗凝固薬が止める場所と、それぞれに効く中和薬。左から右へ（狭い画面では上から下へ）凝固が進む。上の段が薬、中の濃い帯が薬の効く場所、下の淡いティールの枠が中和薬で、灰色の破線の枠は中和薬が無いことを示す。紫の点線は、UFH がトロンビンにも効くことを示す。略語：4F-PCC＝4因子含有プロトロンビン複合体製剤、LMWH＝低分子ヘパリン、UFH＝未分画ヘパリン</figcaption>
 </figure>
@@ -10628,7 +10479,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <p class="rd-lead is-sub">処置の前に「凝固が悪いから」と先送りする判断も、データで確かめます。</p>
 <p>腰椎穿刺はデンマーク全国83,711穿刺で凝固障害の有無により脊髄血腫が増えず（0.20%対0.23%）、ただし血小板5万未満は1,896穿刺で3件、1万以下は0/221（95%CI上限1.66%）と「安全」ではなく検出力がないだけで、肝疾患でも腹水穿刺・CVC留置の出血は0.2〜0.4%・0.2%未満と低く（抜歯は12.6%に過剰出血の報告があるがすべて局所処置で制御できた）、軽度の血小板減少やINR延長を理由に必要な処置を止めません。詳細は<a href="https://hiro-oka.github.io/icu-masterclass/resident-transfusion/#rs-s4-7">ICUの輸血戦略</a>と<a href="https://hiro-oka.github.io/icu-masterclass/resident-liver-failure/#rs-s11-2">ICUの肝障害と肝不全</a>の資料にあります<span class="src ext">JAMA2020</span><span class="src vault">IntJLabHematol2022</span>。国内の血小板製剤の使用ガイドライン2025年改訂版も、腰椎穿刺の閾値を一律5万から「2万未満で輸血、2〜5万は抗凝固・DIC・尿毒症などの出血リスクで個別に判断（2D）」に下げました<span class="src vault">JJTC2026</span>。ワルファリン内服下の腰椎穿刺ではtraumatic tapがINR 1.5〜2.0で36.8%、2.1〜2.5で43.7%（正常INR 28.2%）に増えるので、出血合併症より先に髄液の解釈が濁ることを想定します<span class="src ext">JAMA2020</span>。</p>
-<p>硬膜外や脊髄くも膜下（神経軸）のカテーテルの挿入と抜去では、最終投与から空ける時間がUFH予防量で4〜6時間です。LMWHは予防量で12時間、治療量で24時間空けます<span class="src vault">ObstetGynecol2019</span>。薬ごとの時間と血小板数の目安は<a href="https://hiro-oka.github.io/icu-masterclass/resident-epidural-analgesia/#rs-s6-2">硬膜外鎮痛</a>の資料にあります。</p>
 
 <h3 id="rs-s5-6">5-6. 抗血小板薬</h3>
 <p class="rd-lead">抗血小板薬（アスピリン・P2Y12阻害薬）内服中の出血持続にルーチンの血小板輸血は避け（1／C-LD）、薬を止めてから血小板機能が戻るまでの最短時間（表25）とステントの時期を見て、循環器・脳神経外科と個別に決めます<span class="src ext">CritCare2023</span><span class="src ext">Circulation2024</span>。</p>
@@ -11191,8 +11041,6 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h2 id="refs">主要文献</h2>
 <p style="font-size:.9rem;color:var(--muted)">本文中の出典タグ（誌略＋年または試験名）に対応します。</p>
 <ul class="refs">
-<li>Hemostatic abnormalities after trauma resuscitation: challenges and strategies in caring for the critically injured patient. <em>Ann Intensive Care</em>. 2025. doi:10.1186/s13613-025-01587-0</li>
-<li>American College of Obstetricians and Gynecologists. ACOG Practice Bulletin No. 209: Obstetric analgesia and anesthesia. <em>Obstet Gynecol</em>. 2019;133:e208-e225. doi:10.1097/AOG.0000000000003132</li>
 <li>Labbé V, Aissaoui N, Asfar P, et al. Guidelines for the management of atrial fibrillation in adult patients admitted to an intensive care unit. <em>Ann Intensive Care</em>. 2026;16:100159. doi:10.1016/j.aicoj.2026.100159</li>
 <li>Helms J, Iba T, Connors JM, Gando S, Levi M, Meziani F, Levy JH. How to manage coagulopathies in critically ill patients. <em>Intensive Care Med</em>. 2023;49(3):273-290. doi:10.1007/s00134-023-06980-6</li>
 <li>Kleinveld DJB, Hamada SR, Sandroni C. Trauma-induced coagulopathy. <em>Intensive Care Med</em>. 2022;48(11):1642-1645.</li>

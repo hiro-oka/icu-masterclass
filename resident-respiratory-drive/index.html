@@ -5128,6 +5128,7 @@ figure.fig svg.ct-svg{filter:none !important}
 @media print{.ct-fig{grid-template-columns:minmax(0,41fr) minmax(0,26fr);break-inside:avoid;page-break-inside:avoid}.ct-ct{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 /* ===== /図7 ===== */
 @media screen and (min-width:761px){.ts-scroll[data-live][data-cur="1"] .ct-wv .ct-cur{transform:translateX(127.3px)}.ts-scroll[data-live][data-cur="2"] .ct-wv .ct-cur{transform:translateX(207.6px)}.ts-scroll[data-live][data-cur="3"] .ct-wv .ct-cur{transform:translateX(267.8px)}.ts-scroll[data-live][data-cur="4"] .ct-wv .ct-cur{transform:translateX(267.8px)}}
+@media screen and (max-width:760px) and (prefers-reduced-motion:no-preference){.ts-scroll.ts-mrun .ct-wv .ct-cur{display:inline;transition:transform 1.2s ease-in-out}.ts-scroll.ts-mrun[data-cur="3"] .ct-wv .ct-cur{transition-duration:2.4s}.ts-scroll.ts-mrun .ct-pg{transition:opacity .8s ease}.ts-scroll.ts-mrun[data-cur="3"] .ct-pg,.ts-scroll.ts-mrun[data-cur="4"] .ct-pg{opacity:.4}.ts-scroll.ts-mrun .ct-fig [data-st]{transition:opacity 1s ease,visibility 0s}.ts-scroll.ts-mrun .ct-fig .ct-f1{transition:opacity 2.4s ease-in-out,visibility 0s}.ts-scroll.ts-mrun .ct-fig .ct-dif{transition:opacity 1.6s ease,visibility 0s}.ts-scroll.ts-mrun .ct-fig [data-st].ts-hid{transition:opacity .4s ease,visibility 0s linear .4s}.ts-scroll.ts-mrun[data-cur="1"] .ct-wv .ct-cur{transform:translateX(127.3px)}.ts-scroll.ts-mrun[data-cur="2"] .ct-wv .ct-cur{transform:translateX(207.6px)}.ts-scroll.ts-mrun[data-cur="3"] .ct-wv .ct-cur{transform:translateX(267.8px)}.ts-scroll.ts-mrun[data-cur="4"] .ct-wv .ct-cur{transform:translateX(267.8px)}}
 </style>
 <style id="vsim-css">
 /* vent-sim.css — スライダーで動く人工呼吸器の画面（vent-sim.js と組で使う・2026-10-31） */
@@ -6375,7 +6376,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p class="rd-note">略語：図の中に略語はありません</p>
 <p class="figread">この輪のうち、強い努力が肺を傷める部分を、ペンデルフト（図9）と経血管圧（図11）で詳しく見ます。いちばん下の絵の番号は上の箱の順で、赤い点が輪を回ります。右の拡大では、毛細血管から水と赤血球が肺胞へしみ出しています。</p>
 <p>傷んだ肺では、虚脱した部分が液体ではなく固体のようにふるまい、横隔膜の収縮による胸腔内圧の低下が肺全体に均等に伝わりません。横隔膜に近い背側で胸腔内圧が大きく下がり、吸気の初めに腹側の肺がしぼんで、そのガスが背側へ移ります（図9）<span class="src vault">Yoshida AJRCCM2013</span><span class="src vault">Plens ICM2026</span>。</p>
-<figure class="fig ts-fig ts-scroll" data-mo="none" data-labels='["呼気の終わり","強く吸い始める：背側の胸腔内圧が大きく下がる","吸気の初め：空気が腹側から背側へ移る","同じ時点の差分マップ：腹側は含気↓、背側は含気↑"]' data-n="4">
+<figure class="fig ts-fig ts-scroll" data-mo="none" data-mplay="2600" data-labels='["呼気の終わり","強く吸い始める：背側の胸腔内圧が大きく下がる","吸気の初め：空気が腹側から背側へ移る","同じ時点の差分マップ：腹側は含気↓、背側は含気↑"]' data-n="4">
 <div class="ts-scw"><div class="ts-main"><div class="ts-vis">
 <div class="ct-fig">
 <p class="ct-msg">口元の流量ではほとんど分からないまま、吸気の初めに空気が<b>腹側から背側へ</b>移る</p>
@@ -14007,6 +14008,18 @@ figs.forEach(function(f){
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){
       if(!e.isIntersecting||!wide.matches) return; started=true; go(+e.target.getAttribute('data-k')+1); }); },{rootMargin:'-45% 0px -45% 0px',threshold:0});
     sts.forEach(function(s){ io.observe(s); });
+    // スマホ幅（2026-12-14）：段で動く図（figure に data-mplay="<段の間隔ミリ秒>"。呼吸ドライブの CT の図など）は、
+    // 図が画面に入ったら段1から最後まで自動で進めて完成図で止まる。画面から出て戻ったら、もう一度段1から
+    var mp=+(f.getAttribute('data-mplay')||0), mt=null, mon=false;
+    if(mp){
+      new IntersectionObserver(function(es){ es.forEach(function(e){
+        if(wide.matches) return;
+        if(!e.isIntersecting){ if(mon&&e.intersectionRatio===0){ clearInterval(mt); mt=null; mon=false; f.classList.remove('ts-mrun'); go(n); } return; }
+        if(mon||e.intersectionRatio<.35) return; mon=true;
+        f.classList.add('ts-mrun'); go(1); var k=1;
+        mt=setInterval(function(){ k++; if(k>n||wide.matches){ clearInterval(mt); mt=null; return; } go(k); },mp);
+      }); },{threshold:[0,.35]}).observe(vis);
+    }
   }
 });
 window.addEventListener('beforeprint',function(){ figs.forEach(function(f){ if(f._go) f._go(99); }); });
@@ -14331,6 +14344,30 @@ window.VFseen=seen;
       sts.forEach(function(s){ io.observe(s); });
     }
     sts.forEach(function(s){ s.addEventListener('click',function(){ if(!wide.matches) return; if(+s.getAttribute('data-k')!==cur) s.scrollIntoView({behavior:'smooth',block:'center'}); }); });
+    // スマホ幅（2026-12-14）：段ごとの完成図を縦に並べる形のまま、各段の図が画面に入ったら、前の段に無かった物を左から描く
+    // （段1は軸以外の全部）。PC幅の描き方と同じ VFD を使う。これまでスマホ幅では描く動きが無く、図が止まって見えた
+    if(window.VFD&&!NOANI){
+      var NG=/^(title|desc|defs|style)$/i;
+      var axs=[].filter.call(svg.children,function(e){ return !e.classList.contains('vf-fr')&&!NG.test(e.tagName); }).map(function(e){ return e.outerHTML; });
+      var msv=sts.map(function(s){ return s.querySelector('.vf-scr-fig svg'); });
+      var msg=msv.map(function(s){ return s?[].map.call(s.children,function(e){ return e.outerHTML; }):[]; });
+      // 画面から出て戻ったら、もう一度描く（PC幅で段を戻ったときと同じ）
+      var mrun=msv.map(function(){ return null; });
+      var mio=('IntersectionObserver' in window)?new IntersectionObserver(function(es){ es.forEach(function(e){
+        var i=msv.indexOf(e.target); if(i<0||wide.matches) return;
+        if(!e.isIntersecting){ if(mrun[i]&&e.intersectionRatio===0){ var r0=mrun[i]; mrun[i]=null; r0.finish(); } return; }
+        if(mrun[i]||e.intersectionRatio<.45) return; mrun[i]=mdraw(e.target,i)||{finish:function(){}}; }); },{threshold:[0,.45,.7]}):null;
+      function mdraw(s,i){
+          var old=i>0?msg[i-1]:axs;
+          var kids=[].filter.call(s.children,function(e,j){ return !NG.test(e.tagName)&&old.indexOf(msg[i][j])<0; });
+          if(!kids.length) return;
+          var sw=[].filter.call(s.querySelectorAll(SW),function(e){ return !e.parentNode.closest('[data-at]')&&kids.some(function(c){ return c===e||c.contains(e); }); });
+          var pp=kids.filter(function(e){ return sw.indexOf(e)<0&&!(e.classList.contains('vf-w')&&e.classList.contains('is-ghost')); });
+          var tp=sw.filter(function(e){ return e.tagName.toLowerCase()==='path'&&e.classList.contains('vf-w'); });
+          return VFD.run(s,{sweep:sw,pop:pp,tips:tp,x0:B[0],x1:B[1],y0:B[2],y1:B[3],dur:DUR});
+      }
+      if(mio) msv.forEach(function(s){ if(s) mio.observe(s); });
+    }
   } else if(STP){ seen(svg,function(){ if(!run&&cur===0) draw(); });   // 段1が画面に入ったときに1回だけ、波形を左から描く
   } else seen(svg,function(){ if(AUTO) startAuto(); else if(!run) draw(); });
 });

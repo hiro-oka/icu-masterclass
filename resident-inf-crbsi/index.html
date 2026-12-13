@@ -10086,8 +10086,7 @@ window.addEventListener('beforeprint',function(){ figs.forEach(function(f){ if(f
 (function(){
   window.addEventListener('beforeprint', function(){ document.querySelectorAll('details.inf-abd, details.rd-ev').forEach(function(d){ d.open = true; }); });
 })();
-if(!window.__akfxOnce){window.__akfxOnce=1;
-(function(){
+(function(){if(window.__akfx){window.__akfx.scan();return;}window.__akfxOnce=1;
 var force=/[?&]fx=1/.test(location.search);
 var RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
 var still=!force&&((RM&&RM.matches)||/HeadlessChrome/.test(navigator.userAgent)||navigator.webdriver);
@@ -10160,13 +10159,13 @@ TB.prototype.draw=function(){var T=this.T;this.ds.forEach(function(d){var x,y,o=
   d.e.setAttribute('cx',x.toFixed(1));d.e.setAttribute('cy',y.toFixed(1));if(d.sp)d.e.setAttribute('opacity',o.toFixed(2));});};
 TB.prototype.reset=function(){this.build(this.k1);};
 
-var figs=[].slice.call(document.querySelectorAll('[data-fx]')),items=[],raf=0,last=0;
+var items=[],raf=0,last=0;
 function loop(t){var dt=last?Math.min(.05,(t-last)/1000):0;last=t;var any=false;
   items.forEach(function(it){if(!it.run||it.stop)return;any=true;it.fl.forEach(function(f){f.step(dt);});});
   if(any)raf=requestAnimationFrame(loop);else{raf=0;last=0;}}
 function kick(){if(!raf){last=0;raf=requestAnimationFrame(loop);}}
 function build(it){it.fl.forEach(function(f){var k=kpx(f.p.ownerSVGElement);if(k)f.build(k);});it.built=true;}
-figs.forEach(function(fig){
+function claim(fig){if(fig._fx)return;
   var it={fig:fig,fl:[],run:false,stop:false,built:false};
   [].forEach.call(fig.querySelectorAll('path.fx-p'),function(p){it.fl.push(new Flow(p));});
   var tb=fig.querySelector('path.fx-tb');if(tb){it.tb=new TB(tb,fig);it.fl.push(it.tb);}
@@ -10179,47 +10178,14 @@ figs.forEach(function(fig){
   if(btn)btn.addEventListener('click',function(){it.stop=!it.stop;fig.classList.toggle('fx-run',it.run&&!it.stop);btn.setAttribute('aria-pressed',it.stop?'true':'false');
     btn.querySelector('span').textContent=it.stop?'再生':'一時停止';if(!it.stop)kick();});
   new IntersectionObserver(function(es){es.forEach(function(e){it.run=e.isIntersecting;fig.classList.toggle('fx-run',it.run&&!it.stop);if(it.run){if(!it.built)build(it);kick();}});},{threshold:.15}).observe(fig);
-});
+}
 var rt=0;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){items.forEach(function(it){if(it.built)build(it);});},250);});
 if(RM&&RM.addEventListener)RM.addEventListener('change',function(e){if(e.matches&&!force){items.forEach(function(it){it.stop=true;it.fig.classList.remove('fx-live');it.fl.forEach(function(f){if(f.g)f.g.style.display='none';});});}});
 window.AKFX={items:items,still:still};
-/* 回路のトラブルの場面：圧計の札・詰まりの印・下の説明を切り替える */
-var on=false;
-[].forEach.call(document.querySelectorAll('.ak-trf'),function(f){
-  var sc=JSON.parse(f.getAttribute('data-sc')),bs=[].slice.call(f.querySelectorAll('.ak-tr-sc button')),ps=[].slice.call(f.querySelectorAll('.ak-tr-p'));
-  var W=JSON.parse(f.getAttribute('data-w'));
-  function sel(k){f.setAttribute('data-sel',k);var g=(sc[k]||{}).g||{};
-    bs.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-k')===k?'true':'false');});
-    ps.forEach(function(p){p.hidden=p.getAttribute('data-k')!==k;});
-    Object.keys(W).forEach(function(n){var st=g[n]||'',dir=st.replace('!','').replace('~',''),al=st.indexOf('!')>=0,mu=st.indexOf('~')>=0;
-      var bd=f.querySelector('.bd[data-g="'+n+'"]');if(bd){bd.setAttribute('class','bd'+(dir?' '+dir:'')+(mu?' mu':''));var t=bd.querySelector('text');if(t)t.textContent=dir==='up'?'▲':'▼';}
-      var pg=f.querySelector('[data-pg="'+n+'"]');if(pg)pg.classList.toggle('al',al);
-      var o=f.querySelector('.ak-tr-g [data-g="'+n+'"]');if(o){o.className=(dir||'')+(al?' al':'');o.querySelector('b').textContent=W[n][dir||'0']+(mu?'ことがある':'');}});
-    var it=f._fx;if(it&&it.tb){it.tb.set(k);}}
-  bs.forEach(function(b){b.addEventListener('click',function(){sel(b.getAttribute('data-k'));});});
-  if(bs.length){on=true;sel('normal');}
-});
-if(on)document.documentElement.classList.add('ak-tr-on');
-window.addEventListener('beforeprint',function(){[].forEach.call(document.querySelectorAll('.ak-tr-p'),function(p){p.hidden=false;});});
-/* 回路の全体図のモードのタブ（CHD・CHF・CHDF） */
-[].forEach.call(document.querySelectorAll('.ak-asmf'),function(w){
-  var sv=w.querySelector('svg.nj-ov'),an=sv?[].slice.call(sv.querySelectorAll('animate[data-mb]')):[];
-  if(!an.length||still||!('IntersectionObserver' in window)||!sv.pauseAnimations)return;
-  var on=false,vis=false,stop=false;
-  function upd(){if(vis&&!stop){if(!on){on=true;an.forEach(function(a){a.beginElement();});}sv.unpauseAnimations();}else sv.pauseAnimations();}
-  new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;upd();});},{threshold:.15}).observe(w);
-  var fig=w.closest('figure'),btn=fig&&fig.querySelector('.ak-fx-btn');
-  if(btn)btn.addEventListener('click',function(){setTimeout(function(){stop=btn.getAttribute('aria-pressed')==='true';upd();},0);});
-  window.addEventListener('beforeprint',function(){sv.setCurrentTime(0);sv.pauseAnimations();});
-  window.addEventListener('afterprint',upd);
-});
-[].forEach.call(document.querySelectorAll('.ak-asmf'),function(w){var bs=[].slice.call(w.querySelectorAll('.ak-asm-tabs button'));
-  bs.forEach(function(b){b.addEventListener('click',function(){w.setAttribute('data-mode',b.getAttribute('data-mode'));bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});});
-  /* 補充液を入れる場所（後希釈・前希釈） */
-  var ds=[].slice.call(w.querySelectorAll('.ak-dil button'));
-  ds.forEach(function(b){b.addEventListener('click',function(){w.setAttribute('data-dil',b.getAttribute('data-dil'));ds.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});});});});
+function scan(){[].forEach.call(document.querySelectorAll('[data-fx]'),claim);}
+window.__akfx={scan:scan};scan();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);
 })();
-}
 (function(){
   /* 重症度の判定（図2） */
   var R = ['', 'Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ'];

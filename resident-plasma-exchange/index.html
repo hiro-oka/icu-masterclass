@@ -3351,13 +3351,16 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
   color:#fff;text-align:center;font-size:.86em;line-height:1.5;font-weight:700}
 .fco-co.r{border-left-color:#b0324f}.fco-co.r i.fco-n{background:#b0324f}
 .fco-co.on{border-color:#0f7b7b;box-shadow:0 0 0 3px #0f7b7b33}.fco-co.r.on{border-color:#b0324f;box-shadow:0 0 0 3px #b0324f33}
+.fco-co.c-violet{border-left-color:#5b3f98}.fco-co.c-violet i.fco-n{background:#5b3f98}
+.fco-co.c-orange{border-left-color:#b3561a}.fco-co.c-orange i.fco-n{background:#b3561a}
+.fco-co.c-sub{border-left-color:#4f5864}.fco-co.c-sub i.fco-n{background:#4f5864}
 .fco-co .nvs-bars{margin-top:.25rem}
 svg.fco-ln{display:none!important;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
 svg.fco-ln line{stroke-linecap:round}
 svg.fco-ln line.fco-hl{stroke:#fff;stroke-width:4;opacity:.85}
 svg.fco-ln line.fco-l{stroke:#5b6770;stroke-width:1.6}
 svg.fco-ln circle{fill:#5b6770}
-.nvs .fco-cw .nvs-tag,.fco-cw .rl-pin{z-index:3}
+.nvs .fco-cw .nvs-tag,.fco-cw .rl-pin,.fco-cw .pin{z-index:3}
 @media screen and (min-width:900px){
   .fco-band{display:grid!important;grid-template-columns:minmax(0,1fr);padding:.5rem 0}
   .fco-band>.fco-co{grid-area:1/1;width:max-content;transform:translateX(-50%)}
@@ -3365,8 +3368,19 @@ svg.fco-ln circle{fill:#5b6770}
   .fco-band:empty{display:none!important}
   svg.fco-ln{display:block!important}
   .nvs.fco-on .nvs-wrap{grid-template-columns:minmax(0,1fr)}
-  .nvs.fco-on ol.nvs-list>li.fco-x,ol.rl-key>li.fco-x{display:none}
-  .nvs.fco-on .fco-all ol.nvs-list,ol.rl-key.fco-all{display:none}
+  .nvs.fco-on ol.nvs-list>li.fco-x,ol.rl-key>li.fco-x,ol.sh-ilk>li.fco-x,ol.dr-pic-key>li.fco-x{display:none}
+  .nvs.fco-on .fco-all ol.nvs-list,ol.rl-key.fco-all,ol.sh-ilk.fco-all,ol.dr-pic-key.fco-all{display:none}
+  .dr-pic.fco-on{grid-template-columns:minmax(0,1fr)}
+  /* 左右の列（mode side）：絵の列の左右に、札と同じ高さで並べる。重なりは JS が押し分ける */
+  .fco-cw.fco-side{display:grid;grid-template-columns:var(--fco-cols);column-gap:0;align-items:stretch}
+  .fco-side>.fco-band{display:block!important;position:relative;padding:0;min-width:0;grid-row:1}
+  .fco-side>.fco-band:empty{display:none!important}
+  .fco-side>.fco-l{grid-column:1}.fco-side>.fco-r{grid-column:3}
+  .fco-side>:not(.fco-band):not(svg){grid-column:2;grid-row:1;max-width:none!important;margin:0!important;min-width:0}
+  .fco-side .fco-band>.fco-co{position:absolute;width:auto;max-width:none;margin:0!important;transform:translateY(-50%)}
+  .fco-side .fco-l>.fco-co{left:0;right:18px}.fco-side .fco-r>.fco-co{left:18px;right:0}
+  /* 呼吸ドライブ 図4：絵の札の数字をほかの教材の札（.pin）と同じくらいに（題は吹き出しが受け持つ）。大きいままだと fig_fit が SVG だけを縮め、札が絵からずれる */
+  .fco-side .nj-ov .drp-b{r:26px}.fco-side .nj-ov text.drp-n{font-size:24px}
 }
 </style>
 </head>
@@ -3428,7 +3442,7 @@ svg.fco-ln circle{fill:#5b6770}
 <h1 id="top">血漿交換（TPE）</h1>
 <p class="sub">何を抜き、何を戻し、何が一緒に抜けるか — 仕組み・処方の量・置換液と抗凝固・一緒に抜けるもの・適応の読み方・TTPとTMA・神経疾患・肺腎と肝・敗血症とその他・落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-14</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-15</span></p>
 
 <div class="tools">
 <a class="btn pri" href="https://hiro-oka.github.io/icu-masterclass/resident-plasma-exchange-lecture/">🎞 スライド</a>
@@ -10862,7 +10876,7 @@ window.TS={go:function(i,k){var f=figs[i]; if(f&&f._go) f._go(k,false);}, play:f
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
-<script id="fig-fit-js" data-ver="2026-12-14e">
+<script id="fig-fit-js" data-ver="2026-12-15b">
 (function(){
 if(window.__figFit) return; window.__figFit=1;
 var D=document, PCMAX=1.30, PCMED=1.15, SPMAX=1.30, OFF=window.FIGFIT_OFF||[];
@@ -10909,13 +10923,20 @@ function fitFig(f,B,wide){
   var svgs=[].filter.call(f.querySelectorAll('svg'),function(s){ return !(s.parentElement&&s.parentElement.closest('svg'))&&!s.closest(SKIP); });
   svgs.forEach(function(s){
     var r=s.getBoundingClientRect(); if(r.width<80) return;
-    var st=stats(runs(s,true)); if(!st) return;
+    var rs=runs(s,true), st=stats(rs); if(!st) return;
     var k=Math.min(1, 0.99*(wide?PCMAX:SPMAX)*B/st.max, wide?0.99*PCMED*B/st.med:1);
     // 縮めすぎない：図の中の文字の中央値が本文の0.95倍（スマホ幅は0.85倍）を、下から1割が13px（スマホ幅は11px）を下回るほどは縮めない。
     // 1つだけ大きな文字（大きな数字など）のために図全体を小さくしない。そうして残った大きな文字は、下で1つずつ上限まで下げる
     var floor=wide?Math.max(13/st.p10, 0.95*B/st.med):Math.max(11/st.p10, 0.85*B/st.med); if(k<floor) k=Math.min(1,floor);
     if(k>0.995) return;
-    var t=holder(s), w=t.getBoundingClientRect().width/z(t);
+    var t=holder(s);
+    if(t===s&&/^(absolute|fixed)$/.test(getComputedStyle(s).position)){
+      // 絵の上に重ねた層（入れ物ごと縮める札の組ではないもの）：箱を縮めると下の絵とずれる。層の文字だけを k 倍にする（先に全部測ってから書く。tspan の二重掛けを防ぐ）
+      var fz=rs.map(function(q){ return [q[2], parseFloat(getComputedStyle(q[2]).fontSize)]; });
+      fz.forEach(function(q){ if(q[0].hasAttribute('data-ffs')) return; q[0].style.setProperty('font-size',(q[1]*k).toFixed(2)+'px','important'); q[0].setAttribute('data-ffs','1'); });
+      return;
+    }
+    var w=t.getBoundingClientRect().width/z(t);
     t.style.setProperty('max-width',(w*k).toFixed(1)+'px','important'); t.style.setProperty('margin-left','auto','important'); t.style.setProperty('margin-right','auto','important');
     t.setAttribute('data-ffw','1');
   });
@@ -10934,10 +10955,14 @@ function fitFig(f,B,wide){
     var fs=parseFloat(getComputedStyle(el).fontSize);
     el.style.setProperty('font-size',(fs*cap*0.99/e).toFixed(2)+'px','important'); el.setAttribute('data-ffs','1'); });
 }
-var busy=false;
-function fitAll(){ busy=false; var B=bodyPx(), wide=innerWidth>600;
+var busy=false, lastB=0;
+function fitAll(){ busy=false; var B=bodyPx(), wide=innerWidth>600; lastB=B;
   [].forEach.call(D.querySelectorAll('main figure.fig'),function(f){ try{ fitFig(f,B,wide); }catch(e){} });
   D.documentElement.setAttribute('data-ff-done','1'); }
+// 図の中の画像が後から読み込まれたら、その図だけ測り直す
+D.addEventListener('load',function(e){ var t=e.target; if(!lastB||!t||t.tagName!=='IMG'||!t.closest) return;
+  var f=t.closest('main figure.fig'); if(!f||f.__ffT) return;
+  f.__ffT=setTimeout(function(){ f.__ffT=0; requestAnimationFrame(function(){ try{ fitFig(f,lastB,innerWidth>600); }catch(e){} }); },120); },true);
 function later(){ if(busy) return; busy=true; setTimeout(function(){ requestAnimationFrame(fitAll); },120); }
 if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',later); else later();
 addEventListener('load',later);
@@ -10951,16 +10976,26 @@ function tn(t){return (t.getAttribute('data-n')||t.textContent).trim();}
 function hit(P,tags,n){for(var i=0;i+1<P.length;i++){var x1=P[i][0],y1=P[i][1],x2=P[i+1][0],y2=P[i+1][1],dx=x2-x1,dy=y2-y1,L2=dx*dx+dy*dy;
  for(var j=0;j<tags.length;j++){var t=tags[j];if(t.n===n)continue;var u=L2?((t.x-x1)*dx+(t.y-y1)*dy)/L2:0;u=Math.max(0,Math.min(1,u));
   var ex=x1+u*dx-t.x,ey=y1+u*dy-t.y;if(Math.sqrt(ex*ex+ey*ey)<t.r+4)return 1;}}return 0;}
+function side(cw){ // 左右の列：札の高さに置き、重なれば押し分ける
+[].forEach.call(cw.querySelectorAll('.fco-side>.fco-l,.fco-side>.fco-r'),function(b){var H=b.clientHeight;if(!H)return; // zoom のかかった図でも style.top と同じ単位（offset 系）でそろえる
+ var cs=[].map.call(b.querySelectorAll('.fco-co'),function(c){c.style.transform='none';return {c:c,h:c.offsetHeight,y:parseFloat(c.getAttribute('data-y'))/100*H};});
+ cs.sort(function(p,q){return p.y-q.y;});var g=10,prev=-1e9;
+ cs.forEach(function(o){o.t=Math.max(o.y-o.h/2,prev+g,0);prev=o.t+o.h;});
+ for(var i=cs.length-1;i>=0;i--){var lim=i===cs.length-1?H-cs[i].h:cs[i+1].t-g-cs[i].h;if(cs[i].t>lim)cs[i].t=Math.max(0,lim);}
+ cs.forEach(function(o){o.c.style.top=o.t+'px';});});}
 function draw(cw){var svg=cw.querySelector('svg.fco-ln');if(!svg||getComputedStyle(svg).display==='none')return;
+if(cw.classList.contains('fco-side'))side(cw);
 var R=cw.getBoundingClientRect();if(!R.width)return;svg.setAttribute('viewBox','0 0 '+R.width+' '+R.height);
-var tags=[].map.call(cw.querySelectorAll('.nvs-tag,.rl-pin'),function(t){var b=t.getBoundingClientRect();
+var tags=[].map.call(cw.querySelectorAll('.nvs-tag,.rl-pin,.pin,.drp-b'),function(t){var b=t.getBoundingClientRect();
  return {n:tn(t),x:b.left+b.width/2-R.left,y:b.top+b.height/2-R.top,r:b.width/2,w:b.width};}),h='';
-[].forEach.call(cw.querySelectorAll('.fco-co'),function(c){var n=c.getAttribute('data-n'),top=c.parentNode.classList.contains('fco-t'),a=c.getBoundingClientRect();
+[].forEach.call(cw.querySelectorAll('.fco-co'),function(c){var n=c.getAttribute('data-n'),pc=c.parentNode.classList,top=pc.contains('fco-t'),
+ sd=pc.contains('fco-l')?-1:pc.contains('fco-r')?1:0,a=c.getBoundingClientRect();
  if(!a.width)return;var l=a.left-R.left+14,rr=a.right-R.left-14,ay=(top?a.bottom:a.top)-R.top;
  tags.forEach(function(t){if(t.n!==n||!t.w)return;var r=t.r+3,ax=Math.max(l,Math.min(rr,t.x));
+  if(sd){ax=(sd<0?a.right:a.left)-R.left;ay=Math.max(a.top-R.top+12,Math.min(a.bottom-R.top-12,t.y));}
   var dx=t.x-ax,dy=t.y-ay,L=Math.sqrt(dx*dx+dy*dy);if(L<r+6)return;
   var P=[[ax,ay],[t.x-dx/L*r,t.y-dy/L*r]];
-  if(hit(P,tags,n)){ // まっすぐ引くとほかの札に重なる：札の横に逃げてから、横から札へ入る（かぎ形）
+  if(!sd&&hit(P,tags,n)){ // まっすぐ引くとほかの札に重なる：札の横に逃げてから、横から札へ入る（かぎ形）
    var side=(l+rr)/2>=t.x?1:-1,best=null;[side,-side].forEach(function(sd){if(best)return;var lx=t.x+sd*(t.w+8),Q=[[Math.max(l,Math.min(rr,lx)),ay],[lx,ay],[lx,t.y],[t.x+sd*r,t.y]];
     if(Q[0][0]!==lx)Q.splice(1,0,[Q[0][0],ay+(top?6:-6)],[lx,ay+(top?6:-6)]),Q.splice(3,1);if(!hit(Q,tags,n))best=Q;});if(best)P=best;}
   for(var i=0;i+1<P.length;i++){var p='x1="'+P[i][0].toFixed(1)+'" y1="'+P[i][1].toFixed(1)+'" x2="'+P[i+1][0].toFixed(1)+'" y2="'+P[i+1][1].toFixed(1)+'"';

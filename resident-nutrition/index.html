@@ -3201,8 +3201,39 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 .irl.is-narrow .irl-l.is-sm .irl-t{display:inline-block}
 .irl.is-narrow .irl-l.is-sm .irl-n{display:none}
 .irl-key li.is-sm{display:none}
+.irl.is-narrow .irl-key:not(:has(li:not(.is-sm))){display:none}
 @media (prefers-color-scheme:dark){.irl-pan{box-shadow:0 0 0 5px #dfe5ea;margin:5px;width:calc(100% - 10px)}}
 @media print{.irl-pan{box-shadow:none;margin:0;width:100%}.irl .irl-l .irl-t{display:inline!important}.irl .irl-l .irl-n,.irl .irl-key{display:none!important}}
+</style>
+<style id="fco-css">
+/* 番号の札の説明を図の中の吹き出しへ（2026-12-14。VV-ECMO と同じ形） */
+.fco-cw{position:relative;container-type:inline-size}
+.fco-band{display:none!important}
+.fco-co{box-sizing:border-box;background:#fff;border:1.5px solid #d3dbe1;border-left:5px solid #0f7b7b;border-radius:8px;
+  padding:.32em .6em .38em;font-size:clamp(14px,1.55cqw,16px);line-height:1.5;color:#3d4650;text-align:left;
+  box-shadow:0 1px 4px rgba(0,0,0,.12);transition:box-shadow .3s,border-color .3s;position:relative;z-index:4}
+.fco-co b.fco-h{display:block;color:#1f2328;font-size:1.07em;font-weight:700;line-height:1.4}
+.fco-co i.fco-n{font-style:normal;display:inline-block;min-width:1.55em;padding:0 .3em;margin-right:.35em;border-radius:1em;background:#0f7b7b;
+  color:#fff;text-align:center;font-size:.86em;line-height:1.5;font-weight:700}
+.fco-co.r{border-left-color:#b0324f}.fco-co.r i.fco-n{background:#b0324f}
+.fco-co.on{border-color:#0f7b7b;box-shadow:0 0 0 3px #0f7b7b33}.fco-co.r.on{border-color:#b0324f;box-shadow:0 0 0 3px #b0324f33}
+.fco-co .nvs-bars{margin-top:.25rem}
+svg.fco-ln{display:none!important;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
+svg.fco-ln line{stroke-linecap:round}
+svg.fco-ln line.fco-hl{stroke:#fff;stroke-width:4;opacity:.85}
+svg.fco-ln line.fco-l{stroke:#5b6770;stroke-width:1.6}
+svg.fco-ln circle{fill:#5b6770}
+.nvs .fco-cw .nvs-tag,.fco-cw .rl-pin{z-index:3}
+@media screen and (min-width:900px){
+  .fco-band{display:grid!important;grid-template-columns:minmax(0,1fr);padding:.5rem 0}
+  .fco-band>.fco-co{grid-area:1/1;width:max-content;transform:translateX(-50%)}
+  .fco-t{align-items:end}.fco-b{align-items:start}
+  .fco-band:empty{display:none!important}
+  svg.fco-ln{display:block!important}
+  .nvs.fco-on .nvs-wrap{grid-template-columns:minmax(0,1fr)}
+  .nvs.fco-on ol.nvs-list>li.fco-x,ol.rl-key>li.fco-x{display:none}
+  .nvs.fco-on .fco-all ol.nvs-list,ol.rl-key.fco-all{display:none}
+}
 </style>
 </head>
 <body data-refstyle="1">
@@ -5426,13 +5457,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="rl-grid" style="grid-template-columns:minmax(0,46fr) minmax(0,40.2fr)">
 <div class="rl-col">
 <div class="rl-h">循環が安定：経腸栄養を進めてよい</div>
-<div class="rl-pan" role="img" aria-label="血流の保たれた腸と、ショックで血流が少ない腸に経腸栄養が入る絵" style="aspect-ratio:644/737"><div class="rl-bg" style="background-size:217.391% 126.582%;background-position:0% 0%"></div><svg class="rl-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="rl-halo" x1="47.826" y1="8.861" x2="59.783" y2="20.253" vector-effect="non-scaling-stroke"/><line x1="47.826" y1="8.861" x2="59.783" y2="20.253" vector-effect="non-scaling-stroke"/><line class="rl-halo" x1="91.304" y1="78.481" x2="80.435" y2="70.886" vector-effect="non-scaling-stroke"/><line x1="91.304" y1="78.481" x2="80.435" y2="70.886" vector-effect="non-scaling-stroke"/></svg><span class="rl-pin" style="left:10.87%;top:50.633%">1</span><span class="rl-pin" style="left:47.826%;top:8.861%">2</span><span class="rl-pin" style="left:91.304%;top:78.481%">3</span></div>
-<ol class="rl-key"><li><span class="rl-n">1</span><span>腸への血流が保たれている（太い矢印）</span></li><li><span class="rl-n">2</span><span>経腸栄養の管。胃から腸へ栄養が入る</span></li><li><span class="rl-n">3</span><span>血流が足りるので、栄養を消化して吸収できる</span></li></ol>
+<div class="fco-cw" data-fco="重症患者の栄養療法|図10|0"><!--fco1--><div class="fco-band fco-t"><div class="fco-co" data-n="1" style="margin-left:23.00%;max-width:46.00%"><i class="fco-n">1</i>腸への血流が保たれている（太い矢印）</div><div class="fco-co" data-n="2" style="margin-left:71.00%;max-width:46.00%"><i class="fco-n">2</i>経腸栄養の管。胃から腸へ栄養が入る</div></div><!--fco2--><div class="rl-pan" role="img" aria-label="血流の保たれた腸と、ショックで血流が少ない腸に経腸栄養が入る絵" style="aspect-ratio:644/737"><div class="rl-bg" style="background-size:217.391% 126.582%;background-position:0% 0%"></div><svg class="rl-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="rl-halo" x1="47.826" y1="8.861" x2="59.783" y2="20.253" vector-effect="non-scaling-stroke"/><line x1="47.826" y1="8.861" x2="59.783" y2="20.253" vector-effect="non-scaling-stroke"/><line class="rl-halo" x1="91.304" y1="78.481" x2="80.435" y2="70.886" vector-effect="non-scaling-stroke"/><line x1="91.304" y1="78.481" x2="80.435" y2="70.886" vector-effect="non-scaling-stroke"/></svg><span class="rl-pin" style="left:10.87%;top:50.633%">1</span><span class="rl-pin" style="left:47.826%;top:8.861%">2</span><span class="rl-pin" style="left:91.304%;top:78.481%">3</span></div><!--fco3--><div class="fco-band fco-b"><div class="fco-co" data-n="3" style="margin-left:77.00%;max-width:46.00%"><i class="fco-n">3</i>血流が足りるので、栄養を消化して吸収できる</div></div><svg class="fco-ln" aria-hidden="true"></svg></div><!--/fco-->
+<ol class="rl-key fco-all"><li class="fco-x"><span class="rl-n">1</span><span>腸への血流が保たれている（太い矢印）</span></li><li class="fco-x"><span class="rl-n">2</span><span>経腸栄養の管。胃から腸へ栄養が入る</span></li><li class="fco-x"><span class="rl-n">3</span><span>血流が足りるので、栄養を消化して吸収できる</span></li></ol>
 </div>
 <div class="rl-col">
 <div class="rl-h">ショック中に目標量近くまで入れる：腸管虚血が起きうる</div>
-<div class="rl-pan" role="img" aria-label="血流の保たれた腸と、ショックで血流が少ない腸に経腸栄養が入る絵" style="aspect-ratio:563/737"><div class="rl-bg" style="background-size:248.756% 126.582%;background-position:76.923% 0%"></div><svg class="rl-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="rl-halo" x1="9.95" y1="48.101" x2="11.194" y2="57.595" vector-effect="non-scaling-stroke"/><line x1="9.95" y1="48.101" x2="11.194" y2="57.595" vector-effect="non-scaling-stroke"/><line class="rl-halo" x1="49.751" y1="17.722" x2="64.677" y2="37.975" vector-effect="non-scaling-stroke"/><line x1="49.751" y1="17.722" x2="64.677" y2="37.975" vector-effect="non-scaling-stroke"/><line class="rl-halo" x1="93.284" y1="81.646" x2="89.552" y2="70.886" vector-effect="non-scaling-stroke"/><line x1="93.284" y1="81.646" x2="89.552" y2="70.886" vector-effect="non-scaling-stroke"/></svg><span class="rl-pin" style="left:9.95%;top:48.101%">4</span><span class="rl-pin" style="left:49.751%;top:17.722%">5</span><span class="rl-pin is-warn" style="left:93.284%;top:81.646%">6</span></div>
-<ol class="rl-key"><li><span class="rl-n">4</span><span>ショックで腸への血流が少ない（細い矢印）。腸の色がくすむ</span></li><li><span class="rl-n">5</span><span>腸の中に目標量に近い栄養が入る（青）。消化には血流が要る</span></li><li><span class="rl-n is-warn">6</span><span>血流が足りず、腸管虚血が起きうる</span></li></ol>
+<div class="fco-cw" data-fco="重症患者の栄養療法|図10|1"><!--fco1--><div class="fco-band fco-t"><div class="fco-co" data-n="4" style="margin-left:23.00%;max-width:46.00%"><i class="fco-n">4</i>ショックで腸への血流が少ない（細い矢印）。腸の色がくすむ</div><div class="fco-co" data-n="5" style="margin-left:71.00%;max-width:46.00%"><i class="fco-n">5</i>腸の中に目標量に近い栄養が入る（青）。消化には血流が要る</div></div><!--fco2--><div class="rl-pan" role="img" aria-label="血流の保たれた腸と、ショックで血流が少ない腸に経腸栄養が入る絵" style="aspect-ratio:563/737"><div class="rl-bg" style="background-size:248.756% 126.582%;background-position:76.923% 0%"></div><svg class="rl-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="rl-halo" x1="9.95" y1="48.101" x2="11.194" y2="57.595" vector-effect="non-scaling-stroke"/><line x1="9.95" y1="48.101" x2="11.194" y2="57.595" vector-effect="non-scaling-stroke"/><line class="rl-halo" x1="49.751" y1="17.722" x2="64.677" y2="37.975" vector-effect="non-scaling-stroke"/><line x1="49.751" y1="17.722" x2="64.677" y2="37.975" vector-effect="non-scaling-stroke"/><line class="rl-halo" x1="93.284" y1="81.646" x2="89.552" y2="70.886" vector-effect="non-scaling-stroke"/><line x1="93.284" y1="81.646" x2="89.552" y2="70.886" vector-effect="non-scaling-stroke"/></svg><span class="rl-pin" style="left:9.95%;top:48.101%">4</span><span class="rl-pin" style="left:49.751%;top:17.722%">5</span><span class="rl-pin is-warn" style="left:93.284%;top:81.646%">6</span></div><!--fco3--><div class="fco-band fco-b"><div class="fco-co r" data-n="6" style="margin-left:77.00%;max-width:46.00%"><i class="fco-n">6</i>血流が足りず、腸管虚血が起きうる</div></div><svg class="fco-ln" aria-hidden="true"></svg></div><!--/fco-->
+<ol class="rl-key fco-all"><li class="fco-x"><span class="rl-n">4</span><span>ショックで腸への血流が少ない（細い矢印）。腸の色がくすむ</span></li><li class="fco-x"><span class="rl-n">5</span><span>腸の中に目標量に近い栄養が入る（青）。消化には血流が要る</span></li><li class="fco-x"><span class="rl-n is-warn">6</span><span>血流が足りず、腸管虚血が起きうる</span></li></ol>
 </div>
 </div>
 </div></div>
@@ -5490,8 +5521,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="rl-grid" style="grid-template-columns:minmax(0,58.8fr) minmax(0,41.2fr)">
 <div class="rl-col">
 <div class="rl-h">糖が入り、インスリンが出る</div>
-<div class="rl-pan" role="img" aria-label="ブドウ糖の点滴、膵臓から出るインスリン、細胞の中へ移るリン、カリウム、マグネシウムと、それが減った血液の絵" style="aspect-ratio:823/569"><div class="rl-bg" style="background-size:170.068% 163.934%;background-position:0% 15.385%"></div><svg class="rl-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="rl-halo" x1="22.959" y1="39.344" x2="14.456" y2="26.23" vector-effect="non-scaling-stroke"/><line x1="22.959" y1="39.344" x2="14.456" y2="26.23" vector-effect="non-scaling-stroke"/><line class="rl-halo" x1="68.027" y1="29.508" x2="76.531" y2="39.344" vector-effect="non-scaling-stroke"/><line x1="68.027" y1="29.508" x2="76.531" y2="39.344" vector-effect="non-scaling-stroke"/><line class="rl-halo" x1="85.034" y1="85.246" x2="81.633" y2="68.852" vector-effect="non-scaling-stroke"/><line x1="85.034" y1="85.246" x2="81.633" y2="68.852" vector-effect="non-scaling-stroke"/></svg><span class="rl-pin" style="left:22.959%;top:39.344%">1</span><span class="rl-pin" style="left:68.027%;top:29.508%">2</span><span class="rl-pin" style="left:85.034%;top:85.246%">3</span></div>
-<ol class="rl-key"><li><span class="rl-n">1</span><span>ブドウ糖（再栄養）が血液に入る（青い六角形）</span></li><li><span class="rl-n">2</span><span>膵臓からインスリンが出る</span></li><li><span class="rl-n">3</span><span>インスリン（小さな粒）が、糖と一緒に P、K、Mg を細胞の中へ動かす</span></li></ol>
+<div class="fco-cw" data-fco="重症患者の栄養療法|図11|0"><!--fco1--><div class="fco-band fco-t"><div class="fco-co" data-n="1" style="margin-left:23.00%;max-width:46.00%"><i class="fco-n">1</i>ブドウ糖（再栄養）が血液に入る（青い六角形）</div><div class="fco-co" data-n="2" style="margin-left:71.00%;max-width:46.00%"><i class="fco-n">2</i>膵臓からインスリンが出る</div></div><!--fco2--><div class="rl-pan" role="img" aria-label="ブドウ糖の点滴、膵臓から出るインスリン、細胞の中へ移るリン、カリウム、マグネシウムと、それが減った血液の絵" style="aspect-ratio:823/569"><div class="rl-bg" style="background-size:170.068% 163.934%;background-position:0% 15.385%"></div><svg class="rl-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line class="rl-halo" x1="22.959" y1="39.344" x2="14.456" y2="26.23" vector-effect="non-scaling-stroke"/><line x1="22.959" y1="39.344" x2="14.456" y2="26.23" vector-effect="non-scaling-stroke"/><line class="rl-halo" x1="68.027" y1="29.508" x2="76.531" y2="39.344" vector-effect="non-scaling-stroke"/><line x1="68.027" y1="29.508" x2="76.531" y2="39.344" vector-effect="non-scaling-stroke"/><line class="rl-halo" x1="85.034" y1="85.246" x2="81.633" y2="68.852" vector-effect="non-scaling-stroke"/><line x1="85.034" y1="85.246" x2="81.633" y2="68.852" vector-effect="non-scaling-stroke"/></svg><span class="rl-pin" style="left:22.959%;top:39.344%">1</span><span class="rl-pin" style="left:68.027%;top:29.508%">2</span><span class="rl-pin" style="left:85.034%;top:85.246%">3</span></div><!--fco3--><div class="fco-band fco-b"><div class="fco-co" data-n="3" style="margin-left:77.00%;max-width:46.00%"><i class="fco-n">3</i>インスリン（小さな粒）が、糖と一緒に P、K、Mg を細胞の中へ動かす</div></div><svg class="fco-ln" aria-hidden="true"></svg></div><!--/fco-->
+<ol class="rl-key fco-all"><li class="fco-x"><span class="rl-n">1</span><span>ブドウ糖（再栄養）が血液に入る（青い六角形）</span></li><li class="fco-x"><span class="rl-n">2</span><span>膵臓からインスリンが出る</span></li><li class="fco-x"><span class="rl-n">3</span><span>インスリン（小さな粒）が、糖と一緒に P、K、Mg を細胞の中へ動かす</span></li></ol>
 </div>
 <div class="rl-col">
 <div class="rl-h">→ 細胞の中へ移り、血液から減る</div>
@@ -8129,5 +8160,34 @@ var li=e.querySelector('.irl-key li[data-k="'+(i+1)+'"]');if(li)li.classList.tog
 if(!sm){n++;l.querySelector('.irl-n').textContent=n;if(li)li.querySelector('.irl-n').textContent=n}})})}
 if('ResizeObserver'in window){var o=new ResizeObserver(f);document.querySelectorAll('.irl[data-nw]').forEach(function(e){o.observe(e)})}
 window.addEventListener('resize',f);document.addEventListener('DOMContentLoaded',f);f()})();</script>
+<script id="fco-js">(function(){if(window.__fco)return;window.__fco=1;
+function tn(t){return (t.getAttribute('data-n')||t.textContent).trim();}
+function hit(P,tags,n){for(var i=0;i+1<P.length;i++){var x1=P[i][0],y1=P[i][1],x2=P[i+1][0],y2=P[i+1][1],dx=x2-x1,dy=y2-y1,L2=dx*dx+dy*dy;
+ for(var j=0;j<tags.length;j++){var t=tags[j];if(t.n===n)continue;var u=L2?((t.x-x1)*dx+(t.y-y1)*dy)/L2:0;u=Math.max(0,Math.min(1,u));
+  var ex=x1+u*dx-t.x,ey=y1+u*dy-t.y;if(Math.sqrt(ex*ex+ey*ey)<t.r+4)return 1;}}return 0;}
+function draw(cw){var svg=cw.querySelector('svg.fco-ln');if(!svg||getComputedStyle(svg).display==='none')return;
+var R=cw.getBoundingClientRect();if(!R.width)return;svg.setAttribute('viewBox','0 0 '+R.width+' '+R.height);
+var tags=[].map.call(cw.querySelectorAll('.nvs-tag,.rl-pin'),function(t){var b=t.getBoundingClientRect();
+ return {n:tn(t),x:b.left+b.width/2-R.left,y:b.top+b.height/2-R.top,r:b.width/2,w:b.width};}),h='';
+[].forEach.call(cw.querySelectorAll('.fco-co'),function(c){var n=c.getAttribute('data-n'),top=c.parentNode.classList.contains('fco-t'),a=c.getBoundingClientRect();
+ if(!a.width)return;var l=a.left-R.left+14,rr=a.right-R.left-14,ay=(top?a.bottom:a.top)-R.top;
+ tags.forEach(function(t){if(t.n!==n||!t.w)return;var r=t.r+3,ax=Math.max(l,Math.min(rr,t.x));
+  var dx=t.x-ax,dy=t.y-ay,L=Math.sqrt(dx*dx+dy*dy);if(L<r+6)return;
+  var P=[[ax,ay],[t.x-dx/L*r,t.y-dy/L*r]];
+  if(hit(P,tags,n)){ // まっすぐ引くとほかの札に重なる：札の横に逃げてから、横から札へ入る（かぎ形）
+   var side=(l+rr)/2>=t.x?1:-1,best=null;[side,-side].forEach(function(sd){if(best)return;var lx=t.x+sd*(t.w+8),Q=[[Math.max(l,Math.min(rr,lx)),ay],[lx,ay],[lx,t.y],[t.x+sd*r,t.y]];
+    if(Q[0][0]!==lx)Q.splice(1,0,[Q[0][0],ay+(top?6:-6)],[lx,ay+(top?6:-6)]),Q.splice(3,1);if(!hit(Q,tags,n))best=Q;});if(best)P=best;}
+  for(var i=0;i+1<P.length;i++){var p='x1="'+P[i][0].toFixed(1)+'" y1="'+P[i][1].toFixed(1)+'" x2="'+P[i+1][0].toFixed(1)+'" y2="'+P[i+1][1].toFixed(1)+'"';
+   h+='<line class="fco-hl" '+p+'/><line class="fco-l" data-n="'+n+'" '+p+'/>';}
+  h+='<circle cx="'+P[0][0].toFixed(1)+'" cy="'+P[0][1].toFixed(1)+'" r="2.6"/>';});});
+svg.innerHTML=h;}
+function glow(cw){var on={};[].forEach.call(cw.querySelectorAll('.nvs-tag.on'),function(t){on[tn(t)]=1;});
+[].forEach.call(cw.querySelectorAll('.fco-co'),function(c){c.classList.toggle('on',!!on[c.getAttribute('data-n')]);});}
+function all(){[].forEach.call(document.querySelectorAll('.fco-cw'),draw);}
+function init(){[].forEach.call(document.querySelectorAll('.fco-cw'),function(cw){draw(cw);
+ if('ResizeObserver' in window)new ResizeObserver(function(){draw(cw);}).observe(cw);
+ if('MutationObserver' in window)new MutationObserver(function(){glow(cw);}).observe(cw,{subtree:true,attributes:true,attributeFilter:['class']});});
+ window.addEventListener('resize',all);window.addEventListener('load',all);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();</script>
 </body>
 </html>

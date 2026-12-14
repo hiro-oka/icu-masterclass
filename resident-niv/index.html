@@ -15169,7 +15169,7 @@ window.TS={go:function(i,k){var f=figs[i]; if(f&&f._go) f._go(k,false);}, play:f
   });
 })();
 </script>
-<script id="fig-fit-js" data-ver="2026-12-14e">
+<script id="fig-fit-js" data-ver="2026-12-15b">
 (function(){
 if(window.__figFit) return; window.__figFit=1;
 var D=document, PCMAX=1.30, PCMED=1.15, SPMAX=1.30, OFF=window.FIGFIT_OFF||[];
@@ -15216,13 +15216,20 @@ function fitFig(f,B,wide){
   var svgs=[].filter.call(f.querySelectorAll('svg'),function(s){ return !(s.parentElement&&s.parentElement.closest('svg'))&&!s.closest(SKIP); });
   svgs.forEach(function(s){
     var r=s.getBoundingClientRect(); if(r.width<80) return;
-    var st=stats(runs(s,true)); if(!st) return;
+    var rs=runs(s,true), st=stats(rs); if(!st) return;
     var k=Math.min(1, 0.99*(wide?PCMAX:SPMAX)*B/st.max, wide?0.99*PCMED*B/st.med:1);
     // 縮めすぎない：図の中の文字の中央値が本文の0.95倍（スマホ幅は0.85倍）を、下から1割が13px（スマホ幅は11px）を下回るほどは縮めない。
     // 1つだけ大きな文字（大きな数字など）のために図全体を小さくしない。そうして残った大きな文字は、下で1つずつ上限まで下げる
     var floor=wide?Math.max(13/st.p10, 0.95*B/st.med):Math.max(11/st.p10, 0.85*B/st.med); if(k<floor) k=Math.min(1,floor);
     if(k>0.995) return;
-    var t=holder(s), w=t.getBoundingClientRect().width/z(t);
+    var t=holder(s);
+    if(t===s&&/^(absolute|fixed)$/.test(getComputedStyle(s).position)){
+      // 絵の上に重ねた層（入れ物ごと縮める札の組ではないもの）：箱を縮めると下の絵とずれる。層の文字だけを k 倍にする（先に全部測ってから書く。tspan の二重掛けを防ぐ）
+      var fz=rs.map(function(q){ return [q[2], parseFloat(getComputedStyle(q[2]).fontSize)]; });
+      fz.forEach(function(q){ if(q[0].hasAttribute('data-ffs')) return; q[0].style.setProperty('font-size',(q[1]*k).toFixed(2)+'px','important'); q[0].setAttribute('data-ffs','1'); });
+      return;
+    }
+    var w=t.getBoundingClientRect().width/z(t);
     t.style.setProperty('max-width',(w*k).toFixed(1)+'px','important'); t.style.setProperty('margin-left','auto','important'); t.style.setProperty('margin-right','auto','important');
     t.setAttribute('data-ffw','1');
   });
@@ -15241,10 +15248,14 @@ function fitFig(f,B,wide){
     var fs=parseFloat(getComputedStyle(el).fontSize);
     el.style.setProperty('font-size',(fs*cap*0.99/e).toFixed(2)+'px','important'); el.setAttribute('data-ffs','1'); });
 }
-var busy=false;
-function fitAll(){ busy=false; var B=bodyPx(), wide=innerWidth>600;
+var busy=false, lastB=0;
+function fitAll(){ busy=false; var B=bodyPx(), wide=innerWidth>600; lastB=B;
   [].forEach.call(D.querySelectorAll('main figure.fig'),function(f){ try{ fitFig(f,B,wide); }catch(e){} });
   D.documentElement.setAttribute('data-ff-done','1'); }
+// 図の中の画像が後から読み込まれたら、その図だけ測り直す
+D.addEventListener('load',function(e){ var t=e.target; if(!lastB||!t||t.tagName!=='IMG'||!t.closest) return;
+  var f=t.closest('main figure.fig'); if(!f||f.__ffT) return;
+  f.__ffT=setTimeout(function(){ f.__ffT=0; requestAnimationFrame(function(){ try{ fitFig(f,lastB,innerWidth>600); }catch(e){} }); },120); },true);
 function later(){ if(busy) return; busy=true; setTimeout(function(){ requestAnimationFrame(fitAll); },120); }
 if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',later); else later();
 addEventListener('load',later);
@@ -15292,7 +15303,7 @@ function init(){[].forEach.call(document.querySelectorAll('.fco-cw'),function(cw
  if('MutationObserver' in window)new MutationObserver(function(){glow(cw);}).observe(cw,{subtree:true,attributes:true,attributeFilter:['class']});});
  window.addEventListener('resize',all);window.addEventListener('load',all);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(all);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();</script>
-<style id="fig-zoom-css" data-ver="2026-12-15c">
+<style id="fig-zoom-css" data-ver="2026-12-15d">
 .fz-row{margin:.55rem 0 .25rem;text-align:center}
 .fz-btn{display:inline-flex;align-items:center;gap:.45em;font:inherit;font-size:.88rem;font-weight:700;line-height:1.2;min-height:44px;padding:.45rem 1.05rem;
   border:1.5px solid var(--ts-line,var(--line,#d9dee4));border-radius:999px;background:var(--ts-paper,var(--ts-paper,var(--bg,#fff)));color:var(--ts-ink,var(--fg,#1f2328));cursor:pointer}
@@ -15311,14 +15322,16 @@ html.fz-lock,html.fz-lock body{overflow:hidden!important}
   border-radius:999px;background:var(--ts-paper,var(--bg,#fff));color:var(--ts-ink,var(--fg,#1f2328));cursor:pointer}
 .fz-hint{margin:0;padding:.3rem .9rem .35rem;font-size:12.5px;line-height:1.5;color:var(--ts-sub,var(--muted,#5c6570))}
 .fz-vp{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior:contain;padding:.5rem}
-.fz-st{margin:0}
+.fz-st{margin:0 auto}
+.fz-vp img{-webkit-user-drag:none;user-select:none}
+@media (pointer:fine){.fz-vp{cursor:grab}.fz-vp.fz-drag{cursor:grabbing;user-select:none}}
 .fz-ft{flex:none;max-height:7.2em;overflow:auto;padding:.35rem .9rem .5rem;border-top:1px solid var(--ts-line,var(--line,#e3e7ec))}
 .fz-ft .fz-cap{margin:0 0 .25rem;font-size:12.5px;line-height:1.5}
 .fz-src{margin:0;font-size:11.5px;line-height:1.5;color:var(--ts-sub,var(--muted,#5c6570))}
 .fz-src a{color:inherit}
 @media print{.fz-row,.fz-ov{display:none!important}}
 </style>
-<script id="fig-zoom-js" data-ver="2026-12-15c">
+<script id="fig-zoom-js" data-ver="2026-12-15d">
 window.FIGZOOM=[{"fig": "図41", "clone": ".as-ps", "cap": ".as-cap", "title": "図41 非同調の実際の波形", "w": 1500, "px": 22, "min": 11, "css": ".fz-st .as-ps{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:.5rem}.fz-st .as-r{font-size:12px}.fz-st .as-pd{font-size:13px}.fz-st .as-ph{font-size:15px}.fz-st .as-ph small{font-size:12px}"}];
 (function(){
 if(window.__figZoom) return; window.__figZoom=1;
@@ -15328,11 +15341,15 @@ function findFig(n){ var fs=D.querySelectorAll('figure');
   for(var i=0;i<fs.length;i++){ var c=fs[i].querySelector(':scope>figcaption'); if(!c) continue; var t=c.textContent.trim();
     if(t.indexOf(n+'.')===0||t.indexOf(n+'．')===0||t.indexOf(n+' ')===0||t.indexOf(n+'　')===0) return fs[i]; }
   return null; }
-function minPx(it){ var m=1e9;
-  [].forEach.call(it.src.querySelectorAll('img'),function(im){ var w=im.getBoundingClientRect().width; if(im.naturalWidth&&w) m=Math.min(m,it.e.px*w/im.naturalWidth); });
+function minPx(it,root){ var m=1e9, o=it.src.querySelectorAll('img');
+  // root（窓の中の写し）を測るときも、原寸の幅は元の絵から取る（写した直後の絵はまだ読み込み中のことがある）
+  [].forEach.call((root||it.src).querySelectorAll('img'),function(im,i){ var w=im.getBoundingClientRect().width, n=(o[i]||im).naturalWidth; if(n&&w) m=Math.min(m,it.e.px*w/n); });
   return m; }
-function upd(){ items.forEach(function(it){ var on=MQ.matches; if(on&&it.e.px){ var p=minPx(it); on=p<1e9&&p<(it.e.min||11); } it.row.hidden=!on; }); }
-var ov,vp,st,tt,src,cw,ft,last,z=1,base=1400,cur=null,pushed=false,t0=null;
+function upd(){ items.forEach(function(it){ var on;
+  if(it.e.px){ var p=minPx(it); on=p<1e9&&p<(it.e.min||11); } else on=MQ.matches;
+  it.row.hidden=!on; }); }
+var ov,vp,st,tt,src,cw,ft,hint,last,z=1,base=1400,cur=null,pushed=false,t0=null,dg=null;
+var FINE=window.matchMedia?matchMedia('(pointer:fine)'):{matches:false};
 function setZ(nz,cx,cy){ var zmin=Math.min(1,(vp.clientWidth-16)/base); nz=Math.max(zmin,Math.min(3,nz));
   if(cx==null){ cx=vp.clientWidth/2; cy=vp.clientHeight/2; }
   var px=(vp.scrollLeft+cx)/z, py=(vp.scrollTop+cy)/z; z=nz; st.style.width=Math.round(base*z)+'px';
@@ -15346,10 +15363,10 @@ function build(){
   ov.innerHTML='<div class="fz-pn"><div class="fz-hd"><p class="fz-tt" id="fz-tt"></p><span class="fz-ct">'+
     '<button type="button" class="fz-b fz-out" aria-label="縮小">－</button><button type="button" class="fz-b fz-in" aria-label="拡大">＋</button>'+
     '<button type="button" class="fz-b fz-x">閉じる</button></span></div>'+
-    '<p class="fz-hint">2本指で拡大・縮小、1本指で上下左右に動かせます</p>'+
+    '<p class="fz-hint"></p>'+
     '<div class="fz-vp" tabindex="0" aria-label="拡大した図"><div class="fz-st"></div></div><div class="fz-ft"><div class="fz-cw"></div><p class="fz-src"></p></div></div>';
   D.body.appendChild(ov);
-  vp=ov.querySelector('.fz-vp'); st=ov.querySelector('.fz-st'); tt=ov.querySelector('.fz-tt'); src=ov.querySelector('.fz-src'); cw=ov.querySelector('.fz-cw'); ft=ov.querySelector('.fz-ft');
+  vp=ov.querySelector('.fz-vp'); st=ov.querySelector('.fz-st'); tt=ov.querySelector('.fz-tt'); src=ov.querySelector('.fz-src'); cw=ov.querySelector('.fz-cw'); ft=ov.querySelector('.fz-ft'); hint=ov.querySelector('.fz-hint');
   ov.querySelector('.fz-x').addEventListener('click',function(){ close(); });
   ov.querySelector('.fz-in').addEventListener('click',function(){ setZ(z*1.35); });
   ov.querySelector('.fz-out').addEventListener('click',function(){ setZ(z/1.35); });
@@ -15358,7 +15375,12 @@ function build(){
   vp.addEventListener('touchstart',function(e){ if(e.touches.length===2){ t0={d:dist(e.touches),z:z}; e.preventDefault(); } },{passive:false});
   vp.addEventListener('touchmove',function(e){ if(t0&&e.touches.length===2){ e.preventDefault(); var m=mid(e.touches); setZ(t0.z*dist(e.touches)/t0.d,m[0],m[1]); } },{passive:false});
   vp.addEventListener('touchend',function(e){ if(e.touches.length<2) t0=null; });
-  vp.addEventListener('wheel',function(e){ if(!e.ctrlKey) return; e.preventDefault(); var r=vp.getBoundingClientRect(); setZ(z*Math.exp(-e.deltaY/200),e.clientX-r.left,e.clientY-r.top); },{passive:false});
+  vp.addEventListener('wheel',function(e){ if(!e.ctrlKey) return; e.preventDefault(); var r=vp.getBoundingClientRect(); setZ(z*Math.exp(-Math.max(-60,Math.min(60,e.deltaY))/200),e.clientX-r.left,e.clientY-r.top); },{passive:false});
+  vp.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'||e.button!==0) return;
+    dg={x:e.clientX,y:e.clientY,l:vp.scrollLeft,t:vp.scrollTop,id:e.pointerId}; vp.classList.add('fz-drag'); e.preventDefault(); });
+  vp.addEventListener('pointermove',function(e){ if(!dg||e.pointerId!==dg.id) return; vp.scrollLeft=dg.l-(e.clientX-dg.x); vp.scrollTop=dg.t-(e.clientY-dg.y); });
+  function endDrag(){ if(dg){ dg=null; vp.classList.remove('fz-drag'); } }
+  addEventListener('pointerup',endDrag); addEventListener('pointercancel',endDrag);
   D.addEventListener('keydown',function(e){ if(ov.hidden) return;
     if(e.key==='Escape'){ e.preventDefault(); close(); return; }
     if(e.key==='Tab'){ var f=focusables(), i=f.indexOf(D.activeElement);
@@ -15377,8 +15399,15 @@ function open(it){ if(!ov) build(); cur=it; base=it.e.w||1400; last=it.btn;
   var k=it.src.cloneNode(true); clean(k); st.appendChild(k);
   var fc=it.fig.querySelector(':scope>figcaption'), s=fc?fc.innerHTML:'', j=s.indexOf('出典：');
   src.innerHTML=j>=0?s.slice(j):''; src.hidden=j<0; ft.hidden=j<0&&!c;
+  hint.textContent=FINE.matches?'ドラッグやホイールで動かし、Ctrl＋ホイール（トラックパッドはピンチ）か＋－で拡大・縮小できます':'2本指で拡大・縮小、1本指で上下左右に動かせます';
   ov.hidden=false; D.documentElement.classList.add('fz-lock');
-  z=1; st.style.width=base+'px'; if(vp.clientWidth-16>base) setZ(1); vp.scrollLeft=0; vp.scrollTop=0;
+  z=1; st.style.width=base+'px'; vp.scrollLeft=0; vp.scrollTop=0;
+  var fit=(vp.clientWidth-16)/base;
+  // パソコン：窓が "w" より狭いとき、幅に合わせても数字が min＋0.3px 以上なら幅に合わせる。足りなければ min＋0.5px になる
+  // 大きさまでだけ縮めて、横に動かす量を減らす（スマホは今までどおり "w" で開く）
+  if(fit<1&&it.e.px){ var p=minPx(it,st), mn=it.e.min||11, nz=1;
+    if(p<1e9&&p*fit>=mn+.3) nz=fit; else if(p<1e9&&FINE.matches) nz=Math.max(fit,Math.min(1,(mn+.5)/p));
+    if(nz<1){ z=nz; st.style.width=Math.floor(base*z)+'px'; } }
   ov.querySelector('.fz-x').focus({preventScroll:true});
   try{ history.pushState({figZoom:1},''); pushed=true; }catch(e){ pushed=false; }
 }

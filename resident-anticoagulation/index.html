@@ -3911,7 +3911,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">抗凝固・VTE予防・HIT</h1>
 <p class="sub">予防は入室24時間以内にLMWHで始めて途切れさせず、治療用量は薬を背景で選び期間は型で決め、ヘパリン中の血小板減少は30分で4Tスコアを採点する — ICUの血栓・VTE予防・治療用量の抗凝固・HIT・中和と周術期・落とし穴</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-13</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-14</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -12942,6 +12942,90 @@ window.TS={go:function(i,k){var f=figs[i]; if(f&&f._go) f._go(k,false);}, play:f
     });
   }
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<script id="fig-fit-js" data-ver="2026-12-14e">
+(function(){
+if(window.__figFit) return; window.__figFit=1;
+var D=document, PCMAX=1.30, PCMED=1.15, SPMAX=1.30, OFF=window.FIGFIT_OFF||[];
+function off(f){ var c=f.querySelector('figcaption'); if(!c) return false; var t=c.textContent.trim();
+  return OFF.some(function(n){ return t.indexOf(n+'.')===0||t.indexOf(n+'．')===0||t.indexOf(n+' ')===0||t.indexOf(n+'　')===0; }); }
+function z(e){ return e.currentCSSZoom||1; }
+function bodyPx(){
+  // 本文の段落（図・表・囲み・箇条書きの中を除く、40字を超える段落）の文字の実寸の中央値。点検（fig_audit_1214）と同じ数え方
+  var ps=D.querySelectorAll('main p'), v=[];
+  for(var i=0;i<ps.length;i++){ var p=ps[i];
+    if(p.closest('figure,table,aside,details,.tools,.kicker,.meta,.sub,.note,.callout,.box,li,blockquote')) continue;
+    if(p.textContent.trim().length<=40) continue;
+    v.push(parseFloat(getComputedStyle(p).fontSize)*z(p)); }
+  v.sort(function(a,b){return a-b}); return v.length?v[Math.floor(v.length/2)]:17;
+}
+var SKIP='figcaption,script,style,button,.stp,.stp-bar,.mm-stage,.mm-ctl,.fxc-bar,.fit-ctl,noscript,title,desc';
+function effOf(el){ var cs=getComputedStyle(el), fs=parseFloat(cs.fontSize);
+  if(el instanceof SVGElement){ var m=el.getScreenCTM(); if(!m) return 0; return fs*Math.sqrt(Math.abs(m.a*m.d-m.b*m.c)); }
+  return fs*z(el); }
+function runs(root, svgOnly){
+  var out=[], tw=D.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+  while((n=tw.nextNode())){ var t=n.textContent.replace(/\s+/g,''); if(!t) continue; var el=n.parentElement; if(!el) continue;
+    if(el.closest(SKIP)) continue; var isS=el instanceof SVGElement; if(svgOnly!==undefined&&isS!==svgOnly) continue;
+    var cs=getComputedStyle(el); if(cs.display==='none') continue; var r=el.getBoundingClientRect(); if(r.width<1||r.height<1) continue;
+    var e=effOf(el); if(e>0) out.push([e,t.length,el]); }
+  return out;
+}
+function stats(rs){ if(!rs.length) return null; var w=[]; var mx=0;
+  rs.forEach(function(r){ if(r[0]>mx) mx=r[0]; for(var i=0;i<Math.min(r[1],40);i++) w.push(r[0]); });
+  w.sort(function(a,b){return a-b}); return {max:mx, med:w[w.length>>1], p10:w[Math.floor(w.length*0.1)]}; }
+function reset(f){
+  [].forEach.call(f.querySelectorAll('[data-ffw]'),function(e){ e.style.removeProperty('max-width'); e.style.removeProperty('margin-left'); e.style.removeProperty('margin-right'); e.removeAttribute('data-ffw'); });
+  [].forEach.call(f.querySelectorAll('[data-ffs]'),function(e){ e.style.removeProperty('font-size'); e.removeAttribute('data-ffs'); });
+}
+function holder(svg){
+  // 絵に札を重ねる入れ物（SVG のほかに position:absolute の子を持つ親）は、入れ物ごと縮める
+  var p=svg.parentElement; if(!p||p.tagName==='FIGURE') return svg;
+  for(var i=0;i<p.children.length;i++){ var c=p.children[i]; if(c!==svg&&getComputedStyle(c).position==='absolute') return p; }
+  return svg;
+}
+function fitFig(f,B,wide){
+  reset(f);
+  if(f.getAttribute('data-ff')==='off'||f.closest('#deck')||off(f)) return;
+  var svgs=[].filter.call(f.querySelectorAll('svg'),function(s){ return !(s.parentElement&&s.parentElement.closest('svg'))&&!s.closest(SKIP); });
+  svgs.forEach(function(s){
+    var r=s.getBoundingClientRect(); if(r.width<80) return;
+    var st=stats(runs(s,true)); if(!st) return;
+    var k=Math.min(1, 0.99*(wide?PCMAX:SPMAX)*B/st.max, wide?0.99*PCMED*B/st.med:1);
+    // 縮めすぎない：図の中の文字の中央値が本文の0.95倍（スマホ幅は0.85倍）を、下から1割が13px（スマホ幅は11px）を下回るほどは縮めない。
+    // 1つだけ大きな文字（大きな数字など）のために図全体を小さくしない。そうして残った大きな文字は、下で1つずつ上限まで下げる
+    var floor=wide?Math.max(13/st.p10, 0.95*B/st.med):Math.max(11/st.p10, 0.85*B/st.med); if(k<floor) k=Math.min(1,floor);
+    if(k>0.995) return;
+    var t=holder(s), w=t.getBoundingClientRect().width/z(t);
+    t.style.setProperty('max-width',(w*k).toFixed(1)+'px','important'); t.style.setProperty('margin-left','auto','important'); t.style.setProperty('margin-right','auto','important');
+    t.setAttribute('data-ffw','1');
+  });
+  var hs=runs(f,false), ss=runs(f,true), seen=new Set();
+  // SVG を縮めても残る大きな文字（下限で縮めきれなかった図の番号の丸など）は、その文字だけ上限まで下げる
+  var scap=(wide?PCMAX:SPMAX)*B;
+  ss.forEach(function(r){ var el=r[2]; if(seen.has(el)) return; seen.add(el);
+    var e=effOf(el); if(e<=scap*0.995) return;
+    var fs=parseFloat(getComputedStyle(el).fontSize);
+    el.style.setProperty('font-size',(fs*scap*0.99/e).toFixed(2)+'px','important'); el.setAttribute('data-ffs','1'); });
+  if(!hs.length) return;
+  var st=stats(hs), cap=(wide?PCMAX:SPMAX)*B;
+  if(wide&&st.med>PCMED*B) cap=PCMED*B;
+  hs.forEach(function(r){ var el=r[2]; if(seen.has(el)) return; seen.add(el);
+    var e=effOf(el); if(e<=cap*0.995) return;
+    var fs=parseFloat(getComputedStyle(el).fontSize);
+    el.style.setProperty('font-size',(fs*cap*0.99/e).toFixed(2)+'px','important'); el.setAttribute('data-ffs','1'); });
+}
+var busy=false;
+function fitAll(){ busy=false; var B=bodyPx(), wide=innerWidth>600;
+  [].forEach.call(D.querySelectorAll('main figure.fig'),function(f){ try{ fitFig(f,B,wide); }catch(e){} });
+  D.documentElement.setAttribute('data-ff-done','1'); }
+function later(){ if(busy) return; busy=true; setTimeout(function(){ requestAnimationFrame(fitAll); },120); }
+if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',later); else later();
+addEventListener('load',later);
+if(D.fonts&&D.fonts.ready) D.fonts.ready.then(later);
+var lw=innerWidth; addEventListener('resize',function(){ if(Math.abs(innerWidth-lw)<2) return; lw=innerWidth; later(); });
+window.FIGFIT={run:fitAll};
 })();
 </script>
 </body>

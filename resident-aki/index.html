@@ -4196,6 +4196,19 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
   .rrp img.rrp-img.rs-plate{box-shadow:none !important;filter:brightness(.95) !important}
 }
 </style>
+<style id="ts-play-css">
+/* 時間で進む自動再生（2026-12-14）：再生の行と、今の段のカードを濃く（ほかは薄く）。完成図で止まったら全部を濃く */
+.ts-pl{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5em;margin:.6em 0 .2em;font-size:.88rem}
+.ts-pl-k{color:var(--ts-sub,#5b6670);font-weight:700;min-width:5.5em;text-align:center}
+.ts-pl button{font:inherit;font-weight:700;min-height:34px;padding:.25em .95em;border:1px solid var(--ts-line,#dde3e8);border-radius:999px;background:transparent;color:var(--ts-ink,inherit);cursor:pointer}
+.ts-pl button:disabled{opacity:.45;cursor:default}
+.ts-scroll.ts-mrun:not(.ts-done) .ts-scr-st{opacity:.42;transition:opacity .35s ease}
+.ts-scroll.ts-mrun:not(.ts-done) .ts-scr-st.is-on{opacity:1}
+.ts-scroll.ts-mrun .ts-vis [data-st]{transition:opacity .45s ease,visibility 0s}
+.ts-scroll.ts-mrun .ts-vis .ts-hid{transition:opacity .25s ease,visibility 0s linear .25s}
+@media print{.ts-pl{display:none}}
+@media (prefers-reduced-motion:reduce){.ts-pl{display:none}}
+</style>
 </head>
 <body data-refstyle="1">
 <div id="rs-progress"></div>
@@ -4252,7 +4265,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">急性腎障害（AKI）</h1>
 <p class="sub">定義と原因から、診断、腎を守る管理、腎代替療法へ渡すとき、回復と引き継ぎまで</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-13</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-14</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -4466,7 +4479,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <div class="tf-card" data-st="5"><h5>⑤ 尿所見で腎性を探す</h5><p>沈渣の円柱、白血球、赤血球、蛋白尿。間質性腎炎、糸球体腎炎、血栓性微小血管症を疑えば腎臓内科へ</p></div>
 </div>
 </div></div>
-<ol class="ts-scr" aria-label="図の段（スクロールで進む）"><li class="ts-scr-st" data-k="0"><div class="vf-scr-card"><div class="vf-now-k">段 1 / 5</div><div class="vf-now-t">腎後性を外す</div><p class="vf-now-p">閉塞は解除すれば戻る原因です。最初に確かめます。</p></div></li><li class="ts-scr-st" data-k="1"><div class="vf-scr-card"><div class="vf-now-k">段 2 / 5</div><div class="vf-now-t">見かけのCr上昇を外す</div><p class="vf-now-p">Crは腎機能そのものではなく、Crが体から出ていく量の結果です。分泌を止める薬では、GFRが落ちなくてもCrが上がります。</p></div></li><li class="ts-scr-st" data-k="2"><div class="vf-scr-card"><div class="vf-now-k">段 3 / 5</div><div class="vf-now-t">薬を洗い出す</div><p class="vf-now-p">薬剤性AKIは機序で回復の型が違うので、機序をカルテに1行書きます。</p></div></li><li class="ts-scr-st" data-k="3"><div class="vf-scr-card"><div class="vf-now-k">段 4 / 5</div><div class="vf-now-t">灌流とうっ血を見る</div><p class="vf-now-p">腎の灌流は、動脈側の低血圧と静脈側のうっ血の両方から落ちます。</p></div></li><li class="ts-scr-st" data-k="4"><div class="vf-scr-card"><div class="vf-now-k">段 5 / 5</div><div class="vf-now-t">尿所見で腎性を探す</div><p class="vf-now-p">敗血症関連AKIと決める前に、別の治療が要る腎性の原因が残っていないかを見ます。</p></div></li></ol></div>
+<ol class="ts-scr" aria-label="図の段"><li class="ts-scr-st" data-k="0"><div class="vf-scr-card"><div class="vf-now-k">段 1 / 5</div><div class="vf-now-t">腎後性を外す</div><p class="vf-now-p">閉塞は解除すれば戻る原因です。最初に確かめます。</p></div></li><li class="ts-scr-st" data-k="1"><div class="vf-scr-card"><div class="vf-now-k">段 2 / 5</div><div class="vf-now-t">見かけのCr上昇を外す</div><p class="vf-now-p">Crは腎機能そのものではなく、Crが体から出ていく量の結果です。分泌を止める薬では、GFRが落ちなくてもCrが上がります。</p></div></li><li class="ts-scr-st" data-k="2"><div class="vf-scr-card"><div class="vf-now-k">段 3 / 5</div><div class="vf-now-t">薬を洗い出す</div><p class="vf-now-p">薬剤性AKIは機序で回復の型が違うので、機序をカルテに1行書きます。</p></div></li><li class="ts-scr-st" data-k="3"><div class="vf-scr-card"><div class="vf-now-k">段 4 / 5</div><div class="vf-now-t">灌流とうっ血を見る</div><p class="vf-now-p">腎の灌流は、動脈側の低血圧と静脈側のうっ血の両方から落ちます。</p></div></li><li class="ts-scr-st" data-k="4"><div class="vf-scr-card"><div class="vf-now-k">段 5 / 5</div><div class="vf-now-t">尿所見で腎性を探す</div><p class="vf-now-p">敗血症関連AKIと決める前に、別の治療が要る腎性の原因が残っていないかを見ます。</p></div></li></ol></div>
 <p class="nf-foot">出典：Xu Mol Biomed 2025、Panwar Ann Intensive Care 2025、Kane-Gill ICM 2026。略語：Cr＝血清クレアチニン、BUN＝血中尿素窒素、GFR＝糸球体濾過量、ACE＝アンジオテンシン変換酵素、ARB＝アンジオテンシンII受容体拮抗薬、MAP＝平均動脈圧、AKI＝急性腎障害</p>
 <figcaption>図3. <b>原因は治せるものから順に外す</b></figcaption>
 </figure>
@@ -7657,7 +7670,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </script>
 <script id="ts-js">
 (function(){ if(window.SCRNOW) return;
-
+// スクロール形の図（2026-11-01。scrnow.py）：PC幅では貼り付くブロックの下に今の段のカードを1枚だけ出し、図を残りの高さいっぱいに広げる
 window.SCRNOW=function(o){
   var main=o.main, svg=o.svg, sts=o.sts, grid=o.grid, fig=grid.closest('figure'), wide=window.matchMedia('screen and (min-width:761px)');
   var box=document.createElement('div'); box.className='scr-now';
@@ -7706,34 +7719,39 @@ window.SCRNOW=function(o){
 })();
 
 (function(){
-
+// 段送りの図（figure.ts-scroll）：時間で進む自動再生（2026-12-14。スクロールで段が進む形はやめた）。
+// 図が画面に入ったら段1から最後まで時間で進み、完成図で止まる。「一時停止」「もう一度」のボタン。下の段のカードは今の段を濃くする。
+// 画面から出たら完成図に戻し、また入ったら段1から。動きを減らす設定・印刷・PDF 化（HeadlessChrome）・講義スライド（#deck）は完成図のまま。
+// 2026-11-02〜12-13 のスクロールで段が進む形（scrnow の貼り付き）は使わない（data-live を付けない）。
 var still=(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)||/HeadlessChrome/.test(navigator.userAgent)||navigator.webdriver;
-var figs=[].slice.call(document.querySelectorAll('figure.ts-scroll')), wide=window.matchMedia('screen and (min-width:761px)');
+var figs=[].slice.call(document.querySelectorAll('figure.ts-scroll'));
 figs.forEach(function(f){
-  var n=+f.getAttribute('data-n')||1, vis=f.querySelector('.ts-vis'), main=f.querySelector('.ts-main'), grid=f.querySelector('.ts-scw');
-  var els=[].slice.call(vis.querySelectorAll('[data-st]')), sts=[].slice.call(f.querySelectorAll('.ts-scr-st')), cur=n, sn=null, started=false;
+  var n=+f.getAttribute('data-n')||1, vis=f.querySelector('.ts-vis'), main=f.querySelector('.ts-main');
+  var els=[].slice.call(vis.querySelectorAll('[data-st]')), sts=[].slice.call(f.querySelectorAll('.ts-scr-st')), cur=n, timer=null, playing=false, on=false;
   function go(k){ k=Math.max(1,Math.min(n,k)); cur=k; f.setAttribute('data-cur',k);
     els.forEach(function(e){ var s=+e.getAttribute('data-st'), to=+(e.getAttribute('data-to')||0); e.classList.toggle('ts-hid',s>k||(to&&k>to)); e.classList.toggle('ts-cur',s===k&&k<n); });
-    sts.forEach(function(s,i){ s.classList.toggle('is-on',i===k-1); });
-    if(sn) sn.set(k-1); }
-  f._go=function(k){ go(k); };
+    sts.forEach(function(s,i){ s.classList.toggle('is-on',i===k-1); }); }
+  f._go=function(k){ stop(); f.classList.remove('ts-mrun'); f.classList.add('ts-done'); go(k); };
   go(n);
-  if(still||!sts.length||f.closest('#deck')) return;
-  f.setAttribute('data-live','');
-  // 図の縦横比は、列の幅で並べたときの実寸（.ts-vis は絵や HTML の箱なので、viewBox の代わりに寸法を入れて scrnow に渡す）
-  function measure(){ vis.style.removeProperty('--scr-w'); main.style.removeProperty('height'); main.style.removeProperty('top');
-    if(!wide.matches||!vis.getClientRects().length) return; var r=vis.getBoundingClientRect(), z=grid.currentCSSZoom||1;
-    if(r.width&&r.height) vis.setAttribute('viewBox','0 0 '+(r.width/z).toFixed(1)+' '+(r.height/z).toFixed(1)); }
-  measure(); window.addEventListener('resize',measure); window.addEventListener('load',measure);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measure);
-  if(wide.addEventListener) wide.addEventListener('change',measure);
-  sn=window.SCRNOW?SCRNOW({grid:grid,main:main,svg:vis,sts:sts,card:'.vf-scr-card',vh:'--ts-vh',scale:1}):null;
-  function mode(){ if(wide.matches) go(started?cur:1); else go(n); }
-  mode(); if(wide.addEventListener) wide.addEventListener('change',mode);
+  if(still||f.closest('#deck')||n<2) return;
+  var mp=+(f.getAttribute('data-mplay')||0), labs=[]; try{ labs=JSON.parse(f.getAttribute('data-labels')||'[]'); }catch(e){}
+  function wait(k){ if(mp) return mp; var t=sts[k-1]?sts[k-1].textContent.length:0; return Math.max(2400,Math.min(5500,1200+t*45)); }
+  var bar=document.createElement('div'); bar.className='ts-pl'; bar.setAttribute('role','group'); bar.setAttribute('aria-label','図の再生');
+  bar.innerHTML='<span class="ts-pl-k" aria-live="polite"></span><button type="button" data-pl="pause">❚❚ 一時停止</button><button type="button" data-pl="replay">↻ もう一度</button>';
+  (main.parentNode===f?main:main.parentNode).insertAdjacentElement('afterend',bar);
+  var kEl=bar.querySelector('.ts-pl-k'), pb=bar.querySelector('[data-pl="pause"]');
+  function label(){ kEl.textContent='段 '+cur+' / '+n+(labs[cur-1]?'　'+labs[cur-1]:''); pb.disabled=!playing&&cur>=n; pb.textContent=playing?'❚❚ 一時停止':'▶ 再開'; }
+  function stop(){ playing=false; if(timer){ clearTimeout(timer); timer=null; } }
+  function tick(){ timer=setTimeout(function(){ if(!playing) return; if(cur>=n){ stop(); f.classList.add('ts-done'); label(); return; } go(cur+1); label(); tick(); },wait(cur)); }
+  function play(from){ stop(); f.classList.remove('ts-done'); f.classList.add('ts-mrun'); go(from||1); playing=true; label(); tick(); }
+  bar.addEventListener('click',function(ev){ var b=ev.target.closest('button'); if(!b) return;
+    if(b.getAttribute('data-pl')==='replay'){ play(1); return; }
+    if(playing){ stop(); label(); } else if(cur<n){ f.classList.add('ts-mrun'); playing=true; label(); tick(); } });
+  label();
   if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){ es.forEach(function(e){
-      if(!e.isIntersecting||!wide.matches) return; started=true; go(+e.target.getAttribute('data-k')+1); }); },{rootMargin:'-45% 0px -45% 0px',threshold:0});
-    sts.forEach(function(s){ io.observe(s); });
+    new IntersectionObserver(function(es){ es.forEach(function(e){
+      if(!e.isIntersecting){ if(on&&e.intersectionRatio===0){ on=false; stop(); f.classList.remove('ts-mrun'); f.classList.add('ts-done'); go(n); label(); } return; }
+      if(on||e.intersectionRatio<.35) return; on=true; play(1); }); },{threshold:[0,.35]}).observe(vis);
   }
 });
 window.addEventListener('beforeprint',function(){ figs.forEach(function(f){ if(f._go) f._go(99); }); });
@@ -8880,5 +8898,89 @@ window.addEventListener('beforeprint',function(){ figs.forEach(function(f){ if(f
 })();
 </script>
 <!-- mobile-fit:end -->
+<script id="fig-fit-js" data-ver="2026-12-14e">
+(function(){
+if(window.__figFit) return; window.__figFit=1;
+var D=document, PCMAX=1.30, PCMED=1.15, SPMAX=1.30, OFF=window.FIGFIT_OFF||[];
+function off(f){ var c=f.querySelector('figcaption'); if(!c) return false; var t=c.textContent.trim();
+  return OFF.some(function(n){ return t.indexOf(n+'.')===0||t.indexOf(n+'．')===0||t.indexOf(n+' ')===0||t.indexOf(n+'　')===0; }); }
+function z(e){ return e.currentCSSZoom||1; }
+function bodyPx(){
+  // 本文の段落（図・表・囲み・箇条書きの中を除く、40字を超える段落）の文字の実寸の中央値。点検（fig_audit_1214）と同じ数え方
+  var ps=D.querySelectorAll('main p'), v=[];
+  for(var i=0;i<ps.length;i++){ var p=ps[i];
+    if(p.closest('figure,table,aside,details,.tools,.kicker,.meta,.sub,.note,.callout,.box,li,blockquote')) continue;
+    if(p.textContent.trim().length<=40) continue;
+    v.push(parseFloat(getComputedStyle(p).fontSize)*z(p)); }
+  v.sort(function(a,b){return a-b}); return v.length?v[Math.floor(v.length/2)]:17;
+}
+var SKIP='figcaption,script,style,button,.stp,.stp-bar,.mm-stage,.mm-ctl,.fxc-bar,.fit-ctl,noscript,title,desc';
+function effOf(el){ var cs=getComputedStyle(el), fs=parseFloat(cs.fontSize);
+  if(el instanceof SVGElement){ var m=el.getScreenCTM(); if(!m) return 0; return fs*Math.sqrt(Math.abs(m.a*m.d-m.b*m.c)); }
+  return fs*z(el); }
+function runs(root, svgOnly){
+  var out=[], tw=D.createTreeWalker(root, NodeFilter.SHOW_TEXT), n;
+  while((n=tw.nextNode())){ var t=n.textContent.replace(/\s+/g,''); if(!t) continue; var el=n.parentElement; if(!el) continue;
+    if(el.closest(SKIP)) continue; var isS=el instanceof SVGElement; if(svgOnly!==undefined&&isS!==svgOnly) continue;
+    var cs=getComputedStyle(el); if(cs.display==='none') continue; var r=el.getBoundingClientRect(); if(r.width<1||r.height<1) continue;
+    var e=effOf(el); if(e>0) out.push([e,t.length,el]); }
+  return out;
+}
+function stats(rs){ if(!rs.length) return null; var w=[]; var mx=0;
+  rs.forEach(function(r){ if(r[0]>mx) mx=r[0]; for(var i=0;i<Math.min(r[1],40);i++) w.push(r[0]); });
+  w.sort(function(a,b){return a-b}); return {max:mx, med:w[w.length>>1], p10:w[Math.floor(w.length*0.1)]}; }
+function reset(f){
+  [].forEach.call(f.querySelectorAll('[data-ffw]'),function(e){ e.style.removeProperty('max-width'); e.style.removeProperty('margin-left'); e.style.removeProperty('margin-right'); e.removeAttribute('data-ffw'); });
+  [].forEach.call(f.querySelectorAll('[data-ffs]'),function(e){ e.style.removeProperty('font-size'); e.removeAttribute('data-ffs'); });
+}
+function holder(svg){
+  // 絵に札を重ねる入れ物（SVG のほかに position:absolute の子を持つ親）は、入れ物ごと縮める
+  var p=svg.parentElement; if(!p||p.tagName==='FIGURE') return svg;
+  for(var i=0;i<p.children.length;i++){ var c=p.children[i]; if(c!==svg&&getComputedStyle(c).position==='absolute') return p; }
+  return svg;
+}
+function fitFig(f,B,wide){
+  reset(f);
+  if(f.getAttribute('data-ff')==='off'||f.closest('#deck')||off(f)) return;
+  var svgs=[].filter.call(f.querySelectorAll('svg'),function(s){ return !(s.parentElement&&s.parentElement.closest('svg'))&&!s.closest(SKIP); });
+  svgs.forEach(function(s){
+    var r=s.getBoundingClientRect(); if(r.width<80) return;
+    var st=stats(runs(s,true)); if(!st) return;
+    var k=Math.min(1, 0.99*(wide?PCMAX:SPMAX)*B/st.max, wide?0.99*PCMED*B/st.med:1);
+    // 縮めすぎない：図の中の文字の中央値が本文の0.95倍（スマホ幅は0.85倍）を、下から1割が13px（スマホ幅は11px）を下回るほどは縮めない。
+    // 1つだけ大きな文字（大きな数字など）のために図全体を小さくしない。そうして残った大きな文字は、下で1つずつ上限まで下げる
+    var floor=wide?Math.max(13/st.p10, 0.95*B/st.med):Math.max(11/st.p10, 0.85*B/st.med); if(k<floor) k=Math.min(1,floor);
+    if(k>0.995) return;
+    var t=holder(s), w=t.getBoundingClientRect().width/z(t);
+    t.style.setProperty('max-width',(w*k).toFixed(1)+'px','important'); t.style.setProperty('margin-left','auto','important'); t.style.setProperty('margin-right','auto','important');
+    t.setAttribute('data-ffw','1');
+  });
+  var hs=runs(f,false), ss=runs(f,true), seen=new Set();
+  // SVG を縮めても残る大きな文字（下限で縮めきれなかった図の番号の丸など）は、その文字だけ上限まで下げる
+  var scap=(wide?PCMAX:SPMAX)*B;
+  ss.forEach(function(r){ var el=r[2]; if(seen.has(el)) return; seen.add(el);
+    var e=effOf(el); if(e<=scap*0.995) return;
+    var fs=parseFloat(getComputedStyle(el).fontSize);
+    el.style.setProperty('font-size',(fs*scap*0.99/e).toFixed(2)+'px','important'); el.setAttribute('data-ffs','1'); });
+  if(!hs.length) return;
+  var st=stats(hs), cap=(wide?PCMAX:SPMAX)*B;
+  if(wide&&st.med>PCMED*B) cap=PCMED*B;
+  hs.forEach(function(r){ var el=r[2]; if(seen.has(el)) return; seen.add(el);
+    var e=effOf(el); if(e<=cap*0.995) return;
+    var fs=parseFloat(getComputedStyle(el).fontSize);
+    el.style.setProperty('font-size',(fs*cap*0.99/e).toFixed(2)+'px','important'); el.setAttribute('data-ffs','1'); });
+}
+var busy=false;
+function fitAll(){ busy=false; var B=bodyPx(), wide=innerWidth>600;
+  [].forEach.call(D.querySelectorAll('main figure.fig'),function(f){ try{ fitFig(f,B,wide); }catch(e){} });
+  D.documentElement.setAttribute('data-ff-done','1'); }
+function later(){ if(busy) return; busy=true; setTimeout(function(){ requestAnimationFrame(fitAll); },120); }
+if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',later); else later();
+addEventListener('load',later);
+if(D.fonts&&D.fonts.ready) D.fonts.ready.then(later);
+var lw=innerWidth; addEventListener('resize',function(){ if(Math.abs(innerWidth-lw)<2) return; lw=innerWidth; later(); });
+window.FIGFIT={run:fitAll};
+})();
+</script>
 </body>
 </html>

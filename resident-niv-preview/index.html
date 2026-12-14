@@ -15020,10 +15020,13 @@ window.TS={go:function(i,k){var f=figs[i]; if(f&&f._go) f._go(k,false);}, play:f
   window.addEventListener('scroll',function(){
     var y=window.scrollY, d=y-lastY;
     if(Math.abs(d)<8) return;
-    document.body.classList.toggle('eh-fab-off', d>0 && y>400 && !(side&&side.classList.contains('open')));
+    var k=document.querySelector('.eh-kpis'), top=k? k.getBoundingClientRect().bottom+y-window.innerHeight : 400;
+    document.body.classList.toggle('eh-fab-off', (y<top || (d>0 && y>400)) && !(side&&side.classList.contains('open')));
     lastY=y;
   },{passive:true});
   setTimeout(sync,300);
+  /* 表紙と要点カードが見えている間は「目次」ボタンを出さない */
+  (function(){ var k=document.querySelector('.eh-kpis'); if(k && window.innerWidth<=1000 && k.getBoundingClientRect().bottom>window.innerHeight) document.body.classList.add('eh-fab-off'); })();
   if(inp&&side){
     inp.addEventListener('input',function(){ side.classList.toggle('eh-searching', !!inp.value.trim()); });
   }

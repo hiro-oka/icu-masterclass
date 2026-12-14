@@ -4265,7 +4265,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">急性腎障害（AKI）</h1>
 <p class="sub">定義と原因から、診断、腎を守る管理、腎代替療法へ渡すとき、回復と引き継ぎまで</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-14</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-15</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -8898,7 +8898,7 @@ window.addEventListener('beforeprint',function(){ figs.forEach(function(f){ if(f
 })();
 </script>
 <!-- mobile-fit:end -->
-<script id="fig-fit-js" data-ver="2026-12-14e">
+<script id="fig-fit-js" data-ver="2026-12-15b">
 (function(){
 if(window.__figFit) return; window.__figFit=1;
 var D=document, PCMAX=1.30, PCMED=1.15, SPMAX=1.30, OFF=window.FIGFIT_OFF||[];
@@ -8945,13 +8945,20 @@ function fitFig(f,B,wide){
   var svgs=[].filter.call(f.querySelectorAll('svg'),function(s){ return !(s.parentElement&&s.parentElement.closest('svg'))&&!s.closest(SKIP); });
   svgs.forEach(function(s){
     var r=s.getBoundingClientRect(); if(r.width<80) return;
-    var st=stats(runs(s,true)); if(!st) return;
+    var rs=runs(s,true), st=stats(rs); if(!st) return;
     var k=Math.min(1, 0.99*(wide?PCMAX:SPMAX)*B/st.max, wide?0.99*PCMED*B/st.med:1);
     // 縮めすぎない：図の中の文字の中央値が本文の0.95倍（スマホ幅は0.85倍）を、下から1割が13px（スマホ幅は11px）を下回るほどは縮めない。
     // 1つだけ大きな文字（大きな数字など）のために図全体を小さくしない。そうして残った大きな文字は、下で1つずつ上限まで下げる
     var floor=wide?Math.max(13/st.p10, 0.95*B/st.med):Math.max(11/st.p10, 0.85*B/st.med); if(k<floor) k=Math.min(1,floor);
     if(k>0.995) return;
-    var t=holder(s), w=t.getBoundingClientRect().width/z(t);
+    var t=holder(s);
+    if(t===s&&/^(absolute|fixed)$/.test(getComputedStyle(s).position)){
+      // 絵の上に重ねた層（入れ物ごと縮める札の組ではないもの）：箱を縮めると下の絵とずれる。層の文字だけを k 倍にする（先に全部測ってから書く。tspan の二重掛けを防ぐ）
+      var fz=rs.map(function(q){ return [q[2], parseFloat(getComputedStyle(q[2]).fontSize)]; });
+      fz.forEach(function(q){ if(q[0].hasAttribute('data-ffs')) return; q[0].style.setProperty('font-size',(q[1]*k).toFixed(2)+'px','important'); q[0].setAttribute('data-ffs','1'); });
+      return;
+    }
+    var w=t.getBoundingClientRect().width/z(t);
     t.style.setProperty('max-width',(w*k).toFixed(1)+'px','important'); t.style.setProperty('margin-left','auto','important'); t.style.setProperty('margin-right','auto','important');
     t.setAttribute('data-ffw','1');
   });
@@ -8970,10 +8977,14 @@ function fitFig(f,B,wide){
     var fs=parseFloat(getComputedStyle(el).fontSize);
     el.style.setProperty('font-size',(fs*cap*0.99/e).toFixed(2)+'px','important'); el.setAttribute('data-ffs','1'); });
 }
-var busy=false;
-function fitAll(){ busy=false; var B=bodyPx(), wide=innerWidth>600;
+var busy=false, lastB=0;
+function fitAll(){ busy=false; var B=bodyPx(), wide=innerWidth>600; lastB=B;
   [].forEach.call(D.querySelectorAll('main figure.fig'),function(f){ try{ fitFig(f,B,wide); }catch(e){} });
   D.documentElement.setAttribute('data-ff-done','1'); }
+// 図の中の画像が後から読み込まれたら、その図だけ測り直す
+D.addEventListener('load',function(e){ var t=e.target; if(!lastB||!t||t.tagName!=='IMG'||!t.closest) return;
+  var f=t.closest('main figure.fig'); if(!f||f.__ffT) return;
+  f.__ffT=setTimeout(function(){ f.__ffT=0; requestAnimationFrame(function(){ try{ fitFig(f,lastB,innerWidth>600); }catch(e){} }); },120); },true);
 function later(){ if(busy) return; busy=true; setTimeout(function(){ requestAnimationFrame(fitAll); },120); }
 if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',later); else later();
 addEventListener('load',later);

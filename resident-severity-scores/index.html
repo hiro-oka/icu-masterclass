@@ -2979,7 +2979,7 @@ body.eh .eh-hero h1::before{content:none}
 .eh-kpi-l{font-size:13px;color:var(--eh-mute);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .eh-kpi-v{font-size:38px;font-weight:800;color:var(--eh-teal-dd);line-height:1.15;margin-top:4px;font-feature-settings:"tnum";letter-spacing:0;word-break:keep-all}
 .eh-kpi-v small{font-size:15.5px;font-weight:700;margin-left:3px;color:#46525c}
-.eh-kpi-v.is-long{font-size:27px;line-height:1.25;overflow-wrap:anywhere}
+.eh-kpi-v .eh-kv{font-size:var(--fd,38px);white-space:nowrap}
 .eh-kpi-s{font-size:12.5px;color:var(--eh-mute);margin-top:4px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 
 /* ---------- 枠：左に目次、右に本文 ---------- */
@@ -3102,6 +3102,9 @@ body.eh .eh-refs{border-top:0}
   .eh-hero-in{padding:44px 24px 116px}
   .eh-kpis{padding:0 16px;grid-template-columns:repeat(2,1fr)}
   .eh-kpis.n3{grid-template-columns:repeat(3,1fr)}
+  /* 3枚並びは 601px でカードの中が約140px とスマホ並みに狭いので、値はスマホ用の大きさ（--fm）にする（2026-12-15） */
+  .eh-kpis.n3 .eh-kpi-v .eh-kv{font-size:var(--fm,30px)}
+  .eh-kpis.n3 .eh-kpi-v small{font-size:13.5px}
   body.eh .eh-chap{padding:32px 26px 28px;border-radius:16px}
 }
 @media screen and (max-width:900px){
@@ -3130,11 +3133,14 @@ body.eh .eh-refs{border-top:0}
   .eh-kpis.n3 .eh-kpi:first-child{grid-column:1/-1}
   .eh-kpi{padding:14px 14px 12px}
   .eh-kpi-v{font-size:30px}
-  .eh-kpi-v.is-long{font-size:21px}
+  .eh-kpi-v .eh-kv{font-size:var(--fm,30px)}
   .eh-kpi-v small{font-size:13.5px}
   .eh-kpi-s{font-size:12px}
   .eh-wrap{padding:18px 8px 80px}
   body.eh .eh-chap{padding:26px 16px 24px;border-radius:14px;margin-bottom:16px}
+  /* 図だけはカードの左右の余白に8pxずつはみ出させ、殻の無い版と同じ幅（375pxで343px）にする。
+     本文の列の幅（327px）のままだと SVG のグラフの文字が縮み、肝不全の図14で11pxを割った（2026-12-15 担当B の指摘） */
+  body.eh .eh-chap>figure{margin-left:-8px!important;margin-right:-8px!important;width:auto!important;max-width:none!important}
   .eh-chap-h{gap:12px;margin-bottom:18px}
   .eh-chap-n{font-size:36px;min-width:44px}
   .eh-chap-k{font-size:11px;letter-spacing:.2em}
@@ -3220,7 +3226,7 @@ body.eh .eh-refs{border-top:0}
   <div class="eh-hero-in">
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ CARE &amp; ORGANIZATION</p>
-    <h1 id="top">重症度スコアと予後予測<small>スコアは群に使う道具。目的で道具を選び、SMRはモデル名・欠測・症例構成と一緒に読む — スコアの家系・識別能と較正・SOFAとSOFA-2・SMRとベンチマーク・データ基盤と個別化・特殊な集団・家族と記録・落とし穴</small></h1>
+    <h1 id="top"><span style="display:inline-block">重症度スコアと</span><span style="display:inline-block">予後予測</span><small>スコアは群に使う道具。目的で道具を選び、SMRはモデル名・欠測・症例構成と一緒に読む — スコアの家系・識別能と較正・SOFAとSOFA-2・SMRとベンチマーク・データ基盤と個別化・特殊な集団・家族と記録・落とし穴</small></h1>
     <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-15</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
@@ -3229,7 +3235,7 @@ body.eh .eh-refs{border-top:0}
     <p class="eh-hero-note" id="rs-note">PDF は「送信先：PDF に保存」を選んでください。目次・ボタンは印刷されません。</p>
   </div>
 </header>
-<section class="eh-kpis" aria-label="この資料の要点"><div class="eh-kpi" data-part="1"><div class="eh-kpi-l">家系</div><div class="eh-kpi-v">3<small>つ</small></div><div class="eh-kpi-s">目的の違う家系をまたいで比べない（§1）</div></div><div class="eh-kpi" data-part="2"><div class="eh-kpi-l">SOFAの一致</div><div class="eh-kpi-v">48<small>%</small></div><div class="eh-kpi-s">実測が正解と完全に一致した割合（§3）</div></div><div class="eh-kpi" data-part="3"><div class="eh-kpi-l">高齢者の30日死亡</div><div class="eh-kpi-v">19<small>倍</small></div><div class="eh-kpi-s">7つのクラスターで3%から57%まで分かれた（§6）</div></div><div class="eh-kpi" data-part="4"><div class="eh-kpi-l">DPC由来のSOFA</div><div class="eh-kpi-v">0.61<small>ICC</small></div><div class="eh-kpi-s">定義を書かないと、一致はここまで（§7）</div></div></section>
+<section class="eh-kpis" aria-label="この資料の要点"><div class="eh-kpi" data-part="1"><div class="eh-kpi-l">家系</div><div class="eh-kpi-v"><span class="eh-kv" style="--fd:38px;--fm:30px">3</span><small>つ</small></div><div class="eh-kpi-s">目的の違う家系をまたいで比べない（§1）</div></div><div class="eh-kpi" data-part="2"><div class="eh-kpi-l">SOFAの一致</div><div class="eh-kpi-v"><span class="eh-kv" style="--fd:38px;--fm:30px">48</span><small>%</small></div><div class="eh-kpi-s">実測が正解と完全に一致した割合（§3）</div></div><div class="eh-kpi" data-part="3"><div class="eh-kpi-l">高齢者の30日死亡</div><div class="eh-kpi-v"><span class="eh-kv" style="--fd:38px;--fm:30px">19</span><small>倍</small></div><div class="eh-kpi-s">7つのクラスターで3%から57%まで分かれた（§6）</div></div><div class="eh-kpi" data-part="4"><div class="eh-kpi-l">DPC由来のSOFA</div><div class="eh-kpi-v"><span class="eh-kv" style="--fd:38px;--fm:30px">0.61</span><small>ICC</small></div><div class="eh-kpi-s">定義を書かないと、一致はここまで（§7）</div></div></section>
 <div class="eh-wrap">
 <aside id="rs-side"><div class="hd"><div class="ttl"><span class="eh-t">重症度スコアと予後予測</span></div><div class="sb">目次・検索（<kbd>/</kbd> でフォーカス）</div><input id="rs-search" type="search" placeholder="語句で絞り込む" autocomplete="off"><div id="rs-hits"></div></div><nav id="rs-nav">
 <div class="eh-np" data-part="1"><b>PART 1</b>道具と性能</div>

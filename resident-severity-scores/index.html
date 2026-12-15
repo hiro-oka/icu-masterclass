@@ -3077,12 +3077,20 @@ body.eh .eh-refs{border-top:0}
 /* ---------- 1001〜1599px：本文の列を今までの版と同じ幅に（2026-12-15） ----------
    目次 284px・余白 40px・カードの内側 48px のままだと、1280px で本文の列が 788px（今までの版は 898px）になり、
    図の中の吹き出し（fig_callout。900px 以上の画面で出る）の数値が箱からはみ出した（腎代替療法 図11・図15）。
-   目次と余白を少し詰めて、今までの版とほぼ同じ幅（1280px で 894px）にする */
+   目次と余白を少し詰めて、今までの版（1280px で 898px）より狭くならないようにする（899px） */
 @media screen and (min-width:1001px) and (max-width:1599px){
-  .eh-wrap{padding:30px 24px 72px;grid-template-columns:250px minmax(0,1fr);gap:24px}
-  .eh-hero-in{padding-left:24px;padding-right:24px}
-  .eh-kpis{padding:0 24px}
-  body.eh .eh-chap{padding:40px 32px 36px}
+  /* 目次は 250→274px（外の余白と列の間を 24→16px に詰めた分。本文の列の幅は変わらない）。番号の列と余白も詰め（下の 1001px 以上の指定）、見た目幅17の行が太字でも1行に収まるようにする */
+  .eh-wrap{padding:30px 16px 72px;grid-template-columns:274px minmax(0,1fr);gap:16px}
+  .eh-hero-in{padding-left:16px;padding-right:16px}
+  .eh-kpis{padding:0 16px}
+  body.eh .eh-chap{padding:40px 29px 36px}  /* 30px だと列が 897px になり、898px で切り替わる図（体温の救急 図12）の字が縮む */
+}
+
+@media screen and (min-width:1001px){
+  body.eh #rs-nav{padding-left:6px!important;padding-right:6px!important}
+  body.eh #rs-nav a{padding-left:4px!important;padding-right:4px!important;gap:6px}
+  body.eh #rs-nav a .eh-n{min-width:2em}
+  body.eh #rs-nav a.lv3{padding-left:2.4em!important}
 }
 
 /* ---------- 1000px 以下：目次は浮かぶボタンから開く ---------- */
@@ -3096,9 +3104,11 @@ body.eh .eh-refs{border-top:0}
   body.eh #rs-burger::before{content:"≡ 目次";font-size:14px;font-weight:700;letter-spacing:.04em}
   body.eh.eh-fab-off #rs-burger{transform:translateY(80px);opacity:0;pointer-events:none}
   body.eh #rs-side{border-radius:0 16px 16px 0}
+  /* 閉じた目次の影が画面の左端に漏れて本文にかかるので、開いているときだけ影を付ける（2026-12-15） */
+  body.eh #rs-side:not(.open){box-shadow:none}
   body.eh #rs-side .hd .ttl::before{content:"CONTENTS"}
-  body.eh #rs-nav a{font-size:15.5px!important;padding:10px 12px!important}
-  body.eh #rs-nav a.lv3{font-size:14.5px!important}
+  body.eh #rs-nav a{font-size:15.5px!important;padding:10px 7px!important}
+  body.eh #rs-nav a.lv3{font-size:14.5px!important;padding-left:2.9em!important}
   .eh-hero-in{padding:44px 24px 116px}
   .eh-kpis{padding:0 16px;grid-template-columns:repeat(2,1fr)}
   .eh-kpis.n3{grid-template-columns:repeat(3,1fr)}
@@ -3136,11 +3146,11 @@ body.eh .eh-refs{border-top:0}
   .eh-kpi-v .eh-kv{font-size:var(--fm,30px)}
   .eh-kpi-v small{font-size:13.5px}
   .eh-kpi-s{font-size:12px}
-  .eh-wrap{padding:18px 8px 80px}
-  body.eh .eh-chap{padding:26px 16px 24px;border-radius:14px;margin-bottom:16px}
-  /* 図だけはカードの左右の余白に8pxずつはみ出させ、殻の無い版と同じ幅（375pxで343px）にする。
-     本文の列の幅（327px）のままだと SVG のグラフの文字が縮み、肝不全の図14で11pxを割った（2026-12-15 担当B の指摘） */
-  body.eh .eh-chap>figure{margin-left:-8px!important;margin-right:-8px!important;width:auto!important;max-width:none!important}
+  /* 本文の列を殻の無い版と同じ幅（375px で 343px）にする：カードを画面の幅いっぱいに置き、左右の余白はカードの内側の16pxだけにする（2026-12-15）。
+     教材の側に「スマホでは図を左右 -16px で画面の端まで広げる」指定があるので、図の margin や width をここで上書きしない
+     （上書きした 239ca393c では図が 375→343px に狭まり、12本で図の字が縮んだ） */
+  .eh-wrap{padding:16px 0 80px}
+  body.eh .eh-chap{padding:26px 16px 24px;border-radius:0;margin-bottom:14px}
   .eh-chap-h{gap:12px;margin-bottom:18px}
   .eh-chap-n{font-size:36px;min-width:44px}
   .eh-chap-k{font-size:11px;letter-spacing:.2em}

@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#11151f" media="(prefers-color-scheme: dark)">
-<meta name="app-version" content="20261215-212312">
+<meta name="app-version" content="20261215-212747">
 <style>
 :root{
   --bg:#f5f7fb;--card:#fff;--ink:#16202e;--ink2:#5b6676;--line:#e3e8f0;
@@ -185,7 +185,7 @@ function render(){
   var h=hintHtml();
   if(s){
     var words=s.split(" ");
-    var pool=tab==="out"?out:tab==="star"?stars.map(function(id){return items[id];}).filter(Boolean):icu.concat(out);
+    var pool=tab==="out"?out.concat(icu):icu.concat(out);
     var hit=pool.filter(function(x){return words.every(function(w){return x.hay.indexOf(w)>=0;});});
     countEl.textContent=hit.length+"件";
     main.innerHTML=h+(hit.length?list(hit,true,"search"):'<div class="empty">見つかりません</div>');

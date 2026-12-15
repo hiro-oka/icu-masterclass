@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="ja"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>糖尿病外来チェック</title>
+<style>
+/* 外来の机で上から順に使う1枚。上＝その場の判定、中＝毎回の確認、下＝薬の詳細と根拠 */
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --ink:#1d2226; --muted:#5d6670; --line:#dcd8d0;
+  --accent:#7b2d3a; --accent-soft:#f3e6e8;
+  --ok:#2f7a4a; --ok-bg:#e3f1e7; --warn:#9a6a00; --warn-bg:#fbf0d2;
+  --hi:#b5541b; --hi-bg:#fbe5d6; --bad:#a3262b; --bad-bg:#f8dcdc;
+  --font-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.6rem;margin:0;line-height:1.3;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent);text-wrap:balance}
+h3{font-size:1rem;margin:14px 0 6px}
+p{margin:0 0 8px}
+.lead{color:var(--muted);margin-top:6px}
+.meta{font-size:.82rem;color:var(--muted)}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px}
+nav.toc a{font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--panel)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);outline:none}
+section{scroll-margin-top:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+/* 判定ツール */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fields .full{grid-column:1/-1}
+label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+input[type=number],select{font:inherit;font-family:var(--font-num);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.checks label{flex-direction:row;align-items:center;gap:6px;color:var(--ink)}
+button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.out{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stage .badge{font-family:var(--font-num);font-size:1.4rem;padding:4px 14px;border-radius:6px;border:1px solid var(--line)}
+.r-g{background:var(--ok-bg);color:var(--ok)} .r-y{background:var(--warn-bg);color:var(--warn)}
+.r-o{background:var(--hi-bg);color:var(--hi)} .r-r{background:var(--bad-bg);color:var(--bad)}
+.r-n{background:var(--bg);color:var(--muted)}
+ul.rx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.rx li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:start;font-size:.92rem}
+.pill{font-size:.75rem;text-align:center;padding:2px 6px;border-radius:4px;white-space:nowrap;font-weight:700}
+.p-ok{background:var(--ok-bg);color:var(--ok)} .p-warn{background:var(--warn-bg);color:var(--warn)}
+.p-bad{background:var(--bad-bg);color:var(--bad)} .p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.alert{padding:8px 12px;border-radius:6px;font-size:.92rem}
+.alert.bad{background:var(--bad-bg);color:var(--bad)} .alert.warn{background:var(--warn-bg);color:var(--warn)} .alert.ok{background:var(--ok-bg);color:var(--ok)}
+/* ヒートマップ */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+thead th{background:var(--accent-soft);font-weight:700}
+table.grid td{text-align:center;font-family:var(--font-num);font-variant-numeric:tabular-nums;min-width:4.5em}
+table.grid td.on{outline:3px solid var(--ink);outline-offset:-3px}
+table.grid th{white-space:nowrap}
+/* チェックリスト */
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.cl .panel h3{margin-top:0}
+.cl ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.cl li label{flex-direction:row;align-items:flex-start;gap:8px;color:var(--ink);font-size:.92rem}
+.cl input{margin-top:5px;accent-color:var(--accent)}
+.cl small{color:var(--muted)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+details+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:8px}
+.note{font-size:.85rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-right:4px}
+ol.flow{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+footer ol{padding-left:1.4em;margin:6px 0 0}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:.85rem;color:var(--muted);padding:0;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+label.chip{display:inline-flex;flex-direction:row;position:relative;gap:0;color:var(--ink)}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chip span{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:.86rem;line-height:1.5;cursor:pointer;user-select:none}
+.chip span:hover{border-color:var(--accent)}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--panel);font-weight:700}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+textarea{font:inherit;font-family:var(--font-num);font-size:.85rem;width:100%;min-height:5.5em;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.readout{font-size:.82rem;color:var(--muted);margin-top:6px}
+.readout b{color:var(--ink);font-family:var(--font-num)}
+.ex{font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--warn-bg);color:var(--warn);font-weight:700}
+</style>
+
+</head><body>
+<!-- hubnav:start -->
+<style>
+/* 総合診療外来ノートの共通テーマ（Hotel ICU 共有ページの意匠に合わせる：ネイビーの見出し帯・ティール1色・白いカード・柔らかい影）
+   build_hub.py が全ページの <!-- hubnav:start --> の中に差し込む。ページ側の古いスタイルより後に置かれるので、ここが勝つ。 */
+:root{
+  --navy:#0d2b3e;--teal:#0084B5;--teal-d:#006b93;--teal-dd:#0b4a68;--tint:#e7f3f9;--tint2:#f3f9fc;
+  --bg:#f4f7f9;--panel:#ffffff;--ink:#1f2a33;--muted:#6b7782;--line:#dbe5ea;--line2:#eef3f5;
+  --accent:#0084B5;--accent-soft:#e7f3f9;
+  --ok:#2b8a57;--ok-bg:#e7f4ec;--warn:#a96a12;--warn-bg:#fcf2e5;--hi:#c26a1f;--hi-bg:#fdeee0;--bad:#c4553f;--bad-bg:#fbecea;
+  --shadow:0 1px 2px rgba(13,43,62,.06),0 8px 24px rgba(13,43,62,.07);
+  --hero1:#0b2537;--hero2:#0d3a55;--hero3:#0a5f86;
+  --font-body:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  --font-num:"Roboto Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}
+
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15.5px;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;gap:22px}
+a{color:var(--teal-d)}
+.num,.big,td.num{font-family:var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* 見出し帯（各ページの先頭 header） */
+.wrap>header{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:36px 40px 32px;
+  background:linear-gradient(120deg,var(--hero1) 0%,var(--hero2) 55%,var(--hero3) 100%);box-shadow:var(--shadow)}
+.wrap>header::before{content:"総合診療外来";display:block;font-size:12px;letter-spacing:.32em;color:#9fd8ef;font-weight:700;margin-bottom:8px}
+.wrap>header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(54,179,220,.35),rgba(54,179,220,0) 70%);pointer-events:none}
+.wrap>header h1{color:#fff;font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800;letter-spacing:.02em;line-height:1.25;margin:0}
+.wrap>header .lead{color:#dcedf5;font-size:1rem;margin:12px 0 0;max-width:46em}
+.wrap>header .meta{color:#a9cfe0;font-size:.8rem;margin:12px 0 0;letter-spacing:.03em}
+.wrap>header .meta b{color:#fff}
+
+/* 目次（ページ内） */
+nav.toc{gap:8px}
+nav.toc a{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.84rem;box-shadow:0 1px 2px rgba(13,43,62,.05)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--teal-dd);background:var(--tint2)}
+
+/* 章＝白いカード */
+.wrap>section{background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:30px 34px 28px;scroll-margin-top:64px}
+.wrap>section:has(>.tiles),.wrap>section:has(>.qr){background:none;box-shadow:none;padding:0}
+h2{font-size:1.32rem;font-weight:800;color:var(--navy);border:0;padding:0 0 0 14px;margin:0 0 18px;position:relative;line-height:1.4}
+h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:3px;background:linear-gradient(var(--teal),#36b3dc)}
+h3{font-size:1.02rem;color:var(--teal-dd);font-weight:700;margin:20px 0 8px}
+p{line-height:1.85}
+.note{color:var(--muted);font-size:.84rem;line-height:1.7}
+.tag{background:var(--tint);color:var(--teal-dd);border-radius:6px;padding:1px 7px}
+
+/* 判定ツール */
+.panel{background:var(--tint2);border:1px solid var(--line2);border-radius:16px;padding:20px 22px}
+.tool{gap:22px}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+legend,label{color:var(--muted);font-size:.82rem;font-weight:500}
+.chip span{background:var(--panel);border-color:var(--line);padding:6px 13px;font-size:.86rem;transition:all .12s}
+.chip span:hover{border-color:var(--accent);color:var(--teal-dd)}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 2px 6px rgba(0,132,181,.25)}
+input[type=number],select,textarea{border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+button{border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--teal-dd);font-weight:700;padding:7px 16px;cursor:pointer}
+button:hover{border-color:var(--accent);background:var(--tint2)}
+.stage .badge{border-radius:12px;border:0;font-weight:700;padding:6px 16px;box-shadow:inset 0 0 0 1px rgba(13,43,62,.06)}
+.alert{border-radius:12px;border-left:4px solid currentColor;padding:10px 14px;font-weight:500}
+ul.rx li{padding:8px 0;border-bottom:1px solid var(--line2)}
+ul.rx li:last-child{border-bottom:0}
+.pill{border-radius:10px;padding:3px 8px;white-space:normal;line-height:1.35;text-align:center}
+ul.rx li{grid-template-columns:minmax(5.2em,7.5em) minmax(0,1fr)}
+.readout{color:var(--muted)}
+
+/* 表 */
+.scroll{border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;font-size:.88rem;width:100%}
+th,td{border:0;border-bottom:1px solid var(--line2);padding:10px 12px;vertical-align:top}
+thead th{background:var(--tint);color:var(--teal-dd);font-weight:700;font-size:.82rem;letter-spacing:.03em;border-bottom:1px solid var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{color:var(--navy);font-weight:700;background:var(--tint2)}
+tbody tr:hover td{background:rgba(0,132,181,.035)}
+table.grid td{border-left:2px solid var(--panel);font-weight:700}
+table.grid td.on{outline:3px solid var(--navy);outline-offset:-3px}
+
+/* チェックリスト・折りたたみ */
+.cl .panel{background:var(--panel);border:1px solid var(--line)}
+.cl h3{margin-top:0}
+.cl input{accent-color:var(--teal)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+details[open]{box-shadow:var(--shadow)}
+summary{color:var(--navy);font-weight:700}
+summary::marker{color:var(--teal)}
+ol.flow li::marker{color:var(--teal);font-weight:800}
+
+footer{color:var(--muted);font-size:.8rem;border-top:0;padding:8px 4px 0}
+
+/* Home の疾患ボタン */
+.tiles{gap:14px}
+a.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 2px 4px rgba(13,43,62,.06),0 14px 32px rgba(13,43,62,.12)}
+a.tile svg{background:linear-gradient(135deg,var(--tint),var(--tint2));stroke:var(--teal);border-radius:12px}
+a.tile b{color:var(--navy);font-size:1.05rem;font-weight:800}
+a.tile small{color:var(--muted)}
+a.tile .st{color:var(--teal);letter-spacing:.04em}
+
+/* 早見表のカード */
+.qr{gap:16px}
+.card{background:var(--panel);border:0;border-top:4px solid var(--teal);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
+.card h3{color:var(--navy);font-size:1.12rem;font-weight:800;margin:0}
+.card h3 a{color:var(--teal);font-weight:700}
+.card dt{color:var(--teal-dd);font-size:.76rem;letter-spacing:.04em}
+.card dd{font-size:.88rem}
+
+@media (max-width:640px){
+  .wrap>header{padding:26px 22px 24px;border-radius:16px}
+  .wrap>section{padding:22px 18px 20px;border-radius:16px}
+  .panel{padding:16px 14px}
+  .wrap>header .meta{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){a.tile,.chip span{transition:none}a.tile:hover{transform:none}}
+</style>
+<style>
+.hubnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0d2b3e;
+  margin:-20px calc(-1*max(16px,env(safe-area-inset-left,0px))) 22px;padding:10px max(16px,env(safe-area-inset-left,0px));
+  display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;box-shadow:0 2px 12px rgba(13,43,62,.18)}
+.hubnav::-webkit-scrollbar{display:none}
+.hubnav a{flex:none;font-size:.86rem;padding:6px 13px;border-radius:999px;text-decoration:none;color:rgba(255,255,255,.78);white-space:nowrap;font-weight:500;letter-spacing:.03em}
+.hubnav a:hover,.hubnav a:focus-visible{color:#fff;background:rgba(255,255,255,.12);outline:none}
+.hubnav a.home{color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.35);margin-right:6px}
+.hubnav a[aria-current=page]{background:#fff;color:#0b4a68;font-weight:700}
+</style>
+<nav class="hubnav" aria-label="総合診療外来"><a href="../app/" target="_self" class="home">アプリへ</a><a href="index.html" target="_self" class="home">⌂ Home</a><a href="quick.html" target="_self">早見表</a><a href="htn.html" target="_self">高血圧</a><a href="ckd.html" target="_self">CKD</a><a href="hf.html" target="_self">心不全</a><a href="osteo.html" target="_self">骨粗鬆症</a><a href="lipid.html" target="_self">脂質異常症</a><a href="dm.html" target="_self" aria-current="page">糖尿病</a><a href="thyroid.html" target="_self">甲状腺</a><a href="carotid.html" target="_self">頚動脈狭窄</a><a href="plan.html" target="_self">年間検査計画</a><a href="lyte.html" target="_self">電解質</a></nav><script>(function(){var a=document.querySelector(".hubnav [aria-current]");if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-(a.parentNode.clientWidth-a.offsetWidth)/2;}})();</script>
+<!-- hubnav:end -->
+
+<div class="wrap">
+<header>
+  <h1>糖尿病外来チェック（2型）</h1>
+  <p class="lead">外来のたびに上から使う1枚。①チップを選ぶ → ②毎回のチェック → ③目標と次の一手を決める。臓器保護の薬は HbA1c と関係なく先に考える。</p>
+  <p class="meta">更新 2026-11-30 ｜ 準拠：日本糖尿病学会『糖尿病診療ガイドライン2024』、同『2型糖尿病の薬物療法のアルゴリズム（第2版）』（2023年11月）、日本老年医学会・日本糖尿病学会『高齢者糖尿病の血糖コントロール目標』（2016）・『高齢者糖尿病診療ガイドライン2023』、日本糖尿病学会『メトホルミン』『SGLT2阻害薬』の適正使用に関する Recommendation、ADA <i>Standards of Care in Diabetes—2026</i>、KDIGO 2022 糖尿病合併CKD（2026年版は草案段階）。<b>国内の適応・用量・保険は添付文書を優先する</b>。</p>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <a href="#tool" title="その場で判定（HbA1c目標・今との差・次の一手）">その場で判定</a>
+  <a href="#every" title="毎回の外来でのチェック">毎回のチェック</a>
+  <a href="#target" title="HbA1c目標（一般・高齢者）">目標HbA1c</a>
+  <a href="#choose" title="薬の選び方（日本のアルゴリズムと臓器保護）">薬の選び方</a>
+  <a href="#drugs" title="薬の表（国内の代表薬と用量）">薬の表</a>
+  <a href="#basal" title="持効型インスリンの一覧（商品名・作用時間・用法用量）と2型での始め方">持効型インスリン</a>
+  <a href="#renal" title="腎機能と薬の用量">腎機能と薬</a>
+  <a href="#comp" title="合併症の評価間隔">合併症の間隔</a>
+  <a href="#sick" title="シックデイ・手術・造影剤">シックデイ</a>
+  <a href="#refer" title="専門医への紹介基準">紹介基準</a>
+  <a href="#co" title="血圧・脂質・CKD（各ページへ）">血圧・脂質・腎</a>
+  <a href="#new" title="2024年以降の新しい知見と国内承認">新しい知見</a>
+</nav>
+
+<!-- ① 判定ツール -->
+<section id="tool">
+  <h2>① その場で判定</h2>
+  <div class="panel tool">
+    <form class="fields" id="f" autocomplete="off" onsubmit="return false">
+      <fieldset class="full"><legend>年齢</legend><div class="chips">
+        <label class="chip"><input type="radio" name="age" value="u65"><span>&lt;65</span></label>
+        <label class="chip"><input type="radio" name="age" value="a65" checked><span>65–74</span></label>
+        <label class="chip"><input type="radio" name="age" value="a75"><span>≥75</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>認知機能・ADL（高齢者の区分。65歳以上で使う）</legend><div class="chips">
+        <label class="chip" title="認知機能正常かつADL自立"><input type="radio" name="cat" value="c1" checked><span>I：認知正常・ADL自立</span></label>
+        <label class="chip" title="軽度認知障害〜軽度認知症、または手段的ADL（買い物・食事の準備・服薬管理・金銭管理）の低下"><input type="radio" name="cat" value="c2"><span>II：軽度認知障害〜軽度認知症／IADL低下</span></label>
+        <label class="chip" title="中等度以上の認知症、基本的ADL（着衣・移動・入浴・トイレ）の低下、または多くの併存疾患・機能障害"><input type="radio" name="cat" value="c3"><span>III：中等度以上の認知症／基本ADL低下／多病</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>HbA1c（%）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="a1c" value="0"><span>&lt;6.5</span></label>
+        <label class="chip"><input type="radio" name="a1c" value="1"><span>6.5–6.9</span></label>
+        <label class="chip"><input type="radio" name="a1c" value="2"><span>7.0–7.4</span></label>
+        <label class="chip"><input type="radio" name="a1c" value="3"><span>7.5–7.9</span></label>
+        <label class="chip"><input type="radio" name="a1c" value="4" checked><span>8.0–8.4</span></label>
+        <label class="chip"><input type="radio" name="a1c" value="5"><span>8.5–8.9</span></label>
+        <label class="chip"><input type="radio" name="a1c" value="6"><span>9.0–9.9</span></label>
+        <label class="chip"><input type="radio" name="a1c" value="7"><span>≥10</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>BMI（日本の肥満＝25以上）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="bmi" value="b1"><span>&lt;25</span></label>
+        <label class="chip"><input type="radio" name="bmi" value="b2" checked><span>25–29</span></label>
+        <label class="chip"><input type="radio" name="bmi" value="b3"><span>≥30</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>eGFR（mL/分/1.73m²。やせ・高齢は Cr が低く出やすい）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="egfr" value="g60"><span>≥60</span></label>
+        <label class="chip"><input type="radio" name="egfr" value="g45" checked><span>45–59</span></label>
+        <label class="chip"><input type="radio" name="egfr" value="g30"><span>30–44</span></label>
+        <label class="chip"><input type="radio" name="egfr" value="g20"><span>20–29</span></label>
+        <label class="chip"><input type="radio" name="egfr" value="g0"><span>&lt;20・透析</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>合併症・状態（あれば）</legend><div class="chips">
+        <label class="chip" title="心筋梗塞・狭心症・脳梗塞・末梢動脈疾患"><input type="checkbox" name="cx" value="ascvd"><span>ASCVD</span></label>
+        <label class="chip"><input type="checkbox" name="cx" value="hf"><span>心不全</span></label>
+        <label class="chip"><input type="checkbox" name="cx" value="alb" checked><span>尿アルブミン 30–299</span></label>
+        <label class="chip"><input type="checkbox" name="cx" value="alb3"><span>尿アルブミン ≥300／蛋白尿</span></label>
+        <label class="chip" title="増殖前網膜症・増殖網膜症・黄斑浮腫"><input type="checkbox" name="cx" value="ret"><span>網膜症（増殖前以上）</span></label>
+        <label class="chip"><input type="checkbox" name="cx" value="masld"><span>脂肪肝（MASLD）</span></label>
+        <label class="chip"><input type="checkbox" name="cx" value="hypo"><span>低血糖の既往</span></label>
+        <label class="chip" title="口渇・多尿・体重減少・尿ケトン陽性"><input type="checkbox" name="cx" value="cat"><span>口渇・体重減少・ケトン</span></label>
+        <label class="chip"><input type="checkbox" name="cx" value="preg"><span>妊娠・妊娠希望</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>今の薬</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="med" value="met" checked><span>メトホルミン</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="dpp" checked><span>DPP-4阻害薬</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="sglt"><span>SGLT2阻害薬</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="glp"><span>GLP-1RA（経口含む）</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="tirz"><span>チルゼパチド</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="su"><span>SU薬</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="gln"><span>グリニド</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="agi"><span>α-GI</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="tzd"><span>ピオグリタゾン</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="ime"><span>イメグリミン</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="ins"><span>基礎インスリン</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="wins"><span>週1回インスリン</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="mdi"><span>強化インスリン（毎食前）</span></label>
+      </div></fieldset>
+      <details class="full"><summary>電子カルテの値を貼る（任意）</summary>
+        <textarea id="paste" placeholder="例）72歳 HbA1c 8.2 eGFR 52 尿中アルブミン 86 mg/gCr 身長 160 体重 68 血圧 138/82 LDL 118 K 4.6"></textarea>
+        <div><button type="button" id="readpaste">読み取る</button> <span class="note">数値を拾ってチップを選ぶ。保存しない。</span></div>
+        <div class="readout" id="readout"></div>
+      </details>
+      <div class="full"><button type="button" id="clear">選択をクリア</button> <span class="ex" id="exmark">例</span> <span class="note">初期状態は例（72歳・カテゴリーI・HbA1c 8.0–8.4・BMI 25–29・eGFR 45–59・微量アルブミン尿・メトホルミン＋DPP-4）。入力は保存しません。</span></div>
+    </form>
+    <div class="out" aria-live="polite">
+      <div class="stage"><span class="badge r-n" id="badge">—</span><div><div id="goal">—</div><div class="note" id="gap">—</div></div></div>
+      <div id="alerts"></div>
+      <ul class="rx" id="rx"></ul>
+      <p class="note" id="missing"></p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:8px">「低血糖リスクの高い薬」＝インスリン・SU薬・グリニド（高齢者の目標表で「重症低血糖が危惧される薬剤」）。臓器保護の薬は国内では血糖の適応で使う（ダパグリフロジン・エンパグリフロジンは CKD・心不全の適応もある）。判定は整理の補助で、最終判断は診察で行う。</p>
+</section>
+
+<!-- ② 毎回のチェック -->
+<section id="every">
+  <h2>② 毎回のチェック</h2>
+  <div class="cl">
+    <div class="panel"><h3>毎回</h3><ul>
+      <li><label><input type="checkbox">HbA1c（1–3か月ごと）と目標との差 <small>（3か月で目標に近づかなければ薬を見直す）</small></label></li>
+      <li><label><input type="checkbox">低血糖：冷汗・ふらつき・夜間の悪夢・朝の頭痛、運転中の症状 <small>（高齢者は症状が出にくい。転倒・せん妄も低血糖を疑う）</small></label></li>
+      <li><label><input type="checkbox">体重・血圧（家庭血圧の記録） <small>（降圧は <a href="htn.html" target="_self">高血圧</a> のページ）</small></label></li>
+      <li><label><input type="checkbox">服薬：飲み忘れ・自己中断、注射の手技・保管、経口セマグルチドの飲み方（起床時空腹・水120mL以下・30分飲食しない）</label></li>
+      <li><label><input type="checkbox">GLP-1RA・チルゼパチド：吐き気・便秘・食欲低下の程度、筋肉量の減少（高齢者）</label></li>
+      <li><label><input type="checkbox">SGLT2阻害薬：陰部の清潔・かゆみ、水分摂取、食事を極端に減らしていないか（正常血糖ケトアシドーシス）</label></li>
+      <li><label><input type="checkbox">足：靴・靴下を脱いで見る（胼胝・傷・爪・白癬）。高リスク（神経障害・PAD・潰瘍歴）は毎回</label></li>
+      <li><label><input type="checkbox">シックデイの対応を知っているか（⑧）</label></li>
+    </ul></div>
+    <div class="panel"><h3>薬を変えたら（多くは2–4週後）</h3><ul>
+      <li><label><input type="checkbox">SGLT2阻害薬・ACE阻害薬／ARB：2–4週以内に eGFR・K（RAS阻害薬は CKD G3b以下・高齢者・K高めなら1–2週） <small>（SGLT2の初期の eGFR 低下は想定内。30%以上なら脱水などを確認）</small></label></li>
+      <li><label><input type="checkbox">フィネレノン：1週と4週に K・eGFR、その後3か月までは毎月、以降3–4か月ごと <small>（4週は添付文書の必須の確認）</small></label></li>
+      <li><label><input type="checkbox">メトホルミン：eGFR、消化器症状 <small>（少量から。食後に分けると楽）</small></label></li>
+      <li><label><input type="checkbox">インスリン：空腹時の自己血糖で 1–2 U ずつ調整（間隔は製剤が定常状態になる日数以上：⑤の<a href="#basal">持効型インスリン</a>）、低血糖の対処（ブドウ糖を持つ）</label></li>
+      <li><label><input type="checkbox">GLP-1RA・チルゼパチドを始めたら DPP-4阻害薬を中止 <small>（併用しない）</small>。SU・インスリンは減量を検討</label></li>
+      <li><label><input type="checkbox">網膜症がある人で HbA1c が急に下がる：眼科を早めに <small>（一過性の網膜症悪化）</small></label></li>
+    </ul></div>
+    <div class="panel"><h3>年1回・節目</h3><ul>
+      <li><label><input type="checkbox">尿アルブミン/Cr比・eGFR：少なくとも年1回。CKD があれば KDIGO の表の回数 <small>（<a href="ckd.html" target="_self">CKD</a> ①。治療変更後は3–6か月で効果判定）</small></label></li>
+      <li><label><input type="checkbox">脂質（LDL・TG・HDL）・肝機能（FIB-4） <small>（<a href="lipid.html" target="_self">脂質異常症</a> のページ）</small></label></li>
+      <li><label><input type="checkbox">眼科受診（網膜症の程度で間隔が変わる：⑦）</label></li>
+      <li><label><input type="checkbox">足の総合評価：モノフィラメント・振動覚・アキレス腱反射・足背動脈（触れなければ ABI）</label></li>
+      <li><label><input type="checkbox">ABI：無症状でも65歳以上・細小血管症（網膜症・腎症・神経障害）・足の合併症・臓器障害のどれかがあり、PAD と分かれば方針が変わる人に <small>（ADA 2026 推奨10.39）</small></label></li>
+      <li><label><input type="checkbox">歯科（歯周病）・心電図・禁煙</label></li>
+      <li><label><input type="checkbox">ワクチン：インフルエンザ（毎年）、肺炎球菌、新型コロナ、帯状疱疹、RSウイルス（60歳以上） <small>（定期接種の対象・年度は自治体で確認）</small></label></li>
+      <li><label><input type="checkbox">メトホルミン長期（目安4年以上）：ビタミンB12 を定期的に（年1回が目安。末梢神経障害・貧血がある人は特に） <small>（ADA 2026 推奨3.10）</small></label></li>
+      <li><label><input type="checkbox">高齢者：認知機能・ADL の区分を見直し、目標 HbA1c を付け直す</label></li>
+    </ul></div>
+  </div>
+  <p class="note" style="margin-top:8px"><button type="button" id="uncheck">チェックを外す</button> 次の患者に移るときに使う。</p>
+</section>
+
+<!-- ③ 目標 -->
+<section id="target">
+  <h2>③ 目標 HbA1c</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>目的（成人・一般）</th><th>HbA1c</th><th>どんな人</th></tr></thead>
+    <tbody>
+      <tr><td>血糖正常化を目指す</td><td class="num">&lt;6.0</td><td>食事・運動だけ、または低血糖のない薬で達成できる人</td></tr>
+      <tr><td><b>合併症予防</b></td><td class="num"><b>&lt;7.0</b></td><td>多くの人の基本（空腹時 130 mg/dL 未満・食後2時間 180 未満がおおよその目安）</td></tr>
+      <tr><td>治療強化が難しい</td><td class="num">&lt;8.0</td><td>低血糖・併存疾患・生活の事情で強化できない人</td></tr>
+    </tbody>
+  </table></div>
+  <h3>高齢者（65歳以上）：日本老年医学会・日本糖尿病学会</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>低血糖リスクの高い薬</th><th>カテゴリーI<br><span class="note">認知正常・ADL自立</span></th><th>カテゴリーII<br><span class="note">軽度認知障害〜軽度認知症／IADL低下</span></th><th>カテゴリーIII<br><span class="note">中等度以上の認知症／基本ADL低下／多病</span></th></tr></thead>
+    <tbody>
+      <tr><th>なし</th><td class="num" colspan="2" style="text-align:center">&lt;7.0</td><td class="num">&lt;8.0</td></tr>
+      <tr><th>あり<br><span class="note">インスリン・SU・グリニド</span></th><td class="num">65–74歳 &lt;7.5（下限6.5）<br>75歳以上 &lt;8.0（下限7.0）</td><td class="num">&lt;8.0（下限7.0）</td><td class="num">&lt;8.5（下限7.5）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">下限より低いときは「下げすぎ」＝低血糖の危険。まずインスリン・SU・グリニドを減らす。DPP-4・SGLT2・GLP-1RA・メトホルミンだけなら下限は設けない。重い併存疾患・余命・本人と家族の希望で目標は個別に緩めてよい。ADA 2026 もほぼ同じ考え方（健康な高齢者 &lt;7.0–7.5、複数の併存疾患 &lt;8.0、終末期は HbA1c にこだわらず症状のある高血糖と低血糖を避ける）。</p>
+  <p class="note">CGM を使う人：目標範囲内時間（TIR：70–180 mg/dL）&gt;70%、70 未満 &lt;4%、54 未満 &lt;1%（高齢・高リスクは TIR &gt;50%、70 未満 &lt;1%）。HbA1c は貧血・失血・輸血・透析・妊娠・ESA 使用で実際の血糖とずれる（グリコアルブミンを併用）。</p>
+</section>
+
+<!-- ④ 薬の選び方 -->
+<section id="choose">
+  <h2>④ 薬の選び方</h2>
+  <div class="cl">
+    <div class="panel"><h3>0. まずインスリンが要るか</h3>
+      <p>ケトーシス（尿ケトン陽性・体重減少・口渇多尿）、高血糖緊急症、妊娠、重症感染・手術、ステロイドで著しい高血糖 → インスリン（多くは紹介）。HbA1c ≥10% で症状があるときも。やせ型で急に悪化したら 1型（緩徐進行1型を含む）を疑い GAD 抗体。<b>1型糖尿病にはメトホルミンを使わない</b>（添付文書で禁忌。インスリンの適用。ゾルトファイ・ソリクアも1型は禁忌）。</p>
+    </div>
+    <div class="panel"><h3>1. 臓器保護（HbA1c と関係なく）</h3>
+      <ul class="rx" style="gap:4px">
+        <li><span class="pill p-ok">心不全</span><span>SGLT2阻害薬（HFrEF・HFpEF とも）。肥満を伴う HFpEF はチルゼパチド・セマグルチドも（ADA 2026）</span></li>
+        <li><span class="pill p-ok">CKD</span><span>SGLT2阻害薬（eGFR ≥20 で開始）＋ GLP-1RA（セマグルチド：FLOW）。アルブミン尿が残ればフィネレノン</span></li>
+        <li><span class="pill p-ok">ASCVD</span><span>GLP-1RA（効果が示された薬）または SGLT2阻害薬</span></li>
+      </ul>
+    </div>
+    <div class="panel"><h3>2. 日本のアルゴリズム（第2版）</h3>
+      <ol class="flow">
+        <li><b>病態で選ぶ</b>：肥満（BMI ≥25）＝インスリン抵抗性を想定 → メトホルミン・SGLT2・GLP-1RA／チルゼパチド・DPP-4・ピオグリタゾン・α-GI・イメグリミン。非肥満＝分泌不全を想定 → DPP-4・メトホルミン・α-GI・グリニド・SU・SGLT2・GLP-1RA・イメグリミン（順は日本の使用実態）</li>
+        <li><b>安全性</b>：高齢者の低血糖 → SU・グリニドを避ける。腎機能 → メトホルミン・SU に注意。心不全 → ピオグリタゾン禁忌、メトホルミンは高度の心肺障害（ショック、心不全など低酸素になりやすい状態）で禁忌（添付文書）。1型 → メトホルミンは禁忌</li>
+        <li><b>追加の利益（併存疾患）</b>：CKD → SGLT2・GLP-1RA、心不全 → SGLT2、心血管疾患 → SGLT2・GLP-1RA</li>
+        <li><b>患者背景</b>：服薬の続けやすさ（回数・注射の可否）、コスト</li>
+      </ol>
+      <p class="note">3か月で目標に届かなければ、用量・服薬状況・生活を確認して次の一手。</p>
+    </div>
+  </div>
+  <details style="margin-top:10px"><summary>日本と ADA の違い（覚えておくこと）</summary>
+    <ul>
+      <li>ADA 2026 は「ASCVD・心不全・CKD・肥満」があれば、メトホルミンの有無・HbA1c に関係なく SGLT2阻害薬／GLP-1RA／チルゼパチドを最初から。体重管理には GLP-1RA・チルゼパチドを優先。MASLD にも GLP-1RA・チルゼパチド。</li>
+      <li>日本は肥満の有無から入り、DPP-4阻害薬の使用が多い（非肥満・高齢の日本人で低血糖が少なく安い）。臓器保護は Step 3 で同じ結論になる。</li>
+      <li>GLP-1RA・チルゼパチドと DPP-4阻害薬は併用しない。GLP-1RA 同士・チルゼパチドとも重ねない。</li>
+      <li>コスト：GLP-1RA・チルゼパチドは高い。3割負担では月数千円〜1万円台になりうる（薬価は改定で変わる）。</li>
+    </ul>
+  </details>
+  <details><summary>次の一手の順（目安）</summary>
+    <ol class="flow">
+      <li>臓器保護の薬（あれば）を入れる</li>
+      <li>メトホルミン（2型で禁忌でなければ。1型には使わない。少量から 1,000–1,500 mg/日まで）</li>
+      <li>肥満 → GLP-1RA／チルゼパチド（DPP-4 から切り替え）。非肥満 → DPP-4・SGLT2</li>
+      <li>HbA1c が目標より 1.5–2% 以上高い → 最初から2剤、または GLP-1RA・チルゼパチド</li>
+      <li>経口薬＋GLP-1RA でも届かない → 基礎インスリン（または配合注：ゾルトファイ・ソリクア）。毎日打てない・通院時の注射なら週1回インスリンも選択肢</li>
+      <li>基礎インスリンが 0.5 U/kg を超えても届かない → 食事の追加インスリン・専門医へ</li>
+    </ol>
+  </details>
+</section>
+
+<!-- ⑤ 薬の表 -->
+<section id="drugs">
+  <h2>⑤ 薬の表</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>薬</th><th style="min-width:15em">国内の代表薬と用量</th><th>誰に</th><th>始める条件・注意</th><th>始めた後</th><th>根拠</th></tr></thead>
+    <tbody>
+      <tr><td><b>メトホルミン</b><br><span class="tag">低血糖少</span><span class="tag">体重→</span></td><td>メトホルミン（メトグルコ）500 mg/日 分2–3 → 750–1,500 mg、最大 2,250 mg<br><span class="note">グリコランは最大 750 mg の旧用量の製剤</span></td><td>2型のほぼ全員の土台。安い。<b>1型糖尿病には使わない</b>（添付文書で禁忌。インスリンの適用）</td><td><b>禁忌（添付文書）</b>：1型糖尿病、重症ケトーシス・糖尿病性昏睡、eGFR &lt;30・透析、重度の肝障害、高度の心肺障害（ショック、心不全、心筋梗塞、肺塞栓など低酸素になりやすい状態）、脱水、過度の飲酒、重症感染症・手術前後・重い外傷、栄養不良・飢餓・下垂体や副腎の機能不全、妊婦、乳酸アシドーシスの既往。eGFR 30–44 は最大 750 mg（有益なときだけ）、45–59 は 1,500 mg。75歳以上の新規は慎重。脱水・飲酒・造影剤・手術で休む</td><td>消化器症状、eGFR、B12</td><td>UKPDS 34</td></tr>
+      <tr><td><b>DPP-4阻害薬</b><br><span class="tag">低血糖少</span><span class="tag">体重→</span></td><td>シタグリプチン（ジャヌビア／グラクティブ）50 mg・リナグリプチン（トラゼンタ）5 mg・テネリグリプチン（テネリア）20 mg・アログリプチン（ネシーナ）25 mg・ビルダグリプチン（エクア）50 mg×2・アナグリプチン（スイニー）100 mg×2・サキサグリプチン（オングリザ）5 mg／週1回：トレラグリプチン（ザファテック）100 mg・オマリグリプチン（マリゼブ）25 mg</td><td>非肥満・高齢者で使いやすい</td><td>腎機能で減量（リナ・テネリは不要）。水疱性類天疱瘡。SU と併用で低血糖 → SU を減らす</td><td>心不全はサキサグリプチン・アログリプチンで注意</td><td>TECOS・CARMELINA（心血管は中立）</td></tr>
+      <tr><td><b>SGLT2阻害薬</b><br><span class="tag">低血糖少</span><span class="tag">体重↓</span><span class="tag">心腎</span></td><td>エンパグリフロジン（ジャディアンス）10 mg（最大25）・ダパグリフロジン（フォシーガ）5–10 mg・カナグリフロジン（カナグル）100 mg・イプラグリフロジン（スーグラ）50 mg（最大100）・ルセオグリフロジン（ルセフィ）2.5 mg（最大5）・トホグリフロジン（デベルザ）20 mg・エルツグリフロジン（スーテグラ）5 mg（最大15）<br><span class="note">心不全の効能はフォシーガ・ジャディアンス、CKD はフォシーガ・ジャディアンス（＋2型糖尿病合併CKDのカナグル）</span></td><td>心不全・CKD・ASCVD・肥満</td><td>血糖の効果は eGFR &lt;45 で弱まるが心腎の効果は残る（eGFR ≥20 で開始）。脱水・高齢者・食事が極端に少ない人・ケトン体高値に注意。シックデイと手術の3日前（エルツグリフロジンは4日前）は休薬</td><td>eGFR の初期低下、性器感染、尿路感染、正常血糖ケトアシドーシス</td><td>EMPA-REG、CANVAS、DECLARE、CREDENCE、DAPA-CKD、EMPA-KIDNEY、DAPA-HF、EMPEROR</td></tr>
+      <tr><td><b>GLP-1RA</b><br><span class="tag">低血糖少</span><span class="tag">体重↓↓</span><span class="tag">心腎</span></td><td>セマグルチド皮下（オゼンピック）0.25→0.5 mg 週1、最大1.0 mg／経口（リベルサス）3→7→14 mg／デュラグルチド（トルリシティ）0.75 mg 週1／リラグルチド（ビクトーザ）0.3→0.9 mg、最大1.8 mg（2026年後半に出荷終了予定）<br><span class="note">ほか：エキセナチド（バイエッタ）5→10 μg 1日2回・リキシセナチド（リキスミア）10→20 μg 1日1回（流通は要確認）。週1回のエキセナチド（ビデュリオン）は2022年販売中止。肥満症用のウゴービ（セマグルチド 2.4 mg）は2型糖尿病の血糖には使わない</span></td><td>肥満・ASCVD・CKD</td><td>膵炎の既往、甲状腺髄様癌の家族歴は避ける。腎機能で調整不要。網膜症がある人は急な改善で悪化しうる。胃排出が遅れる（全身麻酔前は相談）</td><td>吐き気は増量を遅らせて対応。便秘、胆石、筋肉量</td><td>LEADER、SUSTAIN-6、REWIND、FLOW、SOUL（経口）</td></tr>
+      <tr><td><b>チルゼパチド</b>（GIP/GLP-1）<br><span class="tag">低血糖少</span><span class="tag">体重↓↓↓</span></td><td>チルゼパチド（マンジャロ）2.5 mg 週1×4週 → 5 mg、4週ごとに 2.5 mg ずつ、最大 15 mg</td><td>肥満が強い・HbA1c が大きく高い</td><td>GLP-1RA と同じ注意。腎機能で調整不要。経口避妊薬の効果が落ちうる（開始・増量後4週）</td><td>消化器症状・体重減少の速さ</td><td>SURPASS 1–5、SURPASS-J、SURPASS-CVOT、SUMMIT（HFpEF）</td></tr>
+      <tr><td><b>SU薬</b><br><span class="tag">低血糖多</span><span class="tag">体重↑</span></td><td>グリメピリド（アマリール）0.5–1 mg（最大6、実際は 2 mg 以下で使う）・グリクラジド（グリミクロン）20–40 mg（最大160）<br><span class="note">グリベンクラミド（オイグルコン／ダオニール）は低血糖が長引きやすく、新しく使わない</span></td><td>非肥満で他剤が使えない・安価が必要</td><td>高齢者・腎機能低下で遷延性低血糖 → 避けるか最少量。重い腎・肝障害は禁忌</td><td>低血糖の聞き取り</td><td>UKPDS 33</td></tr>
+      <tr><td><b>グリニド</b><br><span class="tag">低血糖あり</span></td><td>レパグリニド（シュアポスト）0.25–0.5 mg×3・ミチグリニド（グルファスト）10 mg×3・ナテグリニド（スターシス／ファスティック）90 mg×3（いずれも食直前）</td><td>食後高血糖が目立つ非肥満</td><td>食事を抜いたら飲まない。ナテグリニドは透析禁忌。レパグリニドは腎機能低下でも使いやすい</td><td>低血糖</td><td>—</td></tr>
+      <tr><td><b>α-GI</b><br><span class="tag">低血糖少</span></td><td>ボグリボース（ベイスン）0.2 mg×3・ミグリトール（セイブル）50 mg×3・アカルボース（グルコバイ）50–100 mg×3（食直前）</td><td>食後高血糖</td><td>腹部膨満・放屁。開腹歴・イレウス既往は注意。低血糖時は砂糖でなく<b>ブドウ糖</b></td><td>消化器症状</td><td>STOP-NIDDM</td></tr>
+      <tr><td><b>ピオグリタゾン</b><br><span class="tag">低血糖少</span><span class="tag">体重↑</span></td><td>ピオグリタゾン（アクトス）15 mg（女性・高齢は 7.5–15 mg から）→ 30 mg、最大45</td><td>インスリン抵抗性が強い・MASLD・脳梗塞後</td><td><b>心不全・既往は禁忌</b>。浮腫、体重増加、骨折（女性）、膀胱癌の既往は避ける</td><td>浮腫・体重・BNP</td><td>PROactive、IRIS</td></tr>
+      <tr><td><b>イメグリミン</b><br><span class="tag">低血糖少</span></td><td>イメグリミン（ツイミーグ）1,000 mg×2</td><td>他剤で不十分なときの追加</td><td>eGFR &lt;45 は推奨しない。メトホルミン併用で消化器症状が増える。インスリン・SU 併用で低血糖</td><td>消化器症状</td><td>TIMES 1–3（国内）</td></tr>
+      <tr><td><b>基礎インスリン</b><br><span class="tag">低血糖あり</span><span class="tag">体重↑</span></td><td>グラルギン（ランタス・ランタスXR・インスリン グラルギンBS）、デグルデク（トレシーバ）、デテミル（レベミル。2028年3月めどに販売中止予定）。0.1 U/kg 前後から1日1回、毎日同じ時刻。製剤ごとの用法は下の<a href="#basal">持効型インスリン</a>の表</td><td>経口薬＋GLP-1RA で届かない、ケトーシス、著しい高血糖</td><td>経口薬（メトホルミン・DPP-4/GLP-1RA・SGLT2）は続ける。SU は減量・中止。配合注：ゾルトファイ（デグルデク＋リラグルチド）、ソリクア（グラルギン＋リキシセナチド）</td><td>空腹時の自己血糖を見て 1–2 U ずつ、時間をかけて調整（下の「始め方」）</td><td>ORIGIN、DEVOTE</td></tr>
+      <tr><td><b>追加・混合インスリン</b><br><span class="tag">低血糖あり</span></td><td>超速効型：リスプロ（ヒューマログ・ルムジェブ・BS）・アスパルト（ノボラピッド・フィアスプ・BS）・グルリジン（アピドラ）。速効型：ヒューマリンR・ノボリンR。混合型：ノボラピッド30ミックス・ヒューマログミックス25/50、ライゾデグ（デグルデク＋アスパルト）</td><td>基礎インスリンで届かない（食後高血糖）</td><td>多くは専門医と相談して始める。食事を抜いたら打たない</td><td>食前・食後血糖で調整</td><td>—</td></tr>
+      <tr><td><b>週1回インスリン</b><br><span class="tag">低血糖あり</span></td><td>インスリン イコデク（アウィクリ。2025年1月発売）／インスリン エフシトラ アルファ（オンスイク。2026年9月承認、2型のみ。発売時期は要確認）</td><td>毎日の注射が難しい・通院時や訪問看護で打つ人</td><td>切り替え時の初回量と調整の単位は各添付文書の換算に従う（週1回なので増量の効果は数週遅れる）。低血糖が起きると長引く → 高齢・食事が不安定な人は慎重</td><td>週1回の空腹時血糖の推移で調整</td><td>ONWARDS 1–6、QWINT 1–5</td></tr>
+      <tr><td><b>経口配合剤</b></td><td>DPP-4＋メトホルミン：エクメット（ビルダグリプチン）・イニシンク（アログリプチン）・メトアナ（アナグリプチン）。DPP-4＋SGLT2：スージャヌ（シタグリプチン＋イプラグリフロジン）・カナリア（テネリグリプチン＋カナグリフロジン）・トラディアンス（エンパグリフロジン＋リナグリプチン）。ピオグリタゾン配合：メタクト（＋メトホルミン）・リオベル（＋アログリプチン）・ソニアス（＋グリメピリド）。グリニド＋α-GI：グルベス（ミチグリニド＋ボグリボース）</td><td>2剤が決まって安定した人の錠数を減らす</td><td>中身それぞれの注意を引き継ぐ（ピオグリタゾン配合は心不全禁忌、メトホルミン配合は腎機能）。用量の微調整はしにくい</td><td>—</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">開発中・国内未承認（2026-10 時点）：オルフォルグリプロン（経口の低分子 GLP-1RA。食事・水の制限なし。国内で肥満症と2型糖尿病の承認申請中）、経口セマグルチドの新製剤（1.5/4/9 mg）・高用量（25/50 mg）は海外の話で国内は要確認。肥満症のウゴービ・ゼップバウンドは「肥満症」の適応で、2型糖尿病の血糖にはオゼンピック・リベルサス・マンジャロを使う。</p>
+
+  <h3 id="basal" style="margin-top:22px">持効型インスリン（国内で使える製剤）</h3>
+  <p class="note">用法・用量・切り替えは各製剤の国内添付文書（KEGG MEDICUS、2026-11-21 確認）どおり。作用時間は『糖尿病診療ガイドライン2024』6章と添付文書の薬物動態。<b>国内添付文書を優先する</b>。</p>
+  <div class="scroll"><table>
+    <thead><tr><th style="min-width:7em">一般名</th><th style="min-width:9em">商品名</th><th style="min-width:9em">作用時間</th><th style="min-width:15em">用法・用量（成人）</th><th style="min-width:15em">切り替え・注意</th></tr></thead>
+    <tbody>
+      <tr><td><b>インスリン グラルギン</b>（U100）</td><td>ランタス注ソロスター・注カート・注100単位/mL（バイアル）</td><td>約24時間、明らかなピークなし。定常状態まで1–2日</td><td>1日1回、朝食前か就寝前（毎日一定）。初期 4–20 U、維持は他のインスリンを含め 4–80 U/日</td><td>ランタスXR から戻すときは XR の1日量より少なく始める</td></tr>
+      <tr><td><b>インスリン グラルギン</b>（U100、BS）</td><td>インスリン グラルギンBS注ミリオペン「リリー」ほか、BS注キット「FFP」</td><td>ランタスと同じ（バイオ後続品）</td><td>ランタスと同じ</td><td>薬価が先発品より低い。リリーは2026年10月から限定出荷の報告あり（使用中の人を優先。要確認）</td></tr>
+      <tr><td><b>インスリン グラルギン</b>（U300）</td><td>ランタスXR注ソロスター</td><td>24時間を超える。ランタスより平坦。定常状態まで3–4日</td><td>1日1回、毎日一定の時刻。初期 4–20 U、維持 4–80 U/日。専用ペンなので単位を換算せず、指示どおりの単位を設定する</td><td>ランタス→XR：同じ単位で始めるが、<b>血糖が上がることがある</b>（必要な単位が増えやすい）。1日2回の基礎インスリンからは1日量の80%。XR→他の基礎インスリン：XR の1日量より少なく（低血糖が増えた）</td></tr>
+      <tr><td><b>インスリン デグルデク</b></td><td>トレシーバ注フレックスタッチ・注ペンフィル</td><td>42時間を超える。半減期約18時間、定常状態まで2–3日</td><td>1日1回、原則毎日一定。やむを得なければ前後8時間以内でずらせる。打ち忘れは気づいた時に打ち、次は8時間以上あける。初期 4–20 U、維持 4–80 U/日</td><td>1日1回の基礎・混合製剤から：基礎インスリンと同じ単位。1日2回の基礎インスリンからは減量が要ることがある。開始後数週間は血糖をよく見る</td></tr>
+      <tr><td><b>インスリン デテミル</b></td><td>レベミル注フレックスペン・注ペンフィル</td><td>約24時間（作用が消えるまで14–24時間以上と個人差が大きい）</td><td>1日1回、夕食前か就寝前（毎日一定）。1日2回なら朝食前＋夕食前か就寝前。初期 4–20 U、維持 4–80 U/日</td><td><b>2028年3月めどに販売中止予定</b>（ノボ ノルディスク、2026年10月5日発表。他社に同じ成分なし。経過措置の時期は要確認）。新しく始めず、使用中の人は切り替えを計画する</td></tr>
+      <tr><td><b>インスリン イコデク</b>（週1回）</td><td>アウィクリ注フレックスタッチ 総量300単位・700単位</td><td>約1週間持続。定常状態まで2型は3–4週（初回増量なしのとき）</td><td>週1回、同じ曜日。初期 30–140 U/週、維持 30–560 U/週。基礎インスリンを使っていない人は開始 70 U 以下を目安に低用量から</td><td>連日の基礎インスリンから：1日量の7倍。2型は初回だけ1.5倍が推奨（低血糖の危険と比べて判断）、2回目から7倍。1型は連日製剤より低血糖が多い。曜日の変更・打ち忘れは間隔を4日以上あける</td></tr>
+      <tr><td><b>インスリン エフシトラ アルファ</b>（週1回）</td><td>オンスイク注ミリオペン 総量1500単位</td><td>半減期約17日。定常状態まで8–10週（初回3倍量ありなら4–6週）</td><td><b>2型だけ</b>（1型には使わない）。週1回、同じ曜日。基礎インスリン未使用：初回 300 U、2回目 100 U（低血糖が心配、体重60 kg以下、HbA1c 7.5%以下なら 150 U→50 U）、3回目から空腹時血糖で調整</td><td>連日の基礎インスリンから：最終投与の翌日に開始。空腹時血糖 ≤120 なら1日量の7倍を1・2回目に（U300・1日2回の中間型からは1日量の80%の7倍）、&gt;120 なら初回だけその3倍。連日打たない、3倍量を繰り返さない。打ち忘れは4日以内なら打ち、過ぎたら飛ばす。2026年9月承認、発売時期は要確認</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">どの製剤も、低血糖症状があるときは打たない（禁忌）。糖尿病性昏睡、急性感染症、手術など緊急のときは持効型だけで対処せず速効型を使う。</p>
+
+  <h3 style="margin-top:18px">持効型を含む配合注</h3>
+  <div class="scroll"><table>
+    <thead><tr><th style="min-width:10em">商品名（中身）</th><th style="min-width:15em">用法・用量（成人）</th><th style="min-width:13em">注意</th></tr></thead>
+    <tbody>
+      <tr><td><b>ゾルトファイ</b>配合注フレックスタッチ（デグルデク＋リラグルチド）</td><td>2型だけ。1日1回、毎日一定。1ドーズ＝デグルデク 1 U＋リラグルチド 0.036 mg。初期 10ドーズ（インスリン以外の薬からは10ドーズ未満も考える。基礎インスリンからは10–16ドーズ）、最大 50ドーズ</td><td><b>1型・DKA・重症感染症・手術は禁忌</b>。前の GLP-1RA と基礎インスリンはやめて重ねない。50ドーズを超えて要るなら他の薬へ。打ち忘れは次まで8時間以上あける</td></tr>
+      <tr><td><b>ソリクア</b>配合注ソロスター（グラルギン＋リキシセナチド）</td><td>2型だけ。1日1回、<b>朝食前1時間以内</b>（食後は打たない）。1ドーズ＝グラルギン 1 U＋リキシセナチド 1 μg。インスリン以外の薬から 5ドーズ、基礎インスリンからは前の1日量と同じ単位が目安（初回は10ドーズまで）。5–20ドーズ、最大 20ドーズ</td><td><b>1型・DKA・重症感染症・手術は禁忌</b>。前の GLP-1RA と基礎インスリンはやめる。20ドーズを超えて要るなら他の薬へ</td></tr>
+      <tr><td><b>ライゾデグ</b>配合注フレックスタッチ（デグルデク 7：アスパルト 3）</td><td>1型・2型。1日1回は主な食事の直前（毎日同じ食事）、1日2回は朝食直前と夕食直前。初期 1回 4–20 U、維持 4–80 U/日</td><td>超速効型を含むので食直前に打つ。1型は他のインスリンと併用して1日1回。中間型・持効型・混合製剤からは同じ1日量で始める</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="cl" style="margin-top:12px">
+    <div class="panel"><h3>2型に基礎インスリンを足す：始め方</h3><ul>
+      <li><b>誰に</b>：経口薬や GLP-1RA で目標に届かない2型（インスリン分泌がある程度残っている人）。経口薬は続けたまま、持効型を1日1回足す</li>
+      <li><b>開始量</b>：0.1 U/kg 前後（例：60 kg なら 6 U）。添付文書の初期量 1日 4–20 U の範囲。他の糖尿病薬と併用するときは低用量から</li>
+      <li><b>調節</b>：空腹時の自己血糖を見て 1–2 U ずつ、時間をかけて増減する。何日ごとかの決まりは国内の公開資料にない → 少なくとも定常状態になる日数（ランタス・BS 1–2日、トレシーバ 2–3日、ランタスXR 3–4日）は待つ</li>
+      <li><b>目標</b>：空腹時血糖 130 mg/dL 未満（HbA1c 7% 未満に対応する目安）。高齢者・低血糖が心配な人は③の目標に合わせて緩める</li>
+      <li><b>低血糖が出たら</b>：食事量、運動、腎機能、併用薬を確かめて減量する（減らす幅は個別に判断）。SU・グリニドは減量か中止。安定したら経口薬の減量も考える</li>
+    </ul></div>
+    <div class="panel"><h3>1型糖尿病</h3><ul>
+      <li>頻回注射（基礎＋追加を1日3–4回）か持続皮下インスリン注入療法（CSII）が基本 → <b>専門医へ</b></li>
+      <li>食事がとれなくても基礎インスリンは中断しない</li>
+      <li>メトホルミン、ゾルトファイ、ソリクアは禁忌。オンスイクは使わない。アウィクリは連日製剤より低血糖が多く慎重に</li>
+    </ul></div>
+  </div>
+  <p class="note">略語：U＝単位、U100／U300＝1 mL あたり100単位／300単位の製剤、BS＝バイオ後続品（バイオシミラー）、DKA＝糖尿病ケトアシドーシス、GLP-1RA＝GLP-1受容体作動薬、SU＝スルホニル尿素薬、CSII＝持続皮下インスリン注入療法（continuous subcutaneous insulin infusion）、HbA1c＝ヘモグロビンA1c。<br>出典：各製剤の国内添付文書（用法・用量、用法・用量に関連する注意、重要な基本的注意、薬物動態）、日本糖尿病学会『糖尿病診療ガイドライン2024』6章（作用時間、2型の基礎インスリン追加、1型の頻回注射）、日本糖尿病対策推進会議『糖尿病治療のエッセンス 2022年版』（開始量 0.1 U/kg 前後、1–2 U ずつの調節、空腹時血糖 130 未満、1型は基礎インスリンを中断しない）、レベミルの販売中止は糖尿病リソースガイド（2026-10-06）。</p>
+</section>
+
+<!-- ⑥ 腎機能 -->
+<section id="renal">
+  <h2>⑥ 腎機能と薬</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>薬</th><th>eGFR ≥60</th><th>45–59</th><th>30–44</th><th>20–29</th><th>&lt;20・透析</th></tr></thead>
+    <tbody>
+      <tr><th>メトホルミン</th><td>最大 2,250</td><td>最大 1,500</td><td>最大 750・慎重</td><td colspan="2" style="color:var(--bad)">禁忌</td></tr>
+      <tr><th>SGLT2阻害薬</th><td>可</td><td>可</td><td>血糖効果は弱いが心腎目的で継続</td><td>心腎目的で開始可（国内添付文書を確認）</td><td>透析まで継続可の考え方あり（ADA・KDIGO）。新規は避ける</td></tr>
+      <tr><th>GLP-1RA・チルゼパチド</th><td colspan="5">調整不要（脱水・嘔吐で腎機能が悪化しないよう注意）</td></tr>
+      <tr><th>シタグリプチン</th><td>50 mg</td><td>50 mg</td><td>25 mg</td><td>12.5 mg</td><td>12.5 mg</td></tr>
+      <tr><th>アログリプチン</th><td>25 mg</td><td>25 mg</td><td>12.5 mg</td><td>6.25 mg</td><td>6.25 mg</td></tr>
+      <tr><th>リナグリプチン・テネリグリプチン</th><td colspan="5">調整不要</td></tr>
+      <tr><th>SU薬</th><td>可</td><td>少量</td><td>避ける</td><td colspan="2" style="color:var(--bad)">重い腎障害は禁忌</td></tr>
+      <tr><th>グリニド</th><td>可</td><td>可</td><td>ミチグリニド・レパグリニドを少量</td><td>同左</td><td>ナテグリニド禁忌</td></tr>
+      <tr><th>イメグリミン</th><td>可</td><td>可</td><td colspan="3">推奨しない</td></tr>
+      <tr><th>インスリン</th><td colspan="5">腎機能が下がると効きが長くなる → 減量と低血糖に注意</td></tr>
+      <tr><th>フィネレノン</th><td>20 mg</td><td>10 mg（25–59）</td><td>10 mg</td><td>&lt;25 は開始しない</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">用量は代表的な国内添付文書の目安（ビルダグリプチンは中等度以上で 50 mg×1、トレラグリプチン・オマリグリプチンも減量）。やせた高齢者は Cr が低く eGFR が高く出る → シスタチンC・CCr で確認。詳しくは <a href="ckd.html" target="_self">CKD</a> のページ。</p>
+</section>
+
+<!-- ⑦ 合併症 -->
+<section id="comp">
+  <h2>⑦ 合併症の評価間隔</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>項目</th><th>検査</th><th>間隔</th></tr></thead>
+    <tbody>
+      <tr><td>腎症</td><td>尿アルブミン/Cr比、eGFR</td><td>少なくとも年1回。CKD があれば KDIGO の G×A 表の回数（例：G1–2 の A2 は年1回、G3a の A2 は年2回、A3 と G3b の A2 は年3回、G4 は年3回以上）。治療を変えた後の効果判定は3–6か月で早めに測ってよい（保険の尿アルブミン定量は早期腎症が対象・3か月に1回）</td></tr>
+      <tr><td>網膜症</td><td>眼底（散瞳）</td><td>なし：1年ごと／単純網膜症：6か月ごと／増殖前：2か月ごと／増殖：1か月ごと（日本糖尿病眼学会の目安）。診断時に必ず1回</td></tr>
+      <tr><td>神経障害・足</td><td>症状、アキレス腱反射、振動覚、モノフィラメント、足の視診、足背動脈</td><td>年1回以上。高リスクは毎回の視診とフットケア外来</td></tr>
+      <tr><td>大血管症</td><td>心電図、ABI、頸動脈エコー（必要時）、症状</td><td>心電図は年1回。ABI は足背動脈が触れないとき、および無症状でも65歳以上・細小血管症・足の合併症・臓器障害があり PAD の診断で方針が変わるとき（ADA 2026 推奨10.39）。無症状の人に負荷試験を一律には行わない</td></tr>
+      <tr><td>肝臓</td><td>AST・ALT・血小板 → FIB-4</td><td>年1回。FIB-4 ≥1.3 なら肝線維化の評価（エラストグラフィ等）</td></tr>
+      <tr><td>歯周病</td><td>歯科受診</td><td>年1回以上</td></tr>
+      <tr><td>認知・ADL・うつ</td><td>簡単な問診（高齢者）</td><td>年1回・変化があれば</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ⑧ シックデイ -->
+<section id="sick">
+  <h2>⑧ シックデイ・手術・造影剤</h2>
+  <div class="cl">
+    <div class="panel"><h3>本人に伝えること</h3>
+      <ul class="rx" style="gap:4px">
+        <li><span class="pill p-bad">休む</span><span>SGLT2阻害薬、メトホルミン、（吐き気・下痢なら）GLP-1RA・チルゼパチド、イメグリミン</span></li>
+        <li><span class="pill p-warn">減らす</span><span>SU薬・グリニド：食事が半分以下なら半量〜休む。α-GI・DPP-4：食べられなければ休む</span></li>
+        <li><span class="pill p-ok">続ける</span><span>基礎インスリンは原則やめない（自己血糖を見て調整）。週1回インスリンは打った後の調整ができない → 早めに連絡</span></li>
+        <li><span class="pill p-na">補う</span><span>水分 1–1.5 L/日、おかゆ・うどん・果汁などで糖質を。自己血糖は3–4時間ごと</span></li>
+      </ul>
+    </div>
+    <div class="panel"><h3>すぐ受診（連絡）</h3>
+      <ul>
+        <li>24時間以上食べられない・嘔吐や下痢が止まらない</li>
+        <li>血糖 350 mg/dL 以上が続く、または尿ケトン陽性</li>
+        <li>SGLT2 内服中の吐き気・腹痛・だるさ・呼吸が速い（血糖が高くなくても DKA）</li>
+        <li>意識がぼんやりする、38℃以上が2日以上</li>
+      </ul>
+    </div>
+    <div class="panel"><h3>手術・検査</h3>
+      <ul>
+        <li>SGLT2阻害薬：手術の3日前から休薬（エルツグリフロジンは4日前）。食事が普通に戻ってから再開</li>
+        <li>メトホルミン：ヨード造影剤の前後（緊急時以外）と手術当日は休み、48時間後に腎機能を見て再開</li>
+        <li>GLP-1RA・チルゼパチド：全身麻酔・内視鏡前は胃内容残存に注意（麻酔科・内視鏡室の指示に従う）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ⑨ 紹介基準 -->
+<section id="refer">
+  <h2>⑨ 紹介基準</h2>
+  <div class="cl">
+    <div class="panel"><h3>当日・救急</h3><ul>
+      <li>DKA・高浸透圧高血糖状態の疑い（意識障害、脱水、ケトン強陽性、血糖 ≥600）</li>
+      <li>SGLT2 内服中の正常血糖ケトアシドーシスの疑い</li>
+      <li>遷延する低血糖（SU・インスリン）、低血糖で転倒・事故</li>
+      <li>足の感染・壊疽、急に見えにくくなった（硝子体出血・網膜剥離）</li>
+    </ul></div>
+    <div class="panel"><h3>糖尿病専門医へ</h3><ul>
+      <li>1型の疑い：やせ型・若年・急な悪化・ケトーシス・GAD 抗体陽性・自己免疫疾患（1型ならメトホルミンは中止。添付文書で禁忌）</li>
+      <li>妊娠・妊娠希望（HbA1c 6.5% 未満を目指して計画妊娠。SGLT2・GLP-1RA などは中止しインスリンへ）</li>
+      <li>HbA1c ≥10% が続く、強化インスリンが必要、血糖が乱高下する</li>
+      <li>ステロイド・免疫チェックポイント阻害薬・膵疾患による糖尿病、若年発症（MODY を疑う）</li>
+      <li>教育入院が役立ちそうな人</li>
+    </ul></div>
+    <div class="panel"><h3>他科へ</h3><ul>
+      <li>腎臓内科：eGFR &lt;30、3か月で 30% 以上低下、尿蛋白 ≥0.5 g/gCr、血尿を伴う（<a href="ckd.html" target="_self">CKD</a>）</li>
+      <li>眼科：網膜症の診断と定期受診（全員）</li>
+      <li>循環器：狭心症症状、心不全の悪化</li>
+      <li>フットケア外来・皮膚科・形成外科：潰瘍・胼胝・変形</li>
+      <li>歯科：全員（歯周病）</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ⑩ 併存症 -->
+<section id="co">
+  <h2>⑩ 血圧・脂質・CKD</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>項目</th><th>糖尿病での要点</th><th>詳しく</th></tr></thead>
+    <tbody>
+      <tr><td>血圧</td><td>診察室 &lt;130/80（家庭 &lt;125/75）。アルブミン尿があれば ACE阻害薬／ARB から</td><td><a href="htn.html" target="_self">高血圧</a></td></tr>
+      <tr><td>脂質</td><td>LDL：一次予防 &lt;120、網膜症・腎症・神経障害・PAD・喫煙があれば &lt;100、冠動脈疾患・アテローム血栓性脳梗塞の既往は &lt;70（日本動脈硬化学会）。スタチンが基本</td><td><a href="lipid.html" target="_self">脂質異常症</a></td></tr>
+      <tr><td>CKD</td><td>ACE阻害薬／ARB（最大量）＋ SGLT2阻害薬が土台。アルブミン尿が残ればフィネレノン、GLP-1RA。K と eGFR の確認</td><td><a href="ckd.html" target="_self">CKD</a></td></tr>
+      <tr><td>体重・生活</td><td>3–6か月で体重の 3% 以上の減量を目安。たんぱく質を確保し、高齢者はサルコペニアに注意。禁煙</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ⑪ 新しい知見 -->
+<section id="new">
+  <h2>⑪ 新しい知見（2024年以降）</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>年</th><th>内容</th><th>外来での意味</th></tr></thead>
+    <tbody>
+      <tr><td class="num">2024</td><td>FLOW：セマグルチド 1 mg 週1が 2型糖尿病＋CKD で腎イベントを 24% 減らした（米国で CKD の適応追加 2025年1月。国内の効能追加は未確認）</td><td>CKD では SGLT2 に GLP-1RA を重ねる根拠</td></tr>
+      <tr><td class="num">2024</td><td>SUMMIT：チルゼパチドが肥満を伴う HFpEF で心不全イベント・心血管死を減らした（糖尿病の有無を問わず）</td><td>肥満＋HFpEF の糖尿病では候補</td></tr>
+      <tr><td class="num">2024</td><td>『糖尿病診療ガイドライン2024』刊行（5月）。診療報酬改定で糖尿病・高血圧・脂質異常症は特定疾患療養管理料から外れ、生活習慣病管理料へ（2026年度改定の変更点は要確認）</td><td>療養計画書の作成と算定に注意</td></tr>
+      <tr><td class="num">2024–25</td><td>週1回インスリン：イコデク（アウィクリ）が国内で薬価収載（2024年11月）・発売（2025年1月）。エフシトラ アルファ（オンスイク）も国内承認（2026年9月、2型のみ）</td><td>毎日打てない高齢者・訪問診療で選択肢</td></tr>
+      <tr><td class="num">2026.10</td><td>レベミル（インスリン デテミル）が2028年3月めどに販売中止予定と発表（他社に同じ成分なし）</td><td>新しく始めない。使用中の人はトレシーバなどへの切り替えを計画</td></tr>
+      <tr><td class="num">2025</td><td>SOUL：経口セマグルチド 14 mg が ASCVD・CKD の 2型糖尿病で心血管イベントを 14% 減らした</td><td>注射が嫌な人にも心血管保護の選択肢</td></tr>
+      <tr><td class="num">2025</td><td>SURPASS-CVOT：チルゼパチドはデュラグルチドに心血管イベントで非劣性（HR 0.92）。国内添付文書に結果が追記（2026年9月）</td><td>チルゼパチドも ASCVD のある人に使いやすくなった</td></tr>
+      <tr><td class="num">2025</td><td>CONFIDENCE：フィネレノンとエンパグリフロジンの同時開始で、単剤よりアルブミン尿が大きく下がった</td><td>アルブミン尿が多い人は2剤を早めに</td></tr>
+      <tr><td class="num">2025–26</td><td>オルフォルグリプロン（経口 GLP-1RA）：ACHIEVE 試験で HbA1c −1.3〜−1.6%、経口セマグルチドより優れた。国内で肥満症・2型糖尿病の承認申請中</td><td>承認されれば食事制限のない経口 GLP-1RA</td></tr>
+      <tr><td class="num">2025.12</td><td>ADA Standards of Care 2026：心不全（HFpEF＋肥満にセマグルチド・チルゼパチド）、CKD（進行した CKD でも GLP-1RA、SGLT2 と非ステロイド型 MRA の同時開始）、MASLD（GLP-1RA・チルゼパチド）、体重管理は GLP-1RA・チルゼパチド優先</td><td>臓器保護を HbA1c と切り離して考える流れがさらに強まった</td></tr>
+      <tr><td class="num">2026</td><td>OPTIMAL-DIABETES（NEJM 11月、ブラジル9,476人・中央値4年）：2型糖尿病＋高リスクで収縮期 &lt;120 目標は &lt;140 目標と主要心血管イベントに有意差なし（HR 0.90、95%CI 0.77–1.06。到達 約122 vs 135）。BPROAD（HR 0.79）とは結果が分かれた</td><td>糖尿病の目標 &lt;130/80 は変えない。&lt;120 まで下げるのは一律でなく、耐えられる人で個別に</td></tr>
+      <tr><td class="num">2026</td><td>KDIGO 糖尿病合併CKD 2026 草案（4月まで意見募集）：GLP-1 系の薬を推奨度 1A に格上げ。最終版は要確認</td><td>CKD＋高リスクでは SGLT2＋GLP-1RA が標準に</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">日本糖尿病学会の薬物療法アルゴリズムは第2版（2023年11月、チルゼパチド追加）が最新と確認（第3版は見つからず。要確認）。</p>
+</section>
+
+<footer>
+  <b>出典</b>
+  <ol>
+    <li>日本糖尿病学会『糖尿病診療ガイドライン2024』南江堂 2024／<a href="https://minds.jcqhc.or.jp/summary/c00888/">Minds 掲載</a></li>
+    <li>日本糖尿病学会 コンセンサスステートメント策定に関する委員会「2型糖尿病の薬物療法のアルゴリズム（第2版）」糖尿病 2023;66:715-733.</li>
+    <li>日本老年医学会・日本糖尿病学会「高齢者糖尿病の血糖コントロール目標（HbA1c値）」2016／『高齢者糖尿病診療ガイドライン2023』南江堂</li>
+    <li>日本糖尿病学会「メトホルミンの適正使用に関する Recommendation」「SGLT2阻害薬の適正使用に関する Recommendation」（2022年7月改訂）</li>
+    <li>American Diabetes Association. Standards of Care in Diabetes—2026. Diabetes Care 2026;49(Suppl 1).（B12：Section 3 推奨3.10＝長期メトホルミンで定期的に評価、本文で4年超は年1回／<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690170/">Section 3</a>。ABI：Section 10 推奨10.39／<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690187/">Section 10</a>）</li>
+    <li>KDIGO 2024 CKD Guideline Figure 13（G×A ごとの eGFR・尿アルブミンの年間回数）・Practice Point 3.6.2（RAS阻害薬の開始・増量後2–4週以内に Cr・K）。ケレンディア国内添付文書（開始・再開・増量の4週後に K・eGFR）。</li>
+    <li>KDIGO 2022 Clinical Practice Guideline for Diabetes Management in CKD. Kidney Int 2022;102:S1-S127／KDIGO 2026 Diabetes and CKD Guideline（public review draft）.</li>
+    <li>Perkovic V, et al. FLOW. N Engl J Med 2024;391:109-21／McGuire DK, et al. SOUL. N Engl J Med 2025.</li>
+    <li>Packer M, et al. SUMMIT. N Engl J Med 2025;392:427-37／Nicholls SJ, et al. SURPASS-CVOT. N Engl J Med 2025.</li>
+    <li>Agarwal R, et al. CONFIDENCE. N Engl J Med 2025／Rosenstock J, et al. ACHIEVE-1. N Engl J Med 2025.</li>
+    <li>OPTIMAL-DIABETES（intensive vs standard SBP target in type 2 diabetes）. N Engl J Med 2026（AHA 2026）.</li>
+    <li>国内添付文書（KEGG MEDICUS、2026-11-21 確認）：メトグルコ（禁忌 2.2「重症ケトーシス、糖尿病性昏睡又は前昏睡、1型糖尿病の患者」ほか）、ランタス、ランタスXR、インスリン グラルギンBS「リリー」「FFP」、トレシーバ、レベミル、アウィクリ、オンスイク、ゾルトファイ、ソリクア、ライゾデグ</li>
+    <li>日本糖尿病学会『糖尿病診療ガイドライン2024』6章 インスリンによる治療（<a href="https://www.jds.or.jp/uploads/files/publications/gl2024/06.pdf">PDF</a>）／日本糖尿病対策推進会議『糖尿病治療のエッセンス 2022年版』（<a href="https://www.med.or.jp/dl-med/tounyoubyou/essence2022.pdf">PDF</a>）</li>
+    <li>レベミル販売中止予定：糖尿病リソースガイド（<a href="https://dm-rg.net/news/716d473f-4241-4904-959a-76c8f964bf84">2026-10-06</a>）</li>
+    <li>日本動脈硬化学会『動脈硬化性疾患予防ガイドライン2022年版』／日本高血圧学会『高血圧管理・治療ガイドライン2025』</li>
+  </ol>
+  <p>用量・適応・保険は国内添付文書と最新の算定要件を優先する。判定ツールは整理の補助で、個々の患者の判断は診察で行う。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id);};
+  var form = $("f");
+  var EXAMPLE = {age:"a65", cat:"c1", a1c:"4", bmi:"b2", egfr:"g45"};
+  var EX_CX = ["alb"], EX_MED = ["dpp","met"];
+  // HbA1c の区切り（下端・上端）
+  var BANDS = [[null,6.5],[6.5,7.0],[7.0,7.5],[7.5,8.0],[8.0,8.5],[8.5,9.0],[9.0,10.0],[10.0,null]];
+  var exactA1c = null; // 貼り付けで読んだ正確な値（チップを手で変えたら消す）
+
+  function radio(name){ var el = form.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : null; }
+  function setRadio(name, val){ var el = form.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(el){ el.checked = true; } }
+  function setCheck(name, val){ var el = form.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(el){ el.checked = true; } }
+  function checks(name){ var o = {}; form.querySelectorAll('input[name="'+name+'"]:checked').forEach(function(el){ o[el.value] = true; }); return o; }
+  function li(cls, label, text){ return '<li><span class="pill '+cls+'">'+label+'</span><span>'+text+'</span></li>'; }
+  function alertBox(cls, text){ return '<div class="alert '+cls+'">'+text+'</div>'; }
+  function f1(x){ return (Math.round(x*10)/10).toFixed(1); }
+
+  function goalOf(s){
+    // 返り値 {t:目標上限, lo:下限 or null, why:説明}
+    var hypoDrug = s.med.su || s.med.gln || s.med.ins || s.med.wins || s.med.mdi;
+    if(s.age==="u65" || !s.age){
+      return {t:7.0, lo:null, why:(s.age ? "成人の合併症予防の目標" : "年齢未選択のため成人の合併症予防の目標で表示"), hypoDrug:hypoDrug};
+    }
+    var cat = s.cat || "c1";
+    var note = s.cat ? "" : "（区分未選択のためカテゴリーIとして表示）";
+    if(!hypoDrug){
+      if(cat==="c3") return {t:8.0, lo:null, why:"高齢者カテゴリーIII・低血糖リスクの高い薬なし"+note, hypoDrug:false};
+      return {t:7.0, lo:null, why:"高齢者カテゴリー"+(cat==="c1"?"I":"II")+"・低血糖リスクの高い薬なし"+note, hypoDrug:false};
+    }
+    if(cat==="c1" && s.age==="a65") return {t:7.5, lo:6.5, why:"高齢者カテゴリーI・65–74歳・低血糖リスクの高い薬あり"+note, hypoDrug:true};
+    if(cat==="c1") return {t:8.0, lo:7.0, why:"高齢者カテゴリーI・75歳以上・低血糖リスクの高い薬あり"+note, hypoDrug:true};
+    if(cat==="c2") return {t:8.0, lo:7.0, why:"高齢者カテゴリーII・低血糖リスクの高い薬あり", hypoDrug:true};
+    return {t:8.5, lo:7.5, why:"高齢者カテゴリーIII・低血糖リスクの高い薬あり", hypoDrug:true};
+  }
+
+  function judge(s){
+    var r = {g:goalOf(s), rx:[], alerts:[], missing:[], status:null, gapTxt:"", gapMax:null};
+    var g = r.g, m = s.med, c = s.cx;
+    if(!s.age) r.missing.push("年齢");
+    if(s.age && s.age!=="u65" && !s.cat) r.missing.push("認知機能・ADL の区分");
+    if(s.a1c===null) r.missing.push("HbA1c");
+    if(!s.bmi) r.missing.push("BMI");
+    if(!s.egfr) r.missing.push("eGFR");
+
+    // 今との差
+    var over = false, under = false, big = false, huge = false;
+    if(s.a1c!==null){
+      var b = BANDS[+s.a1c], lo = b[0], hi = b[1];
+      if(exactA1c!==null){
+        var d = exactA1c - g.t;
+        if(d >= 0){ over = true; r.gapTxt = "HbA1c "+f1(exactA1c)+"% → 目標より "+f1(d)+"% 高い"; r.gapMax = d; }
+        else { r.gapTxt = "HbA1c "+f1(exactA1c)+"% → 目標内"; }
+        if(g.lo!==null && exactA1c < g.lo){ under = true; r.gapTxt = "HbA1c "+f1(exactA1c)+"% → 下限 "+f1(g.lo)+"% 未満（下げすぎ）"; }
+        big = d >= 1.5; huge = exactA1c >= 10;
+      } else {
+        var bandTxt = lo===null ? "<"+f1(hi) : hi===null ? "≥"+f1(lo) : f1(lo)+"–"+f1(hi-0.1);
+        if(lo!==null && lo >= g.t){
+          over = true;
+          var dmin = lo - g.t, dmax = hi===null ? null : (hi - 0.1) - g.t;
+          r.gapTxt = "HbA1c "+bandTxt+"% → 目標より "+(dmax===null ? f1(dmin)+"% 以上" : (dmin<0.05 ? "0–"+f1(dmax) : f1(dmin)+"–"+f1(dmax))+"%")+" 高い";
+          r.gapMax = dmax===null ? 9 : dmax;
+          big = dmin >= 1.0 && (dmax===null || dmax >= 1.5);
+          huge = lo >= 10;
+        } else if(hi!==null && hi <= g.t){
+          r.gapTxt = "HbA1c "+bandTxt+"% → 目標内";
+        } else {
+          r.gapTxt = "HbA1c "+bandTxt+"% → 目標の境目（"+f1(g.t)+"% 未満か要確認）";
+        }
+        if(g.lo!==null && hi!==null && hi <= g.lo){ under = true; r.gapTxt = "HbA1c "+bandTxt+"% → 下限 "+f1(g.lo)+"% 未満（下げすぎ）"; }
+      }
+    }
+    if(under) r.status = "under"; else if(over) r.status = big ? "far" : "over"; else if(s.a1c!==null) r.status = "ok";
+
+    // 緊急・紹介
+    if(c.preg) r.alerts.push(alertBox("bad","妊娠・妊娠希望：専門医へ。目標は HbA1c &lt;6.5%（低血糖なく）。SGLT2阻害薬・GLP-1RA・チルゼパチド・DPP-4・SU・メトホルミン（妊婦は添付文書で禁忌）などは中止してインスリンへ。チルゼパチドは経口避妊薬の効果を下げうる。"));
+    if(c.cat) r.alerts.push(alertBox("bad","口渇・体重減少・ケトン：インスリンの適応。尿ケトン強陽性・脱水・意識の変化があれば当日紹介（DKA／高浸透圧）。やせ型なら GAD 抗体で 1型を確認。"+(m.met?" メトホルミンは中止（重症ケトーシスと1型は添付文書で禁忌）。":"")+(m.sglt?" SGLT2阻害薬は中止（正常血糖でも DKA がありうる）。":"")));
+    else if(huge) r.alerts.push(alertBox("warn","HbA1c ≥10%：症状（口渇・多尿・体重減少）とケトンを確認。あればインスリンを先に。なければ GLP-1RA／チルゼパチド＋経口薬、または基礎インスリンを追加。"));
+
+    // 下げすぎ
+    if(under){
+      r.alerts.push(alertBox("bad","下限（"+f1(g.lo)+"%）より低い＝下げすぎ。"+[m.su?"SU薬":"", m.gln?"グリニド":"", (m.ins||m.wins||m.mdi)?"インスリン":""].filter(Boolean).join("・")+"を減量・中止する（臓器保護の薬は残す）。"));
+    }
+
+    // 臓器保護（HbA1c と関係なく）
+    var ckd = c.alb || c.alb3 || s.egfr==="g45" || s.egfr==="g30" || s.egfr==="g20" || s.egfr==="g0";
+    var sgltOK = s.egfr!=="g0";
+    var onGLP = m.glp || m.tirz;
+    var prot = [];
+    if(c.hf){
+      if(m.sglt) prot.push(li("p-na","心不全","SGLT2阻害薬あり（済）"));
+      else if(sgltOK) prot.push(li("p-ok","心不全","SGLT2阻害薬を追加：ダパグリフロジン（フォシーガ）10 mg／エンパグリフロジン（ジャディアンス）10 mg（心不全の適応あり。HbA1c と関係なく）"));
+      else prot.push(li("p-warn","心不全","eGFR&lt;20・透析では SGLT2 の新規開始は避ける → 循環器・腎臓内科と相談"));
+      if(s.bmi==="b3" && !onGLP) prot.push(li("p-ok","HFpEF＋肥満","チルゼパチド（マンジャロ）／セマグルチド（オゼンピック）で心不全イベントが減った（SUMMIT・STEP-HFpEF。国内は2型糖尿病の血糖で使う）"));
+      if(m.tzd) r.alerts.push(alertBox("bad","ピオグリタゾンは心不全に禁忌 → 中止。"));
+      if(m.dpp) r.alerts.push(alertBox("warn","心不全：DPP-4のうちサキサグリプチン・アログリプチンは心不全入院が増えうる → 使っていれば他剤へ。"));
+    }
+    if(ckd){
+      var why = (c.alb3?"顕性アルブミン尿":c.alb?"アルブミン尿":"eGFR&lt;60");
+      if(!c.hf){
+        if(m.sglt) prot.push(li("p-na","CKD","SGLT2阻害薬あり（済。eGFR が下がっても透析まで続けてよい）"));
+        else if(sgltOK) prot.push(li("p-ok","CKD（"+why+"）","SGLT2阻害薬を追加：ダパグリフロジン（フォシーガ）10 mg／エンパグリフロジン（ジャディアンス）10 mg（CKD の適応あり。eGFR ≥20 で開始）"));
+        else prot.push(li("p-warn","CKD","eGFR&lt;20・透析：SGLT2 は新規開始しない。GLP-1RA は使える"));
+      }
+      if(onGLP) prot.push(li("p-na","CKD","GLP-1RA／チルゼパチドあり（済）"));
+      else prot.push(li("p-ok","CKD","GLP-1RA：セマグルチド 週1（オゼンピック。FLOW で腎イベント減少）を "+(m.dpp?"DPP-4 から切り替えて":"追加")+"。腎機能で調整不要"));
+      if(c.alb || c.alb3) prot.push(li("p-warn","アルブミン尿","ACE阻害薬／ARB を最大量 → それでも残れば フィネレノン（ケレンディア。eGFR ≥25・K ≤4.8 で開始）。詳しくは <a href=\"ckd.html\" target=\"_self\">CKD</a>"));
+    }
+    if(c.ascvd && !ckd && !c.hf){
+      if(onGLP || m.sglt) prot.push(li("p-na","ASCVD",(onGLP?"GLP-1RA／チルゼパチド":"SGLT2阻害薬")+"あり（済）"+(onGLP&&m.sglt?"":"。もう一方の追加も選択肢")));
+      else prot.push(li("p-ok","ASCVD","GLP-1RA（セマグルチド＝オゼンピック・リベルサス、デュラグルチド＝トルリシティ）または SGLT2阻害薬（ジャディアンス・カナグル・フォシーガ）を HbA1c と関係なく"+(m.dpp?"。GLP-1RA にするなら DPP-4 は中止":"")));
+    } else if(c.ascvd && !onGLP){
+      prot.push(li("p-ok","ASCVD","GLP-1RA も加えると心血管イベントがさらに減る（LEADER・SUSTAIN-6・SOUL）"));
+    }
+    if(c.masld && !onGLP) prot.push(li("p-ok","MASLD","GLP-1RA／チルゼパチド（オゼンピック・マンジャロ。ADA 2026）。心不全がなければピオグリタゾン（アクトス）も"));
+    r.rx = r.rx.concat(prot);
+    var protNew = prot.join("").indexOf("p-ok")>=0;
+    var planSGLT = m.sglt || /SGLT2阻害薬を追加|SGLT2阻害薬（エンパ/.test(prot.join(""));
+    var planGLP = onGLP || /GLP-1RA：|GLP-1RA（セマグルチド皮下・経口、デュラ|GLP-1RA も加える|GLP-1RA／チルゼパチド（ADA|チルゼパチド／セマグルチドで心不全/.test(prot.join(""));
+
+    // 血糖の不足分
+    var needMore = (r.status==="over" || r.status==="far") && !c.cat && !c.preg;
+    if(needMore){
+      var obese = s.bmi==="b2" || s.bmi==="b3";
+      var metOK = s.egfr==="g60" || s.egfr==="g45" || s.egfr==="g30";
+      var plan = [];
+      if(protNew) plan.push("上の臓器保護の薬で HbA1c も 0.5–1% 前後下がる → 3か月後に再評価。届かなければ次へ");
+      if(!m.met && metOK && !c.hf) plan.push("メトホルミン（メトグルコ）500 mg/日から"+(s.egfr==="g30"?"（eGFR 30–44 は最大 750 mg）":s.egfr==="g45"?"（最大 1,500 mg）":"（1,000–1,500 mg まで）")+(s.age==="a75"?"。75歳以上の新規は脱水・食事量を確認して慎重に":""));
+      else if(!m.met && metOK && c.hf) plan.push("メトホルミン：添付文書は高度の心肺障害（ショック、心不全など低酸素になりやすい状態）を禁忌とする。安定した心不全で使うかは慎重に判断し、急性増悪・低灌流では使わない");
+      if(obese){
+        if(!planGLP) plan.push((s.bmi==="b3"?"チルゼパチド（マンジャロ）2.5→5 mg 週1（体重も大きく下がる）またはセマグルチド（オゼンピック）":"GLP-1RA（セマグルチド：オゼンピック・リベルサス）またはチルゼパチド（マンジャロ）")+(m.dpp?"。DPP-4 から切り替える":""));
+        else if(m.glp && !m.tirz) plan.push("GLP-1RA を最大量へ。足りなければチルゼパチド（マンジャロ）への切り替え（HbA1c・体重とも上積み）");
+        if(!planSGLT && sgltOK) plan.push("SGLT2阻害薬（ジャディアンス・フォシーガ・カナグル など。体重↓・低血糖少）");
+      } else {
+        if(!m.dpp && !planGLP) plan.push("DPP-4阻害薬（"+(s.egfr==="g60"||!s.egfr?"シタグリプチン＝ジャヌビア・グラクティブ 50 mg など":"リナグリプチン＝トラゼンタ 5 mg／テネリグリプチン＝テネリア 20 mg なら腎機能で調整不要")+"）");
+        if(!planSGLT && sgltOK) plan.push("SGLT2阻害薬（ジャディアンス・フォシーガ など）"+(s.age==="a75"?"（75歳以上は脱水・やせに注意）":""));
+        if(!planGLP && (r.status==="far")) plan.push("GLP-1RA（週1セマグルチド＝オゼンピック・経口セマグルチド＝リベルサス）。DPP-4 から切り替える");
+      }
+      if(!m.agi && !m.gln && !onGLP && r.status==="over" && !obese) plan.push("食後高血糖が目立てば α-GI（ベイスン・セイブル）／グリニド（グルファスト・シュアポスト。少量）");
+      if(!m.ime && r.status==="over" && (s.egfr==="g60"||s.egfr==="g45") && plan.length<2) plan.push("イメグリミン（ツイミーグ）1,000 mg×2（eGFR ≥45）");
+      if(!m.tzd && r.status==="over" && obese && !c.hf && plan.length<2) plan.push("ピオグリタゾン（アクトス）15 mg（インスリン抵抗性・MASLD。心不全・浮腫・骨折リスクに注意）");
+      var insNeeded = r.status==="far" && onGLP && !(m.ins||m.wins||m.mdi);
+      var insTxt = "基礎インスリン（トレシーバ・ランタス・グラルギンBS）を 0.1 U/kg 前後（添付文書の初期量 4–20 U の範囲）で追加し、空腹時の自己血糖を見て 1–2 U ずつ調整（製剤ごとの用法は⑤の持効型インスリン）"+(s.age==="a75"||s.cat==="c2"||s.cat==="c3"?"。毎日の注射が難しければ週1回インスリン（イコデク＝アウィクリ等）や配合注":"。GLP-1RA との配合注（ゾルトファイ・ソリクア）も選択肢");
+      if(insNeeded) plan.unshift(insTxt);
+      else if(huge && !(m.ins||m.wins||m.mdi)) plan.splice(Math.min(plan.length,2),0,"症状・ケトンがあれば、または上で届かなければ "+insTxt);
+      if((m.ins||m.wins) && r.status==="far" && !m.mdi) plan.push("基礎インスリン 0.5 U/kg を超えても届かない → 食事の追加インスリンが必要 → 専門医と相談");
+      if(m.mdi && r.status!=="ok") plan.push("強化インスリンでも届かない → 専門医へ。GLP-1RA／チルゼパチドを加えるとインスリンを減らせる");
+      if(plan.length===0) plan.push("用量を最大量へ／飲み忘れ・食事・運動を確認。それでも届かなければ専門医と相談");
+      var lab = r.status==="far" ? "不足（大）" : "不足";
+      plan.slice(0,3).forEach(function(t,i){ r.rx.push(li(i===0?"p-warn":"p-na", i===0?lab:"次に", t)); });
+      if(r.status==="far" && !insNeeded) r.rx.push(li("p-na","目安","目標より 1.5% 以上高い → 2剤を同時に足すか、GLP-1RA／チルゼパチド"));
+    } else if(r.status==="ok"){
+      r.rx.push(li("p-ok","血糖","目標内。今の薬を続ける"+(g.hypoDrug?"。低血糖リスクの高い薬は、臓器保護の薬に置き換えられないか考える":"")));
+    } else if(s.a1c===null && prot.length===0){
+      r.rx.push(li("p-na","次の一手","HbA1c を選ぶと目標との差と次の一手が出る"));
+    }
+    if(r.rx.length===0 && r.status==="under") r.rx.push(li("p-bad","減量","低血糖リスクの高い薬を減らす"));
+
+    // 低血糖リスクの高い薬の見直し
+    var hypoDrugNow = m.su || m.gln || m.ins || m.wins || m.mdi;
+    var frail = s.age==="a75" || s.cat==="c2" || s.cat==="c3" || s.egfr==="g30" || s.egfr==="g20" || s.egfr==="g0" || c.hypo;
+    if(hypoDrugNow && frail && !under){
+      r.alerts.push(alertBox("warn","低血糖リスク："+[m.su?"SU薬":"",m.gln?"グリニド":"",(m.ins||m.wins||m.mdi)?"インスリン":""].filter(Boolean).join("・")+"を使用中で"+[s.age==="a75"?"75歳以上":"", (s.cat==="c2"||s.cat==="c3")?"認知機能・ADL低下":"", (s.egfr==="g30"||s.egfr==="g20"||s.egfr==="g0")?"腎機能低下":"", c.hypo?"低血糖の既往":""].filter(Boolean).join("・")+"。"+(m.su?"SU は最少量（グリメピリド ≤1 mg）か中止。":"")+(m.gln?"グリニドは食事を抜いたら飲まない。":"")+((m.ins||m.wins||m.mdi)?"インスリンは減量を考え、空腹時血糖が目標下限を割らないように。":"")+"DPP-4・SGLT2・GLP-1RA に置き換えられないか見直す。"));
+    } else if(c.hypo && !hypoDrugNow){
+      r.alerts.push(alertBox("warn","低血糖の既往があるが低血糖リスクの高い薬はない → 食事量・飲酒・ほかの原因（副腎不全・腎不全・薬剤）を確認。"));
+    }
+    if(m.su && (m.glp || m.tirz || m.sglt) && r.status!=="far") r.alerts.push(alertBox("warn","SU薬と GLP-1RA／チルゼパチド／SGLT2 の併用：SU を減量（グリメピリド 1 mg 以下）。"));
+    if(m.dpp && (m.glp || m.tirz)) r.alerts.push(alertBox("bad","DPP-4阻害薬と GLP-1RA／チルゼパチドの併用 → DPP-4 を中止。"));
+    if(m.glp && m.tirz) r.alerts.push(alertBox("bad","GLP-1RA とチルゼパチドは重ねない。"));
+    if(m.su && m.gln) r.alerts.push(alertBox("bad","SU薬とグリニドは併用しない。"));
+
+    // 腎機能による用量注意
+    var renal = [];
+    if(s.egfr==="g45"){
+      if(m.met) renal.push("メトホルミン最大 1,500 mg");
+      if(m.su) renal.push("SU は少量");
+      if(m.dpp) renal.push("DPP-4 は概ね通常量（アログリプチンは eGFR&lt;50 で 12.5 mg）");
+    } else if(s.egfr==="g30"){
+      if(m.met) renal.push("メトホルミン最大 750 mg・新規開始は慎重");
+      if(m.su) renal.push("SU は避ける（遷延性低血糖）");
+      if(m.dpp) renal.push("シタグリプチン 25 mg／アログリプチン 12.5 mg／ビルダグリプチン 50 mg×1（リナ・テネリは不要）");
+      if(m.ime) renal.push("イメグリミンは推奨しない → 中止を検討");
+      if(m.sglt) renal.push("SGLT2 は血糖の効果は弱いが心腎目的で継続");
+    } else if(s.egfr==="g20" || s.egfr==="g0"){
+      if(m.met) renal.push("<b>メトホルミン禁忌 → 中止</b>");
+      if(m.su) renal.push("<b>SU は中止</b>（重い腎障害は禁忌）");
+      if(m.dpp) renal.push("シタグリプチン 12.5 mg／アログリプチン 6.25 mg（リナ・テネリは不要）");
+      if(m.ime) renal.push("イメグリミン中止");
+      if(m.gln) renal.push("ナテグリニドは透析で禁忌。ミチグリニド・レパグリニドを少量");
+      if(m.ins||m.wins||m.mdi) renal.push("インスリンの効きが長くなる → 減量");
+      if(m.sglt) renal.push(s.egfr==="g0" ? "SGLT2 は透析導入まで継続可の考え方（新規開始は避ける）" : "SGLT2 は心腎目的で継続");
+    }
+    if(renal.length) r.alerts.push(alertBox((s.egfr==="g20"||s.egfr==="g0")?"bad":"warn","腎機能（eGFR "+{g45:"45–59",g30:"30–44",g20:"20–29",g0:"&lt;20・透析"}[s.egfr]+"）："+renal.join("／")+"。"+(s.egfr==="g20"||s.egfr==="g0"?" 腎臓内科と連携。":"")));
+
+    // ほかの注意
+    if(c.ret && (onGLP || r.rx.join("").indexOf("GLP-1RA")>=0 || r.rx.join("").indexOf("チルゼパチド")>=0)) r.alerts.push(alertBox("warn","網膜症（増殖前以上）：GLP-1RA・チルゼパチドやインスリンで HbA1c が急に下がると一時的に悪化しうる → 始める前と3か月後に眼科、ゆっくり下げる。"));
+    if(m.sglt && (s.age==="a75" || s.cat==="c2" || s.cat==="c3")) r.alerts.push(alertBox("warn","高齢者の SGLT2：脱水・体重減少・尿路感染・性器感染に注意。食事量が少ない人はケトアシドーシス。"));
+    if((m.glp||m.tirz) && (s.cat==="c2" || s.cat==="c3" || s.age==="a75") && s.bmi==="b1") r.alerts.push(alertBox("warn","やせ気味の高齢者の GLP-1RA／チルゼパチド：食欲低下・筋肉量の減少（サルコペニア）に注意。"));
+    if(m.tzd && !c.hf) r.alerts.push(alertBox("warn","ピオグリタゾン：浮腫・体重増加・骨折（女性）を確認。心不全が出たら中止。"));
+
+    // シックデイ
+    var sick = [];
+    if(m.sglt) sick.push("SGLT2");
+    if(m.met) sick.push("メトホルミン");
+    if(m.glp || m.tirz) sick.push("GLP-1RA／チルゼパチド（吐き気・下痢があれば）");
+    if(m.ime) sick.push("イメグリミン");
+    var sickMsg = sick.length ? "休む："+sick.join("・") : "";
+    var sickRed = (m.su||m.gln) ? "減らす：SU・グリニド（食事が半分以下なら半量〜休む）" : "";
+    var sickIns = (m.ins||m.wins||m.mdi) ? "インスリンは原則やめず血糖を測って調整" : "";
+    var parts = [sickMsg, sickRed, sickIns].filter(Boolean);
+    if(parts.length) r.alerts.push(alertBox("ok","シックデイ（食べられない・嘔吐・下痢・発熱）："+parts.join("。")+"。水分 1–1.5 L/日（⑧）。"));
+    return r;
+  }
+
+  function read(){
+    return {age:radio("age"), cat:radio("cat"), a1c:radio("a1c"), bmi:radio("bmi"), egfr:radio("egfr"), cx:checks("cx"), med:checks("med")};
+  }
+
+  function render(){
+    var s = read(), r = judge(s), g = r.g;
+    var b = $("badge");
+    b.textContent = "目標 <"+f1(g.t)+"%"+(g.lo!==null ? "（下限 "+f1(g.lo)+"）" : "");
+    b.className = "badge "+({ok:"r-g", over:"r-y", far:"r-o", under:"r-r"}[r.status] || "r-n");
+    $("goal").textContent = g.why + ({ok:" → 目標内", over:" → 目標より高い", far:" → 目標より大きく高い", under:" → 下げすぎ（下限未満）"}[r.status] || "");
+    $("gap").textContent = r.gapTxt || "HbA1c を選ぶと今との差が出る";
+    $("alerts").innerHTML = r.alerts.join("");
+    $("rx").innerHTML = r.rx.join("");
+    $("missing").textContent = r.missing.length ? "未選択："+r.missing.join("・")+"が分かれば絞れる。" : "";
+    $("exmark").style.display = isExample() ? "" : "none";
+  }
+
+  function isExample(){
+    var s = read();
+    for(var k in EXAMPLE){ if(s[k]!==EXAMPLE[k]) return false; }
+    return Object.keys(s.cx).sort().join()===EX_CX.slice().sort().join() && Object.keys(s.med).sort().join()===EX_MED.slice().sort().join() && exactA1c===null;
+  }
+
+  // 貼り付け欄
+  function norm(t){
+    return t.replace(/[０-９Ａ-Ｚａ-ｚ．％：＋／（）＝]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);})
+            .replace(/[−–—ー‐－]/g,function(c,i,str){ return /[\d\s:]/.test(str.charAt(i+1)) ? "-" : c; })
+            .replace(/　/g," ");
+  }
+  function a1cBand(v){ for(var i=0;i<BANDS.length;i++){ var lo=BANDS[i][0], hi=BANDS[i][1]; if((lo===null||v>=lo) && (hi===null||v<hi)) return String(i); } return null; }
+  function parsePaste(){
+    var t = norm($("paste").value || ""), got = [];
+    function num(re){ var x = t.match(re); return x ? parseFloat(x[1]) : null; }
+    var age = num(/(\d{2,3})\s*(?:歳|才|y\/?o\b)/i);
+    if(age!==null){ setRadio("age", age<65?"u65":age<75?"a65":"a75"); got.push("年齢 <b>"+age+"</b>"); }
+    var a1c = num(/(?:HbA1c|A1c|ヘモグロビンA1c)\s*(?:\(NGSP\))?\s*[:=]?\s*(\d{1,2}(?:\.\d)?)/i);
+    if(a1c!==null && a1c>=3 && a1c<=20){ setRadio("a1c", a1cBand(a1c)); exactA1c = a1c; got.push("HbA1c <b>"+a1c+"%</b>"); }
+    var bmi = num(/BMI\s*[:=]?\s*(\d{2}(?:\.\d+)?)/i);
+    var ht = num(/(?:身長|Ht|height)\s*[:=]?\s*(\d{3}(?:\.\d+)?)/i), wt = num(/(?:体重|BW|Wt|weight)\s*[:=]?\s*(\d{2,3}(?:\.\d+)?)/i);
+    if(bmi===null && ht && wt){ bmi = Math.round(wt/Math.pow(ht/100,2)*10)/10; got.push("身長 <b>"+ht+"</b>・体重 <b>"+wt+"</b> → BMI <b>"+bmi+"</b>"); }
+    else if(bmi!==null) got.push("BMI <b>"+bmi+"</b>");
+    else if(wt!==null) got.push("体重 <b>"+wt+" kg</b>");
+    if(bmi!==null) setRadio("bmi", bmi<25?"b1":bmi<30?"b2":"b3");
+    var eg = num(/eGFR\s*(?:cr|cys)?\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+    if(eg!==null){ setRadio("egfr", eg>=60?"g60":eg>=45?"g45":eg>=30?"g30":eg>=20?"g20":"g0"); got.push("eGFR <b>"+eg+"</b>"); }
+    if(/透析|\bHD\b/.test(t)){ setRadio("egfr","g0"); got.push("<b>透析</b>"); }
+    var ua = num(/(?:UACR|ACR|尿中?アルブミン(?:\/Cr比?)?|尿Alb(?:\/Cr)?|U-?Alb)\s*(?:定量)?\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+    if(ua!==null){
+      var a2 = form.querySelector('input[name="cx"][value="alb"]'), a3 = form.querySelector('input[name="cx"][value="alb3"]');
+      a2.checked = ua>=30 && ua<300; a3.checked = ua>=300;
+      got.push("尿アルブミン <b>"+ua+"</b> mg/gCr"+(ua<30?"（正常）":ua<300?"（微量）":"（顕性）"));
+    }
+    var bp = t.match(/(\d{2,3})\s*\/\s*(\d{2,3})(?!\s*(?:mg|g))/);
+    if(bp && +bp[1]>=70 && +bp[1]<=260 && +bp[2]>=30 && +bp[2]<=160){ got.push("血圧 <b>"+bp[1]+"/"+bp[2]+"</b>"+((+bp[1]>=130||+bp[2]>=80)?"（目標 &lt;130/80 を超える）":"")); }
+    var ldl = num(/LDL(?:-?C)?\s*[:=]?\s*(\d{2,3})/i); if(ldl!==null) got.push("LDL <b>"+ldl+"</b>");
+    var k = num(/\bK\s*[:=]?\s*(\d(?:\.\d+)?)/); if(k!==null) got.push("K <b>"+k+"</b>"+(k>5.0?"（高い：フィネレノン・RAS 阻害薬に注意）":k>4.8?"（フィネレノンは開始しない値）":""));
+    var cr = num(/\bCr\s*[:=]?\s*(\d+(?:\.\d+)?)/); if(cr!==null) got.push("Cr <b>"+cr+"</b>");
+    var glu = num(/(?:空腹時血糖|FPG|血糖|BS|Glu)\s*[:=]?\s*(\d{2,3})/i); if(glu!==null) got.push("血糖 <b>"+glu+"</b>"+(glu>=300?"（高い：ケトンと症状を確認）":glu<70?"（低血糖）":""));
+    var hr = num(/(?:脈拍|HR|PR)\s*[:=]?\s*(\d{2,3})/i); if(hr!==null) got.push("脈拍 <b>"+hr+"</b>");
+    if(/ケトン\s*(?:\(?\s*[+＋]|陽性)/.test(t)){ setCheck("cx","cat"); got.push("<b>尿ケトン陽性</b>"); }
+    $("readout").innerHTML = got.length ? "読み取った値："+got.join("、") : "読み取れる値がありませんでした。";
+    render();
+  }
+
+  function clearAll(){
+    form.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(function(el){ el.checked = false; });
+    exactA1c = null;
+    $("paste").value = ""; $("readout").textContent = "";
+    render();
+  }
+
+  form.addEventListener("change", function(e){ if(e.target && e.target.name==="a1c") exactA1c = null; render(); });
+  $("clear").addEventListener("click", clearAll);
+  $("readpaste").addEventListener("click", parsePaste);
+  $("uncheck").addEventListener("click", function(){
+    document.querySelectorAll('#every input[type=checkbox]').forEach(function(el){ el.checked = false; });
+  });
+  render();
+
+})();
+</script>
+
+</body></html>

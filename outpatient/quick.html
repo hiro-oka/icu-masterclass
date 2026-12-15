@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ja"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>外来早見表</title>
+<style>
+/* 外来の机で上から順に使う1枚。上＝その場の判定、中＝毎回の確認、下＝薬の詳細と根拠 */
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --ink:#1d2226; --muted:#5d6670; --line:#dcd8d0;
+  --accent:#7b2d3a; --accent-soft:#f3e6e8;
+  --ok:#2f7a4a; --ok-bg:#e3f1e7; --warn:#9a6a00; --warn-bg:#fbf0d2;
+  --hi:#b5541b; --hi-bg:#fbe5d6; --bad:#a3262b; --bad-bg:#f8dcdc;
+  --font-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.6rem;margin:0;line-height:1.3;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent);text-wrap:balance}
+h3{font-size:1rem;margin:14px 0 6px}
+p{margin:0 0 8px}
+.lead{color:var(--muted);margin-top:6px}
+.meta{font-size:.82rem;color:var(--muted)}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px}
+nav.toc a{font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--panel)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);outline:none}
+section{scroll-margin-top:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+/* 判定ツール */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fields .full{grid-column:1/-1}
+label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+input[type=number],select{font:inherit;font-family:var(--font-num);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.checks label{flex-direction:row;align-items:center;gap:6px;color:var(--ink)}
+button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.out{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stage .badge{font-family:var(--font-num);font-size:1.4rem;padding:4px 14px;border-radius:6px;border:1px solid var(--line)}
+.r-g{background:var(--ok-bg);color:var(--ok)} .r-y{background:var(--warn-bg);color:var(--warn)}
+.r-o{background:var(--hi-bg);color:var(--hi)} .r-r{background:var(--bad-bg);color:var(--bad)}
+.r-n{background:var(--bg);color:var(--muted)}
+ul.rx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.rx li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:start;font-size:.92rem}
+.pill{font-size:.75rem;text-align:center;padding:2px 6px;border-radius:4px;white-space:nowrap;font-weight:700}
+.p-ok{background:var(--ok-bg);color:var(--ok)} .p-warn{background:var(--warn-bg);color:var(--warn)}
+.p-bad{background:var(--bad-bg);color:var(--bad)} .p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.alert{padding:8px 12px;border-radius:6px;font-size:.92rem}
+.alert.bad{background:var(--bad-bg);color:var(--bad)} .alert.warn{background:var(--warn-bg);color:var(--warn)} .alert.ok{background:var(--ok-bg);color:var(--ok)}
+/* ヒートマップ */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+thead th{background:var(--accent-soft);font-weight:700}
+table.grid td{text-align:center;font-family:var(--font-num);font-variant-numeric:tabular-nums;min-width:4.5em}
+table.grid td.on{outline:3px solid var(--ink);outline-offset:-3px}
+table.grid th{white-space:nowrap}
+/* チェックリスト */
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.cl .panel h3{margin-top:0}
+.cl ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.cl li label{flex-direction:row;align-items:flex-start;gap:8px;color:var(--ink);font-size:.92rem}
+.cl input{margin-top:5px;accent-color:var(--accent)}
+.cl small{color:var(--muted)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+details+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:8px}
+.note{font-size:.85rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-right:4px}
+ol.flow{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+footer ol{padding-left:1.4em;margin:6px 0 0}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+</head><body>
+<!-- hubnav:start -->
+<style>
+/* 総合診療外来ノートの共通テーマ（Hotel ICU 共有ページの意匠に合わせる：ネイビーの見出し帯・ティール1色・白いカード・柔らかい影）
+   build_hub.py が全ページの <!-- hubnav:start --> の中に差し込む。ページ側の古いスタイルより後に置かれるので、ここが勝つ。 */
+:root{
+  --navy:#0d2b3e;--teal:#0084B5;--teal-d:#006b93;--teal-dd:#0b4a68;--tint:#e7f3f9;--tint2:#f3f9fc;
+  --bg:#f4f7f9;--panel:#ffffff;--ink:#1f2a33;--muted:#6b7782;--line:#dbe5ea;--line2:#eef3f5;
+  --accent:#0084B5;--accent-soft:#e7f3f9;
+  --ok:#2b8a57;--ok-bg:#e7f4ec;--warn:#a96a12;--warn-bg:#fcf2e5;--hi:#c26a1f;--hi-bg:#fdeee0;--bad:#c4553f;--bad-bg:#fbecea;
+  --shadow:0 1px 2px rgba(13,43,62,.06),0 8px 24px rgba(13,43,62,.07);
+  --hero1:#0b2537;--hero2:#0d3a55;--hero3:#0a5f86;
+  --font-body:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  --font-num:"Roboto Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}
+
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15.5px;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;gap:22px}
+a{color:var(--teal-d)}
+.num,.big,td.num{font-family:var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* 見出し帯（各ページの先頭 header） */
+.wrap>header{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:36px 40px 32px;
+  background:linear-gradient(120deg,var(--hero1) 0%,var(--hero2) 55%,var(--hero3) 100%);box-shadow:var(--shadow)}
+.wrap>header::before{content:"総合診療外来";display:block;font-size:12px;letter-spacing:.32em;color:#9fd8ef;font-weight:700;margin-bottom:8px}
+.wrap>header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(54,179,220,.35),rgba(54,179,220,0) 70%);pointer-events:none}
+.wrap>header h1{color:#fff;font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800;letter-spacing:.02em;line-height:1.25;margin:0}
+.wrap>header .lead{color:#dcedf5;font-size:1rem;margin:12px 0 0;max-width:46em}
+.wrap>header .meta{color:#a9cfe0;font-size:.8rem;margin:12px 0 0;letter-spacing:.03em}
+.wrap>header .meta b{color:#fff}
+
+/* 目次（ページ内） */
+nav.toc{gap:8px}
+nav.toc a{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.84rem;box-shadow:0 1px 2px rgba(13,43,62,.05)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--teal-dd);background:var(--tint2)}
+
+/* 章＝白いカード */
+.wrap>section{background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:30px 34px 28px;scroll-margin-top:64px}
+.wrap>section:has(>.tiles),.wrap>section:has(>.qr){background:none;box-shadow:none;padding:0}
+h2{font-size:1.32rem;font-weight:800;color:var(--navy);border:0;padding:0 0 0 14px;margin:0 0 18px;position:relative;line-height:1.4}
+h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:3px;background:linear-gradient(var(--teal),#36b3dc)}
+h3{font-size:1.02rem;color:var(--teal-dd);font-weight:700;margin:20px 0 8px}
+p{line-height:1.85}
+.note{color:var(--muted);font-size:.84rem;line-height:1.7}
+.tag{background:var(--tint);color:var(--teal-dd);border-radius:6px;padding:1px 7px}
+
+/* 判定ツール */
+.panel{background:var(--tint2);border:1px solid var(--line2);border-radius:16px;padding:20px 22px}
+.tool{gap:22px}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+legend,label{color:var(--muted);font-size:.82rem;font-weight:500}
+.chip span{background:var(--panel);border-color:var(--line);padding:6px 13px;font-size:.86rem;transition:all .12s}
+.chip span:hover{border-color:var(--accent);color:var(--teal-dd)}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 2px 6px rgba(0,132,181,.25)}
+input[type=number],select,textarea{border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+button{border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--teal-dd);font-weight:700;padding:7px 16px;cursor:pointer}
+button:hover{border-color:var(--accent);background:var(--tint2)}
+.stage .badge{border-radius:12px;border:0;font-weight:700;padding:6px 16px;box-shadow:inset 0 0 0 1px rgba(13,43,62,.06)}
+.alert{border-radius:12px;border-left:4px solid currentColor;padding:10px 14px;font-weight:500}
+ul.rx li{padding:8px 0;border-bottom:1px solid var(--line2)}
+ul.rx li:last-child{border-bottom:0}
+.pill{border-radius:10px;padding:3px 8px;white-space:normal;line-height:1.35;text-align:center}
+ul.rx li{grid-template-columns:minmax(5.2em,7.5em) minmax(0,1fr)}
+.readout{color:var(--muted)}
+
+/* 表 */
+.scroll{border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;font-size:.88rem;width:100%}
+th,td{border:0;border-bottom:1px solid var(--line2);padding:10px 12px;vertical-align:top}
+thead th{background:var(--tint);color:var(--teal-dd);font-weight:700;font-size:.82rem;letter-spacing:.03em;border-bottom:1px solid var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{color:var(--navy);font-weight:700;background:var(--tint2)}
+tbody tr:hover td{background:rgba(0,132,181,.035)}
+table.grid td{border-left:2px solid var(--panel);font-weight:700}
+table.grid td.on{outline:3px solid var(--navy);outline-offset:-3px}
+
+/* チェックリスト・折りたたみ */
+.cl .panel{background:var(--panel);border:1px solid var(--line)}
+.cl h3{margin-top:0}
+.cl input{accent-color:var(--teal)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+details[open]{box-shadow:var(--shadow)}
+summary{color:var(--navy);font-weight:700}
+summary::marker{color:var(--teal)}
+ol.flow li::marker{color:var(--teal);font-weight:800}
+
+footer{color:var(--muted);font-size:.8rem;border-top:0;padding:8px 4px 0}
+
+/* Home の疾患ボタン */
+.tiles{gap:14px}
+a.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 2px 4px rgba(13,43,62,.06),0 14px 32px rgba(13,43,62,.12)}
+a.tile svg{background:linear-gradient(135deg,var(--tint),var(--tint2));stroke:var(--teal);border-radius:12px}
+a.tile b{color:var(--navy);font-size:1.05rem;font-weight:800}
+a.tile small{color:var(--muted)}
+a.tile .st{color:var(--teal);letter-spacing:.04em}
+
+/* 早見表のカード */
+.qr{gap:16px}
+.card{background:var(--panel);border:0;border-top:4px solid var(--teal);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
+.card h3{color:var(--navy);font-size:1.12rem;font-weight:800;margin:0}
+.card h3 a{color:var(--teal);font-weight:700}
+.card dt{color:var(--teal-dd);font-size:.76rem;letter-spacing:.04em}
+.card dd{font-size:.88rem}
+
+@media (max-width:640px){
+  .wrap>header{padding:26px 22px 24px;border-radius:16px}
+  .wrap>section{padding:22px 18px 20px;border-radius:16px}
+  .panel{padding:16px 14px}
+  .wrap>header .meta{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){a.tile,.chip span{transition:none}a.tile:hover{transform:none}}
+</style>
+<style>
+.hubnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0d2b3e;
+  margin:-20px calc(-1*max(16px,env(safe-area-inset-left,0px))) 22px;padding:10px max(16px,env(safe-area-inset-left,0px));
+  display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;box-shadow:0 2px 12px rgba(13,43,62,.18)}
+.hubnav::-webkit-scrollbar{display:none}
+.hubnav a{flex:none;font-size:.86rem;padding:6px 13px;border-radius:999px;text-decoration:none;color:rgba(255,255,255,.78);white-space:nowrap;font-weight:500;letter-spacing:.03em}
+.hubnav a:hover,.hubnav a:focus-visible{color:#fff;background:rgba(255,255,255,.12);outline:none}
+.hubnav a.home{color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.35);margin-right:6px}
+.hubnav a[aria-current=page]{background:#fff;color:#0b4a68;font-weight:700}
+</style>
+<nav class="hubnav" aria-label="総合診療外来"><a href="../app/" target="_self" class="home">アプリへ</a><a href="index.html" target="_self" class="home">⌂ Home</a><a href="quick.html" target="_self" aria-current="page">早見表</a><a href="htn.html" target="_self">高血圧</a><a href="ckd.html" target="_self">CKD</a><a href="hf.html" target="_self">心不全</a><a href="osteo.html" target="_self">骨粗鬆症</a><a href="lipid.html" target="_self">脂質異常症</a><a href="dm.html" target="_self">糖尿病</a><a href="thyroid.html" target="_self">甲状腺</a><a href="carotid.html" target="_self">頚動脈狭窄</a><a href="plan.html" target="_self">年間検査計画</a><a href="lyte.html" target="_self">電解質</a></nav><script>(function(){var a=document.querySelector(".hubnav [aria-current]");if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-(a.parentNode.clientWidth-a.offsetWidth)/2;}})();</script>
+<!-- hubnav:end -->
+
+<style>
+/* ホーム：上＝疾患ボタン（すぐ移動）、中＝早見表カード、下＝共通の休薬と採血 */
+.hero{display:flex;flex-direction:column;gap:6px}
+.hero h1{font-size:1.75rem;letter-spacing:.02em}
+.hero .lead{margin:0;max-width:44em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+a.tile{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:12px;row-gap:2px;
+  padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);text-decoration:none;
+  transition:border-color .15s,transform .15s}
+a.tile:hover,a.tile:focus-visible{border-color:var(--accent);transform:translateY(-1px);outline:none}
+a.tile svg{grid-row:1/4;width:40px;height:40px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+  background:var(--accent-soft);border-radius:10px;padding:7px;box-sizing:border-box}
+a.tile b{font-size:1.02rem}
+a.tile small{color:var(--muted);font-size:.8rem;line-height:1.5}
+a.tile .st{font-size:.72rem;color:var(--accent);font-weight:700;margin-top:4px}
+a.tile.soon{opacity:.55;pointer-events:none}
+a.tile.soon .st{color:var(--muted)}
+.qr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{margin:0;font-size:1.08rem;display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.card h3 a{font-size:.8rem;font-weight:400}
+.card dl{margin:0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:6px 10px;font-size:.9rem}
+.card dt{font-weight:700;color:var(--accent);font-size:.8rem;padding-top:2px}
+.card dd{margin:0}
+.big{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-weight:500}
+@media (max-width:520px){
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  a.tile{grid-template-columns:minmax(0,1fr);padding:12px;row-gap:6px}
+  a.tile svg{grid-row:auto;width:36px;height:36px}
+  a.tile small{display:none}
+  a.tile .st{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){a.tile{transition:none}a.tile:hover{transform:none}}
+</style>
+<div class="wrap">
+<header class="hero">
+  <h1>外来早見表</h1>
+  <p class="lead">8疾患の目標・第一選択・次の一手を1枚に。詳しくは各カードの「詳しく」から。1年の検査予定は<a href="plan.html" target="_self" style="color:#fff;font-weight:700">年間検査計画</a>で作る。</p>
+  <p class="meta">更新 2026-10-22</p>
+</header>
+
+<section>
+  <h2>早見表</h2>
+  <div class="qr">
+    <div class="card">
+      <h3>高血圧 <a href="htn.html" target="_self">詳しく</a></h3>
+      <dl>
+        <dt>目標</dt><dd>診察室 <span class="big">&lt;130/80</span>・家庭 <span class="big">&lt;125/75</span>（JSH2025、高齢者も原則同じ。フレイルは緩める）</dd>
+        <dt>第一選択</dt><dd>ARB（アジルバ・ミカルディス・オルメテック）/ACE阻害薬（エナラプリル・イミダプリル〔タナトリル〕）・Ca拮抗薬（アムロジン/ノルバスク・アダラートCR）・サイアザイド系（フルイトラン・ナトリックス）。単剤高用量より少量の併用、配合剤（ザクラス・ミカトリオ）</dd>
+        <dt>次の一手</dt><dd>2剤で未達 → 飲み忘れ・食塩・NSAIDs・甘草を確認、<b>ARR</b> → <b>サイアザイド系</b> → 3剤で未達＝治療抵抗性 → <b>MRA</b>（アルダクトンA・ミネブロ。K ≤4.5）→ β/α遮断薬（メインテート・カルデナリン）・ARNI（エンレスト） → 専門医（腎デナベーション）</dd>
+        <dt>毎回</dt><dd>家庭血圧の手帳、起立性低血圧、新しい薬</dd>
+        <dt>疑う</dt><dd>低K・若年・急な悪化・3剤無効 → 原発性アルドステロン症（ARR ≥200 かつ PAC ≥60）</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>CKD <a href="ckd.html" target="_self">詳しく</a></h3>
+      <dl>
+        <dt>分類</dt><dd>eGFR（G1–G5）× 尿（A1–A3：ACR 30／300、PCR 0.15／0.50）</dd>
+        <dt>4本柱</dt><dd><b>RAS阻害薬</b>（A2以上、最大量）＋<b>SGLT2阻害薬</b>（フォシーガ・ジャディアンス。eGFR ≥20）。2型糖尿病なら＋<b>GLP-1受容体作動薬</b>（オゼンピック・トルリシティ）、アルブミン尿が残れば＋<b>フィネレノン</b>（ケレンディア。K ≤4.8）</dd>
+        <dt>腎保護でない</dt><dd>メトホルミン（血糖、eGFR&lt;30 禁忌）・スタチン（心血管、50歳以上 eGFR&lt;60）</dd>
+        <dt>始めたら</dt><dd>RAS阻害薬は2–4週以内に Cr・K（G3b以下・高齢・K高め・心不全は1–2週）。フィネレノンは1週・4週で K。Cr 上昇 30%以内は続ける。SGLT2 の初期低下は止めない</dd>
+        <dt>紹介</dt><dd>eGFR &lt;45、A3、蛋白尿＋血尿、3か月で30%以上低下</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>慢性心不全 <a href="hf.html" target="_self">詳しく</a></h3>
+      <dl>
+        <dt>分類</dt><dd>国内：HFrEF（≤40）・HFmrEF（41–49）・HFpEF（≥50）・HFimpEF。ESC 2026 は <span class="big">50%</span> で2分類</dd>
+        <dt>4本柱</dt><dd>HFrEF：<b>ARNI</b>（エンレスト。ACE阻害薬/ARBから切替）・<b>β遮断薬</b>（アーチスト・メインテート）・<b>MRA</b>（アルダクトンA・セララ）・<b>SGLT2阻害薬</b>（フォシーガ・ジャディアンス）。4つを少量でも全部入れてから増やす。1–2週ごとに調整</dd>
+        <dt>EF ≥40</dt><dd>SGLT2阻害薬。MRA（フィネレノンは2025年12月に国内で心不全適応）。肥満HFpEFは GLP-1系薬も</dd>
+        <dt>毎回</dt><dd>体重（3日で2kg増は連絡）・浮腫・NYHA・血圧・脈拍・K/Cr</dd>
+        <dt>減らす順</dt><dd>低血圧：まず利尿薬・他の降圧薬 → 徐脈：β遮断薬 → 高K：MRA。改善しても（HFimpEF）薬はやめない</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>骨粗鬆症 <a href="osteo.html" target="_self">詳しく</a></h3>
+      <dl>
+        <dt>治療する</dt><dd>椎体・大腿骨近位部の脆弱性骨折／その他の脆弱性骨折＋YAM <span class="big">&lt;80%</span>／YAM <span class="big">≤70%</span>（Tスコア ≤−2.5）</dd>
+        <dt>第一選択</dt><dd>多くはビスホスホネート（経口：ボナロン/フォサマック・アクトネル/ベネット・ボンビバ錠／静注：リクラスト・ボンビバ静注）。<b>骨折リスクが非常に高い</b>（2年以内の椎体・大腿骨骨折、多発骨折、Tスコア ≤−3.0 など）は<b>骨形成促進薬（イベニティ・フォルテオ・テリボン・オスタバロ）から始めて骨吸収抑制薬（プラリア・ビスホスホネート）へ</b>（逐次療法、2025年版GL）</dd>
+        <dt>注意</dt><dd><b>デノスマブは中止しない</b>（やめるなら必ずビスホスホネートへ切替）。CCr &lt;35 はビスホスホネートを避ける。進行CKD・透析のデノスマブは重い低Ca血症</dd>
+        <dt>毎回</dt><dd>転倒・身長低下・服薬方法・Ca/ビタミンD・歯科。DXA は1–2年ごと（保険は令和8年改定で原則年1回、治療開始1年以内などは4か月に1回）</dd>
+        <dt>ステロイド</dt><dd>PSL を3か月以上：GIOP スコア3点以上で治療（高齢者はステロイドと同時に開始）</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>脂質異常症 <a href="lipid.html" target="_self">詳しく</a></h3>
+      <dl>
+        <dt>LDL目標</dt><dd>一次予防：低 <span class="big">&lt;160</span>・中 <span class="big">&lt;140</span>・高（糖尿病・CKD・PAD を含む）<span class="big">&lt;120</span>／二次予防 <span class="big">&lt;100</span>、ACS・FH・糖尿病・両方の合併は <span class="big">&lt;70</span>（JAS 2022）</dd>
+        <dt>区分</dt><dd>一次予防は久山町スコア（40–79歳）。糖尿病・CKD・PAD はスコアなしで高リスク</dd>
+        <dt>次の一手</dt><dd>スタチン（強力：リピトール・クレストール・リバロ）→ ＋エゼチミブ（ゼチーア。配合剤アトーゼット・ロスーゼット）→ PCSK9阻害薬（レパーサ）・インクリシラン（レクビオ）。不耐ならベムペド酸（ネクセトール、2025年11月発売）</dd>
+        <dt>高TG</dt><dd>≥500 は膵炎リスク。飲酒・血糖・薬を見直し、ペマフィブラート（パルモディア）、イコサペント酸（エパデール）。TG 高値では non-HDL も目標に</dd>
+        <dt>確認</dt><dd>二次性（甲状腺機能低下・ネフローゼ・薬）。LDL ≥180 や腱黄色腫は FH を疑う。Lp(a) は一度測る価値あり</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>2型糖尿病 <a href="dm.html" target="_self">詳しく</a></h3>
+      <dl>
+        <dt>目標</dt><dd>合併症予防 HbA1c <span class="big">&lt;7.0</span>。高齢者は認知機能・ADL と低血糖リスク薬（SU・グリニド・インスリン）の有無で <span class="big">7.0–8.5</span>、下限あり</dd>
+        <dt>臓器保護</dt><dd>心血管疾患・心不全・CKD があれば、HbA1c に関係なく <b>SGLT2阻害薬</b>（フォシーガ・ジャディアンス・カナグル）・<b>GLP-1受容体作動薬</b>（オゼンピック・トルリシティ・リベルサス）（ADA 2026）</dd>
+        <dt>次の一手</dt><dd>肥満 → メトホルミン（メトグルコ）・GLP-1RA/チルゼパチド（マンジャロ）。非肥満 → DPP-4（トラゼンタ・テネリア・ジャヌビア）・メトホルミン・SGLT2。届かなければ基礎インスリン（トレシーバ・ランタス、週1回はアウィクリ）</dd>
+        <dt>やめる</dt><dd>高齢者の SU・グリニドは減量か中止。GLP-1RA と DPP-4 は併用しない。メトホルミンは eGFR &lt;30・1型糖尿病・重症ケトーシスで禁忌（添付文書）</dd>
+        <dt>毎回</dt><dd>HbA1c・体重・血圧・低血糖。年1回 眼科・尿アルブミン（CKD を伴えば KDIGO の G×A の回数）・足・歯科</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>甲状腺 <a href="thyroid.html" target="_self">詳しく</a></h3>
+      <dl>
+        <dt>低下症</dt><dd>TSH 高・FT4 低 → レボチロキシン（チラーヂンS）。高齢・心疾患は少量から。6–8週で TSH。潜在性は TSH ≥10 が続けば治療を考え、4.5–9.9 は原則治療しない。TPO 抗体陽性は治療の理由ではなく、顕性へ進みやすいので TSH を短めの間隔で追う。妊娠希望は産婦人科・内分泌と相談</dd>
+        <dt>中毒症</dt><dd>まず TRAb。陽性＝バセドウ病 → チアマゾール（メルカゾール）、FT4 高度ならヨウ化カリウム併用。妊娠初期はプロピルチオウラシル（チウラジール・プロパジール）。TRAb 陰性・頸部痛＝甲状腺炎は抗甲状腺薬を使わずβ遮断薬（インデラル）</dd>
+        <dt>救急</dt><dd>抗甲状腺薬中の<b>発熱・咽頭痛は当日血算</b>（無顆粒球症）。高熱・頻脈・意識障害は甲状腺クリーゼ、低体温・意識障害は粘液水腫性昏睡</dd>
+        <dt>薬に注意</dt><dd>アミオダロン・免疫チェックポイント阻害薬・ヨウ素（昆布・うがい薬）。LT4 は鉄・Ca・PPI と4時間あける</dd>
+        <dt>毎回</dt><dd>脈拍・体重・飲み方。TSH は用量調整中は6–8週ごと、安定したら6–12か月ごと（年1回）。抗甲状腺薬は4–8週ごとに FT4、開始後2か月は2週ごとに血算と肝機能</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>頚動脈狭窄 <a href="carotid.html" target="_self">詳しく</a></h3>
+      <dl>
+        <dt>まず</dt><dd>6か月以内の同側の TIA・脳梗塞・一過性黒内障があるか（症候性）。狭窄率は NASCET 法（PSV ≥200 cm/s で 70%以上が目安）</dd>
+        <dt>症候性</dt><dd><b>50–99% は専門医へ急ぎ紹介</b>（70–99% は2週間以内の CEA/CAS が原則）。症状が今日・昨日なら救急</dd>
+        <dt>無症候性</dt><dd>全員に最良の内科治療：高強度スタチン（LDL &lt;70 目安）、収縮期 &lt;130、禁煙。50%以上は抗血小板薬1剤（バイアスピリン・プラビックス）、&lt;50% は個別に。70%以上は CEA/CAS を専門医と相談（CREST-2 で CAS 上乗せに利益）</dd>
+        <dt>エコー</dt><dd>50–69% は6–12か月ごと、70%以上は6か月ごと。&lt;50% は1–2年</dd>
+        <dt>危ない所見</dt><dd>低輝度・可動性・潰瘍プラーク、短期間の進行は紹介を早める</dd>
+      </dl>
+    </div>
+    <div class="card">
+      <h3>電解質異常 <a href="lyte.html" target="_self">詳しく</a></h3>
+      <dl>
+        <dt>まず</dt><dd>偽性を除く（溶血・採血の遅れ・白血球や血小板の増多・低Alb）。補正Ca＝Ca＋（4−Alb）、迷えばイオン化Ca。急ぐかは値より症状・心電図・変化の速さ</dd>
+        <dt>原因薬</dt><dd>高Ca：サイアザイド系（フルイトラン・ナトリックス）・活性型ビタミンD（エディロール・アルファロール）・Ca製剤。低Na：サイアザイド系・SSRI・デスモプレシン（ミニリンメルト）。高K：NSAIDs・ST合剤・減塩しお。低K：甘草。低Mg：PPI</dd>
+        <dt>高Ca</dt><dd><b>intact PTH で分ける</b>：20以上は原発性副甲状腺機能亢進症か FHH、20未満は PTHrP・1,25(OH)₂D・蛋白電気泳動と遊離軽鎖。外来は飲水（ループ利尿薬は使わない）。手術適応は内分泌外科、手術できなければレグパラ・オルケディア</dd>
+        <dt>次の一手</dt><dd>低Na：水制限と食塩、効かない SIADH はサムスカ（入院で開始）。高K：RAS阻害薬は続けて吸着薬（ロケルマ・ビルタサ・カリメート）と SGLT2阻害薬（フォシーガ・ジャディアンス）。低K：塩化カリウム（スローケー）と Mg の補充</dd>
+        <dt>毎回</dt><dd>前回値との差、新しい薬・サプリ・漢方、飲水量。サイアザイド系・SSRI を始めたら2–4週で Na、RAS阻害薬・MRA は1–2週で K</dd>
+        <dt>当日救急</dt><dd>補正Ca ≥14（12以上で意識障害・嘔吐・AKI）、Na &lt;120 か症状あり、K ≥6.5 か6.0以上で心電図変化、K &lt;2.5、補正Ca &lt;7.5 かテタニー。Na の補正は24時間で10 mEq/L まで</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>共通：シックデイと採血</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>薬</th><th>シックデイ（食べられない・嘔吐・下痢）</th><th>始めた・増やした後の採血</th></tr></thead>
+    <tbody>
+      <tr><td>ARB・ACE阻害薬・ARNI</td><td>休薬</td><td>原則2–4週以内に Cr・K。心不全・CKD G3b以下・高齢者・K高めは1–2週</td></tr>
+      <tr><td>MRA（スピロノラクトン・エプレレノン・エサキセレノン・フィネレノン）</td><td>休薬</td><td>1週と4週で K・Cr、その後3か月までは毎月、以降3–4か月ごと（フィネレノンは添付文書で4週後の K・eGFR が必須）</td></tr>
+      <tr><td>SGLT2阻害薬</td><td>休薬（正常血糖DKA）。手術3日前から休薬</td><td>初めの eGFR 低下は想定内</td></tr>
+      <tr><td>利尿薬</td><td>休薬</td><td>Na・K</td></tr>
+      <tr><td>メトホルミン</td><td>休薬</td><td>eGFR で上限量を見直す</td></tr>
+      <tr><td>SU薬・インスリン</td><td>減量（低血糖）</td><td>—</td></tr>
+      <tr><td>NSAIDs</td><td>飲まない</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">再開は食事がとれるようになって24–48時間後。患者には紙で渡しておく。</p>
+</section>
+
+<footer>
+  準拠：JSH2025、KDIGO 2024 CKD・2022 糖尿病合併CKD、日本腎臓学会 CKD診療ガイドライン2023、日本循環器学会/日本心不全学会 2025年改訂版 心不全診療ガイドライン、2026 ESC 心不全ガイドライン。採血の時期は KDIGO 2024 Practice Point 3.6.2（RAS阻害薬：2–4週以内）と国内添付文書（ケレンディア：4週後、セララ：1週以内・1か月後、ミネブロ：2週以内・約1か月後）。甲状腺は ATA 2014・ETA 2025。出典の詳細は各疾患のページ。判定ツールは整理の補助で、個々の患者の判断は診察で行う。
+</footer>
+</div>
+
+</body></html>

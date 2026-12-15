@@ -1,0 +1,918 @@
+<!doctype html>
+<html lang="ja"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>脂質異常症外来チェック</title>
+<style>
+/* 外来の机で上から順に使う1枚。上＝その場の判定、中＝毎回の確認、下＝薬の詳細と根拠 */
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --ink:#1d2226; --muted:#5d6670; --line:#dcd8d0;
+  --accent:#7b2d3a; --accent-soft:#f3e6e8;
+  --ok:#2f7a4a; --ok-bg:#e3f1e7; --warn:#9a6a00; --warn-bg:#fbf0d2;
+  --hi:#b5541b; --hi-bg:#fbe5d6; --bad:#a3262b; --bad-bg:#f8dcdc;
+  --font-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.6rem;margin:0;line-height:1.3;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent);text-wrap:balance}
+h3{font-size:1rem;margin:14px 0 6px}
+p{margin:0 0 8px}
+.lead{color:var(--muted);margin-top:6px}
+.meta{font-size:.82rem;color:var(--muted)}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px}
+nav.toc a{font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--panel)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);outline:none}
+section{scroll-margin-top:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+/* 判定ツール */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fields .full{grid-column:1/-1}
+label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+input[type=number],select{font:inherit;font-family:var(--font-num);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.checks label{flex-direction:row;align-items:center;gap:6px;color:var(--ink)}
+button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.out{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stage .badge{font-family:var(--font-num);font-size:1.4rem;padding:4px 14px;border-radius:6px;border:1px solid var(--line)}
+.r-g{background:var(--ok-bg);color:var(--ok)} .r-y{background:var(--warn-bg);color:var(--warn)}
+.r-o{background:var(--hi-bg);color:var(--hi)} .r-r{background:var(--bad-bg);color:var(--bad)}
+.r-n{background:var(--bg);color:var(--muted)}
+ul.rx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.rx li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:start;font-size:.92rem}
+.pill{font-size:.75rem;text-align:center;padding:2px 6px;border-radius:4px;white-space:nowrap;font-weight:700}
+.p-ok{background:var(--ok-bg);color:var(--ok)} .p-warn{background:var(--warn-bg);color:var(--warn)}
+.p-bad{background:var(--bad-bg);color:var(--bad)} .p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.alert{padding:8px 12px;border-radius:6px;font-size:.92rem}
+.alert.bad{background:var(--bad-bg);color:var(--bad)} .alert.warn{background:var(--warn-bg);color:var(--warn)} .alert.ok{background:var(--ok-bg);color:var(--ok)}
+/* ヒートマップ */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+thead th{background:var(--accent-soft);font-weight:700}
+table.grid td{text-align:center;font-family:var(--font-num);font-variant-numeric:tabular-nums;min-width:4.5em}
+table.grid td.on{outline:3px solid var(--ink);outline-offset:-3px}
+table.grid th{white-space:nowrap}
+/* チェックリスト */
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.cl .panel h3{margin-top:0}
+.cl ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.cl li label{flex-direction:row;align-items:flex-start;gap:8px;color:var(--ink);font-size:.92rem}
+.cl input{margin-top:5px;accent-color:var(--accent)}
+.cl small{color:var(--muted)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+details+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:8px}
+.note{font-size:.85rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-right:4px}
+ol.flow{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+footer ol{padding-left:1.4em;margin:6px 0 0}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* チップ入力（数字を打たせない） */
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:.85rem;color:var(--muted);padding:0;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+label.chip{display:inline-flex;flex-direction:row;position:relative;gap:0;color:var(--ink)}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chip span{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:.86rem;line-height:1.5;cursor:pointer;user-select:none}
+.chip span:hover{border-color:var(--accent)}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--panel);font-weight:700}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+textarea{font:inherit;font-family:var(--font-num);font-size:.85rem;width:100%;min-height:5.5em;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.readout{font-size:.82rem;color:var(--muted);margin-top:6px}
+.readout b{color:var(--ink);font-family:var(--font-num)}
+.ex{font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--warn-bg);color:var(--warn);font-weight:700}
+/* 目標の表示 */
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5em),1fr));gap:8px}
+.goal{border:1px solid var(--line);border-radius:6px;padding:6px 10px;background:var(--bg);min-width:0}
+.goal .k{font-size:.75rem;color:var(--muted)}
+.goal .v{font-family:var(--font-num);font-variant-numeric:tabular-nums;font-size:1.15rem;font-weight:700;line-height:1.4}
+.goal .d{font-size:.78rem;color:var(--muted)}
+#lpa ul,#refer ul,#intol ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+table.grid td.r-g,table.grid td.r-y,table.grid td.r-r{font-size:.82rem}
+</style>
+
+</head><body>
+<!-- hubnav:start -->
+<style>
+/* 総合診療外来ノートの共通テーマ（Hotel ICU 共有ページの意匠に合わせる：ネイビーの見出し帯・ティール1色・白いカード・柔らかい影）
+   build_hub.py が全ページの <!-- hubnav:start --> の中に差し込む。ページ側の古いスタイルより後に置かれるので、ここが勝つ。 */
+:root{
+  --navy:#0d2b3e;--teal:#0084B5;--teal-d:#006b93;--teal-dd:#0b4a68;--tint:#e7f3f9;--tint2:#f3f9fc;
+  --bg:#f4f7f9;--panel:#ffffff;--ink:#1f2a33;--muted:#6b7782;--line:#dbe5ea;--line2:#eef3f5;
+  --accent:#0084B5;--accent-soft:#e7f3f9;
+  --ok:#2b8a57;--ok-bg:#e7f4ec;--warn:#a96a12;--warn-bg:#fcf2e5;--hi:#c26a1f;--hi-bg:#fdeee0;--bad:#c4553f;--bad-bg:#fbecea;
+  --shadow:0 1px 2px rgba(13,43,62,.06),0 8px 24px rgba(13,43,62,.07);
+  --hero1:#0b2537;--hero2:#0d3a55;--hero3:#0a5f86;
+  --font-body:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  --font-num:"Roboto Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}
+
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15.5px;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;gap:22px}
+a{color:var(--teal-d)}
+.num,.big,td.num{font-family:var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* 見出し帯（各ページの先頭 header） */
+.wrap>header{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:36px 40px 32px;
+  background:linear-gradient(120deg,var(--hero1) 0%,var(--hero2) 55%,var(--hero3) 100%);box-shadow:var(--shadow)}
+.wrap>header::before{content:"総合診療外来";display:block;font-size:12px;letter-spacing:.32em;color:#9fd8ef;font-weight:700;margin-bottom:8px}
+.wrap>header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(54,179,220,.35),rgba(54,179,220,0) 70%);pointer-events:none}
+.wrap>header h1{color:#fff;font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800;letter-spacing:.02em;line-height:1.25;margin:0}
+.wrap>header .lead{color:#dcedf5;font-size:1rem;margin:12px 0 0;max-width:46em}
+.wrap>header .meta{color:#a9cfe0;font-size:.8rem;margin:12px 0 0;letter-spacing:.03em}
+.wrap>header .meta b{color:#fff}
+
+/* 目次（ページ内） */
+nav.toc{gap:8px}
+nav.toc a{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.84rem;box-shadow:0 1px 2px rgba(13,43,62,.05)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--teal-dd);background:var(--tint2)}
+
+/* 章＝白いカード */
+.wrap>section{background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:30px 34px 28px;scroll-margin-top:64px}
+.wrap>section:has(>.tiles),.wrap>section:has(>.qr){background:none;box-shadow:none;padding:0}
+h2{font-size:1.32rem;font-weight:800;color:var(--navy);border:0;padding:0 0 0 14px;margin:0 0 18px;position:relative;line-height:1.4}
+h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:3px;background:linear-gradient(var(--teal),#36b3dc)}
+h3{font-size:1.02rem;color:var(--teal-dd);font-weight:700;margin:20px 0 8px}
+p{line-height:1.85}
+.note{color:var(--muted);font-size:.84rem;line-height:1.7}
+.tag{background:var(--tint);color:var(--teal-dd);border-radius:6px;padding:1px 7px}
+
+/* 判定ツール */
+.panel{background:var(--tint2);border:1px solid var(--line2);border-radius:16px;padding:20px 22px}
+.tool{gap:22px}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+legend,label{color:var(--muted);font-size:.82rem;font-weight:500}
+.chip span{background:var(--panel);border-color:var(--line);padding:6px 13px;font-size:.86rem;transition:all .12s}
+.chip span:hover{border-color:var(--accent);color:var(--teal-dd)}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 2px 6px rgba(0,132,181,.25)}
+input[type=number],select,textarea{border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+button{border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--teal-dd);font-weight:700;padding:7px 16px;cursor:pointer}
+button:hover{border-color:var(--accent);background:var(--tint2)}
+.stage .badge{border-radius:12px;border:0;font-weight:700;padding:6px 16px;box-shadow:inset 0 0 0 1px rgba(13,43,62,.06)}
+.alert{border-radius:12px;border-left:4px solid currentColor;padding:10px 14px;font-weight:500}
+ul.rx li{padding:8px 0;border-bottom:1px solid var(--line2)}
+ul.rx li:last-child{border-bottom:0}
+.pill{border-radius:10px;padding:3px 8px;white-space:normal;line-height:1.35;text-align:center}
+ul.rx li{grid-template-columns:minmax(5.2em,7.5em) minmax(0,1fr)}
+.readout{color:var(--muted)}
+
+/* 表 */
+.scroll{border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;font-size:.88rem;width:100%}
+th,td{border:0;border-bottom:1px solid var(--line2);padding:10px 12px;vertical-align:top}
+thead th{background:var(--tint);color:var(--teal-dd);font-weight:700;font-size:.82rem;letter-spacing:.03em;border-bottom:1px solid var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{color:var(--navy);font-weight:700;background:var(--tint2)}
+tbody tr:hover td{background:rgba(0,132,181,.035)}
+table.grid td{border-left:2px solid var(--panel);font-weight:700}
+table.grid td.on{outline:3px solid var(--navy);outline-offset:-3px}
+
+/* チェックリスト・折りたたみ */
+.cl .panel{background:var(--panel);border:1px solid var(--line)}
+.cl h3{margin-top:0}
+.cl input{accent-color:var(--teal)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+details[open]{box-shadow:var(--shadow)}
+summary{color:var(--navy);font-weight:700}
+summary::marker{color:var(--teal)}
+ol.flow li::marker{color:var(--teal);font-weight:800}
+
+footer{color:var(--muted);font-size:.8rem;border-top:0;padding:8px 4px 0}
+
+/* Home の疾患ボタン */
+.tiles{gap:14px}
+a.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 2px 4px rgba(13,43,62,.06),0 14px 32px rgba(13,43,62,.12)}
+a.tile svg{background:linear-gradient(135deg,var(--tint),var(--tint2));stroke:var(--teal);border-radius:12px}
+a.tile b{color:var(--navy);font-size:1.05rem;font-weight:800}
+a.tile small{color:var(--muted)}
+a.tile .st{color:var(--teal);letter-spacing:.04em}
+
+/* 早見表のカード */
+.qr{gap:16px}
+.card{background:var(--panel);border:0;border-top:4px solid var(--teal);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
+.card h3{color:var(--navy);font-size:1.12rem;font-weight:800;margin:0}
+.card h3 a{color:var(--teal);font-weight:700}
+.card dt{color:var(--teal-dd);font-size:.76rem;letter-spacing:.04em}
+.card dd{font-size:.88rem}
+
+@media (max-width:640px){
+  .wrap>header{padding:26px 22px 24px;border-radius:16px}
+  .wrap>section{padding:22px 18px 20px;border-radius:16px}
+  .panel{padding:16px 14px}
+  .wrap>header .meta{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){a.tile,.chip span{transition:none}a.tile:hover{transform:none}}
+</style>
+<style>
+.hubnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0d2b3e;
+  margin:-20px calc(-1*max(16px,env(safe-area-inset-left,0px))) 22px;padding:10px max(16px,env(safe-area-inset-left,0px));
+  display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;box-shadow:0 2px 12px rgba(13,43,62,.18)}
+.hubnav::-webkit-scrollbar{display:none}
+.hubnav a{flex:none;font-size:.86rem;padding:6px 13px;border-radius:999px;text-decoration:none;color:rgba(255,255,255,.78);white-space:nowrap;font-weight:500;letter-spacing:.03em}
+.hubnav a:hover,.hubnav a:focus-visible{color:#fff;background:rgba(255,255,255,.12);outline:none}
+.hubnav a.home{color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.35);margin-right:6px}
+.hubnav a[aria-current=page]{background:#fff;color:#0b4a68;font-weight:700}
+</style>
+<nav class="hubnav" aria-label="総合診療外来"><a href="../app/" target="_self" class="home">アプリへ</a><a href="index.html" target="_self" class="home">⌂ Home</a><a href="quick.html" target="_self">早見表</a><a href="htn.html" target="_self">高血圧</a><a href="ckd.html" target="_self">CKD</a><a href="hf.html" target="_self">心不全</a><a href="osteo.html" target="_self">骨粗鬆症</a><a href="lipid.html" target="_self" aria-current="page">脂質異常症</a><a href="dm.html" target="_self">糖尿病</a><a href="thyroid.html" target="_self">甲状腺</a><a href="carotid.html" target="_self">頚動脈狭窄</a><a href="plan.html" target="_self">年間検査計画</a><a href="lyte.html" target="_self">電解質</a></nav><script>(function(){var a=document.querySelector(".hubnav [aria-current]");if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-(a.parentNode.clientWidth-a.offsetWidth)/2;}})();</script>
+<!-- hubnav:end -->
+
+<div class="wrap">
+<header>
+  <h1>脂質異常症外来チェック</h1>
+  <p class="lead">外来のたびに上から使う1枚。①チップを選ぶ → リスク区分と LDL・non-HDL の目標、今の値との差、次の一手 → ②毎回のチェック → 下で薬・高TG・不耐・FH を確認。</p>
+  <p class="meta">更新 2026-11-30 ｜ 準拠：日本動脈硬化学会（JAS）『動脈硬化性疾患予防ガイドライン2022年版』（次の2027年版は改訂作業中）、『動脈硬化性疾患予防のための脂質異常症診療ガイド2023年版』、『家族性高コレステロール血症診療ガイドライン2022』、『スタチン不耐に関する診療指針2018』、JAS Lp(a) コンセンサス・ステートメント（2026年9月）。海外：2025 ESC/EAS Focused Update、2026 ACC/AHA/Multisociety Dyslipidemia Guideline。<b>国内の適応・用量・保険は添付文書を優先する</b>。</p>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <a href="#tool" title="その場で判定（リスク区分・管理目標・今の値との差・次の一手）">その場で判定</a>
+  <a href="#every" title="毎回の外来でのチェック">毎回のチェック</a>
+  <a href="#dx" title="診断基準・リスク区分と管理目標・久山町スコア・海外との違い">診断と目標</a>
+  <a href="#drugs" title="薬の表（国内の代表薬と用量）">薬の表</a>
+  <a href="#order" title="LDL を下げる次の一手の順番">次の一手</a>
+  <a href="#tg" title="高トリグリセライド血症（≥500 の膵炎リスクを含む）">高TG血症</a>
+  <a href="#intol" title="スタチン不耐（筋症状・CK）と肝機能・相互作用">スタチン不耐</a>
+  <a href="#fh" title="家族性高コレステロール血症の診断と紹介">FH</a>
+  <a href="#second" title="二次性脂質異常症の検査">二次性の検査</a>
+  <a href="#lpa" title="Lp(a) の測り方と開発中の薬">Lp(a)</a>
+  <a href="#refer" title="専門医への紹介基準">紹介基準</a>
+  <a href="#new" title="2024年以降の新しい知見">新しい知見</a>
+</nav>
+
+<!-- ① 判定ツール -->
+<section id="tool">
+  <h2>① その場で判定</h2>
+  <div class="panel tool">
+    <form class="fields" id="f" autocomplete="off" onsubmit="return false">
+      <fieldset class="full"><legend>既往（二次予防か）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="hx" value="none" checked><span>なし（一次予防）</span></label>
+        <label class="chip"><input type="radio" name="hx" value="cad"><span>冠動脈疾患</span></label>
+        <label class="chip"><input type="radio" name="hx" value="stroke"><span>アテローム血栓性脳梗塞</span></label>
+        <label class="chip"><input type="radio" name="hx" value="both"><span>両方</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>高リスク病態・背景（あれば）</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="bg" value="dm" checked><span>糖尿病</span></label>
+        <label class="chip"><input type="checkbox" name="bg" value="dmcx"><span>糖尿病の細小血管症</span></label>
+        <label class="chip"><input type="checkbox" name="bg" value="ckd"><span>CKD</span></label>
+        <label class="chip"><input type="checkbox" name="bg" value="pad"><span>PAD</span></label>
+        <label class="chip"><input type="checkbox" name="bg" value="acs"><span>ACS の既往</span></label>
+        <label class="chip"><input type="checkbox" name="bg" value="fh"><span>FH（診断・強く疑う）</span></label>
+        <label class="chip"><input type="checkbox" name="bg" value="igt"><span>境界型（IFG/IGT）</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>年齢</legend><div class="chips">
+        <label class="chip"><input type="radio" name="age" value="a39"><span>&lt;40</span></label>
+        <label class="chip"><input type="radio" name="age" value="a40"><span>40–49</span></label>
+        <label class="chip"><input type="radio" name="age" value="a50"><span>50–59</span></label>
+        <label class="chip"><input type="radio" name="age" value="a60" checked><span>60–69</span></label>
+        <label class="chip"><input type="radio" name="age" value="a70"><span>70–79</span></label>
+        <label class="chip"><input type="radio" name="age" value="a80"><span>≥80</span></label>
+      </div></fieldset>
+      <fieldset><legend>性別</legend><div class="chips">
+        <label class="chip"><input type="radio" name="sex" value="m" checked><span>男性</span></label>
+        <label class="chip"><input type="radio" name="sex" value="f"><span>女性</span></label>
+      </div></fieldset>
+      <fieldset><legend>喫煙</legend><div class="chips">
+        <label class="chip"><input type="radio" name="smoke" value="n"><span>なし</span></label>
+        <label class="chip"><input type="radio" name="smoke" value="y" checked><span>あり</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>収縮期血圧（治療中は今の値。診察室）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="sbp" value="s0"><span>&lt;120</span></label>
+        <label class="chip"><input type="radio" name="sbp" value="s1"><span>120–129</span></label>
+        <label class="chip"><input type="radio" name="sbp" value="s2" checked><span>130–139</span></label>
+        <label class="chip"><input type="radio" name="sbp" value="s3"><span>140–159</span></label>
+        <label class="chip"><input type="radio" name="sbp" value="s4"><span>≥160</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>LDL-C（今の値。mg/dL）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="ldl" value="l70"><span>&lt;70</span></label>
+        <label class="chip"><input type="radio" name="ldl" value="l100"><span>70–99</span></label>
+        <label class="chip"><input type="radio" name="ldl" value="l120"><span>100–119</span></label>
+        <label class="chip"><input type="radio" name="ldl" value="l140"><span>120–139</span></label>
+        <label class="chip"><input type="radio" name="ldl" value="l160" checked><span>140–159</span></label>
+        <label class="chip"><input type="radio" name="ldl" value="l180"><span>160–179</span></label>
+        <label class="chip"><input type="radio" name="ldl" value="lhi"><span>≥180</span></label>
+      </div></fieldset>
+      <fieldset><legend>HDL-C</legend><div class="chips">
+        <label class="chip"><input type="radio" name="hdl" value="h0"><span>&lt;40</span></label>
+        <label class="chip"><input type="radio" name="hdl" value="h1" checked><span>40–59</span></label>
+        <label class="chip"><input type="radio" name="hdl" value="h2"><span>≥60</span></label>
+      </div></fieldset>
+      <fieldset><legend>採血</legend><div class="chips">
+        <label class="chip"><input type="radio" name="fast" value="f"><span>空腹（10時間以上）</span></label>
+        <label class="chip"><input type="radio" name="fast" value="r" checked><span>随時</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>TG（mg/dL）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="tg" value="t150"><span>&lt;150</span></label>
+        <label class="chip"><input type="radio" name="tg" value="t175"><span>150–174</span></label>
+        <label class="chip"><input type="radio" name="tg" value="t500" checked><span>175–499</span></label>
+        <label class="chip"><input type="radio" name="tg" value="t1000"><span>500–999</span></label>
+        <label class="chip"><input type="radio" name="tg" value="thi"><span>≥1000</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>スタチン</legend><div class="chips">
+        <label class="chip"><input type="radio" name="statin" value="none" checked><span>なし</span></label>
+        <label class="chip"><input type="radio" name="statin" value="std"><span>スタンダード</span></label>
+        <label class="chip"><input type="radio" name="statin" value="strong"><span>ストロング常用量</span></label>
+        <label class="chip"><input type="radio" name="statin" value="max"><span>ストロング最大量</span></label>
+        <label class="chip"><input type="radio" name="statin" value="intol"><span>不耐で使えない</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>ほかの脂質の薬</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="med" value="eze"><span>エゼチミブ</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="pcsk9"><span>PCSK9（エボロクマブ・インクリシラン）</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="bemp"><span>ベムペド酸</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="fib"><span>フィブラート系</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="epa"><span>EPA・オメガ3</span></label>
+      </div></fieldset>
+      <details class="full"><summary>電子カルテの値を貼る（任意）</summary>
+        <textarea id="paste" placeholder="例）64歳 男性 136/82 LDL-C 152 HDL-C 44 TG 238 TC 230 HbA1c 7.4 eGFR 58 随時"></textarea>
+        <div><button type="button" id="readpaste">読み取る</button> <span class="note">数値を拾ってチップを選ぶ。保存しない。LDL が無ければ TC・HDL・TG（&lt;400）から Friedewald 式で計算。</span></div>
+        <div class="readout" id="readout"></div>
+      </details>
+      <div class="full"><button type="button" id="clear">選択をクリア</button> <span class="ex" id="exmark">例</span> <span class="note">初期状態は例（60代男性・糖尿病・喫煙・LDL 140–159・TG 175–499 随時・スタチンなし）。入力は保存しません。</span></div>
+    </form>
+    <div class="out" aria-live="polite">
+      <div class="stage"><span class="badge r-n" id="badge">—</span><div><div id="risk">—</div><div class="note" id="basis">—</div></div></div>
+      <div class="goals" id="goals"></div>
+      <div id="alerts"></div>
+      <ul class="rx" id="rx"></ul>
+      <p class="note" id="missing"></p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:8px">目標は JAS 2022 の管理目標（一次予防の低・中リスクは生活習慣の改善を3–6か月行ってから薬を考える）。久山町スコアは 40–79歳・未治療の値で計算するもの。治療中の LDL で計算すると低く出る。「必要な低下率」は今の値から目標に届くための目安。判定は整理の補助で、最終判断は診察で行う。</p>
+</section>
+
+<!-- ② 毎回のチェック -->
+<section id="every">
+  <h2>② 毎回のチェック</h2>
+  <div class="cl">
+    <div class="panel"><h3>毎回</h3><ul>
+      <li><label><input type="checkbox">飲めているか（飲み忘れ・自己中断・「薬は一生？」の不安） <small>（半年で約半数が中断する）</small></label></li>
+      <li><label><input type="checkbox">筋症状：両側の太もも・ふくらはぎ・肩の痛みやだるさ、脱力、褐色尿 <small>（こむら返りや片側だけの痛みとは分けて聞く）</small></label></li>
+      <li><label><input type="checkbox">新しく始まった薬：クラリスロマイシン・アゾール系・シクロスポリン・HIV 薬など <small>（スタチンの血中濃度が上がる。⑦）</small></label></li>
+      <li><label><input type="checkbox">食事：飽和脂肪酸（脂身・乳脂肪・菓子）、トランス脂肪、糖質・果糖・アルコール <small>（TG 高値は糖質と酒が主因）</small></label></li>
+      <li><label><input type="checkbox">運動（中等度を週150分）、体重、禁煙 <small>（喫煙はリスク区分を1段上げる）</small></label></li>
+      <li><label><input type="checkbox">血圧・血糖など他の危険因子も目標内か</label></li>
+    </ul></div>
+    <div class="panel"><h3>薬を始めた・変えたら（4–12週）</h3><ul>
+      <li><label><input type="checkbox">LDL・non-HDL・TG で効果判定 <small>（スタチンは4週で効果がほぼ出そろう）</small></label></li>
+      <li><label><input type="checkbox">AST・ALT <small>（基準上限の3倍を超えて続けば減量・中止を検討）</small></label></li>
+      <li><label><input type="checkbox">CK は筋症状があるときに測る <small>（開始前に一度測っておくと比べやすい）</small></label></li>
+      <li><label><input type="checkbox">ベムペド酸：尿酸・Cr／フィブラート系：Cr・CK・肝機能</label></li>
+      <li><label><input type="checkbox">HbA1c・血糖 <small>（スタチンでわずかに糖尿病の新規発症が増える。利益が上回る）</small></label></li>
+    </ul></div>
+    <div class="panel"><h3>安定後：3–6か月ごと／年1回</h3><ul>
+      <li><label><input type="checkbox">脂質（3–6か月ごと）、肝機能・Cr/eGFR・HbA1c・尿蛋白（年1回）</label></li>
+      <li><label><input type="checkbox">リスク区分の見直し：新たに糖尿病・CKD・PAD・冠動脈疾患・脳梗塞が出たら目標が変わる</label></li>
+      <li><label><input type="checkbox">Lp(a) を一度も測っていなければ一度だけ測る（⑩）</label></li>
+      <li><label><input type="checkbox">FH の人：家族（親・きょうだい・子）の脂質を測ったか</label></li>
+      <li><label><input type="checkbox">TSH は症状や急な LDL 上昇があれば <small>（甲状腺機能低下は LDL を上げ、スタチンの筋症状も増やす）</small></label></li>
+    </ul></div>
+  </div>
+  <p class="note" style="margin-top:8px"><button type="button" id="uncheck">チェックを外す</button> 次の患者に移るときに使う。</p>
+</section>
+
+<!-- ③ 診断と目標 -->
+<section id="dx">
+  <h2>③ 診断と目標</h2>
+  <h3>診断基準（JAS 2022。スクリーニング用で、薬を始める値ではない）</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>項目</th><th>基準</th><th>メモ</th></tr></thead>
+    <tbody>
+      <tr><td>LDL-C</td><td class="num">≥140 高LDL-C血症／120–139 境界域</td><td>境界域は高リスク病態があれば治療を考える。原則 Friedewald 式（TC−HDL−TG/5、空腹・TG&lt;400）か直接法</td></tr>
+      <tr><td>HDL-C</td><td class="num">&lt;40 低HDL-C血症</td><td>上げる薬はない。禁煙・運動・減量・TG を下げる</td></tr>
+      <tr><td>TG</td><td class="num">空腹時 ≥150／随時 ≥175</td><td>空腹＝10時間以上の絶食（水・お茶は可）。随時の基準は2022年版で新設</td></tr>
+      <tr><td>non-HDL-C</td><td class="num">≥170 高non-HDL-C血症／150–169 境界域</td><td>TC−HDL-C。TG≥400・随時採血では LDL の代わりに使う</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>リスク区分と管理目標（JAS 2022、mg/dL）</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>区分</th><th>どんな人</th><th>LDL-C</th><th>non-HDL-C</th><th>TG／HDL-C</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag">一次</span>低リスク</td><td>久山町スコア10年 &lt;2%</td><td class="num">&lt;160</td><td class="num">&lt;190</td><td rowspan="5">TG 空腹 &lt;150・随時 &lt;175<br>HDL-C ≥40</td></tr>
+      <tr><td><span class="tag">一次</span>中リスク</td><td>2–&lt;10%</td><td class="num">&lt;140</td><td class="num">&lt;170</td></tr>
+      <tr><td><span class="tag">一次</span>高リスク</td><td>≥10%、または<b>糖尿病・CKD・PAD</b>（スコアを使わずに高リスク）</td><td class="num">&lt;120<br><small>糖尿病で PAD・細小血管症・喫煙があれば &lt;100 を考慮</small></td><td class="num">&lt;150<br><small>（&lt;130）</small></td></tr>
+      <tr><td><span class="tag">二次</span></td><td>冠動脈疾患、アテローム血栓性脳梗塞（明らかなアテローム）</td><td class="num">&lt;100</td><td class="num">&lt;130</td></tr>
+      <tr><td><span class="tag">二次</span>より厳格</td><td>急性冠症候群、FH、糖尿病、冠動脈疾患とアテローム血栓性脳梗塞の合併</td><td class="num">&lt;70</td><td class="num">&lt;100</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">LDL の目標を先に達成し、次に non-HDL（TG が高い人の残りのリスク）。一次予防の低・中リスクは「目標値」より LDL を20–30%下げることも目標になりうる。二次予防は50%以上の低下も目標になりうる。FH は一次予防 &lt;100、二次予防 &lt;70。</p>
+
+  <details><summary>久山町スコア（40–79歳、未治療の値。動脈硬化性疾患・糖尿病・CKD・PAD・FH がない人）</summary>
+    <p>点数：<b>男性 7</b>／収縮期血圧 &lt;120:0・120–129:1・130–139:2・140–159:3・≥160:4／糖代謝異常（境界型）1／LDL-C &lt;120:0・120–139:1・140–159:2・≥160:3／HDL-C ≥60:0・40–59:1・&lt;40:2／喫煙 2。合計0–19点。</p>
+    <div class="scroll"><table class="grid">
+      <thead><tr><th>点</th><th>40–49歳</th><th>50–59歳</th><th>60–69歳</th><th>70–79歳</th></tr></thead>
+      <tbody id="hisatab"></tbody>
+    </table></div>
+    <p class="note">10年の冠動脈疾患＋アテローム血栓性脳梗塞の発症確率（%）。緑 &lt;2%＝低、黄 2–&lt;10%＝中、赤 ≥10%＝高。JAS のアプリ「これりすくん」でも計算できる。</p>
+  </details>
+
+  <details><summary>海外ガイドラインとの違い（短く）</summary>
+    <div class="scroll"><table>
+      <thead><tr><th></th><th>JAS 2022（日本）</th><th>2025 ESC/EAS Focused Update</th><th>2026 ACC/AHA</th></tr></thead>
+      <tbody>
+        <tr><td>二次予防の LDL 目標</td><td class="num">&lt;100（厳格群 &lt;70）</td><td class="num">超高リスク &lt;55 かつ50%以上低下（2年以内の再発は &lt;40 を考慮）。目標は2019年版から変わらず</td><td class="num">超高リスク &lt;55、それ以外 &lt;70</td></tr>
+        <tr><td>一次予防の評価</td><td>久山町スコア＋高リスク病態</td><td>SCORE2／SCORE2-OP（40–89歳）。高 &lt;70・中 &lt;100・低 &lt;116</td><td>PREVENT-ASCVD（30–79歳）。10年 ≥10% で &lt;70、3–&lt;10% で &lt;100。CAC で再分類</td></tr>
+        <tr><td>Lp(a)</td><td>2026年9月にコンセンサス・ステートメント。2027年版で扱う予定</td><td>&gt;50 mg/dL（105 nmol/L）でリスクを上方修正</td><td>成人は一生に一度は測る</td></tr>
+        <tr><td>併用の考え方</td><td>スタチン → エゼチミブ → PCSK9</td><td>最初から・早めの併用。ベムペド酸を明記（不耐、または高・超高リスクで上乗せ）</td><td>目標に届かなければ早めに非スタチン薬</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">日本の2027年版で二次予防の目標を下げる（&lt;55 など）方向という講演資料はあるが、学会の公式発表ではない（要確認）。日本の承認用量は欧米より少ない（下の薬の表）。</p>
+  </details>
+</section>
+
+<!-- ④ 薬の表 -->
+<section id="drugs">
+  <h2>④ 薬の表</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>薬</th><th style="min-width:15em">国内の代表薬と用量</th><th>誰に</th><th>始める条件・注意</th><th>始めた後</th><th>根拠試験</th></tr></thead>
+    <tbody>
+      <tr><td><b>ストロングスタチン</b><br><small>LDL 約35–50%↓</small></td><td>アトルバスタチン（リピトール）10mg（最大20mg、FH は40mg）／ロスバスタチン（クレストール）2.5mg で開始、10mg まで（効果不十分で20mg）／ピタバスタチン（リバロ）1–2mg（最大4mg）</td><td>二次予防・高リスク・FH の第一選択</td><td>妊娠・授乳中は不可。ロスバスタチンは CCr&lt;30 で2.5mg 開始・最大5mg。ロスバ・ピタバはシクロスポリンと併用禁忌</td><td>4–12週で脂質・AST/ALT。筋症状を聞く</td><td>4S、HPS、JUPITER、CTT メタ解析、<b>REAL-CAD</b>（日本：ピタバ4mg が1mg よりイベント減少）</td></tr>
+      <tr><td><b>スタンダードスタチン</b><br><small>約20–30%↓</small></td><td>プラバスタチン（メバロチン）10mg（最大20mg）／シンバスタチン（後発品。先発のリポバスは販売終了の報道あり）5mg（最大20mg）／フルバスタチン（ローコール）20–30mg（最大60mg）</td><td>一次予防の低・中リスク、高齢・多剤併用で慎重に始めたい人</td><td>シンバは CYP3A4（マクロライド・アゾールに注意）</td><td>同上</td><td>MEGA（日本の一次予防、プラバ）、WOSCOPS</td></tr>
+      <tr><td><b>エゼチミブ</b><br><small>上乗せで約20–25%↓</small></td><td>エゼチミブ（ゼチーア）10mg 1日1回。配合錠：アトーゼット（アトルバスタチン＋エゼチミブ）・ロスーゼット（ロスバスタチン＋エゼチミブ）・リバゼブ（ピタバスタチン＋エゼチミブ）</td><td>スタチンで届かない人、スタチン不耐、75歳以上の一次予防</td><td>副作用は少ない。肝障害時は慎重</td><td>4–12週で効果判定</td><td>IMPROVE-IT、RACING（中強度スタチン＋エゼは高強度と同等で中止が少ない）、EWTOPIA75（日本、75歳以上の一次予防）</td></tr>
+      <tr><td><b>PCSK9 抗体</b><br><small>上乗せで約55–60%↓</small></td><td>エボロクマブ（レパーサ）140mg 2週ごと または 420mg 4週ごと皮下注（自己注射可）。アリロクマブ（プラルエント）は特許訴訟で国内販売中止</td><td>二次予防・FH で最大耐用量スタチン（＋エゼ）でも届かない、スタチン不耐で高リスク</td><td>添付文書の要件：心血管イベントの発現リスクが高く、スタチンで効果不十分か使えない人。最適使用推進ガイドラインの施設・医師要件あり（要確認）。高額</td><td>4–12週で LDL。注射部位反応</td><td>FOURIER、ODYSSEY OUTCOMES、<b>VESALIUS-CV</b>（2025、心筋梗塞・脳卒中の既往がない高リスク例でも25%減）</td></tr>
+      <tr><td><b>インクリシラン</b>（siRNA）<br><small>約50%↓</small></td><td>レクビオ 300mg 皮下注：初回・3か月後・以後6か月ごと（医療機関で）</td><td>PCSK9 抗体と同じ対象で、年2回の通院注射が合う人</td><td>適応・要件は PCSK9 抗体とほぼ同じ（添付文書で確認）</td><td>投与日を予約で管理</td><td>ORION-10/11（LDL 低下）。イベント試験 ORION-4・VICTORION-2 PREVENT は結果待ち（2027年頃）</td></tr>
+      <tr><td><b>ベムペド酸</b><br><small>単剤で約20%↓、エゼ併用で約35–40%↓</small></td><td>ネクセトール 180mg 1日1回（2025年9月承認・11月発売）</td><td>スタチン不耐、スタチンで届かない人</td><td>適応は「高コレステロール血症・FH」で、スタチン効果不十分か使えない人。尿酸上昇・痛風、Cr 上昇、腱障害、胆石。筋症状は起こりにくい</td><td>4–12週で脂質・尿酸・Cr・肝機能</td><td>CLEAR Outcomes（スタチン不耐 13,970人、MACE 13%減）</td></tr>
+      <tr><td><b>ペマフィブラート</b><br><small>TG 約40–50%↓</small></td><td>ペマフィブラート（パルモディア）0.1mg 1日2回（最大0.2mg 1日2回）。1日1回の XR 錠もある</td><td>高TG血症（特に ≥500 の膵炎予防）</td><td>重い肝障害、胆道閉塞、胆石は不可。腎機能低下では減量・慎重（添付文書で確認）。スタチン併用は可だが腎機能低下で横紋筋融解に注意</td><td>Cr・肝機能・CK</td><td>PROMINENT（糖尿病・高TG・低HDL で心血管イベントは減らず）。TG を下げる薬で、心血管予防の薬ではない</td></tr>
+      <tr><td><b>イコサペント酸（EPA）</b></td><td>イコサペント酸エチル（エパデール／エパデールS）1.8g/日（TG 高値は2.7g/日まで）。オメガ3脂肪酸エチル（ロトリガ）2g/日（4g まで）</td><td>スタチンで LDL が届いた後も TG が高い二次予防・糖尿病</td><td>出血傾向（抗血栓薬と併用で注意）。心房細動がやや増える</td><td>TG を再検</td><td>JELIS（日本、1.8g＋スタチンで19%減）、REDUCE-IT（4g/日、25%減。国内承認用量と違う）、RESPECT-EPA（日本、有意差は境界）、STRENGTH（EPA＋DHA は無効）</td></tr>
+      <tr><td><b>レジン</b></td><td>コレスチミド（コレバイン）3g/日 分2（最大4g）、コレスチラミン（クエストラン）</td><td>妊娠を考える若い女性、他剤が使えないとき</td><td>TG を上げる（TG≥400 は避ける）。便秘。他の薬の吸収を落とす（時間をずらす）</td><td>TG を確認</td><td>LRC-CPPT</td></tr>
+      <tr><td><b>フィブラート系</b>（従来型）<br><small>TG 約30–50%↓</small></td><td>ベザフィブラート（ベザトールSR）400mg 分2／フェノフィブラート（リピディル／トライコア）106.6–160mg 1日1回</td><td>高TG血症（ペマフィブラートが使えないとき）</td><td>腎機能低下で減量・禁忌（添付文書で確認）。胆石。スタチン併用は CK・Cr を見ながら</td><td>Cr・肝機能・CK</td><td>FIELD・ACCORD-Lipid（心血管イベントは減らず）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">低下率は国内用量での目安。スタチンは用量を2倍にしても LDL は約6%しか下がらない（6%ルール）ので、国内用量ではエゼチミブ追加の方が効率がよい。経口 PCSK9 阻害薬エンリシチドは米国で2026年7月承認、日本は2026年9月に申請（未承認）。<br>ほかに国内で使える薬：Ca拮抗薬との配合剤カデュエット（アムロジピン＋アトルバスタチン）、プロブコール・ニコチン酸系（ニセリトロール＝ペリシット など）は使う場面が少ない（流通は要確認）。ホモ接合体 FH のロミタピド（ジャクスタピッド）は専門施設で使う。</p>
+</section>
+
+<!-- ⑤ 次の一手 -->
+<section id="order">
+  <h2>⑤ 次の一手（LDL）</h2>
+  <ol class="flow">
+    <li><b>全員</b>：二次性脂質異常症を除く（⑨）。生活習慣（食事・運動・禁煙・節酒・体重）。</li>
+    <li><b>一次予防の低・中リスク</b>：生活習慣を3–6か月 → 届かなければ薬。LDL≥180 は FH を疑い（⑧）、早めに薬。</li>
+    <li><b>一次予防の高リスク</b>（糖尿病・CKD・PAD・スコア≥10%）：生活習慣と並行してスタチン。</li>
+    <li><b>二次予防</b>：診断した時点でストロングスタチン。必要な低下率が約45%を超えるなら<b>最初からスタチン＋エゼチミブ</b>（配合錠）。</li>
+    <li>届かない → ストロングに変更・増量、または<b>エゼチミブを追加</b>（国内用量では追加の方が効率的）。</li>
+    <li>最大耐用量スタチン＋エゼチミブでも届かない二次予防・FH → <b>PCSK9 抗体／インクリシラン</b>（要件を満たすか、施設要件があれば循環器・代謝内科へ）。</li>
+    <li>スタチン不耐 → 別のスタチンを低用量・隔日 → エゼチミブ → ベムペド酸 → PCSK9（⑦）。</li>
+    <li>LDL が届いた後に TG・non-HDL が高い → 生活習慣と糖尿病の管理、二次予防・糖尿病では EPA を検討（⑥）。</li>
+  </ol>
+  <p class="note">再検は薬を変えて4–12週後。届いたら3–6か月ごと。「下げすぎ」で害が増える根拠はない（FOURIER の LDL&lt;20 でも安全性は保たれた）。</p>
+</section>
+
+<!-- ⑥ 高TG -->
+<section id="tg">
+  <h2>⑥ 高TG血症</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>TG（mg/dL）</th><th>考えること</th><th>すること</th></tr></thead>
+    <tbody>
+      <tr><td class="num">空腹 150–499<br>随時 175–499</td><td>心血管の残りのリスク。原因は過食・糖質・果糖・アルコール・肥満・糖尿病</td><td>生活習慣と血糖を先に。LDL の目標を先に達成し、次に non-HDL の目標。薬は二次予防・糖尿病で EPA、または TG を下げる目的でペマフィブラート</td></tr>
+      <tr><td class="num">500–999</td><td><b>急性膵炎のリスク</b>が出てくる。二次性（アルコール、コントロール不良の糖尿病、甲状腺機能低下、エストロゲン、ステロイド、腎疾患）を探す</td><td>LDL より TG を先に下げる。禁酒、糖質を減らす。ペマフィブラート／フィブラート、オメガ3。空腹時に再検</td></tr>
+      <tr><td class="num">≥1000</td><td>膵炎の危険が高い。乳び血清。家族性カイロミクロン血症（FCS、LPL 欠損など）も</td><td>禁酒・脂肪制限（1日20g 以下を目安）・血糖是正。腹痛があれば当日アミラーゼ・リパーゼ。下がらなければ専門医へ</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">海外では TG≥500 での膵炎を減らす薬（APOC3 を標的にするオレザルセン）が2026年6月に米国で承認（CORE・CORE2 で膵炎が大きく減少）。国内は未承認。</p>
+</section>
+
+<!-- ⑦ スタチン不耐 -->
+<section id="intol">
+  <h2>⑦ スタチン不耐・肝機能・相互作用</h2>
+  <details open><summary>筋症状が出たら（JAS スタチン不耐に関する診療指針2018・ACC/NLA を参考）</summary>
+    <ol class="flow">
+      <li>CK・TSH・Cr を測る。運動・外傷・甲状腺機能低下・ビタミンD欠乏・相互作用する薬を確認。</li>
+      <li><b>CK&gt;10倍（基準上限）または褐色尿・Cr 上昇</b>：中止。横紋筋融解として尿ミオグロビン・Cr・K を評価。</li>
+      <li><b>CK 4–10倍、または症状が強い</b>：中止。2–4週で症状と CK が戻るか確認。</li>
+      <li><b>CK&lt;4倍で耐えられる</b>：継続か減量して様子を見る。</li>
+      <li>戻ったら<b>別のスタチンを低用量</b>（ロスバ 2.5mg やピタバ 1mg、週2–3回の隔日投与も可）で再開。</li>
+      <li>2種類以上（うち1種類は最低用量）で続けられない＝<b>スタチン不耐</b> → エゼチミブ、ベムペド酸、PCSK9。</li>
+    </ol>
+    <p class="note">症状の多くはノセボ効果（SAMSON：プラセボでも同程度の症状）。「完全にやめる」前に、別剤・低用量・隔日を試す価値がある。</p>
+  </details>
+  <details><summary>肝機能</summary>
+    <p>開始前に AST・ALT。ALT が基準上限の3倍を超えて続けば減量・中止。軽い上昇は多く、脂肪肝（MASLD）はスタチンの禁忌ではない（むしろ心血管リスクが高い）。非代償性肝硬変・急性肝炎は使わない。</p>
+  </details>
+  <details><summary>相互作用（よく出会うもの）</summary>
+    <ul>
+      <li>CYP3A4 阻害薬（クラリスロマイシン、イトラコナゾール・ボリコナゾール、HIV プロテアーゼ阻害薬）＋シンバスタチン・アトルバスタチン → 中止・変更（プラバ・ロスバ・ピタバは影響が小さい）。</li>
+      <li>シクロスポリン：ロスバスタチン・ピタバスタチンは併用禁忌。他も減量。</li>
+      <li>フィブラート系＋スタチン：2018年に「原則併用禁忌」は解除。腎機能低下では CK・Cr を見ながら。</li>
+      <li>ワルファリン：スタチン・フィブラートで INR が上がることがある。</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ⑧ FH -->
+<section id="fh">
+  <h2>⑧ 家族性高コレステロール血症（FH）</h2>
+  <div class="cl">
+    <div class="panel"><h3>成人（15歳以上）の診断：2項目以上で FH</h3><ol class="flow">
+      <li>高 LDL-C 血症（<b>未治療時 LDL ≥180</b>）</li>
+      <li>腱黄色腫（手背・肘・膝・<b>アキレス腱肥厚</b>）または皮膚結節性黄色腫</li>
+      <li>FH または<b>早発性冠動脈疾患</b>の家族歴（2親等以内。男性55歳未満・女性65歳未満）</li>
+    </ol>
+    <p class="note">アキレス腱肥厚：X線で男性 ≥8.0mm・女性 ≥7.5mm、超音波で男性 &gt;6.0mm・女性 &gt;5.5mm。病的遺伝子変異があれば FH。LDL≥250 は FH を強く疑う。二次性（甲状腺機能低下・ネフローゼ・閉塞性黄疸など）を除いてから。</p></div>
+    <div class="panel"><h3>管理と紹介</h3><ul>
+      <li>目標：一次予防 LDL&lt;100、二次予防 &lt;70（または未治療値から50%以上の低下）</li>
+      <li>ストロングスタチン最大量＋エゼチミブ、届かなければ PCSK9</li>
+      <li>家族（親・きょうだい・子）の検査を勧める（カスケードスクリーニング）。小児は10歳頃までに</li>
+      <li>紹介：冠動脈疾患がある、治療で届かない、ホモ接合体を疑う（非常に高い LDL・小児期からの黄色腫）、妊娠を希望</li>
+      <li>FH の人は久山町スコアや「これりすくん」を使わない（リスクを低く見積もる）</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ⑨ 二次性 -->
+<section id="second">
+  <h2>⑨ 二次性の検査（初診・急な悪化で1回）</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>原因</th><th>検査</th><th>主に上がるもの</th></tr></thead>
+    <tbody>
+      <tr><td>甲状腺機能低下症</td><td>TSH（FT4）</td><td>LDL。治療すると下がる。スタチンの筋症状も増える</td></tr>
+      <tr><td>ネフローゼ症候群・CKD</td><td>尿蛋白（UPCR）・アルブミン・Cr/eGFR</td><td>LDL（ネフローゼ）、TG（CKD）</td></tr>
+      <tr><td>糖尿病・肥満・メタボ</td><td>HbA1c・血糖、腹囲</td><td>TG、低 HDL</td></tr>
+      <tr><td>アルコール</td><td>飲酒量、γGTP</td><td>TG</td></tr>
+      <tr><td>閉塞性黄疸・原発性胆汁性胆管炎</td><td>ALP・γGTP・ビリルビン</td><td>LDL（Lp-X。スタチンが効きにくい）</td></tr>
+      <tr><td>クッシング症候群・神経性やせ症・妊娠</td><td>病歴・身体所見</td><td>LDL・TG</td></tr>
+      <tr><td><b>薬剤</b></td><td>処方歴</td><td>ステロイド、サイアザイド、β遮断薬（TG↑・HDL↓）、経口エストロゲン（TG↑）、レチノイド、シクロスポリン・タクロリムス、第2世代抗精神病薬、HIV プロテアーゼ阻害薬、SGLT2 阻害薬（LDL がわずかに↑）</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ⑩ Lp(a) -->
+<section id="lpa">
+  <h2>⑩ Lp(a)</h2>
+  <ul>
+    <li><b>測り方</b>：遺伝でほぼ決まり、食事や運動で変わらないので<b>一生に一度</b>でよい（ACC/AHA 2026・ESC/EAS）。早発性冠動脈疾患の本人・家族歴、FH、LDL を下げても再発する人で特に。国内では保険で測れる（算定要件は要確認）。日本の測定率は高リスク例でも0.4%程度。</li>
+    <li><b>読み方</b>：海外は &gt;50 mg/dL（105 nmol/L）を高値とし、リスク区分の上方修正に使う。日本人は欧米人より低め。キットで値がばらつくため、JAS は国内での標準化を進め、2026年9月に Lp(a) コンセンサス・ステートメントを出した（日本の基準値の詳細は原典で要確認）。</li>
+    <li><b>高かったら</b>：今は Lp(a) を下げる承認薬はない。LDL・血圧・喫煙など他のリスクをより厳しく管理する。PCSK9 阻害薬は Lp(a) を約25%下げる。家族にも測定を勧める。</li>
+    <li><b>開発中の薬</b>：ペラカルセン（Lp(a)HORIZON、8,323人）は Lp(a) を78%下げたが<b>心血管イベントを減らせなかった</b>（AHA 2026・NEJM で全結果、HR 1.02）。「一生に一度測る」推奨は変わらない。オルパシラン（OCEAN(a)-Outcomes、2027–28年頃）、レポディシラン（ACCLAIM-Lp(a)、2029年頃）、経口薬ムバラプリンは試験中。</li>
+  </ul>
+</section>
+
+<!-- ⑪ 紹介基準 -->
+<section id="refer">
+  <h2>⑪ 紹介基準</h2>
+  <ul>
+    <li>FH を強く疑う・ホモ接合体を疑う、小児・妊娠希望の FH（⑧）</li>
+    <li>最大耐用量スタチン＋エゼチミブでも目標に届かない二次予防・FH で、PCSK9 薬の要件や施設要件を自院で満たせないとき</li>
+    <li>TG≥1000 が続く、膵炎を起こした、FCS を疑う（⑥）</li>
+    <li>CK&gt;10倍・横紋筋融解、原因不明の肝機能の悪化</li>
+    <li>胸痛・跛行など、冠動脈疾患・PAD・頸動脈狭窄を疑う症状（循環器・血管外科）</li>
+  </ul>
+</section>
+
+<!-- ⑫ 新しい知見 -->
+<section id="new">
+  <h2>⑫ 新しい知見（2024年以降）</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>年</th><th>内容</th><th>外来での意味</th></tr></thead>
+    <tbody>
+      <tr><td class="num">2023</td><td>インクリシラン（レクビオ）国内発売（11月）。CLEAR Outcomes：ベムペド酸がスタチン不耐例で MACE を13%減らした</td><td>年2回注射と、スタチン不耐向けの経口薬が選べる下地</td></tr>
+      <tr><td class="num">2025</td><td>ベムペド酸（ネクセトール 180mg）国内承認（9月）・発売（11月）。スタチン効果不十分か使えない人に</td><td>スタチン不耐で、エゼチミブの次の経口薬</td></tr>
+      <tr><td class="num">2025</td><td>ESC/EAS Focused Update（8月）：目標は据え置き。早めの併用、ベムペド酸、Lp(a)&gt;50 でリスク上方修正、ACS 入院中から脂質低下療法</td><td>「スタチンを最大にしてから」でなく早めにエゼチミブ</td></tr>
+      <tr><td class="num">2025</td><td>VESALIUS-CV（11月、NEJM）：心筋梗塞・脳卒中の既往がない高リスク例（アテローム性疾患か高リスク糖尿病、LDL≥90）でもエボロクマブが冠動脈死・心筋梗塞・脳梗塞を25%減</td><td>一次予防の超高リスクでも LDL を強く下げる根拠。国内の PCSK9 の要件は変わっていない（要確認）</td></tr>
+      <tr><td class="num">2026</td><td>ACC/AHA/Multisociety Dyslipidemia Guideline（3月）：LDL 目標を復活（超高リスク二次予防 &lt;55、他 &lt;70）、PREVENT 式、Lp(a) を一生に一度、アポB・CAC を選択的に</td><td>海外は数値目標に回帰。日本の目標値（&lt;70／&lt;100）との差を意識する</td></tr>
+      <tr><td class="num">2026</td><td>Ez-PAVE（NEJM 3月、韓国のASCVD 3,048人・3年）：LDL 目標 &lt;55 が &lt;70 より主要心血管イベントを減らした（6.6% vs 9.7%）。AHA 2026 の追加解析では、目標まで調節するならスタチン単剤で始めて必要時にエゼチミブを足しても初めから併用と転帰は同じ</td><td>ASCVD の二次予防は国内の &lt;70 より下げる根拠が増えた。始め方はスタチン→エゼチミブ追加でよい</td></tr>
+      <tr><td class="num">2026</td><td>オレザルセン：TG≥500 の重い高TG血症で膵炎を減らし、米国で承認（6月）。国内未承認</td><td>当面は禁酒・食事・フィブラート系。≥1000 が続けば専門医</td></tr>
+      <tr><td class="num">2026</td><td>経口 PCSK9 阻害薬エンリシチド：米国承認（7月、LDL 約56–59%↓）、日本で申請（9月）。イベント試験 CORALreef Outcomes は進行中</td><td>承認されれば注射を嫌う人の選択肢（未承認）</td></tr>
+      <tr><td class="num">2026</td><td>Lp(a)HORIZON 全結果（AHA 2026・NEJM 11月、8,322人・約4.7年）：ペラカルセンは Lp(a) を78%下げたが MACE は減らず（12.3% vs 12.1%、HR 1.02）。Lp(a) ≥90 mg/dL でも差なし。アナフィラキシー19例、副作用での中止が多い</td><td>Lp(a) は測ってリスク評価に使い、今は他のリスク管理を厳しくする</td></tr>
+      <tr><td class="num">2026</td><td>JAS Lp(a) コンセンサス・ステートメント（9月14日）：日本の実情に合わせた測定・解釈・層別化を提案</td><td>原典で国内の基準値を確認（要確認）</td></tr>
+      <tr><td class="num">2027予定</td><td>JAS ガイドライン改訂（5年ごと）。二次予防の目標をより低くする方向という報道・講演あり。CETP 阻害薬オビセトラピブの PREVAIL、インクリシランの VICTORION-2 PREVENT も2027年頃</td><td>公式発表が出たら目標値の表と判定ツールを直す</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>
+  <b>出典</b>
+  <ol>
+    <li>日本動脈硬化学会『動脈硬化性疾患予防ガイドライン2022年版』2022／『動脈硬化性疾患予防のための脂質異常症診療ガイド2023年版』</li>
+    <li>日本動脈硬化学会『家族性高コレステロール血症診療ガイドライン2022』／『スタチン不耐に関する診療指針2018』</li>
+    <li>Mach F, et al. 2025 Focused Update of the 2019 ESC/EAS Guidelines for the management of dyslipidaemias. Eur Heart J 2025.</li>
+    <li>2026 ACC/AHA/Multisociety Guideline on the Management of Dyslipidemia. Circulation／J Am Coll Cardiol 2026（3月13日公開）.</li>
+    <li>Nissen SE, et al. CLEAR Outcomes. N Engl J Med 2023;388:1353-64.</li>
+    <li>VESALIUS-CV（evolocumab, patients without prior MI or stroke）. N Engl J Med 2025（AHA 2025）.</li>
+    <li>Ez-PAVE（Intensive LDL cholesterol targeting in ASCVD）. N Engl J Med 2026（ACC.26）／statin–ezetimibe initial combination analysis. Circulation 2026（AHA 2026）.</li>
+    <li>Bhatt DL, et al. REDUCE-IT. N Engl J Med 2019;380:11-22／Yokoyama M, et al. JELIS. Lancet 2007;369:1090-8.</li>
+    <li>Das Pradhan A, et al. PROMINENT. N Engl J Med 2022;387:1923-34.</li>
+    <li>Taguchi I, et al. REAL-CAD. Circulation 2018;137:1997-2009／Ouchi Y, et al. EWTOPIA75. Circulation 2019;140:992-1003.</li>
+    <li>Novartis：Lp(a)HORIZON topline（2026年9月4日）／Amgen OCEAN(a)-Outcomes（ClinicalTrials.gov）.</li>
+    <li>大塚製薬：ネクセトール錠 承認（2025年9月19日）・PMDA 審査報告書／MSD：エンリシチド国内申請（2026年9月14日）.</li>
+    <li>日本動脈硬化学会：Lp(a) コンセンサス・ステートメント（2026年9月14日）.</li>
+      <li>Lp(a)HORIZON（pelacarsen）full results. N Engl J Med 2026（AHA 2026）／<a href="https://www.tctmd.com/news/full-lpahorizon-results-affirm-lack-pelacarsen-benefit-secondary-prevention">TCTMD</a></li>
+  </ol>
+  <p>用量・適応・保険は国内添付文書と最新の算定要件・最適使用推進ガイドラインを優先する。判定ツールは整理の補助で、個々の患者の判断は診察で行う。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id);};
+  var form = $("f");
+  var EXAMPLE = {hx:"none", age:"a60", sex:"m", smoke:"y", sbp:"s2", ldl:"l160", hdl:"h1", fast:"r", tg:"t500", statin:"none"};
+  var EXAMPLE_BG = ["dm"];
+  var exact = {};   // 貼り付けで拾った値（保存しない）
+
+  // 久山町スコア：点数 0–19 × 年齢層（40–49, 50–59, 60–69, 70–79）の10年発症確率（%）
+  var HISA = [[1.0,1.0,1.7,3.4],[1.0,1.0,1.9,3.9],[1.0,1.0,2.2,4.5],[1.0,1.1,2.6,5.2],[1.0,1.3,3.0,6.0],
+              [1.0,1.4,3.4,6.9],[1.0,1.7,3.9,7.9],[1.0,1.9,4.5,9.1],[1.1,2.2,5.2,10.4],[1.3,2.6,6.0,11.9],
+              [1.4,3.0,6.9,13.6],[1.7,3.4,7.9,15.5],[1.9,3.9,9.1,17.7],[2.2,4.5,10.4,20.2],[2.6,5.2,11.9,22.9],
+              [3.0,6.0,13.6,25.9],[3.4,6.9,15.5,29.3],[3.9,7.9,17.7,33.0],[4.5,9.1,20.2,37.0],[5.2,10.4,22.9,41.1]];
+  var AGECOL = {a40:0, a50:1, a60:2, a70:3};
+  var LDLBAND = {l70:[null,69], l100:[70,99], l120:[100,119], l140:[120,139], l160:[140,159], l180:[160,179], lhi:[180,null]};
+  var LDLLABEL = {l70:"<70", l100:"70–99", l120:"100–119", l140:"120–139", l160:"140–159", l180:"160–179", lhi:"≥180"};
+
+  function radio(name){ var el = form.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : null; }
+  function setRadio(name, val){ var el = form.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(el){ el.checked = true; } }
+  function setCheck(name, val, on){ var el = form.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(el){ el.checked = on; } }
+  function checks(name){ var o = {}; form.querySelectorAll('input[name="'+name+'"]:checked').forEach(function(el){ o[el.value] = true; }); return o; }
+  function li(cls, label, text){ return '<li><span class="pill '+cls+'">'+label+'</span><span>'+text+'</span></li>'; }
+  function alertBox(cls, text){ return '<div class="alert '+cls+'">'+text+'</div>'; }
+  function riskCat(p){ return p<2 ? "low" : p<10 ? "mid" : "high"; }
+  var CATNAME = {low:"低リスク", mid:"中リスク", high:"高リスク"};
+  var CATLDL = {low:160, mid:140, high:120};
+
+  // 久山町スコアの範囲（未選択の項目は最小〜最大で幅を出す）
+  function hisayama(s){
+    var lo = 0, hi = 0, unk = [];
+    function add(v, min, max, name){ if(v===null){ lo += min; hi += max; unk.push(name); } else { lo += v; hi += v; } }
+    add(s.sex===null ? null : (s.sex==="m" ? 7 : 0), 0, 7, "性別");
+    add(s.sbp===null ? null : {s0:0,s1:1,s2:2,s3:3,s4:4}[s.sbp], 0, 4, "血圧");
+    add(s.bg.igt ? 1 : 0, 0, 0, "");
+    add(s.ldl===null ? null : {l70:0,l100:0,l120:0,l140:1,l160:2,l180:3,lhi:3}[s.ldl], 0, 3, "LDL");
+    add(s.hdl===null ? null : {h0:2,h1:1,h2:0}[s.hdl], 0, 2, "HDL");
+    add(s.smoke===null ? null : (s.smoke==="y" ? 2 : 0), 0, 2, "喫煙");
+    return {lo:lo, hi:hi, unk:unk};
+  }
+
+  function judge(s){
+    var r = {badge:"—", bcls:"r-n", risk:"", basis:"", ldlT:null, ldlT2:null, goals:[], alerts:[], rx:[], missing:[]};
+    if(!s.hx) r.missing.push("既往");
+    if(!s.ldl) r.missing.push("LDL");
+    if(!s.tg) r.missing.push("TG");
+    if(!s.statin) r.missing.push("スタチン");
+
+    var sec = (s.hx==="cad" || s.hx==="stroke" || s.hx==="both");
+    var cat = null;   // sec2 / sec / fh / high / mid / low / na
+    if(sec){
+      var strict = s.bg.acs || s.bg.fh || s.bg.dm || s.hx==="both";
+      cat = strict ? "sec2" : "sec";
+      r.ldlT = strict ? 70 : 100;
+      var why = [];
+      if(s.hx==="both") why.push("冠動脈疾患＋脳梗塞"); if(s.bg.acs) why.push("ACS"); if(s.bg.fh) why.push("FH"); if(s.bg.dm) why.push("糖尿病");
+      r.basis = "二次予防（"+{cad:"冠動脈疾患",stroke:"アテローム血栓性脳梗塞",both:"冠動脈疾患とアテローム血栓性脳梗塞"}[s.hx]+"）"+(strict ? "。"+why.join("・")+"があるので厳格な目標" : "");
+      if(!strict && (s.bg.ckd || s.bg.pad || s.smoke==="y")){ r.ldlT2 = 70; r.basis += "。CKD・PAD・喫煙などがあれば &lt;70 を考慮"; }
+    } else if(s.bg.fh){
+      cat = "fh"; r.ldlT = 100; r.basis = "FH の一次予防（スコアは使わない）";
+    } else if(s.bg.dm || s.bg.ckd || s.bg.pad){
+      cat = "high"; r.ldlT = 120;
+      var hw = []; if(s.bg.dm) hw.push("糖尿病"); if(s.bg.ckd) hw.push("CKD"); if(s.bg.pad) hw.push("PAD");
+      r.basis = "一次予防・高リスク病態（"+hw.join("・")+"）";
+      if(s.bg.dm && (s.bg.dmcx || s.bg.pad || s.smoke==="y")){ r.ldlT2 = 100; r.basis += "。糖尿病で"+[s.bg.dmcx?"細小血管症":"", s.bg.pad?"PAD":"", s.smoke==="y"?"喫煙":""].filter(Boolean).join("・")+"があるので &lt;100 を考慮"; }
+    } else if(s.hx==="none"){
+      if(s.age==="a39"){ cat = "na"; r.basis = "40歳未満は久山町スコアの対象外。生活習慣の改善が基本。LDL≥180 なら FH を疑う"; r.ldlT = 160; }
+      else if(s.age==="a80"){ cat = "na"; r.basis = "80歳以上の一次予防は個別に判断（久山町スコアの対象外）。参考に中リスクの目標 &lt;140"; r.ldlT = 140; }
+      else if(!s.age){ cat = null; r.basis = "年齢が分かれば久山町スコアで区分できる"; r.missing.push("年齢"); }
+      else {
+        var h = hisayama(s), col = AGECOL[s.age];
+        var pLo = HISA[Math.min(h.lo,19)][col], pHi = HISA[Math.min(h.hi,19)][col];
+        var cLo = riskCat(pLo), cHi = riskCat(pHi);
+        var fp = function(v){ return v<=1.0 ? "&lt;1.0" : v.toFixed(1); };
+        var ptxt = (h.lo===h.hi) ? h.lo+"点・10年 "+fp(pLo)+"%" : h.lo+"–"+h.hi+"点・10年 "+fp(pLo)+"–"+fp(pHi)+"%";
+        if(cLo===cHi){ cat = cLo; r.basis = "久山町スコア "+ptxt; }
+        else { cat = cHi; var rangeTxt = CATNAME[cLo]+"〜"+CATNAME[cHi]; r.basis = "久山町スコア "+ptxt+"（"+rangeTxt+"。"+h.unk.join("・")+"が分かれば決まる。目標は高い方で表示）"; r.uncertain = rangeTxt; }
+        r.ldlT = CATLDL[cat];
+        if(s.statin && s.statin!=="none" && s.statin!=="intol") r.basis += "。治療中の値で計算すると低く出る（未治療の値で）";
+      }
+    }
+
+    var CATTXT = {sec2:["二次予防（厳格）","r-r"], sec:["二次予防","r-r"], fh:["FH","r-r"], high:["一次予防・高リスク","r-o"], mid:["一次予防・中リスク","r-y"], low:["一次予防・低リスク","r-g"], na:["一次予防・個別判断","r-n"]};
+    if(cat && r.uncertain){ r.badge = "一次予防・"+r.uncertain; r.bcls = "r-n"; }
+    else if(cat){ r.badge = CATTXT[cat][0]; r.bcls = CATTXT[cat][1]; } else { r.badge = "判定に情報不足"; r.bcls = "r-n"; }
+
+    // 目標と今の値との差
+    var gap = null;
+    if(r.ldlT){
+      var T = r.ldlT, cur = null, curTxt = "—", need = "—", reached = null, needHi = null;
+      if(exact.ldl!=null){ cur = [exact.ldl, exact.ldl]; curTxt = exact.ldl+(exact.ldlCalc?"（計算）":""); }
+      else if(s.ldl){ cur = LDLBAND[s.ldl]; curTxt = LDLLABEL[s.ldl]; }
+      if(cur){
+        var lo = cur[0], hi = cur[1];
+        if(hi!==null && hi < T){ reached = true; need = "達成"; needHi = 0; }
+        else if(lo!==null && lo >= T){
+          reached = false;
+          var a = Math.round((1 - (T-1)/lo)*100);
+          if(hi===null){ need = "≥"+a+"%↓"; needHi = a+10; }
+          else if(lo===hi){ need = a+"%↓"; needHi = a; }
+          else { var b = Math.round((1 - (T-1)/hi)*100); need = a+"–"+b+"%↓"; needHi = b; }
+        } else { reached = null; need = "境目（あと少し）"; needHi = 10; }
+      }
+      gap = cur ? {reached:reached, needHi:needHi} : null;
+      var t2 = r.ldlT2 ? "（&lt;"+r.ldlT2+" を考慮）" : "";
+      r.goals.push('<div class="goal"><div class="k">LDL-C 目標</div><div class="v">&lt;'+T+'</div><div class="d">'+t2+'</div></div>');
+      r.goals.push('<div class="goal"><div class="k">今の LDL-C</div><div class="v">'+curTxt+'</div><div class="d">必要な低下 '+need+'</div></div>');
+      var nT = T + 30, nTxt = "—", nd = "";
+      if(exact.nonhdl!=null){ nTxt = exact.nonhdl; nd = exact.nonhdl < nT ? "達成" : "あと "+(exact.nonhdl - nT + 1)+" 下げる"; }
+      r.goals.push('<div class="goal"><div class="k">non-HDL-C 目標</div><div class="v">&lt;'+nT+'</div><div class="d">'+(exact.nonhdl!=null ? "今 "+nTxt+"・"+nd : "TC と HDL を貼ると計算")+'</div></div>');
+      r.goals.push('<div class="goal"><div class="k">TG／HDL</div><div class="v">&lt;'+(s.fast==="f"?150:175)+'</div><div class="d">'+(s.fast==="f"?"空腹時":"随時")+'・HDL ≥40</div></div>');
+    }
+
+    // 次の一手
+    var M = s.med, st = s.statin;
+    var hasEze = !!M.eze, hasP = !!M.pcsk9, hasB = !!M.bemp;
+    if(gap && gap.reached===true){
+      r.rx.push(li("p-ok","達成","目標内。今の薬と生活習慣を続け、3–6か月ごとに脂質。"+(r.ldlT2 && exact.ldl==null && s.ldl!=="l70" ? " &lt;"+r.ldlT2+" を目指すかは本人と相談。" : "")));
+    } else if(gap && (gap.reached===false || gap.reached===null)){
+      var big = gap.needHi!==null && gap.needHi > 45;
+      var primaryLowMid = (cat==="low" || cat==="mid" || cat==="na");
+      if(primaryLowMid && (st===null || st==="none") && !hasEze){
+        r.rx.push(li("p-ok","まず","生活習慣の改善を3–6か月 → 届かなければスタチン（スタンダード：メバロチン／ストロング低用量：クレストール・リバロ）"));
+        if(s.ldl==="lhi" || s.ldl==="l180") r.rx.push(li("p-warn","早めに","LDL≥160–180 は生活習慣だけでは届きにくい。≥180 は FH を確認して早めに薬"));
+        if(s.age==="a80") r.rx.push(li("p-na","高齢","80歳以上は余命・併存症・本人の希望で決める。スタチンが合わなければエゼチミブ（EWTOPIA75）"));
+      } else if(st===null || st==="none"){
+        if(cat==="sec2" || cat==="sec" || cat==="fh"){
+          r.rx.push(li("p-ok","開始", big ? "ストロングスタチン＋エゼチミブを最初から（例：ロスーゼット・アトーゼット・リバゼブ）。必要な低下が約45%を超える" : "ストロングスタチン（アトルバスタチン＝リピトール 10mg／ロスバスタチン＝クレストール 2.5–5mg／ピタバスタチン＝リバロ 2mg）"));
+        } else {
+          r.rx.push(li("p-ok","開始", big ? "ストロングスタチン、4–12週で届かなければエゼチミブ追加（最初から配合錠も可）" : "スタチン（ストロング低用量が使いやすい。クレストール 2.5mg／リピトール 5–10mg／リバロ 1–2mg）。生活習慣と並行"));
+        }
+        if(hasEze) r.rx.push(li("p-warn","併用","エゼチミブ単独中 → スタチンを足す（不耐でなければ）"));
+      } else if(st==="intol"){
+        if(!hasEze) r.rx.push(li("p-ok","次","エゼチミブ（ゼチーア）10mg。あわせて別のスタチンを低用量・隔日で再挑戦（⑦）"));
+        else if(!hasB && !hasP) r.rx.push(li("p-ok","次", (cat==="sec2"||cat==="sec"||cat==="fh") ? "ベムペド酸（ネクセトール）180mg を追加、または PCSK9（エボロクマブ＝レパーサ／インクリシラン＝レクビオ）" : "ベムペド酸（ネクセトール）180mg を追加"));
+        else if(!hasP) r.rx.push(li("p-ok","次", (cat==="sec2"||cat==="sec"||cat==="fh"||cat==="high") ? "PCSK9（エボロクマブ＝レパーサ／インクリシラン＝レクビオ）。要件と施設要件を確認" : "一次予防の低・中リスクでは PCSK9 の要件を満たしにくい。生活習慣と現在の薬を続ける"));
+        else r.rx.push(li("p-warn","次","非スタチン薬を重ねても届かない → 専門医へ（FH・二次性の再確認）"));
+      } else if(st==="std"){
+        r.rx.push(li("p-ok","次","ストロングスタチンへ変更"+(big ? "＋エゼチミブ（必要な低下が大きい）" : "")));
+      } else if(st==="strong"){
+        if(!hasEze) r.rx.push(li("p-ok","次","エゼチミブ（ゼチーア）追加（配合錠のアトーゼット・ロスーゼット・リバゼブに切替も可）。または増量（アトルバ 20／ロスバ 10／ピタバ 4mg）。国内用量では追加の方が効率的"));
+        else if(!hasP && !hasB) r.rx.push(li("p-ok","次","スタチンを最大量へ。それでも届かなければ "+((cat==="sec2"||cat==="sec"||cat==="fh") ? "PCSK9（レパーサ・レクビオ）" : "ベムペド酸（ネクセトール）")));
+        else r.rx.push(li("p-ok","次","スタチンを最大量へ"));
+      } else if(st==="max"){
+        if(!hasEze) r.rx.push(li("p-ok","次","エゼチミブ（ゼチーア）追加"));
+        else if(!hasP){
+          if(cat==="sec2"||cat==="sec"||cat==="fh") r.rx.push(li("p-ok","次","PCSK9：エボロクマブ（レパーサ）140mg 2週ごと／420mg 4週ごと、またはインクリシラン（レクビオ。初回・3か月・以後6か月ごと）。要件・施設要件を満たさなければ循環器へ"));
+          else r.rx.push(li("p-ok","次", hasB ? "飲めているか・二次性を再確認。高リスクで届かなければ専門医と相談" : "ベムペド酸（ネクセトール）を追加（スタチン効果不十分が適応）。PCSK9 は一次予防では要件を満たしにくい"));
+        } else r.rx.push(li("p-warn","次","スタチン最大＋エゼ＋PCSK9 でも届かない → 専門医（FH・ホモ接合体・二次性）"));
+      }
+      if(gap.needHi!==null && gap.needHi > 0) r.rx.push(li("p-na","目安","低下率の目安：ストロングスタチン常用量 約35–45%、最大量 約45–55%、＋エゼチミブ さらに約20–25%、＋PCSK9 さらに約55–60%"));
+    } else {
+      r.rx.push(li("p-na","次の一手","既往と LDL を選ぶと目標と次の一手が出る"));
+    }
+
+    // TG
+    if(s.tg==="thi") r.alerts.push(alertBox("bad","TG≥1000：急性膵炎の危険が高い。禁酒・脂肪制限・血糖是正、ペマフィブラート（パルモディア）／フィブラート（ベザトールSR・リピディル）、オメガ3（ロトリガ）。腹痛があれば当日アミラーゼ・リパーゼ。下がらなければ専門医（FCS も）。"));
+    else if(s.tg==="t1000") r.alerts.push(alertBox("bad","TG 500–999：膵炎のリスク。LDL より TG を先に下げる。禁酒・糖質を減らす・ペマフィブラート（パルモディア）。二次性（アルコール・糖尿病・甲状腺・エストロゲン・ステロイド）を確認。"));
+    else if(s.tg==="t500") r.alerts.push(alertBox("warn","高TG（175–499）：生活習慣・血糖・飲酒を先に。LDL が目標に届いたら non-HDL の目標へ。"+(sec||s.bg.dm ? "二次予防・糖尿病はイコサペント酸（EPA＝エパデール）を検討。" : "")));
+    else if(s.tg==="t175" && s.fast==="f") r.alerts.push(alertBox("warn","空腹時 TG 150–174：高TG血症（空腹時の基準 ≥150）。生活習慣で対応。"));
+    else if(s.tg==="t175" && s.fast==="r") r.alerts.push(alertBox("ok","随時 TG 150–174：随時の基準（≥175）未満。"));
+    if((s.tg==="t1000" || s.tg==="thi") && s.ldl) r.alerts.push(alertBox("warn","TG≥400 では Friedewald 式の LDL は使えない。直接法の LDL か non-HDL で評価する。"));
+    if(s.hdl==="h0") r.alerts.push(alertBox("warn","HDL&lt;40：禁煙・運動・減量・TG を下げる。HDL を上げる目的の薬は使わない。"));
+
+    // FH
+    if(s.ldl==="lhi" && !s.bg.fh) r.alerts.push(alertBox("bad","LDL≥180：FH を疑う（未治療時 LDL≥180、腱黄色腫・アキレス腱肥厚、FH・早発性冠動脈疾患の家族歴のうち2つで FH）。アキレス腱 X線・家族歴を確認（⑧）。"));
+    if(s.bg.fh) r.alerts.push(alertBox("warn","FH：目標は一次予防 &lt;100・二次予防 &lt;70。家族の検査を勧める。届かない・冠動脈疾患あり・妊娠希望は専門医へ。"));
+
+    // 二次性
+    if(s.ldl==="lhi" || s.ldl==="l180" || s.tg==="t1000" || s.tg==="thi") r.alerts.push(alertBox("warn","二次性を確認：TSH、尿蛋白・アルブミン、HbA1c、ALP・γGTP・ビリルビン、飲酒、薬（ステロイド・サイアザイド・エストロゲン・免疫抑制薬・抗精神病薬）（⑨）。"));
+    else r.alerts.push(alertBox("ok","初診・急な悪化では二次性（甲状腺機能低下・ネフローゼ・薬剤など）を一度確認（⑨）。"));
+
+    // 薬ごとの注意
+    if(M.bemp) r.alerts.push(alertBox("warn","ベムペド酸：尿酸・痛風、Cr、腱の痛みを確認。"));
+    if(M.fib && (s.bg.ckd)) r.alerts.push(alertBox("warn","フィブラート系＋CKD：腎機能で減量・慎重（添付文書）。スタチン併用なら CK・Cr を見ながら。"));
+    if(M.fib && s.tg==="t150" && !(sec||s.bg.dm)) r.alerts.push(alertBox("ok","TG は目標内。フィブラート系は心血管予防の薬ではない（PROMINENT）ので、続ける理由を見直してよい。"));
+    if(M.pcsk9) r.alerts.push(alertBox("ok","PCSK9：注射日（エボロクマブ 2週／4週、インクリシラン 6か月）と自己注射の手技を確認。"));
+    if(st==="intol") r.alerts.push(alertBox("warn","スタチン不耐：本当に2種類以上・低用量でも不可か確認。CK・TSH・ビタミンD・相互作用（⑦）。"));
+    if(s.bg.ckd && st && st!=="none" && st!=="intol") r.alerts.push(alertBox("ok","CKD：ロスバスタチンは CCr&lt;30 で 2.5mg 開始・最大5mg。"));
+    return r;
+  }
+
+  function read(){
+    return {hx:radio("hx"), age:radio("age"), sex:radio("sex"), smoke:radio("smoke"), sbp:radio("sbp"), ldl:radio("ldl"), hdl:radio("hdl"), fast:radio("fast"), tg:radio("tg"), statin:radio("statin"), bg:checks("bg"), med:checks("med")};
+  }
+
+  function render(){
+    var s = read(), r = judge(s);
+    var b = $("badge"); b.textContent = r.badge; b.className = "badge "+r.bcls;
+    $("risk").innerHTML = r.ldlT ? "LDL-C &lt;"+r.ldlT+(r.ldlT2?"（&lt;"+r.ldlT2+" を考慮）":"")+"・non-HDL-C &lt;"+(r.ldlT+30) : "目標：—";
+    $("basis").innerHTML = r.basis || "—";
+    $("goals").innerHTML = r.goals.join("");
+    $("alerts").innerHTML = r.alerts.join("");
+    $("rx").innerHTML = r.rx.join("");
+    $("missing").textContent = r.missing.length ? "未選択："+r.missing.join("・")+"が分かれば絞れる。" : "";
+    $("exmark").style.display = isExample() ? "" : "none";
+  }
+
+  function isExample(){
+    var s = read();
+    for(var k in EXAMPLE){ if(s[k]!==EXAMPLE[k]) return false; }
+    var bg = Object.keys(s.bg);
+    return bg.length===EXAMPLE_BG.length && EXAMPLE_BG.every(function(v){ return s.bg[v]; }) && Object.keys(s.med).length===0 && exact.ldl==null && exact.nonhdl==null;
+  }
+
+  // 貼り付け欄
+  function norm(t){
+    return t.replace(/[０-９Ａ-Ｚａ-ｚ．％：＋／（）＝]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);})
+            .replace(/[−–—‐－]/g,"-")
+            .replace(/　/g," ");
+  }
+  function ldlBand(v){ return v<70?"l70":v<100?"l100":v<120?"l120":v<140?"l140":v<160?"l160":v<180?"l180":"lhi"; }
+  function parsePaste(){
+    var t = norm($("paste").value || ""), got = [];
+    function num(re, src){ var x = (src||t).match(re); return x ? parseFloat(x[1]) : null; }
+    exact = {};
+    var age = num(/(\d{2,3})\s*(?:歳|才)/);
+    if(age!==null){ setRadio("age", age<40?"a39":age<50?"a40":age<60?"a50":age<70?"a60":age<80?"a70":"a80"); got.push("年齢 <b>"+age+"</b>"); }
+    if(/女性|歳\s*女|才\s*女/.test(t)){ setRadio("sex","f"); got.push("性別 <b>女性</b>"); }
+    else if(/男性|歳\s*男|才\s*男/.test(t)){ setRadio("sex","m"); got.push("性別 <b>男性</b>"); }
+    var bp = t.match(/(\d{2,3})\s*\/\s*(\d{2,3})(?!\s*(?:mg|%))/);
+    if(bp){ var sb = parseInt(bp[1],10); if(sb>=70 && sb<=260){ setRadio("sbp", sb<120?"s0":sb<130?"s1":sb<140?"s2":sb<160?"s3":"s4"); got.push("血圧 <b>"+bp[1]+"/"+bp[2]+"</b>"); } }
+    if(/随時|食後/.test(t)){ setRadio("fast","r"); got.push("<b>随時</b>"); } else if(/空腹|早朝/.test(t)){ setRadio("fast","f"); got.push("<b>空腹</b>"); }
+    var nh = num(/non\s*-?\s*HDL(?:-?C)?\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+    var t2 = t.replace(/non\s*-?\s*HDL/ig, "NONH");
+    var ldl = num(/LDL(?:-?C(?:ho)?)?\s*[:=]?\s*(\d+(?:\.\d+)?)/i, t2);
+    var hdl = num(/HDL(?:-?C(?:ho)?)?\s*[:=]?\s*(\d+(?:\.\d+)?)/i, t2);
+    var tg = num(/(?:\bTG|中性脂肪|トリグリセ[リラ]イド)\s*[:=]?\s*(\d+(?:\.\d+)?)/i, t2);
+    var tc = num(/(?:\bT-?Cho(?:l)?|\bTC\b|総コレステロール)\s*[:=]?\s*(\d+(?:\.\d+)?)/i, t2);
+    if(ldl===null && tc!==null && hdl!==null && tg!==null && tg<400){ ldl = Math.round(tc - hdl - tg/5); exact.ldlCalc = true; got.push("LDL（Friedewald 計算）<b>"+ldl+"</b>"); }
+    else if(ldl!==null){ got.push("LDL <b>"+ldl+"</b>"); }
+    if(ldl!==null){ setRadio("ldl", ldlBand(ldl)); exact.ldl = ldl; }
+    if(hdl!==null){ setRadio("hdl", hdl<40?"h0":hdl<60?"h1":"h2"); got.push("HDL <b>"+hdl+"</b>"); }
+    if(tg!==null){ setRadio("tg", tg<150?"t150":tg<175?"t175":tg<500?"t500":tg<1000?"t1000":"thi"); got.push("TG <b>"+tg+"</b>"); }
+    if(nh===null && tc!==null && hdl!==null) nh = Math.round(tc - hdl);
+    if(nh!==null){ exact.nonhdl = nh; got.push("non-HDL <b>"+nh+"</b>"); }
+    if(tc!==null) got.push("TC <b>"+tc+"</b>");
+    var a1c = num(/HbA1c\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+    if(a1c!==null){ if(a1c>=6.5){ setCheck("bg","dm",true); setCheck("bg","igt",false); } else if(a1c>=6.0){ setCheck("bg","igt",true); } got.push("HbA1c <b>"+a1c+"</b>"+(a1c>=6.5?"（糖尿病型→糖尿病を選択。診断は確認）":a1c>=6.0?"（境界型を選択）":"")); }
+    var eg = num(/eGFR\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+    if(eg!==null){ if(eg<60) setCheck("bg","ckd",true); got.push("eGFR <b>"+eg+"</b>"+(eg<60?"（CKD を選択。3か月以上続くか確認）":"")); }
+    var ck = num(/\bCK\s*[:=]?\s*(\d+(?:\.\d+)?)/i); if(ck!==null) got.push("CK <b>"+ck+"</b>");
+    var alt = num(/\bALT\s*[:=]?\s*(\d+(?:\.\d+)?)/i); if(alt!==null) got.push("ALT <b>"+alt+"</b>");
+    var tsh = num(/TSH\s*[:=]?\s*(\d+(?:\.\d+)?)/i); if(tsh!==null) got.push("TSH <b>"+tsh+"</b>"+(tsh>4.5?"（高い：甲状腺機能低下を確認）":""));
+    var lpa = num(/Lp\s*\(?\s*a\s*\)?\s*[:=]?\s*(\d+(?:\.\d+)?)/i); if(lpa!==null) got.push("Lp(a) <b>"+lpa+"</b>"+(lpa>50?"（高値の目安。単位を確認）":""));
+    if(/禁煙|非喫煙|喫煙なし|喫煙\s*-/.test(t)){ setRadio("smoke","n"); got.push("喫煙 <b>なし</b>"); }
+    else if(/喫煙|タバコ|たばこ/.test(t)){ setRadio("smoke","y"); got.push("喫煙 <b>あり</b>"); }
+    $("readout").innerHTML = got.length ? "読み取った値："+got.join("、") : "読み取れる値がありませんでした。";
+    render();
+  }
+
+  function clearAll(){
+    form.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(function(el){ el.checked = false; });
+    $("paste").value = ""; $("readout").textContent = ""; exact = {};
+    render();
+  }
+
+  // 久山町スコアの表
+  (function(){
+    var h = "";
+    for(var i=0;i<HISA.length;i++){
+      h += "<tr><th>"+i+"</th>";
+      for(var j=0;j<4;j++){ var v = HISA[i][j], c = v<2?"r-g":v<10?"r-y":"r-r"; h += '<td class="'+c+'">'+(v<=1.0?"&lt;1.0":v.toFixed(1))+"</td>"; }
+      h += "</tr>";
+    }
+    $("hisatab").innerHTML = h;
+  })();
+
+  form.addEventListener("change", function(e){
+    if(e.target && e.target.name==="ldl"){ delete exact.ldl; delete exact.ldlCalc; }
+    if(e.target && (e.target.name==="hdl" || e.target.name==="tg")){ delete exact.nonhdl; }
+    render();
+  });
+  $("clear").addEventListener("click", clearAll);
+  $("readpaste").addEventListener("click", parsePaste);
+  $("uncheck").addEventListener("click", function(){
+    document.querySelectorAll('#every input[type=checkbox]').forEach(function(el){ el.checked = false; });
+  });
+  render();
+})();
+</script>
+
+</body></html>

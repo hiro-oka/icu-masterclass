@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="ja"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>甲状腺外来チェック</title>
+<style>
+/* 外来の机で上から順に使う1枚。上＝その場の判定、中＝毎回の確認、下＝薬の詳細と根拠 */
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --ink:#1d2226; --muted:#5d6670; --line:#dcd8d0;
+  --accent:#7b2d3a; --accent-soft:#f3e6e8;
+  --ok:#2f7a4a; --ok-bg:#e3f1e7; --warn:#9a6a00; --warn-bg:#fbf0d2;
+  --hi:#b5541b; --hi-bg:#fbe5d6; --bad:#a3262b; --bad-bg:#f8dcdc;
+  --font-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.6rem;margin:0;line-height:1.3;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent);text-wrap:balance}
+h3{font-size:1rem;margin:14px 0 6px}
+p{margin:0 0 8px}
+.lead{color:var(--muted);margin-top:6px}
+.meta{font-size:.82rem;color:var(--muted)}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px}
+nav.toc a{font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--panel)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);outline:none}
+section{scroll-margin-top:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+/* 判定ツール */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fields .full{grid-column:1/-1}
+label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+input[type=number],select{font:inherit;font-family:var(--font-num);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.checks label{flex-direction:row;align-items:center;gap:6px;color:var(--ink)}
+button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.out{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stage .badge{font-family:var(--font-num);font-size:1.4rem;padding:4px 14px;border-radius:6px;border:1px solid var(--line)}
+.r-g{background:var(--ok-bg);color:var(--ok)} .r-y{background:var(--warn-bg);color:var(--warn)}
+.r-o{background:var(--hi-bg);color:var(--hi)} .r-r{background:var(--bad-bg);color:var(--bad)}
+.r-n{background:var(--bg);color:var(--muted)}
+ul.rx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.rx li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:start;font-size:.92rem}
+.pill{font-size:.75rem;text-align:center;padding:2px 6px;border-radius:4px;white-space:nowrap;font-weight:700}
+.p-ok{background:var(--ok-bg);color:var(--ok)} .p-warn{background:var(--warn-bg);color:var(--warn)}
+.p-bad{background:var(--bad-bg);color:var(--bad)} .p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.alert{padding:8px 12px;border-radius:6px;font-size:.92rem}
+.alert.bad{background:var(--bad-bg);color:var(--bad)} .alert.warn{background:var(--warn-bg);color:var(--warn)} .alert.ok{background:var(--ok-bg);color:var(--ok)}
+/* ヒートマップ */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+thead th{background:var(--accent-soft);font-weight:700}
+table.grid td{text-align:center;font-family:var(--font-num);font-variant-numeric:tabular-nums;min-width:4.5em}
+table.grid td.on{outline:3px solid var(--ink);outline-offset:-3px}
+table.grid th{white-space:nowrap}
+/* チェックリスト */
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.cl .panel h3{margin-top:0}
+.cl ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.cl li label{flex-direction:row;align-items:flex-start;gap:8px;color:var(--ink);font-size:.92rem}
+.cl input{margin-top:5px;accent-color:var(--accent)}
+.cl small{color:var(--muted)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+details+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:8px}
+.note{font-size:.85rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-right:4px}
+ol.flow{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+footer ol{padding-left:1.4em;margin:6px 0 0}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* チップ入力（数字を打たせない） */
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:.85rem;color:var(--muted);padding:0;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+label.chip{display:inline-flex;flex-direction:row;position:relative;gap:0;color:var(--ink)}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chip span{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:.86rem;line-height:1.5;cursor:pointer;user-select:none}
+.chip span:hover{border-color:var(--accent)}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--panel);font-weight:700}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+textarea{font:inherit;font-family:var(--font-num);font-size:.85rem;width:100%;min-height:5.5em;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.readout{font-size:.82rem;color:var(--muted);margin-top:6px}
+.readout b{color:var(--ink);font-family:var(--font-num)}
+.ex{font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--warn-bg);color:var(--warn);font-weight:700}
+</style>
+
+</head><body>
+<!-- hubnav:start -->
+<style>
+/* 総合診療外来ノートの共通テーマ（Hotel ICU 共有ページの意匠に合わせる：ネイビーの見出し帯・ティール1色・白いカード・柔らかい影）
+   build_hub.py が全ページの <!-- hubnav:start --> の中に差し込む。ページ側の古いスタイルより後に置かれるので、ここが勝つ。 */
+:root{
+  --navy:#0d2b3e;--teal:#0084B5;--teal-d:#006b93;--teal-dd:#0b4a68;--tint:#e7f3f9;--tint2:#f3f9fc;
+  --bg:#f4f7f9;--panel:#ffffff;--ink:#1f2a33;--muted:#6b7782;--line:#dbe5ea;--line2:#eef3f5;
+  --accent:#0084B5;--accent-soft:#e7f3f9;
+  --ok:#2b8a57;--ok-bg:#e7f4ec;--warn:#a96a12;--warn-bg:#fcf2e5;--hi:#c26a1f;--hi-bg:#fdeee0;--bad:#c4553f;--bad-bg:#fbecea;
+  --shadow:0 1px 2px rgba(13,43,62,.06),0 8px 24px rgba(13,43,62,.07);
+  --hero1:#0b2537;--hero2:#0d3a55;--hero3:#0a5f86;
+  --font-body:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  --font-num:"Roboto Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}
+
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15.5px;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;gap:22px}
+a{color:var(--teal-d)}
+.num,.big,td.num{font-family:var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* 見出し帯（各ページの先頭 header） */
+.wrap>header{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:36px 40px 32px;
+  background:linear-gradient(120deg,var(--hero1) 0%,var(--hero2) 55%,var(--hero3) 100%);box-shadow:var(--shadow)}
+.wrap>header::before{content:"総合診療外来";display:block;font-size:12px;letter-spacing:.32em;color:#9fd8ef;font-weight:700;margin-bottom:8px}
+.wrap>header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(54,179,220,.35),rgba(54,179,220,0) 70%);pointer-events:none}
+.wrap>header h1{color:#fff;font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800;letter-spacing:.02em;line-height:1.25;margin:0}
+.wrap>header .lead{color:#dcedf5;font-size:1rem;margin:12px 0 0;max-width:46em}
+.wrap>header .meta{color:#a9cfe0;font-size:.8rem;margin:12px 0 0;letter-spacing:.03em}
+.wrap>header .meta b{color:#fff}
+
+/* 目次（ページ内） */
+nav.toc{gap:8px}
+nav.toc a{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.84rem;box-shadow:0 1px 2px rgba(13,43,62,.05)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--teal-dd);background:var(--tint2)}
+
+/* 章＝白いカード */
+.wrap>section{background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:30px 34px 28px;scroll-margin-top:64px}
+.wrap>section:has(>.tiles),.wrap>section:has(>.qr){background:none;box-shadow:none;padding:0}
+h2{font-size:1.32rem;font-weight:800;color:var(--navy);border:0;padding:0 0 0 14px;margin:0 0 18px;position:relative;line-height:1.4}
+h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:3px;background:linear-gradient(var(--teal),#36b3dc)}
+h3{font-size:1.02rem;color:var(--teal-dd);font-weight:700;margin:20px 0 8px}
+p{line-height:1.85}
+.note{color:var(--muted);font-size:.84rem;line-height:1.7}
+.tag{background:var(--tint);color:var(--teal-dd);border-radius:6px;padding:1px 7px}
+
+/* 判定ツール */
+.panel{background:var(--tint2);border:1px solid var(--line2);border-radius:16px;padding:20px 22px}
+.tool{gap:22px}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+legend,label{color:var(--muted);font-size:.82rem;font-weight:500}
+.chip span{background:var(--panel);border-color:var(--line);padding:6px 13px;font-size:.86rem;transition:all .12s}
+.chip span:hover{border-color:var(--accent);color:var(--teal-dd)}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 2px 6px rgba(0,132,181,.25)}
+input[type=number],select,textarea{border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+button{border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--teal-dd);font-weight:700;padding:7px 16px;cursor:pointer}
+button:hover{border-color:var(--accent);background:var(--tint2)}
+.stage .badge{border-radius:12px;border:0;font-weight:700;padding:6px 16px;box-shadow:inset 0 0 0 1px rgba(13,43,62,.06)}
+.alert{border-radius:12px;border-left:4px solid currentColor;padding:10px 14px;font-weight:500}
+ul.rx li{padding:8px 0;border-bottom:1px solid var(--line2)}
+ul.rx li:last-child{border-bottom:0}
+.pill{border-radius:10px;padding:3px 8px;white-space:normal;line-height:1.35;text-align:center}
+ul.rx li{grid-template-columns:minmax(5.2em,7.5em) minmax(0,1fr)}
+.readout{color:var(--muted)}
+
+/* 表 */
+.scroll{border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;font-size:.88rem;width:100%}
+th,td{border:0;border-bottom:1px solid var(--line2);padding:10px 12px;vertical-align:top}
+thead th{background:var(--tint);color:var(--teal-dd);font-weight:700;font-size:.82rem;letter-spacing:.03em;border-bottom:1px solid var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{color:var(--navy);font-weight:700;background:var(--tint2)}
+tbody tr:hover td{background:rgba(0,132,181,.035)}
+table.grid td{border-left:2px solid var(--panel);font-weight:700}
+table.grid td.on{outline:3px solid var(--navy);outline-offset:-3px}
+
+/* チェックリスト・折りたたみ */
+.cl .panel{background:var(--panel);border:1px solid var(--line)}
+.cl h3{margin-top:0}
+.cl input{accent-color:var(--teal)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+details[open]{box-shadow:var(--shadow)}
+summary{color:var(--navy);font-weight:700}
+summary::marker{color:var(--teal)}
+ol.flow li::marker{color:var(--teal);font-weight:800}
+
+footer{color:var(--muted);font-size:.8rem;border-top:0;padding:8px 4px 0}
+
+/* Home の疾患ボタン */
+.tiles{gap:14px}
+a.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 2px 4px rgba(13,43,62,.06),0 14px 32px rgba(13,43,62,.12)}
+a.tile svg{background:linear-gradient(135deg,var(--tint),var(--tint2));stroke:var(--teal);border-radius:12px}
+a.tile b{color:var(--navy);font-size:1.05rem;font-weight:800}
+a.tile small{color:var(--muted)}
+a.tile .st{color:var(--teal);letter-spacing:.04em}
+
+/* 早見表のカード */
+.qr{gap:16px}
+.card{background:var(--panel);border:0;border-top:4px solid var(--teal);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
+.card h3{color:var(--navy);font-size:1.12rem;font-weight:800;margin:0}
+.card h3 a{color:var(--teal);font-weight:700}
+.card dt{color:var(--teal-dd);font-size:.76rem;letter-spacing:.04em}
+.card dd{font-size:.88rem}
+
+@media (max-width:640px){
+  .wrap>header{padding:26px 22px 24px;border-radius:16px}
+  .wrap>section{padding:22px 18px 20px;border-radius:16px}
+  .panel{padding:16px 14px}
+  .wrap>header .meta{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){a.tile,.chip span{transition:none}a.tile:hover{transform:none}}
+</style>
+<style>
+.hubnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0d2b3e;
+  margin:-20px calc(-1*max(16px,env(safe-area-inset-left,0px))) 22px;padding:10px max(16px,env(safe-area-inset-left,0px));
+  display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;box-shadow:0 2px 12px rgba(13,43,62,.18)}
+.hubnav::-webkit-scrollbar{display:none}
+.hubnav a{flex:none;font-size:.86rem;padding:6px 13px;border-radius:999px;text-decoration:none;color:rgba(255,255,255,.78);white-space:nowrap;font-weight:500;letter-spacing:.03em}
+.hubnav a:hover,.hubnav a:focus-visible{color:#fff;background:rgba(255,255,255,.12);outline:none}
+.hubnav a.home{color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.35);margin-right:6px}
+.hubnav a[aria-current=page]{background:#fff;color:#0b4a68;font-weight:700}
+</style>
+<nav class="hubnav" aria-label="総合診療外来"><a href="../app/" target="_self" class="home">アプリへ</a><a href="index.html" target="_self" class="home">⌂ Home</a><a href="quick.html" target="_self">早見表</a><a href="htn.html" target="_self">高血圧</a><a href="ckd.html" target="_self">CKD</a><a href="hf.html" target="_self">心不全</a><a href="osteo.html" target="_self">骨粗鬆症</a><a href="lipid.html" target="_self">脂質異常症</a><a href="dm.html" target="_self">糖尿病</a><a href="thyroid.html" target="_self" aria-current="page">甲状腺</a><a href="carotid.html" target="_self">頚動脈狭窄</a><a href="plan.html" target="_self">年間検査計画</a><a href="lyte.html" target="_self">電解質</a></nav><script>(function(){var a=document.querySelector(".hubnav [aria-current]");if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-(a.parentNode.clientWidth-a.offsetWidth)/2;}})();</script>
+<!-- hubnav:end -->
+
+<div class="wrap">
+<header>
+  <h1>甲状腺外来チェック</h1>
+  <p class="lead">外来のたびに上から使う1枚。①TSH・FT4・TRAb と所見をチップで選ぶ → ②毎回のチェック → ③機能低下症・機能亢進症の治療と紹介を決める。</p>
+  <p class="meta">更新 2026-10-22 ｜ 準拠：日本甲状腺学会『甲状腺疾患診断ガイドライン』（バセドウ病・橋本病・無痛性甲状腺炎・亜急性甲状腺炎・甲状腺機能低下症。最新改定の版年は要確認）、日本甲状腺学会『バセドウ病治療ガイドライン2019』、日本甲状腺学会・日本内分泌学会『甲状腺クリーゼ診療ガイドライン2017』、ATA 2016（甲状腺機能亢進症）・ATA 2014（甲状腺機能低下症）・ATA 2026（妊娠・産後）、ETA 2025（レボチロキシン単剤療法）。<b>国内の適応・用量・保険は添付文書を優先する</b>。<span class="tag">S1–S5</span>＝作成者が抄読した論文サマリーから反映した箇所（出典の S 番号）。</p>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <a href="#tool" title="その場で判定（病態・次の検査・治療・紹介）">その場で判定</a>
+  <a href="#every" title="毎回の外来でのチェック">毎回のチェック</a>
+  <a href="#read" title="TSH と FT4 の読み方（パターン表・検査値を動かす薬）">検査の読み方</a>
+  <a href="#dx" title="日本甲状腺学会の診断ガイドライン（バセドウ病・橋本病・無痛性・亜急性・潜在性）">診断基準</a>
+  <a href="#hypo" title="甲状腺機能低下症：LT4 の開始・調整・目標 TSH・飲み方・潜在性・薬剤性">機能低下症</a>
+  <a href="#hyper" title="甲状腺中毒症の鑑別とバセドウ病の治療・副作用・RAI と手術・甲状腺炎">機能亢進症</a>
+  <a href="#drugs" title="薬の表（国内の一般名と商品名）">薬の表</a>
+  <a href="#emerg" title="甲状腺クリーゼ・粘液水腫性昏睡・無顆粒球症">緊急</a>
+  <a href="#refer" title="専門医への紹介基準">紹介基準</a>
+  <a href="#new" title="2024年以降の新しい知見">新しい知見</a>
+</nav>
+
+<!-- ① 判定ツール -->
+<section id="tool">
+  <h2>① その場で判定</h2>
+  <div class="panel tool">
+    <form class="fields" id="f" autocomplete="off" onsubmit="return false">
+      <fieldset class="full"><legend>TSH（μIU/mL）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="tsh" value="t01" checked><span>&lt;0.1</span></label>
+        <label class="chip"><input type="radio" name="tsh" value="t04"><span>0.1–0.4</span></label>
+        <label class="chip"><input type="radio" name="tsh" value="tn"><span>0.4–4.5（基準内）</span></label>
+        <label class="chip"><input type="radio" name="tsh" value="t10"><span>4.5–9.9</span></label>
+        <label class="chip"><input type="radio" name="tsh" value="t10p"><span>≥10</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>FT4（ng/dL。基準はおよそ 0.9–1.7、施設の値で読む）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="ft4" value="low"><span>低値</span></label>
+        <label class="chip"><input type="radio" name="ft4" value="norm"><span>基準内</span></label>
+        <label class="chip"><input type="radio" name="ft4" value="high" checked><span>高値（&lt;5）</span></label>
+        <label class="chip"><input type="radio" name="ft4" value="vhigh"><span>≥5</span></label>
+        <label class="chip"><input type="radio" name="ft4" value="na"><span>未測定</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>TRAb（または TSAb）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="trab" value="pos" checked><span>陽性</span></label>
+        <label class="chip"><input type="radio" name="trab" value="neg"><span>陰性</span></label>
+        <label class="chip"><input type="radio" name="trab" value="na"><span>未測定</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>症状・所見（あれば）</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="sx" value="pain"><span>頸部痛・圧痛</span></label>
+        <label class="chip"><input type="checkbox" name="sx" value="goiter" checked><span>びまん性甲状腺腫</span></label>
+        <label class="chip"><input type="checkbox" name="sx" value="nodule"><span>結節を触れる</span></label>
+        <label class="chip"><input type="checkbox" name="sx" value="eye"><span>眼症状（突出・複視・眼瞼腫脹）</span></label>
+        <label class="chip"><input type="checkbox" name="sx" value="fever"><span>発熱・咽頭痛（抗甲状腺薬中）</span></label>
+        <label class="chip"><input type="checkbox" name="sx" value="storm"><span>危険：38℃以上・脈≥130・意識障害・心不全・黄疸</span></label>
+        <label class="chip"><input type="checkbox" name="sx" value="coma"><span>危険：低体温・徐脈・傾眠</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>背景</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="bg" value="preg"><span>妊娠中</span></label>
+        <label class="chip"><input type="checkbox" name="bg" value="wish"><span>妊娠希望</span></label>
+        <label class="chip"><input type="checkbox" name="bg" value="post"><span>産後1年以内</span></label>
+        <label class="chip"><input type="checkbox" name="bg" value="old"><span>70歳以上</span></label>
+        <label class="chip"><input type="checkbox" name="bg" value="cvd"><span>心疾患・心房細動</span></label>
+        <label class="chip"><input type="checkbox" name="bg" value="tpo"><span>抗TPO（抗Tg）抗体陽性</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>薬・ヨウ素</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="med" value="lt4"><span>LT4 内服中</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="atd"><span>抗甲状腺薬内服中</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="amio"><span>アミオダロン</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="ici"><span>免疫チェックポイント阻害薬</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="iod"><span>ヨウ素（昆布・うがい薬・造影剤）</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="li"><span>リチウム</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="other"><span>ステロイド・ドパミン・ビオチン</span></label>
+      </div></fieldset>
+      <details class="full"><summary>電子カルテの値を貼る（任意）</summary>
+        <textarea id="paste" placeholder="例）38歳 女性 TSH 0.01 FT4 3.2 FT3 9.8 TRAb 12.4 脈拍 108 妊娠希望"></textarea>
+        <div><button type="button" id="readpaste">読み取る</button> <span class="note">TSH・FT4・FT3・TRAb・TSAb・年齢・脈拍・体温・妊娠を拾ってチップを選ぶ。保存しない。</span></div>
+        <div class="readout" id="readout"></div>
+      </details>
+      <div class="full"><button type="button" id="clear">選択をクリア</button> <span class="ex" id="exmark">例</span> <span class="note">初期状態は例（TSH&lt;0.1・FT4 高値・TRAb 陽性・びまん性甲状腺腫＝未治療のバセドウ病）。入力は保存しません。</span></div>
+    </form>
+    <div class="out" aria-live="polite">
+      <div class="stage"><span class="badge r-n" id="badge">—</span><div><div id="risk">—</div><div class="note" id="diag">—</div></div></div>
+      <div id="alerts"></div>
+      <ul class="rx" id="rx"></ul>
+      <p class="note" id="missing"></p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:8px">TSH・FT4 は1回の値で決めない（軽い異常は2–3か月後に再検）。入院中・急性疾患の回復期・ステロイドやドパミン使用中は非甲状腺疾患の影響を先に考える <span class="tag">S1</span>。判定は整理の補助で、最終判断は診察で行う。</p>
+</section>
+
+<!-- ② 毎回のチェック -->
+<section id="every">
+  <h2>② 毎回のチェック</h2>
+  <div class="cl">
+    <div class="panel"><h3>毎回</h3><ul>
+      <li><label><input type="checkbox">脈拍・体重・血圧 <small>（体重が4.5kg以上変わったら TSH を測り直す <span class="tag">S1</span>）</small></label></li>
+      <li><label><input type="checkbox">LT4 の飲み方：毎日同じ時間、朝食30–60分前の空腹時か就寝前。鉄・Ca・Mg・PPI・リン吸着薬と4時間あける <span class="tag">S1</span></label></li>
+      <li><label><input type="checkbox">抗甲状腺薬：発熱・咽頭痛が出たら<b>すぐ中止して受診</b>（無顆粒球症）と毎回伝える</label></li>
+      <li><label><input type="checkbox">新しく始まった薬：アミオダロン・免疫チェックポイント阻害薬・リチウム・経口エストロゲン・鉄剤・PPI</label></li>
+      <li><label><input type="checkbox">ヨウ素：昆布・とろろ昆布・昆布だしの常食、ヨウ素うがい薬（イソジンガーグル等）、ヨウ素入りサプリ</label></li>
+      <li><label><input type="checkbox">妊娠の予定・可能性 <small>（LT4 は妊娠が分かったら増量、チアマゾールは妊娠初期を避ける）</small></label></li>
+    </ul></div>
+    <div class="panel"><h3>薬を変えたら</h3><ul>
+      <li><label><input type="checkbox">LT4：開始・用量変更・製剤変更の6–8週後に TSH（中枢性は FT4） <span class="tag">S1</span><span class="tag">S2</span></label></li>
+      <li><label><input type="checkbox">チアマゾール・PTU：開始後2か月は2週ごとに白血球分画・肝機能（添付文書の警告）、その後も定期的に</label></li>
+      <li><label><input type="checkbox">抗甲状腺薬：4–8週ごとに FT4（・FT3）、TSH は数か月遅れて戻るので FT4 で減量を決める <span class="tag">S3</span></label></li>
+      <li><label><input type="checkbox">亜急性甲状腺炎のステロイド：1–2週ごとに痛みと CRP を見て漸減</label></li>
+    </ul></div>
+    <div class="panel"><h3>年1回・節目</h3><ul>
+      <li><label><input type="checkbox">安定した LT4 内服：TSH を6–12か月ごと（年1回） <span class="tag">S1</span></label></li>
+      <li><label><input type="checkbox">TSH が低すぎないか（過剰補充は心房細動・骨折・認知症が増える） <span class="tag">S1</span></label></li>
+      <li><label><input type="checkbox">脂質：機能低下症は LDL 高値の二次性 → <a href="lipid.html" target="_self">脂質異常症</a>の評価は甲状腺を正常化してから</label></li>
+      <li><label><input type="checkbox">潜在性の経過観察：TSH・FT4 を6–12か月ごと（抗TPO抗体陽性は顕性へ進みやすいので6か月ごと）</label></li>
+      <li><label><input type="checkbox">抗甲状腺薬12–18か月：TRAb を測り中止できるか検討 <span class="tag">S3</span></label></li>
+      <li><label><input type="checkbox">アミオダロン・ICI・リチウム内服中：TSH・FT4 を3–6か月ごと（ICI は投与ごとが目安）</label></li>
+    </ul></div>
+  </div>
+  <p class="note" style="margin-top:8px"><button type="button" id="uncheck">チェックを外す</button> 次の患者に移るときに使う。</p>
+</section>
+
+<!-- ③ 検査の読み方 -->
+<section id="read">
+  <h2>③ 検査の読み方</h2>
+  <p>入口は TSH。異常なら FT4（亢進症では FT3 も）。<b>T3 は機能低下症の診断に使わない</b>。抗TPO抗体・抗Tg抗体は橋本病の確認と、潜在性が顕性へ進みやすいか（経過観察の間隔）の判断に使う <span class="tag">S1</span><span class="tag">S2</span>。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>TSH</th><th>FT4</th><th>考える病態</th><th>次の一手</th></tr></thead>
+    <tbody>
+      <tr><td>高い</td><td>低い</td><td><b>顕性原発性甲状腺機能低下症</b>（橋本病が最多、ヨウ素過剰、甲状腺炎の低下期、手術・RAI後、薬剤）</td><td>LT4 開始（⑤）。ヨウ素過剰が疑わしければ制限して4–8週で再検してもよい</td></tr>
+      <tr><td>高い（4.5–9.9）</td><td>基準内</td><td><b>潜在性機能低下症</b>（軽度）。甲状腺炎の回復期、加齢、非甲状腺疾患の回復期も</td><td>2–3か月後に TSH・FT4・抗TPO抗体。多くは治療しない</td></tr>
+      <tr><td>≥10</td><td>基準内</td><td><b>潜在性機能低下症</b>（TSH≥10）</td><td>再検で持続すれば治療を考える（高齢者は個別に）</td></tr>
+      <tr><td>低い・基準内</td><td>低い</td><td><b>中枢性機能低下症</b>（下垂体・視床下部。ICI の下垂体炎、シーハン症候群）／非甲状腺疾患</td><td>朝のコルチゾール・ACTH を先に。副腎不全があればステロイドを LT4 より先に。紹介</td></tr>
+      <tr><td>低い</td><td>高い</td><td><b>甲状腺中毒症</b>：バセドウ病、無痛性・亜急性甲状腺炎、機能性結節、ヨウ素・薬剤、LT4 過量</td><td>TRAb、頸部痛・エコー、必要なら摂取率（⑥）</td></tr>
+      <tr><td>低い</td><td>基準内</td><td><b>潜在性機能亢進症</b>／LT4 過量／ステロイド・ドパミン／非甲状腺疾患／妊娠初期</td><td>2–3か月後に再検。持続すれば TRAb・エコー</td></tr>
+      <tr><td>基準内〜高い</td><td>高い</td><td>測定干渉（ビオチン・異好性抗体）、アミオダロン、ヘパリン採血、TSH 産生下垂体腫瘍、甲状腺ホルモン不応症</td><td>別法で再検、ビオチンを2日止めて再検。持続すれば紹介 <span class="tag">S1</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>検査値を動かす薬（外来で見落としやすいもの） <span class="tag">S1</span></summary>
+    <ul>
+      <li><b>TSH を下げる</b>：ステロイド、ドパミン、ソマトスタチンアナログ、オピオイド、メトホルミン（軽度）。</li>
+      <li><b>甲状腺を傷める・合成を変える</b>：アミオダロン（アンカロン）、リチウム（リーマス）、ヨード造影剤・昆布、免疫チェックポイント阻害薬、チロシンキナーゼ阻害薬（スニチニブ等）、インターフェロン。</li>
+      <li><b>LT4 の吸収を下げる</b>：鉄剤・Ca・Mg（酸化マグネシウム）・アルミニウム、PPI、リン吸着薬（セベラマー・炭酸ランタン・クエン酸第二鉄）、コレスチミド・コレスチラミン、スクラルファート、コーヒー・大豆・食物繊維。</li>
+      <li><b>LT4 の代謝を上げる</b>：リファンピシン、カルバマゼピン、フェニトイン、フェノバルビタール。<b>結合蛋白を増やす</b>：経口エストロゲン（必要量が増える）。</li>
+      <li><b>見かけの異常</b>：高用量ビオチン（サプリ）で TSH 偽低値・FT4 偽高値・TRAb 偽陽性。ヘパリン投与後の採血で FT4 偽高値。</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ④ 診断基準 -->
+<section id="dx">
+  <h2>④ 診断基準（日本甲状腺学会）</h2>
+  <p class="note">要点の抜粋。正確な条件は学会の最新版で確認する。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>病気</th><th>臨床所見</th><th>検査所見</th><th>外来での決め手</th></tr></thead>
+    <tbody>
+      <tr><td><b>バセドウ病</b></td><td>頻脈・体重減少・手指振戦・発汗などの中毒症状、びまん性甲状腺腫、眼球突出・特有の眼症状</td><td>FT4・FT3 の一方または両方が高値、TSH 低値（0.1以下）、TRAb または TSAb 陽性、典型例で放射性ヨウ素（Tc）摂取率高値・シンチでびまん性</td><td>TRAb（第3世代は感度97.7%・特異度99.5% <span class="tag">S3</span>）。陰性でも疑わしければ TSAb・摂取率</td></tr>
+      <tr><td><b>無痛性甲状腺炎</b></td><td>甲状腺痛のない中毒症、自然に3か月以内に改善。産後・ICI 後に多い</td><td>FT4 高値・TSH 低値、TRAb 陰性、摂取率低値</td><td>TRAb 陰性＋痛みなし。迷えば摂取率（低い）。FT3/FT4 比が低め</td></tr>
+      <tr><td><b>亜急性甲状腺炎</b></td><td>有痛性の硬結（痛みが反対側へ移る）、発熱、上気道炎の後</td><td>CRP・赤沈の上昇、FT4 高値・TSH 低値、エコーで疼痛部に一致した低エコー域</td><td>頸部痛＋CRP 上昇＋エコー。抗甲状腺薬は効かない</td></tr>
+      <tr><td><b>慢性甲状腺炎（橋本病）</b></td><td>びまん性甲状腺腫（他の病気がない）</td><td>抗TPO抗体 または 抗Tg抗体 陽性、細胞診でリンパ球浸潤、エコーで内部エコー低下・不均一</td><td>機能が正常でも診断名はつく。機能低下の有無で治療を決める</td></tr>
+      <tr><td><b>原発性甲状腺機能低下症</b></td><td>無気力・易疲労・眼瞼浮腫・寒がり・体重増加・便秘・嗄声など</td><td>FT4 低値、TSH 高値</td><td>症状は非特異的で、高齢者ほど当てにならない <span class="tag">S1</span></td></tr>
+      <tr><td><b>潜在性甲状腺機能低下症</b></td><td>症状はないか軽い</td><td>FT4 基準内、TSH 高値（再検で持続）</td><td>一過性の上昇（回復期・ヨウ素）を除いてから</td></tr>
+      <tr><td><b>中枢性甲状腺機能低下症</b></td><td>機能低下症状＋副腎不全・性腺機能低下など他の下垂体ホルモンの症状</td><td>FT4 低値、TSH 低値〜基準内（軽度高値もある）</td><td>TSH で追えない。FT4 を基準範囲の上半分に <span class="tag">S1</span></td></tr>
+    </tbody>
+  </table></div>
+  <details><summary>日本で特に大事な検査</summary>
+    <ul>
+      <li><b>TRAb と TSAb</b>：TRAb（TSH 受容体への結合を測る）が標準。TSAb（刺激活性）は感度が高く、TRAb 陰性のバセドウ病・眼症の評価に。どちらも保険で測れる（算定の組み合わせは要確認）。</li>
+      <li><b>甲状腺エコー</b>：腫大・血流（バセドウ病で増加、無痛性で低下）、亜急性の低エコー域、結節。機能低下症で腫大や結節がなければ必須ではない <span class="tag">S1</span>。</li>
+      <li><b>摂取率・シンチ</b>：¹²³I（3時間・24時間）または ⁹⁹ᵐTc。バセドウ病で高く、無痛性・亜急性・ヨウ素過剰・外因性で低い。¹²³I は1–2週のヨウ素制限が要る。院外の核医学施設へ依頼。</li>
+      <li><b>ヨウ素過剰</b>：日本人は昆布でヨウ素摂取が多い。橋本病の素因がある人は昆布・ヨウ素うがい薬で可逆性の機能低下をきたす → 制限で数週〜2か月で戻ることがある。</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ⑤ 機能低下症 -->
+<section id="hypo">
+  <h2>⑤ 甲状腺機能低下症</h2>
+  <h3>LT4（レボチロキシン：チラーヂンS）の始め方 <span class="tag">S1</span><span class="tag">S2</span></h3>
+  <div class="scroll"><table>
+    <thead><tr><th>患者</th><th>開始量</th><th>調整</th></tr></thead>
+    <tbody>
+      <tr><td>若年〜中年で心疾患なし</td><td>完全補充量 1.6 μg/kg/日（1.5–1.8）。50 μg から始めて早めに増やしてもよい</td><td>6–8週ごとに TSH、12.5–25 μg ずつ</td></tr>
+      <tr><td>65歳以上（家庭医向け総説は60歳以上）・心疾患（狭心症・心房細動）</td><td>12.5–25 μg/日（25–50 μg/日）</td><td>6–8週ごとに 12.5–25 μg ずつ。胸痛・動悸が出たら戻す</td></tr>
+      <tr><td>潜在性（治療する場合）</td><td>25–50 μg/日</td><td>TSH が下がりすぎないように</td></tr>
+      <tr><td>妊娠が分かった LT4 内服者</td><td>その場で約30%増量（週に2回分を追加）</td><td>TSH を約4週ごと（妊娠中期まで）。産婦人科・内分泌と連携</td></tr>
+      <tr><td>中枢性</td><td>上と同じ。<b>副腎不全を先に除く</b></td><td>FT4 を基準範囲の上半分に（TSH は使えない）</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>飲み方</b>：朝食30–60分前の空腹時に水で。または夕食から2時間以上あけて就寝前。毎日同じ条件で。鉄・Ca・Mg・PPI・リン吸着薬とは4時間あける <span class="tag">S1</span>。</li>
+    <li><b>T3 製剤（チロナミン）の追加・乾燥甲状腺製剤は勧めない</b>（11 RCT で症状・QOL に差なし） <span class="tag">S2</span>。</li>
+    <li><b>製剤の切り替え</b>（先発⇄後発）で TSH が動くことがある → 切り替えたら6–8週で TSH <span class="tag">S1</span>。</li>
+    <li><b>必要量が増えるとき</b>：体重増加、妊娠、経口エストロゲン、吸収阻害薬、萎縮性胃炎・ピロリ菌・セリアック病。<b>減るとき</b>：高齢化、体重減少、CKD・肝硬変、アンドロゲン <span class="tag">S1</span>。</li>
+  </ul>
+
+  <h3>目標 TSH</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>患者</th><th>目標 TSH（目安）</th></tr></thead>
+    <tbody>
+      <tr><td>一般成人</td><td>基準範囲内（0.4–4.0 前後）。症状が残っても下限以下まで上げない</td></tr>
+      <tr><td>70歳以上</td><td>4–6 程度でもよい。80歳以上は 7 前後まで許容（加齢で TSH の上限は上がる）</td></tr>
+      <tr><td>心房細動・骨粗鬆症・狭心症</td><td>下げすぎない（<b>TSH&lt;0.1 は心血管死 HR 1.39</b>、骨折・認知症も増える <span class="tag">S1</span>）。<a href="osteo.html" target="_self">骨粗鬆症</a>のリスクにも</td></tr>
+      <tr><td>妊娠中</td><td>妊娠期別の基準範囲内（施設・ATA 2026 で要確認）</td></tr>
+      <tr><td>甲状腺癌術後</td><td>TSH 抑制の方針は担当科に従う（ここでは扱わない）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">不足補充（TSH&gt;20）でも心血管死 HR 2.67。過剰も不足も害になる <span class="tag">S1</span>。LT4 内服者の18–30%は開始時 TSH が正常だった → 根拠のない開始例は 25 μg ずつ6–8週ごとに減量・中止を検討できる（deprescribing） <span class="tag">S1</span>。</p>
+
+  <h3>潜在性甲状腺機能低下症の治療基準</h3>
+  <ol class="flow">
+    <li><b>まず再検</b>：2–3か月後に TSH・FT4・抗TPO抗体。TSH 5–9.9 の55歳超は半数以上が自然に正常化する <span class="tag">S2</span>。ヨウ素過剰・甲状腺炎の回復期・急性疾患の回復期を除く。</li>
+    <li><b>TSH ≥10 が持続</b> → 治療を考える（70–80歳以上は個別に。症状がなければ経過観察も可）。</li>
+    <li><b>TSH 4.5–9.9</b> → 原則治療しない。若年〜中年で症状が強ければ試験的に LT4 を3–6か月（効かなければやめる）。抗TPO抗体陽性だけを理由に始めない。<b>65歳以上（特に80歳以上）は治療しない</b>（TRUST 試験で症状・QOL の改善なし。高齢で TSH&lt;10 への LT4 は死亡増加と関連 <span class="tag">S2</span>）。</li>
+    <li><b>妊娠中・妊娠希望</b> → 産婦人科・内分泌と相談。ATA 2026 は軽い異常を反射的に治療しない方向で、<b>甲状腺機能が正常で抗TPO抗体だけ陽性の不妊・流産歴には LT4 を勧めない</b>。TSH が妊娠期の基準を超えるなら LT4。</li>
+    <li>抗TPO抗体陽性は<b>治療の理由ではなく、経過観察を密にする理由</b>：顕性へ進む率が高い（年約4%）ので、6–12か月の幅の短い方（6か月ごと）で TSH・FT4 を追う。</li>
+  </ol>
+
+  <h3>薬剤性・特殊な場面</h3>
+  <ul>
+    <li><b>アミオダロン</b>：機能低下（ヨウ素過剰。日本のようなヨウ素充足地域で多い）も、中毒症（1型＝ヨウ素で合成亢進、2型＝破壊性）も起こす。機能低下は<b>アミオダロンを続けたまま LT4</b>。中毒症は型の区別が要るので紹介 <span class="tag">S3</span>。開始前と3–6か月ごとに TSH・FT4。</li>
+    <li><b>免疫チェックポイント阻害薬</b>（ニボルマブ＝オプジーボ、ペムブロリズマブ＝キイトルーダ、イピリムマブ＝ヤーボイ、アテゾリズマブ＝テセントリク、デュルバルマブ＝イミフィンジ）：甲状腺異常は単剤0.3–7%、ニボルマブ＋イピリムマブ併用で15%。発症は平均9週（5–36週、数年後もある） <span class="tag">S5</span>。典型は<b>無痛性甲状腺炎の中毒期（β遮断薬のみ）→ 数週で機能低下（LT4）</b>。ICI は多くの場合続けられる（腫瘍科と相談）。</li>
+    <li><b>ICI の下垂体炎</b>：頭痛・倦怠感・低Na・低血圧、TSH 低〜基準内で FT4 低値 → <b>朝のコルチゾール・ACTH を先に</b>。副腎不全ならヒドロコルチゾン（コートリル）を始めてから LT4（逆にすると副腎クリーゼを誘発） <span class="tag">S5</span><span class="tag">S1</span>。</li>
+    <li><b>リチウム</b>：機能低下と甲状腺腫。リチウムは続けて LT4。</li>
+    <li><b>ヨウ素</b>：昆布・ヨウ素うがい薬・造影剤のあとの機能低下は、制限で戻ることがある。軽症なら LT4 の前に制限して4–8週で再検。</li>
+  </ul>
+</section>
+
+<!-- ⑥ 機能亢進症 -->
+<section id="hyper">
+  <h2>⑥ 甲状腺機能亢進症・甲状腺中毒症</h2>
+  <p><b>中毒症＝ホルモンが多い状態、機能亢進症＝甲状腺が作りすぎている状態</b>。甲状腺炎は「中毒症だが機能亢進症ではない」ので<b>抗甲状腺薬は効かない・要らない</b> <span class="tag">S3</span>。</p>
+  <h3>鑑別の順番</h3>
+  <ol class="flow">
+    <li><b>TRAb</b>（または TSAb）：陽性 → バセドウ病。</li>
+    <li><b>頸部痛・圧痛＋CRP 上昇</b> → 亜急性甲状腺炎（エコーで低エコー域）。</li>
+    <li><b>TRAb 陰性・痛みなし</b> → 無痛性甲状腺炎（産後・ICI・アミオダロン2型・リチウム）、機能性結節（結節を触れる）、ヨウ素誘発、LT4 の過量・やせ薬。2–4週で FT4 を再検し、自然に下がれば無痛性。迷えば<b>摂取率・シンチ</b>（高い＝バセドウ・結節、低い＝甲状腺炎・ヨウ素・外因性）。</li>
+    <li>参考：総T3/総T4 比（ng/μg）20超 → バセドウ病・結節、20未満 → 甲状腺炎 <span class="tag">S3</span>。</li>
+  </ol>
+
+  <h3>バセドウ病の治療（日本：バセドウ病治療ガイドライン2019）</h3>
+  <ul>
+    <li><b>第一選択はチアマゾール（メルカゾール）</b>。FT4 &lt;5 ng/dL（軽症〜中等症）→ <b>15 mg/日</b>。FT4 ≥5 ng/dL（重症）→ <b>チアマゾール 15 mg＋ヨウ化カリウム 50 mg/日</b>（日本独自の併用。初回に 15 mg を超える量は使わない）。</li>
+    <li>参考（海外 <span class="tag">S3</span>）：FT4 が上限の1–1.5倍 5–10 mg、1.5–2倍 10–20 mg、2–3倍 30–40 mg。</li>
+    <li>FT4 が基準内に入ったら漸減し、維持量 5 mg/日（隔日 5 mg まで）。TSH は数か月遅れて戻る。<b>block and replace（高用量＋LT4）はしない</b> <span class="tag">S3</span>。</li>
+    <li><b>中止</b>：12–18か月以上続け、少量で TSH 正常・TRAb 陰性なら中止を検討。寛解は 30–50%、5年超の長期内服で最大 80–85% <span class="tag">S3</span>。寛解しにくい：若年・甲状腺腫が大きい・TRAb 高値・FT4 高値。</li>
+    <li><b>β遮断薬</b>：動悸・振戦に プロプラノロール（インデラル）10 mg 1日3回 など。喘息ではビソプロロール（メインテート）少量、または ベラパミル（ワソラン）・ジルチアゼム（ヘルベッサー）。FT4 が下がったら中止。</li>
+    <li><b>喫煙は眼症を悪化させる</b> → 禁煙を毎回。</li>
+  </ul>
+
+  <h3>PTU（プロピルチオウラシル：チウラジール・プロパジール）の使い所</h3>
+  <ul>
+    <li><b>妊娠初期</b>：チアマゾールは妊娠4–15週（特に5–9週）を避ける（頭皮欠損・臍腸管遺残などの奇形）。この時期は PTU、またはヨウ化カリウムへ切り替える。16週以降はチアマゾールが第一選択。</li>
+    <li><b>妊娠希望</b>：計画妊娠を勧め、妊娠初期にかかる時期は PTU またはヨウ化カリウムへの切替を専門医と相談。妊娠反応が出たらすぐ連絡するよう伝える。</li>
+    <li>チアマゾールで副作用（皮疹以外）が出たとき・甲状腺クリーゼ。</li>
+    <li>PTU は重い肝障害（劇症肝炎）と <b>MPO-ANCA 関連血管炎</b>が多い（ANCA 血管炎は PTU でチアマゾールの約3倍、長く使うほど増える） <span class="tag">S3</span>。漫然と続けない。</li>
+  </ul>
+
+  <h3>抗甲状腺薬の副作用</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>副作用</th><th>頻度・時期</th><th>対応</th></tr></thead>
+    <tbody>
+      <tr><td><b>無顆粒球症</b></td><td>0.2–0.5%、<b>開始後90日以内</b>に多い <span class="tag">S3</span>。再開時にも起こる</td><td><b>発熱・咽頭痛で服薬を止めて当日受診 → 白血球分画</b>。好中球&lt;500/μL は入院（G-CSF・広域抗菌薬）。同系統（チアマゾール⇄PTU）への切替は禁忌 → RAI・手術へ</td></tr>
+      <tr><td>皮疹・掻痒・関節痛</td><td>チアマゾール約6%、PTU 3%</td><td>軽ければ抗ヒスタミン薬で継続。関節痛（多関節炎）は中止</td></tr>
+      <tr><td>肝障害</td><td>PTU 2.7%、チアマゾール 0.4%。最初の90日</td><td>PTU は劇症肝炎あり。AST/ALT が上限の3倍超で中止を検討</td></tr>
+      <tr><td>MPO-ANCA 関連血管炎</td><td>PTU で多い（最大3%）</td><td>血尿・蛋白尿・発熱・関節痛・紫斑で ANCA。中止して紹介</td></tr>
+      <tr><td>膵炎</td><td>チアマゾール 0.4%未満</td><td>腹痛でアミラーゼ</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>RAI（アイソトープ）・手術の適応と紹介</h3>
+  <ul>
+    <li><b>RAI（¹³¹I 内用療法）</b>：抗甲状腺薬の副作用、寛解しない・再発、早く確実に治したい、心疾患・高齢。治癒 90%超、多くは機能低下になり LT4 <span class="tag">S3</span>。外来で投与できる量に上限がある。<b>妊娠・授乳中は禁忌</b>、投与後は男女とも6か月避妊。<b>活動性の眼症</b>・喫煙者は悪化しやすい（約6%）→ ステロイド併用か他の治療。</li>
+    <li><b>手術（全摘）</b>：大きな甲状腺腫、悪性を疑う結節の合併、早く妊娠したい、中等度以上の眼症、RAI ができない。経験のある施設で（反回神経麻痺・副甲状腺機能低下 4–6%） <span class="tag">S3</span>。</li>
+  </ul>
+
+  <h3>甲状腺炎</h3>
+  <ul>
+    <li><b>亜急性甲状腺炎</b>：軽症は NSAIDs（ロキソプロフェン＝ロキソニン、イブプロフェン＝ブルフェン、セレコキシブ＝セレコックス）。痛み・発熱が強い、NSAIDs で1–2週改善しない → <b>プレドニゾロン（プレドニン）15 mg/日</b>から1–2週ごとに 5 mg ずつ減らし6–8週で終了（早く減らすと再燃）。動悸にβ遮断薬。抗甲状腺薬は使わない。その後一過性の機能低下があり、症状があれば LT4 を短期。</li>
+    <li><b>無痛性甲状腺炎</b>（産後2–6か月に多い）：β遮断薬だけで経過観察、4–6週ごとに FT4。機能低下期が長引けば LT4。再発しうるので産後は次回も注意。</li>
+  </ul>
+
+  <h3>潜在性甲状腺機能亢進症</h3>
+  <ul>
+    <li>2–3か月後に再検して確認。持続すれば TRAb とエコー（必要なら摂取率）で原因を決める <span class="tag">S3</span>。</li>
+    <li><b>TSH&lt;0.1 が持続</b>：65歳超、または65歳以下でも症状・骨粗鬆症・心疾患があれば治療（原因に応じて抗甲状腺薬・RAI） <span class="tag">S3</span>。</li>
+    <li><b>TSH 0.1–0.4</b>：65歳超・心疾患・骨粗鬆症なら治療を考慮、それ以外は6–12か月ごとに経過観察。</li>
+    <li>LT4 内服中の TSH 低値は、まず LT4 を減らす（医原性）。</li>
+  </ul>
+</section>
+
+<!-- ⑦ 薬の表 -->
+<section id="drugs">
+  <h2>⑦ 薬の表</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>薬</th><th style="min-width:15em">国内の代表薬と用量</th><th>誰に</th><th>始める条件・注意</th><th>始めた後</th><th>根拠</th></tr></thead>
+    <tbody>
+      <tr><td><b>甲状腺ホルモン（T4）</b></td><td>レボチロキシン（チラーヂンS 錠 12.5/25/50/75/100 μg・散）／後発品 レボチロキシンNa錠。開始 12.5–50 μg → 維持 1.6 μg/kg（多くは 50–150 μg）<br><span class="note">静注は チラーヂンS静注液（粘液水腫性昏睡用。病院で使う）</span></td><td>顕性の機能低下症、TSH≥10 の潜在性、中枢性</td><td>高齢・心疾患は少量から。中枢性・ICI・下垂体疾患は副腎不全を先に除く</td><td>用量調整中は6–8週ごとに TSH、安定後は6–12か月ごと（年1回）</td><td>ATA 2014、ETA 2025 <span class="tag">S1</span><span class="tag">S2</span></td></tr>
+      <tr><td><b>甲状腺ホルモン（T3）</b></td><td>リオチロニン（チロナミン 5/25 μg）</td><td>原則使わない（甲状腺癌のシンチ前など専門医が使う）</td><td>半減期が短く動悸が出やすい</td><td>—</td><td>併用は利点なし <span class="tag">S2</span></td></tr>
+      <tr><td><b>チアマゾール（MMI）</b></td><td>チアマゾール（メルカゾール 錠 2.5/5 mg・注射液 10 mg）。15 mg/日 分1–3 → 維持 5 mg/日</td><td>バセドウ病の第一選択（妊娠4–15週を除く）、機能性結節の術前・RAI 前</td><td><b>投与前に血算（好中球）・肝機能</b>。発熱・咽頭痛で中止して受診と説明</td><td>2か月は2週ごとに白血球分画・肝機能。4–8週ごとに FT4</td><td>JTA 2019、ATA 2016 <span class="tag">S3</span></td></tr>
+      <tr><td><b>プロピルチオウラシル（PTU）</b></td><td>プロピルチオウラシル（チウラジール 50 mg・プロパジール 50 mg）。300 mg/日 分3 → 維持 50–100 mg/日</td><td>妊娠初期、チアマゾールの副作用（無顆粒球症以外）、甲状腺クリーゼ</td><td>肝障害・MPO-ANCA 血管炎。長期は避ける</td><td>肝機能・尿所見。妊娠16週以降はチアマゾールへ戻す</td><td>JTA 2019 <span class="tag">S3</span><span class="tag">S4</span></td></tr>
+      <tr><td><b>無機ヨウ素</b></td><td>ヨウ化カリウム（ヨウ化カリウム丸 50 mg「日医工」・末）。重症バセドウ病でチアマゾール 15 mg に 50 mg/日を併用。軽症で単独 10–50 mg/日の使い方もある</td><td>FT4≥5 の重症、妊娠初期、手術前、副作用で抗甲状腺薬が使えない間、クリーゼ</td><td>単独では数週〜数か月で効かなくなる（エスケープ）。<b>クリーゼでは抗甲状腺薬を先に入れて1時間以上あけてから</b> <span class="tag">S4</span></td><td>FT4 で減量・中止</td><td>JTA 2019</td></tr>
+      <tr><td><b>β遮断薬</b></td><td>プロプラノロール（インデラル）10 mg 1日3回／ビソプロロール（メインテート）2.5–5 mg／アテノロール（テノーミン）25–50 mg。喘息はベラパミル（ワソラン）・ジルチアゼム（ヘルベッサー）</td><td>動悸・頻脈・振戦のあるすべての甲状腺中毒症（甲状腺炎はこれだけ）</td><td>喘息・高度徐脈・非代償性心不全に注意</td><td>FT4 が下がれば中止</td><td>ATA 2016 <span class="tag">S3</span></td></tr>
+      <tr><td><b>NSAIDs</b></td><td>ロキソプロフェン（ロキソニン）60 mg 1日3回／イブプロフェン（ブルフェン）／セレコキシブ（セレコックス）</td><td>軽症の亜急性甲状腺炎</td><td>腎機能・消化性潰瘍。<b>甲状腺クリーゼの解熱にアスピリンは使わない</b> <span class="tag">S4</span></td><td>1–2週で改善しなければステロイド</td><td>—</td></tr>
+      <tr><td><b>ステロイド</b></td><td>プレドニゾロン（プレドニン）15 mg/日 → 1–2週ごとに 5 mg 減</td><td>中等症以上の亜急性甲状腺炎、2型アミオダロン誘発（専門医）</td><td>血糖・骨。早い減量で再燃</td><td>痛み・CRP で漸減</td><td>—</td></tr>
+      <tr><td><b>副腎皮質ホルモン補充</b></td><td>ヒドロコルチゾン（コートリル）10–20 mg/日 分2–3</td><td>ICI 下垂体炎・中枢性で副腎不全を伴う</td><td><b>LT4 より先に始める</b></td><td>シックデイの増量を指導</td><td><span class="tag">S5</span></td></tr>
+      <tr><td><b>甲状腺眼症</b>（専門医）</td><td>メチルプレドニゾロン（ソル・メドロール）パルス／テプロツムマブ（テッペーザ点滴静注用 500 mg。2024年11月発売、活動性甲状腺眼症）</td><td>中等度以上・活動性の眼症</td><td>禁煙、甲状腺機能の正常化。テプロツムマブは難聴・高血糖・炎症性腸疾患の悪化</td><td>眼科・内分泌で</td><td>EUGOGO</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">LT4 は散剤・後発品も含めて製剤を頻繁に替えない。抗甲状腺薬は院外処方でも初回に副作用の紙を渡す。用量・適応は国内添付文書で確認。</p>
+</section>
+
+<!-- ⑧ 緊急 -->
+<section id="emerg">
+  <h2>⑧ 緊急：その場で救急へ</h2>
+  <details open><summary>甲状腺クリーゼ（疑ったら救急搬送。死亡 5–12%、管理が悪いと30%） <span class="tag">S4</span><span class="tag">S3</span></summary>
+    <ul>
+      <li><b>誘因</b>：抗甲状腺薬の自己中断、感染、手術・外傷、ヨード造影剤、出産、強いストレス。未治療・コントロール不良のバセドウ病が背景のことが多い。</li>
+      <li><b>日本の診断基準（JTA/JES）</b>：必須＝FT3 か FT4 が高い中毒症。症状＝①中枢神経症状（不穏・せん妄・傾眠・昏睡。JCS 1以上・GCS 14以下）②38℃以上 ③脈130以上（心房細動でも）④心不全（肺水腫・心原性ショック・NYHA IV・Killip III 以上）⑤消化器・肝症状（悪心・嘔吐・下痢・総ビリルビン3.0以上）。
+        <br><b>確実（TS1）</b>＝①＋②〜⑤の1つ以上、または②〜⑤の3つ以上。<b>疑い（TS2）</b>＝②〜⑤の2つ、または検査が出る前に TS1 の症状を満たす。</li>
+      <li><b>Burch–Wartofsky</b>：体温・中枢神経・消化器肝・脈拍・心不全・心房細動・誘因で加点。<b>45点以上で可能性が高い、25–44点で切迫</b>。</li>
+      <li><b>ホルモン値ではクリーゼと単純な中毒症を区別できない</b> → 臓器不全の組み合わせで判断し、結果を待たない <span class="tag">S4</span>。</li>
+      <li><b>病院での治療の骨格</b>（紹介状に書く参考）：抗甲状腺薬（チアマゾール・PTU）→ <b>1時間以上あけて</b>無機ヨウ素 → β遮断薬（ランジオロール＝オノアクト等、心不全は短時間作用型を少量）→ ヒドロコルチゾン（ソル・コーテフ）。冷却とアセトアミノフェン（<b>アスピリンは禁忌</b>）。ガイドライン準拠で30日死亡は 10.7%→5.5% <span class="tag">S4</span>。</li>
+    </ul>
+  </details>
+  <details open><summary>粘液水腫性昏睡（疑ったら救急搬送。死亡 6.8%〜最大30%） <span class="tag">S1</span><span class="tag">S2</span></summary>
+    <ul>
+      <li><b>像</b>：意識障害・傾眠、低体温、徐脈・低血圧、低換気（CO₂ 貯留）、低Na・低血糖。誘因は感染・寒冷・鎮静薬・LT4 の自己中断。高齢女性の冬に多い。</li>
+      <li><b>病院での治療の骨格</b>：<b>ヒドロコルチゾン 100 mg 静注8時間ごとを先に</b> → レボチロキシン静注（チラーヂンS静注液。初回 200–400 μg → 50–100 μg/日）、±リオチロニン。ICU で不整脈・心筋虚血を監視。</li>
+      <li>外来で LT4 を大量に飲ませて帰さない。</li>
+    </ul>
+  </details>
+  <details><summary>無顆粒球症（抗甲状腺薬中の発熱・咽頭痛）</summary>
+    <ul>
+      <li>その日のうちに白血球分画。<b>好中球&lt;500/μL → 入院</b>（発熱性好中球減少症として広域抗菌薬、G-CSF）。500–1000 も中止して専門医へ。</li>
+      <li>抗甲状腺薬は再開しない（両系統とも）。以後は RAI か手術、それまでヨウ化カリウム・β遮断薬でつなぐ。</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ⑨ 紹介基準 -->
+<section id="refer">
+  <h2>⑨ 紹介基準</h2>
+  <ul>
+    <li><b>救急</b>：甲状腺クリーゼ疑い、粘液水腫性昏睡疑い、抗甲状腺薬中の発熱で好中球&lt;500、中毒症＋頻脈性心房細動・心不全。</li>
+    <li><b>内分泌（早め）</b>：妊娠中・妊娠希望のバセドウ病・機能低下症、FT4≥5 の重症バセドウ病、抗甲状腺薬の副作用（皮疹以外）、寛解しない・再発（RAI・手術の相談）、アミオダロン誘発中毒症、中枢性（下垂体炎・副腎不全の合併）、ICI の内分泌障害（腫瘍科と共同）、TSH・FT4 がともに高いなど説明のつかない組み合わせ <span class="tag">S1</span>、LT4 で TSH が安定しない。</li>
+    <li><b>眼科＋内分泌</b>：中等度以上・活動性の甲状腺眼症（複視・視力低下・眼痛・閉瞼不全）。視力低下・色覚異常は視神経症を疑い至急。</li>
+    <li><b>外科・エコー</b>：結節（1cm 以上や悪性を疑う所見）、気管圧迫の甲状腺腫。</li>
+    <li><b>核医学</b>：TRAb 陰性で痛みのない中毒症の原因が決まらない（摂取率・シンチ）。</li>
+  </ul>
+</section>
+
+<!-- ⑩ 新しい知見 -->
+<section id="new">
+  <h2>⑩ 新しい知見（2024年以降）</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>年</th><th>内容</th><th>外来での意味</th></tr></thead>
+    <tbody>
+      <tr><td class="num">2023</td><td>JAMA 総説（甲状腺機能亢進症）：初期治療は世界的に抗甲状腺薬へ。チアマゾール5年超の長期内服で寛解 80–85%。PTU とチアマゾールでクリーゼの死亡に差がなかった比較研究 <span class="tag">S3</span></td><td>寛解しなくても「長く少量で続ける」が選択肢になる</td></tr>
+      <tr><td class="num">2024</td><td>テプロツムマブ（テッペーザ）国内発売（11月）。活動性甲状腺眼症で初の分子標的薬</td><td>眼症は早めに眼科・内分泌へ。禁煙が前提</td></tr>
+      <tr><td class="num">2025</td><td>JAMA 総説（甲状腺機能低下症）：TSH&lt;0.1 も TSH&gt;20 も心血管死が増える。LT4 内服者の18–30%は開始時 TSH 正常 → 減量・中止（deprescribing）をアルゴリズムに <span class="tag">S1</span></td><td>「念のため多めに」をしない。根拠の弱い LT4 は 25 μg ずつ減らしてみる</td></tr>
+      <tr><td class="num">2025</td><td>米国の高齢 LT4 内服者の34%が TSH 基準値未満（女性に多い） <span class="tag">S1</span></td><td>高齢者は年1回 TSH を見て過剰を減らす</td></tr>
+      <tr><td class="num">2025</td><td>ETA ガイドライン（LT4 単剤療法の最適化）：必要量を増やす食事・薬・病気、液剤・ソフトカプセルの吸収（食事の影響が少ない）</td><td>TSH が上がったら増量の前に飲み方・併用薬・胃の病気を見る（国内に LT4 液剤はない。要確認）</td></tr>
+      <tr><td class="num">2026</td><td>ATA 妊娠・産後ガイドライン（2017年版の改訂）：軽い異常を反射的に治療しない。甲状腺機能正常で抗TPO抗体陽性の不妊・流産歴に LT4 を勧めない。抗甲状腺薬の中止判断に TRAb を重視</td><td>妊娠希望の潜在性は「再検してから」。具体的な TSH 区切りは原典で要確認</td></tr>
+      <tr><td class="num">2026</td><td>JCEM 総説（甲状腺クリーゼ）：抗甲状腺薬 → 1時間以上あけてヨウ素の順番、アスピリン禁忌。日本の前向きレジストリでガイドライン準拠により30日死亡が半減 <span class="tag">S4</span></td><td>疑ったら迷わず救急へ。紹介状に誘因と服薬状況を書く</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">日本甲状腺学会『バセドウ病治療ガイドライン』と『甲状腺クリーゼ診療ガイドライン』の2019・2017年版以降の改訂は、2026年10月時点で確認できなかった（要確認）。</p>
+</section>
+
+<footer>
+  <b>出典</b>
+  <ol>
+    <li>日本甲状腺学会．甲状腺疾患診断ガイドライン（バセドウ病・甲状腺機能低下症・無痛性甲状腺炎・慢性甲状腺炎（橋本病）・亜急性甲状腺炎・潜在性甲状腺機能低下症ほか）．学会ウェブサイト（最新改定版を確認）．</li>
+    <li>日本甲状腺学会編．バセドウ病治療ガイドライン2019．南江堂，2019／<a href="https://minds.jcqhc.or.jp/?p=1758">Minds</a></li>
+    <li>日本甲状腺学会・日本内分泌学会編．甲状腺クリーゼ診療ガイドライン2017．南江堂，2017／Satoh T, et al. Endocr J 2016;63:1025-64.</li>
+    <li>Ross DS, et al. 2016 ATA guidelines for diagnosis and management of hyperthyroidism and other causes of thyrotoxicosis. Thyroid 2016;26:1343-421.</li>
+    <li>Jonklaas J, et al. Guidelines for the treatment of hypothyroidism (ATA). Thyroid 2014;24:1670-751.</li>
+    <li>Korevaar TIM, et al. American Thyroid Association 2026 guidelines for thyroid disease in preconception, pregnancy, and postpartum. Thyroid 2026;36:481-544.</li>
+    <li>Centanni M, et al. 2025 ETA guidelines for the use of levothyroxine sodium preparations in monotherapy to optimize the treatment of hypothyroidism. Eur Thyroid J 2025;14(4).</li>
+    <li>Stott DJ, et al. TRUST. N Engl J Med 2017;376:2534-44.</li>
+  </ol>
+  <b>作成者が抄読した論文（本文の S 番号）</b>
+  <ol>
+    <li value="1">S1：Chaker L, Papaleontiou M. Hypothyroidism: A Review. JAMA 2025;334:1750-60.</li>
+    <li value="2">S2：Wilson SA, Stem LA, Bruehlman RD. Hypothyroidism: Diagnosis and Treatment. Am Fam Physician 2021;103:605-13.</li>
+    <li value="3">S3：Lee SY, Pearce EN. Hyperthyroidism: A Review. JAMA 2023;330:1472-83.</li>
+    <li value="4">S4：Kopp PA, et al. Approach to the patient with thyroid storm. J Clin Endocrinol Metab 2026;111:1484-94.</li>
+    <li value="5">S5：Joshi MN, et al. Endocrine abnormalities with immune checkpoint inhibitors. Clin Endocrinol (Oxf) 2016;85:331-9.</li>
+  </ol>
+  <p>用量・適応・保険は国内添付文書と最新の算定要件を優先する。判定ツールは整理の補助で、個々の患者の判断は診察で行う。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id);};
+  var form = $("f");
+  var EXAMPLE = {tsh:"t01", ft4:"high", trab:"pos", sx:["goiter"], bg:[], med:[]};
+
+  function radio(name){ var el = form.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : null; }
+  function setRadio(name, val){ var el = form.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(el){ el.checked = true; } }
+  function setCheck(name, val){ var el = form.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(el){ el.checked = true; } }
+  function checks(name){ var o = {}; form.querySelectorAll('input[name="'+name+'"]:checked').forEach(function(el){ o[el.value] = true; }); return o; }
+  function li(cls, label, text){ return '<li><span class="pill '+cls+'">'+label+'</span><span>'+text+'</span></li>'; }
+  function alertBox(cls, text){ return '<div class="alert '+cls+'">'+text+'</div>'; }
+
+  var BETA = "β遮断薬：プロプラノロール（インデラル）10 mg 1日3回（喘息はビソプロロール＝メインテート少量、またはベラパミル＝ワソラン）";
+
+  function judge(s){
+    var r = {title:"", cls:"r-n", sub:"", diag:"", rx:[], alerts:[], missing:[]};
+    var lowTSH = (s.tsh==="t01" || s.tsh==="t04");
+    var highTSH = (s.tsh==="t10" || s.tsh==="t10p");
+    var ft4High = (s.ft4==="high" || s.ft4==="vhigh");
+    var preg = s.bg.preg, wish = s.bg.wish, old = s.bg.old, cvd = s.bg.cvd;
+
+    if(!s.tsh) r.missing.push("TSH");
+    if(!s.ft4 || s.ft4==="na") r.missing.push("FT4");
+
+    // 危険な徴候（最優先）
+    if(s.sx.storm && (ft4High || lowTSH)){
+      r.urgent = true; r.alerts.push(alertBox("bad","<b>甲状腺クリーゼを疑う</b>：JTA/JES で中毒症＋中枢神経症状1つ＋（38℃以上・脈≥130・心不全・消化器肝症状）の1つ、または後者3つで確実、後者2つで疑い → <b>満たす・迷うなら救急搬送</b>。ホルモンの値では区別できないので結果を待たない（⑧）。解熱にアスピリンは使わない。"));
+    }
+    if(s.sx.coma && (highTSH || s.ft4==="low")){
+      r.urgent = true; r.alerts.push(alertBox("bad","<b>粘液水腫性昏睡を疑う → 救急搬送</b>。病院ではヒドロコルチゾンを先に入れてから LT4 静注（⑧）。"));
+    }
+    if(s.sx.fever && s.med.atd){
+      r.urgent = true; r.alerts.push(alertBox("bad","<b>抗甲状腺薬中の発熱・咽頭痛 → 服薬を止め、その場で白血球分画</b>。好中球&lt;500/μL は無顆粒球症として入院（広域抗菌薬・G-CSF）。チアマゾール⇄PTU の切替はしない。"));
+    }
+
+    // LT4 内服中：量の調整
+    if(s.med.lt4){
+      r.title = "LT4 内服中"; r.cls = "r-y";
+      var tgt = old ? "70歳以上の目標 TSH は 4–6 程度（80歳以上は 7 前後まで許容）" : "目標 TSH は基準範囲内";
+      if(s.ft4==="low" && !highTSH){
+        r.sub = "TSH が上がらず FT4 が低い"; r.cls = "r-o";
+        r.diag = "中枢性（下垂体・視床下部）の可能性。TSH は指標にならない";
+        r.rx.push(li("p-warn","次の検査","朝のコルチゾール・ACTH、他の下垂体ホルモン。副腎不全ならヒドロコルチゾン（コートリル）を先に"));
+        r.rx.push(li("p-ok","調整","FT4 を基準範囲の上半分に合わせて 12.5–25 μg ずつ"));
+        r.rx.push(li("p-bad","紹介","内分泌（下垂体 MRI）"));
+      } else if(s.tsh==="t10p" || s.tsh==="t10"){
+        r.sub = "不足補充 → 増量の方向"; r.cls = "r-o";
+        r.diag = "TSH "+(s.tsh==="t10p"?"≥10":"4.5–9.9")+"。"+tgt;
+        r.rx.push(li("p-warn","先に確認","飲み忘れ、飲む時間（朝食30–60分前か就寝前）、鉄・Ca・Mg・PPI・リン吸着薬との間隔（4時間）、製剤の変更、体重増加、経口エストロゲン"));
+        if(old && s.tsh==="t10" && s.ft4!=="low") r.rx.push(li("p-na","調整","70歳以上で TSH 4.5–6 程度なら現状維持でよい。それ以上なら 12.5 μg 増"));
+        else r.rx.push(li("p-ok","調整","チラーヂンS を "+((old||cvd)?"12.5 μg":"12.5–25 μg")+" 増量 → 6–8週で TSH"));
+        if(preg) r.rx.push(li("p-bad","妊娠","妊娠中は約30%増量（週に2回分追加）してすぐ産婦人科・内分泌と連携。TSH は4週ごと"));
+      } else if(s.tsh==="tn"){
+        r.sub = "補充は適正 → 現状維持"; r.cls = "r-g";
+        r.diag = "TSH 基準内。"+tgt;
+        r.rx.push(li("p-ok","調整","同量で継続。TSH は6–12か月ごと（年1回）。体重変化・新しい薬・妊娠で再検"));
+        if(preg) r.rx.push(li("p-bad","妊娠","妊娠が分かったら約30%増量（週に2回分追加）し、4週ごとに TSH"));
+        else if(wish) r.rx.push(li("p-warn","妊娠希望","妊娠が分かったらすぐ受診し増量することを伝える。妊娠前は TSH を基準の下半分に"));
+      } else if(lowTSH){
+        r.sub = "過剰補充 → 減量の方向"; r.cls = (s.tsh==="t01")?"r-o":"r-y";
+        r.diag = "TSH "+(s.tsh==="t01"?"&lt;0.1：心血管死・心房細動・骨折・認知症が増える（S1）":"0.1–0.4")+"。甲状腺癌術後の TSH 抑制なら担当科の方針に従う";
+        if(s.tsh==="t01") r.rx.push(li("p-ok","調整","チラーヂンS を 25 μg 減量 → 6–8週で TSH"));
+        else r.rx.push(li("p-ok","調整", (old||cvd) ? "高齢・心疾患：12.5–25 μg 減量" : "若年で症状がなければ同量でもよい。動悸・骨粗鬆症があれば 12.5 μg 減量"));
+        r.rx.push(li("p-na","見直し","開始時の TSH が正常だった・根拠が弱い開始なら、25 μg ずつ6–8週ごとに減量・中止（deprescribing）を検討（S1）"));
+      } else {
+        r.sub = "TSH を測って調整する";
+      }
+      if(s.med.amio) r.alerts.push(alertBox("warn","アミオダロン併用：LT4 を続けながら 3–6か月ごとに TSH・FT4。アミオダロンは止めなくてよい。"));
+      if(s.med.ici) r.alerts.push(alertBox("warn","ICI 中：甲状腺炎後の機能低下として LT4 を続ける。倦怠感・低Na・低血圧があれば下垂体炎（副腎不全）を確認。"));
+      if(s.med.other) r.alerts.push(alertBox("warn","ステロイド・ドパミンで TSH が下がる／ビオチンで TSH 偽低値。中止・休薬後に再検してから量を決める。"));
+      addCommon(s, r);
+      return r;
+    }
+
+    // 抗甲状腺薬内服中
+    if(s.med.atd){
+      r.title = "抗甲状腺薬内服中"; r.cls = "r-y";
+      if(s.ft4==="low" || (highTSH && s.ft4!=="vhigh" && s.ft4!=="high")){
+        r.sub = "効きすぎ → 減量"; r.cls = "r-o";
+        r.diag = "薬剤性の機能低下。TSH 上昇は甲状腺腫の増大を招く";
+        r.rx.push(li("p-ok","調整","チアマゾール（メルカゾール）を 5 mg ずつ減量（維持 5 mg/日〜隔日 5 mg）。4–6週で FT4・TSH"));
+      } else if(ft4High){
+        r.sub = "まだ中毒症 → 継続・増量の検討";
+        r.diag = "飲み忘れ・自己中断を確認";
+        r.rx.push(li("p-ok","調整", s.ft4==="vhigh" ? "FT4≥5：チアマゾール 15 mg＋ヨウ化カリウム 50 mg/日（日本 2019）。初回に 15 mg を超えない" : "チアマゾール 15 mg/日 を継続。4–8週で FT4"));
+        r.rx.push(li("p-warn","症状",BETA));
+      } else if(s.ft4==="norm" && lowTSH){
+        r.sub = "FT4 正常化 → 漸減";
+        r.diag = "TSH は数か月遅れて戻る。FT4 で減量を決める";
+        r.rx.push(li("p-ok","調整","5 mg ずつ漸減 → 維持 5 mg/日"));
+      } else if(s.ft4==="norm"){
+        r.sub = "甲状腺機能正常 → 維持量"; r.cls = "r-g";
+        r.diag = "12–18か月以上たち TRAb 陰性なら中止を検討（寛解 30–50%。長期内服で最大 80–85%：S3）";
+        r.rx.push(li("p-ok","調整","維持量（5 mg/日〜隔日 5 mg）。中止後は再発が6か月以内に多いので1–3か月ごとに FT4"));
+      } else {
+        r.sub = "FT4 を測って調整する";
+      }
+      if(preg) r.alerts.push(alertBox("bad","妊娠中：妊娠4–15週はチアマゾールを避け PTU（チウラジール・プロパジール）かヨウ化カリウムへ。16週以降はチアマゾール。至急、内分泌・産婦人科へ。"));
+      else if(wish) r.alerts.push(alertBox("warn","妊娠希望：妊娠初期にチアマゾールがかからないよう、PTU・ヨウ化カリウムへの切替、または RAI・手術を専門医と相談。妊娠反応が出たらすぐ連絡。"));
+      r.alerts.push(alertBox("warn","開始後2か月は2週ごとに白血球分画・肝機能（添付文書の警告）。発熱・咽頭痛で中止して受診。PTU は肝障害・MPO-ANCA 血管炎に注意。"));
+      addCommon(s, r);
+      return r;
+    }
+
+    // 未治療：パターン判定
+    if(!s.tsh){
+      r.title = "TSH から"; r.sub = "TSH を測り、異常なら FT4"; r.diag = "TSH が最も感度がよい入口（S1）";
+      addCommon(s, r); return r;
+    }
+
+    if(lowTSH && ft4High){
+      r.title = "甲状腺中毒症"; r.cls = (s.ft4==="vhigh")?"r-r":"r-o";
+      if(s.sx.pain){
+        r.sub = "頸部痛あり → 亜急性甲状腺炎を疑う";
+        r.diag = "CRP・赤沈、エコー（疼痛部の低エコー域）で確認。抗甲状腺薬は効かない";
+        r.rx.push(li("p-warn","次の検査","CRP・赤沈、甲状腺エコー、TRAb（陰性を確認）"));
+        r.rx.push(li("p-ok","治療","軽症：ロキソプロフェン（ロキソニン）60 mg 1日3回など。強い痛み・発熱、1–2週で改善しない：プレドニゾロン（プレドニン）15 mg/日 → 1–2週ごとに 5 mg 減、6–8週で終了"));
+        r.rx.push(li("p-warn","症状",BETA));
+        r.rx.push(li("p-na","その後","一過性の機能低下に注意。4–6週ごとに FT4・TSH"));
+      } else if(s.trab==="pos"){
+        r.sub = "TRAb 陽性 → バセドウ病";
+        r.diag = (s.sx.goiter?"びまん性甲状腺腫＋":"")+"TRAb 陽性。"+(s.ft4==="vhigh"?"FT4≥5 の重症":"FT4&lt;5 の軽症〜中等症");
+        r.rx.push(li("p-warn","次の検査","開始前に血算（白血球分画）・肝機能。エコー（結節の有無）。眼症状の評価"));
+        if(preg){
+          r.rx.push(li("p-bad","妊娠中","妊娠4–15週：PTU（チウラジール・プロパジール）150–300 mg/日 またはヨウ化カリウム。16週以降はチアマゾール。<b>至急、内分泌・産婦人科へ</b>"));
+        } else {
+          r.rx.push(li("p-ok","第一選択", s.ft4==="vhigh" ? "チアマゾール（メルカゾール）15 mg/日＋ヨウ化カリウム（ヨウ化カリウム丸）50 mg/日" : "チアマゾール（メルカゾール）15 mg/日"));
+          if(wish) r.rx.push(li("p-warn","妊娠希望","妊娠初期にチアマゾールがかからないよう、PTU・ヨウ化カリウム、または RAI（6か月避妊）・手術を専門医と相談"));
+        }
+        r.rx.push(li("p-warn","症状",BETA));
+        r.rx.push(li("p-na","説明","発熱・咽頭痛でただちに中止して受診（無顆粒球症 0.2–0.5%、90日以内に多い：S3）。2か月は2週ごとに採血。禁煙"));
+        r.rx.push(li("p-na","根治療法","副作用・寛解しない・再発・早く治したい → RAI か手術（紹介）"));
+        if(s.ft4==="vhigh" || cvd || old) r.alerts.push(alertBox("warn","重症・高齢・心疾患：内分泌への紹介を考える。心房細動なら抗凝固（CHADS₂）とレートコントロール。"));
+      } else if(s.trab==="neg"){
+        r.sub = "TRAb 陰性・痛みなし → 無痛性甲状腺炎など";
+        var cause = [];
+        if(s.bg.post) cause.push("産後の無痛性甲状腺炎（産後2–6か月に多い）");
+        if(s.med.ici) cause.push("ICI による無痛性甲状腺炎（数週で機能低下へ移る：S5）");
+        if(s.med.amio) cause.push("アミオダロン誘発（1型＝ヨウ素で合成亢進／2型＝破壊性。型で治療が違う → 紹介）");
+        if(s.med.iod) cause.push("ヨウ素誘発（結節性甲状腺腫・潜在バセドウ病への造影剤など）");
+        if(s.med.li) cause.push("リチウムによる無痛性甲状腺炎");
+        if(s.sx.nodule) cause.push("機能性結節（中毒性腺腫・多結節）");
+        r.diag = cause.length ? "候補："+cause.join("／") : "無痛性甲状腺炎が最多。機能性結節、LT4・やせ薬など外因性も";
+        r.rx.push(li("p-warn","次の検査","2–4週で FT4 を再検（自然に下がれば無痛性）。迷えば摂取率・シンチ（低い＝甲状腺炎・ヨウ素・外因性、高い＝結節・TRAb 陰性バセドウ）。TSAb も"));
+        r.rx.push(li("p-ok","治療","抗甲状腺薬は使わない。"+BETA));
+        if(s.sx.nodule) r.rx.push(li("p-warn","結節なら","シンチで機能性結節ならチアマゾール少量（≤10 mg）でつなぎ、RAI・手術を紹介"));
+        if(s.med.ici) r.rx.push(li("p-na","ICI","多くは ICI を続けられる（腫瘍科と相談）。機能低下期に入ったら LT4"));
+      } else {
+        r.sub = "TRAb を測って原因を分ける";
+        r.diag = s.sx.goiter||s.sx.eye ? "びまん性甲状腺腫・眼症状はバセドウ病を示唆" : "痛みがなければ TRAb、結節があればエコー";
+        r.rx.push(li("p-warn","次の検査","TRAb（または TSAb）、FT3、血算・肝機能、甲状腺エコー"));
+        r.rx.push(li("p-ok","当面",BETA+"。抗甲状腺薬は原因が決まってから"));
+      }
+      if(s.sx.eye) r.alerts.push(alertBox("warn","眼症状：禁煙。複視・視力低下・眼痛・閉瞼不全は眼科＋内分泌へ（ステロイドパルス、テプロツムマブ＝テッペーザ）。活動性の眼症は RAI で悪化しうる。"));
+      addCommon(s, r); return r;
+    }
+
+    if(lowTSH && s.ft4==="norm"){
+      r.title = "潜在性機能亢進症"; r.cls = "r-y";
+      r.sub = (s.tsh==="t01") ? "TSH&lt;0.1" : "TSH 0.1–0.4";
+      r.diag = "非甲状腺疾患・ステロイド・ドパミン・妊娠初期・甲状腺炎の回復期でも起こる";
+      r.rx.push(li("p-warn","次の検査","2–3か月後に TSH・FT4・FT3 を再検。持続すれば TRAb・エコー（・摂取率）"));
+      if(s.tsh==="t01" && (old || cvd)) r.rx.push(li("p-ok","治療","TSH&lt;0.1 が持続し 65歳超・心疾患・骨粗鬆症 → 原因に応じて治療（バセドウ病ならチアマゾール少量、結節なら RAI・手術を紹介）（S3）"));
+      else if(s.tsh==="t01") r.rx.push(li("p-ok","治療","TSH&lt;0.1 が持続し症状・骨粗鬆症・心疾患があれば治療。なければ経過観察も可（S3）"));
+      else r.rx.push(li("p-na","治療", (old||cvd) ? "65歳超・心疾患なら治療を考慮。まず原因を決める" : "原則経過観察。6–12か月ごとに TSH"));
+      if(preg) r.alerts.push(alertBox("ok","妊娠初期は hCG で TSH が下がるのが普通（妊娠一過性甲状腺機能亢進症）。TRAb 陰性なら治療不要が多い。"));
+      addCommon(s, r); return r;
+    }
+
+    if(s.ft4==="low" && !highTSH){
+      r.title = "中枢性を疑う"; r.cls = "r-o";
+      r.sub = "TSH が上がらず FT4 が低い";
+      r.diag = "下垂体・視床下部の障害（ICI の下垂体炎、シーハン症候群、下垂体腫瘍）、または非甲状腺疾患（入院中・回復期）";
+      r.rx.push(li("p-bad","先に","朝のコルチゾール・ACTH、Na・血糖。<b>副腎不全があればヒドロコルチゾン（コートリル）を LT4 より先に</b>（S1・S5）"));
+      r.rx.push(li("p-warn","次の検査","LH・FSH・テストステロン／エストラジオール、プロラクチン、IGF-1、下垂体 MRI"));
+      r.rx.push(li("p-ok","治療","副腎を確認したあと LT4（チラーヂンS）。FT4 を基準範囲の上半分に"));
+      r.rx.push(li("p-bad","紹介","内分泌（早め）"));
+      if(s.med.ici) r.alerts.push(alertBox("bad","ICI 中：下垂体炎は平均9週で発症、頭痛・倦怠感・低Na・低血圧で気づく。ACTH 欠乏は持続することが多い（S5）。"));
+      addCommon(s, r); return r;
+    }
+
+    if(highTSH && s.ft4==="low"){
+      r.title = "顕性機能低下症"; r.cls = "r-o";
+      r.sub = "原発性甲状腺機能低下症";
+      var causes = [];
+      if(s.bg.tpo || s.sx.goiter) causes.push("橋本病");
+      if(s.med.iod) causes.push("ヨウ素過剰（昆布・うがい薬・造影剤）");
+      if(s.med.amio) causes.push("アミオダロン");
+      if(s.med.ici) causes.push("ICI の甲状腺炎後");
+      if(s.med.li) causes.push("リチウム");
+      if(s.bg.post) causes.push("産後甲状腺炎の低下期");
+      r.diag = causes.length ? "原因の候補："+causes.join("・") : "橋本病が最多。抗TPO抗体・抗Tg抗体で確認";
+      r.rx.push(li("p-warn","次の検査","抗TPO抗体・抗Tg抗体、甲状腺腫や結節があればエコー。脂質・CK・Na"));
+      if(s.med.ici) r.rx.push(li("p-bad","先に","ICI 中は朝のコルチゾールを確認（下垂体炎・副腎炎の合併）"));
+      var start;
+      if(old || cvd) start = "チラーヂンS 12.5–25 μg/日から（65歳以上・心疾患は 25–50 μg/日：S1）";
+      else start = "チラーヂンS 1.6 μg/kg/日（例 50 kg で 75–100 μg）。50 μg から始めて増やしてもよい";
+      if(preg) start = "妊娠中：すぐに十分量（1.6 μg/kg 以上）で開始し、産婦人科・内分泌と連携。TSH を4週ごと";
+      r.rx.push(li("p-ok","治療",start));
+      if(s.med.iod && !preg) r.rx.push(li("p-na","ヨウ素","軽症ならヨウ素を制限して4–8週で再検してから LT4 でもよい（日本で多い可逆性の低下）"));
+      if(s.med.amio) r.rx.push(li("p-na","アミオダロン","アミオダロンは続けたまま LT4"));
+      r.rx.push(li("p-na","その後","6–8週ごとに TSH で 12.5–25 μg ずつ調整。飲み方（空腹時・4時間ルール）を説明"));
+      r.alerts.push(alertBox("ok","LDL 高値は甲状腺を正常化してから再評価（<a href=\"lipid.html\" target=\"_self\">脂質異常症</a>の二次性）。"));
+      addCommon(s, r); return r;
+    }
+
+    if(highTSH && (s.ft4==="norm" || s.ft4==="na" || !s.ft4)){
+      r.title = (s.ft4==="norm") ? "潜在性機能低下症" : "TSH 高値"; r.cls = (s.tsh==="t10p")?"r-o":"r-y";
+      r.sub = (s.tsh==="t10p") ? "TSH ≥10" : "TSH 4.5–9.9（軽度）";
+      r.diag = (s.ft4==="norm") ? "まず2–3か月後に再検。甲状腺炎の回復期・ヨウ素過剰・急性疾患の回復期・加齢を除く" : "FT4 を測って顕性か潜在性かを分ける";
+      r.rx.push(li("p-warn","次の検査","2–3か月後に TSH・FT4、抗TPO抗体（陽性は顕性へ進みやすい）"));
+      if(preg){
+        r.rx.push(li("p-bad","妊娠中","妊娠期別の TSH 基準を超えていれば LT4（チラーヂンS 25–50 μg）。産婦人科・内分泌と連携"));
+      } else if(s.tsh==="t10p"){
+        if(old) r.rx.push(li("p-warn","治療","持続すれば LT4 を考える（80歳以上・症状なしは経過観察も可）。始めるなら チラーヂンS 12.5–25 μg"));
+        else r.rx.push(li("p-ok","治療","持続すれば LT4：チラーヂンS 25–50 μg/日"));
+      } else {
+        if(old) r.rx.push(li("p-na","治療","治療しない（65歳以上で利点なし：TRUST、S2）。6–12か月ごとに TSH"));
+        else if(wish) r.rx.push(li("p-warn","妊娠希望","再検で持続し抗TPO抗体陽性なら LT4 少量を相談。ATA 2026 は抗体だけ陽性で機能正常の不妊・流産歴には LT4 を勧めない"));
+        else if(s.bg.tpo) r.rx.push(li("p-warn","経過観察","原則治療しない（抗TPO抗体陽性は治療の理由にしない）。顕性へ進みやすいので6か月ごとに TSH・FT4。症状が強ければ LT4 25 μg を3–6か月試し、効かなければやめる"));
+        else r.rx.push(li("p-na","治療","原則治療しない。6–12か月ごとに TSH"));
+      }
+      if(s.med.iod) r.rx.push(li("p-na","ヨウ素","昆布・ヨウ素うがい薬をやめて再検"));
+      if(s.med.amio || s.med.li) r.rx.push(li("p-na","薬剤","アミオダロン・リチウムは続けて、3–6か月ごとに TSH。上昇が続けば LT4"));
+      addCommon(s, r); return r;
+    }
+
+    if(highTSH && ft4High){
+      r.title = "説明のつかない組み合わせ"; r.cls = "r-o";
+      r.sub = "TSH 高値＋FT4 高値";
+      r.diag = "測定干渉（ビオチン・異好性抗体）、LT4 の飲み方の乱れ、TSH 産生下垂体腫瘍、甲状腺ホルモン不応症";
+      r.rx.push(li("p-warn","次の検査","ビオチンを2日止めて別法で再検、FT3、αサブユニット"));
+      r.rx.push(li("p-bad","紹介","持続すれば内分泌（S1）"));
+      addCommon(s, r); return r;
+    }
+
+    if(s.tsh==="tn" && ft4High){
+      r.title = "FT4 だけ高い"; r.cls = "r-y";
+      r.sub = "TSH 基準内";
+      r.diag = s.med.amio ? "アミオダロンで FT4 がやや高く TSH 正常はよくある" : "ヘパリン投与後の採血、ビオチン、測定干渉、急性疾患。持続すれば TSH 産生腫瘍・不応症";
+      r.rx.push(li("p-warn","次の検査","条件を整えて再検（ビオチン中止・ヘパリン採血を避ける）、FT3"));
+      addCommon(s, r); return r;
+    }
+
+    if(s.tsh==="tn"){
+      r.title = "甲状腺機能正常"; r.cls = "r-g";
+      r.sub = (s.ft4==="norm") ? "TSH・FT4 とも基準内" : "TSH 基準内";
+      r.diag = "原発性の機能異常はほぼ否定（中枢性を疑う所見がなければ）";
+      if(s.bg.tpo || s.sx.goiter) r.rx.push(li("p-na","橋本病","機能正常の橋本病。年1回 TSH。昆布の常食を控える"));
+      if(s.sx.nodule) r.rx.push(li("p-warn","結節","甲状腺エコー。1cm 以上や悪性を疑う所見は穿刺吸引細胞診へ紹介"));
+      if(s.med.ici) r.rx.push(li("p-na","ICI","投与ごと（目安6週ごと）に TSH・FT4。倦怠感・頭痛・低Na で下垂体炎を確認"));
+      if(s.med.amio || s.med.li) r.rx.push(li("p-na","薬剤","3–6か月ごとに TSH・FT4"));
+      if(!r.rx.length) r.rx.push(li("p-na","次の一手","症状は甲状腺以外の原因を探す"));
+      addCommon(s, r); return r;
+    }
+
+    // ここまでで当てはまらない（TSH 低値＋FT4 未測定 など）
+    r.title = "FT4 を測る";
+    r.sub = lowTSH ? "TSH 低値" : "—";
+    r.diag = "FT4（・FT3）で顕性か潜在性かを分ける";
+    r.rx.push(li("p-warn","次の検査","FT4・FT3、TRAb"));
+    addCommon(s, r);
+    return r;
+  }
+
+  function addCommon(s, r){
+    if(s.med.other) r.alerts.push(alertBox("warn","ステロイド・ドパミンは TSH を下げ、高用量ビオチンは TSH 偽低値・FT4 偽高値・TRAb 偽陽性を起こす（S1・S3）。"));
+    if(s.med.ici && !s.med.lt4 && r.title!=="中枢性を疑う") r.alerts.push(alertBox("warn","ICI 中：甲状腺異常は単剤 0.3–7%、ニボルマブ＋イピリムマブで 15%、平均9週で発症（S5）。下垂体炎・副腎不全も同時に考える。"));
+    if(s.med.amio && !s.med.lt4) r.alerts.push(alertBox("warn","アミオダロン：機能低下も中毒症（1型・2型）も起こす。中毒症は内分泌へ（S3）。"));
+    if(s.bg.cvd && (r.title==="甲状腺中毒症")) r.alerts.push(alertBox("warn","心疾患：頻脈性心房細動・心不全はβ遮断薬を少量から。悪化すれば救急。"));
+  }
+
+  function read(){
+    return {tsh:radio("tsh"), ft4:radio("ft4"), trab:radio("trab"), sx:checks("sx"), bg:checks("bg"), med:checks("med")};
+  }
+
+  function render(){
+    var s = read(), r = judge(s);
+    var b = $("badge");
+    b.textContent = r.title || "—";
+    b.className = "badge "+(r.urgent ? "r-r" : (r.cls || "r-n"));
+    $("risk").innerHTML = r.sub || "—";
+    $("diag").innerHTML = r.diag || "—";
+    $("alerts").innerHTML = r.alerts.join("");
+    $("rx").innerHTML = r.rx.join("");
+    $("missing").textContent = r.missing.length ? "未選択："+r.missing.join("・")+"が分かれば絞れる。" : "";
+    $("exmark").style.display = isExample() ? "" : "none";
+  }
+
+  function isExample(){
+    var s = read();
+    if(s.tsh!==EXAMPLE.tsh || s.ft4!==EXAMPLE.ft4 || s.trab!==EXAMPLE.trab) return false;
+    function same(o, arr){ var k = Object.keys(o); return k.length===arr.length && arr.every(function(v){return o[v];}); }
+    return same(s.sx, EXAMPLE.sx) && same(s.bg, EXAMPLE.bg) && same(s.med, EXAMPLE.med);
+  }
+
+  // 貼り付け欄
+  function norm(t){
+    return t.replace(/[０-９Ａ-Ｚａ-ｚ．％：＋／（）＜＞]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);})
+            .replace(/[−–—‐－]/g,"-")
+            .replace(/　/g," ");
+  }
+  function parsePaste(){
+    var t = norm($("paste").value || ""), got = [];
+    function num(re){ var x = t.match(re); return x ? parseFloat(x[1]) : null; }
+    var tsh = num(/TSH\s*[:=]?\s*<?\s*(\d+(?:\.\d+)?)/i);
+    if(tsh!==null){ setRadio("tsh", tsh<0.1?"t01":tsh<0.4?"t04":tsh<=4.5?"tn":tsh<10?"t10":"t10p"); got.push("TSH <b>"+tsh+"</b>"); }
+    var ft4 = num(/F-?T4\s*[:=]?\s*<?\s*(\d+(?:\.\d+)?)/i);
+    if(ft4!==null){
+      if(ft4>20){ got.push("FT4 <b>"+ft4+"</b>（pmol/L とみなし ng/dL に換算："+(ft4/12.87).toFixed(2)+"）"); ft4 = ft4/12.87; }
+      else got.push("FT4 <b>"+ft4+"</b>");
+      setRadio("ft4", ft4<0.9?"low":ft4<=1.7?"norm":ft4<5?"high":"vhigh");
+    }
+    var ft3 = num(/F-?T3\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+    if(ft3!==null) got.push("FT3 <b>"+ft3+"</b>"+(ft3>4.0?"（高値）":""));
+    var trab = num(/TRAb\s*[:=]?\s*<?\s*(\d+(?:\.\d+)?)/i);
+    if(trab!==null){ setRadio("trab", trab>=2.0?"pos":"neg"); got.push("TRAb <b>"+trab+"</b>"+(trab>=2.0?"（陽性。カットオフは試薬で確認）":"（陰性）")); }
+    else if(/TRAb\s*[:=]?\s*\(?\s*(陽性|\+)/i.test(t)){ setRadio("trab","pos"); got.push("TRAb <b>陽性</b>"); }
+    else if(/TRAb\s*[:=]?\s*\(?\s*(陰性|-)/i.test(t)){ setRadio("trab","neg"); got.push("TRAb <b>陰性</b>"); }
+    var tsab = num(/TSAb\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+    if(tsab!==null){ if(trab===null) setRadio("trab", tsab>=120?"pos":"neg"); got.push("TSAb <b>"+tsab+"%</b>"+(tsab>=120?"（陽性）":"（陰性）")); }
+    var age = num(/(\d{2,3})\s*(?:歳|才)/);
+    if(age!==null){ if(age>=70) setCheck("bg","old"); got.push("年齢 <b>"+age+"</b>"); }
+    var hr = num(/(?:脈拍|HR|心拍数?)\s*[:=]?\s*(\d{2,3})/i);
+    if(hr!==null){ got.push("脈拍 <b>"+hr+"</b>"+(hr>=130?"（≥130：クリーゼの項目）":hr<50?"（徐脈）":"")); if(hr>=130) setCheck("sx","storm"); }
+    var bt = num(/(?:体温|BT|KT)\s*[:=]?\s*(\d{2}(?:\.\d)?)/i);
+    if(bt!==null){ got.push("体温 <b>"+bt+"</b>"+(bt>=38?"（38℃以上）":bt<35?"（低体温）":"")); if(bt<35) setCheck("sx","coma"); if(bt>=38) setCheck("sx","storm"); }
+    if(/妊娠\s*(?:中|\d+\s*週)/.test(t)){ setCheck("bg","preg"); got.push("<b>妊娠中</b>"); }
+    else if(/妊娠希望|挙児希望/.test(t)){ setCheck("bg","wish"); got.push("<b>妊娠希望</b>"); }
+    if(/産後/.test(t)){ setCheck("bg","post"); got.push("<b>産後</b>"); }
+    if(/(?:TPO|TgAb|抗Tg|サイログロブリン抗体)[^\n]{0,6}(?:陽性|\+)/i.test(t)){ setCheck("bg","tpo"); got.push("抗体 <b>陽性</b>"); }
+    if(/チラーヂン|レボチロキシン|LT4/i.test(t)){ setCheck("med","lt4"); got.push("<b>LT4 内服</b>"); }
+    if(/メルカゾール|チアマゾール|MMI|チウラジール|プロパジール|PTU/i.test(t)){ setCheck("med","atd"); got.push("<b>抗甲状腺薬内服</b>"); }
+    if(/アミオダロン|アンカロン/.test(t)){ setCheck("med","amio"); got.push("<b>アミオダロン</b>"); }
+    if(/オプジーボ|ニボルマブ|キイトルーダ|ペムブロリズマブ|ヤーボイ|イピリムマブ|テセントリク|アテゾリズマブ|イミフィンジ|デュルバルマブ|ICI/i.test(t)){ setCheck("med","ici"); got.push("<b>ICI</b>"); }
+    $("readout").innerHTML = got.length ? "読み取った値："+got.join("、") : "読み取れる値がありませんでした。";
+    render();
+  }
+
+  function clearAll(){
+    form.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(function(el){ el.checked = false; });
+    $("paste").value = ""; $("readout").textContent = "";
+    render();
+  }
+
+  form.addEventListener("change", render);
+  $("clear").addEventListener("click", clearAll);
+  $("readpaste").addEventListener("click", parsePaste);
+  $("uncheck").addEventListener("click", function(){
+    document.querySelectorAll('#every input[type=checkbox]').forEach(function(el){ el.checked = false; });
+  });
+  render();
+
+})();
+</script>
+
+</body></html>

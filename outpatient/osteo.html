@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="ja"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>骨粗鬆症外来チェック</title>
+<style>
+/* 外来の机で上から順に使う1枚。上＝その場の判定、中＝毎回の確認、下＝薬の詳細と根拠 */
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --ink:#1d2226; --muted:#5d6670; --line:#dcd8d0;
+  --accent:#7b2d3a; --accent-soft:#f3e6e8;
+  --ok:#2f7a4a; --ok-bg:#e3f1e7; --warn:#9a6a00; --warn-bg:#fbf0d2;
+  --hi:#b5541b; --hi-bg:#fbe5d6; --bad:#a3262b; --bad-bg:#f8dcdc;
+  --font-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.6rem;margin:0;line-height:1.3;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent);text-wrap:balance}
+h3{font-size:1rem;margin:14px 0 6px}
+p{margin:0 0 8px}
+.lead{color:var(--muted);margin-top:6px}
+.meta{font-size:.82rem;color:var(--muted)}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px}
+nav.toc a{font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--panel)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);outline:none}
+section{scroll-margin-top:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+/* 判定ツール */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fields .full{grid-column:1/-1}
+label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+input[type=number],select{font:inherit;font-family:var(--font-num);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.checks label{flex-direction:row;align-items:center;gap:6px;color:var(--ink)}
+button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.out{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stage .badge{font-family:var(--font-num);font-size:1.4rem;padding:4px 14px;border-radius:6px;border:1px solid var(--line)}
+.r-g{background:var(--ok-bg);color:var(--ok)} .r-y{background:var(--warn-bg);color:var(--warn)}
+.r-o{background:var(--hi-bg);color:var(--hi)} .r-r{background:var(--bad-bg);color:var(--bad)}
+.r-n{background:var(--bg);color:var(--muted)}
+ul.rx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.rx li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:start;font-size:.92rem}
+.pill{font-size:.75rem;text-align:center;padding:2px 6px;border-radius:4px;white-space:nowrap;font-weight:700}
+.p-ok{background:var(--ok-bg);color:var(--ok)} .p-warn{background:var(--warn-bg);color:var(--warn)}
+.p-bad{background:var(--bad-bg);color:var(--bad)} .p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.alert{padding:8px 12px;border-radius:6px;font-size:.92rem}
+.alert.bad{background:var(--bad-bg);color:var(--bad)} .alert.warn{background:var(--warn-bg);color:var(--warn)} .alert.ok{background:var(--ok-bg);color:var(--ok)}
+/* ヒートマップ */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+thead th{background:var(--accent-soft);font-weight:700}
+table.grid td{text-align:center;font-family:var(--font-num);font-variant-numeric:tabular-nums;min-width:4.5em}
+table.grid td.on{outline:3px solid var(--ink);outline-offset:-3px}
+table.grid th{white-space:nowrap}
+/* チェックリスト */
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.cl .panel h3{margin-top:0}
+.cl ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.cl li label{flex-direction:row;align-items:flex-start;gap:8px;color:var(--ink);font-size:.92rem}
+.cl input{margin-top:5px;accent-color:var(--accent)}
+.cl small{color:var(--muted)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+details+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:8px}
+.note{font-size:.85rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-right:4px}
+ol.flow{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+footer ol{padding-left:1.4em;margin:6px 0 0}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* チップ入力（数字を打たせない） */
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:.85rem;color:var(--muted);padding:0;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+label.chip{display:inline-flex;flex-direction:row;position:relative;gap:0;color:var(--ink)}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chip span{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:.86rem;line-height:1.5;cursor:pointer;user-select:none}
+.chip span:hover{border-color:var(--accent)}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--panel);font-weight:700}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+textarea{font:inherit;font-family:var(--font-num);font-size:.85rem;width:100%;min-height:5.5em;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.readout{font-size:.82rem;color:var(--muted);margin-top:6px}
+.readout b{color:var(--ink);font-family:var(--font-num)}
+.ex{font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--warn-bg);color:var(--warn);font-weight:700}
+</style>
+
+</head><body>
+<!-- hubnav:start -->
+<style>
+/* 総合診療外来ノートの共通テーマ（Hotel ICU 共有ページの意匠に合わせる：ネイビーの見出し帯・ティール1色・白いカード・柔らかい影）
+   build_hub.py が全ページの <!-- hubnav:start --> の中に差し込む。ページ側の古いスタイルより後に置かれるので、ここが勝つ。 */
+:root{
+  --navy:#0d2b3e;--teal:#0084B5;--teal-d:#006b93;--teal-dd:#0b4a68;--tint:#e7f3f9;--tint2:#f3f9fc;
+  --bg:#f4f7f9;--panel:#ffffff;--ink:#1f2a33;--muted:#6b7782;--line:#dbe5ea;--line2:#eef3f5;
+  --accent:#0084B5;--accent-soft:#e7f3f9;
+  --ok:#2b8a57;--ok-bg:#e7f4ec;--warn:#a96a12;--warn-bg:#fcf2e5;--hi:#c26a1f;--hi-bg:#fdeee0;--bad:#c4553f;--bad-bg:#fbecea;
+  --shadow:0 1px 2px rgba(13,43,62,.06),0 8px 24px rgba(13,43,62,.07);
+  --hero1:#0b2537;--hero2:#0d3a55;--hero3:#0a5f86;
+  --font-body:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  --font-num:"Roboto Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}
+
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15.5px;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;gap:22px}
+a{color:var(--teal-d)}
+.num,.big,td.num{font-family:var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* 見出し帯（各ページの先頭 header） */
+.wrap>header{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:36px 40px 32px;
+  background:linear-gradient(120deg,var(--hero1) 0%,var(--hero2) 55%,var(--hero3) 100%);box-shadow:var(--shadow)}
+.wrap>header::before{content:"総合診療外来";display:block;font-size:12px;letter-spacing:.32em;color:#9fd8ef;font-weight:700;margin-bottom:8px}
+.wrap>header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(54,179,220,.35),rgba(54,179,220,0) 70%);pointer-events:none}
+.wrap>header h1{color:#fff;font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800;letter-spacing:.02em;line-height:1.25;margin:0}
+.wrap>header .lead{color:#dcedf5;font-size:1rem;margin:12px 0 0;max-width:46em}
+.wrap>header .meta{color:#a9cfe0;font-size:.8rem;margin:12px 0 0;letter-spacing:.03em}
+.wrap>header .meta b{color:#fff}
+
+/* 目次（ページ内） */
+nav.toc{gap:8px}
+nav.toc a{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.84rem;box-shadow:0 1px 2px rgba(13,43,62,.05)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--teal-dd);background:var(--tint2)}
+
+/* 章＝白いカード */
+.wrap>section{background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:30px 34px 28px;scroll-margin-top:64px}
+.wrap>section:has(>.tiles),.wrap>section:has(>.qr){background:none;box-shadow:none;padding:0}
+h2{font-size:1.32rem;font-weight:800;color:var(--navy);border:0;padding:0 0 0 14px;margin:0 0 18px;position:relative;line-height:1.4}
+h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:3px;background:linear-gradient(var(--teal),#36b3dc)}
+h3{font-size:1.02rem;color:var(--teal-dd);font-weight:700;margin:20px 0 8px}
+p{line-height:1.85}
+.note{color:var(--muted);font-size:.84rem;line-height:1.7}
+.tag{background:var(--tint);color:var(--teal-dd);border-radius:6px;padding:1px 7px}
+
+/* 判定ツール */
+.panel{background:var(--tint2);border:1px solid var(--line2);border-radius:16px;padding:20px 22px}
+.tool{gap:22px}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+legend,label{color:var(--muted);font-size:.82rem;font-weight:500}
+.chip span{background:var(--panel);border-color:var(--line);padding:6px 13px;font-size:.86rem;transition:all .12s}
+.chip span:hover{border-color:var(--accent);color:var(--teal-dd)}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 2px 6px rgba(0,132,181,.25)}
+input[type=number],select,textarea{border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+button{border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--teal-dd);font-weight:700;padding:7px 16px;cursor:pointer}
+button:hover{border-color:var(--accent);background:var(--tint2)}
+.stage .badge{border-radius:12px;border:0;font-weight:700;padding:6px 16px;box-shadow:inset 0 0 0 1px rgba(13,43,62,.06)}
+.alert{border-radius:12px;border-left:4px solid currentColor;padding:10px 14px;font-weight:500}
+ul.rx li{padding:8px 0;border-bottom:1px solid var(--line2)}
+ul.rx li:last-child{border-bottom:0}
+.pill{border-radius:10px;padding:3px 8px;white-space:normal;line-height:1.35;text-align:center}
+ul.rx li{grid-template-columns:minmax(5.2em,7.5em) minmax(0,1fr)}
+.readout{color:var(--muted)}
+
+/* 表 */
+.scroll{border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;font-size:.88rem;width:100%}
+th,td{border:0;border-bottom:1px solid var(--line2);padding:10px 12px;vertical-align:top}
+thead th{background:var(--tint);color:var(--teal-dd);font-weight:700;font-size:.82rem;letter-spacing:.03em;border-bottom:1px solid var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{color:var(--navy);font-weight:700;background:var(--tint2)}
+tbody tr:hover td{background:rgba(0,132,181,.035)}
+table.grid td{border-left:2px solid var(--panel);font-weight:700}
+table.grid td.on{outline:3px solid var(--navy);outline-offset:-3px}
+
+/* チェックリスト・折りたたみ */
+.cl .panel{background:var(--panel);border:1px solid var(--line)}
+.cl h3{margin-top:0}
+.cl input{accent-color:var(--teal)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+details[open]{box-shadow:var(--shadow)}
+summary{color:var(--navy);font-weight:700}
+summary::marker{color:var(--teal)}
+ol.flow li::marker{color:var(--teal);font-weight:800}
+
+footer{color:var(--muted);font-size:.8rem;border-top:0;padding:8px 4px 0}
+
+/* Home の疾患ボタン */
+.tiles{gap:14px}
+a.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 2px 4px rgba(13,43,62,.06),0 14px 32px rgba(13,43,62,.12)}
+a.tile svg{background:linear-gradient(135deg,var(--tint),var(--tint2));stroke:var(--teal);border-radius:12px}
+a.tile b{color:var(--navy);font-size:1.05rem;font-weight:800}
+a.tile small{color:var(--muted)}
+a.tile .st{color:var(--teal);letter-spacing:.04em}
+
+/* 早見表のカード */
+.qr{gap:16px}
+.card{background:var(--panel);border:0;border-top:4px solid var(--teal);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
+.card h3{color:var(--navy);font-size:1.12rem;font-weight:800;margin:0}
+.card h3 a{color:var(--teal);font-weight:700}
+.card dt{color:var(--teal-dd);font-size:.76rem;letter-spacing:.04em}
+.card dd{font-size:.88rem}
+
+@media (max-width:640px){
+  .wrap>header{padding:26px 22px 24px;border-radius:16px}
+  .wrap>section{padding:22px 18px 20px;border-radius:16px}
+  .panel{padding:16px 14px}
+  .wrap>header .meta{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){a.tile,.chip span{transition:none}a.tile:hover{transform:none}}
+</style>
+<style>
+.hubnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0d2b3e;
+  margin:-20px calc(-1*max(16px,env(safe-area-inset-left,0px))) 22px;padding:10px max(16px,env(safe-area-inset-left,0px));
+  display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;box-shadow:0 2px 12px rgba(13,43,62,.18)}
+.hubnav::-webkit-scrollbar{display:none}
+.hubnav a{flex:none;font-size:.86rem;padding:6px 13px;border-radius:999px;text-decoration:none;color:rgba(255,255,255,.78);white-space:nowrap;font-weight:500;letter-spacing:.03em}
+.hubnav a:hover,.hubnav a:focus-visible{color:#fff;background:rgba(255,255,255,.12);outline:none}
+.hubnav a.home{color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.35);margin-right:6px}
+.hubnav a[aria-current=page]{background:#fff;color:#0b4a68;font-weight:700}
+</style>
+<nav class="hubnav" aria-label="総合診療外来"><a href="../app/" target="_self" class="home">アプリへ</a><a href="index.html" target="_self" class="home">⌂ Home</a><a href="quick.html" target="_self">早見表</a><a href="htn.html" target="_self">高血圧</a><a href="ckd.html" target="_self">CKD</a><a href="hf.html" target="_self">心不全</a><a href="osteo.html" target="_self" aria-current="page">骨粗鬆症</a><a href="lipid.html" target="_self">脂質異常症</a><a href="dm.html" target="_self">糖尿病</a><a href="thyroid.html" target="_self">甲状腺</a><a href="carotid.html" target="_self">頚動脈狭窄</a><a href="plan.html" target="_self">年間検査計画</a><a href="lyte.html" target="_self">電解質</a></nav><script>(function(){var a=document.querySelector(".hubnav [aria-current]");if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-(a.parentNode.clientWidth-a.offsetWidth)/2;}})();</script>
+<!-- hubnav:end -->
+
+<div class="wrap">
+<header>
+  <h1>骨粗鬆症外来チェック</h1>
+  <p class="lead">外来のたびに上から使う1枚。①チップを選ぶ → ②毎回のチェック → ③薬の開始・切替・休薬を決める。</p>
+  <p class="meta">更新 2026-11-30 ｜ 準拠：日本骨粗鬆症学会ほか『骨粗鬆症の予防と治療ガイドライン2025年版』（2025年8月）、日本骨代謝学会『グルココルチコイド誘発性骨粗鬆症の管理と治療のガイドライン2023』、原発性骨粗鬆症の診断基準（2012年度改訂版）、ASBMR/BHOF 2024 Goal-directed treatment、顎骨壊死検討委員会ポジションペーパー2023。<b>国内の適応・用量・保険は添付文書を優先する</b>。</p>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <a href="#tool" title="その場で判定（治療適応・リスク・薬の選択）">その場で判定</a>
+  <a href="#every" title="毎回の外来でのチェック">毎回のチェック</a>
+  <a href="#dx" title="診断基準・DXA・FRAX・続発性の除外・骨代謝マーカー">診断と検査</a>
+  <a href="#start" title="薬物治療の開始基準（原発性・グルココルチコイド誘発性）">治療開始基準</a>
+  <a href="#drugs" title="薬の表（国内の代表薬と用量）">薬の表</a>
+  <a href="#order" title="使い分けと逐次療法・切替のルール">使い分け</a>
+  <a href="#renal" title="腎機能と薬">腎機能と薬</a>
+  <a href="#safety" title="顎骨壊死・非定型大腿骨骨折・休薬・drug holiday">安全性と休薬</a>
+  <a href="#refer" title="専門医への紹介基準">紹介基準</a>
+  <a href="#new" title="2024年以降の新しい知見">新しい知見</a>
+</nav>
+
+<!-- ① 判定ツール -->
+<section id="tool">
+  <h2>① その場で判定</h2>
+  <div class="panel tool">
+    <form class="fields" id="f" autocomplete="off" onsubmit="return false">
+      <fieldset class="full"><legend>年齢</legend><div class="chips">
+        <label class="chip"><input type="radio" name="age" value="a1"><span>&lt;50</span></label>
+        <label class="chip"><input type="radio" name="age" value="a2"><span>50–64</span></label>
+        <label class="chip"><input type="radio" name="age" value="a3"><span>65–74</span></label>
+        <label class="chip"><input type="radio" name="age" value="a4" checked><span>≥75</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>性別</legend><div class="chips">
+        <label class="chip"><input type="radio" name="sex" value="f" checked><span>女性（閉経後）</span></label>
+        <label class="chip"><input type="radio" name="sex" value="m"><span>男性</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>脆弱性骨折</legend><div class="chips">
+        <label class="chip"><input type="radio" name="fx" value="recent" checked><span>椎体・大腿骨近位部（2年以内）</span></label>
+        <label class="chip"><input type="radio" name="fx" value="old"><span>椎体・大腿骨近位部（それ以前）</span></label>
+        <label class="chip"><input type="radio" name="fx" value="other"><span>その他の部位</span></label>
+        <label class="chip"><input type="radio" name="fx" value="none"><span>なし</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>骨密度（YAM または Tスコア。腰椎と大腿骨の低い方）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="bmd" value="y80"><span>YAM≥80%</span></label>
+        <label class="chip"><input type="radio" name="bmd" value="y71"><span>YAM 71–79%</span></label>
+        <label class="chip"><input type="radio" name="bmd" value="y70" checked><span>YAM≤70%／T≤−2.5</span></label>
+        <label class="chip"><input type="radio" name="bmd" value="t30"><span>T≤−3.0</span></label>
+        <label class="chip"><input type="radio" name="bmd" value="na"><span>未測定</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>eGFR（BPは CCr で判断。やせた高齢者は CCr を計算）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="egfr" value="g60"><span>≥60</span></label>
+        <label class="chip"><input type="radio" name="egfr" value="g35" checked><span>35–59</span></label>
+        <label class="chip"><input type="radio" name="egfr" value="g30"><span>30–34</span></label>
+        <label class="chip"><input type="radio" name="egfr" value="g29"><span>&lt;30</span></label>
+        <label class="chip"><input type="radio" name="egfr" value="hd"><span>透析</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>ステロイド内服（3か月以上・予定を含む。プレドニゾロン換算）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="gc" value="none" checked><span>なし</span></label>
+        <label class="chip"><input type="radio" name="gc" value="lt5"><span>&lt;5 mg/日</span></label>
+        <label class="chip"><input type="radio" name="gc" value="lt75"><span>5–7.4 mg/日</span></label>
+        <label class="chip"><input type="radio" name="gc" value="ge75"><span>≥7.5 mg/日</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>追加の条件（あれば）</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="ex" value="multi"><span>複数の椎体骨折／治療中の骨折</span></label>
+        <label class="chip"><input type="checkbox" name="ex" value="famhip"><span>親の大腿骨近位部骨折</span></label>
+        <label class="chip"><input type="checkbox" name="ex" value="frax15"><span>FRAX 主要骨折≥15%</span></label>
+        <label class="chip"><input type="checkbox" name="ex" value="fall"><span>転倒が多い</span></label>
+        <label class="chip"><input type="checkbox" name="ex" value="cvd"><span>1年以内の心筋梗塞・脳卒中</span></label>
+        <label class="chip"><input type="checkbox" name="ex" value="dental"><span>抜歯など歯科処置の予定</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>現在・過去の骨粗鬆症薬</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="med" value="obp"><span>経口BP</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="ivbp"><span>静注BP</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="dmab"><span>デノスマブ</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="serm"><span>SERM</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="vitd"><span>活性型VitD3</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="pth"><span>テリパラチド・アバロパラチド歴</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="romo"><span>ロモソズマブ歴</span></label>
+      </div></fieldset>
+      <details class="full"><summary>電子カルテの値を貼る（任意）</summary>
+        <textarea id="paste" placeholder="例）78歳 女性 YAM 64% Tスコア -2.9 eGFR 52 Ca 9.1 PSL 5mg"></textarea>
+        <div><button type="button" id="readpaste">読み取る</button> <span class="note">数値を拾ってチップを選ぶ。保存しない。</span></div>
+        <div class="readout" id="readout"></div>
+      </details>
+      <div class="full"><button type="button" id="clear">選択をクリア</button> <span class="ex" id="exmark">例</span> <span class="note">初期状態は例（78歳女性・2年以内の椎体骨折・YAM≤70%・eGFR 35–59）。入力は保存しません。</span></div>
+    </form>
+    <div class="out" aria-live="polite">
+      <div class="stage"><span class="badge r-n" id="badge">—</span><div><div id="risk">—</div><div class="note" id="diag">—</div></div></div>
+      <div id="alerts"></div>
+      <ul class="rx" id="rx"></ul>
+      <p class="note" id="missing"></p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:8px">「非常に高い」の目安：2年以内の椎体・大腿骨近位部（骨盤）骨折、複数の椎体骨折・治療中の骨折、Tスコア≤−3.0、骨折＋Tスコア≤−2.5、ステロイド内服中の骨折、骨折＋転倒が多い（ASBMR/BHOF 2024・AACE 2020 を参考。JOS2025 のアルゴリズムの正確な定義は原典で要確認）。判定は整理の補助で、最終判断は診察で行う。</p>
+</section>
+
+<!-- ② 毎回のチェック -->
+<section id="every">
+  <h2>② 毎回のチェック</h2>
+  <div class="cl">
+    <div class="panel"><h3>毎回</h3><ul>
+      <li><label><input type="checkbox">転倒：この半年の転倒・ふらつき・つまずき、睡眠薬・降圧薬の過量、夜間トイレ <small>（転倒予防は薬と同じくらい効く）</small></label></li>
+      <li><label><input type="checkbox">新しい背部痛・身長低下 <small>（実測で2cm以上／若い頃から4cm以上の低下は椎体骨折を疑い胸腰椎X線）</small></label></li>
+      <li><label><input type="checkbox">服薬：経口BPは起床時の空腹で、コップ1杯（約180mL）の水、服用後30分（イバンドロン酸錠は60分）は横にならず飲食しない</label></li>
+      <li><label><input type="checkbox">飲み忘れ・自己中断がないか <small>（1年で約半数が中断する。注射・点滴への切替も選択肢）</small></label></li>
+      <li><label><input type="checkbox">デノスマブ：次回の注射日（6か月±4週）が決まっているか</label></li>
+      <li><label><input type="checkbox">太ももの付け根・大腿部の鈍痛 <small>（BP・デノスマブ長期での非定型大腿骨骨折の前ぶれ）</small></label></li>
+    </ul></div>
+    <div class="panel"><h3>3–6か月ごと</h3><ul>
+      <li><label><input type="checkbox">Ca・アルブミン・eGFR <small>（デノスマブ・活性型VitD3・骨形成促進薬で特に）</small></label></li>
+      <li><label><input type="checkbox">Ca とビタミンDが足りているか <small>（食事 Ca 700–800 mg/日。乳製品・小魚・大豆）</small></label></li>
+      <li><label><input type="checkbox">歯科：半年〜1年ごとの受診、口腔内の痛み・骨の露出がないか</label></li>
+      <li><label><input type="checkbox">骨代謝マーカー：開始・変更後 3–6か月で1回 <small>（③）</small></label></li>
+    </ul></div>
+    <div class="panel"><h3>年1回・節目</h3><ul>
+      <li><label><input type="checkbox">DXA（腰椎＋大腿骨近位部）：治療開始・変更後1年、その後は1–2年ごと。保険は令和8年改定で原則1年に1回（③の条件なら4か月に1回） <small>（同じ機種・同じ部位で比べる）</small></label></li>
+      <li><label><input type="checkbox">身長の実測・胸腰椎X線（症状や身長低下があれば）</label></li>
+      <li><label><input type="checkbox">治療目標に届いたか <small>（大腿骨・腰椎のTスコア＞−2.5、骨折歴があれば＞−2.0 を目安）</small></label></li>
+      <li><label><input type="checkbox">経口BP 5年・静注BP 3年：休薬を検討するか（⑧）</label></li>
+      <li><label><input type="checkbox">ステロイド・PPI・アロマターゼ阻害薬など骨に悪い薬が増えていないか</label></li>
+    </ul></div>
+  </div>
+  <p class="note" style="margin-top:8px"><button type="button" id="uncheck">チェックを外す</button> 次の患者に移るときに使う。</p>
+</section>
+
+<!-- ③ 診断と検査 -->
+<section id="dx">
+  <h2>③ 診断と検査</h2>
+  <h3>原発性骨粗鬆症の診断基準（2012年度改訂版。2025年版ガイドラインでも使う）</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>脆弱性骨折</th><th>骨密度の条件</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr><td>椎体 または 大腿骨近位部</td><td>問わない</td><td><b>骨粗鬆症</b></td></tr>
+      <tr><td>その他（肋骨・骨盤・上腕骨近位部・橈骨遠位端・下腿骨）</td><td>YAM 80%未満</td><td><b>骨粗鬆症</b></td></tr>
+      <tr><td>なし</td><td>YAM 70%以下 または −2.5SD以下</td><td><b>骨粗鬆症</b></td></tr>
+      <tr><td>なし</td><td>YAM 70%超〜80%未満</td><td>骨量減少（④の条件で治療）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">脆弱性骨折＝立った高さからの転倒以下の外力で起きた骨折。先に続発性骨粗鬆症と、骨軟化症・多発性骨髄腫・骨転移などの低骨量をきたす病気を除く。</p>
+
+  <details open><summary>DXA の部位・読み方・保険</summary>
+    <ul>
+      <li>腰椎（L1–4 または L2–4）と大腿骨近位部（頸部 または total hip）の2部位。<b>低い方の値</b>で判定する。</li>
+      <li>高齢者は腰椎の変形・大動脈石灰化で腰椎が高く出る → 大腿骨近位部を優先する。</li>
+      <li>両方測れないときは橈骨（前腕）。踵の超音波（QUS）・MD法はスクリーニングで、診断・経過観察には使わない。</li>
+      <li>YAM 70% ≒ Tスコア −2.5（機種・部位で少しずれる）。</li>
+      <li><b>保険（骨塩定量検査 D217。令和8年度改定）</b>：検査の種類を問わず<b>原則1年に1回</b>。次のどれかに当たれば<b>4か月に1回</b>：①治療開始から1年以内 ②新たな骨折 ③学会ガイドラインの骨折危険因子が新たに増えた ④ビスホスホネートの中断を検討 ⑤骨量を減らす・増やす薬（ステロイド・アロマターゼ阻害薬・抗アンドロゲン薬・骨形成促進薬など） ⑥骨量を減らす・増やす病気（吸収不良・全身性炎症性疾患・長期不動・人工閉経など）。改定前（令和6年度）は一律4か月に1回だった。点数は DEXA法360点で変わらない。</li>
+    </ul>
+  </details>
+  <details><summary>FRAX の使い方</summary>
+    <ul>
+      <li>10年間の主要骨折（大腿骨・椎体・前腕・上腕）と大腿骨近位部骨折の確率。骨密度なしでも計算できる（日本のモデルを選ぶ）。</li>
+      <li>日本の開始基準で使うのは <b>YAM 70–80% の骨量減少で、75歳未満、主要骨折≥15%</b> のとき。75歳以上は年齢だけで15%を超えやすいので使わない。</li>
+      <li>ステロイドは「あり／なし」でしか入らず、量が多いと過小評価になる → ステロイド内服中は④のスコアで判断。</li>
+    </ul>
+  </details>
+  <details><summary>続発性骨粗鬆症の除外（初診時に1回）</summary>
+    <ul>
+      <li><b>採血</b>：血算、Ca・P・アルブミン、ALP、Cr・eGFR、肝機能、血糖・HbA1c、25(OH)D、intact PTH、TSH。男性は総テストステロン。貧血・高蛋白・高Caがあれば蛋白分画・免疫固定（骨髄腫）。</li>
+      <li><b>尿</b>：尿Ca/Cr（高Ca尿症）。</li>
+      <li><b>見方</b>：ALP高値＋P低値＝骨軟化症を疑う／Ca高値＋PTH高値＝原発性副甲状腺機能亢進症／25(OH)D 20 ng/mL 未満は欠乏、30 未満は不足。</li>
+      <li><b>病気</b>：甲状腺機能亢進症、副甲状腺機能亢進症、クッシング症候群、性腺機能低下、糖尿病、関節リウマチ、COPD、慢性腎臓病、吸収不良・胃切除後、アルコール多飲。</li>
+      <li><b>薬</b>：ステロイド（<b>最多</b>）、PPI、アロマターゼ阻害薬（乳癌）、アンドロゲン除去療法（前立腺癌）、甲状腺ホルモン過量、抗てんかん薬、チアゾリジン、ヘパリン長期、ループ利尿薬、SGLT2阻害薬の一部（カナグリフロジン）。</li>
+      <li class="note">25(OH)D は原発性骨粗鬆症で薬を選ぶときに算定できる（回数の制限あり。要確認）。</li>
+    </ul>
+  </details>
+  <details><summary>骨代謝マーカーの使い方と保険</summary>
+    <ul>
+      <li><b>吸収マーカー</b>：TRACP-5b（<b>腎機能の影響を受けない</b>）、NTX、CTX。<b>形成マーカー</b>：P1NP（total P1NP は腎機能の影響が少ない）、BAP。</li>
+      <li><b>使いどころ</b>：①治療前の値（高ければ骨吸収抑制薬がよく効く）②開始後3–6か月で効果と服薬の確認（BP・デノスマブで吸収マーカーが下がらない→飲めていない・続発性を疑う）③デノスマブ中止後のリバウンドの監視。</li>
+      <li><b>目安</b>：骨吸収抑制薬で吸収マーカーが基準値内下半分まで下がる、または最小有意変化（TRACP-5b 約12%、NTX 約15%など）を超えて下がれば効いている。骨形成促進薬では P1NP が上がる。</li>
+      <li><b>保険</b>：治療方針を決めるときに1回、薬を始めた・変えたあと6か月以内に1回が基本（項目ごと・薬ごとに細かい規定あり。要確認）。吸収マーカーと形成マーカーを同じ日に複数とると査定されやすい。</li>
+      <li class="note">骨折の直後は数か月高値になる。日内変動（早朝高い）があるので同じ時間帯で比べる。</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ④ 治療開始基準 -->
+<section id="start">
+  <h2>④ 治療開始基準</h2>
+  <h3>原発性骨粗鬆症（ガイドライン2015年版の開始基準。2025年版でも骨格は同じ。要確認）</h3>
+  <ol class="flow">
+    <li>椎体・大腿骨近位部の脆弱性骨折 → 骨密度を問わず治療</li>
+    <li>その他の脆弱性骨折 ＋ YAM 80%未満 → 治療</li>
+    <li>骨折なし ＋ YAM 70%以下（−2.5SD以下） → 治療</li>
+    <li>骨折なし ＋ YAM 70–80% で、親の大腿骨近位部骨折 または FRAX 主要骨折≥15%（75歳未満） → 治療</li>
+  </ol>
+  <p class="note">2025年版の主な変更：Minds 方式で CQ ごとに推奨。米国（ASBMR/BHOF 2024）の初期治療アルゴリズムを取り入れ、<b>骨折リスクが非常に高い人は骨形成促進薬から始めて骨吸収抑制薬へつなぐ（anabolic first・逐次療法）</b>、治療目標を具体的に決める（goal-directed treatment）。</p>
+
+  <h3>グルココルチコイド誘発性骨粗鬆症（GIOP。ガイドライン2023）</h3>
+  <p>対象：18歳以上で経口ステロイドを3か月以上使う（予定を含む）。<b>一般的指導に加え、合計3点以上で薬を始める</b>。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>危険因子</th><th>区分と点数</th></tr></thead>
+    <tbody>
+      <tr><td>既存骨折</td><td>なし 0／あり <b>7</b></td></tr>
+      <tr><td>年齢</td><td>&lt;50歳 0／50–64歳 2／≥65歳 4</td></tr>
+      <tr><td>ステロイド量（PSL換算 mg/日）</td><td>&lt;5 0／5–7.4 1／≥7.5 4</td></tr>
+      <tr><td>腰椎骨密度（%YAM）</td><td>≥80 0／70–79 2／&lt;70 4</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>つまり <b>65歳以上、PSL 7.5mg以上、骨折あり のどれか1つで治療</b>。50–64歳は PSL 5mg 以上で3点。</li>
+    <li>推奨薬：アレンドロン酸・リセドロン酸、デノスマブ、テリパラチド（骨折リスクが特に高い人）。エルデカルシトール・SERM も選択肢。椎体骨折予防はテリパラチドとデノスマブが BP より強い。</li>
+    <li>高齢者はステロイド開始と同時に薬を始める。ステロイドを止めた後も、骨折リスクが残る間は続ける。</li>
+    <li class="note">点数の配分は2014年版のスコア法を引き継いでいる（2023年版で変更なしと理解。原典で要確認）。</li>
+  </ul>
+</section>
+
+<!-- ⑤ 薬の表 -->
+<section id="drugs">
+  <h2>⑤ 薬の表</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>薬</th><th style="min-width:15em">国内の代表薬と用量</th><th>誰に</th><th>始める条件・注意</th><th>始めた後</th><th>根拠試験</th></tr></thead>
+    <tbody>
+      <tr><td><b>経口ビスホスホネート</b></td><td>アレンドロン酸（ボナロン／フォサマック）35mg 週1（ボナロン経口ゼリーもある）・5mg 毎日／リセドロン酸（アクトネル／ベネット）17.5mg 週1・75mg 月1・2.5mg 毎日／ミノドロン酸（ボノテオ／リカルボン）50mg 4週1・1mg 毎日／イバンドロン酸（ボンビバ錠）100mg 月1<br><span class="note">エチドロン酸（ダイドロネル）は周期的投与の古い薬で、第一選択にしない</span></td><td>高リスクの第一選択。費用が安い</td><td>食道狭窄・アカラシア、30分座れない人は不可。CCr&lt;35 は避ける。低Ca・VitD欠乏を先に補正</td><td>3–6か月で吸収マーカー。5年で休薬を検討</td><td>FIT、VERT、HIP</td></tr>
+      <tr><td><b>静注ビスホスホネート</b></td><td>ゾレドロン酸（リクラスト）5mg 年1回点滴（15分以上）／イバンドロン酸（ボンビバ静注）1mg 月1静注／アレンドロン酸（ボナロン点滴静注）900μg 4週1点滴<br><span class="note">ゾメタ（ゾレドロン酸 4mg）は癌の骨病変用で骨粗鬆症の適応はない</span></td><td>内服が難しい・飲み忘れ・多剤併用、大腿骨近位部骨折の後</td><td>ゾレドロン酸は CCr&lt;35 で禁忌。投与前に Cr・Ca、水分補給。初回は発熱・筋肉痛（急性期反応）があり解熱鎮痛薬で対応</td><td>3年で休薬を検討</td><td>HORIZON-PFT、HORIZON-RFT（骨折後投与で死亡も減少）、MOVER</td></tr>
+      <tr><td><b>デノスマブ</b></td><td>デノスマブ（プラリア）60mg 6か月ごと皮下注。Ca・天然型VitD 配合錠（デノタス チュアブル）2錠/日を併用<br><span class="note">ランマーク（デノスマブ 120mg）は癌の骨病変用で別の薬。バイオシミラーの国内状況は要確認</span></td><td>腎機能低下で BP が使えない、BP で効果不十分、高リスク</td><td>投与前に Ca・25(OH)D を補正。<b>やめると骨折が増える薬</b>として始める（中止の計画まで説明）</td><td>CKD は投与1–2週後に Ca。6か月の間隔を遅らせない</td><td>FREEDOM、FREEDOM Extension（10年）</td></tr>
+      <tr><td><b>SERM</b></td><td>ラロキシフェン（エビスタ）60mg/日／バゼドキシフェン（ビビアント）20mg/日</td><td>閉経後女性で、椎体骨折のリスクが主体の比較的若い人</td><td>静脈血栓症の既往・長期臥床は禁忌。大腿骨近位部骨折を減らす根拠は弱い。男性は不可</td><td>ほてり・下肢のむくみ。手術・長期安静の前は休薬</td><td>MORE</td></tr>
+      <tr><td><b>活性型ビタミンD3</b></td><td>エルデカルシトール（エディロール）0.75μg/日（0.5μg も可）／アルファカルシドール（アルファロール／ワンアルファ）0.5–1μg/日／カルシトリオール（ロカルトロール）0.5μg/日</td><td>他の薬への上乗せ、転倒が多い人、軽症</td><td>高Ca血症（Ca製剤・サイアザイドと併用で特に）。脱水・腎機能低下で悪化</td><td>開始1か月と3か月ごとに Ca・Cr</td><td>エルデカルシトール vs アルファカルシドール（Matsumoto 2011）</td></tr>
+      <tr><td><b>テリパラチド</b>（骨形成）</td><td>テリパラチド 20μg 毎日自己注射（フォルテオ／テリパラチドBS「モチダ」）／56.5μg 週1院内注射・28.2μg 週2回自己注射（テリボン）。<b>生涯で24か月まで</b></td><td>骨折リスクが非常に高い、GIOP、骨形成促進薬が必要でロモソズマブが使えない</td><td>高Ca血症、骨パジェット病、原因不明のALP高値、骨への放射線治療歴、骨の悪性腫瘍は不可。起立性低血圧・悪心</td><td>終了後は必ず骨吸収抑制薬へ</td><td>Neer 2001、VERO（リセドロン酸より椎体骨折が少ない）、TOWER、GIOP の Saag 2007</td></tr>
+      <tr><td><b>アバロパラチド</b>（骨形成）</td><td>アバロパラチド 80μg 毎日自己注射（オスタバロ）。<b>最長18か月</b></td><td>同上。大腿骨の骨密度も上げたい人</td><td>テリパラチドと同様。動悸・起立性低血圧</td><td>終了後は骨吸収抑制薬へ</td><td>ACTIVE、ACTIVExtend</td></tr>
+      <tr><td><b>ロモソズマブ</b>（形成＋吸収抑制）</td><td>ロモソズマブ 210mg（105mg×2本）月1回皮下注（イベニティ）。<b>12か月まで</b></td><td>骨折リスクが非常に高い人の第一選択</td><td>1年以内の心筋梗塞・脳卒中は使わない。虚血性心疾患・脳血管疾患のリスクが高い人は慎重に。低Ca補正</td><td>12か月で骨吸収抑制薬へ</td><td>FRAME、ARCH（アレンドロン酸より骨折が少ない）、BRIDGE（男性）</td></tr>
+      <tr><td><b>ビタミンK2</b></td><td>メナテトレノン（グラケー）45mg/日 分3 食後</td><td>VitK 不足・軽症。他剤への上乗せ</td><td><b>ワルファリン服用中は禁忌</b>。脂肪と一緒でないと吸収されにくい</td><td>—</td><td>国内の椎体骨折の試験（Shiraki 2000）。効果は弱い</td></tr>
+      <tr><td><b>カルシトニン</b></td><td>エルカトニン（エルシトニン注20S）週1回筋注</td><td>新しい椎体骨折の痛み（効能は「骨粗鬆症における疼痛」）</td><td>骨折を減らす根拠は乏しい。痛みが取れたらやめる</td><td>—</td><td>—</td></tr>
+      <tr><td><b>Ca・天然型VitD</b></td><td>L-アスパラギン酸Ca（アスパラ-CA）・乳酸Ca。デノスマブにはデノタス チュアブル</td><td>食事の Ca が足りない人</td><td>活性型VitD3 と併用で高Ca。Ca 製剤の上乗せは便秘・結石</td><td>Ca を確認</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">骨形成促進薬の国内適応は「骨折の危険性の高い骨粗鬆症」。目安は、骨密度 −2.5SD以下で脆弱性骨折1個以上、腰椎骨密度 −3.3SD未満、既存椎体骨折2個以上、グレード3の椎体骨折など（添付文書で確認）。カルシウム製剤・天然型ビタミンD（800–1000 IU/日。サプリは保険外）は食事で足りない人に足す。</p>
+</section>
+
+<!-- ⑥ 使い分け -->
+<section id="order">
+  <h2>⑥ 使い分けと逐次療法</h2>
+  <ol class="flow">
+    <li><b>非常に高リスク</b>（2年以内の椎体・大腿骨骨折、多発椎体骨折、T≤−3.0 など）→ <b>骨形成促進薬から始める</b>：ロモソズマブ12か月（心血管イベント後はテリパラチド24か月／アバロパラチド18か月）→ デノスマブ または BP。</li>
+    <li><b>高リスク</b>（④の開始基準に該当）→ 経口BP。飲めない・続かない → 静注BP。腎機能低下・BP不可 → デノスマブ。若い閉経後女性で椎体中心 → SERM。</li>
+    <li><b>大腿骨近位部骨折の後</b> → ゾレドロン酸 または デノスマブを優先。骨折後2週以降で始めてよい。リハビリ・転倒予防とセットで（骨折リエゾン）。</li>
+    <li><b>目標に届かない・治療中に骨折</b> → 服薬の確認と続発性の再検索 → より強い薬へ（BP→デノスマブ、または骨形成促進薬）。</li>
+  </ol>
+  <h3>切替のルール</h3>
+  <ul>
+    <li><b>骨形成促進薬のあとは必ず骨吸収抑制薬</b>（止めると増えた骨が数か月で失われる）。</li>
+    <li><b>デノスマブ → テリパラチドの直接切替は避ける</b>（大腿骨の骨密度が下がる：DATA-Switch）。デノスマブ後に骨形成促進薬が要るならロモソズマブ（伸びは小さい）、またはデノスマブに上乗せを専門医と相談。</li>
+    <li>BP の後のロモソズマブ・テリパラチドは使えるが、骨密度の伸びは初回投与より小さい。</li>
+    <li>活性型VitD3 は他剤への上乗せとして使ってよい（BP・デノスマブとの併用で高Caに注意）。</li>
+  </ul>
+</section>
+
+<!-- ⑦ 腎機能 -->
+<section id="renal">
+  <h2>⑦ 腎機能と薬</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>薬</th><th>CCr/eGFR ≥35</th><th>30–34</th><th>&lt;30・透析</th></tr></thead>
+    <tbody>
+      <tr><td>経口BP</td><td>使える</td><td>避ける（アレンドロン酸・ミノドロン酸は CCr&lt;35 非推奨）</td><td>リセドロン酸は高度腎障害で禁忌。原則使わない</td></tr>
+      <tr><td>ゾレドロン酸</td><td>使える（投与前Cr）</td><td><b>禁忌（CCr&lt;35）</b></td><td>禁忌</td></tr>
+      <tr><td>デノスマブ</td><td>調整不要</td><td>調整不要。Ca を確認</td><td><b>重い低Ca血症のリスク</b>。投与前に Ca・P・PTH・25(OH)D、活性型VitD3 と Ca で補い、1–2週後に Ca。CKD-MBD（骨軟化・無形成骨）を先に除く。透析は腎臓内科と相談</td></tr>
+      <tr><td>エルデカルシトール</td><td>使える</td><td>高Caに注意</td><td>高Ca・腎機能悪化に注意。透析は腎臓内科と相談</td></tr>
+      <tr><td>テリパラチド・アバロパラチド</td><td>使える</td><td>慎重に</td><td>高度腎障害は慎重投与（添付文書で確認）</td></tr>
+      <tr><td>ロモソズマブ</td><td>調整不要</td><td>調整不要</td><td>低Ca血症に注意。心血管リスクが高い集団である点も考える</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">BP の腎機能は体重を入れた CCr（Cockcroft-Gault）で見る。やせた高齢女性は eGFR が CCr より高く出る。</p>
+</section>
+
+<!-- ⑧ 安全性 -->
+<section id="safety">
+  <h2>⑧ 安全性と休薬</h2>
+  <details open><summary>顎骨壊死（ONJ）</summary>
+    <ul>
+      <li>骨粗鬆症の用量での頻度は低い（1万人年あたり1–10程度）。癌の骨転移用の高用量とは別物。</li>
+      <li>危険因子：抜歯・歯周病・入れ歯の不適合、ステロイド、糖尿病、喫煙、長期投与。</li>
+      <li>始める前に歯科受診と口腔衛生。<b>2023ポジションペーパー：抜歯などの前でも原則休薬しない</b>（休薬で骨折が増える害の方が大きい）。リスクが高い人は歯科と相談し、デノスマブは次の注射の前の時期に処置する。</li>
+    </ul>
+  </details>
+  <details><summary>非定型大腿骨骨折（AFF）</summary>
+    <ul>
+      <li>BP 3–5年以上、デノスマブ長期、ステロイド併用、アジア人、大腿骨の弯曲で増える。</li>
+      <li>前ぶれ：太もも・鼠径部の鈍痛。<b>痛みがあれば両側の大腿骨X線</b>（片側に出たら反対側も）。</li>
+      <li>見つかれば BP・デノスマブを止め、整形外科へ。その後はテリパラチド等を検討。</li>
+    </ul>
+  </details>
+  <details><summary>治療期間と drug holiday</summary>
+    <ul>
+      <li><b>BP</b>：経口5年・ゾレドロン酸3年で再評価。治療中の骨折なし・大腿骨Tスコア＞−2.5・高リスクでない → 休薬（2–3年）を検討。高リスクは経口10年・静注6年まで継続。休薬中は1–2年ごとに DXA・マーカー、骨折や骨密度低下で再開。</li>
+      <li><b>デノスマブ</b>：<b>休薬はしない</b>。やめるなら最終投与から6か月でゾレドロン酸5mg（または経口BPを1–2年）。投与後3・6か月にマーカーを測り、上がれば追加。中止後の多発椎体骨折は数か月で起きる。</li>
+      <li><b>骨形成促進薬</b>：期間の上限あり（テリパラチド24か月、アバロパラチド18か月、ロモソズマブ12か月）。終了後は骨吸収抑制薬へ。</li>
+      <li><b>SERM・活性型VitD3</b>：決まった上限はない。年1回効果と副作用を見直す。</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ⑨ 紹介基準 -->
+<section id="refer">
+  <h2>⑨ 紹介基準</h2>
+  <ul>
+    <li>続発性を疑う：Ca 高値・PTH 高値、原因不明の ALP 高値・P 低値（骨軟化症）、M蛋白、若年・閉経前・男性で原因が分からない</li>
+    <li>治療中に骨折を繰り返す、骨密度が下がり続ける</li>
+    <li>eGFR&lt;30・透析で薬の選択に迷う（CKD-MBD の評価）</li>
+    <li>非定型大腿骨骨折・顎骨壊死を疑う（整形外科・口腔外科）</li>
+    <li>デノスマブ中止後の管理が難しい、骨形成促進薬の導入（自己注射の指導ができない場合）</li>
+  </ul>
+</section>
+
+<!-- ⑩ 新しい知見 -->
+<section id="new">
+  <h2>⑩ 新しい知見（2024年以降）</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>年</th><th>内容</th><th>外来での意味</th></tr></thead>
+    <tbody>
+      <tr><td class="num">2023</td><td>GIOP ガイドライン2023：名称を「グルココルチコイド誘発性」に。スコア法を継続し、高齢者はステロイドと同時に治療開始</td><td>65歳以上のステロイド長期例は全員に薬</td></tr>
+      <tr><td class="num">2023</td><td>顎骨壊死検討委員会ポジションペーパー2023：骨吸収抑制薬は歯科処置の前でも原則休薬しない</td><td>「歯医者に行くから止める」をしない</td></tr>
+      <tr><td class="num">2024</td><td>FDA：進行CKD（特に透析）でのデノスマブによる重い低Ca血症に枠付き警告</td><td>eGFR&lt;30 では Ca を測ってから・測りながら使う</td></tr>
+      <tr><td class="num">2024</td><td>ASBMR/BHOF Goal-directed treatment：目標Tスコア（＞−2.5、骨折歴で＞−2.0目安）に届く薬を初めから選ぶ。非常に高リスクは骨形成促進薬から</td><td>「まずBP」で全員を始めない</td></tr>
+      <tr><td class="num">2025</td><td>骨粗鬆症の予防と治療ガイドライン2025年版（10年ぶり、8月刊行、Minds 2026年9月掲載）。治療アルゴリズム、anabolic first、治療目標を導入</td><td>非常に高リスクはロモソズマブ／アバロパラチド／テリパラチドから始め、骨吸収抑制薬へつなぐ</td></tr>
+      <tr><td class="num">2025–26</td><td>デノスマブのバイオシミラー：海外で多数発売。国内は高用量（骨転移用）の後続品が承認。骨粗鬆症用（60mg、プラリアの後続品）は5製品が2026年12月2日の薬事審議会部会で報告予定と報道（承認・薬価収載は未確認）</td><td>国内の承認・薬価を確認して選ぶ（要確認）</td></tr>
+      <tr><td class="num">2026</td><td>テリボン（週1・週2回テリパラチド）の投与期間延長の国内第3相が開始。オスタバロは販売元が承継</td><td>現時点の上限期間は変わらない</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>
+  <b>出典</b>
+  <ol>
+    <li>日本骨粗鬆症学会・日本骨代謝学会・骨粗鬆症財団『骨粗鬆症の予防と治療ガイドライン2025年版』2025／<a href="https://minds.jcqhc.or.jp/?p=16156">Minds 掲載</a></li>
+    <li>日本骨代謝学会『グルココルチコイド誘発性骨粗鬆症の管理と治療のガイドライン2023』南山堂／<a href="https://minds.jcqhc.or.jp/news-15504/">Minds</a></li>
+    <li>宗圓聰ほか．原発性骨粗鬆症の診断基準（2012年度改訂版）．Osteoporosis Jpn 2013;21:9-21.</li>
+    <li>Cosman F, et al. Goal-directed osteoporosis treatment: ASBMR/BHOF task force position statement 2024. J Bone Miner Res 2024;39:1393-1405.</li>
+    <li>顎骨壊死検討委員会．骨吸収抑制薬関連顎骨壊死の病態と管理：顎骨壊死検討委員会ポジションペーパー2023.</li>
+    <li>Camacho PM, et al. AACE/ACE Clinical Practice Guidelines for Postmenopausal Osteoporosis—2020 Update. Endocr Pract 2020.</li>
+    <li>Saag KG, et al. ARCH. N Engl J Med 2017;377:1417-27／Cosman F, et al. FRAME. N Engl J Med 2016;375:1532-43.</li>
+    <li>Kendler DL, et al. VERO. Lancet 2018;391:230-40／Leder BZ, et al. DATA-Switch. Lancet 2015;386:1147-55.</li>
+    <li>Lyles KW, et al. HORIZON-RFT. N Engl J Med 2007;357:1799-809.</li>
+    <li>Adler RA, et al. Managing osteoporosis in patients on long-term bisphosphonate treatment. J Bone Miner Res 2016;31:16-35.</li>
+    <li>FDA Drug Safety Communication: Prolia（denosumab）severe hypocalcemia in patients with advanced CKD, 2024.</li>
+    <li>令和8年厚生労働省告示第69号（診療報酬の算定方法 別表第一 D217 注）／<a href="https://www.mhlw.go.jp/content/12400000/001686842.pdf">告示</a>、令和8年3月5日 保医発0305第6号 別添1 D217 (1)（ア〜カ）／<a href="https://www.mhlw.go.jp/content/12400000/001757385.pdf">留意事項通知</a>（<a href="https://www.mhlw.go.jp/stf/newpage_67729.html">掲載ページ</a>）</li>
+  </ol>
+  <p>用量・適応・保険は国内添付文書と最新の算定要件を優先する。判定ツールは整理の補助で、個々の患者の判断は診察で行う。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id);};
+  var form = $("f");
+  var EXAMPLE = {age:"a4", sex:"f", fx:"recent", bmd:"y70", egfr:"g35", gc:"none"};
+
+  function radio(name){ var el = form.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : null; }
+  function setRadio(name, val){ var el = form.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(el){ el.checked = true; } }
+  function checks(name){ var o = {}; form.querySelectorAll('input[name="'+name+'"]:checked').forEach(function(el){ o[el.value] = true; }); return o; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function li(cls, label, text){ return '<li><span class="pill '+cls+'">'+label+'</span><span>'+text+'</span></li>'; }
+  function alertBox(cls, text){ return '<div class="alert '+cls+'">'+text+'</div>'; }
+
+  function judge(s){
+    var r = {indicated:null, diag:"", level:null, rx:[], alerts:[], missing:[], giop:null};
+    var fxSevere = (s.fx==="recent" || s.fx==="old");
+    var anyFx = (s.fx && s.fx!=="none");
+    var lowBmd = (s.bmd==="y70" || s.bmd==="t30");
+
+    if(!s.fx) r.missing.push("脆弱性骨折");
+    if(!s.bmd) r.missing.push("骨密度");
+    if(!s.age) r.missing.push("年齢");
+    if(!s.egfr) r.missing.push("eGFR");
+    if(!s.sex) r.missing.push("性別");
+    if(!s.gc) r.missing.push("ステロイド");
+
+    // 原発性の診断と開始基準
+    var primary = null;
+    if(fxSevere){ primary = true; r.diag = "骨粗鬆症（椎体・大腿骨近位部の脆弱性骨折）"; }
+    else if(s.fx==="other" && (s.bmd==="y71" || lowBmd)){ primary = true; r.diag = "骨粗鬆症（その他の脆弱性骨折＋YAM 80%未満）"; }
+    else if(lowBmd){ primary = true; r.diag = "骨粗鬆症（YAM 70%以下／T≤−2.5）"; }
+    else if(s.bmd==="y71"){
+      var fraxOK = s.ex.frax15 && s.age!=="a4";
+      if(s.ex.famhip || fraxOK){ primary = true; r.diag = "骨量減少＋"+(s.ex.famhip?"親の大腿骨近位部骨折":"FRAX≥15%")+" → 治療基準に該当"; }
+      else { primary = false; r.diag = "骨量減少（YAM 71–79%）。親の大腿骨骨折・FRAX（75歳未満）を確認"; if(s.ex.frax15 && s.age==="a4") r.diag += "。75歳以上は FRAX で判断しない"; }
+    }
+    else if(s.bmd==="y80"){ primary = false; r.diag = (s.fx==="other") ? "骨密度は保たれている（その他の骨折は骨折の原因を確認）" : "骨密度は正常範囲"; }
+    else if(s.bmd==="na" || !s.bmd){ primary = null; r.diag = "DXA（腰椎＋大腿骨近位部）で判定する"; }
+
+    // GIOP スコア
+    if(s.gc && s.gc!=="none"){
+      var sc = 0, unknown = [];
+      if(s.fx){ sc += anyFx ? 7 : 0; } else unknown.push("骨折");
+      if(s.age){ sc += {a1:0,a2:2,a3:4,a4:4}[s.age]; } else unknown.push("年齢");
+      sc += {lt5:0,lt75:1,ge75:4}[s.gc];
+      if(s.bmd && s.bmd!=="na"){ sc += {y80:0,y71:2,y70:4,t30:4}[s.bmd]; } else unknown.push("骨密度");
+      r.giop = sc;
+      var giopTxt = "GIOP スコア "+sc+"点"+(unknown.length?"（"+unknown.join("・")+"不明のため最低値）":"");
+      if(sc>=3){ r.giopTxt = giopTxt; }
+      else { r.alerts.push(alertBox("ok", giopTxt+"。3点未満は一般的指導と経過観察（DXA を6–12か月ごと）。"+(unknown.length?"不明な項目が分かれば点が上がる可能性あり。":""))); }
+    }
+
+    var giopTreat = (r.giop!==null && r.giop>=3);
+    if(primary===true || giopTreat) r.indicated = true;
+    else if(primary===false && (r.giop===null || r.giop<3)) r.indicated = false;
+    else r.indicated = null;
+
+    // リスクの高さ
+    var very = (s.fx==="recent") || s.ex.multi || s.bmd==="t30" || (anyFx && lowBmd) || (anyFx && s.gc && s.gc!=="none") || (anyFx && s.ex.fall);
+    if(very && (r.indicated!==false)){ r.level = "very"; r.indicated = true; }
+    else if(r.indicated===true) r.level = "high";
+    else if(r.indicated===false) r.level = "low";
+    else r.level = null;
+
+    if(r.giopTxt){ r.alerts.unshift(alertBox("warn", r.giopTxt+" → 3点以上で治療。"+(r.level==="very" ? "骨折リスクが非常に高いのでテリパラチド（GIOP で根拠が多い）などの骨形成促進薬から。" : "第一選択はアレンドロン酸／リセドロン酸。骨折リスクが高ければデノスマブ・テリパラチド。"))); }
+
+    // 薬の選択
+    var renalBad = (s.egfr==="g30" || s.egfr==="g29" || s.egfr==="hd");
+    var severeRenal = (s.egfr==="g29" || s.egfr==="hd");
+    var usesDmab = false;
+
+    if(r.level==="very"){
+      if(s.ex.cvd){
+        r.rx.push(li("p-ok","第一選択", s.med.pth ? "PTH 製剤の残り期間があればテリパラチド（フォルテオ・テリボン。生涯24か月）／アバロパラチド（オスタバロ。18か月）。使い切っていればデノスマブ（プラリア）" : "テリパラチド（フォルテオ・テリボン）20μg 毎日（24か月）またはアバロパラチド（オスタバロ）80μg 毎日（18か月）"));
+        r.rx.push(li("p-bad","避ける","ロモソズマブ（1年以内の心筋梗塞・脳卒中）"));
+      } else if(s.med.romo){
+        r.rx.push(li("p-ok","第一選択", s.med.pth ? "骨形成促進薬は使用済み → デノスマブ（プラリア）"+(renalBad?"":" または ゾレドロン酸（リクラスト）") : "テリパラチド（フォルテオ・テリボン）／アバロパラチド（オスタバロ）（ロモソズマブは12か月で終了済み）"));
+      } else {
+        r.rx.push(li("p-ok","第一選択","ロモソズマブ（イベニティ）210mg 月1回×12か月"+(s.gc && s.gc!=="none" ? "（GIOP ではテリパラチドの根拠が多い）" : "")));
+        r.rx.push(li("p-warn","代わり", s.med.pth ? "PTH 製剤は使用歴あり（残り期間を確認）。デノスマブ（プラリア）" : "テリパラチド（フォルテオ・テリボン。24か月）／アバロパラチド（オスタバロ。18か月）。心血管リスクが高い人はこちら"));
+      }
+      r.rx.push(li("p-warn","その後", renalBad ? "必ず骨吸収抑制薬へ：デノスマブ（プラリア）（BP は腎機能で使えない）" : "必ず骨吸収抑制薬へ：デノスマブ（プラリア） または BP（ゾレドロン酸＝リクラスト など）"));
+      if(s.med.dmab) r.rx.push(li("p-bad","注意","デノスマブ使用中 → テリパラチドへの直接切替は大腿骨の骨密度が下がる。ロモソズマブを選ぶか、デノスマブ継続で上乗せを専門医と相談"));
+      if(renalBad) usesDmab = true;
+    } else if(r.level==="high"){
+      if(!renalBad){
+        if(s.fx==="old" || s.fx==="recent"){
+          r.rx.push(li("p-ok","第一選択","経口BP（アレンドロン酸＝ボナロン・フォサマック 35mg 週1／リセドロン酸＝アクトネル・ベネット 17.5mg 週1）。大腿骨近位部骨折後ならゾレドロン酸（リクラスト）5mg 年1回を優先"));
+        } else {
+          r.rx.push(li("p-ok","第一選択","経口BP（アレンドロン酸＝ボナロン・フォサマック 35mg 週1／リセドロン酸＝アクトネル・ベネット 17.5mg 週1・75mg 月1）"));
+        }
+        r.rx.push(li("p-warn","代わり","飲めない・続かない → ゾレドロン酸（リクラスト）年1回点滴／イバンドロン酸（ボンビバ静注）月1静注。BP 不可・効果不十分 → デノスマブ（プラリア）60mg 6か月ごと"));
+        if(s.sex==="f" && (s.age==="a2" || s.age==="a1") && s.fx!=="old" && s.fx!=="recent") r.rx.push(li("p-warn","別案","閉経後で比較的若く、椎体骨折の予防が主 → SERM（エビスタ・ビビアント。静脈血栓症の既往がなければ）"));
+      } else {
+        r.rx.push(li("p-ok","第一選択","デノスマブ（プラリア）60mg 6か月ごと（CCr&lt;35 で BP は使えない）"));
+        r.rx.push(li("p-warn","代わり","エルデカルシトール（エディロール。高Caに注意）。骨折リスクが高ければロモソズマブ（イベニティ。腎機能で調整不要）"));
+        usesDmab = true;
+      }
+      if(s.med.dmab) usesDmab = true;
+    } else if(r.level==="low"){
+      r.rx.push(li("p-na","薬","今は薬の適応なし。Ca 700–800mg/日・ビタミンD・運動・転倒予防"));
+      r.rx.push(li("p-na","再評価", (s.gc && s.gc!=="none") ? "ステロイド継続中は DXA を6–12か月ごと" : "DXA は2年後（閉経直後・骨に悪い薬を始めたら1年後）"));
+    } else {
+      r.rx.push(li("p-na","次の一手","DXA（腰椎＋大腿骨近位部）を測ると治療適応と薬が決まる"));
+    }
+
+    // 腎機能
+    var renalMsg = {
+      g60:["ok","腎機能による制限なし。"],
+      g35:["ok","BP は使える。ゾレドロン酸は毎回投与前に Cr を確認し、水分を十分に。やせた高齢者は CCr を計算（35未満なら BP を避ける）。"],
+      g30:["warn","CCr&lt;35 相当：ゾレドロン酸は禁忌、経口BP も避ける。デノスマブ・ロモソズマブは調整不要だが Ca を確認。"],
+      g29:["bad","eGFR&lt;30：BP は使わない。デノスマブは重い低Ca血症のリスク → 投与前に Ca・P・PTH・25(OH)D、活性型VitD3＋Ca で補い1–2週後に Ca。CKD-MBD を先に除く。"],
+      hd:["bad","透析：BP は使わない。デノスマブは重い低Ca血症（FDA 2024 枠付き警告）→ 腎臓内科と相談のうえ、Ca を測りながら。"]
+    };
+    if(s.egfr && renalMsg[s.egfr] && r.level!=="low") r.alerts.push(alertBox(renalMsg[s.egfr][0], "腎機能："+renalMsg[s.egfr][1]));
+
+    // デノスマブ中止時
+    if(s.med.dmab || usesDmab){
+      r.alerts.push(alertBox("bad","デノスマブ：中止すると数か月で多発椎体骨折が起きうる。やめるなら最終投与から6か月でゾレドロン酸5mg（腎機能が許せば。無理なら経口BP 1–2年）、3・6か月後にマーカーを確認。次回の注射を7か月以上空けない。"));
+    }
+    // 現在の薬
+    if(s.med.obp) r.alerts.push(alertBox("warn","経口BP：5年で再評価。治療中の骨折なし・大腿骨T＞−2.5・高リスクでなければ2–3年の休薬を検討。高リスクは10年まで。飲み方と飲み忘れを確認。"));
+    if(s.med.ivbp) r.alerts.push(alertBox("warn","ゾレドロン酸：3年で再評価（高リスクは6年まで）。"));
+    if(s.med.pth) r.alerts.push(alertBox("warn","PTH 製剤の使用歴：生涯の上限（テリパラチド24か月・アバロパラチド18か月）の残りを確認。終了後は骨吸収抑制薬へつないだか確認。"));
+    if(s.med.romo) r.alerts.push(alertBox("warn","ロモソズマブ：12か月で終了し、骨吸収抑制薬へつないだか確認。"));
+    if(s.med.serm && s.sex==="m") r.alerts.push(alertBox("bad","SERM は男性に適応なし。"));
+    if(s.med.serm && r.level==="very") r.alerts.push(alertBox("warn","SERM は非常に高リスクには弱い（大腿骨骨折の予防根拠が乏しい）→ 変更を検討。"));
+    if(s.med.vitd) r.alerts.push(alertBox("warn","活性型VitD3：Ca・Cr を3か月ごと。他剤と併用してよいが単独では弱い。"));
+    if(s.ex.dental) r.alerts.push(alertBox("warn","歯科処置：骨吸収抑制薬は原則休薬しない（2023ポジションペーパー）。歯科と連携し、デノスマブは次回注射の前に処置。"));
+    if(s.ex.fall) r.alerts.push(alertBox("warn","転倒が多い：薬の見直し（睡眠薬・降圧の過量）、筋力・バランス訓練、住環境、視力。ビタミンD欠乏を補正。"));
+    if(s.sex==="m" && r.indicated) r.alerts.push(alertBox("warn","男性：テストステロン・アルコール・ステロイドなど続発性を必ず確認。SERM は使えない。"));
+    if(s.age==="a1" && r.indicated) r.alerts.push(alertBox("warn","50歳未満：続発性の検索を徹底。閉経前女性・若年男性は専門医と相談。"));
+    return r;
+  }
+
+  function read(){
+    return {age:radio("age"), sex:radio("sex"), fx:radio("fx"), bmd:radio("bmd"), egfr:radio("egfr"), gc:radio("gc"), ex:checks("ex"), med:checks("med")};
+  }
+
+  function render(){
+    var s = read(), r = judge(s);
+    var b = $("badge");
+    if(r.indicated===true){ b.textContent = "治療適応あり"; b.className = "badge "+(r.level==="very"?"r-r":"r-o"); }
+    else if(r.indicated===false){ b.textContent = "薬は不要"; b.className = "badge r-g"; }
+    else { b.textContent = "判定に情報不足"; b.className = "badge r-n"; }
+    $("risk").textContent = {very:"骨折リスク：非常に高い → 骨形成促進薬から", high:"骨折リスク：高い → 骨吸収抑制薬から", low:"骨折リスク：低い〜中等度"}[r.level] || "骨折リスク：—";
+    $("diag").textContent = r.diag || "—";
+    $("alerts").innerHTML = r.alerts.join("");
+    $("rx").innerHTML = r.rx.join("");
+    $("missing").textContent = r.missing.length ? "未選択："+r.missing.join("・")+"が分かれば絞れる。" : "";
+    $("exmark").style.display = isExample() ? "" : "none";
+  }
+
+  function isExample(){
+    var s = read();
+    for(var k in EXAMPLE){ if(s[k]!==EXAMPLE[k]) return false; }
+    return Object.keys(s.ex).length===0 && Object.keys(s.med).length===0;
+  }
+
+  // 貼り付け欄
+  function norm(t){
+    return t.replace(/[０-９Ａ-Ｚａ-ｚ．％：＋／（）]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);})
+            .replace(/[−–—ー‐－]/g,function(c,i,str){ return /[\d\s:]/.test(str.charAt(i+1)) ? "-" : c; })
+            .replace(/　/g," ");
+  }
+  function parsePaste(){
+    var t = norm($("paste").value || ""), got = [], m;
+    function num(re){ var x = t.match(re); return x ? parseFloat(x[1]) : null; }
+    var age = num(/(\d{2,3})\s*(?:歳|才|y\/?o\b)/i);
+    if(age!==null){ setRadio("age", age<50?"a1":age<65?"a2":age<75?"a3":"a4"); got.push("年齢 <b>"+age+"</b>"); }
+    if(/女性|歳\s*女/.test(t)){ setRadio("sex","f"); got.push("性別 <b>女性</b>"); }
+    else if(/男性|歳\s*男/.test(t)){ setRadio("sex","m"); got.push("性別 <b>男性</b>"); }
+    var tsc = num(/T\s*-?\s*(?:スコア|score|値)\s*[:=]?\s*(-?\d+(?:\.\d+)?)/i);
+    var yam = num(/YAM\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+    if(tsc!==null && tsc<=0.5 && tsc>=-6){
+      setRadio("bmd", tsc<=-3.0?"t30":tsc<=-2.5?"y70":tsc<=-1.7?"y71":"y80"); got.push("Tスコア <b>"+tsc+"</b>");
+    } else if(yam!==null){
+      setRadio("bmd", yam<=63?"t30":yam<=70?"y70":yam<80?"y71":"y80"); got.push("YAM <b>"+yam+"%</b>"+(yam<=63?"（T≤−3.0相当の目安）":""));
+    }
+    var eg = num(/eGFR\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+    if(eg!==null){ setRadio("egfr", eg>=60?"g60":eg>=35?"g35":eg>=30?"g30":"g29"); got.push("eGFR <b>"+eg+"</b>"); }
+    if(/透析|HD\b/.test(t)){ setRadio("egfr","hd"); got.push("<b>透析</b>"); }
+    var psl = num(/(?:PSL|プレドニゾロン|プレドニン|prednisolone)\s*[:=]?\s*(\d+(?:\.\d+)?)\s*mg/i);
+    if(psl!==null){ setRadio("gc", psl<5?"lt5":psl<7.5?"lt75":"ge75"); got.push("PSL <b>"+psl+" mg</b>"); }
+    var cr = num(/\bCr\s*[:=]?\s*(\d+(?:\.\d+)?)/); if(cr!==null) got.push("Cr <b>"+cr+"</b>（CCr は体重で計算）");
+    var ca = num(/\bCa\s*[:=]?\s*(\d+(?:\.\d+)?)/); if(ca!==null) got.push("Ca <b>"+ca+"</b>"+(ca<8.5?"（低い：補正してから）":ca>10.4?"（高い：PTH を確認）":""));
+    var d25 = num(/25\s*\(?\s*OH\s*\)?\s*D\s*[:=]?\s*(\d+(?:\.\d+)?)/i); if(d25!==null) got.push("25(OH)D <b>"+d25+"</b>"+(d25<20?"（欠乏）":d25<30?"（不足）":""));
+    var alp = num(/ALP\s*[:=]?\s*(\d+(?:\.\d+)?)/i); if(alp!==null) got.push("ALP <b>"+alp+"</b>");
+    var tr = num(/TRACP-?5b\s*[:=]?\s*(\d+(?:\.\d+)?)/i); if(tr!==null) got.push("TRACP-5b <b>"+tr+"</b>");
+    $("readout").innerHTML = got.length ? "読み取った値："+got.join("、") : "読み取れる値がありませんでした。";
+    render();
+  }
+
+  function clearAll(){
+    form.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(function(el){ el.checked = false; });
+    $("paste").value = ""; $("readout").textContent = "";
+    render();
+  }
+
+  form.addEventListener("change", render);
+  $("clear").addEventListener("click", clearAll);
+  $("readpaste").addEventListener("click", parsePaste);
+  $("uncheck").addEventListener("click", function(){
+    document.querySelectorAll('#every input[type=checkbox]').forEach(function(el){ el.checked = false; });
+  });
+  render();
+
+})();
+</script>
+
+</body></html>

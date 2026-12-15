@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="ja"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>心不全外来チェック</title>
+<style>
+/* 外来の机で上から順に使う1枚。上＝その場の判定、中＝毎回の確認、下＝薬の詳細と根拠 */
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --ink:#1d2226; --muted:#5d6670; --line:#dcd8d0;
+  --accent:#7b2d3a; --accent-soft:#f3e6e8;
+  --ok:#2f7a4a; --ok-bg:#e3f1e7; --warn:#9a6a00; --warn-bg:#fbf0d2;
+  --hi:#b5541b; --hi-bg:#fbe5d6; --bad:#a3262b; --bad-bg:#f8dcdc;
+  --font-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.6rem;margin:0;line-height:1.3;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent);text-wrap:balance}
+h3{font-size:1rem;margin:14px 0 6px}
+p{margin:0 0 8px}
+.lead{color:var(--muted);margin-top:6px}
+.meta{font-size:.82rem;color:var(--muted)}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px}
+nav.toc a{font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--panel)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);outline:none}
+section{scroll-margin-top:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+/* 判定ツール */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fields .full{grid-column:1/-1}
+.fields .sub{grid-column:1/-1;font-size:.85rem;font-weight:700;margin-top:4px;border-top:1px solid var(--line);padding-top:8px}
+label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+input[type=number],select{font:inherit;font-family:var(--font-num);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+select{font-family:var(--font-body)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.checks label{flex-direction:row;align-items:center;gap:6px;color:var(--ink)}
+button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.out{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stage .badge{font-family:var(--font-num);font-size:1.4rem;padding:4px 14px;border-radius:6px;border:1px solid var(--line)}
+.r-g{background:var(--ok-bg);color:var(--ok)} .r-y{background:var(--warn-bg);color:var(--warn)}
+.r-o{background:var(--hi-bg);color:var(--hi)} .r-r{background:var(--bad-bg);color:var(--bad)}
+.r-n{background:var(--bg);color:var(--muted)}
+ul.rx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.rx li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:start;font-size:.92rem}
+.pill{font-size:.75rem;text-align:center;padding:2px 6px;border-radius:4px;white-space:nowrap;font-weight:700}
+.p-ok{background:var(--ok-bg);color:var(--ok)} .p-warn{background:var(--warn-bg);color:var(--warn)}
+.p-bad{background:var(--bad-bg);color:var(--bad)} .p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.alert{padding:8px 12px;border-radius:6px;font-size:.92rem}
+.alert.bad{background:var(--bad-bg);color:var(--bad)} .alert.warn{background:var(--warn-bg);color:var(--warn)} .alert.ok{background:var(--ok-bg);color:var(--ok)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+thead th{background:var(--accent-soft);font-weight:700}
+table.grid td{text-align:center;font-family:var(--font-num);font-variant-numeric:tabular-nums;min-width:4.5em}
+table.grid td.on{outline:3px solid var(--ink);outline-offset:-3px}
+table.grid th{white-space:nowrap}
+/* チェックリスト */
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.cl .panel h3{margin-top:0}
+.cl ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.cl li label{flex-direction:row;align-items:flex-start;gap:8px;color:var(--ink);font-size:.92rem}
+.cl input{margin-top:5px;accent-color:var(--accent)}
+.cl small{color:var(--muted)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+details+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:8px}
+.note{font-size:.85rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-right:4px}
+ol.flow{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+footer ol{padding-left:1.4em;margin:6px 0 0}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* チップ入力（数字を打たせない） */
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:.85rem;color:var(--muted);padding:0;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+label.chip{display:inline-flex;flex-direction:row;position:relative;gap:0;color:var(--ink)}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chip span{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:.86rem;line-height:1.5;cursor:pointer;user-select:none}
+.chip span:hover{border-color:var(--accent)}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--panel);font-weight:700}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+textarea{font:inherit;font-family:var(--font-num);font-size:.85rem;width:100%;min-height:5.5em;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.readout{font-size:.82rem;color:var(--muted);margin-top:6px}
+.readout b{color:var(--ink);font-family:var(--font-num)}
+.ex{font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--warn-bg);color:var(--warn);font-weight:700}
+</style>
+
+</head><body>
+<!-- hubnav:start -->
+<style>
+/* 総合診療外来ノートの共通テーマ（Hotel ICU 共有ページの意匠に合わせる：ネイビーの見出し帯・ティール1色・白いカード・柔らかい影）
+   build_hub.py が全ページの <!-- hubnav:start --> の中に差し込む。ページ側の古いスタイルより後に置かれるので、ここが勝つ。 */
+:root{
+  --navy:#0d2b3e;--teal:#0084B5;--teal-d:#006b93;--teal-dd:#0b4a68;--tint:#e7f3f9;--tint2:#f3f9fc;
+  --bg:#f4f7f9;--panel:#ffffff;--ink:#1f2a33;--muted:#6b7782;--line:#dbe5ea;--line2:#eef3f5;
+  --accent:#0084B5;--accent-soft:#e7f3f9;
+  --ok:#2b8a57;--ok-bg:#e7f4ec;--warn:#a96a12;--warn-bg:#fcf2e5;--hi:#c26a1f;--hi-bg:#fdeee0;--bad:#c4553f;--bad-bg:#fbecea;
+  --shadow:0 1px 2px rgba(13,43,62,.06),0 8px 24px rgba(13,43,62,.07);
+  --hero1:#0b2537;--hero2:#0d3a55;--hero3:#0a5f86;
+  --font-body:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  --font-num:"Roboto Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}
+
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15.5px;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;gap:22px}
+a{color:var(--teal-d)}
+.num,.big,td.num{font-family:var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* 見出し帯（各ページの先頭 header） */
+.wrap>header{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:36px 40px 32px;
+  background:linear-gradient(120deg,var(--hero1) 0%,var(--hero2) 55%,var(--hero3) 100%);box-shadow:var(--shadow)}
+.wrap>header::before{content:"総合診療外来";display:block;font-size:12px;letter-spacing:.32em;color:#9fd8ef;font-weight:700;margin-bottom:8px}
+.wrap>header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(54,179,220,.35),rgba(54,179,220,0) 70%);pointer-events:none}
+.wrap>header h1{color:#fff;font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800;letter-spacing:.02em;line-height:1.25;margin:0}
+.wrap>header .lead{color:#dcedf5;font-size:1rem;margin:12px 0 0;max-width:46em}
+.wrap>header .meta{color:#a9cfe0;font-size:.8rem;margin:12px 0 0;letter-spacing:.03em}
+.wrap>header .meta b{color:#fff}
+
+/* 目次（ページ内） */
+nav.toc{gap:8px}
+nav.toc a{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.84rem;box-shadow:0 1px 2px rgba(13,43,62,.05)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--teal-dd);background:var(--tint2)}
+
+/* 章＝白いカード */
+.wrap>section{background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:30px 34px 28px;scroll-margin-top:64px}
+.wrap>section:has(>.tiles),.wrap>section:has(>.qr){background:none;box-shadow:none;padding:0}
+h2{font-size:1.32rem;font-weight:800;color:var(--navy);border:0;padding:0 0 0 14px;margin:0 0 18px;position:relative;line-height:1.4}
+h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:3px;background:linear-gradient(var(--teal),#36b3dc)}
+h3{font-size:1.02rem;color:var(--teal-dd);font-weight:700;margin:20px 0 8px}
+p{line-height:1.85}
+.note{color:var(--muted);font-size:.84rem;line-height:1.7}
+.tag{background:var(--tint);color:var(--teal-dd);border-radius:6px;padding:1px 7px}
+
+/* 判定ツール */
+.panel{background:var(--tint2);border:1px solid var(--line2);border-radius:16px;padding:20px 22px}
+.tool{gap:22px}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+legend,label{color:var(--muted);font-size:.82rem;font-weight:500}
+.chip span{background:var(--panel);border-color:var(--line);padding:6px 13px;font-size:.86rem;transition:all .12s}
+.chip span:hover{border-color:var(--accent);color:var(--teal-dd)}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 2px 6px rgba(0,132,181,.25)}
+input[type=number],select,textarea{border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+button{border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--teal-dd);font-weight:700;padding:7px 16px;cursor:pointer}
+button:hover{border-color:var(--accent);background:var(--tint2)}
+.stage .badge{border-radius:12px;border:0;font-weight:700;padding:6px 16px;box-shadow:inset 0 0 0 1px rgba(13,43,62,.06)}
+.alert{border-radius:12px;border-left:4px solid currentColor;padding:10px 14px;font-weight:500}
+ul.rx li{padding:8px 0;border-bottom:1px solid var(--line2)}
+ul.rx li:last-child{border-bottom:0}
+.pill{border-radius:10px;padding:3px 8px;white-space:normal;line-height:1.35;text-align:center}
+ul.rx li{grid-template-columns:minmax(5.2em,7.5em) minmax(0,1fr)}
+.readout{color:var(--muted)}
+
+/* 表 */
+.scroll{border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;font-size:.88rem;width:100%}
+th,td{border:0;border-bottom:1px solid var(--line2);padding:10px 12px;vertical-align:top}
+thead th{background:var(--tint);color:var(--teal-dd);font-weight:700;font-size:.82rem;letter-spacing:.03em;border-bottom:1px solid var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{color:var(--navy);font-weight:700;background:var(--tint2)}
+tbody tr:hover td{background:rgba(0,132,181,.035)}
+table.grid td{border-left:2px solid var(--panel);font-weight:700}
+table.grid td.on{outline:3px solid var(--navy);outline-offset:-3px}
+
+/* チェックリスト・折りたたみ */
+.cl .panel{background:var(--panel);border:1px solid var(--line)}
+.cl h3{margin-top:0}
+.cl input{accent-color:var(--teal)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+details[open]{box-shadow:var(--shadow)}
+summary{color:var(--navy);font-weight:700}
+summary::marker{color:var(--teal)}
+ol.flow li::marker{color:var(--teal);font-weight:800}
+
+footer{color:var(--muted);font-size:.8rem;border-top:0;padding:8px 4px 0}
+
+/* Home の疾患ボタン */
+.tiles{gap:14px}
+a.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 2px 4px rgba(13,43,62,.06),0 14px 32px rgba(13,43,62,.12)}
+a.tile svg{background:linear-gradient(135deg,var(--tint),var(--tint2));stroke:var(--teal);border-radius:12px}
+a.tile b{color:var(--navy);font-size:1.05rem;font-weight:800}
+a.tile small{color:var(--muted)}
+a.tile .st{color:var(--teal);letter-spacing:.04em}
+
+/* 早見表のカード */
+.qr{gap:16px}
+.card{background:var(--panel);border:0;border-top:4px solid var(--teal);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
+.card h3{color:var(--navy);font-size:1.12rem;font-weight:800;margin:0}
+.card h3 a{color:var(--teal);font-weight:700}
+.card dt{color:var(--teal-dd);font-size:.76rem;letter-spacing:.04em}
+.card dd{font-size:.88rem}
+
+@media (max-width:640px){
+  .wrap>header{padding:26px 22px 24px;border-radius:16px}
+  .wrap>section{padding:22px 18px 20px;border-radius:16px}
+  .panel{padding:16px 14px}
+  .wrap>header .meta{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){a.tile,.chip span{transition:none}a.tile:hover{transform:none}}
+</style>
+<style>
+.hubnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0d2b3e;
+  margin:-20px calc(-1*max(16px,env(safe-area-inset-left,0px))) 22px;padding:10px max(16px,env(safe-area-inset-left,0px));
+  display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;box-shadow:0 2px 12px rgba(13,43,62,.18)}
+.hubnav::-webkit-scrollbar{display:none}
+.hubnav a{flex:none;font-size:.86rem;padding:6px 13px;border-radius:999px;text-decoration:none;color:rgba(255,255,255,.78);white-space:nowrap;font-weight:500;letter-spacing:.03em}
+.hubnav a:hover,.hubnav a:focus-visible{color:#fff;background:rgba(255,255,255,.12);outline:none}
+.hubnav a.home{color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.35);margin-right:6px}
+.hubnav a[aria-current=page]{background:#fff;color:#0b4a68;font-weight:700}
+</style>
+<nav class="hubnav" aria-label="総合診療外来"><a href="../app/" target="_self" class="home">アプリへ</a><a href="index.html" target="_self" class="home">⌂ Home</a><a href="quick.html" target="_self">早見表</a><a href="htn.html" target="_self">高血圧</a><a href="ckd.html" target="_self">CKD</a><a href="hf.html" target="_self" aria-current="page">心不全</a><a href="osteo.html" target="_self">骨粗鬆症</a><a href="lipid.html" target="_self">脂質異常症</a><a href="dm.html" target="_self">糖尿病</a><a href="thyroid.html" target="_self">甲状腺</a><a href="carotid.html" target="_self">頚動脈狭窄</a><a href="plan.html" target="_self">年間検査計画</a><a href="lyte.html" target="_self">電解質</a></nav><script>(function(){var a=document.querySelector(".hubnav [aria-current]");if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-(a.parentNode.clientWidth-a.offsetWidth)/2;}})();</script>
+<!-- hubnav:end -->
+
+<div class="wrap">
+<header>
+  <h1>心不全外来チェック</h1>
+  <p class="lead">慢性心不全の外来で上から使う1枚。①チップで所見と今の内服を選ぶ → ②毎回のチェック → ③④で4本柱（ファンタスティックフォー）を足す・増やす。</p>
+  <p class="meta">更新 2026-10-22 ｜ 準拠：日本循環器学会/日本心不全学会『2025年改訂版 心不全診療ガイドライン』、2026 ESC 心不全ガイドライン（2026-08公開）、2022 AHA/ACC/HFSA。<b>用量・適応は国内添付文書を優先</b>する。海外ガイドラインの記載は「海外」と明記した。</p>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <a href="#tool" title="その場で判定（LVEF分類・次の一手・注意）">その場で判定</a>
+  <a href="#every" title="毎回・3–6か月ごと・年1回のチェック">毎回のチェック</a>
+  <a href="#pillars" title="ファンタスティックフォー（HFrEFの4本柱）の表">4本柱の表</a>
+  <a href="#titrate" title="始め方・増やし方・副作用が出たときに減らす順番">始め方・増量</a>
+  <a href="#hfpef" title="HFmrEF・HFpEF・HFimpEFの治療">HFpEFなど</a>
+  <a href="#other" title="利尿薬・追加の薬・デバイス・避ける薬">追加の薬</a>
+  <a href="#refer" title="悪化のサイン・シックデイ・専門医への紹介">悪化と紹介</a>
+  <a href="#new" title="2024年以降の新しい知見">新しい知見</a>
+</nav>
+
+<!-- ① 判定ツール -->
+<section id="tool">
+  <h2>① その場で判定</h2>
+  <div class="panel tool">
+    <form class="fields" id="f" autocomplete="off" onsubmit="return false">
+      <fieldset class="full"><legend>LVEF</legend><div class="chips">
+        <label class="chip"><input type="radio" name="lvef" value="e35" checked><span>≤35%</span></label>
+        <label class="chip"><input type="radio" name="lvef" value="e40"><span>36–40%</span></label>
+        <label class="chip"><input type="radio" name="lvef" value="e49"><span>41–49%</span></label>
+        <label class="chip"><input type="radio" name="lvef" value="e50"><span>≥50%</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>以前の最低LVEF（HFimpEF の判定用・任意）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="prev" value="no" checked><span>&gt;40%／不明</span></label>
+        <label class="chip"><input type="radio" name="prev" value="imp"><span>≤40% → 今は10ポイント以上改善</span></label>
+        <label class="chip"><input type="radio" name="prev" value="small"><span>≤40% → 改善は10ポイント未満</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>NYHA</legend><div class="chips">
+        <label class="chip"><input type="radio" name="nyha" value="1"><span>I</span></label>
+        <label class="chip"><input type="radio" name="nyha" value="2" checked><span>II</span></label>
+        <label class="chip"><input type="radio" name="nyha" value="3"><span>III</span></label>
+        <label class="chip"><input type="radio" name="nyha" value="4"><span>IV</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>収縮期血圧（mmHg）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="sbp" value="s89"><span>&lt;90</span></label>
+        <label class="chip"><input type="radio" name="sbp" value="s99"><span>90–99</span></label>
+        <label class="chip"><input type="radio" name="sbp" value="s100" checked><span>≥100</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>心拍数（/分。イバブラジンは洞調律で≥75）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="hr" value="h49"><span>&lt;50</span></label>
+        <label class="chip"><input type="radio" name="hr" value="h59"><span>50–59</span></label>
+        <label class="chip"><input type="radio" name="hr" value="h74"><span>60–74</span></label>
+        <label class="chip"><input type="radio" name="hr" value="h80"><span>75–80</span></label>
+        <label class="chip"><input type="radio" name="hr" value="h110" checked><span>81–110</span></label>
+        <label class="chip"><input type="radio" name="hr" value="h111"><span>&gt;110</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>血清K（mEq/L）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="k" value="k50" checked><span>≤5.0</span></label>
+        <label class="chip"><input type="radio" name="k" value="k55"><span>5.1–5.5</span></label>
+        <label class="chip"><input type="radio" name="k" value="k56"><span>&gt;5.5</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>eGFR（mL/分/1.73m²）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="egfr" value="g60"><span>≥60</span></label>
+        <label class="chip"><input type="radio" name="egfr" value="g59" checked><span>50–59</span></label>
+        <label class="chip"><input type="radio" name="egfr" value="g49"><span>30–49</span></label>
+        <label class="chip"><input type="radio" name="egfr" value="g29"><span>25–29</span></label>
+        <label class="chip"><input type="radio" name="egfr" value="g24"><span>20–24</span></label>
+        <label class="chip"><input type="radio" name="egfr" value="g19"><span>&lt;20</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>所見（あれば）</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="fx" value="cong"><span>うっ血あり</span></label>
+        <label class="chip"><input type="checkbox" name="fx" value="af"><span>心房細動</span></label>
+        <label class="chip"><input type="checkbox" name="fx" value="obese"><span>BMI ≥30</span></label>
+      </div></fieldset>
+      <div class="sub">現在の内服（未選択は「なし」として判定）</div>
+      <fieldset class="full"><legend>ACE阻害薬／ARB／ARNI</legend><div class="chips">
+        <label class="chip"><input type="radio" name="ras" value="none"><span>なし</span></label>
+        <label class="chip"><input type="radio" name="ras" value="acei"><span>ACE阻害薬</span></label>
+        <label class="chip"><input type="radio" name="ras" value="arb"><span>ARB</span></label>
+        <label class="chip"><input type="radio" name="ras" value="arni" checked><span>ARNI（サクビトリル/バルサルタン）</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>その用量</legend><div class="chips">
+        <label class="chip"><input type="radio" name="rasd" value="lo" checked><span>少量・中等量</span></label>
+        <label class="chip"><input type="radio" name="rasd" value="hi"><span>目標量・最大耐用量</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>β遮断薬</legend><div class="chips">
+        <label class="chip"><input type="radio" name="bb" value="0"><span>なし</span></label>
+        <label class="chip"><input type="radio" name="bb" value="lo" checked><span>少量・中等量</span></label>
+        <label class="chip"><input type="radio" name="bb" value="hi"><span>目標量・最大耐用量</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>MRA</legend><div class="chips">
+        <label class="chip"><input type="radio" name="mra" value="none" checked><span>なし</span></label>
+        <label class="chip"><input type="radio" name="mra" value="steroid"><span>スピロノラクトン／エプレレノン</span></label>
+        <label class="chip"><input type="radio" name="mra" value="fin"><span>フィネレノン</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>MRAの用量</legend><div class="chips">
+        <label class="chip"><input type="radio" name="mrad" value="lo" checked><span>開始量</span></label>
+        <label class="chip"><input type="radio" name="mrad" value="hi"><span>目標量</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>SGLT2阻害薬</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="sg" value="on"><span>内服中</span></label>
+      </div></fieldset>
+      <details class="full"><summary>電子カルテの値を貼る（任意）</summary>
+        <textarea id="paste" placeholder="例）BP 108/64 HR 82 EF 35% 以前EF 28% NYHA II K 4.6 eGFR 48 NT-proBNP 1200"></textarea>
+        <div><button type="button" id="readpaste">読み取る</button> <span class="note">数値を拾ってチップを選ぶ。保存しない。</span></div>
+        <div class="readout" id="readout"></div>
+      </details>
+      <div class="full"><button type="button" id="clear">選択をクリア</button> <span class="ex" id="exmark">例</span> <span class="note">初期状態は例（LVEF ≤35%・NYHA II・SBP ≥100・HR 81–110・K ≤5.0・eGFR 50–59、ARNI とβ遮断薬が少量）。入力は保存しません。</span></div>
+    </form>
+    <div class="out" aria-live="polite">
+      <div class="stage"><span class="badge r-n" id="cls">—</span><div><div id="clsTxt">—</div><div class="note" id="clsNote">—</div></div></div>
+      <div id="alerts"></div>
+      <ul class="rx" id="rx"></ul>
+      <p class="note" id="missing"></p>
+    </div>
+  </div>
+
+  <h3>LVEFによる分類（国内2025年改訂版）</h3>
+  <div class="scroll">
+  <table class="grid" id="cltab">
+    <thead><tr><th>分類</th><th>LVEF</th><th>中心になる薬</th><th>ESC 2026（海外）</th></tr></thead>
+    <tbody>
+      <tr><th>HFrEF</th><td class="r-r">≤40%</td><td style="text-align:left">4本柱すべて</td><td style="text-align:left">HFrEF（&lt;50%）</td></tr>
+      <tr><th>HFmrEF</th><td class="r-o">41–49%</td><td style="text-align:left">SGLT2i・MRA、ほかは考慮</td><td style="text-align:left">HFrEF に統合</td></tr>
+      <tr><th>HFpEF</th><td class="r-y">≥50%</td><td style="text-align:left">SGLT2i・MRA（フィネレノン）</td><td style="text-align:left">HFpEF（≥50%）</td></tr>
+      <tr><th>HFimpEF</th><td class="r-g">≤40% → &gt;40%（10pt以上改善）</td><td style="text-align:left">今の薬をやめない</td><td style="text-align:left">改善例も治療継続</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">ESC 2026 は HFmrEF を廃止し、LVEF &lt;50% を HFrEF、≥50% を HFpEF の2分類にした。国内ガイドラインは4分類のまま。LVEF は検査法や検者で数％ぶれるので、境界の値は再検で確かめる。</p>
+</section>
+
+<!-- ② 毎回のチェック -->
+<section id="every">
+  <h2>② 毎回のチェック</h2>
+  <div class="cl">
+    <div class="panel"><h3>毎回</h3><ul>
+      <li><label><input type="checkbox">体重（家庭の記録）・浮腫・頸静脈・起坐呼吸 <small>（うっ血の有無で利尿薬を調整）</small></label></li>
+      <li><label><input type="checkbox">NYHA と息切れ・易疲労の変化</label></li>
+      <li><label><input type="checkbox">血圧・脈拍（立ちくらみがあれば起立時も）、脈の不整</label></li>
+      <li><label><input type="checkbox">薬を変えた後は K・Cr：RAS阻害薬・ARNI は1–2週後。MRA は1週と4週、その後3か月までは毎月、以降3–4か月ごと</label></li>
+      <li><label><input type="checkbox">4本柱のうち入っていない薬、目標量に届かない薬に理由があるか</label></li>
+      <li><label><input type="checkbox">NSAIDs・市販薬・サプリを新しく飲んでいないか、飲み忘れ</label></li>
+      <li><label><input type="checkbox">減塩（6g/日未満）、飲水は一律に制限しない <small>（低Na・重症例のみ）</small></label></li>
+      <li><label><input type="checkbox">シックデイの休薬を覚えているか <small>（⑦）</small></label></li>
+    </ul></div>
+    <div class="panel"><h3>3–6か月ごと</h3><ul>
+      <li><label><input type="checkbox">NT-proBNP（または BNP）の推移 <small>（ARNI 服用中は BNP が上がるので NT-proBNP で見る）</small></label></li>
+      <li><label><input type="checkbox">Hb・Na・HbA1c</label></li>
+      <li><label><input type="checkbox">心電図：QRS幅（CRTの判断）・心房細動・徐脈</label></li>
+      <li><label><input type="checkbox">心臓リハビリ・運動の継続、栄養・フレイル</label></li>
+      <li><label><input type="checkbox">薬を最適化して3–6か月後に心エコー再評価 <small>（ICD/CRT・HFimpEF の判断）</small></label></li>
+    </ul></div>
+    <div class="panel"><h3>年1回・節目</h3><ul>
+      <li><label><input type="checkbox">鉄：フェリチン・TSAT <small>（入院後と年1回。⑥）</small></label></li>
+      <li><label><input type="checkbox">心エコー（症状や心電図が変わったときも）</label></li>
+      <li><label><input type="checkbox">ワクチン：インフルエンザ・肺炎球菌・新型コロナ・RSウイルス（60歳以上）</label></li>
+      <li><label><input type="checkbox">ICD/CRT の適応を再評価 <small>（⑥）</small></label></li>
+      <li><label><input type="checkbox">原因の見直し：虚血評価は済んでいるか、HFpEF ならアミロイドーシスを疑う所見はないか</label></li>
+      <li><label><input type="checkbox">睡眠時無呼吸・甲状腺・貧血</label></li>
+      <li><label><input type="checkbox">今後の療養の希望（ACP）を話したか</label></li>
+    </ul></div>
+  </div>
+  <p class="note" style="margin-top:8px"><button type="button" id="uncheck">チェックを外す</button> 次の患者に移るときに使う。</p>
+</section>
+
+<!-- ③ 4本柱 -->
+<section id="pillars">
+  <h2>③ 4本柱（ファンタスティックフォー）</h2>
+  <p>HFrEF で死亡と心不全入院を減らす薬は4つ。<b>どれか1つを最大量にするより、4つを少量でも全部入れる方が効果が大きい</b>。4剤併用で、ACE阻害薬＋β遮断薬だけの場合より全死亡が約半分になると見積もられている（PARADIGM-HF・EMPHASIS-HF・DAPA-HF の統合推計）。</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>薬</th><th style="min-width:15em">国内の代表薬：開始量 → 目標量</th><th>始める条件</th><th>始めた後</th><th>根拠</th></tr></thead>
+    <tbody>
+      <tr><td><b>ARNI</b><br><span class="note">ACE阻害薬・ARB の上位</span></td>
+        <td>サクビトリル/バルサルタン（エンレスト）50mg×2 → 2–4週ごとに 100 → <b>200mg×2</b><br><span class="note">ARNI が使えなければ、国内で慢性心不全の効能がある ACE阻害薬：エナラプリル（後発品。先発のレニベースは販売終了の報道あり）2.5mg → 5–10mg/日・リシノプリル（ロンゲス）5 → 10mg/日、ARB：カンデサルタン（ブロプレス）4 → 8mg/日。ほかの ARB・ACE阻害薬は国内では心不全の効能がない</span></td>
+        <td>SBP ≥100 目安、K ≤5.0、eGFR ≥30。<br><b>国内は ACE阻害薬・ARB からの切替が添付文書上の条件</b>（海外は入院中の新規開始も可：PIONEER-HF）。<br>ACE阻害薬は<b>最終服用から36時間空けて</b>開始（血管浮腫）。併用は禁忌</td>
+        <td>1–2週で 血圧・K・Cr。Cr 30%程度の上昇は許容。立ちくらみは利尿薬を先に減らす</td>
+        <td>PARADIGM-HF（心血管死・心不全入院 20%減）</td></tr>
+      <tr><td><b>β遮断薬</b></td>
+        <td>カルベジロール（アーチスト）1.25mg×2 → 1週以上あけて 2.5 → 5 → <b>10mg×2</b><br>ビソプロロール（メインテート）0.625mg/日 → 1.25 → 2.5 → <b>5mg/日</b><br><span class="note">海外の目標はカルベジロール 25mg×2、ビソプロロール 10mg/日。国内上限はこれより低い。<br>国内で心不全の効能があるのはこの2剤だけ。メトプロロールコハク酸塩（MERIT-HF）とネビボロールは国内未承認。ビソプロロール貼付（ビソノテープ）は高血圧・心房細動の効能で、心不全の効能はない</span></td>
+        <td>うっ血が取れて安定している（euvolemic）。HR ≥60、SBP ≥90。高度房室ブロックがない。喘息はビソプロロールの方が使いやすい</td>
+        <td>増量後1–2週は体重増加・倦怠感が出やすい。体重が増えれば利尿薬を一時増やし、β遮断薬はなるべく減らさない。安静時心拍60–70台を目安</td>
+        <td>MERIT-HF、CIBIS-II、COPERNICUS（全死亡 約35%減）</td></tr>
+      <tr><td><b>MRA</b></td>
+        <td>スピロノラクトン（アルダクトンA）12.5–25mg/日 → <b>25–50mg/日</b><br>エプレレノン（セララ）25mg/日 → 4週後 <b>50mg/日</b>（中等度腎障害は 25mg 隔日から、上限25mg/日）<br><span class="note">フィネレノン（ケレンディア）は LVEF ≥40% の心不全に適応（⑤）。エサキセレノン（ミネブロ）は心不全の効能なし</span></td>
+        <td>K ≤5.0、eGFR ≥30（エプレレノンは開始時 K &gt;5.0・CrCl &lt;30 で禁忌）</td>
+        <td>K・Cr を 1週・4週、その後3か月は毎月、以降3–4か月ごと。女性化乳房はエプレレノンへ変更</td>
+        <td>RALES、EMPHASIS-HF</td></tr>
+      <tr><td><b>SGLT2阻害薬</b></td>
+        <td>ダパグリフロジン（フォシーガ）<b>10mg</b>、エンパグリフロジン（ジャディアンス）<b>10mg</b><br><span class="note">増量なし。糖尿病の有無を問わない。国内で心不全の効能があるのはこの2剤だけ（カナグル・スーグラ・ルセフィ・デベルザ・スーテグラは糖尿病のみ）。ソタグリフロジンは国内未承認</span></td>
+        <td>eGFR の下限は製剤ごとに添付文書で確認（目安 20–25 以上）。1型糖尿病は使わない</td>
+        <td>初めの eGFR 低下（数ml）は想定内で中止しない。脱水・性器感染・正常血糖DKA。利尿薬の減量を考える</td>
+        <td>DAPA-HF、EMPEROR-Reduced（心血管死・心不全入院 約25%減）</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">効能は各薬とも「慢性心不全（標準治療を受けている患者）」等の条件付き。カルベジロールの国内効能は「虚血性心疾患または拡張型心筋症に基づく慢性心不全」。スピロノラクトンの国内効能は心性浮腫（うっ血性心不全）等で、予後改善目的の使用は海外のエビデンスに基づく。ESC 2026 はこの4剤を「foundational therapy（基本治療）」と呼ぶ。</p>
+</section>
+
+<!-- ④ 始め方・増やし方 -->
+<section id="titrate">
+  <h2>④ 始め方・増やし方</h2>
+  <div class="panel">
+  <ol class="flow">
+    <li><b>4剤を数週間で全部入れる</b>。昔の「ACE阻害薬→β遮断薬→MRA…と1剤ずつ最大量にしてから次へ」はやめる。順番に決まりはなく、その人の血圧・心拍・K・腎機能で入れやすい薬から入れる。</li>
+    <li><b>少量でも全部入れてから増やす</b>。血圧が低い人は血圧を下げにくい SGLT2阻害薬と MRA を先に。心拍が速い人はβ遮断薬を早めに。うっ血が残る人は利尿薬でうっ血を取ってからβ遮断薬。</li>
+    <li><b>増量の間隔は 1–2週ごと</b>（ESC 2026 は少なくとも1–2週ごとの増量を推奨）。毎回 血圧・心拍・K・Cr・体重を見る。外来が4週ごとなら、1回の外来で2剤を同時に動かしてもよい。</li>
+    <li>入院のあとは特に急ぐ。<b>STRONG-HF</b>：退院前に目標量の半量まで、退院後2週以内に全量まで増やし、1・2・3・6週に受診して血圧・K・NT-proBNP を確認した群は、180日の死亡・心不全再入院が通常治療より少なかった（HR 0.66）。</li>
+    <li>目標量に届かなくても<b>最大耐用量で続ける</b>。症状が良くなっても、LVEF が改善しても減らさない。</li>
+  </ol>
+  </div>
+  <h3>副作用が出たときに減らす順番</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>問題</th><th>まずやること</th><th>次に減らす</th><th>残す</th></tr></thead>
+    <tbody>
+      <tr><td><b>低血圧</b>（症状あり or SBP &lt;90）</td><td>うっ血がなければ利尿薬を減らす。Ca拮抗薬・硝酸薬・α遮断薬など予後に効かない降圧薬をやめる</td><td>ARNI/ACE阻害薬を減量 → それでもならβ遮断薬</td><td>SGLT2阻害薬・MRA（血圧はほとんど下げない）。症状のない SBP 90台は減らさなくてよい</td></tr>
+      <tr><td><b>徐脈</b>（HR &lt;50 or 症状あり）</td><td>ジゴキシン・アミオダロン・イバブラジン・非ジヒドロピリジン系Ca拮抗薬をやめる。房室ブロックは心電図で確認</td><td>β遮断薬を半量に</td><td>ほかの3剤</td></tr>
+      <tr><td><b>高K</b></td><td>K 5.0–5.5：食事・K補充・NSAIDs・ST合剤を確認。K吸着薬（ジルコニウムシクロケイ酸Na など）で薬を続ける</td><td>K &gt;5.5：MRA を半量 or 休薬。K ≥6.0：MRA・ARNI/ACE阻害薬を休薬</td><td>SGLT2阻害薬（高Kを起こしにくく、むしろ減らす）・β遮断薬</td></tr>
+      <tr><td><b>腎機能悪化</b></td><td>脱水・NSAIDs・感染を確認。うっ血がなければ利尿薬を減らす</td><td>Cr 50%超の上昇 or eGFR &lt;30：MRA → ARNI/ACE阻害薬の順に減量。Cr 2倍以上は休薬して原因検索</td><td>SGLT2阻害薬（初期の eGFR 低下は想定内）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">減らしたら、原因が取れた後に<b>必ず戻す</b>。一度減らした薬がそのまま忘れられることが多い。</p>
+</section>
+
+<!-- ⑤ HFmrEF / HFpEF / HFimpEF -->
+<section id="hfpef">
+  <h2>⑤ HFmrEF・HFpEF・HFimpEF</h2>
+  <details open><summary>HFpEF（LVEF ≥50%）</summary>
+    <p><b>SGLT2阻害薬</b>を入れる（EMPEROR-Preserved、DELIVER：心血管死・心不全悪化を約20%減。主に心不全入院を減らす）。国内はダパグリフロジン・エンパグリフロジンとも LVEF を問わず慢性心不全の適応。</p>
+    <p><b>フィネレノン</b>（ケレンディア）：FINEARTS-HF（LVEF ≥40%、6,001例）で心血管死と心不全イベントを16%減らした。<b>国内では2025年12月に慢性心不全の適応が追加</b>された。用量は eGFR ≥60 で 20mg → 4週後を目安に 40mg、eGFR 25–59 で 10mg → 20mg。ステロイド型MRAと併用しない。国内2025年改訂版は LVEF ≥40% の心不全に推奨クラスIIa、ESC 2026 は症候性心不全で LVEF を問わず MRA をクラスI とした。高Kの中止・再開基準は CKD 適応と同じかを添付文書で確認（<b>要確認</b>）。</p>
+    <p><b>肥満の HFpEF</b>：セマグルチド（STEP-HFpEF、STEP-HFpEF DM）とチルゼパチド（SUMMIT：心血管死・心不全悪化 38%減）で症状・運動耐容能・体重が改善。ESC 2026 は LVEF ≥45%・BMI ≥30 でクラスIIa（詳細は本文で<b>要確認</b>）。<b>国内では HFpEF の適応はなく</b>、使うなら肥満症（ウゴービ・ゼップバウンド）または2型糖尿病の適応と保険の条件に合う場合に限る。</p>
+    <p>ARNI：PARAGON-HF は主要評価項目で有意差なし。LVEF が正常下限以下（50–57%程度）の人では効く可能性がある。国内で HFpEF に使えるかは添付文書の対象患者で<b>要確認</b>。</p>
+    <p>そのほか：血圧は 130/80 未満、心房細動のリズム・レート管理、利尿薬はうっ血の分だけ、運動療法。左室肥大・手根管症候群・低電位・原因不明の心房細動がそろえば<b>トランスサイレチン型アミロイドーシス</b>を疑ってピロリン酸シンチを依頼（治療薬がある：タファミジス＝ビンダケル／ビンマック など。専門施設で導入）。</p>
+  </details>
+  <details><summary>HFmrEF（LVEF 41–49%）</summary>
+    <p>SGLT2阻害薬を入れる。MRA（フィネレノン、またはスピロノラクトン）を考える。ARNI/ACE阻害薬/ARB とβ遮断薬は「考慮」（LVEF が低めの人ほど効きやすい）。<b>ESC 2026 ではこの範囲も HFrEF に入るので、4剤そろえる方向</b>で考えてよい。以前に LVEF ≤40% だった人は HFimpEF として扱う。</p>
+  </details>
+  <details><summary>HFimpEF（LVEF ≤40% から &gt;40% へ10ポイント以上改善）</summary>
+    <p><b>改善しても薬はやめない</b>。TRED-HF では LVEF が回復した拡張型心筋症で薬を段階的に中止すると、6か月で約40%が再発した。4剤を最大耐用量で続け、心エコーを定期的に再評価する。β遮断薬を減らしたいという希望があっても、再発の多さを説明する。</p>
+  </details>
+</section>
+
+<!-- ⑥ 追加の薬 -->
+<section id="other">
+  <h2>⑥ 追加の薬・デバイス・避ける薬</h2>
+  <details open><summary>利尿薬</summary>
+    <p>予後を改善する薬ではなく、<b>うっ血がある分だけ</b>使う。うっ血が取れたら最小量へ減らす（SGLT2阻害薬を足すと必要量が減ることが多い）。フロセミドで足りなければ トラセミド・アゾセミドへの変更、サイアザイドの少量追加（低K・低Naに注意）。トルバプタンは低Na血症や利尿薬抵抗性で専門医と相談。</p>
+    <p class="note">ループ：フロセミド（ラシックス）20–40mg・トラセミド（ルプラック）4–8mg・アゾセミド（ダイアート）30–60mg。サイアザイド系：トリクロルメチアジド（フルイトラン）0.5–1mg・インダパミド（ナトリックス）。バソプレシンV2拮抗薬：トルバプタン（サムスカ）7.5→15mg（入院で開始）</p>
+  </details>
+  <details><summary>4剤を入れても症状が残る HFrEF</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>薬</th><th>使う人</th><th>国内の状況・用量</th></tr></thead>
+      <tbody>
+        <tr><td>イバブラジン（コララン）</td><td>洞調律で、β遮断薬を最大耐用量にしても安静時心拍が速い（SHIFT）</td><td>国内効能は「洞調律かつ安静時心拍数75/分以上、β遮断薬を含む標準治療を受けている慢性心不全」。2.5mg×2 → 最大7.5mg×2。心房細動には効かない</td></tr>
+        <tr><td>ベルイシグアト（ベリキューボ）</td><td>最近悪化した（入院・利尿薬静注）HFrEF（VICTORIA）</td><td>2021年承認。国内は LVEF が低下した慢性心不全に使う。2.5mg → 2週ごと 5 → 10mg。硝酸薬・PDE5阻害薬との併用に注意（リオシグアトは併用禁忌）</td></tr>
+        <tr><td>静注鉄</td><td>フェリチン &lt;100、または 100–299 で TSAT &lt;20% の症候性 HFrEF（AFFIRM-AHF、IRONMAN、HEART-FID）</td><td>主な効果は症状・QOL・運動耐容能と心不全入院の減少。経口鉄は効かない（IRONOUT-HF）。<b>国内のカルボキシマルトース第二鉄（フェインジェクト）・デルイソマルトース第二鉄（モノヴァー）の効能は「鉄欠乏性貧血」で、貧血のない鉄欠乏への使用は適応外（要確認）</b></td></tr>
+        <tr><td>ジゴキシン（ジゴシン・ハーフジゴキシンKY）</td><td>4剤を入れても症状が残る HFrEF、心房細動の心拍コントロール</td><td>0.0625–0.125mg/日。血中濃度 0.5–0.9 ng/mL を狙う。高齢・腎機能低下・アミオダロン併用で中毒に注意。DIGIT-HF はジギトキシン（国内での入手は<b>要確認</b>）</td></tr>
+        <tr><td>ヒドララジン（アプレゾリン）＋硝酸イソソルビド（ニトロール／フランドル）</td><td>ARNI・ACE阻害薬・ARB がすべて使えない人（腎機能・血管浮腫・高K）</td><td>A-HeFT は黒人患者の試験。国内では心不全の効能がなく、代替として使う</td></tr>
+        <tr><td>ピモベンダン（アカルディ）</td><td>利尿薬・4剤で症状が残る慢性心不全（国内の効能あり）</td><td>経口強心薬。症状の改善が目的で、予後を改善する根拠はない。専門医と相談して使う</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+  <details><summary>ICD・CRT（循環器へ紹介する目安）</summary>
+    <ul>
+      <li><b>ICD</b>：4剤を3か月以上最適化しても LVEF ≤35%、NYHA II–III、1年以上の予後が見込める（心筋梗塞後は40日以上経過）。心停止・持続性心室頻拍の既往は LVEF を問わず紹介。</li>
+      <li><b>CRT</b>：LVEF ≤35%、洞調律で QRS ≥150ms の左脚ブロック（130–149ms でも考える）。</li>
+      <li>重度の機能性僧帽弁逆流（経カテーテル修復の検討）、冠動脈疾患の血行再建も相談の対象。</li>
+    </ul>
+    <p class="note">デバイスの判断は薬を最適化した後の LVEF で行う。だから「4剤を早く入れて3–6か月後にエコー」が大事。</p>
+  </details>
+  <details><summary>避ける薬</summary>
+    <div class="scroll"><table>
+      <thead><tr><th>薬</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td>NSAIDs（定期内服）</td><td>Na・水の貯留、腎機能悪化、心不全入院の増加。痛みにはアセトアミノフェン</td></tr>
+        <tr><td>非ジヒドロピリジン系Ca拮抗薬（ベラパミル＝ワソラン・ジルチアゼム＝ヘルベッサー）</td><td>HFrEF で陰性変力作用。心房細動のレートはβ遮断薬・ジゴキシンで</td></tr>
+        <tr><td>チアゾリジン（ピオグリタゾン＝アクトス、配合剤のソニアス・メタクト・リオベルにも含まれる）</td><td>体液貯留。心不全には禁忌</td></tr>
+        <tr><td>DPP-4阻害薬のサキサグリプチン（オングリザ）（アログリプチン＝ネシーナも注意）</td><td>SAVOR-TIMI 53 で心不全入院が増えた</td></tr>
+        <tr><td>シロスタゾール（プレタール）</td><td>うっ血性心不全には禁忌</td></tr>
+        <tr><td>Ⅰ群抗不整脈薬（フレカイニド＝タンボコール・ピルシカイニド＝サンリズム・シベンゾリン＝シベノール等）</td><td>HFrEF・器質的心疾患で死亡増加</td></tr>
+        <tr><td>ACE阻害薬＋ARB＋MRA の3剤、ARNI＋ACE阻害薬</td><td>高K・腎障害。ARNI と ACE阻害薬の併用は禁忌</td></tr>
+        <tr><td>甘草を含む漢方（芍薬甘草湯など）</td><td>偽アルドステロン症・浮腫・低K</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+</section>
+
+<!-- ⑦ 悪化と紹介 -->
+<section id="refer">
+  <h2>⑦ 悪化のサイン・シックデイ・紹介</h2>
+  <div class="panel">
+    <h3 style="margin-top:0">患者に渡す「受診の目安」</h3>
+    <ul>
+      <li>体重が <b>3日で2kg以上</b>（または1週間で2kg以上）増えた。</li>
+      <li>息切れが強くなった、横になると苦しい・夜に息苦しくて起きる。</li>
+      <li>足のむくみが増えた、尿が減った、食欲が落ちた・お腹が張る。</li>
+      <li>立ちくらみ・失神、脈が急に遅い/速い。</li>
+    </ul>
+    <p class="note">体重が増えたら利尿薬を一時的に増やす指示（例：フロセミドを2–3日だけ倍量）を事前に決めておくと受診を減らせる。</p>
+
+    <h3>シックデイ（嘔吐・下痢・発熱・食事がとれない）</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>一時休薬</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td>SGLT2阻害薬</td><td>正常血糖DKA・脱水</td></tr>
+        <tr><td>利尿薬</td><td>脱水・AKI</td></tr>
+        <tr><td>ARNI・ACE阻害薬・ARB</td><td>AKI・高K・低血圧</td></tr>
+        <tr><td>MRA（スピロノラクトン・エプレレノン・フィネレノン）</td><td>高K</td></tr>
+        <tr><td>β遮断薬</td><td>原則続ける。低血圧・徐脈が強いときだけ減量し、急にやめない</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">食事がとれるようになって24–48時間で再開。手術・内視鏡の絶食前は SGLT2阻害薬を3日前から休薬。</p>
+
+    <h3>循環器専門医へ紹介する目安</h3>
+    <ul>
+      <li><b>すぐ</b>：NYHA IV、安静時の息切れ、SBP &lt;90 で症状あり、K ≥6.0、失神、ICD作動。</li>
+      <li><b>紹介</b>：新たに心不全と診断（原因検索：虚血・弁膜症・心筋症）、最適化後も LVEF ≤35%（ICD/CRT）、過去12か月に2回以上の入院、利尿薬を増やしてもうっ血が取れない、低血圧・腎機能・高Kで4剤を入れられない。</li>
+      <li><b>相談</b>：アミロイドーシス・肥大型心筋症・サルコイドーシスなどを疑う、重症弁膜症、心房細動のアブレーション、遺伝性心筋症。</li>
+      <li>進行した心不全の目安「I NEED HELP」：強心薬の使用、NYHA IIIb–IV・BNP 高値の持続、臓器障害、LVEF ≤25%、ICD頻回作動、1年に2回以上の入院、利尿薬を増やしても浮腫、SBP ≤90、予後改善薬が使えない。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ⑧ 新しい知見 -->
+<section id="new">
+  <h2>⑧ 新しい知見（2024年以降）</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>年</th><th>内容</th><th>外来での意味</th></tr></thead>
+    <tbody>
+      <tr><td class="num">2024</td><td>FINEARTS-HF：LVEF ≥40% の心不全でフィネレノンが心血管死・心不全イベントを16%減らした</td><td>HFmrEF/HFpEF で SGLT2阻害薬の次に入れる薬ができた</td></tr>
+      <tr><td class="num">2024</td><td>SUMMIT：肥満の HFpEF でチルゼパチドが心血管死・心不全悪化を38%減らした。STEP-HFpEF（2023–24）でセマグルチドも症状を改善</td><td>肥満の HFpEF では減量が治療になる。国内の HFpEF 適応はない</td></tr>
+      <tr><td class="num">2025</td><td>日本循環器学会/日本心不全学会『2025年改訂版 心不全診療ガイドライン』（3月公開）。4分類（HFrEF/HFmrEF/HFpEF/HFimpEF）、HFrEF は4剤を少量から導入し早く増量、CKD をステージAに</td><td>国内の基準はこれ。外来では早期の4剤導入</td></tr>
+      <tr><td class="num">2025</td><td>DIGIT-HF：HFrEF でジギトキシンが全死亡・心不全入院の複合を18%減らした（単独項目は有意差なし）</td><td>ジギタリスが4剤の後の選択肢として見直された</td></tr>
+      <tr><td class="num">2025</td><td>フィネレノン（ケレンディア）が国内で慢性心不全の適応を取得（12月）</td><td>HFmrEF/HFpEF で保険で使える</td></tr>
+      <tr><td class="num">2026</td><td>ESC 心不全ガイドライン（8月）：HFmrEF を廃止し LVEF 50% で2分類。4剤を「基本治療」とし1–2週ごとに増量。MRA は LVEF を問わずクラスI、SGLT2阻害薬も全域でクラスI。肥満 HFpEF の GLP-1 系はIIa、ジゴキシンはIIa</td><td>LVEF 41–49% も4剤をそろえる方向。国内ガイドラインとの違いを意識する</td></tr>
+      <tr><td class="num">2026</td><td>ACC：HFpEF の Expert Consensus Decision Pathway 改訂（SGLT2阻害薬・非ステロイド型MRA を反映）</td><td>米国の総合ガイドライン（AHA/ACC/HFSA）は2022年版が最新（2026-10時点で改訂版は確認できず）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">FINO-HF（ESC 2026 発表、HFrEF でフィネレノン対スピロノラクトン、約500例・3か月）は小規模・短期で、HFrEF でのフィネレノンの位置づけはまだ決まっていない。</p>
+</section>
+
+<footer>
+  <b>出典</b>
+  <ol>
+    <li>日本循環器学会/日本心不全学会『2025年改訂版 心不全診療ガイドライン』2025年3月。</li>
+    <li>2026 ESC Guidelines for the management of heart failure. Eur Heart J 2026. <a href="https://doi.org/10.1093/eurheartj/ehag100">doi:10.1093/eurheartj/ehag100</a></li>
+    <li>Heidenreich PA, et al. 2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure. Circulation 2022;145:e895–e1032.</li>
+    <li>McMurray JJV, et al. PARADIGM-HF. N Engl J Med 2014;371:993-1004.／McMurray JJV, et al. DAPA-HF. N Engl J Med 2019;381:1995-2008.／Packer M, et al. EMPEROR-Reduced. N Engl J Med 2020;383:1413-24.</li>
+    <li>Zannad F, et al. EMPHASIS-HF. N Engl J Med 2011;364:11-21.／Pitt B, et al. RALES. N Engl J Med 1999;341:709-17.</li>
+    <li>Mebazaa A, et al. STRONG-HF. Lancet 2022;400:1938-52.／Halliday BP, et al. TRED-HF. Lancet 2019;393:61-73.</li>
+    <li>Solomon SD, et al. FINEARTS-HF. N Engl J Med 2024;391:1475-85.／Packer M, et al. SUMMIT. N Engl J Med 2025;392:427-37.／Kosiborod MN, et al. STEP-HFpEF. N Engl J Med 2023;389:1069-84.</li>
+    <li>Anker SD, et al. EMPEROR-Preserved. N Engl J Med 2021;385:1451-61.／Solomon SD, et al. DELIVER. N Engl J Med 2022;387:1089-98.</li>
+    <li>Bavendiek U, et al. DIGIT-HF. N Engl J Med 2025.</li>
+    <li>各薬の国内添付文書（エンレスト、アーチスト、メインテート、セララ、フォシーガ、ジャディアンス、ケレンディア〔2025年12月 慢性心不全の効能追加〕、コララン、ベリキューボ）。K の測定時期：セララは開始・用量調節後1週以内・1か月後、ケレンディア（慢性心不全）は開始・再開・用量調節の4週後、その後も定期的に。</li>
+    <li>RAS阻害薬の開始・増量後の採血：KDIGO 2024 CKD Guideline Practice Point 3.6.2（2–4週以内。GFR と K で間隔を決める）。心不全の1–2週は ESC 2026 の1–2週ごとの増量に合わせた運用。</li>
+  </ol>
+  <p>用量・適応は国内添付文書を優先する。判定ツールは整理の補助で、個々の患者の判断は診察で行う。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id);};
+  var form = $("f");
+  var EXAMPLE = {lvef:"e35", prev:"no", nyha:"2", sbp:"s100", hr:"h110", k:"k50", egfr:"g59", ras:"arni", rasd:"lo", bb:"lo", mra:"none", mrad:"lo"};
+  // チップの表示名（貼り付けで実数が分かっていればそちらを出す）
+  var LABEL = {
+    sbp:{s89:"&lt;90", s99:"90–99", s100:"≥100"},
+    hr:{h49:"&lt;50", h59:"50–59", h74:"60–74", h80:"75–80", h110:"81–110", h111:"&gt;110"},
+    k:{k50:"≤5.0", k55:"5.1–5.5", k56:"&gt;5.5"},
+    egfr:{g60:"≥60", g59:"50–59", g49:"30–49", g29:"25–29", g24:"20–24", g19:"&lt;20"}
+  };
+  var exact = {};
+
+  function radio(name){ var el = form.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : null; }
+  function setRadio(name, val){ var el = form.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(el){ el.checked = true; } }
+  function checks(name){ var o = {}; form.querySelectorAll('input[name="'+name+'"]:checked').forEach(function(el){ o[el.value] = true; }); return o; }
+  function setCheck(name, val, on){ var el = form.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(el){ el.checked = on; } }
+  function shown(name){ var c = radio(name); if(!c) return ""; var x = exact[name]; return (x && x.c===c) ? x.v : LABEL[name][c]; }
+  function item(cls, tag, html){ return '<li><span class="pill '+cls+'">'+tag+'</span><span>'+html+'</span></li>'; }
+  function isIn(v, list){ return v!==null && list.indexOf(v)>=0; }
+
+  function read(){
+    var fx = checks("fx");
+    return {lvef:radio("lvef"), prev:radio("prev"), nyha:radio("nyha"), sbp:radio("sbp"), hr:radio("hr"), k:radio("k"), egfr:radio("egfr"),
+            ras:radio("ras"), rasd:radio("rasd"), bb:radio("bb"), mra:radio("mra"), mrad:radio("mrad"),
+            cong:!!fx.cong, af:!!fx.af, obese:!!fx.obese, sglt:!!checks("sg").on};
+  }
+
+  function render(){
+    var s = read();
+    var nyha = s.nyha ? parseInt(s.nyha,10) : null,
+        cong = s.cong, af = s.af, obese = s.obese,
+        ras = s.ras || "none", rasd = (s.rasd==="hi") ? 3 : 1, bb = s.bb==="hi" ? 3 : s.bb==="lo" ? 1 : 0,
+        mra = s.mra || "none", mrad = (s.mrad==="hi") ? 3 : 1, sglt = s.sglt;
+    // 区切り（改修前の数値の比較と同じ意味）
+    var sbpLt90 = s.sbp==="s89", sbpLt100 = isIn(s.sbp,["s89","s99"]);
+    var hrLt50 = s.hr==="h49", hrLt60 = isIn(s.hr,["h49","h59"]), hrGt80 = isIn(s.hr,["h110","h111"]),
+        hrGe75 = isIn(s.hr,["h80","h110","h111"]), hrGt110 = s.hr==="h111";
+    var kGt55 = s.k==="k56", kGt50 = isIn(s.k,["k55","k56"]);
+    var eLt20 = s.egfr==="g19", eLt25 = isIn(s.egfr,["g19","g24"]), eLt30 = isIn(s.egfr,["g19","g24","g29"]),
+        eLt50 = isIn(s.egfr,["g19","g24","g29","g49"]);
+    var sbpT = shown("sbp"), hrT = shown("hr"), kT = shown("k"), eT = shown("egfr");
+
+    var miss = [];
+    if(!s.nyha) miss.push("NYHA");
+    if(!s.sbp) miss.push("収縮期血圧");
+    if(!s.hr) miss.push("心拍数");
+    if(!s.k) miss.push("K");
+    if(!s.egfr) miss.push("eGFR");
+    if(!s.ras || !s.bb || !s.mra) miss.push("今の内服");
+    $("exmark").style.display = isExample() ? "" : "none";
+
+    var rows=document.querySelectorAll("#cltab tbody tr");
+    rows.forEach(function(r){ r.querySelectorAll("td").forEach(function(c){c.classList.remove("on");}); });
+    if(!s.lvef){
+      $("cls").textContent="—"; $("cls").className="badge r-n";
+      $("clsTxt").textContent="LVEF を選んでください"; $("clsNote").textContent="";
+      $("alerts").innerHTML=""; $("rx").innerHTML="";
+      $("missing").textContent = "未選択：LVEF"+(miss.length?"・"+miss.join("・"):"")+"が分かれば絞れる。";
+      return;
+    }
+    var efLe40 = isIn(s.lvef,["e35","e40"]), efLt50 = s.lvef!=="e50", efLe35 = s.lvef==="e35";
+    var prevLe40 = isIn(s.prev,["imp","small"]);
+    // HFimpEF：以前 ≤40% → 今 >40% で10ポイント以上改善（今が≥50%なら必ず10ポイント以上）
+    var imp = !efLe40 && (s.prev==="imp" || (s.prev==="small" && s.lvef==="e50"));
+    var c, color, row, txt;
+    if(imp){ c="HFimpEF"; color="g"; row=3; txt="LVEF が改善した心不全。4剤は続ける"; }
+    else if(efLe40){ c="HFrEF"; color="r"; row=0; txt="4本柱をすべて、早く入れる"; }
+    else if(efLt50){ c="HFmrEF"; color="o"; row=1; txt="SGLT2阻害薬・MRA を中心に、ほかは考慮"; }
+    else { c="HFpEF"; color="y"; row=2; txt="SGLT2阻害薬・フィネレノン＋併存症の管理"; }
+    $("cls").textContent=c; $("cls").className="badge r-"+color; $("clsTxt").textContent=txt;
+    $("clsNote").textContent = (efLt50 ? "ESC 2026 では HFrEF（LVEF <50%）として4剤の対象。" : "ESC 2026 でも HFpEF。") + " NYHA "+(nyha ? ["","I","II","III","IV"][nyha] : "未選択");
+    rows[row].querySelectorAll("td")[0].classList.add("on");
+
+    // 注意
+    var al=[];
+    if(nyha===4) al.push('<div class="alert bad">NYHA IV：外来で調整せず循環器専門医へ（⑦）</div>');
+    if(kGt55) al.push('<div class="alert bad">K '+kT+'：MRA は休薬か半量。6.0以上なら ARNI/ACE阻害薬も休薬</div>');
+    else if(kGt50) al.push('<div class="alert warn">K '+kT+'：MRA の新規開始・増量はしない。食事・併用薬を確認、K吸着薬を考える</div>');
+    if(eLt20) al.push('<div class="alert bad">eGFR '+eT+'：SGLT2阻害薬・MRA は新しく始めない。専門医と相談</div>');
+    else if(eLt30) al.push('<div class="alert warn">eGFR '+eT+'：MRA の新規開始は避ける（エプレレノンは CrCl &lt;30 で禁忌、フィネレノンは eGFR &lt;25 で開始しない）。ARNI は少量で慎重に</div>');
+    if(sbpLt90) al.push('<div class="alert bad">SBP '+sbpT+'：ARNI/ACE阻害薬・β遮断薬は増やさない。症状があればまず利尿薬・他の降圧薬を減らす（④）</div>');
+    else if(sbpLt100) al.push('<div class="alert warn">SBP '+sbpT+'：血圧を下げにくい SGLT2阻害薬・MRA を先に。ARNI の増量は様子を見て</div>');
+    if(hrLt50) al.push('<div class="alert bad">HR '+hrT+'：β遮断薬を半量に。ジゴキシン・アミオダロン等を確認、心電図で房室ブロックを見る</div>');
+    else if(hrLt60) al.push('<div class="alert warn">HR '+hrT+'：β遮断薬は増やさない</div>');
+    if(cong) al.push('<div class="alert warn">うっ血あり：ループ利尿薬で体液を整える。β遮断薬の新規開始・増量はうっ血が取れてから</div>');
+    if((c==="HFrEF") && efLe35) al.push('<div class="alert warn">LVEF ≤35%：4剤を3か月以上最適化した後も同じなら ICD/CRT の評価へ（⑥）</div>');
+    if(al.length===0) al.push('<div class="alert ok">血圧・心拍・K・腎機能に止める理由はない</div>');
+    $("alerts").innerHTML=al.join("");
+
+    var L=[], kOK = !kGt50, eOK30 = !eLt30;
+    var fdose = (!s.egfr || s.egfr==="g60") ? "20mg（4週後に40mg）" : "10mg（4週後に20mg）";
+
+    function sgltItem(rec){
+      if(sglt) return item("p-ok","継続","<b>SGLT2阻害薬</b>（フォシーガ・ジャディアンス 10mg、増量なし）");
+      if(eLt20) return item("p-na","新規×","<b>SGLT2阻害薬</b>：eGFR &lt;20 では始めない");
+      return item("p-ok", rec, "<b>SGLT2阻害薬</b>を追加：ダパグリフロジン（フォシーガ）10mg or エンパグリフロジン（ジャディアンス）10mg（eGFR の下限は添付文書）");
+    }
+
+    if(c==="HFrEF" || c==="HFimpEF"){
+      var lowBP = sbpLt100;
+      var S=[], M=[], B=[], R=[];
+      // SGLT2i
+      S.push(sgltItem("追加"));
+      // MRA
+      if(mra==="none"){
+        if(!kOK) M.push(item("p-bad","保留","<b>MRA</b>：K &gt;5.0 では始めない"));
+        else if(!eOK30) M.push(item("p-bad","保留","<b>MRA</b>：eGFR &lt;30 では始めない"));
+        else M.push(item("p-ok","追加","<b>MRA</b>を追加：スピロノラクトン（アルダクトンA）12.5–25mg or エプレレノン（セララ）25mg"+(eLt50?"（eGFR 30–49 はエプレレノン 25mg 隔日から）":"")+"。1週・4週で K・Cr"));
+      } else if(mra==="fin"){
+        M.push(item("p-warn","再考","<b>MRA</b>：HFrEF の根拠はスピロノラクトン・エプレレノン。フィネレノンの根拠は LVEF ≥40% の試験"));
+      } else {
+        if(kGt55) M.push(item("p-bad","休薬","<b>MRA</b>：K &gt;5.5。休薬し、5.0 以下で少量から再開"));
+        else if(mrad<3 && kOK && eOK30) M.push(item("p-ok","増量","<b>MRA</b>：スピロノラクトン（アルダクトンA）25–50mg／エプレレノン（セララ）50mg へ（K ≤5.0 を確認）"));
+        else M.push(item("p-ok","継続","<b>MRA</b>"+(mrad<3?"：K・腎機能のため今の量で":"（目標量）")));
+      }
+      // β遮断薬
+      if(bb===0){
+        if(hrLt60||sbpLt90) B.push(item("p-bad","保留","<b>β遮断薬</b>：HR &lt;60 or SBP &lt;90"));
+        else if(cong) B.push(item("p-warn","後で","<b>β遮断薬</b>：うっ血を取ってから少量で開始"));
+        else B.push(item("p-ok","追加","<b>β遮断薬</b>を追加：カルベジロール（アーチスト）1.25mg×2 or ビソプロロール（メインテート）0.625mg"+(hrGt80?"（心拍が速いので優先）":"")));
+      } else if(hrLt50){
+        B.push(item("p-bad","減量","<b>β遮断薬</b>：HR &lt;50。半量へ"));
+      } else if(bb<3){
+        if(!hrLt60 && !sbpLt90 && !cong) B.push(item("p-ok","増量","<b>β遮断薬</b>を1段階増量（カルベジロール＝アーチスト 2.5→5→10mg×2／ビソプロロール＝メインテート →5mg）。安静時心拍60–70台を目安"));
+        else B.push(item("p-warn","維持","<b>β遮断薬</b>：今は増やさない（"+(cong?"うっ血":hrLt60?"徐脈":"低血圧")+"）"));
+      } else B.push(item("p-ok","継続","<b>β遮断薬</b>（目標量・最大耐用量）"));
+      // ARNI / ACEi / ARB
+      if(ras==="none"){
+        if(sbpLt90||kGt55) R.push(item("p-bad","保留","<b>ACE阻害薬/ARB/ARNI</b>："+(sbpLt90?"SBP &lt;90":"K &gt;5.5")));
+        else R.push(item(lowBP?"p-warn":"p-ok", lowBP?"少量で":"追加", "<b>ACE阻害薬 or ARB</b>（エナラプリル・ロンゲス／ブロプレス）を少量で開始し、忍容できれば<b>ARNI へ切替</b>（国内のエンレストは ACE阻害薬/ARB からの切替が条件）"));
+      } else if(ras==="acei" || ras==="arb"){
+        if(!sbpLt100 && kOK && eOK30) R.push(item("p-ok","切替","<b>ARNI へ切替</b>：サクビトリル/バルサルタン（エンレスト）50mg×2"+(ras==="acei"?"。<b>ACE阻害薬の最終服用から36時間空ける</b>":"（ARB は中止して当日から）")));
+        else R.push(item("p-warn","維持", "<b>"+(ras==="acei"?"ACE阻害薬":"ARB")+"</b>：今は ARNI 切替を待つ（"+(sbpLt100?"SBP &lt;100":!kOK?"K &gt;5.0":"eGFR &lt;30")+"）"));
+      } else {
+        if(sbpLt90) R.push(item("p-bad","減量考慮","<b>ARNI</b>：症状があれば利尿薬・他の降圧薬を減らした後に1段階減量"));
+        else if(rasd<3 && !sbpLt100 && kOK && eOK30) R.push(item("p-ok","増量","<b>ARNI</b>（エンレスト）を1段階増量（50→100→200mg×2、2–4週ごと）"));
+        else if(rasd<3) R.push(item("p-warn","維持","<b>ARNI</b>：今の量で続ける（血圧・K・腎機能）"));
+        else R.push(item("p-ok","継続","<b>ARNI</b> 200mg×2（目標量）"));
+      }
+      // 低血圧なら SGLT2i・MRA を先に、心拍が速ければβ遮断薬を前へ
+      var order = lowBP ? [S,M,B,R] : (hrGt80 ? [B,S,M,R] : [S,M,B,R]);
+      order.forEach(function(a){ L=L.concat(a); });
+
+      var all4 = sglt && mra==="steroid" && bb>0 && ras==="arni";
+      var missing = (sglt?0:1)+(mra==="none"?1:0)+(bb===0?1:0)+(ras==="none"?1:0);
+      if(missing>0){ // 少量でも全部入れてから増やす：「増量」は「追加」の後ろへ
+        var up=L.filter(function(x){return x.indexOf('>増量<')>=0;});
+        L=L.filter(function(x){return x.indexOf('>増量<')<0;}).concat(up);
+      }
+      if(missing>=2) L.push(item("p-warn","方針","足りない薬が "+missing+" 剤。少量で全部入れてから増やす。1–2週ごとに1–2剤ずつ"));
+      if(c==="HFimpEF") L.push(item("p-ok","継続","LVEF が改善しても4剤は<b>やめない</b>（TRED-HF）"));
+      if(all4 && bb===3 && !af && hrGe75) L.push(item("p-warn","考慮","<b>イバブラジン</b>（コララン）2.5mg×2（洞調律・HR ≥75。国内適応）"));
+      if(all4 && nyha>=2) L.push(item("p-warn","考慮","症状が残れば：最近悪化したなら<b>ベルイシグアト</b>（ベリキューボ）、心房細動や症状が残るなら<b>ジゴキシン</b>（ジゴシン）少量（⑥）"));
+      if(af && hrGt110) L.push(item("p-warn","評価","心房細動の心拍コントロール：β遮断薬を優先、足りなければジゴキシン"));
+    } else if(c==="HFmrEF"){
+      L.push(sgltItem("推奨"));
+      if(mra==="none"){
+        if(!kOK || eLt25) L.push(item("p-bad","保留","<b>フィネレノン/MRA</b>："+(!kOK?"K &gt;5.0":"eGFR &lt;25")));
+        else L.push(item("p-ok","考慮","<b>フィネレノン</b>（ケレンディア）"+fdose+"（国内適応 2025-12。FINEARTS-HF）、またはスピロノラクトン（アルダクトンA）"));
+      } else L.push(item("p-ok","継続","<b>"+(mra==="fin"?"フィネレノン":"MRA")+"</b>"));
+      L.push(item(ras==="none"?"p-warn":"p-ok", ras==="none"?"考慮":"継続", "<b>ARNI/ACE阻害薬/ARB</b>"+(ras==="none"?"：LVEF が低めの人ほど効きやすい。ESC 2026 では基本治療":"")));
+      L.push(item(bb===0?"p-warn":"p-ok", bb===0?"考慮":"継続", "<b>β遮断薬</b>"+(bb===0?"：心房細動・虚血・頻脈があれば入れる":"")));
+      if(prevLe40) L.push(item("p-warn","確認","以前 LVEF ≤40% なら HFimpEF。改善幅が10ポイント未満でも4剤は続ける"));
+    } else {
+      L.push(sgltItem("推奨"));
+      if(mra==="none"){
+        if(!kOK || eLt25) L.push(item("p-bad","保留","<b>フィネレノン</b>："+(!kOK?"K &gt;5.0":"eGFR &lt;25")));
+        else L.push(item("p-ok","考慮","<b>フィネレノン</b>（ケレンディア）"+fdose+"（国内適応 2025-12）"));
+      } else L.push(item("p-ok","継続","<b>"+(mra==="fin"?"フィネレノン":"MRA")+"</b>"));
+      if(obese) L.push(item("p-warn","考慮","<b>セマグルチド（ウゴービ・オゼンピック）／チルゼパチド（ゼップバウンド・マンジャロ）</b>：症状・運動耐容能が改善（STEP-HFpEF・SUMMIT）。国内は肥満症・2型糖尿病の適応の範囲で"));
+      L.push(item("p-ok","目標","<b>血圧</b> 130/80 未満。心房細動・糖尿病・CKD・睡眠時無呼吸も一緒に管理"));
+      if(ras==="arni") L.push(item("p-na","確認","<b>ARNI</b>：HFpEF での国内の対象患者は添付文書で確認"));
+      L.push(item("p-na","評価","左室肥大・手根管症候群・低電位ならアミロイドーシスを疑う"));
+    }
+    L.push(item(cong?"p-warn":"p-na", cong?"利尿":"利尿薬", cong?"<b>ループ利尿薬</b>（ラシックス・ルプラック・ダイアート）をうっ血が取れるまで増やし、取れたら減らす":"うっ血がなければ利尿薬は最小量へ"));
+    L.push(item("p-na","年1回","鉄（フェリチン・TSAT）。欠乏があれば静注鉄を考える（国内の適応に注意）"));
+    $("rx").innerHTML=L.join("");
+    $("missing").textContent = miss.length ? "未選択："+miss.join("・")+"が分かれば絞れる。" : "";
+  }
+
+  function isExample(){
+    for(var k in EXAMPLE){ if(radio(k)!==EXAMPLE[k]) return false; }
+    return Object.keys(checks("fx")).length===0 && Object.keys(checks("sg")).length===0;
+  }
+
+  // 貼り付け欄
+  function norm(t){
+    return t.replace(/[０-９Ａ-Ｚａ-ｚ．％：＋／（）＝，＜＞]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);})
+            .replace(/[−–—ー‐－]/g,function(c,i,str){ return /[\d\s:]/.test(str.charAt(i+1)) ? "-" : c; })
+            .replace(/　/g," ");
+  }
+  // 血圧「148/88」を拾う（日付などは除く）。前の語で家庭・診察室を見分ける
+  function findBP(t){
+    var re = /(\d{2,3})\s*\/\s*(\d{2,3})/g, m, out = [];
+    while((m = re.exec(t))){
+      var before = t.charAt(m.index-1), after = t.charAt(m.index+m[0].length);
+      if(/[\d\/.]/.test(before) || /[\d\/.]/.test(after)) continue;
+      var sv = parseFloat(m[1]), dv = parseFloat(m[2]);
+      if(sv<60 || sv>300 || dv<20 || dv>200 || dv>=sv) continue;
+      var ctx = t.slice(Math.max(0, m.index-14), m.index).replace(/^[\s\S]*\d/, ""); // 直前の数値より後ろの語だけを見る
+      var where = /家庭|自宅|HBP|朝|夜|晩|home/i.test(ctx) ? "home" : /診察|外来|office|clinic|OBP/i.test(ctx) ? "office" : "";
+      out.push({s:sv, d:dv, where:where});
+    }
+    return out;
+  }
+  function setExact(name, chip, v){ setRadio(name, chip); exact[name] = {c:chip, v:String(v)}; }
+  function parsePaste(){
+    var t = norm($("paste").value || ""), got = [];
+    function num(re){ var x = t.match(re); return x ? parseFloat(x[1]) : null; }
+    var wasEx = isExample();
+    if(wasEx) clearSelections();
+    // 以前の LVEF を先に取り出してから、今の LVEF を読む
+    var prev = num(/(?:以前|前回|最低|過去)\s*の?\s*(?:LV)?EF\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+    var t2 = t.replace(/(?:以前|前回|最低|過去)\s*の?\s*(?:LV)?EF\s*[:=]?\s*\d+(?:\.\d+)?/ig, " ");
+    var mEf = t2.match(/(?:LV)?EF\s*[:=]?\s*(\d+(?:\.\d+)?)/i), ef = mEf ? parseFloat(mEf[1]) : null;
+    if(ef!==null){ setRadio("lvef", ef<=35?"e35":ef<=40?"e40":ef<50?"e49":"e50"); got.push("LVEF <b>"+ef+"%</b>"); }
+    if(prev!==null){
+      var cur = (ef!==null) ? ef : (radio("lvef")==="e50" ? 50 : null); // 今が≥50%なら改善幅は必ず10以上
+      if(prev>40) setRadio("prev","no");
+      else if(cur!==null && cur>40 && (cur-prev)>=10) setRadio("prev","imp");
+      else if(cur!==null) setRadio("prev","small");
+      got.push("以前の LVEF <b>"+prev+"%</b>"+(cur===null?"（今の LVEF が分かれば判定）":""));
+    }
+    var bps = findBP(t);
+    if(bps.length){ var sb = bps[0].s; setExact("sbp", sb<90?"s89":sb<100?"s99":"s100", sb); got.push("血圧 <b>"+bps[0].s+"/"+bps[0].d+"</b>"); }
+    else { var sb2 = num(/(?:SBP|sBP|収縮期血圧|収縮期)\s*[:=]?\s*(\d{2,3})/i); if(sb2!==null){ setExact("sbp", sb2<90?"s89":sb2<100?"s99":"s100", sb2); got.push("SBP <b>"+sb2+"</b>"); } }
+    var hr = num(/(?:HR|脈拍数?|心拍数?|脈)\s*[:=]?\s*(\d{2,3}(?:\.\d+)?)/i);
+    if(hr!==null){ setExact("hr", hr<50?"h49":hr<60?"h59":hr<75?"h74":hr<=80?"h80":hr<=110?"h110":"h111", hr); got.push("心拍 <b>"+hr+"</b>"); }
+    var k = num(/(?:^|[^A-Za-z])K\+?\s*[:=]?\s*(\d(?:\.\d+)?)/);
+    if(k!==null){ setExact("k", k>5.5?"k56":k>5.0?"k55":"k50", k.toFixed(1)); got.push("K <b>"+k+"</b>"); }
+    var eg = num(/eGFR\s*(?:creat|cr|cys)?\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+    if(eg!==null){ setExact("egfr", eg<20?"g19":eg<25?"g24":eg<30?"g29":eg<50?"g49":eg<60?"g59":"g60", eg); got.push("eGFR <b>"+eg+"</b>"); }
+    var ny = t.match(/NYHA\s*(?:分類)?\s*[:=]?\s*(IV|I{1,3}|[1-4])/i);
+    if(ny){ var nv = {I:1,II:2,III:3,IV:4}[ny[1].toUpperCase()] || parseInt(ny[1],10); setRadio("nyha", String(nv)); got.push("NYHA <b>"+["","I","II","III","IV"][nv]+"</b>"); }
+    if(/心房細動|\bAf\b|\bAF\b|\bAFib\b/.test(t)){ setCheck("fx","af",true); got.push("<b>心房細動</b>"); }
+    var bmi = num(/BMI\s*[:=]?\s*(\d+(?:\.\d+)?)/i);
+    if(bmi!==null){ setCheck("fx","obese", bmi>=30); got.push("BMI <b>"+bmi+"</b>"); }
+    var nt = num(/NT-?pro\s*-?BNP\s*[:=]?\s*(\d+(?:\.\d+)?)/i); if(nt!==null) got.push("NT-proBNP <b>"+nt+"</b>");
+    var bnp = num(/(?:^|[^-A-Za-z])BNP\s*[:=]?\s*(\d+(?:\.\d+)?)/); if(bnp!==null) got.push("BNP <b>"+bnp+"</b>");
+    var cr = num(/\bCr\s*[:=]?\s*(\d+(?:\.\d+)?)/); if(cr!==null) got.push("Cr <b>"+cr+"</b>");
+    var na = num(/\bNa\s*[:=]?\s*(\d+(?:\.\d+)?)/); if(na!==null) got.push("Na <b>"+na+"</b>"+(na<135?"（低Na：予後不良のサイン）":""));
+    $("readout").innerHTML = (got.length ? "読み取った値："+got.join("、") : "読み取れる値がありませんでした。")+(wasEx ? "<br>例の選択を外してから読んだ。今の内服・所見はチップで選ぶ。" : "");
+    render();
+  }
+
+  function clearSelections(){
+    form.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(function(el){ el.checked = false; });
+    exact = {};
+  }
+  function clearAll(){
+    clearSelections();
+    $("paste").value = ""; $("readout").textContent = "";
+    render();
+  }
+
+  form.addEventListener("change", render);
+  $("clear").addEventListener("click", clearAll);
+  $("readpaste").addEventListener("click", parsePaste);
+  $("uncheck").addEventListener("click",function(){
+    document.querySelectorAll("#every input[type=checkbox]").forEach(function(c){c.checked=false;});
+  });
+  render();
+})();
+</script>
+
+</body></html>

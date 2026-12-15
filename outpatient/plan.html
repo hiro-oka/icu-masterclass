@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="ja"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>年間検査計画</title>
+<style>
+/* 外来の机で上から順に使う1枚。上＝その場の判定、中＝毎回の確認、下＝薬の詳細と根拠 */
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --ink:#1d2226; --muted:#5d6670; --line:#dcd8d0;
+  --accent:#7b2d3a; --accent-soft:#f3e6e8;
+  --ok:#2f7a4a; --ok-bg:#e3f1e7; --warn:#9a6a00; --warn-bg:#fbf0d2;
+  --hi:#b5541b; --hi-bg:#fbe5d6; --bad:#a3262b; --bad-bg:#f8dcdc;
+  --font-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.6rem;margin:0;line-height:1.3;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent);text-wrap:balance}
+h3{font-size:1rem;margin:14px 0 6px}
+p{margin:0 0 8px}
+.lead{color:var(--muted);margin-top:6px}
+.meta{font-size:.82rem;color:var(--muted)}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px}
+nav.toc a{font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--panel)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);outline:none}
+section{scroll-margin-top:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+/* 判定ツール */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fields .full{grid-column:1/-1}
+label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+input[type=number],select{font:inherit;font-family:var(--font-num);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.checks label{flex-direction:row;align-items:center;gap:6px;color:var(--ink)}
+button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.out{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stage .badge{font-family:var(--font-num);font-size:1.4rem;padding:4px 14px;border-radius:6px;border:1px solid var(--line)}
+.r-g{background:var(--ok-bg);color:var(--ok)} .r-y{background:var(--warn-bg);color:var(--warn)}
+.r-o{background:var(--hi-bg);color:var(--hi)} .r-r{background:var(--bad-bg);color:var(--bad)}
+.r-n{background:var(--bg);color:var(--muted)}
+ul.rx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.rx li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:start;font-size:.92rem}
+.pill{font-size:.75rem;text-align:center;padding:2px 6px;border-radius:4px;white-space:nowrap;font-weight:700}
+.p-ok{background:var(--ok-bg);color:var(--ok)} .p-warn{background:var(--warn-bg);color:var(--warn)}
+.p-bad{background:var(--bad-bg);color:var(--bad)} .p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.alert{padding:8px 12px;border-radius:6px;font-size:.92rem}
+.alert.bad{background:var(--bad-bg);color:var(--bad)} .alert.warn{background:var(--warn-bg);color:var(--warn)} .alert.ok{background:var(--ok-bg);color:var(--ok)}
+/* ヒートマップ */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+thead th{background:var(--accent-soft);font-weight:700}
+table.grid td{text-align:center;font-family:var(--font-num);font-variant-numeric:tabular-nums;min-width:4.5em}
+table.grid td.on{outline:3px solid var(--ink);outline-offset:-3px}
+table.grid th{white-space:nowrap}
+/* チェックリスト */
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.cl .panel h3{margin-top:0}
+.cl ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.cl li label{flex-direction:row;align-items:flex-start;gap:8px;color:var(--ink);font-size:.92rem}
+.cl input{margin-top:5px;accent-color:var(--accent)}
+.cl small{color:var(--muted)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+details+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:8px}
+.note{font-size:.85rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-right:4px}
+ol.flow{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+footer ol{padding-left:1.4em;margin:6px 0 0}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* チップ入力（数字を打たせない） */
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:.85rem;color:var(--muted);padding:0;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+label.chip{display:inline-flex;flex-direction:row;position:relative;gap:0;color:var(--ink)}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chip span{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:.86rem;line-height:1.5;cursor:pointer;user-select:none}
+.chip span:hover{border-color:var(--accent)}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--panel);font-weight:700}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+textarea{font:inherit;font-family:var(--font-num);font-size:.85rem;width:100%;min-height:5.5em;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.readout{font-size:.82rem;color:var(--muted);margin-top:6px}
+.readout b{color:var(--ink);font-family:var(--font-num)}
+.ex{font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--warn-bg);color:var(--warn);font-weight:700}
+</style>
+
+</head><body>
+<!-- hubnav:start -->
+<style>
+/* 総合診療外来ノートの共通テーマ（Hotel ICU 共有ページの意匠に合わせる：ネイビーの見出し帯・ティール1色・白いカード・柔らかい影）
+   build_hub.py が全ページの <!-- hubnav:start --> の中に差し込む。ページ側の古いスタイルより後に置かれるので、ここが勝つ。 */
+:root{
+  --navy:#0d2b3e;--teal:#0084B5;--teal-d:#006b93;--teal-dd:#0b4a68;--tint:#e7f3f9;--tint2:#f3f9fc;
+  --bg:#f4f7f9;--panel:#ffffff;--ink:#1f2a33;--muted:#6b7782;--line:#dbe5ea;--line2:#eef3f5;
+  --accent:#0084B5;--accent-soft:#e7f3f9;
+  --ok:#2b8a57;--ok-bg:#e7f4ec;--warn:#a96a12;--warn-bg:#fcf2e5;--hi:#c26a1f;--hi-bg:#fdeee0;--bad:#c4553f;--bad-bg:#fbecea;
+  --shadow:0 1px 2px rgba(13,43,62,.06),0 8px 24px rgba(13,43,62,.07);
+  --hero1:#0b2537;--hero2:#0d3a55;--hero3:#0a5f86;
+  --font-body:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  --font-num:"Roboto Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}
+
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15.5px;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;gap:22px}
+a{color:var(--teal-d)}
+.num,.big,td.num{font-family:var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* 見出し帯（各ページの先頭 header） */
+.wrap>header{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:36px 40px 32px;
+  background:linear-gradient(120deg,var(--hero1) 0%,var(--hero2) 55%,var(--hero3) 100%);box-shadow:var(--shadow)}
+.wrap>header::before{content:"総合診療外来";display:block;font-size:12px;letter-spacing:.32em;color:#9fd8ef;font-weight:700;margin-bottom:8px}
+.wrap>header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(54,179,220,.35),rgba(54,179,220,0) 70%);pointer-events:none}
+.wrap>header h1{color:#fff;font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800;letter-spacing:.02em;line-height:1.25;margin:0}
+.wrap>header .lead{color:#dcedf5;font-size:1rem;margin:12px 0 0;max-width:46em}
+.wrap>header .meta{color:#a9cfe0;font-size:.8rem;margin:12px 0 0;letter-spacing:.03em}
+.wrap>header .meta b{color:#fff}
+
+/* 目次（ページ内） */
+nav.toc{gap:8px}
+nav.toc a{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.84rem;box-shadow:0 1px 2px rgba(13,43,62,.05)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--teal-dd);background:var(--tint2)}
+
+/* 章＝白いカード */
+.wrap>section{background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:30px 34px 28px;scroll-margin-top:64px}
+.wrap>section:has(>.tiles),.wrap>section:has(>.qr){background:none;box-shadow:none;padding:0}
+h2{font-size:1.32rem;font-weight:800;color:var(--navy);border:0;padding:0 0 0 14px;margin:0 0 18px;position:relative;line-height:1.4}
+h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:3px;background:linear-gradient(var(--teal),#36b3dc)}
+h3{font-size:1.02rem;color:var(--teal-dd);font-weight:700;margin:20px 0 8px}
+p{line-height:1.85}
+.note{color:var(--muted);font-size:.84rem;line-height:1.7}
+.tag{background:var(--tint);color:var(--teal-dd);border-radius:6px;padding:1px 7px}
+
+/* 判定ツール */
+.panel{background:var(--tint2);border:1px solid var(--line2);border-radius:16px;padding:20px 22px}
+.tool{gap:22px}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+legend,label{color:var(--muted);font-size:.82rem;font-weight:500}
+.chip span{background:var(--panel);border-color:var(--line);padding:6px 13px;font-size:.86rem;transition:all .12s}
+.chip span:hover{border-color:var(--accent);color:var(--teal-dd)}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 2px 6px rgba(0,132,181,.25)}
+input[type=number],select,textarea{border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+button{border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--teal-dd);font-weight:700;padding:7px 16px;cursor:pointer}
+button:hover{border-color:var(--accent);background:var(--tint2)}
+.stage .badge{border-radius:12px;border:0;font-weight:700;padding:6px 16px;box-shadow:inset 0 0 0 1px rgba(13,43,62,.06)}
+.alert{border-radius:12px;border-left:4px solid currentColor;padding:10px 14px;font-weight:500}
+ul.rx li{padding:8px 0;border-bottom:1px solid var(--line2)}
+ul.rx li:last-child{border-bottom:0}
+.pill{border-radius:10px;padding:3px 8px;white-space:normal;line-height:1.35;text-align:center}
+ul.rx li{grid-template-columns:minmax(5.2em,7.5em) minmax(0,1fr)}
+.readout{color:var(--muted)}
+
+/* 表 */
+.scroll{border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;font-size:.88rem;width:100%}
+th,td{border:0;border-bottom:1px solid var(--line2);padding:10px 12px;vertical-align:top}
+thead th{background:var(--tint);color:var(--teal-dd);font-weight:700;font-size:.82rem;letter-spacing:.03em;border-bottom:1px solid var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{color:var(--navy);font-weight:700;background:var(--tint2)}
+tbody tr:hover td{background:rgba(0,132,181,.035)}
+table.grid td{border-left:2px solid var(--panel);font-weight:700}
+table.grid td.on{outline:3px solid var(--navy);outline-offset:-3px}
+
+/* チェックリスト・折りたたみ */
+.cl .panel{background:var(--panel);border:1px solid var(--line)}
+.cl h3{margin-top:0}
+.cl input{accent-color:var(--teal)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+details[open]{box-shadow:var(--shadow)}
+summary{color:var(--navy);font-weight:700}
+summary::marker{color:var(--teal)}
+ol.flow li::marker{color:var(--teal);font-weight:800}
+
+footer{color:var(--muted);font-size:.8rem;border-top:0;padding:8px 4px 0}
+
+/* Home の疾患ボタン */
+.tiles{gap:14px}
+a.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 2px 4px rgba(13,43,62,.06),0 14px 32px rgba(13,43,62,.12)}
+a.tile svg{background:linear-gradient(135deg,var(--tint),var(--tint2));stroke:var(--teal);border-radius:12px}
+a.tile b{color:var(--navy);font-size:1.05rem;font-weight:800}
+a.tile small{color:var(--muted)}
+a.tile .st{color:var(--teal);letter-spacing:.04em}
+
+/* 早見表のカード */
+.qr{gap:16px}
+.card{background:var(--panel);border:0;border-top:4px solid var(--teal);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
+.card h3{color:var(--navy);font-size:1.12rem;font-weight:800;margin:0}
+.card h3 a{color:var(--teal);font-weight:700}
+.card dt{color:var(--teal-dd);font-size:.76rem;letter-spacing:.04em}
+.card dd{font-size:.88rem}
+
+@media (max-width:640px){
+  .wrap>header{padding:26px 22px 24px;border-radius:16px}
+  .wrap>section{padding:22px 18px 20px;border-radius:16px}
+  .panel{padding:16px 14px}
+  .wrap>header .meta{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){a.tile,.chip span{transition:none}a.tile:hover{transform:none}}
+</style>
+<style>
+.hubnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0d2b3e;
+  margin:-20px calc(-1*max(16px,env(safe-area-inset-left,0px))) 22px;padding:10px max(16px,env(safe-area-inset-left,0px));
+  display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;box-shadow:0 2px 12px rgba(13,43,62,.18)}
+.hubnav::-webkit-scrollbar{display:none}
+.hubnav a{flex:none;font-size:.86rem;padding:6px 13px;border-radius:999px;text-decoration:none;color:rgba(255,255,255,.78);white-space:nowrap;font-weight:500;letter-spacing:.03em}
+.hubnav a:hover,.hubnav a:focus-visible{color:#fff;background:rgba(255,255,255,.12);outline:none}
+.hubnav a.home{color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.35);margin-right:6px}
+.hubnav a[aria-current=page]{background:#fff;color:#0b4a68;font-weight:700}
+</style>
+<nav class="hubnav" aria-label="総合診療外来"><a href="../app/" target="_self" class="home">アプリへ</a><a href="index.html" target="_self" class="home">⌂ Home</a><a href="quick.html" target="_self">早見表</a><a href="htn.html" target="_self">高血圧</a><a href="ckd.html" target="_self">CKD</a><a href="hf.html" target="_self">心不全</a><a href="osteo.html" target="_self">骨粗鬆症</a><a href="lipid.html" target="_self">脂質異常症</a><a href="dm.html" target="_self">糖尿病</a><a href="thyroid.html" target="_self">甲状腺</a><a href="carotid.html" target="_self">頚動脈狭窄</a><a href="plan.html" target="_self" aria-current="page">年間検査計画</a><a href="lyte.html" target="_self">電解質</a></nav><script>(function(){var a=document.querySelector(".hubnav [aria-current]");if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-(a.parentNode.clientWidth-a.offsetWidth)/2;}})();</script>
+<!-- hubnav:end -->
+<style>
+/* 年間検査計画のページだけの追加（共通テーマより後に置く） */
+.tool{grid-template-columns:minmax(0,1fr)}
+.fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.fields{grid-template-columns:minmax(0,1fr)}.fields>*{grid-column:1/-1}
+  #tool .panel.tool{padding:12px 10px}#tool .out{padding:12px 10px}.band{padding:10px 10px}}
+.sub{border-left:3px solid var(--accent);padding-left:10px}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-bottom:6px}
+.layers .panel h3{margin-top:0}
+.layers ul{margin:0;padding-left:1.2em}
+.printhead{display:none}
+.summary{font-size:.86rem;color:var(--ink);background:var(--tint2);border:1px solid var(--line2);border-radius:12px;padding:8px 12px}
+.summary b{color:var(--navy)}
+.bands{columns:2 340px;column-gap:12px}
+.band{break-inside:avoid;margin:0 0 12px;display:block;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:14px;padding:12px 14px}
+.band.b-q3{border-top-color:#36b3dc}.band.b-q6{border-top-color:var(--ok)}.band.b-y1{border-top-color:var(--navy)}
+.band.b-multi{border-top-color:var(--warn)}.band.b-once{border-top-color:var(--muted)}
+.band h3{margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:1rem}
+.band h3 small{font-size:.74rem;color:var(--muted);font-weight:500}
+.band ul{list-style:none;margin:0;padding:0}
+.band li{padding:6px 0;border-bottom:1px solid var(--line2);line-height:1.5}
+.band li:last-child{border-bottom:0}
+.band li b{color:var(--navy);font-size:.92rem}
+.fq{font-size:.78rem;color:var(--teal-dd);font-weight:700;margin-left:6px}
+.why{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.why span{font-size:.72rem;background:var(--tint);color:var(--teal-dd);border-radius:6px;padding:1px 7px;line-height:1.55}
+.why span.u{background:var(--warn-bg);color:var(--warn)}
+.chg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:.88rem}
+.chg li{padding:6px 10px;border-radius:10px;background:var(--tint2);border:1px solid var(--line2)}
+.chg li b{color:var(--navy)}
+.cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:start;grid-auto-flow:row dense}
+.mo.big{grid-column:span 2}
+.mo.big ul{columns:2;column-gap:12px}
+@media (max-width:860px){.cal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mo{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:4.5em}
+.mo h4{margin:0 0 4px;font-size:.9rem;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:4px}
+.mo h4 span{font-size:.68rem;font-weight:700;padding:0 6px;border-radius:6px;background:var(--tint);color:var(--teal-dd)}
+.mo.big{border:2px solid var(--teal);background:var(--tint2)}
+.mo.nov{background:var(--bg);color:var(--muted)}
+.mo.nov h4{color:var(--muted)}
+.mo ul{list-style:none;margin:0;padding:0;font-size:.78rem;line-height:1.5;font-family:var(--font-body)}
+.mo li::before{content:"□ ";color:var(--teal)}
+.mo li.x{color:var(--muted)}
+.mo .ev{font-size:.7rem;color:var(--muted)}
+.grade{display:inline-block;font-size:.7rem;font-weight:700;padding:0 6px;border-radius:6px;margin-left:4px;vertical-align:1px}
+.gA,.gB{background:var(--ok-bg);color:var(--ok)}.gC{background:var(--warn-bg);color:var(--warn)}
+.gI{background:var(--bg);color:var(--muted);border:1px solid var(--line)}.gD{background:var(--bad-bg);color:var(--bad)}
+table.mx th:first-child,table.mx td:first-child{position:sticky;left:0;z-index:1}
+table.mx td:first-child{background:var(--tint2);color:var(--navy);font-weight:700;white-space:nowrap}
+table.mx td{font-size:.8rem;min-width:9em;padding:8px 9px;line-height:1.55}
+table.mx td.e{color:var(--line);text-align:center}
+table.mx tr.sep td{background:var(--tint);color:var(--teal-dd);font-weight:800;font-size:.78rem;letter-spacing:.04em}
+.src{font-size:.84rem;line-height:1.7;padding-left:1.3em}
+.src li{margin-bottom:2px}
+.pages{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.pages a{font-size:.84rem;padding:5px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;background:var(--panel)}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  @page{size:A4;margin:10mm}
+  html,body{background:var(--panel)!important}
+  body{padding:0!important;font-size:10.5px;line-height:1.5}
+  .hubnav,nav.toc,.wrap>header,#f,#layers,#matrix,#notin,#basis,footer,.noprint{display:none!important}
+  .calwrap{break-inside:avoid;break-before:page}
+  .wrap{max-width:none;gap:8px}
+  .wrap>section{box-shadow:none!important;padding:0!important;border-radius:0}
+  #tool>h2{display:none}
+  .panel.tool{padding:0;border:0;background:none}
+  .out{border:0;padding:0}
+  .printhead{display:flex!important;justify-content:space-between;align-items:flex-end;gap:12px;border-bottom:2px solid var(--navy);padding-bottom:4px;margin-bottom:6px}
+  .printhead b{font-size:15px;color:var(--navy)}
+  .printhead span{font-size:10px;color:var(--ink)}
+  .bands{columns:3;column-gap:6px}
+  .band{padding:6px 8px;margin-bottom:6px}
+  .band li{padding:3px 0}
+  .why span{font-size:8.5px}
+  .cal{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  .mo.big ul{columns:2}
+  .mo{min-height:0;padding:4px 6px;break-inside:avoid}
+  .mo ul{font-size:9.5px}
+  h3{margin:8px 0 4px}
+}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>年間検査計画</h1>
+  <p class="lead">その人の年齢・性別・喫煙・病気・薬から、1年の検査を「毎回／3か月／6か月／年1回／数年ごと」に並べ、12か月の予定表にする。印刷して患者ファイルに挟める。</p>
+  <p class="meta">更新 2026-10-22 ｜ 3層で組む：①全員（根拠のあるものだけ）②年齢・性別・喫煙で足す（USPSTF）③病気・薬で足す（各疾患ページ）。保険診療では検査ごとに診療上の必要が要る（下の注）。</p>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <a href="#tool" title="その場で年間計画を作る">年間計画を作る</a>
+  <a href="#layers" title="3層の考え方">3層の考え方</a>
+  <a href="#matrix" title="検査×疾患の一覧表">検査×疾患</a>
+  <a href="#notin" title="全員の欄に入れなかった検査とUSPSTFの判定">入れなかった検査</a>
+  <a href="#basis" title="根拠・出典・保険の注">根拠と出典</a>
+</nav>
+
+<!-- ① 判定ツール -->
+<section id="tool">
+  <h2>① 年間計画を作る</h2>
+  <div class="panel tool">
+    <form class="fields" id="f" autocomplete="off" onsubmit="return false">
+      <fieldset class="full"><legend>年齢</legend><div class="chips">
+        <label class="chip"><input type="radio" name="age" value="a18"><span>18–34</span></label>
+        <label class="chip"><input type="radio" name="age" value="a35"><span>35–39</span></label>
+        <label class="chip"><input type="radio" name="age" value="a40"><span>40–44</span></label>
+        <label class="chip"><input type="radio" name="age" value="a45"><span>45–49</span></label>
+        <label class="chip"><input type="radio" name="age" value="a50"><span>50–64</span></label>
+        <label class="chip"><input type="radio" name="age" value="a65"><span>65–70</span></label>
+        <label class="chip"><input type="radio" name="age" value="a71" checked><span>71–75</span></label>
+        <label class="chip"><input type="radio" name="age" value="a76"><span>76–79</span></label>
+        <label class="chip"><input type="radio" name="age" value="a80"><span>80–85</span></label>
+        <label class="chip"><input type="radio" name="age" value="a86"><span>86以上</span></label>
+      </div></fieldset>
+      <fieldset><legend>性別</legend><div class="chips">
+        <label class="chip"><input type="radio" name="sex" value="m" checked><span>男性</span></label>
+        <label class="chip"><input type="radio" name="sex" value="f"><span>女性</span></label>
+      </div></fieldset>
+      <fieldset><legend>喫煙</legend><div class="chips">
+        <label class="chip"><input type="radio" name="smk" value="never"><span>吸ったことがない</span></label>
+        <label class="chip"><input type="radio" name="smk" value="past"><span>禁煙して15年超</span></label>
+        <label class="chip"><input type="radio" name="smk" value="cur" checked><span>現在・禁煙15年以内</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>そのほか（あれば）</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="ex" value="pack" checked><span>喫煙 20箱年以上</span></label>
+        <label class="chip"><input type="checkbox" name="ex" value="bmi"><span>BMI 25以上（アジア系は23以上）</span></label>
+        <label class="chip"><input type="checkbox" name="ex" value="pm"><span>閉経後で骨折の危険因子あり（65歳未満）</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>持っている病気</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="dz" value="htn" checked><span>高血圧</span></label>
+        <label class="chip"><input type="checkbox" name="dz" value="ckd" checked><span>CKD</span></label>
+        <label class="chip"><input type="checkbox" name="dz" value="hf"><span>心不全</span></label>
+        <label class="chip"><input type="checkbox" name="dz" value="osteo"><span>骨粗鬆症</span></label>
+        <label class="chip"><input type="checkbox" name="dz" value="lipid" checked><span>脂質異常症</span></label>
+        <label class="chip"><input type="checkbox" name="dz" value="dm" checked><span>糖尿病</span></label>
+        <label class="chip"><input type="checkbox" name="dz" value="hypo"><span>甲状腺機能低下症</span></label>
+        <label class="chip"><input type="checkbox" name="dz" value="hyper"><span>甲状腺機能亢進症</span></label>
+        <label class="chip"><input type="checkbox" name="dz" value="car"><span>頚動脈狭窄</span></label>
+      </div></fieldset>
+      <fieldset class="full sub" data-for="ckd"><legend>CKD の区分（eGFR・尿）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="g" value="g12"><span>G1–2 ≥60</span></label>
+        <label class="chip"><input type="radio" name="g" value="g3a" checked><span>G3a 45–59</span></label>
+        <label class="chip"><input type="radio" name="g" value="g3b"><span>G3b 30–44</span></label>
+        <label class="chip"><input type="radio" name="g" value="g4"><span>G4 15–29</span></label>
+        <label class="chip"><input type="radio" name="g" value="g5"><span>G5 &lt;15</span></label>
+      </div><div class="chips" style="margin-top:6px">
+        <label class="chip"><input type="radio" name="a" value="a1"><span>A1 ACR&lt;30</span></label>
+        <label class="chip"><input type="radio" name="a" value="a2" checked><span>A2 30–299</span></label>
+        <label class="chip"><input type="radio" name="a" value="a3"><span>A3 ≥300</span></label>
+      </div></fieldset>
+      <fieldset class="full sub" data-for="osteo"><legend>骨粗鬆症</legend><div class="chips">
+        <label class="chip"><input type="radio" name="otx" value="tx" checked><span>治療中</span></label>
+        <label class="chip"><input type="radio" name="otx" value="obs"><span>未治療（骨量減少・経過観察）</span></label>
+      </div></fieldset>
+      <fieldset class="full sub" data-for="dm"><legend>糖尿病網膜症</legend><div class="chips">
+        <label class="chip"><input type="radio" name="ret" value="r0" checked><span>なし</span></label>
+        <label class="chip"><input type="radio" name="ret" value="r1"><span>単純</span></label>
+        <label class="chip"><input type="radio" name="ret" value="r2"><span>増殖前</span></label>
+        <label class="chip"><input type="radio" name="ret" value="r3"><span>増殖</span></label>
+      </div></fieldset>
+      <fieldset class="full sub" data-for="car"><legend>頚動脈狭窄の程度（NASCET）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="cg" value="c1" checked><span>&lt;50%</span></label>
+        <label class="chip"><input type="radio" name="cg" value="c2"><span>50–69%</span></label>
+        <label class="chip"><input type="radio" name="cg" value="c3"><span>70–99%（内科治療）</span></label>
+        <label class="chip"><input type="radio" name="cg" value="c4"><span>閉塞</span></label>
+        <label class="chip"><input type="radio" name="cg" value="c5"><span>CEA・CAS 後</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>主な薬（監視の採血が要るもの）</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="rx" value="ras" checked><span>RAS阻害薬（ARB・ACE阻害薬・ARNI）</span></label>
+        <label class="chip"><input type="checkbox" name="rx" value="mra"><span>MRA（フィネレノンを含む）</span></label>
+        <label class="chip"><input type="checkbox" name="rx" value="sglt2" checked><span>SGLT2阻害薬</span></label>
+        <label class="chip"><input type="checkbox" name="rx" value="diu"><span>利尿薬（ループ・サイアザイド）</span></label>
+        <label class="chip"><input type="checkbox" name="rx" value="statin" checked><span>スタチン</span></label>
+        <label class="chip"><input type="checkbox" name="rx" value="bp"><span>ビスホスホネート</span></label>
+        <label class="chip"><input type="checkbox" name="rx" value="dmab"><span>デノスマブ</span></label>
+        <label class="chip"><input type="checkbox" name="rx" value="vitd"><span>活性型VitD3・骨形成促進薬</span></label>
+        <label class="chip"><input type="checkbox" name="rx" value="lt4"><span>レボチロキシン</span></label>
+        <label class="chip"><input type="checkbox" name="rx" value="atd"><span>抗甲状腺薬</span></label>
+        <label class="chip"><input type="checkbox" name="rx" value="met" checked><span>メトホルミン</span></label>
+        <label class="chip"><input type="checkbox" name="rx" value="amio"><span>アミオダロン</span></label>
+      </div></fieldset>
+      <fieldset><legend>受診の間隔</legend><div class="chips">
+        <label class="chip"><input type="radio" name="step" value="1"><span>毎月</span></label>
+        <label class="chip"><input type="radio" name="step" value="2" checked><span>2か月ごと</span></label>
+        <label class="chip"><input type="radio" name="step" value="3"><span>3か月ごと</span></label>
+      </div></fieldset>
+      <fieldset><legend>年1回の検査をまとめる月（誕生月など）</legend><div class="chips" id="mmchips"></div></fieldset>
+      <div class="full noprint"><button type="button" id="clear">選択をクリア</button> <button type="button" id="print">この計画を印刷</button> <span class="ex" id="exmark">例</span> <span class="note">初期状態は例（71–75歳の男性・喫煙中で20箱年以上・高血圧＋CKD G3a A2＋糖尿病＋脂質異常症）。入力は保存しません。</span></div>
+    </form>
+    <div class="out" aria-live="polite">
+      <div class="printhead"><b>年間検査計画</b><span>氏名　＿＿＿＿＿＿＿＿＿＿　　作成日 <span id="today"></span></span></div>
+      <div class="summary" id="summary">—</div>
+      <div id="alerts"></div>
+      <div class="bands" id="bands"></div>
+      <h3>薬を始めた・変えたとき（臨時の採血）</h3>
+      <ul class="chg" id="chg"></ul>
+      <div class="calwrap"><h3>12か月の予定（<span id="calhead"></span>）</h3>
+      <div class="cal" id="cal"></div>
+      <p class="note" id="calnote"></p></div>
+      <p class="note" id="missing"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ② 3層 -->
+<section id="layers">
+  <h2>② 3層の考え方</h2>
+  <div class="layers">
+    <div class="panel"><h3>1. 全員（根拠のあるものだけ）</h3><ul>
+      <li>血圧：40歳以上・リスクありは年1回、18–39歳でリスクがなく前回正常なら3–5年ごと <span class="grade gA">USPSTF A 2021</span></li>
+      <li>体重・BMI：測る間隔の定めはない。BMI 30以上は集中的な行動介入へ <span class="grade gB">USPSTF B 2018</span></li>
+      <li>採血・尿検査は、病気がない人に一律には入れない（下の「入れなかった検査」）</li>
+    </ul></div>
+    <div class="panel"><h3>2. 年齢・性別・喫煙で足す</h3><ul>
+      <li>肺がん：50–80歳・20箱年以上・現在か禁煙15年以内に低線量CTを年1回 <span class="grade gB">B 2021</span></li>
+      <li>腹部大動脈瘤：65–75歳の喫煙歴がある男性に腹部エコー1回 <span class="grade gB">B 2019</span></li>
+      <li>骨粗鬆症：65歳以上の女性・危険因子のある閉経後女性に DEXA <span class="grade gB">B 2025</span></li>
+      <li>糖尿病：35–70歳の過体重・肥満 <span class="grade gB">B 2021</span>／脂質と10年リスク：40–75歳で危険因子あり <span class="grade gB">B</span><span class="grade gC">C 2022</span></li>
+      <li>大腸がん 45–75歳 <span class="grade gA">A</span><span class="grade gB">B 2021</span>、乳がん 40–74歳女性に2年ごと <span class="grade gB">B 2024</span>、C型肝炎 18–79歳に1回 <span class="grade gB">B 2020</span></li>
+    </ul></div>
+    <div class="panel"><h3>3. 病気・薬で足す</h3><ul>
+      <li>各疾患ページの「毎回のチェック」の頻度をそのまま使う</li>
+      <li>CKD は KDIGO の G×A 区分の年間回数、糖尿病は尿アルブミン・眼科・足、甲状腺は用量変更6–8週後と安定後、頚動脈狭窄は狭窄率ごとの再検</li>
+      <li>心電図・ABI・心エコー・頸動脈エコーは、疾患のガイドラインに根拠がある欄にだけ置く</li>
+    </ul></div>
+  </div>
+  <p class="note">同じ検査が複数の理由で出るときは1行にまとめ、いちばん短い間隔の段に置く（理由ごとの間隔は小さく並べる）。年1回の検査はまとめる月に、6か月・3か月ごとの検査もその月にそろえる。</p>
+</section>
+
+<!-- ③ 一覧表 -->
+<section id="matrix">
+  <h2>③ 検査×疾患の一覧表</h2>
+  <div class="scroll"><table class="mx">
+    <thead><tr><th>検査</th><th>全員・年齢</th><th><a href="htn.html" target="_self">高血圧</a></th><th><a href="ckd.html" target="_self">CKD</a></th><th><a href="hf.html" target="_self">心不全</a></th><th><a href="osteo.html" target="_self">骨粗鬆症</a></th><th><a href="lipid.html" target="_self">脂質異常症</a></th><th><a href="dm.html" target="_self">糖尿病</a></th><th><a href="thyroid.html" target="_self">甲状腺↓</a></th><th><a href="thyroid.html" target="_self">甲状腺↑</a></th><th><a href="carotid.html" target="_self">頚動脈狭窄</a></th></tr></thead>
+    <tbody>
+      <tr class="sep"><td colspan="11">診察・計測</td></tr>
+      <tr><td>血圧</td><td>40歳以上 年1回／18–39歳 3–5年</td><td>毎回（家庭血圧も）</td><td>毎回</td><td>毎回（脈拍も）</td><td class="e">—</td><td class="e">—</td><td>毎回</td><td>毎回（脈拍）</td><td>毎回（脈拍）</td><td>毎回</td></tr>
+      <tr><td>体重</td><td>BMI ≥30 は行動介入</td><td>毎回</td><td>毎回（浮腫）</td><td>毎回（家庭の記録）</td><td class="e">—</td><td class="e">—</td><td>毎回</td><td>毎回</td><td>毎回</td><td>3–6か月（腹囲も）</td></tr>
+      <tr><td>身長の実測</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td>年1回（低下で胸腰椎X線）</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr class="sep"><td colspan="11">採血</td></tr>
+      <tr><td>Cr・eGFR</td><td class="e">—</td><td>年1回</td><td>年1–4回（G×A）</td><td>RAS・ARNI を変えたら1–2週、MRA は1・4週</td><td>3–6か月</td><td>年1回</td><td>年1回</td><td class="e">—</td><td class="e">—</td><td>降圧薬を変えたら</td></tr>
+      <tr><td>K</td><td class="e">—</td><td>年1回</td><td>eGFR と同じ</td><td>RAS・ARNI を変えたら1–2週、MRA は1・4週</td><td class="e">—</td><td class="e">—</td><td>SGLT2・RAS 変更後2–4週、フィネレノン 1・4週</td><td class="e">—</td><td class="e">—</td><td>降圧薬を変えたら</td></tr>
+      <tr><td>Na</td><td class="e">—</td><td>年1回</td><td class="e">—</td><td>3–6か月</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr><td>HbA1c・血糖</td><td>35–70歳・過体重は3年ごと</td><td>年1回</td><td>3–6か月（糖尿病）</td><td>3–6か月</td><td class="e">—</td><td>年1回</td><td>1–3か月</td><td class="e">—</td><td class="e">—</td><td>3–6か月（糖尿病）</td></tr>
+      <tr><td>脂質</td><td>40–75歳＋危険因子で10年リスク（間隔の定めなし）</td><td>年1回</td><td>年1回</td><td class="e">—</td><td class="e">—</td><td>3–6か月（安定後）</td><td>年1回</td><td class="e">—</td><td class="e">—</td><td>3–6か月（到達後）</td></tr>
+      <tr><td>肝機能</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td>年1回（開始・変更4–12週後）</td><td>年1回（FIB-4）</td><td class="e">—</td><td>抗甲状腺薬：開始2か月は2週ごと</td><td>3–6か月</td></tr>
+      <tr><td>血算</td><td class="e">—</td><td class="e">—</td><td>3–6か月（G3以降の Hb）</td><td>3–6か月（Hb）</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td>抗甲状腺薬：開始2か月は2週ごとに白血球分画</td><td class="e">—</td></tr>
+      <tr><td>尿酸</td><td class="e">—</td><td>年1回</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr><td>HCO₃⁻</td><td class="e">—</td><td class="e">—</td><td>3–6か月</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr><td>Ca・P・PTH</td><td class="e">—</td><td class="e">—</td><td>G3b以降 年1回</td><td class="e">—</td><td>Ca・Alb 3–6か月</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr><td>NT-proBNP</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td>3–6か月</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr><td>フェリチン・TSAT</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td>年1回・入院後</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr><td>TSH・FT4</td><td class="e">—</td><td>初回（疑えば）</td><td class="e">—</td><td>年1回</td><td>初診時</td><td>症状・急な LDL 上昇</td><td class="e">—</td><td title="用量調整中は6–8週ごと、安定後は6–12か月ごと（年1回）。潜在性は6–12か月、抗TPO抗体陽性は6か月">調整中 6–8週／安定後 6–12か月／潜在性 6–12か月（TPO陽性 6か月）</td><td>FT4 4–8週（漸減中）</td><td class="e">—</td></tr>
+      <tr><td>その他</td><td>C型肝炎抗体 1回（18–79歳）</td><td>ARR 一度</td><td class="e">—</td><td class="e">—</td><td>骨代謝マーカー 開始・変更3–6か月</td><td>Lp(a) 一度</td><td>B12（メトホルミン4年以上で定期的に。神経障害・貧血は特に）</td><td class="e">—</td><td>TRAb 12–18か月</td><td class="e">—</td></tr>
+      <tr class="sep"><td colspan="11">尿</td></tr>
+      <tr><td>検尿</td><td class="e">—</td><td>年1回（蛋白・潜血）</td><td>年1回（沈渣）</td><td class="e">—</td><td class="e">—</td><td>年1回（尿蛋白）</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr><td title="尿アルブミン/Cr・尿蛋白/Cr">尿アルブミン/蛋白</td><td class="e">—</td><td>年1回</td><td>年1–4回（G×A）</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td>年1回（CKD を伴えば G×A の回数）</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr><td>推定食塩摂取量</td><td class="e">—</td><td>年1回</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr class="sep"><td colspan="11">生理・画像</td></tr>
+      <tr><td>心電図</td><td class="e">—</td><td>年1回（LVH・AF）</td><td class="e">—</td><td>3–6か月</td><td class="e">—</td><td class="e">—</td><td>年1回</td><td class="e">—</td><td class="e">—</td><td>年1回（心房細動）</td></tr>
+      <tr><td>心エコー</td><td class="e">—</td><td>初回に必要に応じて</td><td class="e">—</td><td>年1回・最適化後3–6か月</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td>症候性で原因検索</td></tr>
+      <tr><td>頸動脈エコー</td><td class="e">—</td><td>初回に必要に応じて</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td>必要時</td><td class="e">—</td><td class="e">—</td><td>&lt;50% 1–2年／50–69% 6–12か月／70–99% 6か月／閉塞 年1回</td></tr>
+      <tr><td>ABI</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td>65歳以上など（ADA 2026）・足背動脈が触れない</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr><td>DEXA</td><td>女性65歳以上など1回</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td>開始・変更後1年→1–2年ごと（保険は原則年1回）</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr><td>腹部エコー</td><td>腹部大動脈瘤：65–75歳の喫煙歴がある男性に1回</td><td class="e">—</td><td>診断時に腎エコー1回</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr><td>低線量CT</td><td>50–80歳・20箱年以上・現在か禁煙15年以内に年1回</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr class="sep"><td colspan="11">他科・検診</td></tr>
+      <tr><td>眼科（眼底）</td><td class="e">—</td><td>初回に必要に応じて</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td>網膜症なし1年／単純6か月／増殖前2か月／増殖1か月</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr><td>足の評価</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td>年1回（高リスクは毎回の視診）</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr><td>歯科</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td>半年〜1年</td><td class="e">—</td><td>年1回</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr><td>ワクチン</td><td class="e">—</td><td class="e">—</td><td>年1回（G4以降はB型肝炎も）</td><td>年1回（RSは60歳以上）</td><td class="e">—</td><td class="e">—</td><td>年1回（帯状疱疹も）</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+      <tr><td>がん検診</td><td>大腸 45–75歳／乳 40–74歳女性 2年ごと</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td><td class="e">—</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">薬の監視（RAS阻害薬・MRA の K・Cr、メトホルミンの eGFR・B12、スタチンの肝機能、デノスマブ・活性型VitD3 の Ca、アミオダロンの TSH 3–6か月）は①の判定で自動的に入る。間隔は各疾患ページの「毎回のチェック」と薬の表から。</p>
+</section>
+
+<!-- ④ 入れなかった検査 -->
+<section id="notin">
+  <h2>④ 全員の欄に入れなかった検査</h2>
+  <p>無症状の人に一律で毎年行う根拠がない、または推奨しないと明記されている検査。病気や症状がある人の欄にだけ置いた。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>検査</th><th>USPSTF の判定（無症状の成人）</th><th>国内・他学会</th><th>このページでの置き場所</th></tr></thead>
+    <tbody>
+      <tr><td>安静時心電図</td><td>低リスク <span class="grade gD">D</span>・中〜高リスク <span class="grade gI">I</span>（2018）</td><td>職場の定期健康診断の項目（労働安全衛生規則44条。40歳未満〔35歳を除く〕は医師の判断で省略可）</td><td>高血圧・糖尿病（年1回）、心不全（3–6か月）、頚動脈狭窄（心房細動の確認）</td></tr>
+      <tr><td>ABI</td><td><span class="grade gI">I</span>（2018）</td><td>ADA 2026（推奨10.39、B）：糖尿病で65歳以上・細小血管症・足の合併症・臓器障害があり、PAD の診断で方針が変わるとき</td><td>糖尿病の欄（一度。足背動脈が触れなければ）</td></tr>
+      <tr><td>頸動脈エコー</td><td><span class="grade gD">D</span>（2021）</td><td>AHA/ASA 2024 一次予防：一般集団へのスクリーニングは勧めない</td><td>頚動脈狭窄がある人（狭窄率ごと）。高血圧の初回評価は「必要に応じて」</td></tr>
+      <tr><td>心エコー</td><td>該当する推奨なし</td><td>ACCF/ASE 2011 適正使用基準：無症状の高血圧のルーチン評価は「不適切」、心不全で状態が変わらない人の1年以上ごとの再検は「判断保留」</td><td>心不全（年1回・薬の最適化後3–6か月）。高血圧は初回に必要に応じて</td></tr>
+      <tr><td>胸部X線</td><td>肺がん検診としては推奨しない（2021。方法は低線量CTのみ）</td><td>国立がん研究センター「有効性評価に基づく肺がん検診ガイドライン」2025年度版：40–79歳・年1回の胸部X線は <span class="grade gA">A</span>（自治体の対策型検診）。職場の定期健康診断の項目でもある</td><td>外来の定期検査には入れない。自治体の肺がん検診・職場健診を勧める。重喫煙者は低線量CT（②の2）</td></tr>
+      <tr><td>腹部エコー（毎年）</td><td>腹部大動脈瘤：65–75歳の喫煙歴がある男性に1回 <span class="grade gB">B</span>、喫煙歴なし男性 <span class="grade gC">C</span>、女性で喫煙・家族歴あり <span class="grade gI">I</span>・なし <span class="grade gD">D</span>（2019）。膵がん <span class="grade gD">D</span>（2019）</td><td>毎年一律に行う推奨は見つからない。人間ドック学会の基本検査項目には入る（健診の項目で、ガイドラインの推奨ではない）</td><td>腹部大動脈瘤の1回だけ。CKD は診断時に腎エコー1回</td></tr>
+      <tr><td>DEXA（毎年）</td><td>65歳以上の女性・危険因子のある閉経後女性 <span class="grade gB">B</span>、男性 <span class="grade gI">I</span>（2025）。再検の間隔は推奨しない（根拠不足）</td><td>骨粗鬆症検診（健康増進事業）：40–70歳の女性に5歳刻み</td><td>②で1回。治療中は骨粗鬆症の欄（開始・変更後1年、以後1–2年）</td></tr>
+      <tr><td>甲状腺機能（TSH）</td><td><span class="grade gI">I</span>（2015）</td><td>—</td><td>甲状腺疾患、心不全（年1回）、アミオダロン内服</td></tr>
+      <tr><td>CKD（eGFR・尿検査）</td><td><span class="grade gI">I</span>（2012。古くなり更新作業中）</td><td>—</td><td>高血圧・糖尿病・CKD・心不全・薬の監視</td></tr>
+      <tr><td>心房細動（心電図）</td><td>50歳以上 <span class="grade gI">I</span>（2022）</td><td>—</td><td>頚動脈狭窄（脈の触診・心電図）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">グレード：A・B＝勧める、C＝個別に判断、D＝勧めない、I＝根拠不足で判断できない。</p>
+</section>
+
+<!-- ⑤ 根拠 -->
+<section id="basis">
+  <h2>⑤ 根拠と出典</h2>
+  <h3>疾患ごとの頻度（各ページの「毎回のチェック」）</h3>
+  <div class="pages">
+    <a href="htn.html" target="_self">高血圧（JSH2025）</a>
+    <a href="ckd.html" target="_self">CKD（KDIGO 2024）</a>
+    <a href="hf.html" target="_self">心不全（JCS/JHFS 2025・ESC 2026）</a>
+    <a href="osteo.html" target="_self">骨粗鬆症（2025年版GL）</a>
+    <a href="lipid.html" target="_self">脂質異常症（JAS 2022）</a>
+    <a href="dm.html" target="_self">糖尿病（JDS 2024・ADA 2026）</a>
+    <a href="thyroid.html" target="_self">甲状腺</a>
+    <a href="carotid.html" target="_self">頚動脈狭窄</a>
+  </div>
+  <h3>USPSTF（無症状の成人。年は推奨の公表年）</h3>
+  <ol class="src">
+    <li>高血圧のスクリーニング：A（2021）。40歳以上・リスクありは年1回、18–39歳でリスクなし・前回正常は3–5年ごと。<a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/hypertension-in-adults-screening">本文</a></li>
+    <li>成人の肥満：BMI 30以上に集中的な行動介入 B（2018）。BMI を測る頻度は定めていない（肥満のスクリーニングは日常診療の一部として見直しの対象外。改訂作業中）。</li>
+    <li>前糖尿病・2型糖尿病：35–70歳の過体重・肥満 B（2021）。正常なら3年ごとが妥当かもしれない。<a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-for-prediabetes-and-type-2-diabetes">本文</a></li>
+    <li>スタチン一次予防：40–75歳・危険因子1つ以上で10年リスク10%以上 B、7.5–10% C、76歳以上 I（2022）。リスク評価・脂質測定の間隔は書かれていない。<a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/statin-use-in-adults-preventive-medication">本文</a></li>
+    <li>肺がん：50–80歳・20箱年以上・現在か禁煙15年以内に低線量CTを年1回 B（2021）。胸部X線は推奨しない。<a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/lung-cancer-screening">本文</a></li>
+    <li>腹部大動脈瘤：喫煙歴のある65–75歳男性に超音波1回 B、喫煙歴なし男性 C、女性は喫煙・家族歴あり I・なし D（2019）。<a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/abdominal-aortic-aneurysm-screening">本文</a></li>
+    <li>骨粗鬆症：65歳以上女性・危険因子のある65歳未満の閉経後女性 B、男性 I（2025）。再検間隔は推奨しない。<a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/osteoporosis-screening">本文</a></li>
+    <li>大腸がん：45–49歳 B、50–75歳 A、76–85歳 C（2021）。FIT 年1回、大腸内視鏡10年など方法ごとに間隔。<a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening">本文</a></li>
+    <li>乳がん：40–74歳女性に2年ごとのマンモグラフィ B（2024）。<a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/breast-cancer-screening">本文</a></li>
+    <li>C型肝炎：18–79歳 B（2020）。大半は1回でよい。<a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/hepatitis-c-screening">本文</a></li>
+    <li>心電図による CVD スクリーニング：低リスク D、中〜高リスク I（2018）。<a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/cardiovascular-disease-risk-screening-with-electrocardiography">本文</a></li>
+    <li>ABI：I（2018）。<a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/peripheral-artery-disease-in-adults-screening-with-the-ankle-brachial-index">本文</a></li>
+    <li>無症候性頚動脈狭窄：D（2021）。<a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/carotid-artery-stenosis-screening">本文</a></li>
+    <li>甲状腺機能異常：I（2015）。<a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/thyroid-dysfunction-screening">本文</a></li>
+    <li>CKD：I（2012。古くなり更新作業中）。<a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/chronic-kidney-disease-ckd-screening">本文</a></li>
+    <li>心房細動：50歳以上 I（2022）。<a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/atrial-fibrillation-screening">本文</a></li>
+  </ol>
+  <h3>国内の制度・ほかの学会</h3>
+  <ol class="src">
+    <li>厚生労働省「がん予防重点健康教育及びがん検診実施のための指針」（令和8年10月7日改正、令和9年4月1日適用）：胃 50歳以上・2年に1回（胃X線は当分の間40歳以上・年1回も可）、大腸 40歳以上・年1回・便潜血（改正で2日法→1日法）、肺 40歳以上・年1回・胸部X線、乳 40歳以上女性・2年に1回・マンモグラフィ、子宮頸 20歳以上・2年に1回の細胞診（HPV単独法は30歳以上・5年に1回）。</li>
+    <li>国立がん研究センター「有効性評価に基づく肺がん検診ガイドライン」2025年度版：胸部X線 A（40–79歳・年1回）、重喫煙者（喫煙指数600以上・50–74歳）の低線量CT A。<a href="https://www.ncc.go.jp/jp/information/pr_release/2025/0425/">発表</a></li>
+    <li>労働安全衛生規則 第44条（定期健康診断に胸部X線・心電図。年齢などによる省略の基準あり）、健康増進法施行規則 第4条の2（骨粗鬆症検診：40–70歳の女性に5歳刻み）。</li>
+    <li>ADA Standards of Care in Diabetes—2026 推奨10.39（ABI、B）。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690187/">本文</a>／推奨3.10（長期メトホルミンで B12 を定期的に評価。本文で4年超は年1回）。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690170/">本文</a></li>
+    <li>KDIGO 2024 CKD Guideline：Figure 13（G×A ごとの年間回数。2012年版から G1–2・A3 が年2回→3回）、Practice Point 3.6.2（RAS阻害薬の開始・増量後2–4週以内に Cr・K）。<a href="https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf">PDF</a></li>
+    <li>MRA の K 測定時期（国内添付文書）：ケレンディア 開始・再開・増量の4週後、セララ 1週以内・1か月後、ミネブロ 2週以内・約1か月後。いずれもその後は定期的に。</li>
+    <li>ACCF/ASE ほか 2011 Appropriate Use Criteria for Echocardiography（J Am Soc Echocardiogr 2011;24:229）。</li>
+    <li>AHA/ASA 2024 脳卒中一次予防ガイドライン（頚動脈スクリーニングを勧めない。頚動脈狭窄ページの出典）。</li>
+  </ol>
+  <h3>保険の注（国内）</h3>
+  <ul class="src">
+    <li>保険医療機関及び保険医療養担当規則 第20条：健康診断は療養の給付の対象にしない。検査は診療上必要があると認められる場合に行う。②の「全員・年齢」の検診は、自治体の検診・職場健診・人間ドックで受けてもらうのが原則。</li>
+    <li>骨塩定量検査（D217）：令和8年改定で原則「1年に1回」。治療開始から1年以内・新たな骨折・危険因子の増加・ビスホスホネート中断の検討・骨量を変える薬や病気があれば「4月に1回」（令和8年厚労省告示第69号の注、保医発0305第6号 別添1 D217(1) ア〜カ。原本で確認）。<a href="https://www.mhlw.go.jp/content/12400000/001686842.pdf">告示</a>・<a href="https://www.mhlw.go.jp/content/12400000/001757385.pdf">通知</a></li>
+    <li>BNP・NT-proBNP：心不全の診断・病態把握で月1回まで。1週間以内に2つ以上測ると主なもの1つだけ算定。</li>
+    <li>尿中アルブミン定量：糖尿病・糖尿病性早期腎症（1・2期）で微量アルブミン尿を疑う人に3か月に1回。糖尿病がない CKD は尿蛋白/Cr で追う。</li>
+  </ul>
+</section>
+
+<footer>判定ツールは整理の補助で、個々の患者の判断は診察で行う。用量・適応・保険は国内添付文書と最新の算定要件を優先する。入力は保存しない。</footer>
+</div>
+
+<script>
+const AP=(function(){
+  const BANDS=[["visit","毎回（来院ごと）"],["q3","3か月ごと前後"],["q6","6か月ごと前後"],["y1","年1回"],["multi","数年ごと"],["once","一度だけ（未実施なら）"]];
+  const RANK={visit:0,q3:1,q6:2,y1:3,multi:4,once:5};
+  const PER={visit:1,q3:3,q6:6,y1:12,multi:12,once:12};
+  // 検査名・予定表での短い名前・並び順（0 診察 1 採血 2 尿 3 生理・画像 4 他科・検診）
+  const T={
+    bp:["血圧・脈拍（家庭血圧の記録も）","血圧",0],wt:["体重（BMI・浮腫）","体重",0],nyha:["うっ血の診察・NYHA","うっ血",0],
+    fall:["転倒・背部痛・身長低下の問診","転倒",0],musc:["筋症状・飲み忘れの問診","筋症状",0],gly:["低血糖の問診","低血糖",0],
+    footl:["足の視診（靴・靴下を脱ぐ）","足の視診",0],neuro:["新しい神経症状・出血の問診、頚部の聴診","神経症状",0],
+    agran:["発熱・咽頭痛の確認（無顆粒球症）","発熱・咽頭痛",0],height:["身長の実測","身長",0],
+    egfr:["Cr・eGFR","Cr・eGFR",1],k:["K","K",1],na:["Na","Na",1],a1c:["HbA1c（血糖）","HbA1c",1],
+    lipid:["脂質（LDL・TG・HDL）","脂質",1],lft:["肝機能（AST・ALT）","肝機能",1],cbc:["血算（Hb）","血算",1],
+    uacid:["尿酸","尿酸",1],hco3:["HCO₃⁻（静脈血ガス・総CO₂）","HCO₃⁻",1],cysc:["シスタチンC","シスタチンC",1],
+    capth:["Ca・P・intact PTH・ALP","Ca・P・PTH",1],ca:["Ca・アルブミン","Ca",1],bnp:["NT-proBNP（または BNP）","NT-proBNP",1],
+    iron:["フェリチン・TSAT","鉄",1],tsh:["TSH（・FT4）","TSH",1],ft4:["FT4（・FT3）","FT4",1],trab:["TRAb","TRAb",1],
+    b12:["ビタミンB12","B12",1],lpa:["Lp(a)","Lp(a)",1],hcv:["HCV抗体（C型肝炎）","HCV抗体",1],ara:["アルドステロン/レニン比（ARR）","ARR",1],
+    ua:["検尿（定性・沈渣）","検尿",2],uprot:["尿アルブミン/Cr（糖尿病以外は尿蛋白/Cr）","尿アルブミン/蛋白",2],salt:["推定食塩摂取量（随時尿）","食塩摂取量",2],
+    ecg:["心電図","心電図",3],echo:["心エコー","心エコー",3],cus:["頸動脈エコー","頸動脈エコー",3],abi:["ABI","ABI",3],
+    dexa:["DEXA（腰椎・大腿骨近位部）","DEXA",3],renus:["腎エコー","腎エコー",3],aaa:["腹部エコー（腹部大動脈瘤）","腹部エコー(AAA)",3],
+    ldct:["低線量CT（肺がん検診）","低線量CT",3],
+    eye:["眼科（眼底）","眼科",4],foot:["足の総合評価（モノフィラメント・振動覚・反射・足背動脈）","足の評価",4],dental:["歯科","歯科",4],
+    vacc:["ワクチン","ワクチン",4],crc:["大腸がん検診","大腸がん検診",4],mmg:["マンモグラフィ","マンモグラフィ",4],
+    cog:["認知機能・ADL（目標 HbA1c の見直し）","認知・ADL",4],bprev:["ビスホスホネート継続の見直し","BP見直し",4]
+  };
+  const AGE={a18:[18,34],a35:[35,39],a40:[40,44],a45:[45,49],a50:[50,64],a65:[65,70],a71:[71,75],a76:[76,79],a80:[80,85],a86:[86,120]};
+  const HEAT={g12:[1,1,3],g3a:[1,2,3],g3b:[2,3,3],g4:[3,3,4],g5:[4,4,4]};
+  const GL={g12:"G1–2",g3a:"G3a",g3b:"G3b",g4:"G4",g5:"G5"};
+
+  function collect(s){
+    const it=[],chg=[],alerts=[],notes=[],miss=[];
+    const add=(t,b,f,why,p,u)=>it.push({t,b,f,why,p:p||PER[b],u:!!u});
+    const C=(why,txt)=>chg.push({why,txt});
+    const dz=new Set(s.dz||[]),rx=new Set(s.rx||[]);
+    const ag=AGE[s.age];
+    const within=(lo,hi)=>ag&&ag[0]>=lo&&ag[1]<=hi;           // 区分がまるごと入る
+    const touch=(lo,hi)=>ag&&ag[0]<=hi&&ag[1]>=lo;            // 一部でも重なる
+    const edge=(lo,hi)=>within(lo,hi)?"":(ag&&ag[1]>hi?`（${hi}歳まで）`:`（${lo}歳から）`);
+    const ever=s.smk==="past"||s.smk==="cur";
+    const anyCV=dz.has("htn")||dz.has("ckd")||dz.has("hf")||dz.has("dm")||dz.has("car");
+
+    // ── 1. 全員
+    if(ag){
+      if(ag[0]>=40) add("bp","y1","年1回以上","全員：血圧のスクリーニング USPSTF A 2021");
+      else add("bp","multi","3–5年ごと（リスクがなく前回正常なら。リスクありは年1回）","全員：血圧のスクリーニング USPSTF A 2021");
+    }else miss.push("年齢");
+    add("wt","y1","測る間隔の定めなし。BMI 30以上は行動介入へ","全員：体重 USPSTF B 2018");
+    if(!s.sex) miss.push("性別");
+    if(!s.smk) miss.push("喫煙");
+
+    // ── 2. 年齢・性別・喫煙
+    if(ag){
+      if(touch(50,80)&&s.smk==="cur"&&s.pack) add("ldct","y1","年1回"+edge(50,80),"肺がん：20箱年以上・現在か禁煙15年以内 USPSTF B 2021");
+      else if(touch(50,80)&&s.smk==="cur"&&!s.pack) notes.push("喫煙が20箱年以上なら、低線量CTの肺がん検診（年1回）の対象になる（USPSTF B 2021）。");
+      if(touch(40,79)) notes.push("胸部X線は外来の定期検査に入れない。40歳以上は自治体の肺がん検診（年1回・胸部X線。国内 2025年度版で A）や職場健診で受けてもらう。");
+      if(s.sex==="m"&&touch(65,75)){
+        if(ever) add("aaa","once","1回だけ"+edge(65,75),"腹部大動脈瘤：喫煙歴のある男性 USPSTF B 2019");
+        else if(s.smk==="never") add("aaa","once","1回を個別に判断"+edge(65,75),"腹部大動脈瘤：喫煙歴なしの男性 USPSTF C 2019",0,true);
+      }
+      if(s.sex==="f"&&!dz.has("osteo")){
+        if(ag[0]>=65) add("dexa","once","未測定なら1回（再検の間隔は根拠不足）","骨粗鬆症：65歳以上の女性 USPSTF B 2025");
+        else if(s.pm) add("dexa","once","未測定なら1回（再検の間隔は根拠不足）","骨粗鬆症：危険因子のある閉経後女性 USPSTF B 2025");
+        if(ag[0]>=40&&ag[1]<=70) notes.push("40–70歳の女性は5歳刻みで自治体の骨粗鬆症検診がある。");
+      }
+      if(s.sex==="m"&&!dz.has("osteo")&&ag[0]>=65) notes.push("男性の骨粗鬆症スクリーニングは USPSTF I（2025）。骨折歴・ステロイドなどがあれば個別に。");
+      if(touch(35,70)&&s.bmi&&!dz.has("dm")) add("a1c","multi","正常なら3年ごと"+edge(35,70),"糖尿病スクリーニング：過体重・肥満 USPSTF B 2021");
+      const rf=dz.has("lipid")||dz.has("dm")||dz.has("htn")||s.smk==="cur";
+      if(touch(40,75)&&rf&&!rx.has("statin")) add("lipid","multi","10年リスクを計算（間隔の定めなし）"+edge(40,75),"スタチン一次予防の判断 USPSTF B/C 2022");
+      if(touch(45,85)){
+        const g=within(50,75)?"A":(within(45,49)?"B":(ag[0]>=76?"C":"A/B"));
+        add("crc","y1","便潜血（FIT）なら年1回／大腸内視鏡なら10年ごと","大腸がん USPSTF "+g+" 2021",12,g==="C");
+      }
+      if(s.sex==="f"&&touch(40,74)) add("mmg","multi","2年ごと"+edge(40,74),"乳がん USPSTF B 2024",24);
+      if(touch(18,79)) add("hcv","once","1回"+edge(18,79),"C型肝炎 USPSTF B 2020");
+      if(ag[0]>=40) notes.push("自治体のがん検診（厚労省指針）：大腸 40歳以上・年1回（便潜血。令和9年4月から1日法）、胃 50歳以上・2年に1回"+(s.sex==="f"?"、乳 40歳以上・2年に1回、子宮頸 20歳以上・2年に1回":"")+"。");
+    }
+
+    // ── 3. 病気
+    if(dz.has("htn")){
+      const w="高血圧";
+      add("bp","visit","受診ごと（家庭血圧の手帳）",w);add("wt","visit","受診ごと",w);
+      ["egfr","k","na","lipid","uacid"].forEach(t=>add(t,"y1","年1回",w));
+      add("a1c","y1","年1回",w);add("ua","y1","年1回（蛋白・潜血）",w);
+      add("uprot","y1","年1回",w);add("ecg","y1","年1回（左室肥大・心房細動）",w);add("salt","y1","年1回",w);
+      add("ara","once","一度は二次性を疑う（原発性アルドステロン症）",w);
+    }
+    if(dz.has("ckd")){
+      const g=s.g||"g3a",a=s.a||"a2",n=HEAT[g][{a1:0,a2:1,a3:2}[a]];
+      const w=`CKD ${GL[g]} ${a.toUpperCase()}（KDIGO）`;
+      const band=n>=3?"q3":(n===2?"q6":"y1"),f=n>=4?"年4回以上":(n===3?"年3回（4か月ごと）":(n===2?"年2回":"年1回")),p=n>=4?3:(n===3?4:(n===2?6:12));
+      add("egfr",band,f,w,p);add("k",band,f,w,p);add("uprot",band,f,w,p);
+      if(a!=="a1") C(w,"治療（RAS阻害薬・SGLT2阻害薬・フィネレノンなど）を変えたら3–6か月後に尿アルブミン（蛋白）/Cr で効果を判定（30%以上の減少を狙う。同じ検査で比べる）");
+      add("bp","visit","受診ごと","CKD");add("wt","visit","受診ごと（浮腫）","CKD");
+      if(g!=="g12") add("cbc","q6","3–6か月（Hb）","CKD G3以降");
+      add("hco3","q6","3–6か月（18未満で補正を考える）","CKD");
+      if(ag&&ag[0]>=65) add("cysc","q6","3–6か月（高齢・やせ・筋肉量が少ない人）","CKD");
+      add("lipid","y1","年1回","CKD");add("ua","y1","年1回（尿沈渣）","CKD");
+      if(g==="g3b"||g==="g4"||g==="g5") add("capth","y1","年1回","CKD G3b以降");
+      add("vacc","y1","インフルエンザ・肺炎球菌・新型コロナ"+(g==="g4"||g==="g5"?"・B型肝炎":""),"CKD");
+      add("renus","once","診断時に一度（大きさ・嚢胞・水腎症）","CKD");
+      if(g!=="g12"&&g!=="g3a"||a==="a3") alerts.push(["warn","CKD："+GL[g]+" "+a.toUpperCase()+" は腎臓専門医への紹介基準に当てはまらないか確認（eGFR<45・A3・蛋白尿＋血尿・3か月で30%以上低下）。"]);
+    }
+    if(dz.has("hf")){
+      const w="心不全";
+      add("wt","visit","受診ごと（家庭の記録）",w);add("bp","visit","受診ごと（立ちくらみがあれば起立時も）",w);add("nyha","visit","受診ごと",w);
+      add("bnp","q6","3–6か月（ARNI 内服中は NT-proBNP）",w);
+      ["cbc","na","a1c"].forEach(t=>add(t,"q6","3–6か月",w));
+      add("ecg","q6","3–6か月（QRS幅・心房細動・徐脈）",w);
+      add("iron","y1","年1回・入院後",w);add("echo","y1","年1回（症状・心電図が変わったときも）",w);
+      add("tsh","y1","年1回（原因の見直し）",w);
+      add("vacc","y1","インフルエンザ・肺炎球菌・新型コロナ・RSウイルス（60歳以上）",w);
+      C(w,"RAS阻害薬・ARNI を変えたら1–2週後、MRA は1週・4週後に K・Cr。薬を最適化して3–6か月後に心エコー（ICD/CRT・HFimpEF の判断）");
+    }
+    if(dz.has("osteo")){
+      const w="骨粗鬆症";
+      add("fall","visit","受診ごと",w);
+      if(s.otx!=="obs"){
+        add("ca","q6","3–6か月",w+"（治療中）");add("egfr","q6","3–6か月",w+"（治療中）");
+        add("dental","q6","半年〜1年ごと（顎骨壊死の予防）",w+"（治療中）");
+        add("dexa","y1","開始・変更後1年、その後1–2年ごと（同じ機種・同じ部位）",w+"（治療中）");
+        add("height","y1","年1回（低下・背部痛があれば胸腰椎X線）",w);
+        C(w,"薬を始めた・変えたら3–6か月後に骨代謝マーカーを1回（効果と服薬の確認）");
+      }else{
+        add("height","y1","年1回（低下・背部痛があれば胸腰椎X線）",w);
+        add("dexa","multi","再検の間隔は根拠不足（USPSTF 2025）。治療の判断が変わるときに",w+"（未治療）",24,true);
+      }
+    }
+    if(dz.has("lipid")){
+      const w="脂質異常症";
+      add("musc","visit","受診ごと",w);
+      add("lipid","q6","3–6か月（安定後）",w);
+      ["lft","egfr","a1c"].forEach(t=>add(t,"y1","年1回",w));add("ua","y1","年1回（尿蛋白）",w);
+      add("lpa","once","一度も測っていなければ一度",w);
+      C(w,"薬を始めた・変えたら4–12週後に LDL・non-HDL・TG・AST・ALT（スタチンは4週で効果がそろう）");
+    }
+    if(dz.has("dm")){
+      const w="糖尿病";
+      add("a1c","q3","1–3か月ごと",w,3);
+      add("bp","visit","受診ごと",w);add("wt","visit","受診ごと",w);add("gly","visit","受診ごと",w);
+      add("footl","visit","高リスク（神経障害・PAD・潰瘍歴）は受診ごと",w);
+      const alb=dz.has("ckd")&&s.a&&s.a!=="a1";
+      add("uprot","y1",dz.has("ckd")?"年1回（CKD の G×A の回数が優先）":"年1回",w);add("egfr","y1","年1回",w);
+      add("lipid","y1","年1回",w);add("lft","y1","年1回（血小板とあわせ FIB-4。1.3以上で線維化評価）",w);
+      const r=s.ret||"r0";
+      const E={r0:["y1","1年ごと",12],r1:["q6","6か月ごと",6],r2:["q3","2か月ごと",2],r3:["q3","1か月ごと",1]}[r];
+      add("eye",E[0],E[1]+"（網膜症"+{r0:"なし",r1:"単純",r2:"増殖前",r3:"増殖"}[r]+"）",w,E[2]);
+      add("foot","y1","年1回（足背動脈が触れなければ ABI）",w);
+      add("dental","y1","年1回",w);add("ecg","y1","年1回",w);
+      add("vacc","y1","インフルエンザ（毎年）・肺炎球菌・新型コロナ・帯状疱疹・RSウイルス（60歳以上）",w);
+      if((ag&&ag[0]>=65)||r!=="r0"||alb) add("abi","once","一度（PAD の診断で方針が変わるとき）",w+"：65歳以上・細小血管症・足の合併症 ADA 2026 B");
+      if(ag&&ag[0]>=65) add("cog","y1","年1回・変化があれば",w+"（高齢者）");
+      if(r!=="r0") alerts.push(["warn","網膜症がある人で HbA1c が急に下がるときは、眼科を早めに（一過性の悪化）。"]);
+    }
+    if(dz.has("hypo")){
+      const w="甲状腺機能低下症";
+      add("bp","visit","受診ごと（脈拍）",w);add("wt","visit","受診ごと（4.5kg以上変わったら TSH を測り直す）",w);
+      if(rx.has("lt4")) add("tsh","y1","安定したら6–12か月ごと（年1回）。下げすぎにも注意",w+"（LT4 内服中）");
+      else add("tsh","q6","6–12か月ごと（潜在性の経過観察。抗TPO抗体陽性は6か月ごと）",w+"（未治療）",6);
+    }
+    if(dz.has("hyper")){
+      const w="甲状腺機能亢進症";
+      add("bp","visit","受診ごと（脈拍）",w);add("wt","visit","受診ごと",w);
+      if(rx.has("atd")){
+        add("ft4","visit","4–8週ごと（漸減中。TSH は遅れて戻るので FT4 で判断）",w+"（抗甲状腺薬）");
+        add("trab","y1","12–18か月で中止を考えるときに",w+"（抗甲状腺薬）");
+        add("agran","visit","毎回伝える",w+"（抗甲状腺薬）");
+      }else add("tsh","q6","6–12か月ごと（潜在性・経過観察）",w+"（未治療）",6);
+    }
+    if(dz.has("car")){
+      const w="頚動脈狭窄";
+      add("bp","visit","受診ごと",w);add("neuro","visit","受診ごと（症状があれば当日脳卒中センター）",w);
+      add("lipid","q6","3–6か月（LDL 目標に届いたあと）",w);add("lft","q6","3–6か月",w);
+      if(dz.has("dm")) add("a1c","q6","3–6か月",w);
+      add("wt","q6","3–6か月（腹囲も）",w);
+      add("ecg","y1","年1回（心房細動の確認。脈の触診も）",w);
+      const cg=s.cg||"c1";
+      const U={c1:["multi","1–2年ごと","<50%",12],c2:["q6","6–12か月ごと","50–69%",6],c3:["q6","6か月ごと","70–99%・内科治療",6],c4:["y1","年1回（対側の狭窄）","閉塞",12],c5:["y1","術後1か月・6か月、以後年1回（再狭窄と対側）","CEA・CAS 後",12]}[cg];
+      add("cus",U[0],U[1],w+" "+U[2],U[3]);
+      C(w,"降圧薬を変えたら Cr・K。スタチンを始めた・増やしたら4–12週後に LDL");
+      if(cg==="c3") alerts.push(["warn","頚動脈 70–99%：余命5年以上・周術期リスクが低い・危ないプラークがあれば、血行再建を専門医と相談。"]);
+    }
+
+    // ── 3. 薬
+    if(rx.has("ras")){add("egfr","y1","安定後も定期的に（高血圧ページは年1回）","RAS阻害薬");add("k","y1","安定後も定期的に","RAS阻害薬");
+      const rasHi=dz.has("hf")||(dz.has("ckd")&&["g3b","g4","g5"].includes(s.g));
+      C("RAS阻害薬","始めた・増やしたら原則2–4週以内に Cr・K。心不全・CKD G3b以下・高齢者・K高めは1–2週"+(rasHi?"（この人は"+(dz.has("hf")?"心不全":"CKD "+GL[s.g])+"なので1–2週）":"")+"。Cr 30%以内の上昇は続ける");}
+    if(rx.has("mra")){add("k","q3","3–4か月ごと（最初の3か月は毎月）","MRA",3);add("egfr","q3","3–4か月ごと","MRA",3);
+      C("MRA","1週と4週後に K・Cr、その後3か月までは毎月、以降3–4か月ごと（フィネレノンは添付文書で4週後の K・eGFR が必須）");}
+    if(rx.has("sglt2")) C("SGLT2阻害薬","始めたら2–4週後に eGFR・K（最初の少しの低下は想定内。30%以上なら脱水などを確認）");
+    if(rx.has("diu")){add("na","y1","年1回以上","利尿薬");add("k","y1","年1回以上","利尿薬");
+      C("利尿薬","始めた・変えたら2–4週後に Na・K（サイアザイドは尿酸・血糖も）");}
+    if(rx.has("statin")){add("lft","y1","年1回","スタチン");
+      C("スタチン","始めた・増やしたら4–12週後に LDL・AST・ALT（開始前にも）。CK は筋症状があるとき");}
+    if(rx.has("bp")){add("egfr","y1","年1回（CCr。35未満は避ける）","ビスホスホネート");add("bprev","multi","経口5年・静注3年で休薬を検討","ビスホスホネート",60);
+      C("ビスホスホネート","静注（ゾレドロン酸）は投与のたびに前もって Cr");}
+    if(rx.has("dmab")){add("ca","q6","注射の前（6か月ごと）","デノスマブ");add("dental","q6","半年〜1年ごと","デノスマブ");
+      if(dz.has("ckd")&&(s.g==="g4"||s.g==="g5")) alerts.push(["bad","デノスマブ＋CKD G4以降：重い低Ca血症。投与前に Ca・P・PTH・25(OH)D、投与1–2週後に Ca。"]);}
+    if(rx.has("vitd")) add("ca","q6","3–6か月（高Ca）","活性型VitD3・骨形成促進薬");
+    if(rx.has("lt4")){ if(!dz.has("hypo")) add("tsh","y1","安定したら6–12か月ごと（年1回）","レボチロキシン");
+      C("レボチロキシン","開始・用量変更・製剤変更の6–8週後に TSH（中枢性は FT4）");}
+    if(rx.has("atd")){ if(!dz.has("hyper")) add("ft4","visit","4–8週ごと","抗甲状腺薬");
+      C("抗甲状腺薬","開始後2か月は2週ごとに白血球分画・肝機能（添付文書の警告）");
+      alerts.push(["bad","抗甲状腺薬：発熱・咽頭痛が出たらすぐ中止して当日受診（無顆粒球症）と毎回伝える。"]);}
+    if(rx.has("met")){add("egfr","y1","eGFR で上限量を見直す（45–59 は1,500mg、30–44 は750mg、30未満は禁忌）","メトホルミン");
+      add("b12","y1","長期内服（目安4年以上）で定期的に（年1回が目安）。末梢神経障害・貧血があれば特に（ADA 2026 推奨3.10）","メトホルミン",12,true);
+      C("メトホルミン","始めた・増やしたら eGFR と消化器症状（ヨード造影剤の前後は休薬）");}
+    if(rx.has("amio")) add("tsh","q6","3–6か月ごと（TSH・FT4）","アミオダロン");
+    if(!dz.size&&!rx.size) notes.push("病気・薬を選ぶと、疾患ページの頻度が足される。");
+    return {it,chg,alerts,notes,miss};
+  }
+
+  // 同じ検査をまとめ、いちばん短い間隔の段に置く
+  function merge(items){
+    const m={};
+    items.forEach(x=>{(m[x.t]=m[x.t]||[]).push(x);});
+    return Object.keys(m).map(t=>{
+      const rs=m[t].slice().sort((a,b)=>RANK[a.b]-RANK[b.b]||a.p-b.p);
+      const seen=new Set(),why=[];
+      rs.forEach(r=>{const key=r.why+"|"+r.f;if(!seen.has(key)){seen.add(key);why.push(r);}});
+      const top=rs[0];
+      return {t,name:T[t][0],short:T[t][1],grp:T[t][2],b:top.b,f:top.f,p:Math.min(...rs.filter(r=>r.b===top.b).map(r=>r.p)),why};
+    }).sort((a,b)=>RANK[a.b]-RANK[b.b]||a.grp-b.grp);
+  }
+
+  // 12か月の予定：受診月にそろえる。年1回はまとめる月（0か月目）
+  function place(merged,step){
+    const months=Array.from({length:12},()=>[]);
+    const isV=i=>i%step===0;
+    const snap=d=>{for(let i=d;i<12;i++)if(isV(i))return i;for(let i=d;i>=0;i--)if(isV(i))return i;return 0;};
+    merged.forEach(x=>{
+      if(x.b==="visit")return;
+      if(x.b==="once"||x.b==="multi"){months[0].push({x,mark:x.b==="once"?"未実施なら":"該当年"});return;}
+      const p=Math.max(1,Math.min(12,x.p||PER[x.b])),got=new Set();
+      for(let d=0;d<12;d+=p)got.add(snap(d));
+      got.forEach(i=>months[i].push({x}));
+    });
+    return months.map((l,i)=>({i,visit:isV(i),list:l}));
+  }
+  return {collect,merge,place,BANDS,T};
+})();
+
+if(typeof document!=="undefined"){
+  const f=document.getElementById("f");
+  const now=new Date();
+  const mm=document.getElementById("mmchips");
+  mm.innerHTML=Array.from({length:12},(_,i)=>`<label class="chip"><input type="radio" name="mm" value="${i+1}"${i===now.getMonth()?" checked":""}><span>${i+1}月</span></label>`).join("");
+  document.getElementById("today").textContent=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
+  const val=n=>{const e=f.querySelector(`input[name="${n}"]:checked`);return e?e.value:null;};
+  const vals=n=>[...f.querySelectorAll(`input[name="${n}"]:checked`)].map(e=>e.value);
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const LBL={htn:"高血圧",ckd:"CKD",hf:"心不全",osteo:"骨粗鬆症",lipid:"脂質異常症",dm:"糖尿病",hypo:"甲状腺機能低下症",hyper:"甲状腺機能亢進症",car:"頚動脈狭窄",
+    ras:"RAS阻害薬",mra:"MRA",sglt2:"SGLT2阻害薬",diu:"利尿薬",statin:"スタチン",bp:"ビスホスホネート",dmab:"デノスマブ",vitd:"活性型VitD3・骨形成促進薬",lt4:"レボチロキシン",atd:"抗甲状腺薬",met:"メトホルミン",amio:"アミオダロン"};
+  function chipText(name){const e=f.querySelector(`input[name="${name}"]:checked`);return e?e.nextElementSibling.textContent:"";}
+  function render(){
+    const ex=vals("ex"),dz=vals("dz");
+    f.querySelectorAll("fieldset.sub").forEach(fs=>{fs.hidden=!dz.includes(fs.dataset.for);});
+    const s={age:val("age"),sex:val("sex"),smk:val("smk"),pack:ex.includes("pack"),bmi:ex.includes("bmi"),pm:ex.includes("pm"),
+      dz,rx:vals("rx"),g:val("g"),a:val("a"),otx:val("otx"),ret:val("ret"),cg:val("cg")};
+    const step=+(val("step")||2),m0=+(val("mm")||now.getMonth()+1);
+    const r=AP.collect(s),M=AP.merge(r.it);
+    // 対象の要約
+    const parts=[];
+    if(s.age)parts.push(chipText("age")+"歳");
+    if(s.sex)parts.push(s.sex==="m"?"男性":"女性");
+    if(s.smk)parts.push("喫煙："+chipText("smk")+(s.pack?"・20箱年以上":""));
+    const dzt=dz.map(d=>LBL[d]+(d==="ckd"?` ${chipText("g").split(" ")[0]} ${chipText("a").split(" ")[0]}`:"")+(d==="car"?` ${chipText("cg")}`:"")+(d==="osteo"?`（${chipText("otx")}）`:""));
+    document.getElementById("summary").innerHTML=`<b>対象</b> ${esc(parts.join("・")||"—")}${dzt.length?" ｜ <b>病気</b> "+esc(dzt.join("・")):""}${s.rx.length?" ｜ <b>薬</b> "+esc(s.rx.map(x=>LBL[x]).join("・")):""}`;
+    document.getElementById("alerts").innerHTML=r.alerts.map(a=>`<div class="alert ${a[0]}" style="margin-bottom:6px">${esc(a[1])}</div>`).join("");
+    // 段
+    document.getElementById("bands").innerHTML=AP.BANDS.map(([b,label])=>{
+      const L=M.filter(x=>x.b===b);if(!L.length)return"";
+      return `<div class="band b-${b}"><h3>${label}<small>${L.length}項目</small></h3><ul>`+L.map(x=>
+        `<li><b>${esc(x.name)}</b><span class="fq">${esc(x.f)}</span><div class="why">`+
+        x.why.map(w=>`<span${w.u?' class="u"':""}>${esc(w.why)}${w.f&&w!==x.why[0]?"："+esc(w.f):""}</span>`).join("")+`</div></li>`).join("")+`</ul></div>`;
+    }).join("");
+    document.getElementById("chg").innerHTML=r.chg.length?r.chg.map(c=>`<li><b>${esc(c.why)}</b>：${esc(c.txt)}</li>`).join(""):'<li class="note">該当なし</li>';
+    // 予定表
+    const cal=AP.place(M,step),vis=M.filter(x=>x.b==="visit").map(x=>x.short);
+    document.getElementById("calhead").textContent=`${m0}月から・受診${step===1?"毎月":step+"か月ごと"}`;
+    document.getElementById("cal").innerHTML=cal.map(c=>{
+      const mo=(m0-1+c.i)%12+1;
+      if(!c.visit)return `<div class="mo nov"><h4>${mo}月</h4><div class="ev">受診なし</div></div>`;
+      return `<div class="mo${c.i===0?" big":""}"><h4>${mo}月<span>${c.i===0?"年1回の月":"受診"}</span></h4><ul>`+
+        c.list.sort((a,b)=>a.x.grp-b.x.grp).map(o=>`<li${o.mark?' class="x"':""}>${esc(o.x.short)}${o.mark?"（"+o.mark+"）":""}</li>`).join("")+
+        `</ul>${vis.length?`<div class="ev">＋毎回：${esc(vis.join("・"))}</div>`:""}</div>`;
+    }).join("");
+    document.getElementById("calnote").textContent="年1回の検査は1か月目にまとめ、3か月・6か月ごとの検査も同じ月から数えて受診月にそろえた。数年ごと・一度だけの検査は1か月目に出すので、該当する年かを確かめる。";
+    const nt=r.notes.slice();
+    if(r.miss.length)nt.unshift(r.miss.join("・")+"を選ぶと、年齢・性別・喫煙による検査が足される。");
+    document.getElementById("missing").innerHTML=nt.map(esc).join("<br>");
+  }
+  f.addEventListener("change",()=>{document.getElementById("exmark").hidden=true;render();});
+  document.getElementById("clear").addEventListener("click",()=>{
+    f.querySelectorAll('input[name="age"],input[name="sex"],input[name="smk"],input[name="ex"],input[name="dz"],input[name="rx"]').forEach(e=>e.checked=false);
+    document.getElementById("exmark").hidden=true;render();});
+  document.getElementById("print").addEventListener("click",()=>window.print());
+  render();
+}
+</script>
+
+</body></html>

@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="ja"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>頚動脈狭窄外来チェック</title>
+<style>
+/* 外来の机で上から順に使う1枚。上＝その場の判定、中＝毎回の確認、下＝薬の詳細と根拠 */
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --ink:#1d2226; --muted:#5d6670; --line:#dcd8d0;
+  --accent:#7b2d3a; --accent-soft:#f3e6e8;
+  --ok:#2f7a4a; --ok-bg:#e3f1e7; --warn:#9a6a00; --warn-bg:#fbf0d2;
+  --hi:#b5541b; --hi-bg:#fbe5d6; --bad:#a3262b; --bad-bg:#f8dcdc;
+  --font-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.6rem;margin:0;line-height:1.3;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent);text-wrap:balance}
+h3{font-size:1rem;margin:14px 0 6px}
+p{margin:0 0 8px}
+.lead{color:var(--muted);margin-top:6px}
+.meta{font-size:.82rem;color:var(--muted)}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px}
+nav.toc a{font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--panel)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);outline:none}
+section{scroll-margin-top:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+/* 判定ツール */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fields .full{grid-column:1/-1}
+label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+input[type=number],select{font:inherit;font-family:var(--font-num);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.checks label{flex-direction:row;align-items:center;gap:6px;color:var(--ink)}
+button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.out{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stage .badge{font-family:var(--font-num);font-size:1.4rem;padding:4px 14px;border-radius:6px;border:1px solid var(--line)}
+.r-g{background:var(--ok-bg);color:var(--ok)} .r-y{background:var(--warn-bg);color:var(--warn)}
+.r-o{background:var(--hi-bg);color:var(--hi)} .r-r{background:var(--bad-bg);color:var(--bad)}
+.r-n{background:var(--bg);color:var(--muted)}
+ul.rx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.rx li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:start;font-size:.92rem}
+.pill{font-size:.75rem;text-align:center;padding:2px 6px;border-radius:4px;white-space:nowrap;font-weight:700}
+.p-ok{background:var(--ok-bg);color:var(--ok)} .p-warn{background:var(--warn-bg);color:var(--warn)}
+.p-bad{background:var(--bad-bg);color:var(--bad)} .p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.alert{padding:8px 12px;border-radius:6px;font-size:.92rem}
+.alert.bad{background:var(--bad-bg);color:var(--bad)} .alert.warn{background:var(--warn-bg);color:var(--warn)} .alert.ok{background:var(--ok-bg);color:var(--ok)}
+/* ヒートマップ */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+thead th{background:var(--accent-soft);font-weight:700}
+table.grid td{text-align:center;font-family:var(--font-num);font-variant-numeric:tabular-nums;min-width:4.5em}
+table.grid td.on{outline:3px solid var(--ink);outline-offset:-3px}
+table.grid th{white-space:nowrap}
+/* チェックリスト */
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.cl .panel h3{margin-top:0}
+.cl ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.cl li label{flex-direction:row;align-items:flex-start;gap:8px;color:var(--ink);font-size:.92rem}
+.cl input{margin-top:5px;accent-color:var(--accent)}
+.cl small{color:var(--muted)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+details+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:8px}
+.note{font-size:.85rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-right:4px}
+ol.flow{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+footer ol{padding-left:1.4em;margin:6px 0 0}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* チップ入力（数字を打たせない） */
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:.85rem;color:var(--muted);padding:0;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+label.chip{display:inline-flex;flex-direction:row;position:relative;gap:0;color:var(--ink)}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chip span{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:.86rem;line-height:1.5;cursor:pointer;user-select:none}
+.chip span:hover{border-color:var(--accent)}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--panel);font-weight:700}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+textarea{font:inherit;font-family:var(--font-num);font-size:.85rem;width:100%;min-height:5.5em;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.readout{font-size:.82rem;color:var(--muted);margin-top:6px}
+.readout b{color:var(--ink);font-family:var(--font-num)}
+.ex{font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--warn-bg);color:var(--warn);font-weight:700}
+</style>
+
+</head><body>
+<!-- hubnav:start -->
+<style>
+/* 総合診療外来ノートの共通テーマ（Hotel ICU 共有ページの意匠に合わせる：ネイビーの見出し帯・ティール1色・白いカード・柔らかい影）
+   build_hub.py が全ページの <!-- hubnav:start --> の中に差し込む。ページ側の古いスタイルより後に置かれるので、ここが勝つ。 */
+:root{
+  --navy:#0d2b3e;--teal:#0084B5;--teal-d:#006b93;--teal-dd:#0b4a68;--tint:#e7f3f9;--tint2:#f3f9fc;
+  --bg:#f4f7f9;--panel:#ffffff;--ink:#1f2a33;--muted:#6b7782;--line:#dbe5ea;--line2:#eef3f5;
+  --accent:#0084B5;--accent-soft:#e7f3f9;
+  --ok:#2b8a57;--ok-bg:#e7f4ec;--warn:#a96a12;--warn-bg:#fcf2e5;--hi:#c26a1f;--hi-bg:#fdeee0;--bad:#c4553f;--bad-bg:#fbecea;
+  --shadow:0 1px 2px rgba(13,43,62,.06),0 8px 24px rgba(13,43,62,.07);
+  --hero1:#0b2537;--hero2:#0d3a55;--hero3:#0a5f86;
+  --font-body:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  --font-num:"Roboto Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}
+
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15.5px;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;gap:22px}
+a{color:var(--teal-d)}
+.num,.big,td.num{font-family:var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* 見出し帯（各ページの先頭 header） */
+.wrap>header{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:36px 40px 32px;
+  background:linear-gradient(120deg,var(--hero1) 0%,var(--hero2) 55%,var(--hero3) 100%);box-shadow:var(--shadow)}
+.wrap>header::before{content:"総合診療外来";display:block;font-size:12px;letter-spacing:.32em;color:#9fd8ef;font-weight:700;margin-bottom:8px}
+.wrap>header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(54,179,220,.35),rgba(54,179,220,0) 70%);pointer-events:none}
+.wrap>header h1{color:#fff;font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800;letter-spacing:.02em;line-height:1.25;margin:0}
+.wrap>header .lead{color:#dcedf5;font-size:1rem;margin:12px 0 0;max-width:46em}
+.wrap>header .meta{color:#a9cfe0;font-size:.8rem;margin:12px 0 0;letter-spacing:.03em}
+.wrap>header .meta b{color:#fff}
+
+/* 目次（ページ内） */
+nav.toc{gap:8px}
+nav.toc a{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.84rem;box-shadow:0 1px 2px rgba(13,43,62,.05)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--teal-dd);background:var(--tint2)}
+
+/* 章＝白いカード */
+.wrap>section{background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:30px 34px 28px;scroll-margin-top:64px}
+.wrap>section:has(>.tiles),.wrap>section:has(>.qr){background:none;box-shadow:none;padding:0}
+h2{font-size:1.32rem;font-weight:800;color:var(--navy);border:0;padding:0 0 0 14px;margin:0 0 18px;position:relative;line-height:1.4}
+h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:3px;background:linear-gradient(var(--teal),#36b3dc)}
+h3{font-size:1.02rem;color:var(--teal-dd);font-weight:700;margin:20px 0 8px}
+p{line-height:1.85}
+.note{color:var(--muted);font-size:.84rem;line-height:1.7}
+.tag{background:var(--tint);color:var(--teal-dd);border-radius:6px;padding:1px 7px}
+
+/* 判定ツール */
+.panel{background:var(--tint2);border:1px solid var(--line2);border-radius:16px;padding:20px 22px}
+.tool{gap:22px}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+legend,label{color:var(--muted);font-size:.82rem;font-weight:500}
+.chip span{background:var(--panel);border-color:var(--line);padding:6px 13px;font-size:.86rem;transition:all .12s}
+.chip span:hover{border-color:var(--accent);color:var(--teal-dd)}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 2px 6px rgba(0,132,181,.25)}
+input[type=number],select,textarea{border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+button{border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--teal-dd);font-weight:700;padding:7px 16px;cursor:pointer}
+button:hover{border-color:var(--accent);background:var(--tint2)}
+.stage .badge{border-radius:12px;border:0;font-weight:700;padding:6px 16px;box-shadow:inset 0 0 0 1px rgba(13,43,62,.06)}
+.alert{border-radius:12px;border-left:4px solid currentColor;padding:10px 14px;font-weight:500}
+ul.rx li{padding:8px 0;border-bottom:1px solid var(--line2)}
+ul.rx li:last-child{border-bottom:0}
+.pill{border-radius:10px;padding:3px 8px;white-space:normal;line-height:1.35;text-align:center}
+ul.rx li{grid-template-columns:minmax(5.2em,7.5em) minmax(0,1fr)}
+.readout{color:var(--muted)}
+
+/* 表 */
+.scroll{border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;font-size:.88rem;width:100%}
+th,td{border:0;border-bottom:1px solid var(--line2);padding:10px 12px;vertical-align:top}
+thead th{background:var(--tint);color:var(--teal-dd);font-weight:700;font-size:.82rem;letter-spacing:.03em;border-bottom:1px solid var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{color:var(--navy);font-weight:700;background:var(--tint2)}
+tbody tr:hover td{background:rgba(0,132,181,.035)}
+table.grid td{border-left:2px solid var(--panel);font-weight:700}
+table.grid td.on{outline:3px solid var(--navy);outline-offset:-3px}
+
+/* チェックリスト・折りたたみ */
+.cl .panel{background:var(--panel);border:1px solid var(--line)}
+.cl h3{margin-top:0}
+.cl input{accent-color:var(--teal)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+details[open]{box-shadow:var(--shadow)}
+summary{color:var(--navy);font-weight:700}
+summary::marker{color:var(--teal)}
+ol.flow li::marker{color:var(--teal);font-weight:800}
+
+footer{color:var(--muted);font-size:.8rem;border-top:0;padding:8px 4px 0}
+
+/* Home の疾患ボタン */
+.tiles{gap:14px}
+a.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 2px 4px rgba(13,43,62,.06),0 14px 32px rgba(13,43,62,.12)}
+a.tile svg{background:linear-gradient(135deg,var(--tint),var(--tint2));stroke:var(--teal);border-radius:12px}
+a.tile b{color:var(--navy);font-size:1.05rem;font-weight:800}
+a.tile small{color:var(--muted)}
+a.tile .st{color:var(--teal);letter-spacing:.04em}
+
+/* 早見表のカード */
+.qr{gap:16px}
+.card{background:var(--panel);border:0;border-top:4px solid var(--teal);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
+.card h3{color:var(--navy);font-size:1.12rem;font-weight:800;margin:0}
+.card h3 a{color:var(--teal);font-weight:700}
+.card dt{color:var(--teal-dd);font-size:.76rem;letter-spacing:.04em}
+.card dd{font-size:.88rem}
+
+@media (max-width:640px){
+  .wrap>header{padding:26px 22px 24px;border-radius:16px}
+  .wrap>section{padding:22px 18px 20px;border-radius:16px}
+  .panel{padding:16px 14px}
+  .wrap>header .meta{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){a.tile,.chip span{transition:none}a.tile:hover{transform:none}}
+</style>
+<style>
+.hubnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0d2b3e;
+  margin:-20px calc(-1*max(16px,env(safe-area-inset-left,0px))) 22px;padding:10px max(16px,env(safe-area-inset-left,0px));
+  display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;box-shadow:0 2px 12px rgba(13,43,62,.18)}
+.hubnav::-webkit-scrollbar{display:none}
+.hubnav a{flex:none;font-size:.86rem;padding:6px 13px;border-radius:999px;text-decoration:none;color:rgba(255,255,255,.78);white-space:nowrap;font-weight:500;letter-spacing:.03em}
+.hubnav a:hover,.hubnav a:focus-visible{color:#fff;background:rgba(255,255,255,.12);outline:none}
+.hubnav a.home{color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.35);margin-right:6px}
+.hubnav a[aria-current=page]{background:#fff;color:#0b4a68;font-weight:700}
+</style>
+<nav class="hubnav" aria-label="総合診療外来"><a href="../app/" target="_self" class="home">アプリへ</a><a href="index.html" target="_self" class="home">⌂ Home</a><a href="quick.html" target="_self">早見表</a><a href="htn.html" target="_self">高血圧</a><a href="ckd.html" target="_self">CKD</a><a href="hf.html" target="_self">心不全</a><a href="osteo.html" target="_self">骨粗鬆症</a><a href="lipid.html" target="_self">脂質異常症</a><a href="dm.html" target="_self">糖尿病</a><a href="thyroid.html" target="_self">甲状腺</a><a href="carotid.html" target="_self" aria-current="page">頚動脈狭窄</a><a href="plan.html" target="_self">年間検査計画</a><a href="lyte.html" target="_self">電解質</a></nav><script>(function(){var a=document.querySelector(".hubnav [aria-current]");if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-(a.parentNode.clientWidth-a.offsetWidth)/2;}})();</script>
+<!-- hubnav:end -->
+
+<div class="wrap">
+<header>
+  <h1>頚動脈狭窄外来チェック</h1>
+  <p class="lead">頚動脈エコーで狭窄が見つかった人を、外来で上から順に診る1枚。①チップを選ぶ → ②毎回のチェック → ④狭窄率ごとの管理と⑦紹介のタイミングを決める。</p>
+  <p class="meta">更新 2026-11-16 ｜ 準拠：日本脳卒中学会『脳卒中治療ガイドライン2021［改訂2025］』（2025年8月）、日本超音波医学会『超音波による頸動脈病変の標準的評価法2017』、日本脳神経超音波学会『頸部血管超音波検査ガイドライン』、日本動脈硬化学会『動脈硬化性疾患予防ガイドライン2022年版』、日本高血圧学会『高血圧管理・治療ガイドライン2025』、ESVS 2023（頚動脈・椎骨動脈）、AHA/ASA 2021（二次予防）・2024（一次予防）。試験は CREST-2（NEJM 2025）、ECST-2（Lancet Neurol 2025）、SPACE-2（2022）。<b>国内の適応・用量・保険は添付文書を優先する</b>。</p>
+</header>
+
+<nav class="toc" aria-label="目次">
+  <a href="#tool" title="その場で判定（見立て・入れる薬・紹介の急ぎ度・次回のエコー）">その場で判定</a>
+  <a href="#every" title="毎回の外来でのチェック">毎回のチェック</a>
+  <a href="#echo" title="エコーの読み方（NASCET・ECST・面積狭窄率、PSV、IMT・プラーク、フォロー間隔、MRA/CTA）">エコーの読み方</a>
+  <a href="#grade" title="狭窄率ごとの外来管理（症候性・無症候性）">狭窄率別の管理</a>
+  <a href="#bmt" title="最良の内科治療（抗血小板・LDL・血圧・禁煙・糖尿病）">最良の内科治療</a>
+  <a href="#drugs" title="薬の表（国内の一般名と商品名）">薬の表</a>
+  <a href="#revasc" title="CEA と CAS の適応・タイミング・選び方・術後">CEAとCAS</a>
+  <a href="#refer" title="紹介基準と急ぎ度">紹介基準</a>
+  <a href="#new" title="2024年以降の新しい知見">新しい知見</a>
+</nav>
+
+<!-- ① 判定ツール -->
+<section id="tool">
+  <h2>① その場で判定</h2>
+  <div class="panel tool">
+    <form class="fields" id="f" autocomplete="off" onsubmit="return false">
+      <fieldset class="full"><legend>狭窄率（NASCET 法。PSV は日本の目安）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="st" value="lt50"><span>プラークのみ・&lt;50%（PSV&lt;150）</span></label>
+        <label class="chip"><input type="radio" name="st" value="g50"><span>50–69%（PSV 150–199）</span></label>
+        <label class="chip"><input type="radio" name="st" value="g70" checked><span>70–99%（PSV≥200）</span></label>
+        <label class="chip"><input type="radio" name="st" value="occ"><span>閉塞</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>同側の症状（6か月以内の TIA・脳梗塞・一過性黒内障）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="sym" value="none" checked><span>なし（無症候）</span></label>
+        <label class="chip"><input type="radio" name="sym" value="tia"><span>一過性黒内障・TIA</span></label>
+        <label class="chip"><input type="radio" name="sym" value="inf"><span>脳梗塞（軽症）</span></label>
+        <label class="chip"><input type="radio" name="sym" value="old"><span>6か月より前のみ</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>症状からの日数（症状ありのとき）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="days" value="d2"><span>≤2日</span></label>
+        <label class="chip"><input type="radio" name="days" value="d14"><span>3–14日</span></label>
+        <label class="chip"><input type="radio" name="days" value="m3"><span>15日–3か月</span></label>
+        <label class="chip"><input type="radio" name="days" value="m6"><span>3–6か月</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>プラーク・画像の所見（あれば）</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="pq" value="low" checked><span>低輝度（低エコー）</span></label>
+        <label class="chip"><input type="checkbox" name="pq" value="mobile"><span>可動性</span></label>
+        <label class="chip"><input type="checkbox" name="pq" value="ulcer"><span>潰瘍・表面不整</span></label>
+        <label class="chip"><input type="checkbox" name="pq" value="prog"><span>前回より進行</span></label>
+        <label class="chip"><input type="checkbox" name="pq" value="silent"><span>同側の無症候性梗塞（MRI）</span></label>
+        <label class="chip"><input type="checkbox" name="pq" value="contra"><span>対側も高度狭窄・閉塞</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>年齢・余命</legend><div class="chips">
+        <label class="chip"><input type="radio" name="age" value="a1" checked><span>&lt;75</span></label>
+        <label class="chip"><input type="radio" name="age" value="a2"><span>75–84</span></label>
+        <label class="chip"><input type="radio" name="age" value="a3"><span>≥85 または余命&lt;5年</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>LDL-C（mg/dL）</legend><div class="chips">
+        <label class="chip"><input type="radio" name="ldl" value="l55"><span>&lt;55</span></label>
+        <label class="chip"><input type="radio" name="ldl" value="l70"><span>55–69</span></label>
+        <label class="chip"><input type="radio" name="ldl" value="l100" checked><span>70–99</span></label>
+        <label class="chip"><input type="radio" name="ldl" value="l120"><span>100–119</span></label>
+        <label class="chip"><input type="radio" name="ldl" value="hi"><span>≥120</span></label>
+      </div></fieldset>
+      <fieldset class="full"><legend>今の薬</legend><div class="chips">
+        <label class="chip"><input type="checkbox" name="med" value="asp" checked><span>アスピリン</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="clo"><span>クロピドグレル</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="cil"><span>シロスタゾール</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="pra"><span>プラスグレル</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="ac"><span>抗凝固薬（DOAC・ワルファリン）</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="st" checked><span>スタチン</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="eze"><span>エゼチミブ</span></label>
+        <label class="chip"><input type="checkbox" name="med" value="pcsk"><span>PCSK9 抗体・インクリシラン</span></label>
+      </div></fieldset>
+      <details class="full"><summary>電子カルテ・エコー所見を貼る（任意）</summary>
+        <textarea id="paste" placeholder="例）72歳 男性 右ICA NASCET 75% PSV 245cm/s 低輝度プラーク 潰瘍あり LDL 96 BP 138/82 バイアスピリン リピトール"></textarea>
+        <div><button type="button" id="readpaste">読み取る</button> <span class="note">数値と言葉を拾ってチップを選ぶ。保存しない。</span></div>
+        <div class="readout" id="readout"></div>
+      </details>
+      <div class="full"><button type="button" id="clear">選択をクリア</button> <span class="ex" id="exmark">例</span> <span class="note">初期状態は例（72歳・無症候性 70–99%・低輝度プラーク・LDL 70–99・アスピリン＋スタチン内服）。入力は保存しません。</span></div>
+    </form>
+    <div class="out" aria-live="polite">
+      <div class="stage"><span class="badge r-n" id="badge">—</span><div><div id="risk">—</div><div class="note" id="diag">—</div></div></div>
+      <div id="alerts"></div>
+      <ul class="rx" id="rx"></ul>
+      <p class="note" id="missing"></p>
+    </div>
+  </div>
+  <p class="note" style="margin-top:8px">「症候性」は狭窄と<b>同じ側</b>の大脳半球の症状（片麻痺・感覚障害・失語・構音障害）か網膜の症状（一過性黒内障）が6か月以内にあったもの。めまい・失神・両眼のかすみだけでは症候性に数えない。ニアオクルージョン（遠位の内頚動脈が細くつぶれている）は 70–99% に含めて選び、紹介先で個別に判断する。判定は整理の補助で、最終判断は診察で行う。</p>
+</section>
+
+<!-- ② 毎回のチェック -->
+<section id="every">
+  <h2>② 毎回のチェック</h2>
+  <div class="cl">
+    <div class="panel"><h3>毎回</h3><ul>
+      <li><label><input type="checkbox">前回からの<b>新しい症状</b>：片側の脱力・しびれ・言葉の出にくさ、片目が幕を下ろしたように見えなくなる（一過性黒内障） <small>（あれば症候性になる。≤2日なら当日脳卒中センターへ）</small></label></li>
+      <li><label><input type="checkbox">血圧：診察室 &lt;130/80・家庭 &lt;125/75 <small>（両側高度狭窄・閉塞はふらつき・立ちくらみを聞きながら少しずつ）</small></label></li>
+      <li><label><input type="checkbox">抗血小板薬を飲めているか、出血（黒色便・鼻出血・皮下出血）がないか</label></li>
+      <li><label><input type="checkbox">喫煙：吸っていれば毎回やめるよう勧め、禁煙外来・薬を提案</label></li>
+      <li><label><input type="checkbox">頚部の聴診（雑音）と、拍動の左右差・上肢の血圧の左右差</label></li>
+    </ul></div>
+    <div class="panel"><h3>薬を変えたら・3–6か月ごと</h3><ul>
+      <li><label><input type="checkbox">LDL-C：スタチンを始めた・増やした 4–12週後、届いたら 3–6か月ごと</label></li>
+      <li><label><input type="checkbox">AST/ALT・CK（筋症状があれば）、Cr/eGFR・K（降圧薬を変えたら）</label></li>
+      <li><label><input type="checkbox">HbA1c（糖尿病）、体重・腹囲</label></li>
+      <li><label><input type="checkbox">抗血小板2剤（DAPT）なら、いつまで続けるか決まっているか <small>（脳梗塞後は21日〜90日、CAS 後は1–3か月が多い）</small></label></li>
+    </ul></div>
+    <div class="panel"><h3>年1回・節目</h3><ul>
+      <li><label><input type="checkbox">頚動脈エコー：&lt;50% は1–2年、50–69% は6–12か月、70–99% で内科治療中は6か月 <small>（③）</small></label></li>
+      <li><label><input type="checkbox">心房細動のスクリーニング（脈の触診・心電図）、冠動脈疾患・末梢動脈疾患の症状（胸痛・間欠性跛行）</label></li>
+      <li><label><input type="checkbox">CEA・CAS 後：術後1か月、6か月、以後年1回のエコー（再狭窄と対側）</label></li>
+      <li><label><input type="checkbox">余命と本人の希望が変わっていないか（血行再建を考えるときの前提）</label></li>
+    </ul></div>
+  </div>
+  <p class="note" style="margin-top:8px"><button type="button" id="uncheck">チェックを外す</button> 次の患者に移るときに使う。</p>
+</section>
+
+<!-- ③ エコーの読み方 -->
+<section id="echo">
+  <h2>③ エコーの読み方</h2>
+  <h3>狭窄率の3つの測り方（同じ病変でも数字が違う）</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>方法</th><th>計算</th><th>特徴</th></tr></thead>
+    <tbody>
+      <tr><td><b>NASCET 法</b>（基準）</td><td>（遠位の正常な内頚動脈の径 − 最狭部の残存内腔径）÷ 遠位の正常内頚動脈の径</td><td>治療試験とガイドラインの狭窄率は<b>すべてこれ</b>。紹介状・判断はこの数字で書く。数字は3つの中で一番小さい</td></tr>
+      <tr><td><b>ECST 法</b></td><td>（最狭部での推定の元の血管径 − 残存内腔径）÷ 最狭部での推定の元の血管径</td><td>球部の膨らみを分母にするので大きく出る。目安：<span class="num">ECST ≈ 0.6×NASCET＋40</span>（NASCET 50%≈ECST 70%、NASCET 70%≈ECST 82%）</td></tr>
+      <tr><td><b>面積狭窄率</b></td><td>1 − 残存内腔の面積 ÷ 元の血管の面積（短軸像）</td><td>一番大きく出る（面積 ≥ ECST ≥ NASCET）。<b>治療の判断には使わない</b>。報告書に面積だけなら NASCET と PSV を確認する</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>流速での推定（径の計測が難しいときの主役）</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>NASCET 狭窄率</th><th>日本の目安（日本超音波医学会・日本脳神経超音波学会）</th><th>米国 SRU 2003 の目安（参考）</th></tr></thead>
+    <tbody>
+      <tr><td>正常・&lt;50%</td><td>狭窄部の収縮期最高血流速度 PSV &lt;150 cm/s</td><td>ICA PSV &lt;125 cm/s</td></tr>
+      <tr><td>50–69%</td><td><b>PSV ≥150 cm/s</b> で 50%以上を疑う</td><td>PSV 125–230 cm/s、ICA/CCA の PSV 比 2–4</td></tr>
+      <tr><td>70–99%</td><td><b>PSV ≥200 cm/s</b> で 70%以上を疑う</td><td>PSV &gt;230 cm/s、拡張末期 EDV &gt;100 cm/s、PSV 比 &gt;4</td></tr>
+      <tr><td>ニアオクルージョン</td><td colspan="2">流速が<b>かえって遅く</b>なることがある（細い糸のような血流＝string sign）。遠位 ICA が細い。閉塞と見誤らないよう CTA で確認</td></tr>
+      <tr><td>閉塞</td><td colspan="2">血流シグナルなし。総頚動脈の拡張期血流が低下・逆流。カラーの感度を上げても流れがないことを確認</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">基準値は施設・機種で少し違う。<b>対側が高度狭窄・閉塞だと健側の流速が上がって過大評価</b>、心拍出量が低い・タンデム病変・高位分岐では過小評価になる。石灰化の音響陰影で径が測れないときは流速で判断する。</p>
+
+  <h3>IMT とプラーク（日本超音波医学会 2017）</h3>
+  <ul>
+    <li><b>IMT</b>：内膜中膜複合体の厚さ。<b>max IMT</b>（観察範囲で一番厚いところ）を記録。1.0 mm を超えれば肥厚。</li>
+    <li><b>プラーク</b>：1.1 mm 以上の限局した隆起。大きさ（厚さ・長さ）、輝度、表面、可動性を書く。</li>
+    <li><b>危ないプラーク</b>（狭窄率が同じでも脳梗塞が多い）：<b>低輝度</b>（血液に近い黒さ。脂質や出血が多い）、<b>可動性</b>（拍動で揺れる。<b>早期に紹介</b>）、<b>潰瘍</b>（表面の陥凹）・表面不整、<b>短期間での進行</b>、MRI の T1 強調で高信号（プラーク内出血）。</li>
+    <li>ESVS 2023 が無症候性 60–99% で「血行再建を考える」とする所見：同側の無症候性梗塞、狭窄の進行（20%以上）、大きなプラーク・低輝度、プラーク内出血、TCD での微小塞栓、脳血管予備能の低下、対側の TIA・脳梗塞。</li>
+  </ul>
+
+  <h3>フォロー間隔</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>所見</th><th>次のエコー</th></tr></thead>
+    <tbody>
+      <tr><td>IMT 肥厚・小さなプラーク、&lt;50%</td><td>1–2年（危ないプラーク・進行が速いなら1年）。危険因子の管理が主</td></tr>
+      <tr><td>50–69%</td><td>6–12か月（見つけた最初は6か月で進行を見る）</td></tr>
+      <tr><td>70–99%（無症候・内科治療を選んだ）</td><td>6か月ごと。進行・性状の変化・症状を見る</td></tr>
+      <tr><td>閉塞</td><td>対側の評価として年1回</td></tr>
+      <tr><td>CEA・CAS 後</td><td>1か月以内、6か月、以後年1回（再狭窄・対側）</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>MRA・CTA・MRI へ進む条件</h3>
+  <ul>
+    <li><b>50%以上</b>（特に 70%以上）で、血行再建を考えうる人：CTA か造影 MRA で狭窄率を確認（エコー単独で手術は決めない）。</li>
+    <li><b>症候性</b>：頭部 MRI（DWI で新しい梗塞）、頭蓋内のタンデム病変と側副路を MRA/CTA で。</li>
+    <li>エコーで評価しきれない：強い石灰化、高位分岐、閉塞かニアオクルージョンかの区別、所見と流速が合わない。</li>
+    <li>閉塞・両側高度狭窄で脳血流が足りるか：脳血流 SPECT（紹介先で）。</li>
+    <li class="note">MRA（造影なし TOF）は狭窄を過大評価しやすい。CTA は腎機能（eGFR）と造影剤アレルギーを確認。</li>
+  </ul>
+</section>
+
+<!-- ④ 狭窄率別の管理 -->
+<section id="grade">
+  <h2>④ 狭窄率別の管理</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>狭窄率（NASCET）</th><th style="min-width:16em">無症候性</th><th style="min-width:16em">症候性（6か月以内・同側）</th></tr></thead>
+    <tbody>
+      <tr><td><b>プラークのみ・&lt;50%</b></td><td>危険因子の管理（スタチン・降圧・禁煙・糖尿病）。抗血小板薬は出血リスクが低ければ個別に。紹介は不要。エコー1–2年</td><td>CEA・CAS の利益はない。<b>ほかの原因を探す</b>（心房細動：心電図・ホルター、心エコー、頭蓋内狭窄）。抗血小板＋スタチン。最良の内科治療でも同じ側で再発し、危ないプラークがあれば専門医へ</td></tr>
+      <tr><td><b>50–69%</b></td><td>最良の内科治療＋低用量アスピリン（またはクロピドグレル）。紹介は通常不要（ESVS：危ない所見を伴う 60%以上は相談）。エコー6–12か月</td><td><b>CEA を検討</b>（利益は男性・75歳以上・最近の症状・半球症状で大きく、女性・網膜症状だけでは小さい）。<b>2週間以内</b>の手術に間に合うよう紹介。内科治療は同時に最大化</td></tr>
+      <tr><td><b>70–99%</b></td><td><b>最良の内科治療が土台</b>。そのうえで、余命5年以上・周術期リスクが低い・危ないプラークがある人は紹介して血行再建を相談（CREST-2 で CAS は上乗せの利益、CEA は有意差なし）。高齢・余命が短い人は内科治療のみでよい。内科治療なら6か月ごとのエコー</td><td><b>CEA（または CAS）を2週間以内に</b>。最も利益が大きい（NASCET：内科治療のみの2年の同側脳卒中 26%）。症状から日が浅いほど再発が多いので、<b>見つけた日に脳神経外科・脳卒中センターへ連絡</b></td></tr>
+      <tr><td><b>ニアオクルージョン</b></td><td>内科治療</td><td>血行再建の利益ははっきりしない。最良の内科治療と専門医での個別判断</td></tr>
+      <tr><td><b>閉塞</b></td><td>内科治療（再開通の手術はしない）。対側の狭窄に注意して年1回エコー</td><td>急性期を過ぎた閉塞の再開通はしない。<b>血行力学的な脳虚血</b>（立ち上がり・降圧で症状）を疑えば、脳血流評価とバイパス術の適否を専門医へ。過度な降圧を避ける</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">日本（脳卒中治療ガイドライン2021［改訂2025］）：症候性高度狭窄は熟達した術者・施設で CEA が勧められ、CAS は CEA の危険因子がある例で勧められる（CEA の代替として CAS を考慮するのは妥当）。無症候性高度狭窄の推奨度と、2025年改訂で CREST-2 以前の推奨がどう扱われたかは原典で要確認。周術期の脳卒中・死亡率が症候性 6%未満・無症候性 3%未満の施設で行うことが前提。</p>
+</section>
+
+<!-- ⑤ 最良の内科治療 -->
+<section id="bmt">
+  <h2>⑤ 最良の内科治療</h2>
+  <p>狭窄率にかかわらず全員に。CREST-2 では内科治療だけの群でも同側脳卒中が年約1%まで下がった。<b>手術をするかどうかの前に、まずこれを最大化する</b>。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>項目</th><th>目標・やること</th><th>根拠・補足</th></tr></thead>
+    <tbody>
+      <tr><td><b>抗血小板</b></td><td>無症候性 50%以上：低用量アスピリン（またはクロピドグレル）1剤。症候性：1剤を長く（急性期の短期 DAPT は⑥）。心房細動があれば抗凝固薬単独が基本</td><td>ESVS 2023。国内の無症候性への推奨度は要確認。<b>脳ドックのガイドライン2026</b>は無症候性病変への抗血小板薬を「脳出血のリスクがあり慎重に」とする</td></tr>
+      <tr><td><b>LDL-C</b></td><td>50%以上の狭窄・症候性：<b>&lt;70 mg/dL</b>を目安（ESVS は &lt;55 かつ50%以上低下）。国内（JAS 2022）：アテローム血栓性脳梗塞は &lt;100、糖尿病・冠動脈疾患合併などは &lt;70。まずストロングスタチン、届かなければエゼチミブ → PCSK9 系</td><td>SPARCL、Treat Stroke to Target（&lt;70 で再発減）、CREST-2（目標 &lt;70）。詳しくは <a href="lipid.html" target="_self">脂質異常症</a></td></tr>
+      <tr><td><b>血圧</b></td><td>診察室 &lt;130/80、家庭 &lt;125/75（JSH2025、年齢で分けない）。<b>両側高度狭窄・閉塞</b>は脳血流が保たれているか見ながらゆっくり（JSH2019 の &lt;140/90 は旧基準）</td><td>CREST-2 の目標は収縮期 &lt;130。PROGRESS・RESPECT（日本）。詳しくは <a href="htn.html" target="_self">高血圧</a></td></tr>
+      <tr><td><b>禁煙</b></td><td>完全にやめる。禁煙外来（12週・保険）</td><td>喫煙は狭窄進行と CEA 後の再狭窄を増やす</td></tr>
+      <tr><td><b>糖尿病</b></td><td>HbA1c は年齢・低血糖リスクで個別。心血管・脳卒中を減らす薬（GLP-1 受容体作動薬、ピオグリタゾン）を優先して考える</td><td>SUSTAIN-6・REWIND（脳卒中減少）、IRIS（インスリン抵抗性の脳梗塞後でピオグリタゾン）。詳しくは <a href="dm.html" target="_self">糖尿病</a></td></tr>
+      <tr><td><b>生活</b></td><td>減塩（6g/日未満）、運動（週150分）、体重、節酒</td><td>CREST-2 は生活指導のコーチングも行った</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ⑥ 薬の表 -->
+<section id="drugs">
+  <h2>⑥ 薬の表</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>薬</th><th style="min-width:15em">国内の代表薬と用量</th><th>誰に</th><th>始める条件・注意</th><th>始めた後</th><th>根拠試験</th></tr></thead>
+    <tbody>
+      <tr><td><b>アスピリン</b></td><td>アスピリン（バイアスピリン）100mg/日／アスピリン・ダイアルミネート（バファリン配合錠A81）81mg/日／配合錠：タケルダ（アスピリン100mg＋ランソプラゾール15mg）</td><td>無症候性 50%以上、症候性、CEA の前後（継続）</td><td>消化管出血の既往・高齢・抗凝固併用は PPI を併用。喘息（アスピリン喘息）</td><td>黒色便・貧血</td><td>ATT メタ解析、ACE（CEA では低用量 81–325mg が高用量より良い）</td></tr>
+      <tr><td><b>クロピドグレル</b></td><td>クロピドグレル（プラビックス、後発品あり）75mg/日（高齢・低体重・出血リスクで 50mg）</td><td>症候性の第一選択の一つ、アスピリンが使えない人、DAPT</td><td>日本人の約2割は CYP2C19 の代謝が遅く効きにくい。オメプラゾールとの併用は避ける</td><td>出血・皮疹</td><td>CAPRIE、CHANCE・POINT・INSPIRES（DAPT）</td></tr>
+      <tr><td><b>シロスタゾール</b></td><td>シロスタゾール（プレタール、OD錠あり、後発品あり）100mg 1日2回</td><td>症候性（心原性脳塞栓を除く脳梗塞の再発抑制）。出血を増やしにくい。高リスク例では他の抗血小板薬への上乗せも</td><td><b>うっ血性心不全は禁忌</b>。頭痛・動悸・頻脈（少量から）。冠動脈疾患では頻脈に注意</td><td>脈拍・頭痛。飲み続けられるか</td><td>CSPS 2（アスピリンより出血少）、CSPS.com（50%以上の狭窄などの高リスクで上乗せ DAPT が再発減）</td></tr>
+      <tr><td><b>プラスグレル</b></td><td>プラスグレル（エフィエント）3.75mg/日（脳梗塞ではローディングなし）</td><td><b>国内だけの適応</b>：大血管アテローム硬化・小血管閉塞に伴う虚血性脳血管障害の再発抑制（脳梗塞発症リスクが高い場合）。2021年12月追加</td><td>海外では脳卒中・TIA 既往は禁忌（高用量での頭蓋内出血）。国内用量は少ない。出血</td><td>出血</td><td>PRASTRO-I（クロピドグレルへの非劣性は示せず）、PRASTRO-III</td></tr>
+      <tr><td><b>DAPT</b>（2剤）</td><td>アスピリン＋クロピドグレル。配合錠コンプラビンは国内適応が PCI（冠動脈）のみ</td><td>発症24時間以内の軽症脳梗塞・高リスク TIA（CHANCE・POINT）、72時間以内のアテローム性（INSPIRES）→ <b>21日</b>で単剤へ。CAS 後は1–3か月</td><td><b>90日を超える DAPT は出血が増え、予防効果は増えない</b>。急性期は脳卒中センターが始めることが多い</td><td>いつ単剤にするかを処方に書いておく</td><td>CHANCE、POINT、INSPIRES、MATCH・CHARISMA（長期 DAPT で出血）</td></tr>
+      <tr><td><b>使わない・国内適応なし</b></td><td>チカグレロル（ブリリンタ）は国内では ACS・陳旧性心筋梗塞のみで脳卒中の適応なし／チクロピジン（パナルジン）は TTP・無顆粒球症・肝障害で新規には使わない</td><td>—</td><td>THALES・CHANCE-2（チカグレロル）は海外のデータ</td><td>—</td><td>—</td></tr>
+      <tr><td><b>抗凝固薬</b>（心房細動合併）</td><td>アピキサバン（エリキュース）／エドキサバン（リクシアナ）／リバーロキサバン（イグザレルト）／ダビガトラン（プラザキサ）／ワルファリン（ワーファリン）</td><td>心房細動・心原性の疑い</td><td>頚動脈狭窄だけでは抗凝固しない。<b>抗凝固＋抗血小板の併用は出血が増える</b>ので、安定した頚動脈狭窄なら抗凝固単独が基本（CAS・CEA の周術期は別）</td><td>腎機能で用量</td><td>AFIRE（日本、安定冠動脈疾患＋AF で単剤が良い）</td></tr>
+      <tr><td><b>ストロングスタチン</b></td><td>アトルバスタチン（リピトール）10mg→20mg／ロスバスタチン（クレストール）2.5mg→10mg（最大20mg）／ピタバスタチン（リバロ）1–2mg→4mg</td><td>50%以上の狭窄、症候性、プラークがあり高リスク</td><td>妊娠・授乳は不可。ロスバ・ピタバはシクロスポリンと併用禁忌</td><td>4–12週で LDL・AST/ALT。筋症状</td><td>SPARCL（頚動脈狭窄例で特に効果）、J-STARS（日本、アテローム血栓性脳梗塞の再発減）、TST</td></tr>
+      <tr><td><b>エゼチミブ</b></td><td>エゼチミブ（ゼチーア）10mg/日。配合錠：アトーゼット（アトルバ＋エゼ）・ロスーゼット（ロスバ＋エゼ）・リバゼブ（ピタバ＋エゼ）</td><td>スタチンで &lt;70（または国内目標）に届かない</td><td>副作用が少ない。必要な低下率が大きいなら最初から配合錠</td><td>4–12週で LDL</td><td>IMPROVE-IT（脳卒中も減少）、TST</td></tr>
+      <tr><td><b>PCSK9 系など</b></td><td>エボロクマブ（レパーサ）140mg 2週ごと／420mg 4週ごと皮下注／インクリシラン（レクビオ）300mg 初回・3か月・以後6か月ごと／ベムペド酸（ネクセトール）180mg/日（2025年承認）。アリロクマブ（プラルエント）は国内販売中止</td><td>最大耐用量スタチン＋エゼでも届かない、スタチン不耐</td><td>添付文書・最適使用推進ガイドラインの要件（要確認）。高額</td><td>4–12週で LDL</td><td>FOURIER（脳梗塞も減少）、CLEAR Outcomes。詳しくは <a href="lipid.html" target="_self">脂質異常症</a></td></tr>
+      <tr><td><b>降圧薬</b></td><td>ARB：アジルサルタン（アジルバ）・テルミサルタン（ミカルディス）・オルメサルタン（オルメテック）／ACE 阻害薬：ペリンドプリル（コバシル）・イミダプリル（タナトリル）／Ca 拮抗薬：アムロジピン（ノルバスク／アムロジン）・ニフェジピン（アダラートCR）／サイアザイド系類似：インダパミド（ナトリックス）・トリクロルメチアジド（フルイトラン）</td><td>高血圧のある全員</td><td>両側高度狭窄・閉塞では急に下げない。脱水で脳虚血</td><td>2–4週で家庭血圧・Cr・K</td><td>PROGRESS（ペリンドプリル＋インダパミド）、RESPECT（日本）。詳しくは <a href="htn.html" target="_self">高血圧</a></td></tr>
+      <tr><td><b>禁煙補助薬</b></td><td>バレニクリン（チャンピックス）0.5mg→1mg 1日2回 12週（2021年から出荷停止、2025年10月に通常出荷再開の告知。流通は要確認）／ニコチンパッチ（ニコチネルTTS）</td><td>喫煙者全員</td><td>バレニクリン：悪心、運転への注意</td><td>12週の禁煙外来</td><td>—</td></tr>
+      <tr><td><b>糖尿病の薬</b>（脳卒中を減らす）</td><td>GLP-1 受容体作動薬：セマグルチド（オゼンピック／リベルサス）・デュラグルチド（トルリシティ）／ピオグリタゾン（アクトス）</td><td>2型糖尿病で心血管リスクが高い</td><td>ピオグリタゾンは心不全・浮腫・骨折に注意</td><td>HbA1c・体重</td><td>SUSTAIN-6、REWIND、IRIS。詳しくは <a href="dm.html" target="_self">糖尿病</a></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">用量は「開始→目標」の目安。細かい用法・用量・腎機能での調整は国内添付文書で確認する。</p>
+</section>
+
+<!-- ⑦ CEA と CAS -->
+<section id="revasc">
+  <h2>⑦ CEA と CAS</h2>
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>CEA（頚動脈内膜剥離術）</th><th>CAS（頚動脈ステント留置術）</th></tr></thead>
+    <tbody>
+      <tr><td>向く人</td><td>70歳以上、大動脈弓・頚動脈の屈曲が強い、プラークが大きく軟らかい。国内ガイドラインでは第一選択</td><td>CEA の危険因子：心疾患・呼吸器疾患が重い、頚部の放射線治療後、CEA 後の再狭窄、高位病変・頚部手術歴、対側の喉頭神経麻痺</td></tr>
+      <tr><td>主な合併症</td><td>心筋梗塞、脳神経障害（嗄声・嚥下）、頚部血腫、過灌流症候群</td><td>周術期の脳梗塞（特に高齢）、徐脈・低血圧、過灌流症候群</td></tr>
+      <tr><td>前後の薬</td><td>アスピリン単剤を継続（止めない）。スタチン継続</td><td>数日前から DAPT（アスピリン＋クロピドグレル、国内ではシロスタゾールも）、術後1–3か月で単剤へ</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li><b>症候性 50–99% は2週間以内</b>（できれば1週間以内）。症状から日が浅いほど利益が大きく、12週を過ぎると利益が急に減る（ESVS 2023・AHA/ASA 2021）。</li>
+    <li><b>無症候性 70–99%</b>：CREST-2（2025）で、強化内科治療に CAS を足すと4年の脳卒中・死亡が 6.0%→2.8%（NNT 約31）、CEA を足すと 5.3%→3.7%（有意差なし）。<b>差は小さく、試験の術者は合併症率が低い人だけ</b>。「全員に手術」ではなく、余命・危ないプラーク・施設の成績・本人の希望で個別に決める。</li>
+    <li>術後の高血圧は過灌流症候群（頭痛・けいれん・脳出血）の原因になる。術後数週間は血圧を厳しく見る。</li>
+  </ul>
+</section>
+
+<!-- ⑧ 紹介基準 -->
+<section id="refer">
+  <h2>⑧ 紹介基準</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>急ぎ度</th><th>状況</th><th>紹介先</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill p-bad">当日</span></td><td>TIA・一過性黒内障・脳梗塞の症状が<b>48時間以内</b>（狭窄率にかかわらず）／症状から2週間以内で 50–99%／<b>可動性プラーク</b></td><td>脳卒中センター（救急）・脳神経外科・脳神経内科へ電話</td></tr>
+      <tr><td><span class="pill p-warn">1–2週</span></td><td>症状から2週–6か月で 50–99%／症候性の閉塞（血行力学的な虚血を疑う）</td><td>脳神経外科（血行再建）・脳神経内科</td></tr>
+      <tr><td><span class="pill p-warn">予約</span></td><td>無症候性 70–99% で、余命5年以上・周術期リスクが低い・本人が手術を考えたい／危ないプラーク・進行がある 50–69%（ESVS は 60%以上）／症候性 &lt;50% で再発する</td><td>脳神経外科（CEA・CAS の相談）、脳神経内科</td></tr>
+      <tr><td><span class="pill p-ok">不要</span></td><td>&lt;50%、所見が安定した無症候性 50–69%、余命が短い・高齢で手術を望まない無症候性</td><td>外来で内科治療とエコーのフォロー</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">紹介状には NASCET の狭窄率・PSV・EDV、プラークの性状、症状の内容と日付（同側か）、内服、LDL・血圧・HbA1c、腎機能を書く。</p>
+</section>
+
+<!-- ⑨ 新しい知見 -->
+<section id="new">
+  <h2>⑨ 新しい知見（2024年以降）</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>年</th><th>内容</th><th>外来での意味</th></tr></thead>
+    <tbody>
+      <tr><td class="num">2023</td><td>ESVS 2023 ガイドライン：無症候性 60–99% は「危ない所見があれば」血行再建を考える。症候性は2週間以内を維持</td><td>無症候性は所見で選ぶ</td></tr>
+      <tr><td class="num">2023</td><td>INSPIRES（NEJM）：72時間以内のアテローム性の軽症脳梗塞・TIA で DAPT が再発を減らす（頭蓋内出血は少し増える）</td><td>発症3日以内なら DAPT の対象。外来で見つけたら脳卒中センターへ</td></tr>
+      <tr><td class="num">2024</td><td>AHA/ASA 一次予防ガイドライン2024：無症候の一般集団への頚動脈スクリーニングは勧めない。危険因子の管理を中心に</td><td>症状のない人に検診目的のエコーを広げない</td></tr>
+      <tr><td class="num">2025</td><td>ECST-2（Lancet Neurol、2年中間解析）：50%以上の無症候性と、予測リスクが低〜中等度（CAR スコア）の症候性で、血行再建を足しても利益なし</td><td>リスクの低い人は最適な内科治療のみでよい（5年の結果待ち）</td></tr>
+      <tr><td class="num">2025</td><td><b>CREST-2</b>（NEJM 2025年11月、2,485人）：無症候性 70%以上で、強化内科治療（収縮期 &lt;130、LDL &lt;70）に CAS を足すと4年で 6.0%→2.8%。CEA は 5.3%→3.7%（有意差なし）。内科治療だけの同側脳卒中は年約1%</td><td>内科治療を最大化したうえで、CAS の上乗せを個別に相談。利益は小さい</td></tr>
+      <tr><td class="num">2025</td><td>脳卒中治療ガイドライン2021［改訂2025］（8月）、高血圧管理・治療ガイドライン2025（降圧目標を 130/80 に統一）</td><td>脳卒中後・頚動脈狭窄でも原則 &lt;130/80</td></tr>
+      <tr><td class="num">2025</td><td>ベムペド酸（ネクセトール）国内承認・発売</td><td>スタチン不耐の LDL 低下の選択肢が増えた</td></tr>
+      <tr><td class="num">2026</td><td>OPTIMAL-STROKE（NEJM 11月、4,368人）：脳梗塞・TIA 後で収縮期 &lt;120 目標が &lt;140 目標より主要心血管イベントを21%減らした（HR 0.79）。強化群は腎機能の悪化がやや多い</td><td>脳卒中後は &lt;130/80 を守り、耐えられれば収縮期120前後まで下げる根拠。強化中は Cr・K を早めに確認</td></tr>
+      <tr><td class="num">2026</td><td>脳ドックのガイドライン2026（2月）：無症候性病変への抗血小板薬は脳出血リスクを考え慎重に</td><td>無症候性 &lt;50% に一律にアスピリンを出さない</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">SPACE-2（2022、5年）：無症候性の中等度〜高度狭窄（ECST 70%以上）で CEA・CAS ともに内科治療を上回らなかった（症例が少なく早期中止）。ACST-2（2021）：無症候性で CEA と CAS の長期成績は同程度。</p>
+</section>
+
+<footer>
+  <b>出典</b>
+  <ol>
+    <li>日本脳卒中学会 脳卒中ガイドライン委員会『脳卒中治療ガイドライン2021［改訂2025］』協和企画, 2025.</li>
+    <li>日本超音波医学会『超音波による頸動脈病変の標準的評価法2017』／日本脳神経超音波学会『頸部血管超音波検査ガイドライン』.</li>
+    <li>日本動脈硬化学会『動脈硬化性疾患予防ガイドライン2022年版』／日本高血圧学会『高血圧管理・治療ガイドライン2025』.</li>
+    <li>日本脳ドック学会『脳ドックのガイドライン2026』中外医学社, 2026.</li>
+    <li>Naylor R, et al. ESVS 2023 Clinical Practice Guidelines on the Management of Atherosclerotic Carotid and Vertebral Artery Disease. Eur J Vasc Endovasc Surg 2023;65:7-111.</li>
+    <li>Kleindorfer DO, et al. 2021 AHA/ASA Guideline for the Prevention of Stroke in Patients With Stroke and TIA. Stroke 2021;52:e364-e467／Bushnell C, et al. 2024 Guideline for the Primary Prevention of Stroke. Stroke 2024;55:e344-e424.</li>
+    <li>Brott TG, et al. Stenting or endarterectomy for asymptomatic carotid stenosis (CREST-2). N Engl J Med 2025（online 2025年11月）.</li>
+    <li>ECST-2 Investigators. Optimised medical therapy alone versus optimised medical therapy plus revascularisation for asymptomatic or low-to-intermediate risk symptomatic carotid stenosis. Lancet Neurol 2025;24:389-399.</li>
+    <li>Reiff T, et al. SPACE-2 5-year results. Lancet Neurol 2022／Halliday A, et al. ACST-2. Lancet 2021;398:1065-73.</li>
+    <li>Grant EG, et al. Carotid artery stenosis: gray-scale and Doppler US diagnosis—SRU consensus conference. Radiology 2003;229:340-6.</li>
+    <li>Gao Y, et al. INSPIRES. N Engl J Med 2023;389:2413-24／Amarenco P, et al. Treat Stroke to Target. N Engl J Med 2020;382:9-19.</li>
+    <li>Toyoda K, et al. CSPS.com. Lancet Neurol 2019;18:539-48.</li>
+      <li>OPTIMAL-STROKE（intensive BP control after ischemic stroke/TIA）. N Engl J Med 2026（AHA 2026）／<a href="https://www.tctmd.com/news/optimal-stroke-tight-bp-control-pays-dividends-after-ischemic-stroke-or-tia">TCTMD</a></li>
+  </ol>
+  <p>用量・適応・保険は国内添付文書を優先する。判定ツールは整理の補助で、個々の患者の判断は診察で行う。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id);};
+  var form = $("f");
+  var EXAMPLE = {st:"g70", sym:"none", days:null, age:"a1", ldl:"l100"};
+  var EXAMPLE_PQ = ["low"], EXAMPLE_MED = ["asp","st"];
+
+  function radio(name){ var el = form.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : null; }
+  function setRadio(name, val){ var el = form.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(el){ el.checked = true; } }
+  function setCheck(name, val){ var el = form.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(el){ el.checked = true; } }
+  function checks(name){ var o = {}; form.querySelectorAll('input[name="'+name+'"]:checked').forEach(function(el){ o[el.value] = true; }); return o; }
+  function li(cls, label, text){ return '<li><span class="pill '+cls+'">'+label+'</span><span>'+text+'</span></li>'; }
+  function alertBox(cls, text){ return '<div class="alert '+cls+'">'+text+'</div>'; }
+
+  var LIPID = '<a href="lipid.html" target="_self">脂質異常症</a>';
+  var HTN = '<a href="htn.html" target="_self">高血圧</a>';
+
+  function judge(s){
+    var r = {urg:null, risk:"", diag:"", rx:[], alerts:[], missing:[]};
+    var recent = (s.sym==="tia" || s.sym==="inf");            // 6か月以内の同側症状
+    var hiStenosis = (s.st==="g50" || s.st==="g70");
+    var nAntiPlt = (s.med.asp?1:0)+(s.med.clo?1:0)+(s.med.cil?1:0)+(s.med.pra?1:0);
+    var risky = s.pq.low || s.pq.mobile || s.pq.ulcer || s.pq.prog || s.pq.silent;
+    var riskyN = ["low","mobile","ulcer","prog","silent","contra"].filter(function(k){return s.pq[k];}).length;
+
+    if(!s.st) r.missing.push("狭窄率");
+    if(!s.sym) r.missing.push("症状の有無");
+    if(recent && !s.days) r.missing.push("症状からの日数");
+    if(!s.age) r.missing.push("年齢・余命");
+    if(!s.ldl) r.missing.push("LDL-C");
+
+    // 分類の表示
+    var stLabel = {lt50:"プラークのみ・<50%", g50:"50–69%", g70:"70–99%", occ:"閉塞"}[s.st] || "狭窄率 未選択";
+    var symLabel = {none:"無症候性", tia:"症候性（TIA・一過性黒内障）", inf:"症候性（脳梗塞）", old:"6か月より前の症状のみ（無症候性として扱う）"}[s.sym] || "症状 未選択";
+    var dayLabel = recent ? ({d2:"・発症≤2日", d14:"・発症3–14日", m3:"・発症15日–3か月", m6:"・発症3–6か月"}[s.days] || "・日数 未選択") : "";
+    r.diag = stLabel+"／"+symLabel+dayLabel;
+
+    // ---- 紹介の急ぎ度 ----
+    // urg: today / soon / ref / none
+    if(recent && s.days==="d2"){
+      r.urg = "today";
+      r.alerts.push(alertBox("bad","発症48時間以内の TIA・脳梗塞：狭窄率にかかわらず再発が最も多い時期。<b>今日、脳卒中センター（救急）へ電話</b>。急性期の DAPT（INSPIRES：72時間以内）・MRI・血管評価をそこで行う。"));
+    }
+    if(s.pq.mobile){
+      r.urg = "today";
+      r.alerts.push(alertBox("bad","可動性プラーク：塞栓を起こしやすい。<b>当日〜数日のうちに脳神経外科・脳神経内科へ</b>連絡（抗血栓療法の強化や早期手術を検討）。"));
+    }
+    if(recent && hiStenosis){
+      if(s.days==="d2" || s.days==="d14"){ r.urg = "today"; }
+      else if(!r.urg){ r.urg = (s.days ? "soon" : "today"); }
+    }
+    if(recent && s.st==="occ" && !r.urg) r.urg = "soon";
+    if(recent && s.st==="lt50" && !r.urg) r.urg = "ref";
+    if(!recent && s.st==="g70" && !r.urg){ r.urg = (s.age==="a3") ? "none" : "ref"; }
+    if(!recent && s.st==="g50" && !r.urg){ r.urg = (risky && s.age!=="a3") ? "ref" : "none"; }
+    if(!recent && s.st==="lt50" && !r.urg) r.urg = "none";
+    if(!recent && s.st==="occ" && !r.urg) r.urg = s.pq.contra ? "ref" : "none";
+    if(!s.st && !r.urg) r.urg = null;
+
+    // ---- リスクの見立て ----
+    if(recent){
+      r.risk = {
+        lt50:"同側の再発リスク：狭窄による分は小さい。ほかの原因（心房細動・頭蓋内狭窄）を探す",
+        g50:"同側の再発リスク：中等度（NASCET：内科治療のみ5年で約22%）。発症直後ほど高い",
+        g70:"同側の再発リスク：高い（NASCET：内科治療のみ2年で約26%）。発症2週間以内が最も高い",
+        occ:"再発リスク：血行力学的な脳虚血があれば高い。脳血流の評価が必要"
+      }[s.st] || "再発リスク：狭窄率が分かれば絞れる";
+    } else {
+      r.risk = {
+        lt50:"同側脳卒中のリスク：低い（年 <1%）。全身の動脈硬化の目印として扱う",
+        g50:"同側脳卒中のリスク：低い（最適な内科治療で年 約0.5–1%）"+(risky?"。ただし危ないプラークで上がる":""),
+        g70:"同側脳卒中のリスク：内科治療で年 約1%（CREST-2）"+(risky?"。危ないプラークがあり平均より高い":""),
+        occ:"同側脳卒中のリスク：無症候の閉塞は低め。対側と側副路しだい"
+      }[s.st] || "リスク：狭窄率が分かれば絞れる";
+    }
+
+    // ---- 入れる薬 ----
+    // 抗血小板
+    if(s.med.ac){
+      r.rx.push(li("p-warn","抗血小板", "抗凝固薬内服中：安定した頚動脈狭窄なら<b>抗凝固単独が基本</b>。抗血小板の上乗せは CAS・CEA の周術期や最近の冠動脈ステントなど理由があるときだけ"));
+      if(nAntiPlt>0) r.alerts.push(alertBox("warn","抗凝固薬＋抗血小板薬：出血が増える。併用の理由と期限を確認（AFIRE）。"));
+    } else if(recent){
+      if(s.days==="d2"){
+        r.rx.push(li("p-bad","抗血小板", "発症72時間以内のアテローム性なら DAPT：アスピリン（バイアスピリン）＋クロピドグレル（プラビックス）を<b>21日</b>、その後1剤（INSPIRES・CHANCE）。開始は脳卒中センターで"));
+      } else if(s.days==="d14"){
+        r.rx.push(li("p-bad","抗血小板", "発症72時間を過ぎていれば DAPT の新規開始の根拠は弱い。1剤（クロピドグレル（プラビックス）またはアスピリン（バイアスピリン））を切らさず、手術前後の抗血小板は紹介先で決める。すでに DAPT なら21日で1剤へ"));
+      } else {
+        r.rx.push(li("p-bad","抗血小板", "1剤を長く：クロピドグレル（プラビックス）・アスピリン（バイアスピリン）・シロスタゾール（プレタール）のいずれか。50%以上の狭窄＋高リスクはシロスタゾールの上乗せも（CSPS.com）。国内ではプラスグレル（エフィエント）3.75mg も適応あり"));
+      }
+    } else if(hiStenosis){
+      r.rx.push(li("p-warn","抗血小板", nAntiPlt ? "1剤を継続（ESVS：無症候性 50%以上に低用量アスピリンまたはクロピドグレル）" : "低用量アスピリン（バイアスピリン 100mg）またはクロピドグレル（プラビックス 75mg）を1剤（ESVS 2023。出血リスクを確認）"));
+    } else if(s.st==="lt50"){
+      r.rx.push(li("p-na","抗血小板", "一律には不要。出血リスクが低く他の動脈硬化性疾患があれば個別に（脳ドックGL2026：無症候性病変へは慎重に）"));
+    } else if(s.st==="occ"){
+      r.rx.push(li("p-warn","抗血小板", "1剤（アスピリンまたはクロピドグレル）"));
+    }
+    if(nAntiPlt>=2 && !(recent && (s.days==="d2"||s.days==="d14"))){
+      r.alerts.push(alertBox("warn","抗血小板2剤（DAPT）内服中：脳梗塞後の DAPT は21日〜90日、CAS 後は1–3か月が目安。90日を超える DAPT は出血が増え予防効果は増えない。いつ1剤にするか確認。"));
+    }
+
+    // 脂質
+    var strict = recent || s.sym==="old" || hiStenosis || s.st==="occ";
+    var ldlOk = strict ? (s.ldl==="l55"||s.ldl==="l70") : (s.ldl && s.ldl!=="hi");
+    var lipidMed = s.med.st ? (s.med.eze ? (s.med.pcsk ? "最大耐用量を継続" : "PCSK9 抗体（レパーサ）・インクリシラン（レクビオ）を検討（要件を確認）") : "エゼチミブ（ゼチーア）を追加、または配合錠（アトーゼット・ロスーゼット・リバゼブ）") : "ストロングスタチン：アトルバスタチン（リピトール）10mg・ロスバスタチン（クレストール）2.5–5mg・ピタバスタチン（リバロ）2mg から";
+    if(strict){
+      if(!s.ldl){
+        r.rx.push(li("p-warn","脂質", "目標 LDL &lt;70 を目安（国内 JAS2022：アテローム血栓性脳梗塞は &lt;100、糖尿病などの合併で &lt;70）。"+(s.med.st?"スタチン継続、LDL を測る":lipidMed)+"。"+LIPID));
+      } else if(ldlOk){
+        r.rx.push(li("p-ok","脂質", "LDL は目標（&lt;70）内。今の脂質の薬を継続"+(s.med.st?"":"（薬なしで届いているなら生活の継続）")));
+      } else {
+        r.rx.push(li("p-bad","脂質", "LDL が目標（&lt;70 目安）より高い → "+lipidMed+"。4–12週で再検。"+LIPID));
+      }
+    } else if(s.st==="lt50"){
+      r.rx.push(li(s.ldl==="hi"||s.ldl==="l120" ? "p-warn" : "p-na","脂質", "プラークのみ・&lt;50%：JAS の一次予防の区分（久山町スコア・糖尿病・CKD）で目標を決め、プラークがあれば厳しめに。スタチンを考える。"+LIPID));
+    }
+
+    // 降圧・生活
+    if(s.pq.contra || s.st==="occ"){
+      r.rx.push(li("p-warn","降圧", "目標 &lt;130/80（家庭 &lt;125/75）だが、両側高度狭窄・閉塞は<b>ゆっくり下げる</b>。立ちくらみ・一過性の症状が出たら下げすぎ。"+HTN));
+    } else {
+      r.rx.push(li("p-ok","降圧", "診察室 &lt;130/80・家庭 &lt;125/75（JSH2025）。ARB（アジルバ・ミカルディス）・Ca 拮抗薬（アムロジピン）・サイアザイド系類似（ナトリックス）から。"+HTN));
+    }
+    r.rx.push(li("p-ok","生活", "禁煙（バレニクリン（チャンピックス）・ニコチンパッチ）、減塩、運動、糖尿病は GLP-1 受容体作動薬・ピオグリタゾンも候補（<a href=\"dm.html\" target=\"_self\">糖尿病</a>）"));
+
+    // 紹介
+    var refText = {
+      today:"<b>今日</b>、脳卒中センター・脳神経外科へ電話（症候性 50–99% は2週間以内の CEA/CAS が目標）",
+      soon:"<b>1–2週以内</b>に脳神経外科・脳神経内科へ（血行再建・脳血流の評価）",
+      ref:"予約で紹介（数週〜1–2か月）：血行再建の相談、または原因検索",
+      none:"紹介は不要。内科治療とエコーで外来フォロー"
+    }[r.urg];
+    if(refText) r.rx.push(li(r.urg==="today"?"p-bad":r.urg==="soon"||r.urg==="ref"?"p-warn":"p-ok","紹介", refText));
+    if(recent && s.st==="lt50") r.alerts.push(alertBox("warn","症候性 &lt;50%：CEA・CAS の利益はない。心房細動（心電図・ホルター）、心エコー、頭蓋内狭窄を調べる。"));
+    if(!recent && s.st==="g70"){
+      if(s.age==="a3") r.alerts.push(alertBox("ok","無症候性 70–99%・高齢または余命&lt;5年：血行再建の利益は数年後に出るため小さい。最適な内科治療と6か月ごとのエコーでよい（本人が希望すれば相談）。"));
+      else r.alerts.push(alertBox("warn","無症候性 70–99%：CREST-2 では CAS の上乗せで4年の脳卒中・死亡が 6.0%→2.8%（NNT 約31）、CEA は有意差なし。利益は小さいので、内科治療を最大化したうえで本人と専門医で決める。"+(riskyN?"危ないプラーク・所見があり相談する理由が強い。":"")));
+    }
+    if(!recent && s.st==="g50" && risky) r.alerts.push(alertBox("warn","無症候性 50–69% で危ない所見あり：ESVS 2023 は 60–99% で所見があれば血行再建を考えるとする。正確な狭窄率を CTA・MRA で確認し、専門医と相談。"));
+    if(recent && s.st==="g50") r.alerts.push(alertBox("warn","症候性 50–69%：CEA の利益は男性・75歳以上・最近の半球症状で大きく、女性・網膜症状だけでは小さい。12週を過ぎると利益が乏しい。"));
+    if(recent && s.st==="occ") r.alerts.push(alertBox("warn","症候性の閉塞：再開通の手術はしない。立ち上がり・降圧で症状が出るなら血行力学的な虚血を疑い、脳血流 SPECT とバイパス術の適否を専門医で。"));
+    if(s.age==="a3" && recent && hiStenosis) r.alerts.push(alertBox("warn","高齢：CAS は周術期の脳梗塞が増えるので、手術なら CEA が向くことが多い。全身状態と本人の希望で専門医が判断。"));
+
+    // 画像・エコー
+    var echo;
+    if(recent && hiStenosis) echo = "CTA・造影MRA と頭部 MRI を紹介先で（エコーだけで手術は決めない）";
+    else if(s.st==="g70") echo = s.age==="a3" ? "6か月ごと（進行・性状・症状）" : "CTA か造影MRA で狭窄率を確認。内科治療なら6か月ごと";
+    else if(s.st==="g50") echo = risky ? "6か月後（進行を見る）。CTA・MRA で確認も" : "6–12か月（初回は6か月）";
+    else if(s.st==="lt50") echo = risky ? "1年後" : "1–2年後";
+    else if(s.st==="occ") echo = "年1回（対側の評価）";
+    if(echo) r.rx.push(li("p-na","エコー", "次回："+echo));
+
+    // 薬のチェック
+    if(s.med.pra) r.alerts.push(alertBox("warn","プラスグレル（エフィエント）：脳では 3.75mg・国内のみの適応（大血管アテローム硬化・小血管閉塞で脳梗塞発症リスクが高い場合）。海外では脳卒中既往は禁忌。"));
+    if(s.med.cil) r.alerts.push(alertBox("warn","シロスタゾール（プレタール）：うっ血性心不全は禁忌。頻脈・頭痛を確認。"));
+    if(s.med.pcsk && !s.med.st) r.alerts.push(alertBox("warn","PCSK9 系をスタチンなしで使用中：スタチン不耐の記録を確認。"));
+    return r;
+  }
+
+  function read(){
+    return {st:radio("st"), sym:radio("sym"), days:radio("days"), age:radio("age"), ldl:radio("ldl"), pq:checks("pq"), med:checks("med")};
+  }
+
+  function render(){
+    var s = read(), r = judge(s);
+    var b = $("badge");
+    var map = {today:["今日 紹介","r-r"], soon:["1–2週で紹介","r-o"], ref:["予約で紹介","r-y"], none:["外来で内科治療","r-g"]};
+    if(r.urg && map[r.urg]){ b.textContent = map[r.urg][0]; b.className = "badge "+map[r.urg][1]; }
+    else { b.textContent = "判定に情報不足"; b.className = "badge r-n"; }
+    $("risk").textContent = r.risk || "—";
+    $("diag").textContent = r.diag || "—";
+    $("alerts").innerHTML = r.alerts.join("");
+    $("rx").innerHTML = r.rx.join("");
+    $("missing").textContent = r.missing.length ? "未選択："+r.missing.join("・")+"が分かれば絞れる。" : "";
+    $("exmark").style.display = isExample() ? "" : "none";
+  }
+
+  function sameSet(obj, arr){ var k = Object.keys(obj).sort(); return k.join(",")===arr.slice().sort().join(","); }
+  function isExample(){
+    var s = read();
+    for(var k in EXAMPLE){ if(s[k]!==EXAMPLE[k]) return false; }
+    return sameSet(s.pq, EXAMPLE_PQ) && sameSet(s.med, EXAMPLE_MED);
+  }
+
+  // 貼り付け欄
+  function norm(t){
+    return t.replace(/[０-９Ａ-Ｚａ-ｚ．％：＝＋／（）]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);})
+            .replace(/[−–—ー‐－]/g,function(c,i,str){ return /[\d\s:]/.test(str.charAt(i+1)) ? "-" : c; })
+            .replace(/　/g," ");
+  }
+  function stFromNascet(n){ return n>=100 ? "occ" : n>=70 ? "g70" : n>=50 ? "g50" : "lt50"; }
+  function stFromPsv(v){ return v>=200 ? "g70" : v>=150 ? "g50" : "lt50"; }
+  function parsePaste(){
+    var t = norm($("paste").value || ""), got = [], warn = [];
+    function num(re){ var x = t.match(re); return x ? parseFloat(x[1]) : null; }
+    var age = num(/(\d{2,3})\s*(?:歳|才)/);
+    if(age!==null){ setRadio("age", age>=85?"a3":age>=75?"a2":"a1"); got.push("年齢 <b>"+age+"</b>"); }
+
+    var nas = num(/NASCET[^\d]{0,12}(\d{1,3}(?:\.\d+)?)\s*%?/i);
+    var ecst = num(/ECST[^\d]{0,12}(\d{1,3}(?:\.\d+)?)\s*%?/i);
+    var area = num(/面積(?:狭窄率)?[^\d]{0,8}(\d{1,3}(?:\.\d+)?)\s*%/);
+    var anyPct = num(/狭窄(?:率)?\s*[:=]?\s*(\d{1,3}(?:\.\d+)?)\s*%/);
+    var psv = num(/(?:PSV|収縮期最高(?:血)?流速(?:度)?|最高(?:血)?流速(?:度)?)[^\d]{0,10}(\d{2,3}(?:\.\d+)?)/i);
+    var edv = num(/(?:EDV|拡張末期(?:血)?流速(?:度)?)[^\d]{0,10}(\d{1,3}(?:\.\d+)?)/i);
+    var stSet = null;
+    if(nas!==null){ stSet = stFromNascet(nas); got.push("NASCET <b>"+nas+"%</b>"); }
+    else if(ecst!==null){ var conv = Math.max(0, Math.round((ecst-40)/0.6)); stSet = stFromNascet(conv); got.push("ECST <b>"+ecst+"%</b>（NASCET 約"+conv+"%に換算）"); }
+    else if(anyPct!==null && area===null){ stSet = stFromNascet(anyPct); got.push("狭窄率 <b>"+anyPct+"%</b>（方式不明：NASCET として扱った）"); }
+    if(area!==null) got.push("面積狭窄率 <b>"+area+"%</b>（判断には使わない）");
+    if(psv!==null){
+      got.push("PSV <b>"+psv+" cm/s</b>");
+      var sp = stFromPsv(psv);
+      if(stSet===null) stSet = sp;
+      else if(sp!==stSet && stSet!=="occ") warn.push("狭窄率と PSV の区分が合わない（対側病変・計測部位を確認）");
+    }
+    if(edv!==null) got.push("EDV <b>"+edv+" cm/s</b>");
+    if(/閉塞/.test(t) && !/(ニア|亜|near)\s*閉塞|near[-\s]?occlusion|ニアオクルージョン/i.test(t)){ stSet = "occ"; got.push("<b>閉塞</b>"); }
+    if(/ニアオクルージョン|near[-\s]?occlusion|亜閉塞/i.test(t)){ stSet = "g70"; got.push("<b>ニアオクルージョン</b>（70–99% として扱う）"); }
+    if(stSet) setRadio("st", stSet);
+
+    var imt = num(/(?:max\s*)?IMT\s*[:=]?\s*(\d(?:\.\d+)?)/i); if(imt!==null) got.push("max IMT <b>"+imt+" mm</b>"+(imt>1.0?"（肥厚）":""));
+    if(/低輝度|低エコー|echolucent/i.test(t)){ setCheck("pq","low"); got.push("<b>低輝度</b>"); }
+    if(/可動性|浮遊|mobile/i.test(t)){ setCheck("pq","mobile"); got.push("<b>可動性</b>"); }
+    if(/潰瘍|ulcer/i.test(t)){ setCheck("pq","ulcer"); got.push("<b>潰瘍</b>"); }
+    if(/無症候性(?:脳)?梗塞|silent infarct/i.test(t)){ setCheck("pq","silent"); got.push("<b>無症候性梗塞</b>"); }
+
+    var t2 = t.replace(/無症候性(?:脳)?梗塞/g,"");
+    if(/無症候|asymptomatic/i.test(t2)){ setRadio("sym","none"); got.push("<b>無症候</b>"); }
+    else if(/脳梗塞/.test(t2)){ setRadio("sym","inf"); got.push("<b>脳梗塞</b>"); }
+    else if(/黒内障|TIA|一過性脳虚血/i.test(t2)){ setRadio("sym","tia"); got.push("<b>TIA・一過性黒内障</b>"); }
+    var d = num(/(\d+)\s*日前/), w = num(/(\d+)\s*週(?:間)?前/), mo = num(/(\d+)\s*(?:か月|ヶ月|カ月|ケ月)前/);
+    var days = d!==null ? d : w!==null ? w*7 : mo!==null ? mo*30 : null;
+    if(days!==null){
+      if(days>183){ setRadio("sym","old"); got.push("症状 <b>"+days+"日前</b>（6か月より前）"); }
+      else { setRadio("days", days<=2?"d2":days<=14?"d14":days<=90?"m3":"m6"); got.push("症状から <b>"+days+"日</b>"); }
+    }
+
+    var ldl = num(/LDL(?:-?C)?\s*[:=]?\s*(\d{2,3})/i);
+    if(ldl!==null){ setRadio("ldl", ldl<55?"l55":ldl<70?"l70":ldl<100?"l100":ldl<120?"l120":"hi"); got.push("LDL <b>"+ldl+"</b>"); }
+    var bp = t.match(/(\d{2,3})\s*\/\s*(\d{2,3})/); if(bp && +bp[1]>=70 && +bp[1]<=260) got.push("血圧 <b>"+bp[1]+"/"+bp[2]+"</b>"+(+bp[1]>=130||+bp[2]>=80?"（目標 <130/80 より高い）":""));
+    var a1c = num(/HbA1c\s*[:=]?\s*(\d{1,2}(?:\.\d+)?)/i); if(a1c!==null) got.push("HbA1c <b>"+a1c+"</b>");
+    var eg = num(/eGFR\s*[:=]?\s*(\d+(?:\.\d+)?)/i); if(eg!==null) got.push("eGFR <b>"+eg+"</b>"+(eg<30?"（CTA の造影剤に注意）":""));
+
+    var medRe = [
+      ["asp", /バイアスピリン|アスピリン|バファリン|タケルダ/],
+      ["clo", /プラビックス|クロピドグレル|コンプラビン/],
+      ["cil", /プレタール|シロスタゾール/],
+      ["pra", /エフィエント|プラスグレル/],
+      ["ac",  /エリキュース|リクシアナ|イグザレルト|プラザキサ|ワーファリン|ワルファリン|アピキサバン|エドキサバン|リバーロキサバン|ダビガトラン|DOAC/i],
+      ["st",  /リピトール|クレストール|リバロ|アトルバスタチン|ロスバスタチン|ピタバスタチン|メバロチン|プラバスタチン|シンバスタチン|スタチン|アトーゼット|ロスーゼット|リバゼブ|カデュエット/],
+      ["eze", /ゼチーア|エゼチミブ|アトーゼット|ロスーゼット|リバゼブ/],
+      ["pcsk",/レパーサ|レクビオ|エボロクマブ|インクリシラン|プラルエント/]
+    ];
+    var meds = [];
+    medRe.forEach(function(p){ if(p[1].test(t)){ setCheck("med", p[0]); meds.push(p[0]); } });
+    if(meds.length) got.push("内服 <b>"+meds.length+"</b> 種を選択");
+
+    if(/右/.test(t) && /左/.test(t)) warn.push("左右の所見がある：症状と同じ側（無症候なら狭い側）の値でチップを選び直す。もう一方が高度狭窄・閉塞なら「対側も高度狭窄・閉塞」を選ぶ");
+    $("readout").innerHTML = (got.length ? "読み取った値："+got.join("、") : "読み取れる値がありませんでした。") + (warn.length ? "<br>注意："+warn.join("・") : "");
+    render();
+  }
+
+  function clearAll(){
+    form.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(function(el){ el.checked = false; });
+    $("paste").value = ""; $("readout").textContent = "";
+    render();
+  }
+
+  form.addEventListener("change", render);
+  $("clear").addEventListener("click", clearAll);
+  $("readpaste").addEventListener("click", parsePaste);
+  $("uncheck").addEventListener("click", function(){
+    document.querySelectorAll('#every input[type=checkbox]').forEach(function(el){ el.checked = false; });
+  });
+  render();
+
+})();
+</script>
+
+</body></html>

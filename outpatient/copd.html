@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="ja"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>COPD外来チェック</title>
+<style>
+/* 外来の机で上から順に使う1枚。上＝その場の判定、中＝毎回の確認、下＝薬の詳細と根拠 */
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --ink:#1d2226; --muted:#5d6670; --line:#dcd8d0;
+  --accent:#7b2d3a; --accent-soft:#f3e6e8;
+  --ok:#2f7a4a; --ok-bg:#e3f1e7; --warn:#9a6a00; --warn-bg:#fbf0d2;
+  --hi:#b5541b; --hi-bg:#fbe5d6; --bad:#a3262b; --bad-bg:#f8dcdc;
+  --font-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.6rem;margin:0;line-height:1.3;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent);text-wrap:balance}
+h3{font-size:1rem;margin:14px 0 6px}
+p{margin:0 0 8px}
+.lead{color:var(--muted);margin-top:6px}
+.meta{font-size:.82rem;color:var(--muted)}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px}
+nav.toc a{font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--panel)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);outline:none}
+section{scroll-margin-top:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+/* 判定ツール */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fields .full{grid-column:1/-1}
+label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+input[type=number],select{font:inherit;font-family:var(--font-num);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.checks label{flex-direction:row;align-items:center;gap:6px;color:var(--ink)}
+button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.out{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stage .badge{font-family:var(--font-num);font-size:1.4rem;padding:4px 14px;border-radius:6px;border:1px solid var(--line)}
+.r-g{background:var(--ok-bg);color:var(--ok)} .r-y{background:var(--warn-bg);color:var(--warn)}
+.r-o{background:var(--hi-bg);color:var(--hi)} .r-r{background:var(--bad-bg);color:var(--bad)}
+.r-n{background:var(--bg);color:var(--muted)}
+ul.rx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.rx li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:start;font-size:.92rem}
+.pill{font-size:.75rem;text-align:center;padding:2px 6px;border-radius:4px;white-space:nowrap;font-weight:700}
+.p-ok{background:var(--ok-bg);color:var(--ok)} .p-warn{background:var(--warn-bg);color:var(--warn)}
+.p-bad{background:var(--bad-bg);color:var(--bad)} .p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.alert{padding:8px 12px;border-radius:6px;font-size:.92rem}
+.alert.bad{background:var(--bad-bg);color:var(--bad)} .alert.warn{background:var(--warn-bg);color:var(--warn)} .alert.ok{background:var(--ok-bg);color:var(--ok)}
+/* ヒートマップ */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+thead th{background:var(--accent-soft);font-weight:700}
+table.grid td{text-align:center;font-family:var(--font-num);font-variant-numeric:tabular-nums;min-width:4.5em}
+table.grid td.on{outline:3px solid var(--ink);outline-offset:-3px}
+table.grid th{white-space:nowrap}
+/* チェックリスト */
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.cl .panel h3{margin-top:0}
+.cl ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.cl li label{flex-direction:row;align-items:flex-start;gap:8px;color:var(--ink);font-size:.92rem}
+.cl input{margin-top:5px;accent-color:var(--accent)}
+.cl small{color:var(--muted)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+details+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:8px}
+.note{font-size:.85rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-right:4px}
+ol.flow{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+footer ol{padding-left:1.4em;margin:6px 0 0}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* チップ入力（数字を打たせない） */
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:.85rem;color:var(--muted);padding:0;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+label.chip{display:inline-flex;flex-direction:row;position:relative;gap:0;color:var(--ink)}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chip span{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:.86rem;line-height:1.5;cursor:pointer;user-select:none}
+.chip span:hover{border-color:var(--accent)}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--panel);font-weight:700}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+textarea{font:inherit;font-family:var(--font-num);font-size:.85rem;width:100%;min-height:5.5em;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.readout{font-size:.82rem;color:var(--muted);margin-top:6px}
+.readout b{color:var(--ink);font-family:var(--font-num)}
+.ex{font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--warn-bg);color:var(--warn);font-weight:700}
+/* 電解質の切り替え */
+.elsel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.elsel .chip span{font-weight:700;padding:6px 14px}
+.elp{display:contents}
+.elp[hidden]{display:none!important}
+.calc{font-family:var(--font-num);font-size:.84rem;color:var(--muted)}
+.detect{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.detect button{font-size:.8rem;padding:4px 12px}
+.out a{font-weight:700}
+.kv{display:grid;grid-template-columns:minmax(6em,9em) minmax(0,1fr);gap:4px 12px;font-size:.9rem;margin:0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+.steps{counter-reset:st;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.steps>li{counter-increment:st;position:relative;padding-left:2.4em}
+.steps>li::before{content:counter(st);position:absolute;left:0;top:.1em;width:1.7em;height:1.7em;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+td.nw{white-space:nowrap}
+@media (max-width:640px){.out .stage .badge{font-size:1.1rem;white-space:nowrap}.out ul.rx li{grid-template-columns:5.6em minmax(0,1fr)}}
+.cl label>span{flex:1;min-width:0}.cl label>span small{margin-left:4px}
+.scroll td:first-child{min-width:6.5em}.scroll td:first-child.nw{min-width:0}.scroll .pill{white-space:nowrap}
+@media (max-width:700px){.scroll table{min-width:640px}}
+</style>
+
+<style>.hubnav a.toapp{position:sticky;left:0;z-index:3;background:#0d2b3e;box-shadow:8px 0 10px -4px #0d2b3e}</style></head><body>
+<!-- hubnav:start -->
+<style>
+/* 総合診療外来ノートの共通テーマ（Hotel ICU 共有ページの意匠に合わせる：ネイビーの見出し帯・ティール1色・白いカード・柔らかい影）
+   build_hub.py が全ページの <!-- hubnav:start --> の中に差し込む。ページ側の古いスタイルより後に置かれるので、ここが勝つ。 */
+:root{
+  --navy:#0d2b3e;--teal:#0084B5;--teal-d:#006b93;--teal-dd:#0b4a68;--tint:#e7f3f9;--tint2:#f3f9fc;
+  --bg:#f4f7f9;--panel:#ffffff;--ink:#1f2a33;--muted:#6b7782;--line:#dbe5ea;--line2:#eef3f5;
+  --accent:#0084B5;--accent-soft:#e7f3f9;
+  --ok:#2b8a57;--ok-bg:#e7f4ec;--warn:#a96a12;--warn-bg:#fcf2e5;--hi:#c26a1f;--hi-bg:#fdeee0;--bad:#c4553f;--bad-bg:#fbecea;
+  --shadow:0 1px 2px rgba(13,43,62,.06),0 8px 24px rgba(13,43,62,.07);
+  --hero1:#0b2537;--hero2:#0d3a55;--hero3:#0a5f86;
+  --font-body:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  --font-num:"Roboto Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}
+
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15.5px;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;gap:22px}
+a{color:var(--teal-d)}
+.num,.big,td.num{font-family:var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* 見出し帯（各ページの先頭 header） */
+.wrap>header{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:36px 40px 32px;
+  background:linear-gradient(120deg,var(--hero1) 0%,var(--hero2) 55%,var(--hero3) 100%);box-shadow:var(--shadow)}
+.wrap>header::before{content:"総合診療外来";display:block;font-size:12px;letter-spacing:.32em;color:#9fd8ef;font-weight:700;margin-bottom:8px}
+.wrap>header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(54,179,220,.35),rgba(54,179,220,0) 70%);pointer-events:none}
+.wrap>header h1{color:#fff;font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800;letter-spacing:.02em;line-height:1.25;margin:0}
+.wrap>header .lead{color:#dcedf5;font-size:1rem;margin:12px 0 0;max-width:46em}
+.wrap>header .meta{color:#a9cfe0;font-size:.8rem;margin:12px 0 0;letter-spacing:.03em}
+.wrap>header .meta b{color:#fff}
+
+/* 目次（ページ内） */
+nav.toc{gap:8px}
+nav.toc a{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.84rem;box-shadow:0 1px 2px rgba(13,43,62,.05)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--teal-dd);background:var(--tint2)}
+
+/* 章＝白いカード */
+.wrap>section{background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:30px 34px 28px;scroll-margin-top:64px}
+.wrap>section:has(>.tiles),.wrap>section:has(>.qr){background:none;box-shadow:none;padding:0}
+h2{font-size:1.32rem;font-weight:800;color:var(--navy);border:0;padding:0 0 0 14px;margin:0 0 18px;position:relative;line-height:1.4}
+h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:3px;background:linear-gradient(var(--teal),#36b3dc)}
+h3{font-size:1.02rem;color:var(--teal-dd);font-weight:700;margin:20px 0 8px}
+p{line-height:1.85}
+.note{color:var(--muted);font-size:.84rem;line-height:1.7}
+.tag{background:var(--tint);color:var(--teal-dd);border-radius:6px;padding:1px 7px}
+
+/* 判定ツール */
+.panel{background:var(--tint2);border:1px solid var(--line2);border-radius:16px;padding:20px 22px}
+.tool{gap:22px}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+legend,label{color:var(--muted);font-size:.82rem;font-weight:500}
+.chip span{background:var(--panel);border-color:var(--line);padding:6px 13px;font-size:.86rem;transition:all .12s}
+.chip span:hover{border-color:var(--accent);color:var(--teal-dd)}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 2px 6px rgba(0,132,181,.25)}
+input[type=number],select,textarea{border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+button{border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--teal-dd);font-weight:700;padding:7px 16px;cursor:pointer}
+button:hover{border-color:var(--accent);background:var(--tint2)}
+.stage .badge{border-radius:12px;border:0;font-weight:700;padding:6px 16px;box-shadow:inset 0 0 0 1px rgba(13,43,62,.06)}
+.alert{border-radius:12px;border-left:4px solid currentColor;padding:10px 14px;font-weight:500}
+ul.rx li{padding:8px 0;border-bottom:1px solid var(--line2)}
+ul.rx li:last-child{border-bottom:0}
+.pill{border-radius:10px;padding:3px 8px;white-space:normal;line-height:1.35;text-align:center}
+ul.rx li{grid-template-columns:minmax(5.2em,7.5em) minmax(0,1fr)}
+.readout{color:var(--muted)}
+
+/* 表 */
+.scroll{border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;font-size:.88rem;width:100%}
+th,td{border:0;border-bottom:1px solid var(--line2);padding:10px 12px;vertical-align:top}
+thead th{background:var(--tint);color:var(--teal-dd);font-weight:700;font-size:.82rem;letter-spacing:.03em;border-bottom:1px solid var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{color:var(--navy);font-weight:700;background:var(--tint2)}
+tbody tr:hover td{background:rgba(0,132,181,.035)}
+table.grid td{border-left:2px solid var(--panel);font-weight:700}
+table.grid td.on{outline:3px solid var(--navy);outline-offset:-3px}
+
+/* チェックリスト・折りたたみ */
+.cl .panel{background:var(--panel);border:1px solid var(--line)}
+.cl h3{margin-top:0}
+.cl input{accent-color:var(--teal)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+details[open]{box-shadow:var(--shadow)}
+summary{color:var(--navy);font-weight:700}
+summary::marker{color:var(--teal)}
+ol.flow li::marker{color:var(--teal);font-weight:800}
+
+footer{color:var(--muted);font-size:.8rem;border-top:0;padding:8px 4px 0}
+
+/* Home の疾患ボタン */
+.tiles{gap:14px}
+a.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 2px 4px rgba(13,43,62,.06),0 14px 32px rgba(13,43,62,.12)}
+a.tile svg{background:linear-gradient(135deg,var(--tint),var(--tint2));stroke:var(--teal);border-radius:12px}
+a.tile b{color:var(--navy);font-size:1.05rem;font-weight:800}
+a.tile small{color:var(--muted)}
+a.tile .st{color:var(--teal);letter-spacing:.04em}
+
+/* 早見表のカード */
+.qr{gap:16px}
+.card{background:var(--panel);border:0;border-top:4px solid var(--teal);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
+.card h3{color:var(--navy);font-size:1.12rem;font-weight:800;margin:0}
+.card h3 a{color:var(--teal);font-weight:700}
+.card dt{color:var(--teal-dd);font-size:.76rem;letter-spacing:.04em}
+.card dd{font-size:.88rem}
+
+@media (max-width:640px){
+  .wrap>header{padding:26px 22px 24px;border-radius:16px}
+  .wrap>section{padding:22px 18px 20px;border-radius:16px}
+  .panel{padding:16px 14px}
+  .wrap>header .meta{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){a.tile,.chip span{transition:none}a.tile:hover{transform:none}}
+</style>
+<style>
+.hubnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0d2b3e;
+  margin:-20px calc(-1*max(16px,env(safe-area-inset-left,0px))) 22px;padding:10px max(16px,env(safe-area-inset-left,0px));
+  display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;box-shadow:0 2px 12px rgba(13,43,62,.18)}
+.hubnav::-webkit-scrollbar{display:none}
+.hubnav a{flex:none;font-size:.86rem;padding:6px 13px;border-radius:999px;text-decoration:none;color:rgba(255,255,255,.78);white-space:nowrap;font-weight:500;letter-spacing:.03em}
+.hubnav a:hover,.hubnav a:focus-visible{color:#fff;background:rgba(255,255,255,.12);outline:none}
+.hubnav a.home{color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.35);margin-right:6px}
+.hubnav a[aria-current=page]{background:#fff;color:#0b4a68;font-weight:700}
+</style>
+<nav class="hubnav" aria-label="総合診療外来"><a href="../app/" target="_self" class="home toapp">‹ 一覧</a><a href="index.html" target="_self" class="home">⌂ Home</a><a href="quick.html" target="_self">早見表</a><a href="htn.html" target="_self">高血圧</a><a href="ckd.html" target="_self">CKD</a><a href="hf.html" target="_self">心不全</a><a href="osteo.html" target="_self">骨粗鬆症</a><a href="lipid.html" target="_self">脂質異常症</a><a href="dm.html" target="_self">糖尿病</a><a href="thyroid.html" target="_self">甲状腺</a><a href="carotid.html" target="_self">頚動脈狭窄</a><a href="plan.html" target="_self">年間検査計画</a><a href="lyte.html" target="_self">電解質</a><a href="copd.html" target="_self" aria-current="page">COPD</a></nav><script>(function(){var a=document.querySelector(".hubnav [aria-current]");if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-(a.parentNode.clientWidth-a.offsetWidth)/2;}})();</script>
+<!-- hubnav:end -->
+<div class="wrap">
+<header>
+  <h1>COPD外来チェック</h1>
+  <p class="lead">吸入薬をどう選び、どう変えるか。外来で何をいつ調べるか。この2つに答える1枚。</p>
+  <p class="meta">更新 2026-12-16 ｜ 準拠：GOLD 2027年版（2026年11月）、日本呼吸器学会 COPDガイドライン第7版（2026年）。国内添付文書を優先。</p>
+</header>
+
+<div class="panel">
+  <ol class="steps">
+    <li><b>始める薬</b>：この1年に増悪があるか息切れが強ければ LAMA+LABA。どちらもなければ LAMA。<b>喘息の合併があれば必ずICSを入れる</b>。</li>
+    <li><b>変える前</b>：吸い方と使えているかを見る。息切れが残るなら LAMA+LABA まで上げる。増悪したなら血中好酸球でICSを足すかを選ぶ。</li>
+    <li><b>検査</b>：毎回は SpO₂、症状、増悪の回数、吸い方、体重。年1回はスパイロメトリー。安定期に胸部X線やCTを毎回撮る必要はない。</li>
+  </ol>
+  <p class="note">LAMA＝長時間作用性抗コリン薬。LABA＝長時間作用性β₂刺激薬。ICS＝吸入ステロイド。3剤＝ICS+LAMA+LABA。CAT＝COPDアセスメントテスト（40点満点の症状の点数）。mMRC＝息切れの5段階（0〜4）。GOLD＝COPDの国際的な指針。</p>
+</div>
+
+<nav class="toc" aria-label="目次">
+  <a href="#tool" title="その場で判定">その場で判定</a>
+  <a href="#anoro" title="アノーロを出した後">アノーロ</a>
+  <a href="#tests" title="フォローの検査（何を、いつ）">検査の計画</a>
+  <a href="#every" title="毎回のチェック">毎回の確認</a>
+  <a href="#drugs" title="吸入薬の表とデバイスの選び方">吸入薬の表</a>
+  <a href="#next" title="次の一手の順番とICSの足し引き">次の一手</a>
+  <a href="#nondrug" title="吸入薬以外の治療と併存症">吸入薬以外</a>
+  <a href="#avoid" title="避ける薬と注意">避ける薬</a>
+  <a href="#exac" title="増悪かもしれないとき">増悪のとき</a>
+  <a href="#refer" title="紹介の基準">紹介の基準</a>
+  <a href="#new" title="新しい知見（2024年以降）">新しい知見</a>
+  <a href="#refs" title="出典">出典</a>
+</nav>
+
+<section id="tool">
+<h2>① その場で判定</h2>
+<div class="panel tool">
+<form class="fields" id="f" autocomplete="off" onsubmit="return false">
+  <fieldset class="full"><legend>今の吸入薬（頓用は除く）</legend><div class="chips">
+    <label class="chip"><input type="radio" name="drug" value="none"><span>なし</span></label>
+    <label class="chip"><input type="radio" name="drug" value="lama"><span>LAMAだけ</span></label>
+    <label class="chip"><input type="radio" name="drug" value="laba"><span>LABAだけ</span></label>
+    <label class="chip"><input type="radio" name="drug" value="ll"><span>LAMA+LABA</span></label>
+    <label class="chip"><input type="radio" name="drug" value="il"><span>ICS/LABA</span></label>
+    <label class="chip"><input type="radio" name="drug" value="tri"><span>3剤</span></label>
+  </div></fieldset>
+  <fieldset class="full"><legend>この1年の増悪（ステロイド内服か抗菌薬が要ったもの、入院）</legend><div class="chips">
+    <label class="chip"><input type="radio" name="ex" value="0"><span>なし</span></label>
+    <label class="chip"><input type="radio" name="ex" value="1"><span>外来で1回</span></label>
+    <label class="chip"><input type="radio" name="ex" value="2"><span>2回以上か入院</span></label>
+  </div></fieldset>
+  <fieldset class="full"><legend>息切れ</legend><div class="chips">
+    <label class="chip"><input type="radio" name="dys" value="lo"><span>mMRC 0〜1（CAT 10未満）</span></label>
+    <label class="chip"><input type="radio" name="dys" value="hi"><span>mMRC 2以上（CAT 10以上）</span></label>
+  </div><div class="note">mMRC 2＝息切れで同年代より歩くのが遅い、または自分のペースで歩いても止まる。</div></fieldset>
+  <fieldset class="full"><legend>血中好酸球（/μL、安定期の値）</legend><div class="chips">
+    <label class="chip"><input type="radio" name="eos" value="lo"><span>100未満</span></label>
+    <label class="chip"><input type="radio" name="eos" value="mid"><span>100〜299</span></label>
+    <label class="chip"><input type="radio" name="eos" value="hi"><span>300以上</span></label>
+    <label class="chip"><input type="radio" name="eos" value="na"><span>未測定</span></label>
+  </div></fieldset>
+  <fieldset><legend>喘息の合併か既往</legend><div class="chips">
+    <label class="chip"><input type="radio" name="as" value="no"><span>なし</span></label>
+    <label class="chip"><input type="radio" name="as" value="yes"><span>あり</span></label>
+  </div></fieldset>
+  <fieldset><legend>安静時 SpO₂（％）</legend><div class="chips">
+    <label class="chip"><input type="radio" name="sp" value="ok"><span>93以上</span></label>
+    <label class="chip"><input type="radio" name="sp" value="mid"><span>89〜92</span></label>
+    <label class="chip"><input type="radio" name="sp" value="lo"><span>88以下</span></label>
+  </div></fieldset>
+  <fieldset class="full"><legend>注意点（あてはまるものすべて）</legend><div class="chips">
+    <label class="chip"><input type="checkbox" name="fl" value="gl"><span>閉塞隅角緑内障</span></label>
+    <label class="chip"><input type="checkbox" name="fl" value="ur"><span>排尿障害（前立腺肥大など）</span></label>
+    <label class="chip"><input type="checkbox" name="fl" value="pn"><span>肺炎の反復か抗酸菌の既往</span></label>
+    <label class="chip"><input type="checkbox" name="fl" value="dv"><span>吸う力が弱い・手技が難しい</span></label>
+    <label class="chip"><input type="checkbox" name="fl" value="sm"><span>喫煙中</span></label>
+  </div></fieldset>
+  <details class="full"><summary>電子カルテの値を貼る（任意）</summary>
+    <textarea id="paste" aria-label="電子カルテの値" placeholder="例）SpO2 94%　WBC 6,800 /μL　好酸球 5.2%　CAT 14　mMRC 2　FEV1 1.42L　%FEV1 58%　FEV1/FVC 55%"></textarea>
+    <div><button type="button" id="readpaste">読み取る</button> <span class="note">貼った内容は保存しない。</span></div>
+    <div class="readout" id="readout" aria-live="polite"></div>
+  </details>
+  <div class="full"><button type="button" id="clear">選択をクリア</button> <span class="ex" id="exmark">例</span> <span class="note" id="exnote">初期状態は例（架空の患者）。入力は保存しません。</span></div>
+</form>
+<div class="out" aria-live="polite">
+  <div class="stage"><span class="badge r-n" id="badge">—</span><div><div id="title"><b>—</b></div><div class="note" id="sub"></div></div></div>
+  <div id="alerts" style="display:flex;flex-direction:column;gap:6px"></div>
+  <ul class="rx" id="rx"></ul>
+  <p class="note" id="missing"></p>
+</div>
+</div>
+<p class="note">増悪の区切りはGOLD 2026年版から「1年に1回以上」に下がった（それまでは外来で2回以上か入院1回以上）。結果は目安で、最後の判断は診察した医師が行う。</p>
+</section>
+
+<section id="anoro">
+<h2>② アノーロを出した後</h2>
+<p>アノーロエリプタ（ウメクリジニウム62.5μg/ビランテロール25μg）は LAMA+LABA の配合薬。<b>1回1吸入を1日1回</b>使う。国内の適応はCOPDだけで、気管支喘息の治療には使わない。</p>
+<div class="twocol">
+  <div class="panel">
+    <h3 style="margin-top:0"><span class="pill p-bad">禁忌</span> 1つでもあれば使わない</h3>
+    <ul>
+      <li><b>閉塞隅角緑内障</b>。眼圧が上がるおそれ。「緑内障」とだけ言われたら、型を眼科に確かめる。</li>
+      <li><b>前立腺肥大などによる排尿障害</b>。尿閉のおそれ。前立腺肥大があっても排尿障害がなければ、禁忌ではなく慎重に使う。</li>
+      <li><b>成分への過敏症</b>。添加物の乳糖は乳蛋白を含む。</li>
+    </ul>
+    <p class="note">処方した後に気づいたら、電話で中止を伝えて代わりの薬を選び直す。</p>
+  </div>
+  <div class="panel">
+    <h3 style="margin-top:0"><span class="pill p-warn">注意</span> 確かめてから使う</h3>
+    <ul>
+      <li><b>喘息の合併</b>：小児期の喘息、夜間や早朝の症状、日による変動、アレルギー、好酸球300以上を確かめる。疑わしければICSを含む薬に替える。</li>
+      <li><b>心臓の病気</b>：心不全、心房細動、期外収縮、QT延長。脈をとり、1年以内の心電図がなければとる。</li>
+      <li><b>β遮断薬</b>：添付文書では併用注意。互いに作用を弱めうる。心不全などの適応があるビソプロロールは、やめずに続ける。</li>
+      <li><b>ほか</b>：甲状腺機能亢進症、高血圧、糖尿病。CYP3A4を阻害する薬（エリスロマイシン、リトナビルなど）とQTを延ばす薬。</li>
+    </ul>
+  </div>
+</div>
+<h3>吸い方は目の前で1回やってもらう</h3>
+<div class="cl">
+  <div class="panel"><ul>
+    <li><label><input type="checkbox"><span>カバーを「カチッ」と音がするまで1回だけ開ける <small>残りの回数が1つ減る</small></span></label></li>
+    <li><label><input type="checkbox"><span>器械の外に息を吐いてから、<b>強く深く</b>吸えている <small>ドライパウダーは吸う力が要る</small></span></label></li>
+    <li><label><input type="checkbox"><span>毎日なるべく同じ時間に1回</span></label></li>
+  </ul></div>
+  <div class="panel"><ul>
+    <li><label><input type="checkbox"><span>忘れたら気づいた時に1回。次はいつもの時間。<b>2回分をまとめて吸わない</b></span></label></li>
+    <li><label><input type="checkbox"><span>急な息切れを止める薬ではない <small>頓用のSABA（メプチンエアー、サルタノール）を持たせるか選ぶ</small></span></label></li>
+    <li><label><input type="checkbox"><span>動悸、尿が出ない、目の痛みやかすみが出たら連絡 <small>ICSを含まないので口腔カンジダ予防のうがいは不要</small></span></label></li>
+  </ul></div>
+</div>
+<h3>次の受診と、効かないときの分かれ道</h3>
+<p><b>4週後を目安に1回会う</b>（遅くとも12週以内）。見るのは、息切れと CAT、増悪の有無、吸い方と残りの回数、脈と血圧、排尿、SpO₂。落ち着いていれば次からは3か月ごとでよい。<span class="note">受診の間隔は添付文書にも GOLD にも数字がない。ここでは運用の目安を書いている。</span></p>
+<div class="scroll"><table>
+  <thead><tr><th>4〜12週後の状態</th><th>まず確かめる</th><th>次の手</th></tr></thead>
+  <tbody>
+    <tr><td><b>効いている</b></td><td>吸い方が崩れていないか</td><td>続ける。増悪がない人に予防のつもりでICSを足さない。</td></tr>
+    <tr><td><b>息切れが残る</b></td><td>吸い方、使い忘れ、心不全、心房細動、貧血、肺がん、間質性肺炎、体力の低下</td><td>LAMA+LABA のまま器械を替える（スピオルト、ビベスピなど）。呼吸リハビリを足す。<b>息切れだけを理由に3剤にしない</b>。</td></tr>
+    <tr><td><b>増悪した</b></td><td>肺炎や心不全ではないか。安定期の好酸球</td><td><b>好酸球100以上なら3剤へ</b>。同じ器械で続けるならテリルジー100。100未満なら呼吸器内科に相談する。</td></tr>
+    <tr><td><b>副作用</b></td><td>動悸や脈の乱れは心電図。尿閉、眼の痛みやかすみは緊急。吸った直後の喘鳴は気管支痙攣</td><td>尿閉、急な眼症状、気管支痙攣では<b>すぐ中止</b>。心房細動なら中止して循環器の評価。口の渇きは水分と口腔ケアで様子をみる。</td></tr>
+  </tbody>
+</table></div>
+<p class="note">効果がなければ漫然と続けない（添付文書）。ほかのLAMAやLABAと重ねない。替えるときは前の薬を止めたことを必ず伝える。</p>
+</section>
+
+<section id="tests">
+<h2>③ フォローの検査（何を、いつ）</h2>
+<p><span class="pill p-ok">全員</span> は漏らさずに行う。<span class="pill p-warn">状況</span> はあてはまる人だけに行う。1年分の予定は<a href="plan.html" target="_self">年間検査計画</a>で作れる。</p>
+<div class="scroll"><table>
+  <thead><tr><th>何を</th><th>だれに</th><th>何のため</th><th>結果でどうする</th></tr></thead>
+  <tbody>
+    <tr><th colspan="4">診断時に1回（まだなら今）</th></tr>
+    <tr><td><b>スパイロメトリー</b>（気管支拡張薬を吸った後）</td><td><span class="pill p-ok">全員</span></td><td>診断。FEV1/FVC 70％未満</td><td>70％以上ならCOPDの診断を見直す。%FEV1 で重さをみる</td></tr>
+    <tr><td><b>血算と白血球分画</b></td><td><span class="pill p-ok">全員</span></td><td>好酸球、貧血、多血</td><td>好酸球でICSを選ぶ。貧血は息切れの原因。Ht 55％超は低酸素を疑う</td></tr>
+    <tr><td><b>胸部X線</b></td><td><span class="pill p-ok">全員</span></td><td>肺がん、心不全、ほかの肺の病気</td><td>早期のCOPDは写らないので、正常でも否定しない</td></tr>
+    <tr><td><b>胸部CT</b>（非造影）</td><td><span class="pill p-ok">できれば</span></td><td>気腫、気管支拡張、間質性肺炎、肺がん</td><td>GOLD 2027 は診断時に1回を考慮とする。異常があれば呼吸器内科へ</td></tr>
+    <tr><td><b>心電図と NT-proBNP（か BNP）</b></td><td><span class="pill p-ok">全員</span></td><td>心不全と心房細動は息切れの原因になる</td><td>高ければ心エコー。<a href="hf.html" target="_self">心不全のページ</a>へ</td></tr>
+    <tr><td>α1アンチトリプシン</td><td><span class="pill p-warn">状況</span></td><td>若い発症、喫煙歴が乏しい、家族歴、下肺に強い気腫</td><td>低ければ専門施設へ。海外は全員に1回を勧めるが、国内ではまれ</td></tr>
+
+    <tr><th colspan="4">毎回</th></tr>
+    <tr><td><b>SpO₂</b>（安静時）</td><td><span class="pill p-ok">全員</span></td><td>呼吸不全を見つける</td><td>92％以下が続けば動脈血ガス。88％以下は在宅酸素の評価へ</td></tr>
+    <tr><td><b>CAT か mMRC</b></td><td><span class="pill p-ok">全員</span></td><td>治療の効き目</td><td>CAT 10以上か mMRC 2以上なら、まず吸い方をみて次の一手へ</td></tr>
+    <tr><td><b>増悪の回数</b></td><td><span class="pill p-ok">全員</span></td><td>次の増悪の一番の手がかり</td><td>「前回から、ステロイドや抗菌薬や入院がありましたか」。1回でもあれば治療を見直す</td></tr>
+    <tr><td><b>吸い方と残りの回数</b></td><td><span class="pill p-ok">全員</span></td><td>効かない原因で多い</td><td>直す。直らなければ器械を替える</td></tr>
+    <tr><td><b>体重とBMI、血圧、脈</b></td><td><span class="pill p-ok">全員</span></td><td>低栄養、心不全、不整脈</td><td>BMI 21未満は予後が悪い。栄養とリハビリ。体重減少は肺がんも疑う</td></tr>
+
+    <tr><th colspan="4">薬を変えたら（4〜12週後）</th></tr>
+    <tr><td>症状、増悪、吸い方、副作用、脈</td><td><span class="pill p-ok">全員</span></td><td>続けるか戻すか</td><td>スパイロメトリーは必須ではない。症状と増悪で選んでよい</td></tr>
+    <tr><td>増悪の後の受診</td><td><span class="pill p-warn">状況</span></td><td>再増悪と心臓の病気を防ぐ</td><td><b>1〜4週後と12〜16週後</b>。酸素がまだ要るか、12〜16週では FEV1 も</td></tr>
+
+    <tr><th colspan="4">年1回</th></tr>
+    <tr><td><b>スパイロメトリー</b></td><td><span class="pill p-ok">全員</span></td><td>FEV1 の落ち方</td><td>急に落ちれば診断と治療を見直す。%FEV1 50％未満は呼吸器内科と一緒にみる</td></tr>
+    <tr><td><b>心電図、NT-proBNP</b></td><td><span class="pill p-ok">できれば</span></td><td>隠れた心不全と不整脈</td><td>GOLD の定期評価の例にある。増悪後1年は心血管の病気が増える</td></tr>
+    <tr><td><b>血算</b></td><td><span class="pill p-ok">できれば</span></td><td>好酸球の推移、貧血</td><td>好酸球は揺れるので過去の値と並べる。内服ステロイド中や感染中の値は使わない</td></tr>
+    <tr><td><b>ワクチンの確認</b></td><td><span class="pill p-ok">全員</span></td><td>増悪と肺炎を減らす</td><td><a href="#nondrug">吸入薬以外の表</a>へ</td></tr>
+    <tr><td><b>低線量CT</b>（肺がん検診）</td><td><span class="pill p-warn">状況</span></td><td>50〜74歳で喫煙指数600以上（禁煙後も含む）</td><td>国立がん研究センターは年1回を推奨（推奨A）。公費での導入は地域による</td></tr>
+
+    <tr><th colspan="4">状況しだい</th></tr>
+    <tr><td>動脈血ガス</td><td><span class="pill p-warn">状況</span></td><td>SpO₂ 92％以下、朝の頭痛や日中の眠気、HCO₃⁻の上昇、在宅酸素の評価</td><td>PaO₂ で在宅酸素、PaCO₂ 45以上で呼吸器内科へ</td></tr>
+    <tr><td>6分間歩行</td><td><span class="pill p-warn">状況</span></td><td>労作時の息切れや SpO₂ 低下、リハビリの前後</td><td>前回の距離と比べる。歩いて SpO₂ が大きく下がれば呼吸器内科へ</td></tr>
+    <tr><td>心エコー</td><td><span class="pill p-warn">状況</span></td><td>NT-proBNP 高値、浮腫、息切れと肺機能が合わない</td><td>心不全や肺高血圧なら紹介</td></tr>
+    <tr><td>胸部CT（追加）</td><td><span class="pill p-warn">状況</span></td><td>増悪をくり返す、治療しても症状が続く、血痰、体重減少</td><td>気管支拡張、間質性肺炎、肺がん、抗酸菌症を探す</td></tr>
+    <tr><td>骨密度（DXA）</td><td><span class="pill p-warn">状況</span></td><td>ステロイド内服の反復、低体重、閉経後、高齢、骨折歴</td><td><a href="osteo.html" target="_self">骨粗鬆症のページ</a>へ。GOLD は3〜5年ごとを例に挙げる</td></tr>
+    <tr><td>抗酸菌の喀痰検査</td><td><span class="pill p-warn">状況</span></td><td>長期マクロライドの前、CTで疑うとき</td><td>陽性ならマクロライド単剤を始めない</td></tr>
+  </tbody>
+</table></div>
+<h3>ルーチンにしない</h3>
+<ul>
+  <li><b>安定期の胸部X線を毎回</b>：GOLD の定期評価の例に胸部X線は入っていない。症状が変わったときに撮る。</li>
+  <li><b>肺がん検診にあてはまらない人の毎年のCT</b>：GOLD は、喫煙と関係のないCOPDに毎年の検診CTを勧めていない。</li>
+  <li><b>安定期の動脈血ガスと喀痰培養を全員に</b>：上の条件があるときだけ行う。</li>
+</ul>
+</section>
+
+<section id="every">
+<h2>④ 毎回のチェック</h2>
+<div class="cl">
+  <div class="panel"><h3>毎回</h3><ul>
+    <li><label><input type="checkbox"><span>前回からの増悪 <small>ステロイド、抗菌薬、救急、入院</small></span></label></li>
+    <li><label><input type="checkbox"><span>CAT か mMRC</span></label></li>
+    <li><label><input type="checkbox"><span>安静時 SpO₂ <small>92％以下が続けば血ガス</small></span></label></li>
+    <li><label><input type="checkbox"><span>吸い方を目の前で1回、残りの回数</span></label></li>
+    <li><label><input type="checkbox"><span>体重、血圧、脈の不整、下腿の浮腫</span></label></li>
+    <li><label><input type="checkbox"><span>喫煙 <small>吸っていれば毎回、禁煙治療に誘う</small></span></label></li>
+    <li><label><input type="checkbox"><span>LAMAなら排尿と眼、ICSなら口内炎と嗄声と肺炎</span></label></li>
+  </ul></div>
+  <div class="panel"><h3>薬を変えたら（4〜12週後）</h3><ul>
+    <li><label><input type="checkbox"><span>前の吸入薬を止めているか <small>LAMAやLABAの重複</small></span></label></li>
+    <li><label><input type="checkbox"><span>新しい器械の吸い方</span></label></li>
+    <li><label><input type="checkbox"><span>CAT が前回より下がったか</span></label></li>
+    <li><label><input type="checkbox"><span>動悸、ふるえ、口の渇き、尿の出にくさ</span></label></li>
+    <li><label><input type="checkbox"><span>ICSを足したら：うがい、肺炎の症状</span></label></li>
+    <li><label><input type="checkbox"><span>ICSを外したら：増悪と喘息症状</span></label></li>
+  </ul></div>
+  <div class="panel"><h3>年1回</h3><ul>
+    <li><label><input type="checkbox"><span>スパイロメトリー</span></label></li>
+    <li><label><input type="checkbox"><span>血算と分画、心電図、NT-proBNP</span></label></li>
+    <li><label><input type="checkbox"><span>ワクチン <small>インフルエンザ、新型コロナ、肺炎球菌、RSウイルス、帯状疱疹</small></span></label></li>
+    <li><label><input type="checkbox"><span>低線量CTの対象か <small>50〜74歳で喫煙指数600以上</small></span></label></li>
+    <li><label><input type="checkbox"><span>呼吸リハビリと身体活動</span></label></li>
+    <li><label><input type="checkbox"><span>骨粗鬆症、気分の落ち込み、低栄養</span></label></li>
+    <li><label><input type="checkbox"><span>今の吸入薬がまだ要るか <small>とくにICS</small></span></label></li>
+  </ul></div>
+</div>
+<p class="note"><button type="button" id="uncheck">チェックを外す</button> 次の患者に移るときに使う。</p>
+</section>
+
+<section id="drugs">
+<h2>⑤ 吸入薬の表（国内）</h2>
+<p class="note">DPI＝ドライパウダー（自分の吸う力で吸う）、SMI＝ソフトミスト、pMDI＝加圧噴霧。用法はCOPDのもの。添付文書は2026年11月18日版のデータベースで確かめた。</p>
+<div class="scroll"><table>
+  <thead><tr><th>商品名</th><th>一般名</th><th>器械</th><th>COPDでの用法</th><th>適応と注意</th></tr></thead>
+  <tbody>
+    <tr><th colspan="5">LAMA＋LABA（配合薬）　息切れが強い人、増悪がある人の出発点</th></tr>
+    <tr><td><b>アノーロ</b> エリプタ</td><td>ウメクリジニウム/ビランテロール</td><td>DPI</td><td class="nw">1吸入 1日1回</td><td>COPDのみ</td></tr>
+    <tr><td><b>スピオルト</b> レスピマット</td><td>チオトロピウム/オロダテロール</td><td>SMI</td><td class="nw">2吸入 1日1回</td><td>COPDのみ。CCr 50以下は血中濃度が上がりうる</td></tr>
+    <tr><td><b>ウルティブロ</b> ブリーズヘラー</td><td>グリコピロニウム/インダカテロール</td><td>DPI（カプセル）</td><td class="nw">1カプセル 1日1回</td><td>COPDのみ。eGFR 30未満は慎重に</td></tr>
+    <tr><td><b>ビベスピ</b> エアロスフィア</td><td>グリコピロニウム/ホルモテロール</td><td>pMDI</td><td class="nw">2吸入 1日2回</td><td>COPDのみ</td></tr>
+
+    <tr><th colspan="5">LAMA（単剤）　増悪がなく息切れが軽い人の出発点</th></tr>
+    <tr><td><b>スピリーバ2.5μg</b> レスピマット</td><td>チオトロピウム</td><td>SMI</td><td class="nw">2吸入 1日1回</td><td>COPDと喘息。1.25μgは喘息のみ</td></tr>
+    <tr><td><b>スピリーバ</b> 吸入用カプセル18μg</td><td>チオトロピウム</td><td>DPI（カプセル）</td><td class="nw">1カプセル 1日1回</td><td>COPDのみ</td></tr>
+    <tr><td><b>エンクラッセ</b> エリプタ</td><td>ウメクリジニウム</td><td>DPI</td><td class="nw">1吸入 1日1回</td><td>COPDのみ。アノーロと同じ器械</td></tr>
+    <tr><td><b>シーブリ</b> ブリーズヘラー</td><td>グリコピロニウム</td><td>DPI（カプセル）</td><td class="nw">1カプセル 1日1回</td><td>COPDのみ</td></tr>
+    <tr><td><b>エクリラ</b> ジェヌエア</td><td>アクリジニウム</td><td>DPI</td><td class="nw">1吸入 1日2回</td><td>COPDのみ。製造中止とする資料があり、供給は<b>要確認</b></td></tr>
+
+    <tr><th colspan="5">LABA（単剤）　LAMAが使えない人に。喘息があれば単剤では使わない</th></tr>
+    <tr><td><b>オンブレス</b> ブリーズヘラー</td><td>インダカテロール</td><td>DPI（カプセル）</td><td class="nw">1カプセル 1日1回</td><td>COPDのみ</td></tr>
+    <tr><td><b>オーキシス</b> タービュヘイラー</td><td>ホルモテロール</td><td>DPI</td><td class="nw">1吸入 1日2回</td><td>COPDのみ</td></tr>
+    <tr><td><b>セレベント50</b> ディスカス</td><td>サルメテロール</td><td>DPI</td><td class="nw">1吸入 1日2回</td><td>COPDと喘息（喘息ではICSと併用）</td></tr>
+
+    <tr><th colspan="5">3剤（ICS＋LAMA＋LABA）　増悪があり好酸球が高い人、喘息合併で足りない人</th></tr>
+    <tr><td><b>テリルジー100</b> エリプタ</td><td>フルチカゾンフランカルボン酸/ウメクリジニウム/ビランテロール</td><td>DPI</td><td class="nw">1吸入 1日1回</td><td><b>COPDと喘息</b>。200は喘息のみ</td></tr>
+    <tr><td><b>ビレーズトリ7.2</b> エアロスフィア</td><td>ブデソニド/グリコピロニウム/ホルモテロール</td><td>pMDI</td><td class="nw">2吸入 1日2回</td><td><b>COPDのみ</b>。旧「ビレーズトリ」。14.4（2026年8月承認）は喘息のみで、取り違えに注意</td></tr>
+
+    <tr><th colspan="5">ICS/LABA　喘息を合併する人の出発点。喘息がなければ新しく始めない</th></tr>
+    <tr><td><b>レルベア100</b> エリプタ</td><td>フルチカゾンフランカルボン酸/ビランテロール</td><td>DPI</td><td class="nw">1吸入 1日1回</td><td>COPDと喘息。200と小児用50は喘息のみ</td></tr>
+    <tr><td><b>シムビコート</b> タービュヘイラー、後発の<b>ブデホル</b></td><td>ブデソニド/ホルモテロール</td><td>DPI</td><td class="nw">2吸入 1日2回</td><td>COPDと喘息</td></tr>
+    <tr><td><b>アドエア250</b> ディスカス</td><td>フルチカゾンプロピオン酸/サルメテロール</td><td>DPI</td><td class="nw">1吸入 1日2回</td><td>COPDと喘息。100と500は喘息のみ</td></tr>
+    <tr><td><b>アドエア125</b> エアゾール</td><td>同上</td><td>pMDI</td><td class="nw">2吸入 1日2回</td><td>COPDと喘息。50と250は喘息のみ</td></tr>
+
+    <tr><th colspan="5">喘息だけの適応（COPDに出さない）</th></tr>
+    <tr><td colspan="5">フルティフォーム、アテキュラ、エナジア、テリルジー200、ビレーズトリ14.4、レルベア200、スピリーバ1.25μg、ICS単剤（パルミコート、フルタイド、オルベスコなど）</td></tr>
+
+    <tr><th colspan="5">頓用（急な息切れに）</th></tr>
+    <tr><td><b>メプチンエアー</b>、メプチンスイングヘラー、<b>サルタノール</b></td><td>プロカテロール、サルブタモール（SABA）</td><td>pMDI（スイングヘラーはDPI）</td><td>添付文書どおり</td><td>使う回数が増えたら増悪か治療不足</td></tr>
+    <tr><td><b>アトロベント</b>エロゾル</td><td>イプラトロピウム（SAMA）</td><td>pMDI</td><td>添付文書どおり</td><td>LAMAを使っている人には重ねない。緑内障と排尿障害に注意</td></tr>
+  </tbody>
+</table></div>
+<p class="note"><b>共通の禁忌</b>：LAMAを含む薬はすべて、閉塞隅角緑内障と、前立腺肥大などによる排尿障害。ICSを含む薬は、有効な抗菌薬のない感染症と深在性真菌症。ICSを含む薬は吸った後にうがいをする。</p>
+
+<h3>器械の選び方</h3>
+<div class="scroll"><table>
+  <thead><tr><th>目の前で吸ってもらって</th><th>選ぶ器械</th><th>例</th></tr></thead>
+  <tbody>
+    <tr><td>強く深く吸える</td><td>DPI。1日1回で動作の少ないものから</td><td>アノーロ、テリルジー100</td></tr>
+    <tr><td>吸う力が弱い。ゆっくり深くなら吸える</td><td>SMI か pMDI</td><td>スピオルト、ビベスピ、ビレーズトリ7.2</td></tr>
+    <tr><td>押すのと吸うのが合わない</td><td>pMDI＋スペーサー</td><td>ビベスピ、ビレーズトリ7.2</td></tr>
+    <tr><td>指の力が弱い、目が悪い、認知症がある</td><td>家族や訪問看護が手伝える器械。カプセル式は避ける</td><td>家族と一緒に練習して選ぶ</td></tr>
+    <tr><td>どれもできない</td><td>ネブライザー</td><td>呼吸器内科に相談</td></tr>
+  </tbody>
+</table></div>
+<p class="note">器械の種類はなるべく1つにそろえる。理由なく替えない。自分が教えられる器械だけを出す。</p>
+</section>
+
+<section id="next">
+<h2>⑥ 次の一手の順番</h2>
+<p><b>どちらの道でも、先に3つを確かめる</b>：吸い方と使い忘れ、喫煙とリハビリ、ほかの病気（心不全、心房細動、貧血、肺がん、気管支拡張、喘息）。</p>
+<div class="twocol">
+  <div class="panel"><h3 style="margin-top:0">息切れの道</h3>
+    <ol class="steps">
+      <li>LAMA か LABA だけ → <b>LAMA+LABA</b></li>
+      <li>まだ息切れ → <b>器械か成分を替える</b>、呼吸リハビリを足す</li>
+      <li>それでも残る → 息切れのほかの原因を調べて<b>紹介</b>。息切れだけでICSは足さない</li>
+    </ol>
+  </div>
+  <div class="panel"><h3 style="margin-top:0">増悪の道（1年に1回でも）</h3>
+    <ol class="steps">
+      <li>LAMA か LABA だけ → 好酸球<b>300未満は LAMA+LABA</b>、<b>300以上は3剤</b></li>
+      <li>LAMA+LABA で増悪 → 好酸球<b>100以上は3剤</b>、100未満は呼吸器内科へ</li>
+      <li>3剤で増悪 → <b>呼吸器内科へ</b>。好酸球300以上ならデュピルマブの候補</li>
+    </ol>
+  </div>
+</div>
+<h3>ICSを足すか、外すか</h3>
+<div class="scroll"><table>
+  <thead><tr><th><span class="pill p-ok">足す</span></th><th><span class="pill p-warn">考える</span></th><th><span class="pill p-bad">足さない</span></th></tr></thead>
+  <tbody><tr>
+    <td>喘息の合併か既往<br>増悪で入院した<br>年2回以上の中等症増悪<br>好酸球 300以上</td>
+    <td>年1回の中等症増悪<br>好酸球 100〜299</td>
+    <td>肺炎をくり返す<br>好酸球 100未満<br>抗酸菌感染の既往</td>
+  </tr></tbody>
+</table></div>
+<ul>
+  <li><b>外すのを考えるとき</b>：肺炎などの大きな副作用が出た。増悪がなく、もともと足す理由がなかった。外した後は LAMA+LABA を残す。</li>
+  <li><b>外さないとき</b>：喘息がある。好酸球300以上では、外すと増悪が増えやすい。</li>
+  <li><b>今 ICS/LABA の人</b>：増悪がなく症状も軽く、前にICSで良くなったなら続ける。増悪歴がなければ LAMA+LABA への変更を考える。増悪しているなら好酸球100以上は3剤、100未満は LAMA+LABA。</li>
+  <li><b>好酸球の読み方</b>：1回でも300以上なら高いと読む。300未満は1回では否定せず、過去の値と並べる。区切りは目安で、値は揺れる。</li>
+</ul>
+<h3>3剤でも増悪するとき（呼吸器内科で）</h3>
+<div class="scroll"><table>
+  <thead><tr><th>薬</th><th>海外の位置づけ（GOLD 2027）</th><th>国内</th></tr></thead>
+  <tbody>
+    <tr><td><b>デュピルマブ</b>（デュピクセント）</td><td>好酸球300以上で、中等症増悪2回か重症1回。慢性気管支炎があるとき</td><td><b>承認あり</b>（2025年3月）。300mgを2週ごとに皮下注。条件は、3剤を3か月以上、%FEV1 30超〜70％、好酸球300以上、中等症増悪が年2回以上か重症が年1回以上、禁煙とリハビリの計画。使える施設に要件あり</td></tr>
+    <tr><td><b>メポリズマブ</b>（ヌーカラ）</td><td>好酸球300以上で増悪するとき</td><td>COPDは<b>適応外</b>（喘息などの適応のみ）</td></tr>
+    <tr><td><b>長期マクロライド</b></td><td>アジスロマイシン。できれば今は吸っていない人に</td><td>COPDの増悪予防は<b>適応外</b>。クラリスロマイシンは審査で認められる例がある。始める前に心電図（QT）、聴力、抗酸菌を確かめる</td></tr>
+    <tr><td><b>ロフルミラスト</b></td><td>%FEV1 50％未満で慢性気管支炎があるとき</td><td><b>国内未承認</b></td></tr>
+    <tr><td><b>エンシフェントリン</b></td><td>LAMA+LABA で息切れが残るときに追加を考える</td><td><b>国内未承認</b></td></tr>
+  </tbody>
+</table></div>
+<h3>GOLD と国内ガイドラインの違い</h3>
+<div class="scroll"><table>
+  <thead><tr><th></th><th>GOLD 2027</th><th>日本呼吸器学会</th></tr></thead>
+  <tbody>
+    <tr><td>入り口</td><td>息切れと増悪で A、B、E に分ける</td><td><b>喘息の合併があるかで道を分ける</b>。重症度は気流閉塞の I〜IV 期に、息切れや増悪歴を合わせてみる</td></tr>
+    <tr><td>喘息なしの最初の薬</td><td>A は LAMA、B と E は LAMA+LABA。E で好酸球300以上は3剤も</td><td>LAMA か LABA から。mMRC 2以上か CAT 20以上なら LAMA+LABA で始めてよい（第6版）</td></tr>
+    <tr><td>喘息あり</td><td>喘息として治療し、ICSを必ず入れる</td><td>ICS+LABA か ICS+LAMA から。足りなければ3剤（第6版）</td></tr>
+    <tr><td>ICSを足す目安</td><td>増悪1回以上と好酸球100か300</td><td>頻回の増悪と好酸球300以上（第7版）</td></tr>
+    <tr><td>増悪の重さ</td><td>診察と検査の値で分ける（Rome分類）</td><td>要った治療で分ける。頓用だけなら軽症、抗菌薬かステロイドで中等症、救急か入院で重症</td></tr>
+  </tbody>
+</table></div>
+<p class="note">第7版の安定期の図は会員限定で、原文を見ていない。英文要約の抄録と学会の公開資料で確かめられた点だけを書き、ほかは第6版の内容と示した。</p>
+</section>
+
+<section id="nondrug">
+<h2>⑦ 吸入薬以外</h2>
+<div class="scroll"><table>
+  <thead><tr><th>何を</th><th>だれに</th><th>国内での動かし方</th></tr></thead>
+  <tbody>
+    <tr><td><b>禁煙</b></td><td>吸っている人全員に毎回</td><td><b>バレニクリン（チャンピックス）は2025年10月末に出荷が再開</b>。0.5mgを1日1回で3日、1日2回で4日、その後1mgを1日2回、計12週。<b>運転はさせない</b>。CCr 30未満は減量。ニコチンパッチ（ニコチネルTTS）も使える。<br>保険は、TDSでニコチン依存症、35歳以上は1日の本数×年数が200以上、すぐ禁煙する意思と文書の同意。12週で5回。届け出た施設に限る</td></tr>
+    <tr><td><b>呼吸リハビリ</b></td><td>mMRC 2以上、増悪した人、動かなくなった人</td><td>国内でも強い推奨。保険は mMRC ではなく<b>MRC息切れスケール2以上</b>か、学会の重症度 II 期以上など。標準は90日まで</td></tr>
+    <tr><td><b>在宅酸素</b></td><td><b>PaO₂ 55 Torr以下</b>。または60以下で、睡眠中か運動時に著しく下がる人</td><td>適応の判定に SpO₂ を使ってもよい（SpO₂ 88％がおよその目安）。安定した時期に評価し、60〜90日後に見直す。労作時だけ軽く下がる人に長期酸素を入れても、死亡や入院は減らない。<b>火気厳禁</b></td></tr>
+    <tr><td><b>在宅NIV、在宅HFNC</b></td><td>PaCO₂ が高い人（呼吸器内科で）</td><td>NIVは PaCO₂ 55以上で症状があるときが目安。HFNCは、在宅酸素を使っていて PaCO₂ 45以上55未満などの条件で保険が使える。国内の試験で中等症以上の増悪が減ったが、死亡は差がない</td></tr>
+    <tr><td><b>栄養と運動</b></td><td>BMI 21未満、体重減少、フレイル</td><td>たんぱく質とエネルギーを増やし、歩く量を保つ。高齢のCOPDの約3割がフレイルという報告がある</td></tr>
+  </tbody>
+</table></div>
+<h3>ワクチン（2026年度）</h3>
+<div class="scroll"><table>
+  <thead><tr><th>ワクチン</th><th>定期接種（公費の補助）</th><th>任意接種</th></tr></thead>
+  <tbody>
+    <tr><td><b>インフルエンザ</b></td><td>65歳以上、60〜64歳の重い心・腎・呼吸器障害など。毎年</td><td>それ以外の人も毎年。高用量（エフルエルダ）は今季の定期接種への導入が見送られたと報じられている（<b>要確認</b>）。標準量を打つ</td></tr>
+    <tr><td><b>新型コロナ</b></td><td>上と同じ対象。年1回</td><td>それ以外の人</td></tr>
+    <tr><td><b>肺炎球菌</b></td><td>65歳の人と、60〜64歳の重い障害のある人に1回。<b>2026年4月から PCV20（プレベナー20）</b>に変わった</td><td>それ以外の年齢は PCV20 か PCV21（キャップバックス）を1回。定期接種の対象を過ぎた人、ニューモバックスだけ打った人にも考える</td></tr>
+    <tr><td><b>RSウイルス</b></td><td>高齢者は対象外</td><td>60歳以上。18歳以上でも慢性肺疾患があれば打てる製品がある（アレックスビー）。60歳以上ならアブリスボも</td></tr>
+    <tr><td><b>帯状疱疹</b></td><td>年度内に65、70、75、80、85、90、95、100歳になる人（2029年度まで）</td><td>50歳以上。組換えワクチン（シングリックス）2回</td></tr>
+    <tr><td><b>百日咳</b></td><td>大人は対象外</td><td>GOLD は思春期に打っていない人に1回を勧める。国内は三種混合（トリビック）を使う</td></tr>
+  </tbody>
+</table></div>
+<h3>併存症</h3>
+<div class="scroll"><table>
+  <thead><tr><th>病気</th><th>見つけ方</th><th>COPDでの扱い</th></tr></thead>
+  <tbody>
+    <tr><td><b>心不全、心房細動、冠動脈疾患</b></td><td>心電図、NT-proBNP、心エコー</td><td>COPDがあっても標準の治療をそのまま行う。<b>増悪の後1年は心血管の病気が増える</b></td></tr>
+    <tr><td><b>肺がん</b></td><td>検診の対象なら年1回の低線量CT。血痰、体重減少はすぐCT</td><td>喫煙歴のあるCOPDは危険が高い</td></tr>
+    <tr><td><b>骨粗鬆症</b></td><td>骨密度、身長の低下、骨折歴</td><td>内服ステロイドをくり返さない。ビタミンDも確かめる</td></tr>
+    <tr><td><b>不安と抑うつ</b></td><td>PHQ-2 など2問で尋ねる</td><td>呼吸リハビリが効く。ベンゾジアゼピンで済ませない</td></tr>
+    <tr><td><b>低栄養、サルコペニア</b></td><td>BMI、体重の推移、椅子立ち上がり</td><td>栄養と運動を組で行う</td></tr>
+    <tr><td><b>睡眠時無呼吸、逆流、貧血</b></td><td>いびきと眠気、胸やけ、血算</td><td>息切れや増悪の原因になる</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section id="avoid">
+<h2>⑧ 避ける薬と注意</h2>
+<div class="scroll"><table>
+  <thead><tr><th>薬</th><th>扱い</th><th>理由</th></tr></thead>
+  <tbody>
+    <tr><td><b>ビソプロロールなど心臓選択性β遮断薬</b></td><td><span class="pill p-ok">使える</span></td><td>心不全や冠動脈疾患があれば控えない（GOLD）。ただし<b>増悪を減らす目的では使わない</b>。BICS で増悪は減らず（率比 0.97）、PACE でも心肺の経過は変わらなかった。適応のない人へのメトプロロールは、増悪入院が増えた（BLOCK COPD、HR 1.91）</td></tr>
+    <tr><td><b>カルベジロール</b>（アーチスト）、プロプラノロール</td><td><span class="pill p-warn">喘息は禁忌</span></td><td>非選択性。カルベジロールは気管支喘息と気管支痙攣のおそれがある人に禁忌。COPDではビソプロロールが使いやすい</td></tr>
+    <tr><td><b>β遮断薬の点眼</b>（チモロールなど）</td><td><span class="pill p-bad">確かめる</span></td><td>チモロール点眼は、喘息と<b>重いCOPD</b>に禁忌。緑内障の人では点眼薬の名前を必ず聞く</td></tr>
+    <tr><td><b>抗コリン作用のある薬の重なり</b></td><td><span class="pill p-warn">減らす</span></td><td>過活動膀胱の薬、総合感冒薬、三環系抗うつ薬など。LAMAと重なると尿閉と口渇が増える</td></tr>
+    <tr><td><b>LABA や LAMA の重複</b></td><td><span class="pill p-bad">しない</span></td><td>配合薬に単剤を足さない。不整脈のおそれ。貼り薬のツロブテロール（ホクナリンテープ）も LABA</td></tr>
+    <tr><td><b>LABA単剤（喘息合併）</b></td><td><span class="pill p-bad">しない</span></td><td>喘息があればICSを必ず入れる</td></tr>
+    <tr><td><b>ICS単剤</b></td><td><span class="pill p-bad">しない</span></td><td>国内ではCOPDに適応がない</td></tr>
+    <tr><td><b>内服ステロイドの長期投与</b></td><td><span class="pill p-bad">しない</span></td><td>骨折、感染、糖尿病。増悪のときに短く使う</td></tr>
+    <tr><td><b>ベンゾジアゼピン、オピオイド、コデイン</b></td><td><span class="pill p-warn">慎重に</span></td><td>呼吸を抑える。PaCO₂ が高い人ではとくに避ける</td></tr>
+    <tr><td><b>テオフィリン</b></td><td><span class="pill p-warn">慎重に</span></td><td>国内では追加の選択肢に残る。マクロライドやキノロンで血中濃度が上がり、不整脈と痙攣のおそれ</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section id="exac">
+<h2>⑨ 増悪かもしれないとき</h2>
+<p><b>息切れ、咳、痰がいつもより増えて、普段の治療では足りない状態</b>。先に、肺炎、心不全、心房細動、心筋梗塞、肺塞栓、気胸を除く。</p>
+<div class="twocol">
+  <div class="panel"><h3 style="margin-top:0"><span class="pill p-bad">救急へ</span> 1つでもあれば</h3>
+    <ul>
+      <li>安静時の強い息切れ、補助筋を使う、会話が続かない</li>
+      <li>意識がぼんやりする、眠気、新しいチアノーゼ</li>
+      <li>SpO₂ 88％未満、または普段の値から大きく下がって戻らない</li>
+      <li>pH 7.35 未満で PaCO₂ 45 超</li>
+      <li>血圧の低下、新しい不整脈、胸痛</li>
+      <li>初期の治療に反応しない</li>
+      <li>重い心不全がある、家に支える人がいない</li>
+    </ul>
+    <p class="note">待つ間の酸素は SpO₂ 88〜92％を目標に少しずつ。高くしすぎない。</p>
+  </div>
+  <div class="panel"><h3 style="margin-top:0"><span class="pill p-ok">外来で</span> できること</h3>
+    <ul>
+      <li><b>測る</b>：SpO₂、呼吸数、脈、体温、胸部X線、心電図、CRP、血算、BNP</li>
+      <li><b>SABAを吸う</b>：症状に応じて1〜数時間ごと。基本の吸入薬は止めない</li>
+      <li><b>ステロイド</b>：もともと気流閉塞が重い人や息切れが強い人に、プレドニゾロン<b>30mg/日を5日</b>（日本呼吸器学会）。GOLD 2027 は 40mg/日を5日</li>
+      <li><b>抗菌薬</b>：痰が膿性になったときか、CRPが上がったとき</li>
+      <li><b>会う日を決める</b>：2〜3日で連絡か再診。悪ければ待たずに来る</li>
+    </ul>
+  </div>
+</div>
+<p class="note"><b>重さの目安（Rome分類）</b>：呼吸数24以上、脈95以上、SpO₂ 92％未満か普段より3％を超える低下、CRP 1.0mg/dL（10mg/L）以上、強い息切れ（10点中5点以上）。5つのうち3つ以上で中等症。</p>
+<p><b>落ち着いた後</b>：1〜4週後に会い、予防の薬を見直す（<a href="#next">増悪の道</a>）。吸い方、酸素、心血管の病気、リハビリを確かめる。12〜16週後にもう1回会う。</p>
+</section>
+
+<section id="refer">
+<h2>⑩ 紹介の基準</h2>
+<div class="scroll"><table>
+  <thead><tr><th>いつ</th><th>どんなとき</th></tr></thead>
+  <tbody>
+    <tr><td class="nw"><span class="pill p-bad">当日</span></td><td>上の「救急へ」にあてはまる。急性閉塞隅角緑内障や尿閉を疑う（眼科、泌尿器科）</td></tr>
+    <tr><td class="nw"><span class="pill p-warn">1〜2週</span></td><td>血痰、体重減少、画像の異常影。安静時 SpO₂ 88％以下が続く。PaCO₂ 45以上。右心不全の徴候</td></tr>
+    <tr><td class="nw"><span class="pill p-na">予約で</span></td><td>3剤で増悪する。LAMA+LABA で増悪し好酸球100未満。LAMAが禁忌で症状や増悪が残る。喘息との区別がつかない。%FEV1 50％未満、または急に低下。40歳代までの発症。呼吸リハビリ、在宅酸素、NIV、HFNC、肺容量減量の評価（%FEV1 15〜45％で過膨張がある人）</td></tr>
+  </tbody>
+</table></div>
+<p class="note">国内ガイドラインの紹介基準の原文は確かめられていない。GOLD の治療の分かれ目と国内の保険条件から組んだ運用の目安。</p>
+</section>
+
+<section id="new">
+<h2>⑪ 新しい知見（2024年以降）</h2>
+<div class="scroll"><table>
+  <thead><tr><th>年</th><th>内容</th><th>外来での意味</th></tr></thead>
+  <tbody>
+    <tr><td class="nw">2026年11月</td><td><b>GOLD 2027</b>。増悪がなく息切れの軽い人の最初の薬が「気管支拡張薬」から<b>LAMA</b>に。診断時の胸部CTを全員に考慮</td><td>軽い人もLAMAから始める</td></tr>
+    <tr><td class="nw">2025年11月</td><td><b>GOLD 2026</b>。増悪の多い群の区切りが<b>年1回の中等症増悪</b>に下がった</td><td>1回の増悪で治療を見直す</td></tr>
+    <tr><td class="nw">2026年</td><td><b>日本呼吸器学会 第7版</b>。デュピルマブを新しく推奨。心血管の危険と粘液栓を記載。在宅HFNCを安定期に記載</td><td>増悪後の心臓の評価を忘れない</td></tr>
+    <tr><td class="nw">2026年</td><td><b>国内の薬の変化</b>。ビレーズトリが「7.2」に改名し、喘息用の「14.4」が8月に承認。定期接種の肺炎球菌が PCV20 に</td><td>処方画面で規格を確かめる</td></tr>
+    <tr><td class="nw">2026年</td><td><b>トゾラキマブ</b>（抗IL-33、OBERON と TITANIA）。好酸球を問わず、中等症以上の増悪が率比 0.70 と 0.71</td><td>国内未承認。好酸球が低い人の将来の選択肢</td></tr>
+    <tr><td class="nw">2026年</td><td><b>PACE</b>。ビソプロロール2年で心肺の経過に差なし（win ratio 0.95）。安全性にも差なし</td><td>適応があれば使い、予防目的では使わない</td></tr>
+    <tr><td class="nw">2026年</td><td><b>好酸球の読み方の総説</b>（CHEST）。過去の値を並べて4型に分ける</td><td>1回の低値で「低い」と決めない</td></tr>
+    <tr><td class="nw">2025年</td><td><b>MATINEE</b>。好酸球300以上の3剤使用者で、メポリズマブが増悪を減らした（率比 0.79）。QOLの差はなし</td><td>国内ではCOPDに適応外</td></tr>
+    <tr><td class="nw">2025年</td><td><b>ABRA</b>（第2相）。好酸球300以上の急な増悪（喘息とCOPD）で、ベンラリズマブ1回が90日の治療失敗を 74％から45％に減らした</td><td>まだ研究段階。増悪のときに好酸球を測る意味が増えた</td></tr>
+    <tr><td class="nw">2023、2024年</td><td><b>BOREAS と NOTUS</b>。好酸球300以上の3剤使用者で、デュピルマブが増悪を減らした（率比 0.70 と 0.66）</td><td>国内で2025年3月に承認</td></tr>
+    <tr><td class="nw">2024年</td><td><b>BICS</b>。増悪の多い人にビソプロロールを足しても増悪は減らない（率比 0.97）</td><td>予防目的では使わない</td></tr>
+    <tr><td class="nw">2023年</td><td><b>ENHANCE-1、-2</b>。エンシフェントリンの吸入で FEV1 が 87mL と 94mL 改善</td><td>国内未承認</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<footer id="refs">
+<b>出典</b>（2026-12-16 に確認。論文の抄録は PubMed で読んだ）
+<ol>
+  <li>GOLD. 2027 Report and Pocket Guide（v1.1、2026年11月20日）。<a href="https://goldcopd.org/2027-gold-report-and-pocket-guide/">goldcopd.org</a>。治療の選択、ICS、検査、増悪、ワクチンはポケットガイドの図で確認</li>
+  <li>日本呼吸器学会 COPDガイドライン第7版（2026）。<a href="https://www.jrs.or.jp/publication/jrs_guidelines/20260209000000.html">学会ページ</a>。英文要約 Sugiura H, et al. Respir Investig 2026;64:101482 <a href="https://doi.org/10.1016/j.resinv.2026.101482">DOI</a>（抄録のみ確認）</li>
+  <li>日本呼吸器学会 閉塞性肺疾患学術部会. <a href="https://www.jrs.or.jp/comore-by2032/file/STEP2_COPD_yobou.pdf">COPD増悪予防と管理の実践</a>、<a href="https://www.jrs.or.jp/comore-by2032/file/STEP2_COPD_shindan.pdf">COPD早期診断の実践</a>（2026年9月修正）</li>
+  <li>第6版の安定期の進め方：<a href="https://www.carenet.com/news/general/carenet/55762">CareNet の解説</a>（二次情報）</li>
+  <li>アノーロエリプタ：<a href="https://www.pmda.go.jp/PmdaSearch/iyakuDetail/340278_2259806G1021_1_10">電子添文</a>（2025年10月改訂）、<a href="https://jp.gsk.com/media/8009/anoro-guide_202410.pdf">患者向医薬品ガイド</a>（2024年10月）</li>
+  <li>ほかの吸入薬、チャンピックス、アーチスト、チモプトール、デュピクセント、ヌーカラの添付文書：<a href="https://www.kegg.jp/medicus-bin/search_drug">KEGG MEDICUS</a>（2026年11月18日版）</li>
+  <li>デュピルマブの最適使用推進ガイドライン（COPD、2025年12月改訂）：<a href="https://www.jshp.or.jp/content/2025/1222-7.pdf">PDF</a></li>
+  <li>診療報酬（転載資料で確認。算定するときは最新の告示と通知を確かめる）：<a href="https://knowlety.jp/ika/c103/">在宅酸素 C103</a>、<a href="https://www.fukuda.co.jp/inhome_medical/support/pdf/hft_shinryohoshu.pdf">在宅HFNC C107-3</a>、<a href="https://knowlety.jp/ika/h003/">呼吸リハビリ H003</a>、<a href="https://knowlety.jp/ika/b001-3-2/">ニコチン依存症管理料</a></li>
+  <li>国立健康危機管理研究機構. <a href="https://id-info.jihs.go.jp/immunization/schedule/2026/index.html">予防接種スケジュール 2026年10月1日版</a></li>
+  <li>国立がん研究センター. <a href="https://canscreen.ncc.go.jp/guideline/lung_guideline2025.pdf">肺がん検診ガイドライン2025年度版</a></li>
+  <li>SpO₂ 92％以下で動脈血ガス：<a href="https://nice.org.uk/guidance/QS10/chapter/quality-statement-3-assessment-for-long-term-oxygen-therapy">NICE QS10</a>。年1回の評価：<a href="https://www.nice.org.uk/guidance/ng115">NICE NG115</a></li>
+  <li>β遮断薬：BICS <a href="https://doi.org/10.1001/jama.2024.8771">JAMA 2024</a>、PACE <a href="https://doi.org/10.1016/S2213-2600(25)00390-X">Lancet Respir Med 2026</a>、BLOCK COPD <a href="https://doi.org/10.1056/NEJMoa1908142">NEJM 2019</a></li>
+  <li>生物学的製剤：BOREAS <a href="https://doi.org/10.1056/NEJMoa2303951">NEJM 2023</a>、NOTUS <a href="https://doi.org/10.1056/NEJMoa2401304">NEJM 2024</a>、MATINEE <a href="https://doi.org/10.1056/NEJMoa2413181">NEJM 2025</a>、OBERON/TITANIA <a href="https://doi.org/10.1056/NEJMoa2606998">NEJM 2026</a>、ABRA <a href="https://doi.org/10.1016/S2213-2600(24)00299-6">Lancet Respir Med 2025</a></li>
+  <li>ENHANCE <a href="https://doi.org/10.1164/rccm.202306-0944OC">AJRCCM 2023</a>。好酸球の読み方 <a href="https://doi.org/10.1016/j.chest.2026.06.060">CHEST 2026</a>。在宅HFNC <a href="https://doi.org/10.1164/rccm.202201-0199OC">AJRCCM 2022</a>、<a href="https://doi.org/10.1016/j.rmed.2023.107420">Respir Med 2023</a>。フレイル <a href="https://doi.org/10.1002/jcsm.70381">JCSM 2026</a></li>
+</ol>
+<p><b>要確認</b>：第7版の安定期の図と紹介基準の原文、エクリラの供給、高用量インフルエンザワクチンの今季の扱い、バレニクリンの出荷再開（医療機関の告知で確認。製造元の文書は未確認）。受診の間隔（4週、3か月）は運用の目安。</p>
+<p>このページは診療の補助で、個々の患者の判断に代わるものではない。国内の添付文書と保険のきまりを優先する。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var form = document.getElementById("f");
+  function $(id){ return document.getElementById(id); }
+  function radio(name){ var el = form.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : null; }
+  function setRadio(name, val){ var el = form.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(el){ el.checked = true; } }
+  function checks(name){ var o = {}; form.querySelectorAll('input[name="'+name+'"]:checked').forEach(function(el){ o[el.value] = true; }); return o; }
+  function item(cls, tag, html){ return '<li><span class="pill '+cls+'">'+tag+'</span><span>'+html+'</span></li>'; }
+  function al(cls, html){ return '<div class="alert '+cls+'">'+html+'</div>'; }
+
+  /* 国内の商品名（COPDに適応のあるものだけ）。weak＝吸う力が弱いか手技が難しい人向けの並び */
+  var RX = {
+    lama:{ n:"LAMA", p:"スピリーバ2.5μgレスピマット（2吸入 1日1回）、エンクラッセ（1吸入 1日1回）、シーブリ（1カプセル 1日1回）",
+           w:"<b>スピリーバ2.5μgレスピマット</b>（2吸入 1日1回）" },
+    laba:{ n:"LABA", p:"オンブレス（1カプセル 1日1回）、オーキシス（1吸入 1日2回）、セレベント50（1吸入 1日2回）",
+           w:"LABA単剤の吸入は国内ではすべてドライパウダー。吸えなければ呼吸器内科に相談" },
+    ll:{ n:"LAMA+LABA", p:"アノーロ（1吸入 1日1回）、スピオルト（2吸入 1日1回）、ウルティブロ（1カプセル 1日1回）、ビベスピ（2吸入 1日2回）",
+         w:"<b>スピオルト</b>（ソフトミスト、2吸入 1日1回）、<b>ビベスピ</b>（加圧噴霧、2吸入 1日2回。スペーサー可）" },
+    il:{ n:"ICS/LABA", p:"レルベア100（1吸入 1日1回）、シムビコートかブデホル（2吸入 1日2回）、アドエア250ディスカス（1吸入 1日2回）",
+         w:"<b>アドエア125エアゾール</b>（加圧噴霧、2吸入 1日2回。スペーサー可）" },
+    tri:{ n:"3剤（ICS+LAMA+LABA）", p:"テリルジー100（1吸入 1日1回）、ビレーズトリ7.2（2吸入 1日2回）",
+          w:"<b>ビレーズトリ7.2</b>（加圧噴霧、2吸入 1日2回。スペーサー可）" },
+    triAs:{ n:"3剤（ICS+LAMA+LABA）", p:"<b>テリルジー100</b>（1吸入 1日1回。COPDと喘息の両方に適応）。ビレーズトリ7.2はCOPDのみの適応",
+            w:"アドエア125エアゾール（2吸入 1日2回）＋スピリーバ2.5μgレスピマット（2吸入 1日1回）。どちらもCOPDと喘息に適応" }
+  };
+  function names(key, weak){ return weak ? RX[key].w : RX[key].p; }
+
+  /* 判定。s：drug, ex, dys, eos, as, sp（未選択は null）, fl（注意点） */
+  function judge(s){
+    var r = { act:"", to:null, badge:"", cls:"r-y", title:"", sub:"", why:[], pre:[], test:[], visit:"", ref:[], alerts:[], missing:[] };
+    var drug = s.drug || "none", ex = s.ex==="1"||s.ex==="2", hi = s.dys==="hi", eos = s.eos || "na", asth = s.as==="yes", f = s.fl || {};
+    var noL = !!(f.gl || f.ur), weak = !!f.dv, pn = !!f.pn;
+    var hasL = drug==="lama"||drug==="ll"||drug==="tri", hasI = drug==="il"||drug==="tri";
+    function set(act, to, title, sub, cls){ r.act=act; r.to=to; r.title=title; r.sub=sub||""; if(cls) r.cls=cls; }
+    function refer(t){ if(r.ref.indexOf(t)<0) r.ref.push(t); }
+
+    if(s.drug===null) r.missing.push("今の吸入薬（なしとして計算）");
+    if(s.ex===null) r.missing.push("増悪（なしとして計算）");
+    if(s.dys===null) r.missing.push("息切れ（軽いとして計算）");
+    if(s.eos===null) r.missing.push("好酸球（未測定として計算）");
+    if(s.as===null) r.missing.push("喘息（なしとして計算。必ず尋ねる）");
+    if(s.sp===null) r.missing.push("SpO₂");
+
+    /* 赤で止める組み合わせ */
+    if(noL){
+      var w = f.gl&&f.ur ? "閉塞隅角緑内障と排尿障害" : f.gl ? "閉塞隅角緑内障" : "排尿障害";
+      if(hasL) r.alerts.push(["bad","<b>今の薬を止める</b>："+w+"がある人にLAMAは禁忌。LAMAを含まない薬に替え、"+(f.gl?"眼科":"")+(f.gl&&f.ur?"と":"")+(f.ur?"泌尿器科":"")+"に確かめる。"]);
+      else r.alerts.push(["bad","<b>LAMAは禁忌</b>："+w+"がある。アノーロ、スピオルト、テリルジーなどLAMAを含む薬はすべて出さない。"]);
+    }
+    if(asth && drug==="laba") r.alerts.push(["bad","<b>喘息合併でLABA単剤は危険</b>。今日、ICSを含む薬に替える。"]);
+    else if(asth && (drug==="ll"||drug==="lama")) r.alerts.push(["bad","<b>喘息合併なのにICSが入っていない</b>。今日、ICSを含む薬に替える。"]);
+    else if(asth && drug==="none") r.alerts.push(["bad","<b>喘息合併ではICSを必ず入れる</b>。LAMA+LABAだけ、LABAだけで始めない。"]);
+    if(s.sp==="lo") r.alerts.push(["bad","<b>SpO₂ 88％以下</b>：いつもより悪いなら増悪として救急を考える。安定していてこの値なら、測り直して動脈血ガスをとり、在宅酸素を評価する。"]);
+    else if(s.sp==="mid") r.alerts.push(["warn","SpO₂ 89〜92％：続くなら動脈血ガスをとる。歩いたときの値も測る。"]);
+
+    /* 薬の選択 */
+    if(asth){
+      if(noL){
+        if(drug==="il"){ set("keep","il","ICS/LABA を続ける","LAMAが使えないので3剤にできない"); if(ex||hi) refer("ICS/LABAで足りずLAMAが使えない（呼吸器内科）"); }
+        else set("change","il","ICS/LABA にする","喘息合併でLAMAが禁忌", "r-r");
+        r.why.push("喘息があるのでICSが要る。LAMAが使えないのでLABAと組む。");
+      } else if(drug==="tri"){
+        set("keep","triAs","3剤を続ける","喘息があるのでICSは外さない","r-g");
+        r.why.push("喘息がある人のICSは外さない。");
+        if(ex||hi) refer("3剤でも症状か増悪が残る喘息合併（呼吸器内科）");
+      } else if(drug==="il"){
+        if(ex||hi){ set("change","triAs","3剤に上げる","LAMAを足す"); r.why.push("ICS/LABAで"+(ex?"増悪した":"息切れが残る")+"。LAMAを足す。"); }
+        else { set("keep","il","ICS/LABA を続ける","喘息合併の基本の形","r-g"); r.why.push("喘息合併ではICS+LABAが基本。落ち着いているので変えない。"); }
+      } else if(drug==="none"){
+        if(ex||hi){ set("start","triAs","ICS/LABA か3剤で始める","症状か増悪があるので3剤も選べる","r-r"); r.why.push((r.alt="il","喘息合併ではICSが必須。")+(ex?"増悪歴":"強い息切れ")+"があるので最初から3剤も選べる。"); }
+        else { set("start","il","ICS/LABA で始める","喘息合併の基本の形","r-r"); r.why.push("喘息合併ではICS+LABAから始める。"); }
+      } else {
+        var up = drug==="ll"||drug==="lama"||ex||hi;
+        if(up){ set("change","triAs","ICSを足して3剤にする","今の薬にICSがない","r-r"); r.why.push("喘息があるのにICSがない。今の気管支拡張薬を残してICSを足すと3剤になる。"); }
+        else { set("change","il","ICS/LABA に替える","LABA単剤をやめる","r-r"); r.why.push("喘息にLABAだけでは危険。ICSとの配合薬に替える。"); }
+      }
+      if(pn) r.alerts.push(["warn","肺炎や抗酸菌の既往があるが、喘息があるのでICSは外せない。量を増やさず、呼吸器内科と相談する。"]);
+    }
+    else if(noL){
+      refer("LAMAが使えないCOPD（呼吸器内科）");
+      var wantI = ex && (eos==="hi" || (eos==="mid")) && !pn;
+      if(drug==="il"){ set("keep","il","ICS/LABA を続けて相談する","LAMAが使えない"); r.why.push("LAMAを足せないので、自分だけで上げずに相談する。"); }
+      else if(drug==="tri"){ set("change", pn?"laba":"il", pn?"LABA に替える":"ICS/LABA に替える","LAMAを抜く","r-r"); r.why.push("3剤からLAMAを抜いた形にする。"); }
+      else if(wantI){ set(drug==="none"?"start":"change","il","ICS/LABA を考える","LAMAが使えず、増悪があり好酸球が100以上","r-r"); r.why.push("本来はLAMAを含む薬を選ぶ場面。使えないので、LABAにICSを足して増悪を防ぐ。根拠は弱い。"); }
+      else if(drug==="laba"){ set("keep","laba","LABA を続ける","LAMAが使えない"); r.why.push("LAMAを足せない。症状か増悪が残るなら相談する。"); }
+      else { set(drug==="none"?"start":"change","laba","LABA にする","LAMAが使えないときの代わり","r-r"); r.why.push("LAMAが禁忌なのでLABAを選ぶ。"); }
+      r.pre.push("緑内障の型、排尿障害の程度。開放隅角なら禁忌ではない。治療で解消したら選び直せる。");
+    }
+    else if(drug==="none"){
+      if(ex && eos==="hi" && !pn){ set("start","tri","3剤で始めることを考える","GOLD E群で好酸球300以上","r-o"); r.why.push("増悪があり好酸球が300以上。GOLDは最初からICSも足すことを考えるとする。ためらうなら<b>LAMA+LABA</b>で始めて4〜12週でみる。"); }
+      else if(ex){ set("start","ll","LAMA+LABA で始める","GOLD E群（この1年に増悪あり）"); r.why.push("1年に1回でも増悪があれば、2剤の配合薬から始める。"); }
+      else if(hi){ set("start","ll","LAMA+LABA で始める","GOLD B群（増悪なし、息切れが強い）"); r.why.push("息切れが強いので、1剤より2剤のほうが楽になりやすい。"); }
+      else { set("start","lama","LAMA で始める","GOLD A群（増悪なし、息切れが軽い）","r-g"); r.why.push("増悪がなく息切れも軽いので1剤でよい。GOLD 2027でLAMAが第一選択になった。"); }
+    }
+    else if(drug==="lama"||drug==="laba"){
+      if(ex && eos==="hi" && !pn){ set("change","tri","3剤に上げる","単剤で増悪、好酸球300以上","r-o"); r.why.push("好酸球が300以上なら、ICSを足すと増悪が減りやすい。"); }
+      else if(ex){ set("change","ll","LAMA+LABA に上げる","単剤で増悪した"); r.why.push(eos==="na"?"まず2剤にする。好酸球が300以上と分かれば3剤を考える。":(pn&&eos==="hi"?"好酸球は高いが肺炎や抗酸菌の既往がある。まず2剤にして、ICSは呼吸器内科と相談する。":"好酸球が300未満なので、ICSより先に2剤にする。")); }
+      else if(hi){ set("change","ll","LAMA+LABA に上げる","単剤で息切れが残る"); r.why.push("息切れの道。もう1つの気管支拡張薬を足す。"); }
+      else { set("keep",drug,(drug==="lama"?"LAMA":"LABA")+" を続ける","落ち着いている","r-g"); r.why.push("増悪がなく息切れも軽い。変える理由がない。"); }
+    }
+    else if(drug==="ll"){
+      if(ex){
+        if(eos==="lo"){ set("refer","ll","LAMA+LABA を続けて紹介","増悪したが好酸球100未満","r-o"); r.why.push("好酸球が100未満ではICSの効き目が乏しく、肺炎の害が勝りやすい。"); refer("2剤で増悪し、好酸球100未満（長期マクロライドなどの評価）"); }
+        else if(eos==="na"){ set("measure","ll","好酸球を測ってから3剤を選ぶ","増悪した。値が要る","r-o"); r.why.push("100以上なら3剤、100未満なら紹介。過去の血算に分画があればそれを使う。"); }
+        else if(pn){ set("refer","ll","LAMA+LABA を続けて相談","肺炎か抗酸菌の既往がある","r-o"); r.why.push(eos==="hi"?"好酸球300以上はICSを勧める理由、肺炎の既往は避ける理由。両方あるので1人で選ばない。":"好酸球100〜299で肺炎や抗酸菌の既往があると、ICSの害が勝りやすい。"); refer("ICSの利益と肺炎の害を比べる（呼吸器内科）"); }
+        else { set("change","tri","3剤に上げる","2剤で増悪、好酸球"+(eos==="hi"?"300以上":"100〜299"),"r-o"); r.why.push(eos==="hi"?"好酸球300以上で増悪した。ICSを足す利益が一番大きい組み合わせ。":"好酸球100以上で増悪した。ICSを足すと増悪が減りうる。効き目は300以上より小さい。"); }
+      }
+      else if(hi){ set("device","ll","LAMA+LABA のまま見直す","息切れだけが残る"); r.why.push("息切れだけを理由にICSは足さない。器械か成分を替え、呼吸リハビリを足し、ほかの原因を探す。"); refer("見直しても息切れが残るとき（呼吸器内科）"); }
+      else { set("keep","ll","LAMA+LABA を続ける","落ち着いている","r-g"); r.why.push("増悪がなく息切れも軽い。ICSを足す理由がない。"); }
+    }
+    else if(drug==="il"){
+      if(ex){
+        if(eos==="lo"){ set("change","ll","LAMA+LABA に替える","増悪したが好酸球100未満"); r.why.push("好酸球が低くICSの効き目が乏しい。LAMAを入れてICSを外す。"); }
+        else if(eos==="na"){ set("measure","tri","好酸球を測って選ぶ","増悪した。値が要る","r-o"); r.why.push("100以上なら3剤、100未満なら LAMA+LABA。"); }
+        else if(pn && eos==="mid"){ set("change","ll","LAMA+LABA に替える","肺炎か抗酸菌の既往がある","r-o"); r.why.push("ICSの害が勝りやすい。LAMAを入れてICSを外し、呼吸器内科と相談する。"); refer("ICSを外した後の増悪の予防（呼吸器内科）"); }
+        else { set("change","tri","3剤に上げる","ICS/LABAで増悪、好酸球100以上","r-o"); r.why.push("LAMAが入っていない。足して3剤にする。"); if(pn) refer("肺炎か抗酸菌の既往がある人の3剤（呼吸器内科）"); }
+      }
+      else if(hi){
+        if(eos==="hi" && !pn){ set("change","tri","3剤に上げる","息切れが残る、好酸球300以上"); r.why.push("LAMAが入っていない。好酸球が高いのでICSは残す。"); }
+        else { set("change","ll","LAMA+LABA に替える","息切れが残る"); r.why.push("増悪歴がなければICSは要らないことが多い。前にICSで増悪が減った人は3剤にする。"); }
+      }
+      else {
+        if(eos==="hi" && !pn){ set("keep","il","ICS/LABA を続けてよい","好酸球300以上","r-g"); r.why.push("好酸球300以上では、ICSを外すと増悪が増えやすい。"); }
+        else { set("change","ll","LAMA+LABA への変更を考える","増悪がなく、ICSの理由が乏しい"); r.why.push("喘息がなく増悪歴もないなら、ICSは要らないことが多い。前にICSで良くなった人は続けてよい。"); }
+      }
+    }
+    else if(drug==="tri"){
+      if(ex){
+        set("refer","tri","3剤を続けて紹介","3剤でも増悪した","r-o");
+        if(eos==="hi" && s.ex==="2"){ r.why.push("好酸球300以上で、年2回以上か入院の増悪。<b>デュピルマブ</b>の候補（国内は%FEV1 30超〜70％、3剤を3か月以上などの条件あり）。"); refer("3剤で増悪、好酸球300以上（デュピルマブの評価）"); }
+        else { r.why.push(s.ex==="1"?"外来で1回だけなら、まず手技と使い忘れとほかの病気を洗い直す。くり返せば次の治療へ。":"好酸球が300未満か未測定。長期マクロライドなどを考える段階。"); refer("3剤で増悪（呼吸器内科）"); }
+        if(pn) r.why.push("肺炎や抗酸菌の既往があるので、ICSを外すかも一緒に相談する。");
+      }
+      else if(pn){
+        if(eos==="hi"){ set("refer","tri","ICSを外すか相談する","肺炎の既往と好酸球300以上","r-o"); r.why.push("肺炎はICSを外す理由になる。ただし好酸球300以上では、外すと増悪が増えやすい。"); refer("ICSを外すかの判断（呼吸器内科）"); }
+        else { set("change","ll","ICSを外して LAMA+LABA にする","肺炎か抗酸菌の既往がある","r-o"); r.why.push("増悪がなく、ICSの害が勝りやすい。外した後は4〜12週で増悪を確かめる。"); }
+      }
+      else if(hi){ set("device","tri","3剤のまま見直す","息切れだけが残る"); r.why.push("これ以上、吸入薬で上げる段はない。ほかの原因と呼吸リハビリに目を向ける。"); refer("3剤でも息切れが残る（呼吸器内科）"); }
+      else if(eos==="lo"){ set("review","tri","続けてよいが、ICSが要るか見直す","好酸球100未満で増悪なし"); r.why.push("長く落ち着いていて好酸球も低ければ、ICSを外して LAMA+LABA にする選択肢がある。過去に増悪入院があれば続ける。"); }
+      else { set("keep","tri","3剤を続ける","落ち着いている","r-g"); r.why.push("増悪がない。3剤にした理由を確かめ、あてはまれば続ける。"); }
+    }
+
+    r.badge = {start:"始める",change:"替える",keep:"続ける",refer:"相談",measure:"測る",device:"見直す",review:"見直す"}[r.act];
+    r.names = names(r.to, weak); r.cname = RX[r.to].n;
+    if(r.alt){ r.names = names(r.alt, weak)+"<br><b>"+r.cname+"</b>："+r.names; r.cname = RX[r.alt].n; }
+    if(r.act==="measure"){ r.cname = "結果が出るまで今の薬"; r.names = "100以上なら3剤の"+names("tri",weak)+(drug==="il"?"。100未満なら LAMA+LABA":"。100未満なら紹介"); }
+    var same = r.to===drug || (r.to==="triAs"&&drug==="tri");
+    if(same && r.act!=="device" && r.act!=="measure") r.names = "今の薬を続ける"+(r.to==="triAs"?"（ビレーズトリ7.2はCOPDのみの適応。喘息もあるならテリルジー100）":"。");
+    if(r.act==="device") r.names = "今と違う器械か成分に替えてよい。"+r.names;
+
+    /* 変える前に確かめる */
+    var LC = {lama:1,ll:1,tri:1,triAs:1}, IC = {il:1,tri:1,triAs:1};
+    if(drug!=="none") r.pre.push("<b>吸い方と使い忘れ</b>（目の前で吸ってもらう）");
+    if(ex||hi) r.pre.push("<b>ほかの病気</b>（心不全、心房細動、貧血、肺がん、肺炎）");
+    if(LC[r.to] && !noL && r.act!=="keep") r.pre.push("<b>閉塞隅角緑内障と排尿障害</b>がないこと");
+    if(IC[r.to] && !hasI) r.pre.push("肺炎をくり返していないこと。吸った後はうがい");
+    if(drug==="none") r.pre.push("スパイロメトリーで診断がついているか、喘息の既往はないか");
+    if(!asth && eos==="hi") r.pre.push("喘息の既往をもう一度尋ねる（好酸球300以上）");
+    if(drug!=="none" && (r.act==="change")) r.pre.push("前の吸入薬を止める（LAMAやLABAを重ねない）");
+
+    /* 検査 */
+    if(eos==="na") r.test.push("<b>血算と分画</b>（安定期。ステロイド内服中は避ける）");
+    if(s.sp==="lo"||s.sp==="mid") r.test.push("<b>動脈血ガス</b>、歩行時のSpO₂");
+    if(hi||ex) r.test.push("心電図、NT-proBNP、胸部X線");
+    r.test.push("スパイロメトリー（未実施か1年以上たっていれば）");
+    r.visit = (r.act==="keep"||r.act==="review") ? "3か月ごと。重い人（%FEV1 30％未満など）は短く。" : "<b>4週後</b>を目安に、遅くとも12週以内。息切れ、増悪、吸い方、副作用をみる。";
+    if(ex) r.visit += " 増悪の直後なら1〜4週後と12〜16週後。";
+    if(s.sp==="lo") refer("安静時SpO₂ 88％以下（在宅酸素の評価。急に下がったなら当日）");
+    if(weak) r.alerts.push(["warn","吸う力が弱いか手技が難しい人には、ソフトミストか加圧噴霧を先に示した。できるかを見て選ぶ。"]);
+    if(f.sm) r.alerts.push(["warn","<b>喫煙中</b>：禁煙は病気の進み方を変える一番の治療。今日、禁煙治療に誘う。バレニクリンは出荷が再開している。"]);
+
+    /* 貼り付けた肺機能 */
+    if(s.ratio!=null && s.ratio>=70) r.alerts.push(["warn","FEV1/FVC が"+s.ratio+"％で70％以上。<b>COPDの診断を見直す</b>（気管支拡張薬を吸った後の値か確かめる）。"]);
+    if(s.pct!=null && s.pct<50) refer("%FEV1 50％未満（呼吸器内科と一緒にみる）");
+    return r;
+  }
+
+  var lab = {ratio:null, pct:null, fev:null};
+  function state(){ return {drug:radio("drug"), ex:radio("ex"), dys:radio("dys"), eos:radio("eos"), as:radio("as"), sp:radio("sp"), fl:checks("fl"), ratio:lab.ratio, pct:lab.pct}; }
+  function render(){
+    var r = judge(state());
+    $("badge").className = "badge "+r.cls; $("badge").textContent = r.badge;
+    $("title").innerHTML = "<b>"+r.title+"</b>"; $("sub").textContent = r.sub;
+    $("alerts").innerHTML = r.alerts.map(function(a){ return al(a[0],a[1]); }).join("");
+    var h = "";
+    h += item(r.act==="keep"?"p-ok":"p-warn","今日の処方","<b>"+r.cname+"</b>："+r.names);
+    h += item("p-na","理由", r.why.join(" "));
+    h += item("p-na","先に確認", r.pre.length ? r.pre.join("<br>") : "吸い方と使い忘れ。");
+    h += item("p-na","検査", r.test.join("、"));
+    h += item("p-na","次の受診", r.visit);
+    h += r.ref.length ? item("p-bad","紹介", r.ref.join("<br>")) : item("p-ok","紹介","今は不要。<a href=\"#refer\">基準</a>");
+    $("rx").innerHTML = h;
+    $("missing").textContent = r.missing.length ? "未選択："+r.missing.join("、") : "";
+    var e = isExample(); $("exmark").style.display = e ? "" : "none";
+    $("exnote").textContent = e ? "初期状態は例（架空の患者）。入力は保存しません。" : "入力は保存しません。";
+  }
+  var touched = false;
+  function isExample(){ return !touched; }
+
+  /* 貼り付け：全角を半角にしてから拾う */
+  function norm(t){
+    return t.replace(/[０-９Ａ-Ｚａ-ｚ．％：＋／（）＝，＜＞＃＾]/g,function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); })
+      .replace(/₂/g,"2").replace(/₁/g,"1").replace(/³/g,"^3").replace(/²/g,"^2").replace(/µ/g,"μ").replace(/　/g," ")
+      .replace(/(\d),(\d{3})(?!\d)/g,"$1$2");
+  }
+  function parse(text){
+    var t = norm(text), o = {say:[], warn:[]}, m, re, i;
+    function r1(x){ return Math.round(x*10)/10; }
+    /* SpO2：安静時と労作時を分ける */
+    re = /(?:SpO2|SAT|サチュレーション|酸素飽和度)([^\d\n]{0,14})(\d{2,3})/gi;
+    while((m = re.exec(t))){ var v = +m[2]; if(v<50||v>100) continue;
+      if(/労作|歩行|運動/.test(m[1]+t.slice(Math.max(0,m.index-6),m.index))){ if(o.spx==null) o.spx = v; } else if(o.sp==null) o.sp = v; }
+    /* 白血球：単位の取り違えに注意 */
+    m = t.match(/(?:WBC|白血球数?)[^\d\n]{0,8}(\d+(?:\.\d+)?)\s*([^\n]{0,16})/i);
+    if(m){ var w = +m[1], u = m[2];
+      if(/^[\s(\[×x*]*(?:10\s*(?:\^|\*\*)?\s*3|千|K\b)/i.test(u)) { o.wbc = w*1000; }
+      else if(/^[\s(\[×x*]*(?:10\s*(?:\^|\*\*)?\s*2|百)/i.test(u)) { o.wbc = w*100; }
+      else if(/^[\s(\[]*\/\s*(?:μ|u|mm)/i.test(u) && w>=500) { o.wbc = w; }
+      else if(w>=1000) o.wbc = w;
+      else if(w>=30 && w<=400) { o.wbc = w*100; o.warn.push("白血球 "+w+" は ×100/μL とみなした。"); }
+      else if(w>=1 && w<15) { o.wbc = w*1000; o.warn.push("白血球 "+w+" は ×1000/μL とみなした。"); }
+      else o.warn.push("白血球 "+w+" は単位が分からないので計算に使っていない。単位を付けて貼り直す。");
+    }
+    /* 好酸球：％と実数 */
+    re = /(?:好酸球|EOSINO|EOS|EO)(数|実数|#|\s*count|\s*abs)?([^\d\n]{0,8})(\d+(?:\.\d+)?)\s*([^\n]{0,16})/gi;
+    while((m = re.exec(t))){ var n = +m[3], un = m[4], lead = (m[1]||"")+(m[2]||"");
+      if(/^\s*%/.test(un) || /%/.test(lead)){ if(o.pctE==null && n<=100) o.pctE = n; }
+      else if(/^[\s(\[×x*]*(?:10\s*(?:\^|\*\*)?\s*3|千|K\b)/i.test(un)){ if(o.abs==null) o.abs = n*1000; }
+      else if(/^[\s(\[×x*]*(?:10\s*(?:\^|\*\*)?\s*2|百)/i.test(un)){ if(o.abs==null) o.abs = n*100; }
+      else if(/^[\s(\[]*\/\s*(?:μ|u|mm)/i.test(un) || /数|#|count|abs/i.test(lead)){
+        if(n<5 && n%1!==0){ if(o.abs==null){ o.abs = n*1000; o.warn.push("好酸球数 "+n+" は ×1000/μL とみなした。"); } } else if(o.abs==null) o.abs = n; }
+      else if(n>=60){ if(o.abs==null){ o.abs = n; o.warn.push("好酸球 "+n+" は実数（/μL）とみなした。"); } }
+      else if(o.pctE==null){ o.pctE = n; o.warn.push("好酸球 "+n+" は％とみなした。"); }
+      re.lastIndex = m.index + m[0].length - un.length;
+    }
+    if(o.abs!=null) o.abs = Math.round(o.abs);
+    else if(o.pctE!=null && o.wbc!=null){ o.abs = Math.round(o.wbc*o.pctE/100); o.calc = true; }
+    else if(o.pctE!=null) o.warn.push("好酸球は％だけ。白血球数も貼ると実数を計算する。");
+    /* 症状 */
+    m = t.match(/(?:CAT|CAAT)(?![A-Za-z])[^\d\n]{0,8}(\d{1,2})/i); if(m && +m[1]<=40) o.cat = +m[1];
+    m = t.match(/(?:mMRC|修正MRC)[^\d\n]{0,10}([0-4])(?!\d)/i); if(m) o.mrc = +m[1];
+    else if(/(^|[^m修正])MRC/i.test(t)) o.warn.push("MRC と mMRC は1段ずれる。mMRC と書かれた値だけを読む。");
+    /* 肺機能 */
+    var q = t;
+    m = q.match(/(?:FEV1(?:\.0)?\s*\/\s*F?VC|1秒率|一秒率|FEV1(?:\.0)?\s*%(?!\s*(?:pred|予測|対))(?:\s*\(?G\)?)?)[^\d\n]{0,8}(\d+(?:\.\d+)?)/i);
+    if(m){ var ra = +m[1]; o.ratio = r1(ra<=1.2 ? ra*100 : ra); q = q.replace(m[0]," "); }
+    m = q.match(/(?:%\s*FEV1(?:\.0)?|%\s*1秒量|対標準1秒量|FEV1(?:\.0)?\s*%?\s*(?:pred(?:icted)?|予測|対標準)[^\d\n]{0,4})[^\d\n]{0,8}(\d{1,3}(?:\.\d+)?)/i);
+    if(m){ o.pct = r1(+m[1]); q = q.replace(m[0]," "); }
+    m = q.match(/(?:FEV1(?:\.0)?|1秒量|一秒量)[^\d\n%\/]{0,8}(\d(?:\.\d+)|\d{3,4})\s*(mL|L)?/i);
+    if(m){ var fv = +m[1]; o.fev = fv>=100 ? fv/1000 : fv; }
+    return o;
+  }
+  function clearSelections(){ form.querySelectorAll("input").forEach(function(el){ el.checked = false; }); lab = {ratio:null,pct:null,fev:null}; }
+  function applyPaste(){
+    var o = parse($("paste").value), s = [];
+    var any = ["sp","spx","abs","cat","mrc","fev","pct","ratio","wbc","pctE"].some(function(k){ return o[k]!=null; });
+    if(!any){ $("readout").innerHTML = "読み取れる値がなかった。" + o.warn.join(" "); return; }
+    if(isExample()) clearSelections();
+    touched = true;
+    if(o.sp!=null){ setRadio("sp", o.sp<=88?"lo":o.sp<=92?"mid":"ok"); s.push("SpO₂ <b>"+o.sp+"％</b>"); }
+    if(o.spx!=null) s.push("労作時SpO₂ <b>"+o.spx+"％</b>（判定には使わない）");
+    if(o.wbc!=null) s.push("白血球 <b>"+Math.round(o.wbc)+"/μL</b>");
+    if(o.pctE!=null) s.push("好酸球 <b>"+o.pctE+"％</b>");
+    if(o.abs!=null){ setRadio("eos", o.abs<100?"lo":o.abs<300?"mid":"hi"); s.push("好酸球 <b>"+o.abs+"/μL</b>"+(o.calc?"（計算）":"")); }
+    if(o.cat!=null) s.push("CAT <b>"+o.cat+"</b>");
+    if(o.mrc!=null) s.push("mMRC <b>"+o.mrc+"</b>");
+    if(o.cat!=null||o.mrc!=null) setRadio("dys", (o.cat>=10||o.mrc>=2)?"hi":"lo");
+    if(o.fev!=null){ lab.fev = o.fev; s.push("FEV1 <b>"+o.fev.toFixed(2)+"L</b>"); }
+    if(o.pct!=null){ lab.pct = o.pct; s.push("%FEV1 <b>"+o.pct+"％</b>（"+(o.pct>=80?"I期":o.pct>=50?"II期":o.pct>=30?"III期":"IV期")+"）"); }
+    if(o.ratio!=null){ lab.ratio = o.ratio; s.push("FEV1/FVC <b>"+o.ratio+"％</b>"); }
+    $("readout").innerHTML = "読み取った値："+s.join("、")+(o.warn.length?"<br>確認："+o.warn.join(" "):"")+"<br>残りの項目はチップで選ぶ。";
+    render();
+  }
+  form.addEventListener("change", function(e){ if(e.target.name){ touched = true; render(); } });
+  $("clear").addEventListener("click", function(){ clearSelections(); touched = true; $("paste").value = ""; $("readout").innerHTML = ""; render(); });
+  $("readpaste").addEventListener("click", applyPaste);
+  $("uncheck").addEventListener("click", function(){ document.querySelectorAll(".cl input[type=checkbox]").forEach(function(el){ el.checked = false; }); });
+
+  /* 例：LAMA+LABAで増悪1回、好酸球300以上 */
+  setRadio("drug","ll"); setRadio("ex","1"); setRadio("dys","hi"); setRadio("eos","hi"); setRadio("as","no"); setRadio("sp","ok");
+  render();
+})();
+</script>
+
+</body></html>

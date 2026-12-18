@@ -4519,281 +4519,235 @@ main table > caption{break-after:avoid;page-break-after:avoid;break-inside:avoid
 main table > thead, main table > thead > tr{break-before:avoid;page-break-before:avoid;break-inside:avoid}
 main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-break-before:avoid}
 }</style>
-<style id="eh-css">
-/* ===== 教育用HTMLの共通の殻（サポートページ風・2026-12-14）=====
-   写真の表紙／表紙の下の要点カード／章ごとの大きな章番号・英字の部の名前・章の写真と「この章の3つ」／
-   白いカードが淡い灰色の地に載る／部ごとの左の目次と浮かぶ「目次」ボタン。
-   本文・図の CSS には手を入れず、外側の枠と章の入口だけを足す。クラスはすべて eh- で始める。 */
-body.eh{
-  --eh-navy:#0d2b3e;--eh-teal:#0084B5;--eh-teal-d:#006b93;--eh-teal-dd:#0b4a68;
-  --eh-tint:#e7f3f9;--eh-tint2:#f3f9fc;--eh-line:#dbe5ea;--eh-bg:#f6f8f9;--eh-mute:#5f6b76;
-  --eh-r:18px;--eh-shadow:0 1px 2px rgba(13,43,62,.06),0 6px 20px rgba(13,43,62,.06);
-  --c:#0084B5;--cd:#0b6f96;--ct:#f3f9fc;
-  background:var(--eh-bg)!important;padding-left:0!important;color-scheme:light}
-body.eh *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-html:has(body.eh){color-scheme:light;scroll-padding-top:20px}
 
-/* 部の色（章の上の線・章番号・英字の見出し・番号の丸）。--cd は文字に使う濃い色 */
-body.eh [data-part="1"]{--c:#0084B5;--cd:#0b6f96;--ct:#f1f8fc}
-body.eh [data-part="2"]{--c:#2c8a78;--cd:#1f6b5c;--ct:#eff7f4}
-body.eh [data-part="3"]{--c:#c9741b;--cd:#93500e;--ct:#fdf6ec}
-body.eh [data-part="4"]{--c:#3d5a80;--cd:#2b4363;--ct:#f0f4f9}
-body.eh [data-part="5"]{--c:#7a5aa6;--cd:#5b4083;--ct:#f5f1fa}
-body.eh [data-part="6"]{--c:#b5475a;--cd:#8e3243;--ct:#fbf0f2}
-
-/* ---------- 表紙 ---------- */
-.eh-hero{position:relative;min-height:600px;color:#fff;overflow:hidden;background:var(--eh-navy)}
-.eh-hero-img{position:absolute;inset:0;background-color:var(--eh-navy);background-size:cover;background-repeat:no-repeat;background-position:70% center}
-.eh-hero::after{content:"";position:absolute;inset:0;z-index:1;
-  background:linear-gradient(90deg,rgba(9,36,54,.97) 0%,rgba(9,40,60,.92) 36%,rgba(8,62,92,.5) 62%,rgba(0,132,181,.04) 100%)}
-.eh-hero-in{position:relative;z-index:2;max-width:1400px;margin:0 auto;padding:56px 40px 128px}
-.eh-brand{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.12em;opacity:.95}
-.eh-brand-mark{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center}
-.eh-hero-kicker{margin:52px 0 12px;font-size:15px;letter-spacing:.32em;color:#9fd8ef;font-weight:500}
-body.eh .eh-hero h1{margin:0;padding:0;border:0;font-size:68px;line-height:1.1;font-weight:800;letter-spacing:.02em;color:#fff;max-width:760px;word-break:keep-all;overflow-wrap:anywhere}
-body.eh .eh-hero h1::before{content:none}
-.eh-hero h1 .eh-l2{display:block;font-size:.52em;line-height:1.3;margin-top:.25em;color:#bfe6f5;font-weight:800}
-.eh-hero h1 small{display:block;font-size:22px;font-weight:700;letter-spacing:.04em;line-height:1.6;margin-top:20px;color:#e3f1f7;max-width:640px}
-/* 副題の強調（本文用の濃い青）は紺の地で読めないので、地の白のまま太字だけ残す（12-15 VV-ECMO） */
-body.eh .eh-hero h1 small :is(b,strong,em,mark,span){color:inherit!important;background:none!important}
-.eh-hero-lead{max-width:600px;margin:22px 0 0;font-size:16.5px;line-height:1.95;color:#e3f1f7}
-.eh-hero-lead a{color:#fff}
-.eh-hero-meta{margin-top:20px;font-size:13.5px;color:#a9cfe0;letter-spacing:.06em;line-height:1.8}
-.eh-hero-meta span{display:inline-block;margin-right:1.2em}
-.eh-hero-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.eh-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;font-size:14.5px;font-weight:700;line-height:1.4;
-  text-decoration:none!important;color:#fff!important;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.38);cursor:pointer;font-family:inherit}
-.eh-btn:hover{background:rgba(255,255,255,.24)}
-.eh-btn.eh-primary{background:#fff;color:var(--eh-teal-dd)!important;border-color:#fff}
-.eh-hero-note{margin:12px 0 0;font-size:12.5px;color:#a9cfe0}
-.eh-hero > .eh-photo-note{bottom:96px;right:18px}
-.eh-photo-note{position:absolute;right:14px;bottom:10px;z-index:3;line-height:1.4;font-size:11.5px;letter-spacing:.04em;color:rgba(255,255,255,.88);text-shadow:0 1px 3px rgba(0,0,0,.55)}
-
-/* ---------- 表紙の下の要点カード ---------- */
-.eh-kpis{position:relative;z-index:5;max-width:1400px;margin:-84px auto 0;padding:0 40px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.eh-kpis.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.eh-kpi{background:#fff;border-radius:14px;box-shadow:var(--eh-shadow);padding:18px 20px 16px;border-top:4px solid var(--c);color:#222}
-/* 見出しと説明の折り方（2026-12-15）：keep-all＋anywhere だと、1行に収まらない語句が禁則を無視して途中で切れ、句読点が行頭に落ちた。
-   禁則は strict、文節で折れるブラウザ（Chrome）は auto-phrase、対応していない Safari は normal で折る。測る道具は facinego_prep/card_wrap.py */
-.eh-kpi-l{font-size:13px;color:var(--eh-mute);line-height:1.5;word-break:normal;word-break:auto-phrase;overflow-wrap:break-word;line-break:strict}
-.eh-kpi-v{font-size:38px;font-weight:800;color:var(--eh-teal-dd);line-height:1.15;margin-top:4px;font-feature-settings:"tnum";letter-spacing:0;word-break:keep-all}
-.eh-kpi-v small{font-size:15.5px;font-weight:700;margin-left:3px;color:#46525c}
-.eh-kpi-v .eh-kv{font-size:var(--fd,38px);white-space:nowrap}
-.eh-kpi-s{font-size:12.5px;color:var(--eh-mute);margin-top:4px;line-height:1.55;word-break:normal;word-break:auto-phrase;overflow-wrap:break-word;line-break:strict}
-
-/* ---------- 枠：左に目次、右に本文 ---------- */
-.eh-wrap{max-width:1400px;margin:0 auto;padding:36px 40px 80px;display:grid;grid-template-columns:284px minmax(0,1fr);gap:32px}
-body.eh main{max-width:none!important;margin:0!important;padding:0!important;min-width:0}
-
-/* 目次：白いカード（sticky）。部ごとに見出しを立てる */
-@media screen and (min-width:1001px){
-  body.eh #rs-side{position:sticky!important;top:20px;left:auto;bottom:auto;width:auto!important;transform:none!important;align-self:start;
-    max-height:calc(100vh - 40px);background:#fff;border:0;border-radius:14px;box-shadow:var(--eh-shadow);overflow:hidden;z-index:5}
-  body.eh #rs-topbar{display:none!important}
+<style id="cdi-cx-figures">
+figure.cdi-cx {
+  margin: 1.45em 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
 }
-body.eh #rs-side .hd{border-bottom:1px solid var(--eh-line);padding:14px 14px 10px!important}
-body.eh #rs-side .hd .ttl{font-size:12px!important;letter-spacing:.2em;color:var(--eh-mute);font-weight:700;padding-right:0!important}
-body.eh #rs-side .hd .ttl::before{content:"CONTENTS";display:block}
-body.eh #rs-side .hd .ttl .eh-t{display:none}
-body.eh #rs-side .hd .sb{display:none}
-body.eh #rs-search{border-radius:999px;background:var(--eh-tint2);border-color:var(--eh-line);font-size:13px!important}
-body.eh #rs-nav{padding:6px 8px 14px!important}
-body.eh #rs-nav .eh-np{display:flex;align-items:baseline;gap:8px;margin:14px 10px 4px;font-size:12px;font-weight:800;color:var(--cd);letter-spacing:.06em;line-height:1.4}
-body.eh #rs-nav .eh-np:first-child{margin-top:6px}
-body.eh #rs-nav .eh-np b{font-size:10.5px;letter-spacing:.22em;font-weight:800;white-space:nowrap}
-body.eh #rs-nav a{display:flex;gap:8px;align-items:baseline;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  color:#46525c;border-left:0;border-radius:8px;font-size:13px!important;padding:6px 8px!important;line-height:1.5}
-body.eh #rs-nav a .eh-n{font-weight:800;color:var(--cd,var(--eh-teal));font-size:12px;min-width:2.5em;flex:none;text-align:right;font-feature-settings:"tnum";white-space:nowrap}
-body.eh #rs-nav a.lv3{font-size:12.5px!important;padding-left:3.3em!important;color:var(--eh-mute);display:none}
-body.eh #rs-nav a.lv3.eh-open,body.eh #rs-side.eh-searching #rs-nav a.lv3{display:block}
-body.eh #rs-nav a:hover{background:var(--eh-tint2);color:var(--eh-navy)}
-body.eh #rs-nav a.on{background:var(--eh-tint);color:var(--eh-teal-dd);font-weight:700}
-body.eh .mo-navind{display:none!important}
-body.eh #rs-top{display:none!important}
-body.eh .eh-side-btns{display:flex;flex-direction:column;gap:6px;padding:8px 12px 12px;border-top:1px solid var(--eh-line)}
-body.eh .eh-side-btns a,body.eh .eh-side-btns button{display:block;text-align:center;border-radius:999px;border:1px solid var(--eh-line);background:var(--eh-tint2);
-  color:var(--eh-teal-dd);font-size:13px;font-weight:700;padding:7px 10px;text-decoration:none;cursor:pointer;font-family:inherit}
-
-/* ---------- 章：白いカード ---------- */
-body.eh .eh-chap{background:#fff;border-radius:var(--eh-r);box-shadow:var(--eh-shadow);padding:44px 48px 40px;margin:0 0 28px;border-top:5px solid var(--c)}
-body.eh .eh-chap.eh-intro,body.eh .eh-chap.eh-plain{border-top:0}
-body.eh .eh-chap > :last-child{margin-bottom:0}
-.eh-chap-open{margin:0 0 30px}
-.eh-chap-h{display:flex;gap:18px;align-items:flex-start;margin:0 0 22px}
-.eh-chap-n{font-size:48px;font-weight:800;line-height:1;color:var(--c);opacity:.28;letter-spacing:0;min-width:64px;font-feature-settings:"tnum"}
-.eh-chap-k{font-size:12px;letter-spacing:.28em;color:var(--cd);font-weight:800;margin:2px 0 6px;line-height:1.5}
-body.eh .eh-chap-h h2{margin:0!important;padding:0!important;border:0!important;background:none!important;border-radius:0!important;
-  font-size:30px!important;font-weight:800;line-height:1.4!important;color:var(--eh-navy)!important;display:block!important;overflow:visible!important;
-  word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;scroll-margin-top:20px}
-body.eh .eh-chap-h h2::before{content:none!important;display:none!important}
-body.eh .eh-chap-h h2 .no{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0!important;margin:0!important}
-body.eh .eh-chap-k-only{font-size:12px;letter-spacing:.28em;color:var(--cd);font-weight:800;margin:0 0 18px}
-body.eh .eh-plain > h2{margin:0 0 1rem!important;padding:0!important;border:0!important;font-size:28px!important;font-weight:800;color:var(--eh-navy)!important}
-body.eh .eh-plain > h2::before{content:none!important;display:none!important}
-
-/* 元は「h2 の直後の段落」に付いていた章の導入の囲みを、章の入口の直後の段落に付け直す（見た目を変えないため） */
-@media screen{
-  body.eh .eh-chap-open + p{font-size:1.1em;line-height:1.85;color:var(--navy);background:var(--lead-bg);border-radius:10px;padding:1rem 1.25rem 1.1rem;margin:0 0 2rem}
-  body.eh .eh-chap-open + p::before{content:"この章のねらい";display:block;width:max-content;font-size:.72rem;font-weight:700;letter-spacing:.12em;line-height:1.5;color:#fff;
-    background:var(--accent);border-radius:999px;padding:.15em .9em .2em;margin-bottom:.55rem}
-  body.eh .eh-chap-open + p strong{color:var(--accent-ink)}
-  body.eh .eh-chap-open + p.rd-open1{background:none;border:0;border-radius:0;padding:0;margin:0 0 1.4rem;font-size:1.12rem;font-weight:500;line-height:1.75;color:var(--navy)}
-  body.eh .eh-chap-open + p.rd-open1::before{content:none;display:none}
+.cdi-cx .cdi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: .8em;
+  align-items: start;
 }
-/* 章の最初の節見出しは、章の入口のすぐ下なので上の余白を詰める */
-body.eh .eh-chap-open + h3,body.eh .eh-chap-open + p + h3{margin-top:1.6rem}
-
-/* この章の3つ（写真と並べる） */
-.eh-take{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border-radius:16px;overflow:hidden;background:var(--ct);
-  border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
-.eh-take.eh-nophoto{grid-template-columns:1fr}
-.eh-take-ph{position:relative;margin:0;min-height:270px;background:var(--eh-navy)}
-.eh-take-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;margin:0;border:0;border-radius:0;max-width:none}
-.eh-take-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,36,54,0) 55%,rgba(9,36,54,.5) 100%)}
-.eh-take-b{padding:22px 24px 20px}
-.eh-take-h{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.2em;color:var(--cd);margin:0 0 12px}
-.eh-take-h svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-body.eh .eh-take ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-body.eh .eh-take li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;margin:0;counter-increment:eh}
-body.eh .eh-take ol{counter-reset:eh}
-body.eh .eh-take li::before{content:counter(eh);width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:16px;display:grid;place-items:center;line-height:1}
-body.eh .eh-take li b{display:block;font-size:16.5px;color:var(--eh-navy);line-height:1.5;font-weight:800;word-break:normal;word-break:auto-phrase;overflow-wrap:break-word;line-break:strict}
-body.eh .eh-take li span{display:block;font-size:14px;color:#46525c;line-height:1.65;margin-top:2px;line-break:strict}
-
-/* はじめての方へ（もとの .start）を囲みに */
-body.eh .eh-intro .start{background:#fcf6ec;border:1px solid #f1dcbc;border-radius:14px;padding:16px 20px;margin:0 0 26px}
-body.eh .eh-intro .start .start-k{display:inline-block;color:#fff;background:#b8661a;border-radius:999px;padding:.1em .9em .15em;font-weight:800;letter-spacing:.12em;font-size:12.5px;margin:0 0 8px}
-body.eh .eh-intro .start .start-t{margin:0}
-
-/* 文献の章 */
-body.eh .eh-refs{border-top:0}
-
-/* ---------- 1001px 以上：広い画面では本文の列を広げる ---------- */
-@media screen and (min-width:1600px){
-  .eh-wrap,.eh-hero-in,.eh-kpis{max-width:1520px}
+.cdi-cx .cdi-panel {
+  min-width: 0;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  break-inside: avoid;
+}
+.cdi-cx .cdi-photo {
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: var(--stripe);
+}
+.cdi-cx .cdi-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+}
+.cdi-cx [data-cdi-active] {border-color: var(--accent-ink); box-shadow: inset 0 0 0 1px var(--accent-ink)}
+.cdi-cx [data-cdi-active] img {transform: scale(1.055)}
+.cdi-cx .cdi-photo img {transition: transform .45s ease-out}
+.cdi-cx .cdi-label {
+  display: block;
+  padding: .65em .75em .18em;
+  font-size: 1.02em;
+  color: var(--accent-ink);
+}
+.cdi-cx .cdi-panel p {
+  font-size: .96em;
+  line-height: 1.56;
+  margin: 0;
+  padding: 0 .8em .75em;
+}
+.cdi-cx .cdi-strip + div,
+.cdi-cx .cdi-strip + p {margin-top: .9em}
+.cdi-cx .cdi-controls {display: none}
+.cdi-cx[data-cdi-ready] .cdi-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55em;
+  margin: 0 0 .75em;
+}
+.cdi-cx .cdi-controls button {
+  font: inherit;
+  font-size: .9em;
+  min-height: 44px;
+  border: 1px solid var(--accent-ink);
+  border-radius: 6px;
+  padding: .24em .65em;
+  background: var(--bg);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+.cdi-cx .cdi-controls button:focus-visible {outline: 2px solid var(--accent-ink); outline-offset: 2px}
+.cdi-cx .cdi-rail {
+  position: relative;
+  flex: 1 0 85px;
+  margin: 0 .4em;
+  height: .45em;
+  border-radius: .25em;
+  background-color: var(--rule);
+}
+.cdi-cx .cdi-rail span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: var(--accent-ink);
+  border-radius: inherit;
+}
+figure.fig.cdi-cx > figcaption {font-size: .88em; line-height: 1.55}
+figure.fig.cdi-cx > figcaption small {font-size: 1em}
+.cdi-cx .cdi-photo[data-photo="sample"] img {object-position: center 44%}
+.cdi-cx .cdi-photo[data-photo="medicine"] img {object-position: center 65%}
+.cdi-cx .cdi-photo[data-photo="interview"] img {object-position: center 42%}
+.cdi-cx .inf4a6 .inf4a6-scope,
+.cdi-cx .inf4a6 .inf4a6-drug span,
+.cdi-cx .inf4a6 .inf4a6-note,
+.cdi-cx .inf4a6 .inf4a6-footer,
+.cdi-cx .inf4a7 .inf4a7-note {font-size: .87em}
+.cdi-cx [data-cdi-detail-active] {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce), print {
+  .cdi-cx .cdi-controls {display: none !important}
+  .cdi-cx img {transition: none !important; transform: none !important}
+  .cdi-cx [data-cdi-active] {border-color: var(--rule); box-shadow: none}
+  .cdi-cx [data-cdi-detail-active] {outline: none}
+}
+@media print {
+  figure.cdi-cx {break-inside: auto; page-break-inside: auto}
+  .cdi-cx .cdi-strip {break-inside: avoid}
 }
 
-/* ---------- 1001〜1599px：本文の列を今までの版と同じ幅に（2026-12-15） ----------
-   目次 284px・余白 40px・カードの内側 48px のままだと、1280px で本文の列が 788px（今までの版は 898px）になり、
-   図の中の吹き出し（fig_callout。900px 以上の画面で出る）の数値が箱からはみ出した（腎代替療法 図11・図15）。
-   目次と余白を少し詰めて、今までの版（1280px で 898px）より狭くならないようにする（899px） */
-@media screen and (min-width:1001px) and (max-width:1599px){
-  /* 目次は 250→274px（外の余白と列の間を 24→16px に詰めた分。本文の列の幅は変わらない）。番号の列と余白も詰め（下の 1001px 以上の指定）、見た目幅17の行が太字でも1行に収まるようにする */
-  .eh-wrap{padding:30px 16px 72px;grid-template-columns:274px minmax(0,1fr);gap:16px}
-  .eh-hero-in{padding-left:16px;padding-right:16px}
-  .eh-kpis{padding:0 16px}
-  body.eh .eh-chap{padding:40px 29px 36px}  /* 30px だと列が 897px になり、898px で切り替わる図（体温の救急 図12）の字が縮む */
+figure.cdi-cx {
+  --cdi-line: var(--accent-ink);
+  --cdi-wash: color-mix(in srgb, var(--cdi-line) 8%, var(--bg));
 }
-
-@media screen and (min-width:1001px){
-  body.eh #rs-nav{padding-left:6px!important;padding-right:6px!important}
-  body.eh #rs-nav a{padding-left:4px!important;padding-right:4px!important;gap:6px}
-  body.eh #rs-nav a .eh-n{min-width:2em}
-  body.eh #rs-nav a.lv3{padding-left:2.4em!important}
+.cdi-cx .cdi-map {
+  display: grid;
+  gap: .65em;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
-
-/* ---------- 1000px 以下：目次は浮かぶボタンから開く ---------- */
-@media screen and (max-width:1000px){
-  .eh-wrap{display:block;padding:24px 16px 72px}
-  body.eh #rs-topbar{display:block!important;position:static;height:0;border:0;padding:0!important;background:none;overflow:visible}
-  body.eh #rs-topbar .t{display:none}
-  body.eh #rs-burger{position:fixed;right:12px;bottom:12px;z-index:57;width:auto;height:auto;min-height:44px;border:0;border-radius:999px;
-    background:var(--eh-teal-dd);color:#fff;font-size:0;padding:0 16px;box-shadow:0 4px 14px rgba(13,43,62,.28);display:inline-flex;align-items:center;
-    transition:transform .25s ease,opacity .25s ease}
-  body.eh #rs-burger::before{content:"≡ 目次";font-size:14px;font-weight:700;letter-spacing:.04em}
-  body.eh.eh-fab-off #rs-burger{transform:translateY(80px);opacity:0;pointer-events:none}
-  body.eh #rs-side{border-radius:0 16px 16px 0}
-  /* 閉じた目次の影が画面の左端に漏れて本文にかかるので、開いているときだけ影を付ける（2026-12-15） */
-  body.eh #rs-side:not(.open){box-shadow:none}
-  body.eh #rs-side .hd .ttl::before{content:"CONTENTS"}
-  body.eh #rs-nav a{font-size:15.5px!important;padding:10px 7px!important}
-  body.eh #rs-nav a.lv3{font-size:14.5px!important;padding-left:2.9em!important}
-  .eh-hero-in{padding:44px 24px 116px}
-  .eh-kpis{padding:0 16px;grid-template-columns:repeat(2,1fr)}
-  .eh-kpis.n3{grid-template-columns:repeat(3,1fr)}
-  /* 3枚並びは 601px でカードの中が約140px とスマホ並みに狭いので、値はスマホ用の大きさ（--fm）にする（2026-12-15） */
-  .eh-kpis.n3 .eh-kpi-v .eh-kv{font-size:var(--fm,30px)}
-  .eh-kpis.n3 .eh-kpi-v small{font-size:13.5px}
-  body.eh .eh-chap{padding:32px 26px 28px;border-radius:16px}
+.cdi-cx .cdi-map p {margin: 0; line-height: 1.55}
+.cdi-cx .cdi-map strong {color: var(--cdi-line)}
+.cdi-cx .cdi-node {
+  padding: .55em .75em;
+  border-radius: .4em;
+  background: var(--cdi-wash);
 }
-@media screen and (max-width:900px){
-  .eh-take{grid-template-columns:1fr}
-  .eh-take-ph{min-height:0;aspect-ratio:var(--ph-m,16/8)}
+.cdi-cx .cdi-flow-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.45em minmax(0, 1.5fr);
+  gap: .45em;
+  align-items: center;
+  padding: .45em .6em;
+  border: 1px solid var(--rule);
+  border-radius: .55em;
+  break-inside: avoid;
 }
-
-/* ---------- スマホ（600px 以下） ---------- */
-@media screen and (max-width:600px){
-  .eh-hero{min-height:0}
-  .eh-hero-img{background-position:66% center}
-  .eh-hero::after{background:linear-gradient(180deg,rgba(9,36,54,.74) 0%,rgba(9,40,60,.9) 40%,rgba(9,36,54,.97) 100%)}
-  .eh-hero-in{padding:22px 18px 104px}
-  .eh-brand{font-size:13px}
-  .eh-brand-mark{width:34px;height:34px}
-  .eh-hero-kicker{margin:28px 0 8px;font-size:12px;letter-spacing:.24em}
-  body.eh .eh-hero h1{font-size:min(46px,11.5vw);letter-spacing:0}
-  .eh-hero h1 .eh-l2{font-size:.5em}
-  .eh-hero h1 small{font-size:17px;margin-top:14px}
-  .eh-hero-lead{font-size:15px;margin-top:16px}
-  .eh-hero-meta{font-size:13px;margin-top:14px}
-  .eh-hero-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-  .eh-hero-btns .eh-btn:first-child{grid-column:1/-1}
-  .eh-btn{min-height:46px;justify-content:center;text-align:center;padding:8px 10px;font-size:14.5px}
-  .eh-kpis,.eh-kpis.n3{margin-top:-80px;padding:0 12px;grid-template-columns:1fr 1fr;gap:10px}
-  .eh-kpis.n3 .eh-kpi:first-child{grid-column:1/-1}
-  .eh-kpi{padding:14px 14px 12px}
-  .eh-kpi-v{font-size:30px}
-  .eh-kpi-v .eh-kv{font-size:var(--fm,30px)}
-  .eh-kpi-v small{font-size:13.5px}
-  .eh-kpi-s{font-size:12px}
-  /* 本文の列を殻の無い版と同じ幅（375px で 343px）にする：カードを画面の幅いっぱいに置き、左右の余白はカードの内側の16pxだけにする（2026-12-15）。
-     教材の側に「スマホでは図を左右 -16px で画面の端まで広げる」指定があるので、図の margin や width をここで上書きしない
-     （上書きした 239ca393c では図が 375→343px に狭まり、12本で図の字が縮んだ） */
-  .eh-wrap{padding:16px 0 80px}
-  body.eh .eh-chap{padding:26px 16px 24px;border-radius:0;margin-bottom:14px}
-  .eh-chap-h{gap:12px;margin-bottom:18px}
-  .eh-chap-n{font-size:36px;min-width:44px}
-  .eh-chap-k{font-size:11px;letter-spacing:.2em}
-  body.eh .eh-chap-h h2{font-size:23px!important}
-  .eh-take-b{padding:18px 16px 16px}
-  body.eh .eh-take li b{font-size:16px}
-  body.eh .eh-take li span{font-size:14px}
-  body.eh #rs-side{width:min(88vw,340px)!important}
+.cdi-cx .cdi-flow-row > * {min-width: 0}
+.cdi-cx .cdi-flow-arrow {text-align: center; color: var(--cdi-line)}
+.cdi-cx .cdi-evidence {grid-template-columns: repeat(2, minmax(0, 1fr))}
+.cdi-cx .cdi-evidence > section {
+  display: grid;
+  align-content: start;
+  gap: .45em;
+  padding: .7em .85em;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--cdi-line);
+  border-radius: .45em;
 }
-
-/* ---------- 印刷：画面と同じ配色。目次とボタンは出さない ---------- */
-@media print{
-  body.eh{background:#fff!important}
-  .eh-hero{min-height:0}
-  .eh-hero-in{padding:18px 26px 70px}
-  .eh-hero-kicker{margin:16px 0 6px;font-size:11px}
-  .eh-hero > .eh-photo-note{bottom:64px}
-  .eh-hero-btns,.eh-hero-note,.eh-side-btns,#rs-burger{display:none!important}
-  body.eh .eh-hero h1{font-size:38px}
-  .eh-hero h1 small{font-size:15px;margin-top:10px}
-  .eh-hero-meta{margin-top:8px;font-size:11px}
-  /* 4枚を1列に並べるとカードの中が約133px で、値（38px まで）が最大45px はみ出して隣に重なった。4枚は2×2、3枚は3列にする（2026-12-15） */
-  .eh-kpis{margin-top:-52px;padding:0 12px;grid-template-columns:repeat(2,minmax(0,1fr))!important}
-  .eh-kpis.n3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
-  .eh-kpi{box-shadow:none;border:1px solid var(--eh-line);border-top:4px solid var(--c);padding:12px 14px}
-  .eh-kpis.n3 .eh-kpi{padding:12px 10px}
-  .eh-kpi-v{font-size:26px}
-  .eh-kpi-v small{font-size:12px}
-  .eh-wrap{display:block;padding:16px 0 0;max-width:none}
-  body.eh .eh-chap{box-shadow:none;border:1px solid var(--eh-line);border-top:4px solid var(--c);padding:22px 22px 16px;margin-bottom:14px;border-radius:12px}
-  body.eh .eh-chap.eh-intro,body.eh .eh-chap.eh-plain{border-top:1px solid var(--eh-line)}
-  .eh-chap-open{break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}
-  .eh-take{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
-  .eh-take-ph{min-height:200px}
-  body.eh .eh-chap-h h2{font-size:22px!important}
-  .eh-chap-n{font-size:34px}
-  body.eh main table,body.eh main .rs-tw,body.eh main details{break-inside:auto!important;page-break-inside:auto!important}
-  body.eh main tr{break-inside:avoid;page-break-inside:avoid}
-  body.eh main thead{display:table-header-group}
-  /* 印刷：開いた「根拠を見る」は地の色を外す（表が次のページへ送られても空の灰色の箱が残らないように） */
-  body.eh main details.rd-ev{background:transparent!important;border:0!important;padding:0!important}
-  body.eh main details.rd-ev > summary{break-after:avoid;page-break-after:avoid}
+.cdi-cx .cdi-count {
+  display: flex;
+  height: .6em;
+  border: 1px solid var(--rule);
+  border-radius: .3em;
+  overflow: hidden;
+  background: var(--cdi-wash);
 }
-/* ===== /教育用HTMLの共通の殻 ===== */
+.cdi-cx .cdi-count span { width: calc(79 / 1332 * 100%); background: var(--cdi-line) }
+.cdi-cx .cdi-flow-row > p:last-child {padding: .25em .1em}
+.cdi-cx .cdi-course {
+  display: flex;
+  gap: .14em;
+  height: .43em;
+  margin-top: .45em;
+}
+.cdi-cx .cdi-course span {flex: 1; border-radius: .2em; background: var(--cdi-line)}
+.cdi-cx .cdi-course .cdi-remission {
+  border: 1px dashed var(--cdi-line);
+  background: transparent;
+}
+.cdi-cx .cdi-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3em 1.15em;
+}
+.cdi-cx .cdi-legend span {display: inline-flex; gap: .35em; align-items: center}
+.cdi-cx .cdi-legend i {width: 1.1em; height: .55em}
+.cdi-cx .cdi-treatment {background: var(--cdi-line)}
+.cdi-cx .cdi-follow-up {
+  box-sizing: border-box;
+  border: 1px dashed var(--cdi-line);
+  background: var(--cdi-wash);
+}
+.cdi-cx .cdi-time-row {padding: .7em .85em; overflow: visible}
+.cdi-cx .cdi-time-row > p {padding: 0}
+.cdi-cx .cdi-time-row .cdi-label {padding: 0}
+.cdi-cx .cdi-plot {display: grid; gap: .38em; margin: .35em 0 .55em}
+.cdi-cx .cdi-plot > div {display: grid; grid-template-columns: repeat(59, minmax(0, 1fr))}
+.cdi-cx .cdi-plot i {height: .65em}
+.cdi-cx .cdi-plot [data-cdi-align] {position: relative}
+.cdi-cx .cdi-plot [data-cdi-align]::before {
+  content: "";
+  position: absolute;
+  inset-block: -.15em;
+  inset-inline-start: var(--align, 0%);
+  border-inline-start: 2px solid var(--ink);
+}
+.cdi-cx .cdi-plot [data-cdi-align="end"] {--align: calc(31 / 59 * 100%)}
+.cdi-cx .cdi-plot .cdi-treatment {grid-column: var(--start, 1) / var(--end)}
+.cdi-cx .cdi-plot .cdi-follow-up {grid-column: var(--end) / -1}
+.cdi-cx .cdi-plot-key {
+  display: grid;
+  gap: .35em;
+  grid-template-columns: minmax(5.5em, auto) minmax(0, 1fr);
+  align-items: center;
+  margin: .5em 0;
+  font-size: .9em;
+}
+.cdi-cx .cdi-plot-key .cdi-plot {margin: 0}
+.cdi-cx .cdi-map.cdi-strip {grid-template-columns: 1fr; align-items: stretch}
+.cdi-cx .cdi-map .cdi-timing-marker {border-inline-start: 3px solid var(--cdi-line)}
+@media screen and (max-width: 520px) {
+  .cdi-cx .cdi-evidence {grid-template-columns: 1fr}
+}
+@media print {
+  .cdi-cx .cdi-treatment, .cdi-cx .cdi-count span, .cdi-cx .cdi-course span {
+    print-color-adjust: exact;
+  }
+  .cdi-cx .cdi-map {break-inside: avoid}
+}
 </style>
 </head>
 <body data-refstyle="1" class="eh">
@@ -4806,7 +4760,7 @@ body.eh .eh-refs{border-top:0}
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">TEXTBOOK ｜ INFECTION</p>
     <h1 id="top"><span class="eh-l2" style="margin:0 0 .2em">感染症の教科書 ④</span> <span class="eh-l1">CD腸炎</span><span class="eh-l2">（C. difficile 感染）</span><small>芽胞から毒素まで、危険因子と PPI、2段階検査、重症度、初発と再発の治療、劇症と外科、FMT、感染対策</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-15</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-18</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <button class="eh-btn" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -4940,6 +4894,21 @@ body.eh .eh-refs{border-top:0}
 </ul>
 <p>CD腸炎を報告した試験が少なく、試験の対象も感染症もばらばらなので、順位は目安です。RR＝相対リスク、CI＝信頼区間。</p>
 </details>
+<figure class="fig cdi-cx" data-mo="none">
+<div class="cdi-map cdi-evidence">
+  <section>
+    <strong>観察研究</strong>
+    <p>表1の抗菌薬の順位は主に観察研究で見られた関連。</p>
+  </section>
+  <section>
+    <strong>ランダム化比較試験</strong>
+    <p>CD腸炎の発生を報告した試験は<strong>1,332本中<wbr>79本</strong>。</p>
+    <div class="cdi-count" aria-hidden="true"><span></span></div>
+    <p>対象や感染症にも違いがあり、順位は目安。</p>
+  </section>
+</div>
+<figcaption>図2. 抗菌薬のリスクは研究の組み方で見え方が変わる（模式図）</figcaption>
+</figure>
 <p>再発の危険因子のうち、あとから見直せるのは、治療後も続く抗菌薬と、適応の無い PPI です（§3-1）。日本の CDI 診療ガイドライン 2022 が引いた系統的レビューでは、CD腸炎の治療後の抗菌薬で再発が RR 1.76、PPI で RR 1.58 でした<span class="src vault">JP-CDI2022</span>。</p>
 <details class="rd-ev"><summary>根拠を見る：再発の危険因子の大きさ（日本のガイドラインが引いた系統的レビュー）</summary>
 <p>日本の CDI 診療ガイドライン 2022 は、再発の危険因子に、65歳以上、CD腸炎と診断されたあとの抗菌薬、重い併存疾患（腎不全など）、CD腸炎の既往、PPI を挙げています。効果の大きさは、33研究の系統的レビュー（Deshpande）から引いています<span class="src vault">JP-CDI2022</span>。</p>
@@ -5301,7 +5270,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   <p class="inf4a1-action">治療後に要らない抗菌薬を続けない。適応の無い PPI は止める</p>
   <p class="inf4a1-note">日本の CDI 診療ガイドライン 2022 が引いた Deshpande の系統的レビュー</p>
 </div>
-<figcaption>図2. 再発の危険因子の大きさ：見直せるのは治療後の抗菌薬と PPI</figcaption>
+<figcaption>図3. 再発の危険因子の大きさ：見直せるのは治療後の抗菌薬と PPI</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">略語：RR＝相対リスク、CI＝信頼区間、PPI＝プロトンポンプ阻害薬。出典：JP-CDI2022 が引いた Deshpande の系統的レビュー（33研究）をもとに作図。</p>
 <p class="figread"><strong>図の読み方</strong> — 5つの因子の大きさは似ています。ティールの2つは、CD腸炎の治療のあとで見直せる因子です。</p>
@@ -5549,7 +5518,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </ul>
   </div>
 </div>
-<figcaption>図3. PPI と CD腸炎：観察研究と RCT で答えが違う</figcaption>
+<figcaption>図4. PPI と CD腸炎：観察研究と RCT で答えが違う</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">略語：PPI＝プロトンポンプ阻害薬、H2RA＝H2 受容体拮抗薬、OR＝オッズ比、CI＝信頼区間、RCT＝ランダム化比較試験、SUP-ICU＝ICU のストレス潰瘍予防の RCT、AGA＝米国消化器病学会。出典：ICM2020-CDI、SUP-ICU、AGA2026、SUP-GL2026 をもとに作図。</p>
 <p class="figread"><strong>図の読み方</strong> — 左の観察研究では関連が出ますが、右の RCT では出ません。下の箱のとおり、適応のある PPI は続けてよく、PPI を止める理由に CD腸炎を使いません。</p>
@@ -5866,7 +5835,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p class="inf4a3-guideline">日本のガイドライン：Bristol 便形状スケールで5以上の便を検査に出す</p>
   </div>
 </div>
-<figcaption>図4. 検査を出す前に3つを確かめる</figcaption>
+<figcaption>図5. 検査を出す前に3つを確かめる</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：AGA2026、ICM2020-CDI、IDSA2017-CDI、JAMA2025-rCDI、JP-CDI2022 をもとに作図。</p>
 <p class="figread"><strong>図の読み方</strong> — 左の3つの問いをすべて通ってから検査を出します。症状の無い保菌の人は多いので、問いを飛ばすと保菌を CD腸炎と診断してしまいます。</p>
@@ -5874,7 +5843,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 
 <h3 id="dx-test">4-2. 2段階検査：ふるい分けてから毒素で確かめる</h3>
-<p>1段目に感度の高い検査（GDH 抗原か NAAT）を出し、陽性なら2段目に特異度の高い検査（便の中の毒素を見るトキシン EIA）で確かめます（表2、図5）<span class="src vault">ICM2020-CDI</span><span class="src vault">AGA2026</span>。3つの検査は見ているものが違うので、結果の意味も違います。</p>
+<p>1段目に感度の高い検査（GDH 抗原か NAAT）を出し、陽性なら2段目に特異度の高い検査（便の中の毒素を見るトキシン EIA）で確かめます（表2、図6）<span class="src vault">ICM2020-CDI</span><span class="src vault">AGA2026</span>。3つの検査は見ているものが違うので、結果の意味も違います。</p>
 <div class="tablewrap">
 <table class="wide rs-cards st-one">
 <caption>表2｜CD腸炎の検査が見ているもの</caption>
@@ -6091,7 +6060,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p>日本 GL 2022、IDSA/SHEA 2017</p>
   </div>
 </div>
-<figcaption>図5. <b>2段階検査の出し方と読み方</b><br><small>略語：GDH＝グルタミン酸脱水素酵素、NAAT＝遺伝子を増やして見る検査、EIA＝酵素免疫測定法、CD＝<i>Clostridioides difficile</i>。出典：ICM2020-CDI、AGA2026、JAMA2025-rCDI。</small></figcaption>
+<figcaption>図6. <b>2段階検査の出し方と読み方</b><br><small>略語：GDH＝グルタミン酸脱水素酵素、NAAT＝遺伝子を増やして見る検査、EIA＝酵素免疫測定法、CD＝<i>Clostridioides difficile</i>。出典：ICM2020-CDI、AGA2026、JAMA2025-rCDI。</small></figcaption>
 </figure>
 <p class="figread">1段目が陰性なら、通常は CD腸炎の可能性は低く、他の原因を探します。両方陽性なら CD腸炎として治療します。1段目が陽性で2段目が陰性のときは、保菌か、毒素が検出限界より少ない感染かのどちらかで、検査だけでは決められません<span class="src vault">ICM2020-CDI</span>。</p>
 <div class="tablewrap">
@@ -6108,7 +6077,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-note">出典：<span class="src vault">JP-CDI2022</span>。GDH 陰性でトキシン陽性の組み合わせは、日本のガイドラインの図に無いので載せていない。略語：GDH＝グルタミン酸脱水素酵素、NAAT＝遺伝子を増やして見る検査。</p>
 <p>数字で考えます。下痢のある入院患者100人を調べ、本当の CD腸炎が10人、下痢の原因は別にあって CD を保菌しているだけの人が10人いたとします（仮の数字。保菌は入院患者の3〜21%<span class="src vault">AGA2026</span>）。NAAT は両方を陽性に拾うので、陽性は約20人で、その半分は治療の要らない人です。2段目に毒素を見るのはこのためです。</p>
 <p>この「不一致」のときの扱いは、文献で少しずつ違います。ICM2020-CDI の図では治療に進むのはトキシン陽性の1本だけです<span class="src vault">ICM2020-CDI</span>。AGA2026 は、臨床的に強く疑うなら毒素陰性だけを理由に治療を控えず、下痢の改善を細かく見ながら経験的治療を考えるとしています<span class="src vault">AGA2026</span>。ICU では、まず経腸栄養や薬など他の原因を除いたかを確かめ、それでも説明がつかないときに治療を考えるのが安全です。</p>
-<p>GDH とトキシンで割れたら NAAT を足す手順は、日本のガイドラインと IDSA/SHEA 2017 にあります（図5 の補足）<span class="src vault">JP-CDI2022</span><span class="src vault">IDSA2017-CDI</span>。</p>
+<p>GDH とトキシンで割れたら NAAT を足す手順は、日本のガイドラインと IDSA/SHEA 2017 にあります（図6 の補足）<span class="src vault">JP-CDI2022</span><span class="src vault">IDSA2017-CDI</span>。</p>
 <details class="rd-ev"><summary>根拠を見る：NAAT で決着させる手順と、IDSA/SHEA 2017 の組み合わせ</summary>
 <p>初発の診断で GDH 陽性、トキシン陰性と割れたときに NAAT を出して決着させる手順もあります。日本の CDI 診療ガイドライン 2022 は、GDH とトキシンを同時に調べ、GDH 陽性でトキシン陰性なら NAAT で確かめる流れです<span class="src vault">JP-CDI2022</span>。IDSA/SHEA 2017 は、検査を出す患者を絞る取り決めが院内に無いときは、NAAT 単独ではなく、GDH とトキシン、GDH とトキシンで割れたら NAAT で裁定、NAAT とトキシン、のどれかの組み合わせを勧めています。取り決めがあれば、NAAT 単独でもよいとしています<span class="src vault">IDSA2017-CDI</span>。取り決めの無いまま最初から NAAT だけを出すと、保菌の人まで陽性に拾います。</p>
 </details>
@@ -6121,6 +6090,21 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>検査が陰性でも悪化する重症患者では再検査を考えます。48時間以内という目安は、著者がエビデンスは無いと断ったうえでの提案です<span class="src vault">ICM2020-CDI</span>。</li>
 </ul>
 
+<figure class="fig cdi-cx" data-mo="none">
+<div class="cdi-map">
+<div class="cdi-flow-row">
+  <div class="cdi-node"><strong>便が出ない</strong></div>
+  <span class="cdi-flow-arrow" aria-hidden="true">→</span>
+  <p>イレウスなどで便を採れない場合、直腸スワブで検査してよい。</p>
+</div>
+<div class="cdi-flow-row">
+  <div class="cdi-node"><strong>結果が数時間で出ない</strong></div>
+  <span class="cdi-flow-arrow" aria-hidden="true">→</span>
+  <p>重症例では、結果を待たずに治療を始める。</p>
+</div>
+</div>
+<figcaption>図7. 劇症で便が出ない・結果が間に合わないとき（模式図）</figcaption>
+</figure>
 <h3 id="dx-image">4-4. 画像と内視鏡</h3>
 <p>CT で最も多い所見は結腸壁の肥厚ですが、CD腸炎に特有ではありません。ほかに結腸の拡張、周りの脂肪織の濃度上昇、腹水、壁の層状構造（double-halo sign、target sign）が見られます。CT だけでは、虚血性大腸炎、サイトメガロウイルス腸炎、炎症性腸疾患などと確実には分けられません<span class="src vault">ICM2020-CDI</span>。</p>
 <p>生検を伴う軟性 S 状結腸鏡は、便検査が陰性なのに疑いが強いときや、悪化するときに使います。炎症の強い結腸は穿孔しやすいので、ルーチンには行いません<span class="src vault">ICM2020-CDI</span>。劇症では偽膜がほぼ必ず見られ、偽膜が無ければ別の原因を調べるべきとする著者の意見があります<span class="src vault">AGA2026</span>。</p>
@@ -6356,7 +6340,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </section>
   </div>
 </div>
-<figcaption>図6. 便検査の外の手がかり：急ぐとき、CT、内視鏡</figcaption>
+<figcaption>図8. 便検査の外の手がかり：急ぐとき、CT、内視鏡</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">略語：CT＝コンピュータ断層撮影。出典：ICM2020-CDI、AGA2026 をもとに作図。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の段は、便検査の結果を待てないときの手です。CT の所見は CD腸炎に特有ではありません。内視鏡は穿孔しやすいので、疑いが強いのに便検査が陰性のときや悪化するときに使います。</p>
@@ -6364,7 +6348,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="recur-dx">4-5. 再発の診断：出し直すのは「いったん治まって、また悪くなった」とき</h3>
 <p>覚えるのは1つです。検査を出し直すのは、下痢がいったん治まってまた悪くなったときだけで、決め手はトキシンです。</p>
-<p>再発は「治療を終えて8週以内に、24時間に3回以上の泥状便か水様便がぶり返すこと」です<span class="src vault">JAMA2025-rCDI</span><span class="src vault">AGA2026</span>。治療がうまくいっても、1週後に50%超の患者の便から毒素を作る CD が培養されます<span class="src vault">JAMA2025-rCDI</span>。症状の無い時期の検査陽性は保菌を見ているだけです（図7）。</p>
+<p>再発は「治療を終えて8週以内に、24時間に3回以上の泥状便か水様便がぶり返すこと」です<span class="src vault">JAMA2025-rCDI</span><span class="src vault">AGA2026</span>。治療がうまくいっても、1週後に50%超の患者の便から毒素を作る CD が培養されます<span class="src vault">JAMA2025-rCDI</span>。症状の無い時期の検査陽性は保菌を見ているだけです（図9）。</p>
 <details class="rd-ev"><summary>根拠を見る：再発の定義の比べ方（5つの文献）</summary>
 <p>「8週」の数え始めは、文献で少しずつ違います。AGA2026 は治療の終了から<span class="src vault">AGA2026</span>、日本のガイドラインは前回の発症から数えます<span class="src vault">JP-CDI2022</span>。IDSA/SHEA 2017 は「前のエピソードの陽性から2〜8週」とし、字のとおり読むと、治療を終えて2週に満たないぶり返しは再発に入りません。ただし、その扱いは明記されていません<span class="src vault">IDSA2017-CDI</span>。どの定義でも、下痢が無く検査だけ陽性のものは再発と数えません<span class="src vault">JP-CDI2022</span><span class="src vault">AGA2026</span>。</p>
 <div class="tablewrap">
@@ -6421,7 +6405,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p class="cd3-caution">毒素陰性でも、臨床的に強く疑うときは評価を続ける。</p>
   </div>
 </div>
-<figcaption>図7. <b>治療後の便検査の陽性：保菌と再発は症状で分ける</b><br><small>略語：CD＝<i>Clostridioides difficile</i>。出典：JAMA2025-rCDI、AGA2026。</small></figcaption>
+<figcaption>図9. <b>治療後の便検査の陽性：保菌と再発は症状で分ける</b><br><small>略語：CD＝<i>Clostridioides difficile</i>。出典：JAMA2025-rCDI、AGA2026。</small></figcaption>
 </figure>
 <p>場面ごとの答えを先にまとめます（表4）。理由はそのあとに書きます。</p>
 <div class="tablewrap">
@@ -6442,6 +6426,21 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <p><b>① 出し直すのは、下痢がいったん治まり、また悪くなったときだけです。</b>AGA2026 は、再発を疑って検査を出す場面を、1日3回以上の水様便がぶり返し、2日以上続くか悪化し、以前のエピソードと似ているときに限っています<span class="src vault">AGA2026</span>。治療しているのに下痢が続いているだけなら、それは再発ではありません。治療を始めて3日（遅くとも5日）で1日の軟便の回数が半分に減らなければ、初期治療が効いていない問題です。CD腸炎の治療薬への耐性はまれなので、他の感染や感染以外の原因を考えます<span class="src vault">AGA2026</span><span class="src vault">JAMA2025-rCDI</span>。</p>
 
+<figure class="fig cdi-cx" data-mo="none">
+<div class="cdi-map">
+<div class="cdi-flow-row">
+  <div class="cdi-node"><strong>治療中も続く</strong><div class="cdi-course" aria-hidden="true"><span></span></div></div>
+  <span class="cdi-flow-arrow" aria-hidden="true">→</span>
+  <p>初期治療への反応と、ほかの下痢の原因を確かめる。</p>
+</div>
+<div class="cdi-flow-row">
+  <div class="cdi-node"><strong>いったん治まってぶり返す</strong><div class="cdi-course" aria-hidden="true"><span></span><span class="cdi-remission"></span><span></span></div></div>
+  <span class="cdi-flow-arrow" aria-hidden="true">→</span>
+  <p>治療終了から8週以内に下痢がぶり返したら、再発を疑う。</p>
+</div>
+</div>
+<figcaption>図10. 再検査の前に下痢の経過を聞く（模式図）</figcaption>
+</figure>
 <p><b>② 出し直したら、決め手はトキシンです。</b>GDH と NAAT は、菌や毒素の遺伝子がいるかを見る検査で、治療が効いたあとも陽性に出ます。再発を疑うときも2段階で出し、便の中の毒素そのものを見るトキシン EIA を重く見ます<span class="src vault">JAMA2025-rCDI</span><span class="src vault">IDSA2017-CDI</span>。</p>
 <details class="rd-ev"><summary>根拠を見る：治療後も検査が陽性に残る割合</summary>
 <ul>
@@ -6692,7 +6691,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="inf4a5-note"><strong>どちらの道でも：</strong>症状が無ければ検査しない。治ったかを確かめる検査もしない。便の色と匂いでは見分けられない</p>
 </div>
-<figcaption>図8. 下痢が続くのか、ぶり返したのか：道を分けて読む</figcaption>
+<figcaption>図11. 下痢が続くのか、ぶり返したのか：道を分けて読む</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">略語：GDH＝グルタミン酸脱水素酵素、NAAT＝遺伝子を増やして見る検査、EIA＝酵素免疫測定法。出典：AGA2026、JAMA2025-rCDI、IDSA2017-CDI、Rao CID2013、Sugimoto ICHE2019 をもとに作図。</p>
 <p class="figread"><strong>図の読み方</strong> — 左は治療中も下痢が続く道で、再発ではなく初期治療への不応です。右はいったん治まってぶり返した道で、ここで初めて検査を出し直し、トキシンの結果を重く見ます。</p>
@@ -6716,7 +6715,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <section class="rd eh-chap" data-part="2">
 <!--eh+--><div class="eh-chap-open"><div class="eh-chap-h"><span class="eh-chap-n" aria-hidden="true">05</span><div><div class="eh-chap-k">PART 2 ｜ DIAGNOSIS &amp; SEVERITY</div><!--/eh+--><h2 id="severity"><span class="no">§5</span>重症度：検査値で「重症」、循環と腸で「劇症」</h2><!--eh+--></div></div><div class="eh-take"><div class="eh-take-ph"><img src="data:image/webp;base64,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" alt="ICUのベッドサイドで、医師の手が患者の腹部にそっと触れて張りを確かめている（イメージ）" loading="lazy" decoding="async"><span class="eh-photo-note">（イメージ）</span></div><div class="eh-take-b"><div class="eh-take-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>この章の3つ</div><ol><li><div><b>白血球とクレアチニンで重症</b><span>ICUではほかの理由でも上がる</span></div></li><li><div><b>血圧と腸で劇症</b><span>低血圧かショック、イレウス、巨大結腸のどれか</span></div></li><li><div><b>下痢が止まって腹が張ったら危ない</b><span>診察と画像で結腸の拡張を確かめる</span></div></li></ol></div></div></div><!--/eh+-->
-<p class="rd-lead">重症度で治療の強さと外科を呼ぶ時期が変わります。ただし、CD腸炎には前向きに検証された重症度の基準がありません<span class="src vault">ICM2020-CDI</span><span class="src vault">AGA2026</span>。以下は各ガイドラインが引いた線です（表5、図9）。</p>
+<p class="rd-lead">重症度で治療の強さと外科を呼ぶ時期が変わります。ただし、CD腸炎には前向きに検証された重症度の基準がありません<span class="src vault">ICM2020-CDI</span><span class="src vault">AGA2026</span>。以下は各ガイドラインが引いた線です（表5、図12）。</p>
 <div class="tablewrap">
 <table class="wide rs-cards st-one">
 <caption>表5｜CD腸炎の重症度</caption>
@@ -6790,7 +6789,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   </div>
   <p class="cd2-sv-source">出典：AGA2026、ICM2020-CDI（§5、§6-1、§6-3、§6-4）。乳酸値・手術時期はICM2020-CDI（ESCMID 2014を引用）。</p>
 </div>
-<figcaption>図9. <b>重症度の階段と、外科を呼ぶ窓</b><br><small>乳酸の値と時間は ICM2020-CDI（ESCMID 2014 を引用）。出典：AGA2026、ICM2020-CDI。</small></figcaption>
+<figcaption>図12. <b>重症度の階段と、外科を呼ぶ窓</b><br><small>乳酸の値と時間は ICM2020-CDI（ESCMID 2014 を引用）。出典：AGA2026、ICM2020-CDI。</small></figcaption>
 </figure>
 <p>ICU では、白血球もクレアチニンも CD腸炎以外の理由で上がります。この基準を ICU の患者に当てはめると、多くが自動的に「重症」になり、ICU での特異度は検証されていません<span class="src vault">ICM2020-CDI</span>。ACG（American College of Gastroenterology：米国の消化器の学会）の2013年版や ESCMID（欧州臨床微生物感染症学会）の2014年版の基準では、ICU への入室そのものが重症の項目に入っていました<span class="src vault">JP-CDI2022</span>。日本のガイドラインは、どの重症度の定義も推奨できないとしています<span class="src vault">JP-CDI2022</span>。数字より、劇症の徴候（血圧が下がる、腸が動かない、結腸が広がる）を見逃さないことが大切です。</p>
 <details class="rd-ev"><summary>根拠を見る：Zar の重症度の点数（2007年の RCT で使われたもの）</summary>
@@ -6868,6 +6867,21 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </ul>
 <p>略語：RR＝相対リスク（ここではバンコマイシンの臨床効果をメトロニダゾールと比べたもの。1を超えるとバンコマイシンがまさる）、CI＝信頼区間、VRE＝バンコマイシン耐性腸球菌。</p>
 <p>この数値は日本の RCT のメタ解析（Igarashi 2018）と同じです<span class="src ext">Igarashi JIC2018</span>。非重症の RR 1.09 は95% CI の下限が 1.00 ちょうどで、「差が無い」とも「わずかにバンコマイシンがまさる」とも読める境目です。ガイドラインは前者を取りました。IDSA/SHEA 2017 は、バンコマイシンやフィダキソマイシンが手に入りにくい場に限って、非重症の初発にメトロニダゾールを使ってよいとしています<span class="src vault">IDSA2017-CDI</span>。重症と劇症では使い分けの余地はなく、ICU の患者はほとんどが重症に入ります（§5）。</p>
+<figure class="fig cdi-cx" data-mo="none">
+<div class="cdi-map">
+<div class="cdi-flow-row">
+  <div class="cdi-node"><strong>日本のガイドライン</strong></div>
+  <span class="cdi-flow-arrow" aria-hidden="true">→</span>
+  <p>非重症の初発には<strong>メトロニダゾール</strong>を勧める。</p>
+</div>
+<div class="cdi-flow-row">
+  <div class="cdi-node"><strong>AGA2026</strong></div>
+  <span class="cdi-flow-arrow" aria-hidden="true">→</span>
+  <p>初発には<strong>フィダキソマイシン</strong>を優先する。経口バンコマイシンも選択肢。</p>
+</div>
+</div>
+<figcaption>図13. 非重症の初発で推奨が分かれる（模式図）</figcaption>
+</figure>
 <p>フィダキソマイシンの位置も、日本と米国で違います。日本のガイドラインは、日本人を含む第III相試験で持続的治癒の非劣性が検証されていないとして、初発の第一選択には使わないことを弱く勧めています。ただし、再発の危険が高い患者には初発から勧められるとしています<span class="src vault">JP-CDI2022</span>。AGA2026 は初発からフィダキソマイシンを優先します<span class="src vault">AGA2026</span>。</p>
 <ul>
 <li>Igarashi 2018（RCT 5本のメタ解析）：全体の治療効果はバンコマイシンとメトロニダゾールで差なし（RR 1.08、95% CI 0.99〜1.17）。非重症も差なし（RR 1.09、95% CI 1.00〜1.19、p＝0.06）。重症はバンコマイシンがまさる（RR 1.19、95% CI 1.02〜1.39）。再発率、有害事象にも差なし<span class="src ext">Igarashi JIC2018</span></li>
@@ -7159,7 +7173,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="inf4a6-footer">メトロニダゾールは、劇症でバンコマイシンと併せるとき以外には勧められていない（AGA2026）。日本のガイドラインは非重症の初発にメトロニダゾールを勧める</p>
 </div>
-<figcaption>図10. 初発の治療：始めて3日で効き目を見る</figcaption>
+<figcaption>図14. 初発の治療：始めて3日で効き目を見る</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">略語：AGA＝米国消化器病学会。出典：AGA2026、ICM2020-CDI、JAMA2025-rCDI、JP-CDI2022 をもとに作図。国内の添付文書との違いは表7。</p>
 <p class="figread"><strong>図の読み方</strong> — 原因の抗菌薬を見直してから、CD に効く薬を10日使います。3日（遅くとも5日）で便の回数が半分以上減らなければ、他の原因を探します。</p>
@@ -7178,7 +7192,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 
 <h3 id="recur">6-2. 再発：1回目は前回と別の薬、2回目以降は FMT</h3>
-<p>再発の治療は、何回目の再発かで選びます（図11）<span class="src vault">JAMA2025-rCDI</span><span class="src vault">AGA2026</span>。</p>
+<p>再発の治療は、何回目の再発かで選びます（図15）<span class="src vault">JAMA2025-rCDI</span><span class="src vault">AGA2026</span>。</p>
 <figure class="fig" data-mo="none">
 <div class="cd2-root cd2-rc-root" role="group" aria-label="再発回数と前回の薬による治療選択">
   <p class="cd2-rc-entry">初発 → 1回目の再発 → 2回目以降の再発</p>
@@ -7258,7 +7272,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p>出典：JAMA2025-rCDI、AGA2026。</p>
   </div>
 </div>
-<figcaption>図11. <b>再発の回数で選ぶ治療</b><br><small>略語：FMT＝糞便微生物叢移植。出典：JAMA2025-rCDI、AGA2026。</small></figcaption>
+<figcaption>図15. <b>再発の回数で選ぶ治療</b><br><small>略語：FMT＝糞便微生物叢移植。出典：JAMA2025-rCDI、AGA2026。</small></figcaption>
 </figure>
 <ul>
 <li><b>1回目の再発</b>：前回と別の薬を使います。前回がフィダキソマイシンならバンコマイシンの漸減パルス法か延長フィダキソマイシン、前回がバンコマイシンならフィダキソマイシン10日か延長フィダキソマイシンです<span class="src vault">AGA2026</span>。日本のガイドラインは、再発にバンコマイシン内服 125 mg 1日4回10〜14日を弱く勧め、漸減パルス法は再発を繰り返すときに考えるとしています<span class="src vault">JP-CDI2022</span>。</li>
@@ -7283,6 +7297,37 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <p class="rd-note">出典：<span class="src vault">OpTION</span>。略語：RCT＝ランダム化比較試験。</p>
 <p>漸減パルス法とバンコマイシンの差は14.7ポイントでしたが、事前に決めた有意水準には届きませんでした。再発に10日の標準量を使うと、どちらの薬でも半分を超える患者が59日目まで治まったままでいられなかったことになります。</p>
+<figure class="fig cdi-cx" data-mo="none" data-cdi-play>
+
+<div class="cdi-controls">
+  <button type="button" data-cdi-pause>再生</button>
+  <button type="button" data-cdi-restart>もう一度</button>
+  <div class="cdi-rail" aria-hidden="true"><span></span></div>
+</div>
+<div class="cdi-legend">
+  <span><i class="cdi-treatment" aria-hidden="true"></i>投薬</span>
+  <span><i class="cdi-follow-up" aria-hidden="true"></i>治療終了後の観察</span>
+</div>
+<div class="cdi-strip cdi-map">
+  <div class="cdi-panel cdi-time-row">
+    <strong class="cdi-label">治療開始から59日</strong>
+    <div class="cdi-plot-key">
+      <div>漸減パルス法</div><div class="cdi-plot"><div style="--end: 32" data-cdi-align="start" aria-hidden="true"><i class="cdi-treatment"></i><i class="cdi-follow-up"></i></div></div>
+      <div>標準量10日</div><div class="cdi-plot"><div style="--end: 11" data-cdi-align="start" aria-hidden="true"><i class="cdi-treatment"></i><i class="cdi-follow-up"></i></div></div>
+    </div>
+    <p>開始日をそろえる。漸減パルス法は31日目まで投薬しており、終了後の観察日数は群で異なる。</p>
+  </div>
+  <div class="cdi-panel cdi-time-row">
+    <strong class="cdi-label">治療終了から28日</strong>
+    <div class="cdi-plot-key">
+      <div>漸減パルス法</div><div class="cdi-plot"><div style="--end: 32" data-cdi-align="end" aria-hidden="true"><i class="cdi-treatment"></i><i class="cdi-follow-up"></i></div></div>
+      <div>標準量10日</div><div class="cdi-plot"><div style="--start: 22; --end: 32" data-cdi-align="end" aria-hidden="true"><i class="cdi-treatment"></i><i class="cdi-follow-up"></i></div></div>
+    </div>
+    <p>終了日を起点にし、投薬を終えた後の観察期間をそろえる。</p>
+  </div>
+</div>
+<figcaption>図16. OpTION の二つの評価の起点（模式図）</figcaption>
+</figure>
 <details class="rd-ev"><summary>根拠を見る：OpTION 試験の中身</summary>
 <p>試験の概要：1回目と2回目の再発で、漸減パルス法、フィダキソマイシン10日、バンコマイシン10日を直接比べた二重盲検 RCT（OpTION、米国の退役軍人病院33施設、308例）が2026年に出ました。59日目まで下痢が治まったままだった割合（持続臨床反応）は、漸減パルス法58.6%、バンコマイシン44.1%でした。差は14.7ポイント（95% CI 0.6〜28.8、P＝0.04）でしたが、事前に決めた有意水準 0.0255 には届きませんでした。フィダキソマイシン10日はバンコマイシン10日と同じ44.1%でした<span class="src vault">OpTION</span>。再発に10日の標準量を使うと、フィダキソマイシンでもバンコマイシンでも、半分を超える患者が59日目まで治まったままでいられなかったことになります。</p>
 <p>漸減パルス法の差は、主に治療中と治療の直後に出ています。漸減パルス法は31日目まで薬を飲むので、59日目の評価では治療後の観察が28日しかありません。治療の終了から28日でそろえると、58.9%対50.0%（差8.9ポイント、95% CI −6.9〜24.8）に縮みました。漸減パルス法の群では、治療を終えた31日目から38日目に再発が増えています<span class="src vault">OpTION</span>。</p>
@@ -7574,7 +7619,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p class="inf4a10-secondary">再発の比較は副次評価で、多重性を調整していない</p>
   </div>
 </div>
-<figcaption>図12. OpTION：漸減パルス法の差は、時間がたつと縮む</figcaption>
+<figcaption>図17. OpTION：漸減パルス法の差は、時間がたつと縮む</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">略語：CI＝信頼区間。出典：OpTION をもとに作図。再発の比較は副次評価で、多重性を調整していない。</p>
 <p class="figread"><strong>図の読み方</strong> — 38日までは漸減パルス法の再発が少なく見えますが、90日までには差が縮みます。漸減パルス法は31日目まで薬を飲むので、差の多くは治療中と治療の直後に出ています。</p>
@@ -7806,7 +7851,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p class="inf4a7-note">経口バンコマイシンは全身にほとんど吸収されない。ただし腎不全などで血中濃度が上がった報告があり、トラフ濃度を測ってもよい</p>
   </div>
 </div>
-<figcaption>図13. 劇症の最初の48時間</figcaption>
+<figcaption>図18. 劇症の最初の48時間</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">略語：FMT＝糞便微生物叢移植、AGA＝米国消化器病学会。出典：AGA2026、IDSA2017-CDI をもとに作図。国内の添付文書との違いは表7。</p>
 <p class="figread"><strong>図の読み方</strong> — 始めるときは左の段の手を同時に打ちます。48時間で見直し、反応しないか悪化していれば、FMT か結腸切除を考えます。</p>
@@ -7824,6 +7869,27 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </ul>
 <p>どちらも後ろ向きで、術式は患者の状態を見て選ばれています。腸の穿孔や虚血があればループ回腸瘻は使えません<span class="src vault">ICM2020-CDI</span>。OR＝オッズ比、CI＝信頼区間。</p>
 </details>
+<figure class="fig cdi-cx" data-mo="none" data-cdi-play>
+
+<div class="cdi-controls">
+  <button type="button" data-cdi-pause>再生</button>
+  <button type="button" data-cdi-restart>もう一度</button>
+  <div class="cdi-rail" aria-hidden="true"><span></span></div>
+</div>
+<div class="cdi-strip cdi-map">
+<div class="cdi-panel cdi-flow-row">
+  <div class="cdi-node cdi-timing-marker"><strong>全身毒性が出た時点</strong></div>
+  <span class="cdi-flow-arrow" aria-hidden="true">→</span>
+  <p>外科へ相談する。</p>
+</div>
+<div class="cdi-panel cdi-flow-row">
+  <div class="cdi-node cdi-timing-marker"><strong>積極的な内科治療</strong><p>開始から48時間</p></div>
+  <span class="cdi-flow-arrow" aria-hidden="true">→</span>
+  <p>反応しないか悪化したら、FMT か結腸切除を考える。</p>
+</div>
+</div>
+<figcaption>図19. 外科への相談と治療反応の見直しは時点が違う（模式図）</figcaption>
+</figure>
 <div class="box warn"><p><strong>外科を呼ぶのは「乳酸 5 mmol/L を超える前」</strong>：手術は乳酸が 5 mmol/L を超える前に行い、内科治療に反応しない患者では全身毒性が出てから48〜72時間以内の早い結腸切除がよい転帰と関連します<span class="src vault">ICM2020-CDI</span>。乳酸を追って「まだ待てる」と考えている間に窓が閉じます。全身毒性が出た時点で外科に声をかけてください。</p></div>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <style id="cx-inf4a8">.inf4a8 {
@@ -8132,7 +8198,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
   </div>
 </div>
-<figcaption>図14. 外科：いつ呼び、どの術式か</figcaption>
+<figcaption>図20. 外科：いつ呼び、どの術式か</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">略語：OR＝オッズ比、CI＝信頼区間、IDSA/SHEA＝米国感染症学会と米国医療疫学学会。出典：ICM2020-CDI、IDSA2017-CDI、Stewart Colorectal Dis 2013、Ferrada J Trauma Acute Care Surg 2017、Juo JAMA Surg 2019 をもとに作図。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の段の目印が出たら外科を呼びます。術式を比べた研究は後ろ向きだけで、結果は割れています。</p>
@@ -8334,7 +8400,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   <p class="inf4a9-band inf4a9-safety"><strong>重篤な有害事象は1.4%。</strong>FMT に確実に関連した死亡4例のうち3例は誤嚥か逆流。ICU で鎮静下に上部消化管から入れるなら、先に気道の守りを確かめる</p>
   <p class="inf4a9-band inf4a9-japan"><strong>日本のガイドライン：</strong>安全性をまだ評価できないとして、行わないことを弱く勧めています。糞便微生物製剤は未承認。</p>
 </div>
-<figcaption>図15. FMT の根拠は場面で厚さが違う</figcaption>
+<figcaption>図21. FMT の根拠は場面で厚さが違う</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">略語：FMT＝糞便微生物叢移植、RCT＝ランダム化比較試験、CI＝信頼区間。出典：JAMA2025-rCDI、AGA2026、JP-CDI2022 をもとに作図。</p>
 <p class="figread"><strong>図の読み方</strong> — 左の色の帯が根拠の厚さです。再発の予防ではランダム化試験で確立していますが、劇症では観察研究までです。重度の免疫不全では避けます。</p>
@@ -8543,7 +8609,85 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 
 </main>
-</div><script id="rs-tools-js">
+</div><script id="cdi-cx-player">
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const print = matchMedia('print');
+  const stepTime = 2400;
+  const startInView = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      startInView.unobserve(entry.target);
+      entry.target.closest('figure').cdiStart();
+    }
+  }, {threshold: .1});
+  for (const figure of document.querySelectorAll('.cdi-cx[data-cdi-play]')) {
+    const panels = [...figure.querySelectorAll('.cdi-panel')];
+    const details = [...figure.querySelectorAll('[data-cdi-detail]')];
+    const pause = figure.querySelector('[data-cdi-pause]');
+    const restart = figure.querySelector('[data-cdi-restart]');
+    const progress = figure.querySelector('.cdi-rail span');
+    const strip = figure.querySelector('.cdi-strip');
+    const duration = stepTime * panels.length;
+    let elapsed = 0, last = 0, frame = 0, running = false;
+    function draw() {
+      const stage = Math.min(panels.length - 1, Math.floor(elapsed / stepTime));
+      panels.forEach((panel, i) => panel.toggleAttribute('data-cdi-active', i === stage));
+      details.forEach((detail, i) => detail.toggleAttribute('data-cdi-detail-active', i === stage));
+      progress.style.transform = 'scaleX(' + (elapsed / duration) + ')';
+    }
+    function stop() {
+      running = false;
+      cancelAnimationFrame(frame);
+      pause.textContent = '再生';
+    }
+    function tick(now) {
+      if (!running) return;
+      if (last) elapsed = Math.min(duration, elapsed + now - last);
+      last = now;
+      draw();
+      if (elapsed === duration) stop();
+      else frame = requestAnimationFrame(tick);
+    }
+    function play() {
+      if (running || reduced.matches || print.matches) return;
+      if (elapsed >= duration) elapsed = 0;
+      draw();
+      last = 0;
+      running = true;
+      pause.textContent = '一時停止';
+      frame = requestAnimationFrame(tick);
+    }
+    function setup() {
+      stop();
+      startInView.unobserve(strip);
+      const motion = !(reduced.matches || print.matches);
+      figure.toggleAttribute('data-cdi-ready', motion);
+      if (motion) startInView.observe(strip);
+      else {
+        panels.forEach(panel => panel.removeAttribute('data-cdi-active'));
+        details.forEach(detail => detail.removeAttribute('data-cdi-detail-active'));
+      }
+    }
+    figure.cdiStart = play;
+    pause.addEventListener('click', () => {
+      startInView.unobserve(strip);
+      if (running) stop();
+      else play();
+    });
+    restart.addEventListener('click', () => {
+      startInView.unobserve(strip);
+      stop();
+      elapsed = 0;
+      play();
+    });
+    reduced.addEventListener('change', setup);
+    print.addEventListener('change', setup);
+    setup();
+  }
+})();
+</script>
+<script id="rs-tools-js">
 (function(){
   var cp=document.getElementById('rs-copy');
   if(cp){cp.addEventListener('click',function(){

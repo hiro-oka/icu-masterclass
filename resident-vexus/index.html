@@ -5894,7 +5894,7 @@ body.eh .eh-refs{border-top:0}
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ CIRCULATION</p>
     <h1 id="top">VExUS<small>静脈うっ血を測って輸液の上限を決める — なぜ測るか・1人でできる手順・4か所の当て方と画面と波形・判定・よくある失敗・練習問題・使いどころ・エビデンス・落とし穴</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-15</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-18</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <a class="eh-btn" href="https://hiro-oka.github.io/icu-masterclass/resident-vexus-lecture/">🎞 スライド</a>
@@ -7605,83 +7605,206 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p class="rd-lead">正常はS波がD波より大きく、ともに基線の下にあります（図14、15）。軽度はS波がD波より小さいが、基線の下に残ります。重度はS波が逆転して基線の上に出て、基線の下にはD波だけが残ります<span class="src vault">Assavapokee UltrasoundJ2024</span>。</p>
 <p>肝静脈は右房のすぐ手前にあり、弁が無いので、波形は右房圧の波形を上下に裏返した形になります。心房が収縮すると血液が少し肝臓へ戻り（a波。AR波とも呼ぶ）、心室の収縮期に右房圧が下がる谷（x谷）で血液が右房へ流れ込み（S波）、三尖弁が開いて右房圧がもう一度下がる谷（y谷）で流れ込みます（D波）（図13）。右房圧が上がって右房が血液を受け止められなくなると、収縮期の流入が減って拡張期が主になり、S波が小さくなり、最後は逆転します<span class="src ext">Huard AIC2026</span><span class="src ext">Guinot CritCare2025</span>。S波の大きさは三尖弁輪の動き、つまり右室の収縮にも左右されるので、S＜DやS波の逆転は、容量が多いことよりも先に、右室の機能と三尖弁逆流を映していると考えます<span class="src ext">Guinot CritCare2025</span>。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
-<div class="rbvexus10">
-  <div class="rbvexus10-header">
-    <p class="rbvexus10-title">右房圧と肝静脈を時間でそろえる（正常）</p>
-    <p class="rbvexus10-subtitle">x谷の真下にS波、y谷の真下にD波</p>
-  </div>
+<style>
+  figure.fig .vxsync {
+    font:inherit; font-family:"Noto Sans JP",sans-serif; line-height:1.55;
+    color:var(--ts-ink); background:var(--ts-paper); text-align:start;
+    max-inline-size:54rem; margin-inline:auto;
+  }
+  .vxsync p {margin:0}
+  .vxsync .vx-title {font-size:1.1em; font-weight:700; margin-block-end:.5em}
+  .vxsync .vx-note {margin-block-start:.65em; font-size:.88em}
+  .vxsync .vx-controls {display:flex; flex-wrap:wrap; gap:.5em; margin-block:.55em}
+  .vxsync .vx-controls[hidden] {display:none}
+  .vxsync button {
+    font:inherit; color:inherit; background:var(--ts-paper);
+    border:1px solid var(--ts-sub); border-radius:.4em; padding:.25em .65em; cursor:pointer;
+  }
+  .vxsync button:focus-visible {outline:2px solid var(--ts-teal); outline-offset:2px}
+  .vxsync .vx-row {padding:.35em 0; border-block-start:1px solid var(--ts-line)}
+  .vxsync .vx-row h3,.vxsync .vx-panel h3 {font:inherit; font-weight:700; margin:0 0 .2em}
+  .vxsync .vx-plot {position:relative; --vx-trace:var(--ts-teal)}
+  .vxsync .vx-plot[data-pressure] {--vx-trace:var(--ts-violet)}
+  .vxsync .vx-plot[data-ecg] {--vx-trace:var(--ts-sub)}
+  .vxsync .vx-plot[data-severe] {--vx-trace:var(--ts-red)}
+  .vxsync .vx-plot svg {display:block; width:100%; height:4.6em; max-width:none; overflow:visible}
+  .vxsync .vx-plot :is(path,line,circle) {vector-effect:non-scaling-stroke}
+  .vxsync .vx-trace {fill:none; stroke:var(--vx-trace); stroke-width:2.8; stroke-linecap:round}
+  .vxsync .vx-grid {fill:none; stroke:var(--ts-line); stroke-width:1}
+  .vxsync .vx-axis {fill:none; stroke:var(--ts-sub); stroke-width:1}
+  .vxsync .vx-guide {fill:none; stroke:var(--ts-sub); stroke-width:1; stroke-dasharray:3 4}
+  .vxsync .vx-fill {fill:var(--vx-trace); fill-opacity:.12}
+  .vxsync .vx-labels {position:relative; height:1.6em; font-size:.9em}
+  .vxsync .vx-labels span {position:absolute; left:var(--x); transform:translateX(-50%); white-space:nowrap}
+  .vxsync .vx-direction {display:flex; justify-content:space-between; flex-wrap:wrap; gap:.1em .75em; font-size:.9em}
+  .vxsync .vx-time {color:var(--ts-sub); text-align:end; font-size:.9em; margin-block:.3em}
+  .vxsync .vx-cursor {
+    display:none; position:absolute; z-index:1; pointer-events:none;
+    inset-block:0; inset-inline-start:var(--vx-position,0%);
+    border-inline-start:1px solid var(--ts-sub);
+  }
+  .vxsync[data-running] .vx-cursor,.vxsync[data-paused] .vx-cursor {display:block}
+  .vxsync .vx-point {
+    display:none; position:absolute; left:var(--vx-position,0%); top:var(--vx-point-y,50%);
+    width:.58em; height:.58em; transform:translate(-50%,-50%); z-index:2; pointer-events:none;
+    border-radius:50%; background:var(--vx-trace); border:2px solid var(--ts-paper);
+  }
+  .vxsync:is([data-running],[data-paused]) .vx-point {display:block}
+  .vxsync .vx-panel-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.95em}
+  .vxsync .vx-panel {min-width:0; border-block-start:2px solid var(--ts-line); padding-block:.45em}
+  .vxsync .vx-scale {position:relative; margin:.7em 0 0 2.3em}
+  .vxsync .vx-scale .vx-plot svg {height:5.5em}
+  .vxsync .vx-ticks {position:absolute; inset-block:0; inset-inline-end:calc(100% + .4em); width:2em}
+  .vxsync .vx-ticks span {position:absolute; top:var(--y); right:0; transform:translateY(-50%); font-size:.88em}
+  .vxsync .vx-xticks {display:flex; justify-content:space-between; margin-inline-start:2.3em; font-size:.88em}
+  .vxsync .vx-formula {margin-block-start:.45em; font-weight:700}
+  .vxsync .vx-detail {font-size:.9em}
+  @media screen and (max-width:720px) {
+    .vxsync .vx-panel-grid {grid-template-columns:minmax(0,1fr); gap:.55em}
+  }
+  @media print {
+    .vxsync .vx-controls,.vxsync .vx-cursor,.vxsync .vx-point {display:none!important}
+    .vxsync .vx-panel,.vxsync .vx-row {break-inside:avoid}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .vxsync .vx-controls,.vxsync .vx-cursor,.vxsync .vx-point {display:none!important}
+  }
+</style>
 
-  <div class="rbvexus10-plot">
-    <svg class="rbvexus10-waveforms" width="1000" height="560" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
-      <path class="rbvexus10-baseline" d="M 0 437 H 1000" />
-      <path class="rbvexus10-guides" d="M 216 313 V 526 M 418 305 V 497" />
-
-      <path class="rbvexus10-ecg-line" d="
-        M 0 118 H 29
-        C 42 118 48 96 62 96 S 82 118 98 118
-        H 150 L 160 126 L 174 73 L 185 138 L 197 118
-        H 233 C 250 118 257 87 278 87 S 309 118 328 118
-        H 414
-        C 427 118 433 96 447 96 S 467 118 483 118
-        H 535 L 545 126 L 559 73 L 570 138 L 582 118
-        H 618 C 635 118 642 87 663 87 S 694 118 713 118
-        H 1000" />
-
-      <path class="rbvexus10-atrial-line" d="
-        M 0 265 H 49
-        C 71 265 78 217 102 217
-        C 128 217 165 313 216 313
-        C 263 313 297 223 330 223
-        C 363 223 382 305 418 305
-        C 429 305 436 294 443 281
-        C 456 256 467 217 487 217
-        C 513 217 550 313 601 313
-        C 648 313 682 223 715 223
-        C 748 223 767 305 803 305
-        C 822 305 839 265 866 265
-        H 1000" />
-
-      <path class="rbvexus10-hepatic-line" d="
-        M 0 437 H 48
-        C 67 437 83 408 102 408
-        C 140 408 175 526 216 526
-        C 261 526 291 440 330 440
-        C 362 440 384 497 418 497
-        C 437 497 452 408 487 408
-        C 525 408 560 526 601 526
-        C 646 526 676 440 715 440
-        C 747 440 769 497 803 497
-        C 811 497 814 437 831 437
-        H 1000" />
-    </svg>
-
-    <div class="rbvexus10-ecg">
-      <p class="rbvexus10-row-title">心電図</p>
-      <span class="rbvexus10-label" style="--rbvexus10-x:6.2%; --rbvexus10-y:13.4%">P</span>
-      <span class="rbvexus10-label" style="--rbvexus10-x:17.4%; --rbvexus10-y:9.3%">QRS</span>
-      <span class="rbvexus10-label" style="--rbvexus10-x:27.8%; --rbvexus10-y:11.8%">T</span>
-    </div>
-
-    <div class="rbvexus10-atrial">
-      <p class="rbvexus10-row-title" style="--rbvexus10-y:25.8%">右房圧</p>
-      <span class="rbvexus10-label" style="--rbvexus10-x:10.2%; --rbvexus10-y:34.7%">a波</span>
-      <span class="rbvexus10-label" style="--rbvexus10-x:21.6%; --rbvexus10-y:50.5%">x谷</span>
-      <span class="rbvexus10-label" style="--rbvexus10-x:33%; --rbvexus10-y:35.7%">v波</span>
-      <span class="rbvexus10-label" style="--rbvexus10-x:37.6%; --rbvexus10-y:57.4%">y谷</span>
-    </div>
-
-    <div class="rbvexus10-hepatic">
-      <p class="rbvexus10-row-title" style="--rbvexus10-y:60.8%">肝静脈</p>
-      <span class="rbvexus10-label" style="--rbvexus10-x:10.2%; --rbvexus10-y:68.9%">a波</span>
-      <span class="rbvexus10-label" style="--rbvexus10-x:21.6%; --rbvexus10-y:97.3%">S波</span>
-      <span class="rbvexus10-label" style="--rbvexus10-x:41.8%; --rbvexus10-y:92.3%">D波</span>
-      <span class="rbvexus10-direction" style="--rbvexus10-y:75.1%">↑肝臓へ</span>
-      <span class="rbvexus10-direction" style="--rbvexus10-y:83.6%">↓心臓へ</span>
-    </div>
-  </div>
-
-  <p class="rbvexus10-note">模式図。肝静脈は基線の下＝心臓へ向かう流れ、上＝肝臓へ戻る流れ（a波）。右房圧に目盛りは付けていない</p>
+<div class="vxsync" data-duration="5800">
+  <p class="vx-title">心電図・右房圧・肝静脈を同じ時点で読む</p>
+  
+<div class="vx-controls" hidden>
+  <button type="button" data-vx-pause>一時停止</button>
+  <button type="button" data-vx-replay>もう一度</button>
 </div>
+
+  <div class="vx-row">
+    <h3>心電図</h3><div class="vx-labels"><span style="--x:13.48%">P</span><span style="--x:37.83%">QRS</span><span style="--x:60.43%">T</span></div><div class="vx-plot" data-ecg>
+      <svg viewBox="0 62 460 84" preserveAspectRatio="none" aria-hidden="true">
+        <path class="vx-grid" d="M0 118H460"/><path class="vx-trace" d="M0 118H29 C42 118 48 96 62 96S82 118 98 118H150 L160 126 174 73 185 138 197 118H233 C250 118 257 87 278 87S309 118 328 118H460"/>
+      </svg>
+      <span class="vx-cursor" aria-hidden="true"></span>
+      <span class="vx-point" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="vx-row">
+    <h3>右房圧（相対値）</h3><div class="vx-labels"><span style="--x:22.17%">a波</span><span style="--x:46.96%">x谷</span><span style="--x:71.74%">v波</span><span style="--x:90.87%">y谷</span></div><div class="vx-plot" data-pressure>
+      <svg viewBox="0 204 460 121" preserveAspectRatio="none" aria-hidden="true">
+        <path class="vx-guide" d="M216 204V325 M418 204V325"/><path class="vx-trace" d="M0 265H49 C71 265 78 217 102 217 C128 217 165 313 216 313 C263 313 297 223 330 223 C363 223 382 305 418 305 C437 305 446 277 460 265"/>
+      </svg>
+      <span class="vx-cursor" aria-hidden="true"></span>
+      <span class="vx-point" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="vx-row">
+    <h3>肝静脈の流速（相対値）</h3>
+    <p class="vx-direction"><span>基線の上：肝臓へ</span><span>基線の下：心臓へ</span></p>
+    <div class="vx-plot" >
+      <svg viewBox="0 398 460 139" preserveAspectRatio="none" aria-hidden="true">
+        <path class="vx-axis" d="M0 437H460"/><path class="vx-guide" d="M216 398V537 M418 398V537"/><path class="vx-trace" d="M0 437H48 C67 437 83 408 102 408 C140 408 175 526 216 526 C261 526 291 440 330 440 C362 440 384 497 418 497 C437 497 450 450 460 437"/>
+      </svg>
+      <span class="vx-cursor" aria-hidden="true"></span>
+      <span class="vx-point" aria-hidden="true"></span>
+    </div><div class="vx-labels"><span style="--x:22.17%">a波</span><span style="--x:46.96%">S波</span><span style="--x:90.87%">D波</span></div>
+  </div>
+  <p class="vx-time">時間 →（心周期の模式図）</p>
+  <p class="vx-note">縦の破線は、x谷とS波、y谷とD波の時点を結びます。右房圧に目盛りは付けていません。</p>
+</div>
+
+<script>
+(() => {
+  const figure = document.currentScript.closest('figure');
+  const player = figure.querySelector('.vxsync');
+  const controls = player.querySelector('.vx-controls');
+  const pause = controls.querySelector('[data-vx-pause]');
+  const replay = controls.querySelector('[data-vx-replay]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = Number(player.dataset.duration);
+  const plots = Array.from(player.querySelectorAll('.vx-plot'), plot => {
+    const svg = plot.querySelector('svg');
+    const path = svg.querySelector('.vx-trace');
+    const box = svg.viewBox.baseVal;
+    return {plot, path, box, length:path.getTotalLength()};
+  });
+  let elapsed = 0;
+  let previous = null;
+  let frame = 0;
+  function draw(progress) {
+    player.style.setProperty('--vx-position', (100 * progress) + '%');
+    for (const {plot, path, box, length} of plots) {
+      const targetX = box.x + progress * box.width;
+      let low = 0;
+      let high = length;
+      // Find the point at this time, independent of the steepness of each trace.
+      for (let i = 0; i < 14; i++) {
+        const middle = (low + high) / 2;
+        if (path.getPointAtLength(middle).x < targetX) low = middle;
+        else high = middle;
+      }
+      const point = path.getPointAtLength((low + high) / 2);
+      plot.style.setProperty('--vx-point-y', (100 * (point.y - box.y) / box.height) + '%');
+    }
+  }
+  function halt() {
+    cancelAnimationFrame(frame);
+    previous = null;
+    delete player.dataset.running;
+  }
+  function animate(timestamp) {
+    if (previous !== null) elapsed = Math.min(duration, elapsed + timestamp - previous);
+    previous = timestamp;
+    draw(elapsed / duration);
+    if (elapsed < duration) frame = requestAnimationFrame(animate);
+    else {
+      halt();
+      pause.textContent = '再生終了';
+      pause.disabled = true;
+    }
+  }
+  function start() {
+    if (reduced.matches) return;
+    halt();
+    delete player.dataset.paused;
+    player.dataset.running = '';
+    pause.disabled = false;
+    pause.textContent = '一時停止';
+    frame = requestAnimationFrame(animate);
+  }
+  pause.addEventListener('click', () => {
+    if ('running' in player.dataset) {
+      halt();
+      player.dataset.paused = '';
+      pause.textContent = '再開';
+    } else start();
+  });
+  replay.addEventListener('click', () => {
+    elapsed = 0;
+    draw(0);
+    start();
+  });
+  function motionPreference() {
+    halt();
+    delete player.dataset.paused;
+    controls.hidden = reduced.matches;
+    if (!reduced.matches) {
+      elapsed = 0;
+      pause.disabled = false;
+      pause.textContent = '再生';
+    }
+  }
+  motionPreference();
+  reduced.addEventListener('change', motionPreference);
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting) && !reduced.matches) {
+      start();
+      observer.disconnect();
+    }
+  }, {threshold:0.25});
+  observer.observe(player);
+  replay.addEventListener('click', () => observer.disconnect());
+})();
+</script>
 <figcaption>図13. 右房圧の波形と肝静脈の波形（正常）。右房圧が下がる2つの谷で、血液が右房へ流れ込む。Huard Ann Intensive Care 2026 の記載をもとに作図。略語：a波＝心房収縮の波、S波＝心室収縮期の波、D波＝心室拡張期の波、P、QRS、T＝心電図のP波、QRS波、T波</figcaption>
 </figure>
 <p class="figread"><strong>図の読み方</strong> — x谷の真下にS波、y谷の真下にD波があります。右房圧が高くなってx谷が浅くなると、S波が小さくなります。</p>
@@ -7864,12 +7987,229 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <h3 id="rs-s5-2">5-2. 波形と拍動率</h3>
 <p class="rd-lead">門脈拍動率（PVPF：portal vein pulsatility fraction、PVPI：portal vein pulsatility index とも書く）は（Vmax−Vmin）÷Vmax×100（Vmax＝最高流速、Vmin＝最低流速）です。30%未満が正常（連続して拍動が乏しい）、30〜49%が軽度、50%以上が重度です。重度は、基線の下への逆流の有無を問いません（図17、18）<span class="src vault">Assavapokee UltrasoundJ2024</span><span class="src vault">Klompmaker CCM2026</span>。</p>
-<figure class="fig">
-<div class="nf"><div class="nf-panels is-3">
-<div class="nf-panel"><p class="nf-pt">正常</p><p class="nf-ps">拍動率30%未満</p><svg class="nf-svg" viewBox="0 0 300 150" role="img" aria-label="門脈のドプラ波形"><line class="nf-axis" x1="48" y1="112" x2="292" y2="112"/><text class="nf-ts" x="4" y="116" text-anchor="start">基線</text><line class="nf-guide" x1="48" y1="40.0" x2="292" y2="40.0"/><line class="nf-guide" x1="48" y1="50.8" x2="292" y2="50.8"/><text class="nf-ts" x="4" y="37.0" text-anchor="start">Vmax</text><text class="nf-ts" x="4" y="63.8" text-anchor="start">Vmin</text><path class="nf-wave" d="M48.0,45.4 C52.4,44.7 73.6,39.3 83.0,40.0 C92.4,40.7 114.2,50.6 123.0,50.8 C131.8,51.0 147.4,42.1 153.0,41.4 C158.6,40.8 161.8,45.6 168.0,45.4 C174.2,45.2 193.6,39.3 203.0,40.0 C212.4,40.7 234.2,50.6 243.0,50.8 C251.8,51.0 267.4,42.1 273.0,41.4 C278.6,40.8 286.1,44.9 288.0,45.4"/><text class="nf-t nf-tb" x="170" y="144" text-anchor="middle">（20−17）÷20＝15%</text></svg></div>
-<div class="nf-panel"><p class="nf-pt">軽度</p><p class="nf-ps">拍動率30〜49%</p><svg class="nf-svg" viewBox="0 0 300 150" role="img" aria-label="門脈のドプラ波形"><line class="nf-axis" x1="48" y1="112" x2="292" y2="112"/><text class="nf-ts" x="4" y="116" text-anchor="start">基線</text><line class="nf-guide" x1="48" y1="40.0" x2="292" y2="40.0"/><line class="nf-guide" x1="48" y1="68.8" x2="292" y2="68.8"/><text class="nf-ts" x="4" y="37.0" text-anchor="start">Vmax</text><text class="nf-ts" x="4" y="65.8" text-anchor="start">Vmin</text><path class="nf-wave" d="M48.0,54.4 C52.0,52.6 71.0,38.2 80.0,40.0 C89.0,41.8 111.0,68.6 120.0,68.8 C129.0,69.0 146.0,43.2 152.0,41.4 C158.0,39.6 162.0,54.6 168.0,54.4 C174.0,54.2 191.0,38.2 200.0,40.0 C209.0,41.8 231.0,68.6 240.0,68.8 C249.0,69.0 266.0,43.2 272.0,41.4 C278.0,39.6 286.0,52.8 288.0,54.4"/><text class="nf-t nf-tb" x="170" y="144" text-anchor="middle">（20−12）÷20＝40%</text></svg></div>
-<div class="nf-panel"><p class="nf-pt">重度</p><p class="nf-ps">拍動率50%以上</p><svg class="nf-svg" viewBox="0 0 300 150" role="img" aria-label="門脈のドプラ波形"><line class="nf-axis" x1="48" y1="112" x2="292" y2="112"/><text class="nf-ts" x="4" y="116" text-anchor="start">基線</text><line class="nf-guide" x1="48" y1="40.0" x2="292" y2="40.0"/><line class="nf-guide" x1="48" y1="97.6" x2="292" y2="97.6"/><text class="nf-ts" x="4" y="37.0" text-anchor="start">Vmax</text><text class="nf-ts" x="4" y="94.6" text-anchor="start">Vmin</text><path class="nf-wave is-danger" d="M48.0,68.8 C51.8,65.2 69.2,36.4 78.0,40.0 C86.8,43.6 109.0,97.4 118.0,97.6 C127.0,97.8 143.8,45.0 150.0,41.4 C156.2,37.8 162.0,69.0 168.0,68.8 C174.0,68.6 189.2,36.4 198.0,40.0 C206.8,43.6 229.0,97.4 238.0,97.6 C247.0,97.8 263.8,45.0 270.0,41.4 C276.2,37.8 285.8,65.4 288.0,68.8"/><text class="nf-t nf-tb nf-td" x="170" y="144" text-anchor="middle">（20−4）÷20＝80%</text></svg></div>
-</div><p class="nf-foot">模式図。基線より上＝肝臓へ向かう流れ（プローブへ近づく）。Vmax 20 cm/秒として計算した例</p></div>
+<figure class="fig" data-mo="none">
+<style>
+  figure.fig .vxsync {
+    font:inherit; font-family:"Noto Sans JP",sans-serif; line-height:1.55;
+    color:var(--ts-ink); background:var(--ts-paper); text-align:start;
+    max-inline-size:54rem; margin-inline:auto;
+  }
+  .vxsync p {margin:0}
+  .vxsync .vx-title {font-size:1.1em; font-weight:700; margin-block-end:.5em}
+  .vxsync .vx-note {margin-block-start:.65em; font-size:.88em}
+  .vxsync .vx-controls {display:flex; flex-wrap:wrap; gap:.5em; margin-block:.55em}
+  .vxsync .vx-controls[hidden] {display:none}
+  .vxsync button {
+    font:inherit; color:inherit; background:var(--ts-paper);
+    border:1px solid var(--ts-sub); border-radius:.4em; padding:.25em .65em; cursor:pointer;
+  }
+  .vxsync button:focus-visible {outline:2px solid var(--ts-teal); outline-offset:2px}
+  .vxsync .vx-row {padding:.35em 0; border-block-start:1px solid var(--ts-line)}
+  .vxsync .vx-row h3,.vxsync .vx-panel h3 {font:inherit; font-weight:700; margin:0 0 .2em}
+  .vxsync .vx-plot {position:relative; --vx-trace:var(--ts-teal)}
+  .vxsync .vx-plot[data-pressure] {--vx-trace:var(--ts-violet)}
+  .vxsync .vx-plot[data-ecg] {--vx-trace:var(--ts-sub)}
+  .vxsync .vx-plot[data-severe] {--vx-trace:var(--ts-red)}
+  .vxsync .vx-plot svg {display:block; width:100%; height:4.6em; max-width:none; overflow:visible}
+  .vxsync .vx-plot :is(path,line,circle) {vector-effect:non-scaling-stroke}
+  .vxsync .vx-trace {fill:none; stroke:var(--vx-trace); stroke-width:2.8; stroke-linecap:round}
+  .vxsync .vx-grid {fill:none; stroke:var(--ts-line); stroke-width:1}
+  .vxsync .vx-axis {fill:none; stroke:var(--ts-sub); stroke-width:1}
+  .vxsync .vx-guide {fill:none; stroke:var(--ts-sub); stroke-width:1; stroke-dasharray:3 4}
+  .vxsync .vx-fill {fill:var(--vx-trace); fill-opacity:.12}
+  .vxsync .vx-labels {position:relative; height:1.6em; font-size:.9em}
+  .vxsync .vx-labels span {position:absolute; left:var(--x); transform:translateX(-50%); white-space:nowrap}
+  .vxsync .vx-direction {display:flex; justify-content:space-between; flex-wrap:wrap; gap:.1em .75em; font-size:.9em}
+  .vxsync .vx-time {color:var(--ts-sub); text-align:end; font-size:.9em; margin-block:.3em}
+  .vxsync .vx-cursor {
+    display:none; position:absolute; z-index:1; pointer-events:none;
+    inset-block:0; inset-inline-start:var(--vx-position,0%);
+    border-inline-start:1px solid var(--ts-sub);
+  }
+  .vxsync[data-running] .vx-cursor,.vxsync[data-paused] .vx-cursor {display:block}
+  .vxsync .vx-point {
+    display:none; position:absolute; left:var(--vx-position,0%); top:var(--vx-point-y,50%);
+    width:.58em; height:.58em; transform:translate(-50%,-50%); z-index:2; pointer-events:none;
+    border-radius:50%; background:var(--vx-trace); border:2px solid var(--ts-paper);
+  }
+  .vxsync:is([data-running],[data-paused]) .vx-point {display:block}
+  .vxsync .vx-panel-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.95em}
+  .vxsync .vx-panel {min-width:0; border-block-start:2px solid var(--ts-line); padding-block:.45em}
+  .vxsync .vx-scale {position:relative; margin:.7em 0 0 2.3em}
+  .vxsync .vx-scale .vx-plot svg {height:5.5em}
+  .vxsync .vx-ticks {position:absolute; inset-block:0; inset-inline-end:calc(100% + .4em); width:2em}
+  .vxsync .vx-ticks span {position:absolute; top:var(--y); right:0; transform:translateY(-50%); font-size:.88em}
+  .vxsync .vx-xticks {display:flex; justify-content:space-between; margin-inline-start:2.3em; font-size:.88em}
+  .vxsync .vx-formula {margin-block-start:.45em; font-weight:700}
+  .vxsync .vx-detail {font-size:.9em}
+  @media screen and (max-width:720px) {
+    .vxsync .vx-panel-grid {grid-template-columns:minmax(0,1fr); gap:.55em}
+  }
+  @media print {
+    .vxsync .vx-controls,.vxsync .vx-cursor,.vxsync .vx-point {display:none!important}
+    .vxsync .vx-panel,.vxsync .vx-row {break-inside:avoid}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .vxsync .vx-controls,.vxsync .vx-cursor,.vxsync .vx-point {display:none!important}
+  }
+</style>
+
+<div class="vxsync" data-duration="5600">
+  <p class="vx-title">最低流速が下がるほど拍動率は高くなる</p>
+  
+<div class="vx-controls" hidden>
+  <button type="button" data-vx-pause>一時停止</button>
+  <button type="button" data-vx-replay>もう一度</button>
+</div>
+
+  <div class="vx-panel-grid"><div class="vx-panel">
+          <h3>正常 <span class="vx-detail">（30%未満）</span></h3>
+          <p class="vx-detail">流速（cm/秒）</p>
+          <div class="vx-scale">
+            <div class="vx-ticks"><span style="--y:10%">20</span><span style="--y:55%">10</span><span style="--y:100%">0</span></div>
+            <div class="vx-plot" >
+      <svg viewBox="48 32 240 80" preserveAspectRatio="none" aria-hidden="true">
+        <path class="vx-fill" d="M48.0,45.4 C52.4,44.7 73.6,39.3 83.0,40.0 C92.4,40.7 114.2,50.6 123.0,50.8 C131.8,51.0 147.4,42.1 153.0,41.4 C158.6,40.8 161.8,45.6 168.0,45.4 C174.2,45.2 193.6,39.3 203.0,40.0 C212.4,40.7 234.2,50.6 243.0,50.8 C251.8,51.0 267.4,42.1 273.0,41.4 C278.6,40.8 286.1,44.9 288.0,45.4 L288 112H48Z"/><path class="vx-grid" d="M48 76H288 M168 32V112"/><path class="vx-guide" d="M48 40H288 M48 50.8H288"/><path class="vx-axis" d="M48 32V112H288"/><path class="vx-trace" d="M48.0,45.4 C52.4,44.7 73.6,39.3 83.0,40.0 C92.4,40.7 114.2,50.6 123.0,50.8 C131.8,51.0 147.4,42.1 153.0,41.4 C158.6,40.8 161.8,45.6 168.0,45.4 C174.2,45.2 193.6,39.3 203.0,40.0 C212.4,40.7 234.2,50.6 243.0,50.8 C251.8,51.0 267.4,42.1 273.0,41.4 C278.6,40.8 286.1,44.9 288.0,45.4"/>
+      </svg>
+      <span class="vx-cursor" aria-hidden="true"></span>
+      <span class="vx-point" aria-hidden="true"></span>
+    </div>
+          </div>
+          <div class="vx-xticks"><span>0</span><span>1</span><span>2</span></div>
+          <p class="vx-time">時間（心周期）</p>
+          <p class="vx-detail">最高 20 ／ 最低 17 cm/秒</p>
+          <p class="vx-formula">（20−17）÷20＝15%</p>
+        </div><div class="vx-panel">
+          <h3>軽度 <span class="vx-detail">（30〜49%）</span></h3>
+          <p class="vx-detail">流速（cm/秒）</p>
+          <div class="vx-scale">
+            <div class="vx-ticks"><span style="--y:10%">20</span><span style="--y:55%">10</span><span style="--y:100%">0</span></div>
+            <div class="vx-plot" >
+      <svg viewBox="48 32 240 80" preserveAspectRatio="none" aria-hidden="true">
+        <path class="vx-fill" d="M48.0,54.4 C52.0,52.6 71.0,38.2 80.0,40.0 C89.0,41.8 111.0,68.6 120.0,68.8 C129.0,69.0 146.0,43.2 152.0,41.4 C158.0,39.6 162.0,54.6 168.0,54.4 C174.0,54.2 191.0,38.2 200.0,40.0 C209.0,41.8 231.0,68.6 240.0,68.8 C249.0,69.0 266.0,43.2 272.0,41.4 C278.0,39.6 286.0,52.8 288.0,54.4 L288 112H48Z"/><path class="vx-grid" d="M48 76H288 M168 32V112"/><path class="vx-guide" d="M48 40H288 M48 68.8H288"/><path class="vx-axis" d="M48 32V112H288"/><path class="vx-trace" d="M48.0,54.4 C52.0,52.6 71.0,38.2 80.0,40.0 C89.0,41.8 111.0,68.6 120.0,68.8 C129.0,69.0 146.0,43.2 152.0,41.4 C158.0,39.6 162.0,54.6 168.0,54.4 C174.0,54.2 191.0,38.2 200.0,40.0 C209.0,41.8 231.0,68.6 240.0,68.8 C249.0,69.0 266.0,43.2 272.0,41.4 C278.0,39.6 286.0,52.8 288.0,54.4"/>
+      </svg>
+      <span class="vx-cursor" aria-hidden="true"></span>
+      <span class="vx-point" aria-hidden="true"></span>
+    </div>
+          </div>
+          <div class="vx-xticks"><span>0</span><span>1</span><span>2</span></div>
+          <p class="vx-time">時間（心周期）</p>
+          <p class="vx-detail">最高 20 ／ 最低 12 cm/秒</p>
+          <p class="vx-formula">（20−12）÷20＝40%</p>
+        </div><div class="vx-panel">
+          <h3>重度 <span class="vx-detail">（50%以上）</span></h3>
+          <p class="vx-detail">流速（cm/秒）</p>
+          <div class="vx-scale">
+            <div class="vx-ticks"><span style="--y:10%">20</span><span style="--y:55%">10</span><span style="--y:100%">0</span></div>
+            <div class="vx-plot" data-severe>
+      <svg viewBox="48 32 240 80" preserveAspectRatio="none" aria-hidden="true">
+        <path class="vx-fill" d="M48.0,68.8 C51.8,65.2 69.2,36.4 78.0,40.0 C86.8,43.6 109.0,97.4 118.0,97.6 C127.0,97.8 143.8,45.0 150.0,41.4 C156.2,37.8 162.0,69.0 168.0,68.8 C174.0,68.6 189.2,36.4 198.0,40.0 C206.8,43.6 229.0,97.4 238.0,97.6 C247.0,97.8 263.8,45.0 270.0,41.4 C276.2,37.8 285.8,65.4 288.0,68.8 L288 112H48Z"/><path class="vx-grid" d="M48 76H288 M168 32V112"/><path class="vx-guide" d="M48 40H288 M48 97.6H288"/><path class="vx-axis" d="M48 32V112H288"/><path class="vx-trace" d="M48.0,68.8 C51.8,65.2 69.2,36.4 78.0,40.0 C86.8,43.6 109.0,97.4 118.0,97.6 C127.0,97.8 143.8,45.0 150.0,41.4 C156.2,37.8 162.0,69.0 168.0,68.8 C174.0,68.6 189.2,36.4 198.0,40.0 C206.8,43.6 229.0,97.4 238.0,97.6 C247.0,97.8 263.8,45.0 270.0,41.4 C276.2,37.8 285.8,65.4 288.0,68.8"/>
+      </svg>
+      <span class="vx-cursor" aria-hidden="true"></span>
+      <span class="vx-point" aria-hidden="true"></span>
+    </div>
+          </div>
+          <div class="vx-xticks"><span>0</span><span>1</span><span>2</span></div>
+          <p class="vx-time">時間（心周期）</p>
+          <p class="vx-detail">最高 20 ／ 最低 4 cm/秒</p>
+          <p class="vx-formula">（20−4）÷20＝80%</p>
+        </div></div>
+  <p class="vx-note">各波形は模式図です。基線より上は肝臓へ向かう流れ（プローブへ近づく）です。</p>
+</div>
+
+<script>
+(() => {
+  const figure = document.currentScript.closest('figure');
+  const player = figure.querySelector('.vxsync');
+  const controls = player.querySelector('.vx-controls');
+  const pause = controls.querySelector('[data-vx-pause]');
+  const replay = controls.querySelector('[data-vx-replay]');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const duration = Number(player.dataset.duration);
+  const plots = Array.from(player.querySelectorAll('.vx-plot'), plot => {
+    const svg = plot.querySelector('svg');
+    const path = svg.querySelector('.vx-trace');
+    const box = svg.viewBox.baseVal;
+    return {plot, path, box, length:path.getTotalLength()};
+  });
+  let elapsed = 0;
+  let previous = null;
+  let frame = 0;
+  function draw(progress) {
+    player.style.setProperty('--vx-position', (100 * progress) + '%');
+    for (const {plot, path, box, length} of plots) {
+      const targetX = box.x + progress * box.width;
+      let low = 0;
+      let high = length;
+      // Find the point at this time, independent of the steepness of each trace.
+      for (let i = 0; i < 14; i++) {
+        const middle = (low + high) / 2;
+        if (path.getPointAtLength(middle).x < targetX) low = middle;
+        else high = middle;
+      }
+      const point = path.getPointAtLength((low + high) / 2);
+      plot.style.setProperty('--vx-point-y', (100 * (point.y - box.y) / box.height) + '%');
+    }
+  }
+  function halt() {
+    cancelAnimationFrame(frame);
+    previous = null;
+    delete player.dataset.running;
+  }
+  function animate(timestamp) {
+    if (previous !== null) elapsed = Math.min(duration, elapsed + timestamp - previous);
+    previous = timestamp;
+    draw(elapsed / duration);
+    if (elapsed < duration) frame = requestAnimationFrame(animate);
+    else {
+      halt();
+      pause.textContent = '再生終了';
+      pause.disabled = true;
+    }
+  }
+  function start() {
+    if (reduced.matches) return;
+    halt();
+    delete player.dataset.paused;
+    player.dataset.running = '';
+    pause.disabled = false;
+    pause.textContent = '一時停止';
+    frame = requestAnimationFrame(animate);
+  }
+  pause.addEventListener('click', () => {
+    if ('running' in player.dataset) {
+      halt();
+      player.dataset.paused = '';
+      pause.textContent = '再開';
+    } else start();
+  });
+  replay.addEventListener('click', () => {
+    elapsed = 0;
+    draw(0);
+    start();
+  });
+  function motionPreference() {
+    halt();
+    delete player.dataset.paused;
+    controls.hidden = reduced.matches;
+    if (!reduced.matches) {
+      elapsed = 0;
+      pause.disabled = false;
+      pause.textContent = '再生';
+    }
+  }
+  motionPreference();
+  reduced.addEventListener('change', motionPreference);
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting) && !reduced.matches) {
+      start();
+      observer.disconnect();
+    }
+  }, {threshold:0.25});
+  observer.observe(player);
+  replay.addEventListener('click', () => observer.disconnect());
+})();
+</script>
 <figcaption>図17. 門脈の波形と拍動率の計算。略語：Vmax＝最高流速、Vmin＝最低流速</figcaption>
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 同じVmaxでも、Vminが下がるほど拍動率が上がります。重度では谷が基線に近づき、さらに進むと基線の下へ逆流します。揺れが心拍ごとか、数拍ごとの呼吸のうねりかは心電図で見分けます（§8-1）<span class="src vault">Assavapokee UltrasoundJ2024</span>。</p>

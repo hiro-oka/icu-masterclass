@@ -2371,6 +2371,7 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 }
 
 .rbvap3 .rbvap3-findings,
+.rbvap3 .rbvap3-phrase,
 .rbvap3 .rbvap3-reference {
   white-space: nowrap;
 }
@@ -2499,7 +2500,8 @@ main a:not([class]):not(.btn):hover{text-decoration:underline}
 .rv-pt,.rv-st{display:flex;align-items:center;gap:.55rem;padding:.45rem .55rem;border-radius:12px;border:1.5px solid var(--ts-line);background:var(--ts-paper)}
 .rv-pt{background:color-mix(in srgb,var(--ts-teal-s) 55%,var(--ts-paper))}
 .rv-pt .enk-well{flex:0 0 7.6rem;height:7.6rem}
-.rv-pt b,.rv-st b{display:block;font-size:.95rem;color:var(--ts-ink)}.rv-pt span,.rv-st span{font-size:.82rem;line-height:1.55;color:var(--ts-ink)}
+.rv-pt b,.rv-st b{display:block;font-size:.95rem;color:var(--ts-ink)}.rv-pt span,.rv-st span,.rv-ss .vap-cx-rv-criteria{font-size:.82rem;line-height:1.55;color:var(--ts-ink)}
+.rv-ss .vap-cx-rv-criteria > li{font-size:inherit;line-height:inherit}
 .rv-st>.enk-well{flex:0 0 7.6rem;width:7.6rem;height:6.6rem}
 .rv-st em{font-style:normal;font-weight:800;margin-left:.25em;padding:0 .4rem;border-radius:999px;color:#fff}
 .rv-ss{border-left:5px solid var(--rS)}.rv-ss b{color:#17708F}.rv-ss em{background:var(--rS)}
@@ -2558,7 +2560,7 @@ svg.rv-km{display:block;width:100% !important;height:auto !important;filter:none
 @media screen and (prefers-reduced-motion:reduce){.vapf15 .rv-r{opacity:1 !important}.vapf15 .rv-l{animation:none !important;stroke-dasharray:none}}
 @media screen and (max-width:760px){.rv-hero{grid-template-columns:1fr}.rv-ps{grid-template-columns:1fr}
   .rv-pt .enk-well{flex-basis:5.6rem;height:5.6rem}.rv-st>.enk-well{flex-basis:5.6rem;width:5.6rem;height:5rem}
-  .rv-pt span,.rv-st span{font-size:12.5px}.rv-r,.rv-hd{grid-template-columns:5.6rem minmax(0,1fr)}.rv-n{font-size:11.5px}
+  .rv-pt span,.rv-st span,.rv-ss .vap-cx-rv-criteria{font-size:12.5px}.rv-r,.rv-hd{grid-template-columns:5.6rem minmax(0,1fr)}.rv-n{font-size:11.5px}
   .rv-hd em{font-size:10.5px}.rv-axr i b{font-size:10.5px}.rv-nt{font-size:12px}.rv-bw{grid-template-columns:3.4rem minmax(0,1fr)}
   .rv-yl span{font-size:10.5px}.rv-rg{font-size:12px;grid-template-columns:4.4rem repeat(4,minmax(0,1fr))}}
 @media print{.vapf15 .rv-r{opacity:1 !important}.vapf15 .rv-l{animation:none !important;stroke-dasharray:none !important}.rv-a,.rv-b{break-inside:avoid}}
@@ -2943,7 +2945,7 @@ body.eh .eh-refs{border-top:0}
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ INFECTION</p>
     <h1 id="top"><span style="display:inline-block">VAPの診断と</span><span style="display:inline-block">抗菌薬</span><small>疑ったら抗菌薬の前に検体を採り、広さは危険因子と自施設の菌で選び、48〜72時間で狭めて7〜8日で止める</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-18</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-19</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <button class="eh-btn" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -6081,15 +6083,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <figure class="fig">
 <div class="nf"><div class="nf-map">
 <div class="nf-sec">MDRリスクと死亡リスクで型を選ぶ</div>
-<div class="nf-key">MDRリスク低・死亡リスク15%以下</div><div class="nf-arr">→</div><div class="nf-val">狭域の単剤（第3世代セフェム、アモキシシリン/クラブラン酸など）</div>
-<div class="nf-key">高リスク・ショックなし</div><div class="nf-arr">→</div><div class="nf-val">自施設でグラム陰性菌の90%超に効く抗緑膿菌薬の単剤</div>
-<div class="nf-key is-strong">高リスク・ショックあり</div><div class="nf-arr">→</div><div class="nf-val is-strong">抗緑膿菌βラクタム＋非βラクタムの抗緑膿菌薬。アシネトバクターを想定するなら第2剤をコリスチンに</div>
+<div class="nf-key">MDRリスクが低く、死亡リスク15%以下</div><div class="nf-arr">→</div><div class="nf-val">狭域の単剤（第3世代セフェム、アモキシシリン/クラブラン酸など）</div>
+<div class="nf-key">高リスクでショックなし</div><div class="nf-arr">→</div><div class="nf-val">自施設でグラム陰性菌の90%超に効く抗緑膿菌薬の単剤</div>
+<div class="nf-key is-strong">高リスクでショックあり</div><div class="nf-arr">→</div><div class="nf-val is-strong">抗緑膿菌βラクタム＋非βラクタムの抗緑膿菌薬。アシネトバクターを想定するなら第2剤をコリスチンに</div>
 <div class="nf-sec">保菌と自ユニットの菌で足す</div>
 <div class="nf-key">MRSA保菌、または自ユニットのMRSA比率20%超</div><div class="nf-arr">→</div><div class="nf-val">抗MRSA薬を足す（4-3）</div>
 <div class="nf-key is-danger">CREなど新規βラクタムにしか効かない菌の保菌が判明</div><div class="nf-arr is-danger">→</div><div class="nf-val is-danger">新規βラクタム。保菌が事前に分かっている患者に限る</div>
 </div><p class="nf-foot">どの型も48〜72時間で見直す前提（§5）。耐性菌が確定したあとの型別の選択は<a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/#rs-s4-4">敗血症の診断・抗菌薬・感染源管理の4-4</a></p></div>
 <figcaption>図11. 経験的治療の広さは、MDRリスク、死亡リスク、保菌の3つから選ぶ。略語：CRE＝carbapenem-resistant Enterobacterales（カルバペネム耐性腸内細菌目細菌）、MDR＝multidrug-resistant（多剤耐性）、MRSA＝methicillin-resistant <em>Staphylococcus aureus</em>（メチシリン耐性黄色ブドウ球菌）</figcaption>
 </figure>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ERJ2017、ICM2020 をもとに作図。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の段で基本の型を1つ選び、下の段の条件があれば足します。2剤にするのはショックを伴う高リスク例だけで、ショックのない患者まで併用を広げる理由にはなりません。</p>
 <div class="tablewrap">
 <table class="wide">
@@ -6155,7 +6158,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <div class="box warn">
 <span class="label">「AND」と「OR」を読み違えない</span>
-<p>晩期発症・MDRリスクありの型は「抗緑膿菌βラクタムを1剤＋非βラクタムの抗緑膿菌薬を1剤」で、βラクタムを2剤重ねる意味ではありません<span class="src vault">ICM2020</span>。</p>
+<p>晩期発症か MDR リスクありの型は「抗緑膿菌βラクタムを1剤＋非βラクタムの抗緑膿菌薬を1剤」で、βラクタムを2剤重ねる意味ではありません<span class="src vault">ICM2020</span>。</p>
 </div>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <style id="cx-vpP6">.vpP6 {
@@ -6376,7 +6379,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <p class="vpP6-heading">単剤の側</p>
       <div class="vpP6-study">
         <p class="vpP6-study-population">重篤な感染症で<strong>死亡確率15%以下</strong>の集団</p>
-        <p>単剤のほうが転帰が良かった（メタ解析・メタ回帰）</p>
+        <p>単剤のほうが転帰が良かった（メタ解析とメタ回帰）</p>
       </div>
     </div>
     <div class="vpP6-panel vpP6-panel-combination">
@@ -6387,7 +6390,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
           <p>適切な併用が適切な単剤より28日死亡が低かった<span class="vpP6-study-estimate">（<strong>HR 0.77</strong>）</span></p>
         </div>
         <div class="vpP6-study">
-          <p class="vpP6-study-population">ショック・重症例に限った12研究のメタ解析</p>
+          <p class="vpP6-study-population">ショックと重症の患者に限った12研究のメタ解析</p>
           <p>併用で死亡が少ない<span class="vpP6-study-estimate">（<strong>OR 0.51</strong>）</span></p>
         </div>
       </div>
@@ -6405,7 +6408,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="figread"><strong>図の読み方</strong> — 上の段が2剤の組み方で、βラクタムを2剤重ねるのではありません。中段の左は単剤でよい側、右は併用で死亡が少なかったショックと重症の側です。下の帯のとおり、実際には2剤を全例に使う施設が多く残っています。</p>
 
 <details class="rd-ev"><summary>根拠を見る（併用の利益はショックに限られる）</summary>
-<p>単剤と併用を分ける「死亡確率15%以下」の線は、重篤な感染症で死亡確率15%以下の集団では単剤のほうが転帰が良かったメタ解析・メタ回帰に由来します。敗血症性ショックを伴う培養陽性の細菌感染4,662例のコホートでは適切な併用が適切な単剤より28日死亡が低く（HR 0.77）、ショック・重症例に限った12研究のメタ解析でも併用で死亡が少ない結果でした（OR 0.51）<span class="src ext">ERJ2017</span>。一方、世界の調査で耐性菌カバーの2剤を全例に使うと答えたのはVAPで47.5%でした<span class="src vault">CritCare2024</span>。</p>
+<p>単剤と併用を分ける「死亡確率15%以下」の線は、重篤な感染症で死亡確率15%以下の集団では単剤のほうが転帰が良かったメタ解析とメタ回帰に由来します。敗血症性ショックを伴う培養陽性の細菌感染4,662例のコホートでは適切な併用が適切な単剤より28日死亡が低く（HR 0.77）、ショックと重症の患者に限った12研究のメタ解析でも併用で死亡が少ない結果でした（OR 0.51）<span class="src ext">ERJ2017</span>。一方、世界の調査で耐性菌カバーの2剤を全例に使うと答えたのはVAPで47.5%でした<span class="src vault">CritCare2024</span>。</p>
 </details>
 
 <h3 id="rs-s4-3">4-3. 抗MRSA薬</h3>
@@ -6693,7 +6696,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
         <p class="rbvap3-heading" role="heading" aria-level="3">採る</p>
         <p class="rbvap3-action">抗菌薬の前に下気道検体（ETA で可）</p>
         <p class="rbvap3-tag">止める条件を指示に書く</p>
-        <p class="rbvap3-detail">見る：<span class="rbvap3-findings">6所見</span>・ショックの有無・MDRリスク</p>
+        <p class="rbvap3-detail">見る：<span class="rbvap3-findings">6所見</span>、<span class="rbvap3-phrase">ショックの有無</span>、MDRリスク</p>
       </div>
     </li>
 
@@ -6715,7 +6718,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
             </ul>
           </div>
         </div>
-        <p class="rbvap3-detail">見る：培養と感受性・臨床経過・PCT（補助）</p>
+        <p class="rbvap3-detail">見る：培養と感受性、臨床経過、PCT（補助）</p>
       </div>
     </li>
 
@@ -6725,7 +6728,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
         <p class="rbvap3-heading" role="heading" aria-level="3">止める</p>
         <p class="rbvap3-action">反応が良ければ7〜8日で終える</p>
         <p class="rbvap3-tag">延ばすなら理由を書く</p>
-        <p class="rbvap3-detail">例外：免疫不全・膿胸・肺膿瘍・壊死性肺炎</p>
+        <p class="rbvap3-detail">例外：免疫不全、膿胸、<span class="rbvap3-phrase">肺膿瘍</span>、壊死性肺炎</p>
       </div>
     </li>
   </ol>
@@ -6737,13 +6740,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <figcaption>図14. VAPの抗菌薬は、始める時点で止め方まで決める。略語：ETA＝endotracheal aspirate（気管吸引痰）、MDR＝multidrug-resistant（多剤耐性）、MRSA＝methicillin-resistant <i>Staphylococcus aureus</i>（メチシリン耐性黄色ブドウ球菌）、PCT＝procalcitonin（プロカルシトニン）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）</figcaption>
 </figure>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ICM2020、ERJ2017 をもとに作図。</p>
 <p class="figread"><strong>図の読み方</strong> — 時間は左から右へ（スマホでは上から下へ）進みます。3つの関門を最初の指示に書き込み、48〜72時間のタイムアウトは口頭ではなく記録に残る形で行えば、経験的治療を広く始めても後で狭められます。効かないときに延ばす前の点検は§6です。</p>
 <div class="box warn">
 <span class="label">感受性が出ても併用を続けない</span>
 <p>併用の価値は治療が当たる確率を上げることにあり、予後を良くすることにはありません。緑膿菌でも経過が良ければ単剤で構いません<span class="src ext">ERJ2017</span><span class="src vault">ICM2020</span>。</p>
 </div>
 <details class="rd-ev"><summary>根拠を見る（狭めても安全か）</summary>
-<p>28か国152 ICU・1,495例のDIANA試験では、3日目のデエスカレーションの実施率は16%にとどまりましたが、7日・28日死亡に差はなく、臨床的治癒はむしろ高い結果でした。観察研究を含むメタ解析ではデエスカレーションは死亡の低下と関連しました（RR〔risk ratio：リスク比〕0.68、95%CI〔confidence interval：信頼区間〕0.52〜0.88）<span class="src vault">CritCare2025</span>。感染症全般のデエスカレーションの考え方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/#rs-s7-1">敗血症の診断・抗菌薬・感染源管理の7-1</a>にあります。</p>
+<p>28か国152 ICU、1,495例のDIANA試験では、3日目のデエスカレーションの実施率は16%にとどまりましたが、7日と28日の死亡に差はなく、臨床的治癒はむしろ高い結果でした。観察研究を含むメタ解析ではデエスカレーションは死亡の低下と関連しました（RR〔risk ratio：リスク比〕0.68、95%CI〔confidence interval：信頼区間〕0.52〜0.88）<span class="src vault">CritCare2025</span>。感染症全般のデエスカレーションの考え方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/#rs-s7-1">敗血症の診断・抗菌薬・感染源管理の7-1</a>にあります。</p>
 </details>
 
 <h3 id="rs-s5-2">5-2. 菌が分かったあとの薬</h3>
@@ -6861,18 +6865,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <caption>表5｜ERJ2017の7つの問いと推奨の強さ</caption>
 <thead><tr><th>問い</th><th>推奨（強さ・質）</th></tr></thead>
 <tbody>
-<tr><td>Q1 診断</td><td>抗菌薬の前に下気道検体を採る（強い・低）。安定例では遠位の定量検体（弱い・低）</td></tr>
-<tr><td>Q2 経験的治療の広さ</td><td>早期・低リスクは狭域（弱い・非常に低）。ショック・高耐性率・非古典的リスク因子があれば広域（強い・低）</td></tr>
-<tr><td>Q3 単剤か併用か</td><td>高リスクは併用で開始（強い・中）。培養が出たら単剤へ。併用を続けるのはXDR/PDRの非発酵菌とCREだけ（弱い・低）</td></tr>
-<tr><td>Q4 期間</td><td>7〜8日（弱い・中）</td></tr>
-<tr><td>Q5 反応の評価</td><td>ベッドサイドの評価が基本。バイオマーカーのルーチン追加はしない（強い・中）</td></tr>
-<tr><td>Q6 PCTによる短縮</td><td>7〜8日を想定するならルーチンの連続測定はしない（強い・中）</td></tr>
-<tr><td>Q7 予防</td><td>クロルヘキシジンは推奨を出さない。耐性率の低い環境ではSDDでなくSODを提案（弱い・低）</td></tr>
+<tr><td>Q1 診断</td><td>抗菌薬の前に下気道検体を採る（強い、低）。安定例では遠位の定量検体（弱い、低）</td></tr>
+<tr><td>Q2 経験的治療の広さ</td><td>早期で低リスクなら狭域（弱い、非常に低）。ショック、高い耐性率、非古典的リスク因子のどれかがあれば広域（強い、低）</td></tr>
+<tr><td>Q3 単剤か併用か</td><td>高リスクは併用で開始（強い、中）。培養が出たら単剤へ。併用を続けるのはXDR/PDRの非発酵菌とCREだけ（弱い、低）</td></tr>
+<tr><td>Q4 期間</td><td>7〜8日（弱い、中）</td></tr>
+<tr><td>Q5 反応の評価</td><td>ベッドサイドの評価が基本。バイオマーカーのルーチン追加はしない（強い、中）</td></tr>
+<tr><td>Q6 PCTによる短縮</td><td>7〜8日を想定するならルーチンの連続測定はしない（強い、中）</td></tr>
+<tr><td>Q7 予防</td><td>クロルヘキシジンは推奨を出さない。耐性率の低い環境ではSDDでなくSODを提案（弱い、低）</td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">略語：CRE＝carbapenem-resistant Enterobacterales（カルバペネム耐性腸内細菌目細菌）、ERJ＝<em>European Respiratory Journal</em>（欧州のガイドラインの掲載誌）、PCT＝procalcitonin（プロカルシトニン）、PDR＝pandrug-resistant（汎耐性）、SDD＝selective digestive decontamination（選択的消化管除菌）、SOD＝selective oropharyngeal decontamination（選択的口腔咽頭除菌）、XDR＝extensively drug-resistant（超多剤耐性）</p>
-<p>強い推奨は「検体を採る」「高リスクは広域・併用」「バイオマーカーを足さない」「PCTをルーチンに測らない」の4種類に集約され、それ以外は弱い推奨かgood practice statementです<span class="src ext">ERJ2017</span>。</p>
+<p>強い推奨は「検体を採る」「高リスクは広域で併用」「バイオマーカーを足さない」「PCTをルーチンに測らない」の4種類に集約され、それ以外は弱い推奨かgood practice statementです<span class="src ext">ERJ2017</span>。</p>
 </details>
 
 <h3 id="rs-s5-4">5-4. PCT</h3>
@@ -6880,7 +6884,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p>IDSA/ATS 2016は、中止の判断に臨床所見とPCTを合わせて使うことを提案しています（弱い推奨）。ドイツの2024年の指針も、期間を短くするために使ってよいとしています<span class="src ext">IDSA/ATS2016</span><span class="src ext">Infection2024</span>。欧州の指針は、7〜8日を想定するならルーチンの連続測定をしません（強い推奨、中等度の質）。PCTに役割が残るのは、高度の免疫抑制、初期治療が不適切だった例、非発酵菌の感染です<span class="src vault">ICM2020</span><span class="src ext">ERJ2017</span>。</p>
 <p>腎機能障害、血液透析、血液濾過、心停止後では、PCTの解釈の価値が落ちるか閾値を変える必要があります<span class="src ext">ERJ2017</span>。PCTの使い方の一般論は<a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/#rs-s2-2">敗血症の診断・抗菌薬・感染源管理の2-2</a>にあります。</p>
 <details class="rd-ev"><summary>根拠を見る（PCTで短くなる幅）</summary>
-<p>標準期間群が7〜8日より長かった3RCT・308例では、PCTのルーチン測定で治療期間が3.2日短くなり、28日死亡の低下と関連しました（4RCT・748例、OR 0.67）。重症患者全般の5RCTでは短縮は平均2日でした<span class="src ext">ERJ2017</span>。PCTガイドで抗菌薬曝露を減らした中心的なRCTはPRORATAです<span class="src ext">Lancet2010</span>。7〜8日を守れば、同じ程度の短縮はPCTなしで達成できます。</p>
+<p>標準期間群が7〜8日より長かった3つのRCT（308例）では、PCTのルーチン測定で治療期間が3.2日短くなり、28日死亡の低下と関連しました（4つのRCT、748例、OR 0.67）。重症患者全般の5RCTでは短縮は平均2日でした<span class="src ext">ERJ2017</span>。PCTガイドで抗菌薬曝露を減らした中心的なRCTはPRORATAです<span class="src ext">Lancet2010</span>。7〜8日を守れば、同じ程度の短縮はPCTなしで達成できます。</p>
 </details>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <style id="cx-vpU5">.vpU5,
@@ -8045,7 +8049,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
         </div>
         <div class="vpP9-card-body">
           <p class="vpP9-card-label">理由</p>
-          <p class="vpP9-card-detail">緑膿菌は臨床的に改善していても、気道培養が数日〜数週陽性のまま残る（定着・バイオフィルム）</p>
+          <p class="vpP9-card-detail">緑膿菌は臨床的に改善していても、気道培養が数日〜数週陽性のまま残る（定着とバイオフィルム）</p>
         </div>
       </div>
       <div class="vpP9-card">
@@ -8095,7 +8099,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="figread"><strong>図の読み方</strong> — 上の3つの札は、抗菌薬を足す前に確かめることです。中段の2本の棒は、10日目のCRP比で分けた観察研究の死亡で、値は1回ではなく推移で読みます。下の帯のとおり、悪化がなく診断が曖昧なら止めて見ることも選択肢です。</p>
 
 <ul>
-<li>緑膿菌は臨床的に改善していても気道培養が数日〜数週陽性のまま残る（定着・バイオフィルム）ので、<strong>培養の陰性化を反応の指標にしない</strong></li>
+<li>緑膿菌は臨床的に改善していても気道培養が数日〜数週陽性のまま残る（定着とバイオフィルム）ので、<strong>培養の陰性化を反応の指標にしない</strong></li>
 <li>PCTが下がらない、または上がることだけを理由に広げると、RCTで臓器障害が増えICU滞在が延び、生存は改善しませんでした。値は単回でなく推移で見ます（10日目のCRP比0.67未満を良好な反応とした観察研究で、死亡は不良反応群53%、良好反応群20%）<span class="src vault">非反応肺炎 ICM2025</span><span class="src ext">ERJ2017</span></li>
 <li>抗MRSA薬を足す前に鼻腔スクリーニングを確かめる（4-3）</li>
 <li>臨床的な悪化がなく診断が曖昧なら、広げずに止めて経過を見ることも選択肢です。系統的検索もGRADEもない専門家15人の提案で、検査と治療の順序を検証したRCTはありません<span class="src vault">非反応肺炎 ICM2025</span></li>
@@ -8613,7 +8617,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-lead">吸入抗菌薬を考えるのは、コリスチンかアミノグリコシドにしか感受性の無い XDR のグラム陰性菌だけです<span class="src vault">ICM2020</span>。</p>
 <p>吸入抗菌薬を受けるべき患者は、明確に定義されていません<span class="src vault">ICM2020</span>。XDR（extensively drug-resistant：超多剤耐性）グラム陰性菌のVAPでは、3つのメタ解析で、静注コリスチンへの吸入コリスチンの併用が静注単独より転帰が良く、腎毒性も少ないと報告されています<span class="src vault">ICM2020</span><span class="src ext">ICM2023</span>。</p>
 <p>有効な静注治療への上乗せは推奨されず、理由はデータの不足、VAP患者の10〜20%が菌血症を伴うこと、繰り返すネブライゼーションで人工呼吸期間が延びうることで、その後の3つのRCTも無効を追認しました<span class="src vault">ICM2020</span><span class="src ext">ICM2023</span>。</p>
-<p>2026年のメタ解析（32の RCT）では、プラセボか上乗せなしと比べて、静注への上乗せで臨床的治癒が多く（16試験、1,425例、RR 1.24、95%CI 1.07〜1.43）、死亡も少ない結果でした（21試験、1,855例、RR 0.84、95%CI 0.71〜0.98）<span class="src ext">Lyu CritCareMed2026</span>。ただし差が出たのは VAP だけを対象にした試験で、ほかの肺炎も混ぜた試験では差がありませんでした。著者の結論も「死亡を減らすかもしれない」にとどまり、質の高い試験を求めています<span class="src ext">Lyu CritCareMed2026</span>。指針の推奨はまだ変わっていないので、ルーチンの上乗せはせず、今は適応を広げません。</p>
+<p>2026年のメタ解析（32の RCT）では、プラセボか上乗せなしと比べて、静注への上乗せで臨床的治癒が多く（16試験、1,425例、RR 1.24、95%CI 1.07〜1.43）、死亡も少ない結果でした（21試験、1,855例、RR 0.84、95%CI 0.71〜0.98）<span class="src ext">Lyu CritCareMed2026</span>。ただし差が出たのは VAP だけを対象にした試験です（臨床的治癒は11試験775例で RR 1.29、95%CI 1.10〜1.52。死亡は15試験1,152例で RR 0.77、95%CI 0.65〜0.90）。ほかの肺炎も混ぜた試験では差がありませんでした。著者の結論も「死亡を減らすかもしれない」にとどまり、質の高い試験を求めています<span class="src ext">Lyu CritCareMed2026</span>。指針の推奨はまだ変わっていないので、ルーチンの上乗せはせず、今は適応を広げません。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <style id="cx-vpP10">.vpP10 {
   min-width: 0;
@@ -8900,7 +8904,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Lyu CritCareMed2026、ICM2020、ICM2023をもとに作図。略語：RR＝risk ratio（リスク比）、CI＝confidence interval（信頼区間）、RCT＝randomized controlled trial（ランダム化比較試験）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上のグラフで、臨床的治癒は1より右、死亡は1より左にあり、どちらも上乗せが有利な向きです。下の札のとおり、差はVAPだけの試験に限られ、指針の推奨はまだ変わっていないので、今は適応を広げません。</p>
 
-<p>ネブライザーに入れた薬のうち肺に届くのは名目用量の5%未満で、質量中央空気力学径が5 µmを超える粒子は肺実質に届きません。アミノグリコシドとポリミキシンは濃度依存なので、気管支への沈着を抑えられるかが効果を左右します<span class="src ext">ICM2023</span>。静注の代わりとしても推奨されません<span class="src vault">ICM2020</span>。</p>
+<p>ネブライザーに入れた薬のうち肺に届くのは名目用量の5%未満で、質量中央空気力学径が5 µmを超える粒子は肺実質に届きません。アミノグリコシドとポリミキシンは濃度依存なので、気管支への沈着を抑えられるかが効果を左右します<span class="src ext">ICM2023</span>。静注の代わりとしても推奨されません<span class="src vault">ICM2020</span>。予防のための吸入（アミカシン）は治療とは別の話で、<a href="#rs-s7-4">7-4</a>で扱います。</p>
 <div class="rd-check">
 <p class="rd-check-h">吸入抗菌薬を使う前に確かめる</p>
 <ol>
@@ -9051,8 +9055,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   text-wrap: balance;
 }
 
+.vpU8 .vpU8-phrase {
+  white-space: nowrap;
+}
+
 .vpU8 .vpU8-dose {
-  grid-template-rows: auto 1fr;
+  align-self: start;
 }
 
 .vpU8 .vpU8-dose-content {
@@ -9238,10 +9246,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <div class="vpU8-funnel">
         <p class="vpU8-stage vpU8-vap">VAP</p>
         <p class="vpU8-stage vpU8-gram">グラム陰性菌</p>
-        <p class="vpU8-stage vpU8-xdr">XDR：コリスチンかアミノグリコシドにしか感受性がない</p>
+        <p class="vpU8-stage vpU8-xdr"><span class="vpU8-phrase">XDR：</span><wbr><span class="vpU8-phrase">コリスチンか</span><wbr><span class="vpU8-phrase">アミノグリコシドにしか</span><wbr><span class="vpU8-phrase">感受性がない</span></p>
         <div class="vpU8-branch">
-          <p class="vpU8-combine">静注コリスチンと組む手段として考える</p>
-          <p class="vpU8-routine">有効な静注治療へのルーチンの上乗せはしない</p>
+          <p class="vpU8-combine"><span><span class="vpU8-phrase">静注コリスチンと</span><wbr><span class="vpU8-phrase">組む手段として</span><wbr><span class="vpU8-phrase">考える</span></span></p>
+          <p class="vpU8-routine"><span><span class="vpU8-phrase">有効な静注治療への</span><wbr><span class="vpU8-phrase">ルーチンの</span><wbr><span class="vpU8-phrase">上乗せはしない</span></span></p>
         </div>
       </div>
     </section>
@@ -10630,12 +10638,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <figcaption>図26. 予防的抗菌薬の試験で対象になった2群（イメージ）。</figcaption>
 </figure>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：NEJM2019（ANTHARTIC）、PROPHY-VAP LancetRespirMed2024 をもとに作図。絵はイメージです。略語：VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）、GCS＝Glasgow Coma Scale（意識レベルの尺度）。ANTHARTIC と PROPHY-VAP は試験名。</p>
 <p class="figread"><strong>図の読み方</strong> — 左右の絵は、次の段落で扱う2つの試験の対象を示しています。</p>
 <ul>
 <li><strong>院外心停止（ANTHARTIC、194例）</strong>：ショック適応リズムで32〜34℃の体温管理を受ける患者に、アモキシシリン/クラブラン酸を2日間。早期 VAP は34%から19%に減りました。28日死亡と人工呼吸器なしの日数は変わりませんでした<span class="src ext">NEJM2019</span>。</li>
 <li><strong>急性脳損傷（PROPHY-VAP、345例を割り付け319例を解析）</strong>：GCS（Glasgow Coma Scale）12以下の成人に、挿管後12時間以内のセフトリアキソン 2 g を1回。早期 VAP は14% 対32%に減りました（HR 0.60、95%CI 0.38〜0.95）。28日死亡は15% 対25%と低かったものの（HR 0.62、95%CI 0.39〜0.97）、60日では有意でありません（20% 対30%、HR 0.66、95%CI 0.42〜1.04）。対象は急性脳損傷に限ります<span class="src ext">PROPHY-VAP LancetRespirMed2024</span>。</li>
 <li><strong>急性脳損傷のメタ解析（10研究、1,673例）</strong>：PROPHY-VAP と ANTHARTIC を含む10研究（RCT 5本、非RCT 5本）を統合すると、挿管後早期の短期βラクタムで早期 VAP は11.7% 対28.8%に減りました（RR〈risk ratio：リスク比〉0.41、95%CI 0.33〜0.52）。晩期 VAP（RR 1.13）と ICU 死亡（RR 0.91）は変わりません。歴史的対照の研究も混ざり、本文と表の数字の食い違いも多いので、薬剤や回数を決める根拠にはしません<span class="src vault">Infection2026</span>。</li>
-<li><strong>人工呼吸患者の全体（SuDDICU、9289例）</strong>：SDD（selective digestive decontamination：選択的消化管除菌）で90日院内死亡は27.9% 対29.5%（OR 0.94、95%CI 0.84〜1.05）と差がありませんでした<span class="src vault">SuDDICU NEJM2026</span>。</li>
+<li><strong>全身投与のメタ解析（11の RCT、5,562例）</strong>：人工呼吸患者への予防的な全身投与で、VAP は減りました（RR 0.65、95%CI 0.55〜0.77）。早期 VAP も減りました（RR 0.52、95%CI 0.41〜0.66）。院内死亡は変わりません（RR 0.85、95%CI 0.68〜1.06）。下位解析で利益が示されたのは脳損傷の患者です<span class="src ext">Yu CritCareMed2026</span>。</li>
+<li><strong>吸入アミカシン（AMIKINHAL、847例）</strong>：人工呼吸72〜96時間の成人に、理想体重あたり20 mg/kg を1日1回、3日間吸入。28日までの VAP は15% 対22%に減りました。死亡と抗菌薬の使用量は変わりません。国内では適応外です<span class="src vault">AMIKINHAL NEJM2023</span>。</li>
+<li><strong>人工呼吸患者の全体（SuDDICU、9,289例）</strong>：SDD（selective digestive decontamination：選択的消化管除菌）で90日院内死亡は27.9% 対29.5%（OR 0.94、95%CI 0.84〜1.05）と差がありませんでした<span class="src vault">SuDDICU NEJM2026</span>。</li>
 </ul>
 <p>予防投与は誰にでもではなく、対象を絞って考えます<span class="src vault">ICM2026</span>。国内の添付文書に予防の効能はありません（<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-vap/#prevent-label">① VAP の 6-2</a>）。試験の表と SDD の詳しい説明は<a href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-8">人工呼吸器関連合併症の3-8</a>にあります。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
@@ -10809,6 +10820,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   font-weight: 700;
 }
 
+.vpU10 .vpU10-count {
+  white-space: nowrap;
+}
+
 .vpU10 .vpU10-summary {
   padding: .55rem .75rem;
   font-weight: 700;
@@ -10891,7 +10906,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <p>28日死亡 15% 対 25%。60日では有意でない（20% 対 30%）</p>
     </div>
     <div class="vpU10-card vpU10-card-sdd">
-      <p class="vpU10-card-title">SuDDICU（人工呼吸患者の全体、9289例）</p>
+      <p class="vpU10-card-title">SuDDICU（人工呼吸患者の全体、<span class="vpU10-count">9,289例</span>）</p>
       <p>SDDで90日院内死亡 27.9% 対 29.5%。差なし</p>
     </div>
   </div>
@@ -11155,7 +11170,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="figread"><strong>図の読み方</strong> — 左右の列を行ごとに比べます。最初の薬の選び方も期間の考え方も違い、ステロイドはsCAPの高炎症の早期例に限られます。下の帯のとおり、施設入所歴を理由に広域にはしません。</p>
 
 <p>重症市中肺炎（sCAP：severe community-acquired pneumonia）は、耐性リスクがなければβラクタム＋マクロライドで始めます。臨床的に安定すれば短く畳み、ステロイドは高炎症の早期例に絞ります<span class="src vault">ICM2026sCAP</span>。</p>
-<p>sCAPの期間（重症は5日以上）・ステロイド・HCAPの扱いは<a href="https://hiro-oka.github.io/icu-masterclass/resident-scap/">重症市中肺炎（sCAP）</a>にあります。HCAP（医療ケア関連肺炎）という区分はガイドラインから外れており、施設入所歴を理由に広域にはしません<span class="src ext">ERJ2017</span>。</p>
+<p>sCAPの期間（重症は5日以上）、ステロイド、HCAPの扱いは<a href="https://hiro-oka.github.io/icu-masterclass/resident-scap/">重症市中肺炎（sCAP）</a>にあります。HCAP（医療ケア関連肺炎）という区分はガイドラインから外れており、施設入所歴を理由に広域にはしません<span class="src ext">ERJ2017</span>。</p>
 
 <div class="box plain"><p><strong>覚え方</strong>：吸入は XDR だけ。予防投与は対象を絞る。</p></div>
 
@@ -11295,6 +11310,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Dahyot-Fizelier C, et al. Ceftriaxone to prevent early VAP in patients with acute brain injury（PROPHY-VAP）. <em>Lancet Respir Med</em> 2024（doi:10.1016/S2213-2600(23)00471-X）</li>
 <li>Lyu S, Luo J, Liu P, et al. Inhaled antibiotics to treat ventilator-associated pneumonia: a systematic review and meta-analysis. <em>Crit Care Med</em> 2026（doi:10.1097/CCM.0000000000007072）</li>
 <li>Rademacher J, et al. German national guideline for nosocomial pneumonia, update 2024（要約）. <em>Infection</em> 2024（doi:10.1007/s15010-024-02358-y）</li>
+<li>Martin-Loeches I, Povoa P, Robba C, et al. Ventilator-associated pneumonia after traumatic brain injury: a timing-sensitive ecological framework of neuroimmune–pulmonary vulnerability. <em>Intensive Care Med</em> 2026（doi:10.1007/s00134-026-08606-z）</li>
+<li>Costa M, Incristi A, Lindsay J, et al. Effectiveness of antibiotic prophylaxis for ventilator-associated pneumonia in acute brain injury: a systematic review and meta-analysis. <em>Infection</em> 2026;54:781-793（doi:10.1007/s15010-025-02709-3）</li>
+<li>Goury A, Caplan M, Thery G, et al. Rapid molecular diagnostics in VAP: when faster results do not mean faster decisions. <em>Intensive Care Med</em> 2026（doi:10.1007/s00134-026-08631-y）</li>
+<li>Ehrmann S, Barbier F, Demiselle J, et al. Inhaled amikacin to prevent ventilator-associated pneumonia（AMIKINHAL）. <em>N Engl J Med</em> 2023;389:2052-2062（doi:10.1056/NEJMoa2310307）</li>
+<li>Yu Q, Wu Z, Ge Q, et al. Efficacy and safety of systemic prophylactic antibacterials in mechanically ventilated patients: systematic review and meta-analysis. <em>Crit Care Med</em> 2026;54:2102-2111（doi:10.1097/CCM.0000000000007183）</li>
 </ul>
 
 <style id="rbvap-css">

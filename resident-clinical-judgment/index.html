@@ -3446,7 +3446,7 @@ body.eh .eh-refs{border-top:0}
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ CLINICAL REASONING</p>
     <h1 id="top"><span style="display:inline-block">ICUの判断は</span><span style="display:inline-block">なぜ外れるか</span><small>誤りをバイアスとノイズに分け、個人の注意ではなく仕組みで減らす</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-19</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-20</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <button class="eh-btn" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -6652,6 +6652,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-s6-1">6-1. 予測AIは当たっても、何をすべきかは言わない</h3>
 <p class="rd-lead">予測AIは関連（association）だけに依拠するので「何をすべきか」を導けず、「緩和ケアのコンサルトとノルアドレナリンの投与はどちらも死亡を強く示唆するが、どちらかを止めれば死亡確率が下がると考えるのは合理的でない」という例がその限界を示します<span class="src vault">AI未来ICM2023</span>。</p>
 <p>JIPADで学習した深層学習モデルは、ICU死亡AUC 0.94、院内死亡0.91でした。ICU退室からの日数によらず、1年を通じて0.91〜0.95を保ちました。ゲーム理論に基づくSHAP（SHapley Additive exPlanations：各変数の寄与を示す方法）で寄与の大きい順に選んだ上位20変数だけのモデルでも、従来のスコアより高いAUCでした<span class="src vault">DNN-SHAP ACPM2022</span>。一方で、導入で外部検証と較正の不足を問題にしながら報告の中心はAUCで、上位20変数の外部検証のコホートも明示されていません。§4-4の3点は、予測AIの論文そのものにも向けます。</p>
+<p>当たる予測でも、画面に並ぶ「理由」まで正しいとは限りません。低血圧予測指数（HPI：Hypotension Prediction Index）は動脈圧波形から数分先の低血圧を予測し、メタ解析でAUROC（受信者動作特性曲線下面積）は約0.89です。ところが同じ画面に「前負荷」「収縮力」の見出しで並ぶ脈圧変動（pulse pressure variation）とdP/dt（動脈圧の立ち上がりの速さ）は、前提条件を確かめないと読めません。脈圧変動の前提の6条件（調節換気で自発呼吸がない、整脈、一回換気量8 mL/kg以上など）をすべて満たすICU患者は2%でした。末梢の動脈で測るdP/dtは左室の収縮力そのものではありません。予測AIは「当たるか」と「表示した理由が読めるか」を分けて確かめます。この枠組みは専門家の提案で未検証です。著者2名は製造元と利益相反があります<span class="src vault">HPI JCCM2026</span>。</p>
 <p>AIの論文は「どの段階の証拠まで来ているか」で読みます。段は下から順に上がります（技術としての性能、外部検証、診療の過程の変化、代理指標、患者の転帰）。集中治療のAIの大半は、下の2段にとどまります（図20）<span class="src vault">VILI-AI CC2026</span>。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <div class="rbjudge_ev" role="group" aria-label="AIの証拠の段階">
@@ -9861,6 +9862,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>AIは臨床の働き手を減らすとは限らない（Perspective）. <em>N Engl J Med</em>. 2026. doi:10.1056/NEJMp2607831（AI雇用NEJM2026）</li>
 <li>VILIの早期検出・予防のためのAI（スコーピングレビュー・52研究）. <em>Crit Care</em>. 2026. doi:10.1186/s13054-026-06354-6（VILI-AI CC2026）</li>
 <li>人工呼吸管理のAI — 5領域104研究のナラティブレビュー. <em>J Thorac Dis</em>. 2026. doi:10.21037/jtd-2026-1257（人工呼吸AI JTD2026）</li>
+<li>Andrei S, Guinot PG, Holcman D, De Tymowski C, Longrois D. Validity, Judgment, and Authority: The Hypotension Prediction Index as a Test Case for Clinical AI Alignment. <em>J Crit Care Med</em>. 2026;12(4). doi:10.62838/jccm-2026-0068（HPI JCCM2026）</li>
 <li>Rao SA, et al. 臨床医間のショック原因の見立ての不一致と敗血症性ショックの死亡（後ろ向きコホート・2,233例）. <em>Crit Care</em>. 2026. doi:10.1186/s13054-026-06384-0（見立て不一致CC2026）</li>
 <li>Celi LA, et al. 予測の精度と意思決定の評価は別物（Perspective）. <em>npj Artif Intell</em>. 2026. doi:10.1038/s44387-026-00171-6（予測と意思決定npjAI2026）</li>
 <li>Pisirir E, et al. 外傷の輸血量を時間帯別に予測するベイズネットワーク（開発・外的検証）. <em>Crit Care</em>. 2026. doi:10.1186/s13054-026-06389-9（外傷輸血BN CC2026）</li>

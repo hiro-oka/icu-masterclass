@@ -1,0 +1,1341 @@
+<!doctype html>
+<html lang="ja"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>維持透析外来チェック</title>
+<style>
+/* 外来の机で上から順に使う1枚。上＝その場の判定、中＝毎回の確認、下＝薬の詳細と根拠 */
+:root{
+  --bg:#f6f5f2; --panel:#ffffff; --ink:#1d2226; --muted:#5d6670; --line:#dcd8d0;
+  --accent:#7b2d3a; --accent-soft:#f3e6e8;
+  --ok:#2f7a4a; --ok-bg:#e3f1e7; --warn:#9a6a00; --warn-bg:#fbf0d2;
+  --hi:#b5541b; --hi-bg:#fbe5d6; --bad:#a3262b; --bad-bg:#f8dcdc;
+  --font-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --font-num:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#16191c; --panel:#1f2327; --ink:#e7e4de; --muted:#a3abb3; --line:#353b41;
+  --accent:#e48a98; --accent-soft:#3a2328;
+  --ok:#7fcf9a; --ok-bg:#1f3527; --warn:#e7c25e; --warn-bg:#3a3118; --hi:#f0a070; --hi-bg:#3d2a1c; --bad:#f08a8e; --bad-bg:#3f2224;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.6rem;margin:0;line-height:1.3;text-wrap:balance}
+h2{font-size:1.2rem;margin:0 0 10px;padding-bottom:6px;border-bottom:2px solid var(--accent);text-wrap:balance}
+h3{font-size:1rem;margin:14px 0 6px}
+p{margin:0 0 8px}
+.lead{color:var(--muted);margin-top:6px}
+.meta{font-size:.82rem;color:var(--muted)}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px}
+nav.toc a{font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--panel)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);outline:none}
+section{scroll-margin-top:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px}
+/* 判定ツール */
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px}
+@media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fields .full{grid-column:1/-1}
+label{font-size:.85rem;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+input[type=number],select{font:inherit;font-family:var(--font-num);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.checks label{flex-direction:row;align-items:center;gap:6px;color:var(--ink)}
+button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.out{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stage{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stage .badge{font-family:var(--font-num);font-size:1.4rem;padding:4px 14px;border-radius:6px;border:1px solid var(--line)}
+.r-g{background:var(--ok-bg);color:var(--ok)} .r-y{background:var(--warn-bg);color:var(--warn)}
+.r-o{background:var(--hi-bg);color:var(--hi)} .r-r{background:var(--bad-bg);color:var(--bad)}
+.r-n{background:var(--bg);color:var(--muted)}
+ul.rx{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+ul.rx li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;align-items:start;font-size:.92rem}
+.pill{font-size:.75rem;text-align:center;padding:2px 6px;border-radius:4px;white-space:nowrap;font-weight:700}
+.p-ok{background:var(--ok-bg);color:var(--ok)} .p-warn{background:var(--warn-bg);color:var(--warn)}
+.p-bad{background:var(--bad-bg);color:var(--bad)} .p-na{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+.alert{padding:8px 12px;border-radius:6px;font-size:.92rem}
+.alert.bad{background:var(--bad-bg);color:var(--bad)} .alert.warn{background:var(--warn-bg);color:var(--warn)} .alert.ok{background:var(--ok-bg);color:var(--ok)}
+/* ヒートマップ */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}
+thead th{background:var(--accent-soft);font-weight:700}
+table.grid td{text-align:center;font-family:var(--font-num);font-variant-numeric:tabular-nums;min-width:4.5em}
+table.grid td.on{outline:3px solid var(--ink);outline-offset:-3px}
+table.grid th{white-space:nowrap}
+/* チェックリスト */
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.cl .panel h3{margin-top:0}
+.cl ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:4px}
+.cl li label{flex-direction:row;align-items:flex-start;gap:8px;color:var(--ink);font-size:.92rem}
+.cl input{margin-top:5px;accent-color:var(--accent)}
+.cl small{color:var(--muted)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+details+details{margin-top:8px}
+summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:8px}
+.note{font-size:.85rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);font-weight:700;margin-right:4px}
+ol.flow{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px}
+footer{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+footer ol{padding-left:1.4em;margin:6px 0 0}
+a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* チップ入力（数字を打たせない） */
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:.85rem;color:var(--muted);padding:0;margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+label.chip{display:inline-flex;flex-direction:row;position:relative;gap:0;color:var(--ink)}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.chip span{display:inline-block;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:.86rem;line-height:1.5;cursor:pointer;user-select:none}
+.chip span:hover{border-color:var(--accent)}
+.chip input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--panel);font-weight:700}
+.chip input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+textarea{font:inherit;font-family:var(--font-num);font-size:.85rem;width:100%;min-height:5.5em;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.readout{font-size:.82rem;color:var(--muted);margin-top:6px}
+.readout b{color:var(--ink);font-family:var(--font-num)}
+.ex{font-size:.72rem;padding:1px 6px;border-radius:4px;background:var(--warn-bg);color:var(--warn);font-weight:700}
+/* 電解質の切り替え */
+.elsel{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.elsel .chip span{font-weight:700;padding:6px 14px}
+.elp{display:contents}
+.elp[hidden]{display:none!important}
+.calc{font-family:var(--font-num);font-size:.84rem;color:var(--muted)}
+.detect{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.detect button{font-size:.8rem;padding:4px 12px}
+.out a{font-weight:700}
+.kv{display:grid;grid-template-columns:minmax(6em,9em) minmax(0,1fr);gap:4px 12px;font-size:.9rem;margin:0}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0}
+.steps{counter-reset:st;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.steps>li{counter-increment:st;position:relative;padding-left:2.4em}
+.steps>li::before{content:counter(st);position:absolute;left:0;top:.1em;width:1.7em;height:1.7em;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+td.nw{white-space:nowrap}
+@media (max-width:640px){.out .stage .badge{font-size:1.1rem;white-space:nowrap}.out ul.rx li{grid-template-columns:5.6em minmax(0,1fr)}}
+.cl label>span{flex:1;min-width:0}.cl label>span small{margin-left:4px}
+.scroll td:first-child{min-width:6.5em}.scroll td:first-child.nw{min-width:0}.scroll .pill{white-space:nowrap}
+@media (max-width:700px){.scroll table{min-width:640px}}
+</style>
+
+<style>.hubnav a.toapp{position:sticky;left:0;z-index:3;background:#0d2b3e;box-shadow:8px 0 10px -4px #0d2b3e}</style></head><body>
+<!-- hubnav:start -->
+<style>
+/* 総合診療外来ノートの共通テーマ（Hotel ICU 共有ページの意匠に合わせる：ネイビーの見出し帯・ティール1色・白いカード・柔らかい影）
+   build_hub.py が全ページの <!-- hubnav:start --> の中に差し込む。ページ側の古いスタイルより後に置かれるので、ここが勝つ。 */
+:root{
+  --navy:#0d2b3e;--teal:#0084B5;--teal-d:#006b93;--teal-dd:#0b4a68;--tint:#e7f3f9;--tint2:#f3f9fc;
+  --bg:#f4f7f9;--panel:#ffffff;--ink:#1f2a33;--muted:#6b7782;--line:#dbe5ea;--line2:#eef3f5;
+  --accent:#0084B5;--accent-soft:#e7f3f9;
+  --ok:#2b8a57;--ok-bg:#e7f4ec;--warn:#a96a12;--warn-bg:#fcf2e5;--hi:#c26a1f;--hi-bg:#fdeee0;--bad:#c4553f;--bad-bg:#fbecea;
+  --shadow:0 1px 2px rgba(13,43,62,.06),0 8px 24px rgba(13,43,62,.07);
+  --hero1:#0b2537;--hero2:#0d3a55;--hero3:#0a5f86;
+  --font-body:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+  --font-num:"Roboto Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c161d;--panel:#13222c;--ink:#e4edf2;--muted:#9db0bc;--line:#22384a;--line2:#1a2d3a;
+  --accent:#4cb6e0;--accent-soft:#163a4d;--tint:#163a4d;--tint2:#112a38;--teal-dd:#8fd0ec;--navy:#d6e9f3;
+  --ok:#7fd1a0;--ok-bg:#183527;--warn:#f0c46a;--warn-bg:#3a2f15;--hi:#f2a66b;--hi-bg:#3d2a19;--bad:#f2948a;--bad-bg:#3f2220;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --hero1:#081822;--hero2:#0b2a3d;--hero3:#0c4a66;color-scheme:dark}
+
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15.5px;line-height:1.85;letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1100px;gap:22px}
+a{color:var(--teal-d)}
+.num,.big,td.num{font-family:var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* 見出し帯（各ページの先頭 header） */
+.wrap>header{position:relative;overflow:hidden;color:#fff;border-radius:20px;padding:36px 40px 32px;
+  background:linear-gradient(120deg,var(--hero1) 0%,var(--hero2) 55%,var(--hero3) 100%);box-shadow:var(--shadow)}
+.wrap>header::before{content:"総合診療外来";display:block;font-size:12px;letter-spacing:.32em;color:#9fd8ef;font-weight:700;margin-bottom:8px}
+.wrap>header::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(54,179,220,.35),rgba(54,179,220,0) 70%);pointer-events:none}
+.wrap>header h1{color:#fff;font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800;letter-spacing:.02em;line-height:1.25;margin:0}
+.wrap>header .lead{color:#dcedf5;font-size:1rem;margin:12px 0 0;max-width:46em}
+.wrap>header .meta{color:#a9cfe0;font-size:.8rem;margin:12px 0 0;letter-spacing:.03em}
+.wrap>header .meta b{color:#fff}
+
+/* 目次（ページ内） */
+nav.toc{gap:8px}
+nav.toc a{background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:.84rem;box-shadow:0 1px 2px rgba(13,43,62,.05)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--teal-dd);background:var(--tint2)}
+
+/* 章＝白いカード */
+.wrap>section{background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:30px 34px 28px;scroll-margin-top:64px}
+.wrap>section:has(>.tiles),.wrap>section:has(>.qr){background:none;box-shadow:none;padding:0}
+h2{font-size:1.32rem;font-weight:800;color:var(--navy);border:0;padding:0 0 0 14px;margin:0 0 18px;position:relative;line-height:1.4}
+h2::before{content:"";position:absolute;left:0;top:.18em;bottom:.18em;width:5px;border-radius:3px;background:linear-gradient(var(--teal),#36b3dc)}
+h3{font-size:1.02rem;color:var(--teal-dd);font-weight:700;margin:20px 0 8px}
+p{line-height:1.85}
+.note{color:var(--muted);font-size:.84rem;line-height:1.7}
+.tag{background:var(--tint);color:var(--teal-dd);border-radius:6px;padding:1px 7px}
+
+/* 判定ツール */
+.panel{background:var(--tint2);border:1px solid var(--line2);border-radius:16px;padding:20px 22px}
+.tool{gap:22px}
+.out{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+legend,label{color:var(--muted);font-size:.82rem;font-weight:500}
+.chip span{background:var(--panel);border-color:var(--line);padding:6px 13px;font-size:.86rem;transition:all .12s}
+.chip span:hover{border-color:var(--accent);color:var(--teal-dd)}
+.chip input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 2px 6px rgba(0,132,181,.25)}
+input[type=number],select,textarea{border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+button{border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--teal-dd);font-weight:700;padding:7px 16px;cursor:pointer}
+button:hover{border-color:var(--accent);background:var(--tint2)}
+.stage .badge{border-radius:12px;border:0;font-weight:700;padding:6px 16px;box-shadow:inset 0 0 0 1px rgba(13,43,62,.06)}
+.alert{border-radius:12px;border-left:4px solid currentColor;padding:10px 14px;font-weight:500}
+ul.rx li{padding:8px 0;border-bottom:1px solid var(--line2)}
+ul.rx li:last-child{border-bottom:0}
+.pill{border-radius:10px;padding:3px 8px;white-space:normal;line-height:1.35;text-align:center}
+ul.rx li{grid-template-columns:minmax(5.2em,7.5em) minmax(0,1fr)}
+.readout{color:var(--muted)}
+
+/* 表 */
+.scroll{border-radius:14px;border:1px solid var(--line);background:var(--panel)}
+table{border-collapse:separate;border-spacing:0;font-size:.88rem;width:100%}
+th,td{border:0;border-bottom:1px solid var(--line2);padding:10px 12px;vertical-align:top}
+thead th{background:var(--tint);color:var(--teal-dd);font-weight:700;font-size:.82rem;letter-spacing:.03em;border-bottom:1px solid var(--line)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+tbody th{color:var(--navy);font-weight:700;background:var(--tint2)}
+tbody tr:hover td{background:rgba(0,132,181,.035)}
+table.grid td{border-left:2px solid var(--panel);font-weight:700}
+table.grid td.on{outline:3px solid var(--navy);outline-offset:-3px}
+
+/* チェックリスト・折りたたみ */
+.cl .panel{background:var(--panel);border:1px solid var(--line)}
+.cl h3{margin-top:0}
+.cl input{accent-color:var(--teal)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+details[open]{box-shadow:var(--shadow)}
+summary{color:var(--navy);font-weight:700}
+summary::marker{color:var(--teal)}
+ol.flow li::marker{color:var(--teal);font-weight:800}
+
+footer{color:var(--muted);font-size:.8rem;border-top:0;padding:8px 4px 0}
+
+/* Home の疾患ボタン */
+.tiles{gap:14px}
+a.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+a.tile:hover,a.tile:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 2px 4px rgba(13,43,62,.06),0 14px 32px rgba(13,43,62,.12)}
+a.tile svg{background:linear-gradient(135deg,var(--tint),var(--tint2));stroke:var(--teal);border-radius:12px}
+a.tile b{color:var(--navy);font-size:1.05rem;font-weight:800}
+a.tile small{color:var(--muted)}
+a.tile .st{color:var(--teal);letter-spacing:.04em}
+
+/* 早見表のカード */
+.qr{gap:16px}
+.card{background:var(--panel);border:0;border-top:4px solid var(--teal);border-radius:16px;box-shadow:var(--shadow);padding:18px 20px}
+.card h3{color:var(--navy);font-size:1.12rem;font-weight:800;margin:0}
+.card h3 a{color:var(--teal);font-weight:700}
+.card dt{color:var(--teal-dd);font-size:.76rem;letter-spacing:.04em}
+.card dd{font-size:.88rem}
+
+@media (max-width:640px){
+  .wrap>header{padding:26px 22px 24px;border-radius:16px}
+  .wrap>section{padding:22px 18px 20px;border-radius:16px}
+  .panel{padding:16px 14px}
+  .wrap>header .meta{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media (prefers-reduced-motion:reduce){a.tile,.chip span{transition:none}a.tile:hover{transform:none}}
+</style>
+<style>
+.hubnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0d2b3e;
+  margin:-20px calc(-1*max(16px,env(safe-area-inset-left,0px))) 22px;padding:10px max(16px,env(safe-area-inset-left,0px));
+  display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;box-shadow:0 2px 12px rgba(13,43,62,.18)}
+.hubnav::-webkit-scrollbar{display:none}
+.hubnav a{flex:none;font-size:.86rem;padding:6px 13px;border-radius:999px;text-decoration:none;color:rgba(255,255,255,.78);white-space:nowrap;font-weight:500;letter-spacing:.03em}
+.hubnav a:hover,.hubnav a:focus-visible{color:#fff;background:rgba(255,255,255,.12);outline:none}
+.hubnav a.home{color:#fff;font-weight:700;border:1px solid rgba(255,255,255,.35);margin-right:6px}
+.hubnav a[aria-current=page]{background:#fff;color:#0b4a68;font-weight:700}
+</style>
+<nav class="hubnav" aria-label="総合診療外来"><a href="../app/" target="_self" class="home toapp">‹ 一覧</a><a href="index.html" target="_self" class="home">⌂ Home</a><a href="quick.html" target="_self">早見表</a><a href="htn.html" target="_self">高血圧</a><a href="ckd.html" target="_self">CKD</a><a href="hf.html" target="_self">心不全</a><a href="osteo.html" target="_self">骨粗鬆症</a><a href="lipid.html" target="_self">脂質異常症</a><a href="dm.html" target="_self">糖尿病</a><a href="thyroid.html" target="_self">甲状腺</a><a href="carotid.html" target="_self">頚動脈狭窄</a><a href="plan.html" target="_self">年間検査計画</a><a href="lyte.html" target="_self">電解質</a><a href="copd.html" target="_self">COPD</a><a href="hd.html" target="_self" aria-current="page">維持透析</a></nav><script>(function(){var a=document.querySelector(".hubnav [aria-current]");if(a&&a.parentNode.scrollWidth>a.parentNode.clientWidth){a.parentNode.scrollLeft=a.offsetLeft-(a.parentNode.clientWidth-a.offsetWidth)/2;}})();</script>
+<!-- hubnav:end -->
+<div class="wrap">
+<header>
+  <h1>維持透析外来チェック</h1>
+  <p class="lead">腎性貧血、水分とドライウェイト、P と Ca と PTH、Mg と K と透析量。毎月の採血を見るときに上から順に使う1枚。</p>
+  <p class="meta">更新 2026-12-20 ｜ 準拠：日本透析医学会 CKD-MBD診療ガイドライン2025年改訂版、同 腎性貧血治療のガイドライン2015年版、同 維持血液透析ガイドライン 血液透析処方（2013年）、日本腎臓学会 HIF-PH阻害薬適正使用に関するrecommendation（2020年9月29日版）、KDIGO 2026 腎性貧血。国内添付文書を優先。</p>
+</header>
+
+<div class="panel">
+  <ol class="steps">
+    <li><b>貧血</b>：先に鉄をみる（TSAT とフェリチン）。足りていて Hb が 10 未満なら ESA を始めるか増やす。Hb は国内の目標が 10 以上 12 未満、KDIGO 2026 の上限は 11.5。</li>
+    <li><b>水分</b>：中2日の体重増加は DW の 6％未満。DW は血圧、浮腫、心胸比、hANP、透析中の低血圧を合わせて <b>0.3〜0.5 kg ずつ</b>動かす。</li>
+    <li><b>骨とミネラル</b>：2025年改訂で目標が下がった。<b>P 3.5〜5.4、補正Ca 8.4〜9.4、intact PTH 240未満</b>。P と Ca を PTH より先に合わせる。Mg は 2.7 前後を保ち、K は透析前 5.5 未満にする。</li>
+  </ol>
+  <p class="note">DW＝ドライウェイト。ESA＝赤血球造血刺激因子製剤。HIF-PH阻害薬＝経口の腎性貧血治療薬。TSAT＝トランスフェリン飽和度（血清鉄÷TIBC）。hANP＝心房性ナトリウム利尿ペプチドの血中濃度（透析後に測る）。CKD-MBD＝慢性腎臓病に伴う骨とミネラルの異常。採血は週初め（月曜か火曜）の透析前の値で読む。</p>
+</div>
+
+<nav class="toc" aria-label="目次">
+  <a href="#tool" title="その場で判定">その場で判定</a>
+  <a href="#every" title="毎回のチェック（毎月、3か月、半年、年1回）">毎回の確認</a>
+  <a href="#anemia" title="腎性貧血の検査と治療">腎性貧血</a>
+  <a href="#fluid" title="水分管理とドライウェイト">水分とDW</a>
+  <a href="#mbd" title="CKD-MBD（P、Ca、PTH）">CKD-MBD</a>
+  <a href="#mg" title="マグネシウム">Mg</a>
+  <a href="#monthly" title="K、透析量、栄養、血圧、シャント、感染症">Kと透析量</a>
+  <a href="#next" title="次の一手の順番">次の一手</a>
+  <a href="#avoid" title="避ける薬と用量を減らす薬">避ける薬</a>
+  <a href="#refer" title="紹介と相談の目安">紹介の目安</a>
+  <a href="#new" title="新しい知見（2024年以降）">新しい知見</a>
+  <a href="#refs" title="出典">出典</a>
+</nav>
+
+<section id="tool">
+<h2>① その場で判定</h2>
+<div class="panel tool">
+<form class="fields" id="f" autocomplete="off" onsubmit="return false">
+  <fieldset class="full"><legend>見る項目を選ぶ（1つずつ切り替え）</legend><div class="chips elsel">
+    <label class="chip"><input type="radio" name="tab" value="an" checked><span>貧血</span></label>
+    <label class="chip"><input type="radio" name="tab" value="dw"><span>水分とDW</span></label>
+    <label class="chip"><input type="radio" name="tab" value="mbd"><span>P、Ca、PTH</span></label>
+    <label class="chip"><input type="radio" name="tab" value="mk"><span>Mg、K、透析量</span></label>
+  </div></fieldset>
+
+  <!-- 貧血 -->
+  <div class="elp" data-el="an">
+  <fieldset class="full"><legend>Hb（g/dL、週初めの透析前）</legend><div class="chips">
+    <label class="chip"><input type="radio" name="an_hb" value="h1"><span>&lt;9.0</span></label>
+    <label class="chip"><input type="radio" name="an_hb" value="h2"><span>9.0–9.9</span></label>
+    <label class="chip"><input type="radio" name="an_hb" value="h3"><span>10.0–11.4</span></label>
+    <label class="chip"><input type="radio" name="an_hb" value="h4"><span>11.5–11.9</span></label>
+    <label class="chip"><input type="radio" name="an_hb" value="h5"><span>12.0–12.9</span></label>
+    <label class="chip"><input type="radio" name="an_hb" value="h6"><span>≥13.0</span></label>
+  </div></fieldset>
+  <fieldset><legend>TSAT（％）</legend><div class="chips">
+    <label class="chip"><input type="radio" name="an_tsat" value="t1"><span>&lt;20</span></label>
+    <label class="chip"><input type="radio" name="an_tsat" value="t2"><span>20–29</span></label>
+    <label class="chip"><input type="radio" name="an_tsat" value="t3"><span>30–39</span></label>
+    <label class="chip"><input type="radio" name="an_tsat" value="t4"><span>≥40</span></label>
+    <label class="chip"><input type="radio" name="an_tsat" value="t0"><span>未測定</span></label>
+  </div></fieldset>
+  <fieldset><legend>フェリチン（ng/mL）</legend><div class="chips">
+    <label class="chip"><input type="radio" name="an_fer" value="f1"><span>&lt;100</span></label>
+    <label class="chip"><input type="radio" name="an_fer" value="f2"><span>100–299</span></label>
+    <label class="chip"><input type="radio" name="an_fer" value="f3"><span>300–499</span></label>
+    <label class="chip"><input type="radio" name="an_fer" value="f4"><span>500–700</span></label>
+    <label class="chip"><input type="radio" name="an_fer" value="f5"><span>&gt;700</span></label>
+    <label class="chip"><input type="radio" name="an_fer" value="f0"><span>未測定</span></label>
+  </div></fieldset>
+  <fieldset><legend>今の造血薬</legend><div class="chips">
+    <label class="chip"><input type="radio" name="an_rx" value="none"><span>なし</span></label>
+    <label class="chip"><input type="radio" name="an_rx" value="esa"><span>ESA</span></label>
+    <label class="chip"><input type="radio" name="an_rx" value="hif"><span>HIF-PH阻害薬</span></label>
+  </div></fieldset>
+  <fieldset><legend>前回からのHb</legend><div class="chips">
+    <label class="chip"><input type="radio" name="an_tr" value="st"><span>横ばい</span></label>
+    <label class="chip"><input type="radio" name="an_tr" value="fast"><span>2週で1以上上がった</span></label>
+    <label class="chip"><input type="radio" name="an_tr" value="drop"><span>1以上下がった</span></label>
+    <label class="chip"><input type="radio" name="an_tr" value="poor"><span>増量しても上がらない</span></label>
+  </div></fieldset>
+  <fieldset class="full"><legend>あてはまるもの（すべて）</legend><div class="chips">
+    <label class="chip"><input type="checkbox" name="an_fl" value="ca"><span>治療中のがん</span></label>
+    <label class="chip"><input type="checkbox" name="an_fl" value="th"><span>最近の脳梗塞、心筋梗塞、血栓</span></label>
+    <label class="chip"><input type="checkbox" name="an_fl" value="ret"><span>増殖網膜症か加齢黄斑変性</span></label>
+    <label class="chip"><input type="checkbox" name="an_fl" value="inf"><span>感染症の最中</span></label>
+    <label class="chip"><input type="checkbox" name="an_fl" value="gi"><span>黒色便か便潜血陽性</span></label>
+    <label class="chip"><input type="checkbox" name="an_fl" value="pkd"><span>多発性嚢胞腎</span></label>
+  </div></fieldset>
+  </div>
+
+  <!-- 水分とDW -->
+  <div class="elp" data-el="dw" hidden>
+  <fieldset><legend>透析中の低血圧、足のつり</legend><div class="chips">
+    <label class="chip"><input type="radio" name="dw_idh" value="n"><span>ない</span></label>
+    <label class="chip"><input type="radio" name="dw_idh" value="s"><span>ときどき</span></label>
+    <label class="chip"><input type="radio" name="dw_idh" value="f"><span>ほぼ毎回</span></label>
+  </div></fieldset>
+  <fieldset><legend>週初めの透析前の収縮期血圧</legend><div class="chips">
+    <label class="chip"><input type="radio" name="dw_bp" value="lo"><span>&lt;100</span></label>
+    <label class="chip"><input type="radio" name="dw_bp" value="ok"><span>100–139</span></label>
+    <label class="chip"><input type="radio" name="dw_bp" value="mid"><span>140–159</span></label>
+    <label class="chip"><input type="radio" name="dw_bp" value="hi"><span>≥160</span></label>
+  </div></fieldset>
+  <fieldset><legend>むくみと肺うっ血</legend><div class="chips">
+    <label class="chip"><input type="radio" name="dw_ed" value="n"><span>ない</span></label>
+    <label class="chip"><input type="radio" name="dw_ed" value="leg"><span>下腿のむくみ</span></label>
+    <label class="chip"><input type="radio" name="dw_ed" value="lung"><span>肺うっ血か息切れ</span></label>
+  </div></fieldset>
+  <fieldset><legend>心胸比（透析後）</legend><div class="chips">
+    <label class="chip"><input type="radio" name="dw_ctr" value="ok"><span>基準以下（男50％、女53％）</span></label>
+    <label class="chip"><input type="radio" name="dw_ctr" value="up"><span>基準を超える</span></label>
+    <label class="chip"><input type="radio" name="dw_ctr" value="na"><span>未測定</span></label>
+  </div></fieldset>
+  <fieldset class="full"><legend>hANP（pg/mL、透析後）と、値を上げる心臓の病気</legend><div class="chips">
+    <label class="chip"><input type="radio" name="dw_anp" value="a1"><span>&lt;50</span></label>
+    <label class="chip"><input type="radio" name="dw_anp" value="a2"><span>50–100</span></label>
+    <label class="chip"><input type="radio" name="dw_anp" value="a3"><span>101–200</span></label>
+    <label class="chip"><input type="radio" name="dw_anp" value="a4"><span>&gt;200</span></label>
+    <label class="chip"><input type="radio" name="dw_anp" value="a0"><span>未測定</span></label>
+  </div><div class="chips" style="margin-top:6px">
+    <label class="chip"><input type="checkbox" name="dw_cf" value="af"><span>心房細動</span></label>
+    <label class="chip"><input type="checkbox" name="dw_cf" value="valve"><span>弁膜症か左室肥大</span></label>
+    <label class="chip"><input type="checkbox" name="dw_cf" value="hf"><span>心不全</span></label>
+    <label class="chip"><input type="checkbox" name="dw_cf" value="arni"><span>エンレスト内服</span></label>
+  </div></fieldset>
+  <fieldset class="full"><legend>中2日の体重増加（DWに対する％）</legend><div class="chips">
+    <label class="chip"><input type="radio" name="dw_wg" value="w1"><span>&lt;3％</span></label>
+    <label class="chip"><input type="radio" name="dw_wg" value="w2"><span>3–5.9％</span></label>
+    <label class="chip"><input type="radio" name="dw_wg" value="w3"><span>≥6％</span></label>
+  </div><div class="note">DW 50 kg なら 3％＝1.5 kg、6％＝3 kg。</div></fieldset>
+  </div>
+
+  <!-- P、Ca、PTH -->
+  <div class="elp" data-el="mbd" hidden>
+  <fieldset class="full"><legend>P（mg/dL）</legend><div class="chips">
+    <label class="chip"><input type="radio" name="mbd_p" value="p1"><span>&lt;3.5</span></label>
+    <label class="chip"><input type="radio" name="mbd_p" value="p2"><span>3.5–5.4</span></label>
+    <label class="chip"><input type="radio" name="mbd_p" value="p3"><span>5.5–5.9</span></label>
+    <label class="chip"><input type="radio" name="mbd_p" value="p4"><span>6.0–6.9</span></label>
+    <label class="chip"><input type="radio" name="mbd_p" value="p5"><span>≥7.0</span></label>
+  </div></fieldset>
+  <fieldset><legend>補正Ca（mg/dL）</legend><div class="chips">
+    <label class="chip"><input type="radio" name="mbd_ca" value="c1"><span>&lt;8.4</span></label>
+    <label class="chip"><input type="radio" name="mbd_ca" value="c2"><span>8.4–9.4</span></label>
+    <label class="chip"><input type="radio" name="mbd_ca" value="c3"><span>9.5–9.9</span></label>
+    <label class="chip"><input type="radio" name="mbd_ca" value="c4"><span>≥10.0</span></label>
+  </div></fieldset>
+  <fieldset><legend>intact PTH（pg/mL）</legend><div class="chips">
+    <label class="chip"><input type="radio" name="mbd_pth" value="t1"><span>&lt;60</span></label>
+    <label class="chip"><input type="radio" name="mbd_pth" value="t2"><span>60–239</span></label>
+    <label class="chip"><input type="radio" name="mbd_pth" value="t3"><span>240–499</span></label>
+    <label class="chip"><input type="radio" name="mbd_pth" value="t4"><span>≥500</span></label>
+    <label class="chip"><input type="radio" name="mbd_pth" value="t0"><span>未測定</span></label>
+  </div></fieldset>
+  <fieldset class="full"><legend>今の薬（すべて）</legend><div class="chips">
+    <label class="chip"><input type="checkbox" name="mbd_rx" value="caB"><span>カルタン（Ca含有）</span></label>
+    <label class="chip"><input type="checkbox" name="mbd_rx" value="ncB"><span>Ca非含有のP吸着薬</span></label>
+    <label class="chip"><input type="checkbox" name="mbd_rx" value="tena"><span>フォゼベル</span></label>
+    <label class="chip"><input type="checkbox" name="mbd_rx" value="vd"><span>活性型ビタミンD</span></label>
+    <label class="chip"><input type="checkbox" name="mbd_rx" value="cmO"><span>レグパラかオルケディア</span></label>
+    <label class="chip"><input type="checkbox" name="mbd_rx" value="cmI"><span>パーサビブかウパシタ</span></label>
+  </div></fieldset>
+  <fieldset class="full"><legend>背景（すべて）</legend><div class="chips">
+    <label class="chip"><input type="checkbox" name="mbd_bg" value="frac"><span>骨折しやすい（高齢、女性、やせ、骨折歴）</span></label>
+    <label class="chip"><input type="checkbox" name="mbd_bg" value="cv"><span>血管石灰化か心血管病</span></label>
+    <label class="chip"><input type="checkbox" name="mbd_bg" value="dm"><span>原疾患が糖尿病</span></label>
+    <label class="chip"><input type="checkbox" name="mbd_bg" value="gland"><span>副甲状腺の腫大（エコー）</span></label>
+    <label class="chip"><input type="checkbox" name="mbd_bg" value="tx"><span>腎移植を待っている</span></label>
+    <label class="chip"><input type="checkbox" name="mbd_bg" value="frail"><span>食事が少ない高齢者</span></label>
+  </div></fieldset>
+  </div>
+
+  <!-- Mg、K、透析量 -->
+  <div class="elp" data-el="mk" hidden>
+  <fieldset class="full"><legend>Mg（mg/dL）</legend><div class="chips">
+    <label class="chip"><input type="radio" name="mk_mg" value="m1"><span>&lt;2.0</span></label>
+    <label class="chip"><input type="radio" name="mk_mg" value="m2"><span>2.0–2.6</span></label>
+    <label class="chip"><input type="radio" name="mk_mg" value="m3"><span>2.7–3.0</span></label>
+    <label class="chip"><input type="radio" name="mk_mg" value="m4"><span>3.1–3.9</span></label>
+    <label class="chip"><input type="radio" name="mk_mg" value="m5"><span>≥4.0</span></label>
+    <label class="chip"><input type="radio" name="mk_mg" value="m0"><span>未測定</span></label>
+  </div></fieldset>
+  <fieldset class="full"><legend>K（mEq/L、週初めの透析前）</legend><div class="chips">
+    <label class="chip"><input type="radio" name="mk_k" value="k1"><span>&lt;3.5</span></label>
+    <label class="chip"><input type="radio" name="mk_k" value="k2"><span>3.5–3.9</span></label>
+    <label class="chip"><input type="radio" name="mk_k" value="k3"><span>4.0–5.4</span></label>
+    <label class="chip"><input type="radio" name="mk_k" value="k4"><span>5.5–5.9</span></label>
+    <label class="chip"><input type="radio" name="mk_k" value="k5"><span>6.0–6.4</span></label>
+    <label class="chip"><input type="radio" name="mk_k" value="k6"><span>≥6.5</span></label>
+  </div></fieldset>
+  <fieldset><legend>spKt/V</legend><div class="chips">
+    <label class="chip"><input type="radio" name="mk_ktv" value="v1"><span>&lt;1.2</span></label>
+    <label class="chip"><input type="radio" name="mk_ktv" value="v2"><span>1.2–1.39</span></label>
+    <label class="chip"><input type="radio" name="mk_ktv" value="v3"><span>≥1.4</span></label>
+    <label class="chip"><input type="radio" name="mk_ktv" value="v0"><span>未測定</span></label>
+  </div></fieldset>
+  <fieldset><legend>Alb（g/dL）</legend><div class="chips">
+    <label class="chip"><input type="radio" name="mk_alb" value="a1"><span>≥3.5</span></label>
+    <label class="chip"><input type="radio" name="mk_alb" value="a2"><span>3.0–3.4</span></label>
+    <label class="chip"><input type="radio" name="mk_alb" value="a3"><span>&lt;3.0</span></label>
+  </div></fieldset>
+  <fieldset class="full"><legend>今の薬（すべて）</legend><div class="chips">
+    <label class="chip"><input type="checkbox" name="mk_rx" value="ppi"><span>PPI</span></label>
+    <label class="chip"><input type="checkbox" name="mk_rx" value="mgo"><span>酸化Mgなど Mg を含む薬</span></label>
+    <label class="chip"><input type="checkbox" name="mk_rx" value="diu"><span>利尿薬</span></label>
+    <label class="chip"><input type="checkbox" name="mk_rx" value="ras"><span>RAS阻害薬かβ遮断薬</span></label>
+    <label class="chip"><input type="checkbox" name="mk_rx" value="kb"><span>K吸着薬</span></label>
+    <label class="chip"><input type="checkbox" name="mk_rx" value="dig"><span>ジゴキシン</span></label>
+  </div></fieldset>
+  <fieldset class="full"><legend>症状（すべて）</legend><div class="chips">
+    <label class="chip"><input type="checkbox" name="mk_sx" value="cramp"><span>足のつり</span></label>
+    <label class="chip"><input type="checkbox" name="mk_sx" value="arr"><span>動悸か脈の乱れ</span></label>
+    <label class="chip"><input type="checkbox" name="mk_sx" value="weak"><span>脱力か傾眠</span></label>
+    <label class="chip"><input type="checkbox" name="mk_sx" value="diar"><span>下痢</span></label>
+    <label class="chip"><input type="checkbox" name="mk_sx" value="const"><span>便秘</span></label>
+  </div></fieldset>
+  </div>
+
+  <details class="full"><summary>電子カルテの値を貼る（任意）</summary>
+    <textarea id="paste" aria-label="電子カルテの値" placeholder="例）Hb 9.6　TSAT 18%　フェリチン 85　Fe 52 TIBC 290　P 6.3　Ca 8.6　Alb 3.4　intact PTH 310　Mg 2.4　K 5.7　hANP 132　BNP 410　CTR 52%　DW 55.0　体重増加 3.6kg　spKt/V 1.31"></textarea>
+    <div><button type="button" id="readpaste">読み取る</button> <span class="note">貼った内容は保存しない。読み取るたびに選択を消してから、4つの項目すべてに反映する。</span></div>
+    <div class="readout" id="readout" aria-live="polite"></div>
+  </details>
+  <div class="full"><button type="button" id="clear">選択をクリア</button> <span class="ex" id="exmark">例</span> <span class="note" id="exnote">初期状態は例（架空の患者）。入力は保存しません。</span></div>
+</form>
+<div class="out" aria-live="polite">
+  <div class="stage"><span class="badge r-n" id="badge">—</span><div><div id="title"><b>—</b></div><div class="note" id="sub"></div></div></div>
+  <div id="alerts" style="display:flex;flex-direction:column;gap:6px"></div>
+  <ul class="rx" id="rx"></ul>
+  <p class="note" id="missing"></p>
+</div>
+</div>
+<p class="note">結果は目安で、最後の判断は診察した医師と透析施設が行う。透析施設の方針（鉄の基準や透析液）と違うときは施設に合わせて相談する。</p>
+</section>
+
+<section id="every">
+<h2>② 毎回のチェック</h2>
+<div class="cl">
+  <div class="panel"><h3>毎回の透析と診察</h3><ul>
+    <li><label><input type="checkbox"><span>体重増加 <small>中1日は3％、中2日は6％未満が目安</small></span></label></li>
+    <li><label><input type="checkbox"><span>透析前の血圧と透析中の低血圧</span></label></li>
+    <li><label><input type="checkbox"><span>むくみ、息切れ、起坐呼吸</span></label></li>
+    <li><label><input type="checkbox"><span>シャント <small>スリル、狭窄音、脱血不良、静脈圧、腫れ、発赤</small></span></label></li>
+    <li><label><input type="checkbox"><span>足の傷と色 <small>糖尿病と末梢動脈疾患</small></span></label></li>
+    <li><label><input type="checkbox"><span>食欲、かゆみ、足のつり、睡眠</span></label></li>
+  </ul></div>
+  <div class="panel"><h3>毎月（週初めの透析前）</h3><ul>
+    <li><label><input type="checkbox"><span>Hb <small>量を変えたら2〜4週後にも</small></span></label></li>
+    <li><label><input type="checkbox"><span>P と補正Ca <small>国内の標準は月2回</small></span></label></li>
+    <li><label><input type="checkbox"><span>K、Na、HCO₃⁻（または総CO₂）</span></label></li>
+    <li><label><input type="checkbox"><span>BUN、Cr、Alb、血糖かHbA1c（糖尿病）</span></label></li>
+    <li><label><input type="checkbox"><span>心胸比（多くの施設で毎月）</span></label></li>
+    <li><label><input type="checkbox"><span>新しく出た薬と市販薬、サプリ</span></label></li>
+  </ul></div>
+  <div class="panel"><h3>3か月ごと</h3><ul>
+    <li><label><input type="checkbox"><span>TSAT とフェリチン <small>鉄を使う人は1〜3か月ごと</small></span></label></li>
+    <li><label><input type="checkbox"><span>intact PTH <small>2〜3か月ごと。高い人は毎月</small></span></label></li>
+    <li><label><input type="checkbox"><span>Kt/V と β2ミクログロブリン</span></label></li>
+    <li><label><input type="checkbox"><span>hANP（透析後） <small>DW を見直すとき</small></span></label></li>
+    <li><label><input type="checkbox"><span>Mg、ALP</span></label></li>
+    <li><label><input type="checkbox"><span>GNRI か nPCR で栄養をみる</span></label></li>
+  </ul></div>
+  <div class="panel"><h3>半年ごと</h3><ul>
+    <li><label><input type="checkbox"><span>HBs抗原、HBs抗体、HBc抗体、HCV抗体 <small>間隔は施設の感染対策に合わせる</small></span></label></li>
+    <li><label><input type="checkbox"><span>HBc抗体陽性なら HBV-DNA</span></label></li>
+    <li><label><input type="checkbox"><span>心電図</span></label></li>
+  </ul></div>
+  <div class="panel"><h3>年1回</h3><ul>
+    <li><label><input type="checkbox"><span>心エコー</span></label></li>
+    <li><label><input type="checkbox"><span>腹部エコーか CT <small>後天性嚢胞腎と腎がん</small></span></label></li>
+    <li><label><input type="checkbox"><span>眼科 <small>糖尿病、HIF-PH阻害薬の使用中</small></span></label></li>
+    <li><label><input type="checkbox"><span>便潜血か内視鏡、年齢に合うがん検診</span></label></li>
+    <li><label><input type="checkbox"><span>骨密度（DXA）と骨折歴</span></label></li>
+    <li><label><input type="checkbox"><span>ABI と足の診察、歯科</span></label></li>
+    <li><label><input type="checkbox"><span>ワクチン <small>インフルエンザ、新型コロナ、肺炎球菌、B型肝炎（抗体陰性）、帯状疱疹</small></span></label></li>
+    <li><label><input type="checkbox"><span>腎移植の希望と、事前指示の話し合い</span></label></li>
+  </ul></div>
+</div>
+<p class="note"><button type="button" id="uncheck">チェックを外す</button> 次の患者に移るときに使う。検査の間隔は国内ガイドラインと透析施設の一般的な運用から組んだ目安。</p>
+</section>
+
+<section id="anemia">
+<h2>③ 腎性貧血</h2>
+<h3>目標と始める値（国内と海外を分けて）</h3>
+<div class="scroll"><table>
+  <thead><tr><th></th><th>日本透析医学会 2015年版（血液透析）</th><th>KDIGO 2026</th></tr></thead>
+  <tbody>
+    <tr><td><b>Hb の測り方</b></td><td>週初めの透析前。毎月</td><td>透析中で貧血があれば毎月</td></tr>
+    <tr><td><b>治療を始める</b></td><td>複数回で Hb 10 未満</td><td>Hb 9〜10 以下。脳卒中やシャント閉塞をくり返す人は 9 寄り、移植待機や症状の強い人は 10 寄り</td></tr>
+    <tr><td><b>維持する目標</b></td><td>10 以上 12 未満。12 を超えたら減量を考える</td><td><b>11.5 以下</b>（多くは 10〜11.5）。13 以上をねらうと脳卒中とシャント閉塞が増える</td></tr>
+    <tr><td><b>上げる速さ</b></td><td>急に上げない</td><td>2週で約1 g/dL を超えたら 25〜50％減らす。11.5 を超えたら休むより減らす</td></tr>
+    <tr><td><b>ESA と HIF-PH阻害薬</b></td><td>どちらも使える。選ぶのは医師（日本腎臓学会 2020）</td><td><b>ESA を先に</b>。HIF-PH阻害薬は ESA 低反応や注射が難しいときに</td></tr>
+    <tr><td><b>輸血</b></td><td>なるべく避ける</td><td>症状で決める。安定した入院患者なら Hb 7 未満が目安</td></tr>
+  </tbody>
+</table></div>
+<p class="note">日本透析医学会の腎性貧血ガイドラインは2025年版の解説特集（腎と透析 2025年9月号）が出ている。ただし学会サイトのガイドライン一覧では2015年版が最新のままで、2025年版の本文と数値はまだ確かめられていない（<b>要確認</b>）。ここでは2015年版の数値を国内の基準として書いた。</p>
+
+<h3>鉄をみる、始める、止める</h3>
+<div class="scroll"><table>
+  <thead><tr><th>場面</th><th>国内</th><th>KDIGO 2026（血液透析）</th></tr></thead>
+  <tbody>
+    <tr><td><b>測るもの</b></td><td colspan="2">TSAT とフェリチン。両方そろえて読む。CRP が高いとフェリチンは上がる</td></tr>
+    <tr><td><b>始める</b></td><td>ESA を使っても Hb が届かず、<b>TSAT 20％以下かつフェリチン 100以下</b>（2015年版）。ESA も鉄もない人はフェリチン 50未満なら鉄を先に</td><td><b>フェリチン 500以下かつ TSAT 30％以下</b>で静注鉄を始める（PIVOTAL の考え方で先回りして入れる）</td></tr>
+    <tr><td><b>HIF-PH阻害薬の使用中</b></td><td>フェリチン 100未満か TSAT 20％未満なら<b>速やかに補う</b>。血液透析ではこの値を割らないように続ける（日本腎臓学会 2020）</td><td>ESA と同じ基準でよい（違う基準を勧める根拠がない）</td></tr>
+    <tr><td><b>止める</b></td><td>フェリチン <b>300以上</b>になる鉄補充はしない（2015年版）</td><td>フェリチン <b>700超か TSAT 40％以上</b>で止める。感染症の間は止める</td></tr>
+    <tr><td><b>経口か静注か</b></td><td>透析中は静注が多い</td><td>血液透析では<b>静注</b>を勧める。経口は過敏反応を避けたい人に</td></tr>
+    <tr><td><b>測る間隔</b></td><td>鉄の投与中は毎月〜3か月</td><td>1〜3か月ごと。ESA を増やした後、出血、入院の後は早めに</td></tr>
+  </tbody>
+</table></div>
+<p class="note">国内の2015年版と KDIGO 2026 では、鉄を足す範囲が大きく違う。フェリチン 100〜500 で TSAT が低い人を、どちらに寄せるかは透析施設の方針と合わせる。</p>
+<div class="scroll"><table>
+  <thead><tr><th>鉄剤（国内）</th><th>用い方の目安</th><th>注意</th></tr></thead>
+  <tbody>
+    <tr><th colspan="3">静注</th></tr>
+    <tr><td><b>含糖酸化鉄</b>（フェジン）</td><td>40 mg を透析終了時にゆっくり静注。週1回などで 13 回を1区切りにして鉄を測り直す（2015年版の例）</td><td>2026年6月、低P血症と骨軟化症の注意が添付文書に加わった</td></tr>
+    <tr><td><b>カルボキシマルトース第二鉄</b>（フェインジェクト）</td><td>1回 500 mg、週1回（鉄欠乏性貧血の用法）</td><td>低P血症（同上）。透析では適応と用量を添付文書で確かめる</td></tr>
+    <tr><td><b>デルイソマルトース第二鉄</b>（モノヴァー）</td><td>経口鉄が難しい人に。1回で多く入る</td><td>過敏反応への備えを置いて投与する</td></tr>
+    <tr><th colspan="3">経口</th></tr>
+    <tr><td><b>クエン酸第一鉄</b>（フェロミア）、<b>乾燥硫酸鉄</b>（フェロ・グラデュメット）</td><td>1日 50〜100 mg（鉄として）</td><td>胃腸症状。1〜3か月で効かなければ静注へ</td></tr>
+    <tr><td><b>クエン酸第二鉄</b>（リオナ）</td><td>P吸着薬として使うと鉄も吸収される</td><td>鉄過剰と下痢。フェリチンを追う</td></tr>
+  </tbody>
+</table></div>
+<p class="note">静注鉄の初回は、過敏反応と血圧低下に対応できる場所で行う。試験投与とステロイドの前投与は要らない（KDIGO 2026）。</p>
+
+<h3>ESA（血液透析、静注）</h3>
+<div class="scroll"><table>
+  <thead><tr><th>一般名（商品名）</th><th>開始 → 維持の目安</th><th>ひとこと</th></tr></thead>
+  <tbody>
+    <tr><td><b>エポエチン アルファ</b>（エスポー）、<b>エポエチン ベータ</b>（エポジン）、<b>エポエチン カッパ</b>（エポエチンアルファBS）</td><td>1回 3000 IU 週3回 → 1回 1500 IU 週2〜3回など</td><td>透析ごとに打つ。短時間作用</td></tr>
+    <tr><td><b>ダルベポエチン アルファ</b>（ネスプ、ダルベポエチン アルファBS）</td><td>20 μg 週1回 → 15〜60 μg 週1回、または 30〜120 μg 2週1回</td><td>最高 180 μg。静注と皮下注で必要量は同じ</td></tr>
+    <tr><td><b>エポエチン ベータ ペゴル</b>（ミルセラ）</td><td>50 μg 2週1回 → 25〜250 μg 4週1回</td><td>月1回で済む。最高 250 μg</td></tr>
+  </tbody>
+</table></div>
+<p class="note">量は1回の採血で大きく動かさない。変えるなら 25％前後ずつ。脳梗塞、シャント閉塞、血栓で入院したら一時中止を考える（KDIGO 2026）。治療中のがんでは、使うかと目標を本人と話し合う。</p>
+
+<h3>HIF-PH阻害薬（国内5剤、血液透析）</h3>
+<div class="scroll"><table>
+  <thead><tr><th>一般名（商品名）</th><th>透析での開始の目安</th><th>ひとこと</th></tr></thead>
+  <tbody>
+    <tr><td><b>ロキサデュスタット</b>（エベレンゾ）</td><td>ESA 未使用 50 mg 週3回。ESA から 70 か 100 mg 週3回</td><td>週3回。多価陽イオン（P吸着薬、鉄、Mg）と時間をずらす</td></tr>
+    <tr><td><b>ダプロデュスタット</b>（ダーブロック）</td><td>4 mg 1日1回</td><td>クロピドグレルなど CYP2C8 を阻害する薬で濃度が上がる</td></tr>
+    <tr><td><b>バダデュスタット</b>（バフセオ）</td><td>300 mg 1日1回</td><td>鉄や P吸着薬と時間をずらす</td></tr>
+    <tr><td><b>エナロデュスタット</b>（エナロイ）</td><td>4 mg 1日1回</td><td>P吸着薬と時間をずらす</td></tr>
+    <tr><td><b>モリデュスタット</b>（マスーレッド）</td><td>75 mg 1日1回</td><td>鉄、Ca、Mg を含む薬と時間をずらす</td></tr>
+  </tbody>
+</table></div>
+<p class="note">開始量と最高量、ずらす時間は薬ごとに違う。<b>処方の前に添付文書で確かめる</b>。供給状況は2026年12月に販売中止の告知を見つけていないが、採用薬は施設に確かめる。</p>
+<div class="twocol">
+  <div class="panel"><h3 style="margin-top:0"><span class="pill p-bad">注意</span> HIF-PH阻害薬の前と使用中（日本腎臓学会 2020）</h3>
+    <ul>
+      <li><b>悪性腫瘍</b>：始める前にがんがないか確かめる。治療中のがんでは使わない（KDIGO の図でも避ける）。</li>
+      <li><b>網膜</b>：始める前に眼科。使用中も定期的に眼科でみる。増殖糖尿病網膜症と加齢黄斑変性は特に注意。</li>
+      <li><b>血栓塞栓症</b>：添付文書に警告がある。虚血性心疾患、脳血管障害、末梢血管病の人はリスクを比べてから。鉄欠乏も血栓を増やすので鉄を切らさない。</li>
+      <li><b>嚢胞</b>：始める前と使用中は年1回ほど、エコーか CT か MRI で腎と肝の嚢胞をみる。</li>
+      <li><b>そのほか</b>：高血圧、高K、肝機能、肺高血圧と心不全、血管石灰化。</li>
+      <li><b>ESA と併用しない</b>。ESA から替えた直後は Hb が下がることがあるので2〜4週ごとにみる。</li>
+    </ul>
+  </div>
+  <div class="panel"><h3 style="margin-top:0"><span class="pill p-ok">選び方</span> ESA と HIF-PH阻害薬</h3>
+    <ul>
+      <li><b>まず ESA</b>：長く使われて害と利益の分かり方が違う（KDIGO 2026）。透析室で静注できる。</li>
+      <li><b>HIF-PH阻害薬を考える</b>：ESA 低反応で原因が見つからないか、鉄の利用障害が強いとき（日本腎臓学会）。注射が難しいとき（KDIGO）。</li>
+      <li><b>避ける</b>：治療中のがん、最近の血栓や心血管の病気、増殖網膜症、多発性嚢胞腎、肺高血圧、妊娠。</li>
+      <li><b>HIF-PH阻害薬から ESA へ戻す</b>：上の病気が見つかったとき。Hb が上がらないとき。</li>
+    </ul>
+  </div>
+</div>
+
+<h3>ESA が効かないときに探すもの</h3>
+<p>KDIGO 2026 の定義は、ESA を大きく増やしても目標に届かないか、高用量を続けないと保てない状態。<b>増やす前に原因を探す</b>。</p>
+<div class="scroll"><table>
+  <thead><tr><th>探すもの</th><th>見るもの</th></tr></thead>
+  <tbody>
+    <tr><td><b>鉄欠乏と鉄の利用障害</b></td><td>TSAT、フェリチン。フェリチンが高く TSAT が低いなら炎症を疑う</td></tr>
+    <tr><td><b>出血</b></td><td>便潜血、黒色便、透析回路の残血、月経。必要なら内視鏡</td></tr>
+    <tr><td><b>炎症と感染</b></td><td>CRP。シャントやカテーテルの感染、足の潰瘍、歯周病、結核</td></tr>
+    <tr><td><b>透析不足</b></td><td>Kt/V、透析時間、シャントの再循環</td></tr>
+    <tr><td><b>二次性副甲状腺機能亢進症</b></td><td>intact PTH、ALP（線維性骨炎）</td></tr>
+    <tr><td><b>栄養素の不足</b></td><td>ビタミンB12、葉酸、亜鉛、銅、カルニチン</td></tr>
+    <tr><td><b>溶血と血液の病気</b></td><td>網赤血球、LDH、ハプトグロビン、MCV。骨髄異形成症候群、多発性骨髄腫（M蛋白、遊離軽鎖）</td></tr>
+    <tr><td><b>薬とそのほか</b></td><td>ACE阻害薬、甲状腺機能低下、悪性腫瘍、脾機能亢進。急に効かなくなり網赤血球がほぼ0なら抗EPO抗体による赤芽球癆</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<section id="fluid">
+<h2>④ 水分管理とドライウェイト</h2>
+<p>DW は「体液量が適正で、透析中に過度の低血圧を起こさず、長い目で心臓に負担の少ない体重」（日本透析医学会 2013）。<b>1つの指標で決めない</b>。いくつかを並べて試しながら合わせる。</p>
+<h3>DW を決める手がかり</h3>
+<div class="scroll"><table>
+  <thead><tr><th>指標</th><th>目安</th><th>読み方の限界</th></tr></thead>
+  <tbody>
+    <tr><td><b>透析中の血圧</b></td><td>著しい低下がない</td><td>自律神経障害、心機能低下、不整脈、降圧薬でも下がる</td></tr>
+    <tr><td><b>透析前の血圧</b></td><td>週初めの透析前で 140/90 程度まで</td><td>DW を下げてから血圧が下がるまで数週かかる（時間差）</td></tr>
+    <tr><td><b>むくみ</b></td><td>ない</td><td>低Alb、静脈の病気、Ca拮抗薬でも出る</td></tr>
+    <tr><td><b>胸部X線</b></td><td>肺うっ血がない。心胸比は<b>男 50％以下、女 53％以下</b></td><td>心肥大、弁膜症、心機能低下、シャントの血流で大きくなる</td></tr>
+    <tr><td><b>hANP</b>（透析後）</td><td>DW に近いときは <b>50〜100 以下</b>が目安（国内の古い基準）。100 以上は水分が多いか心臓の病気で、心不全入院と死亡が多かった（国内の単施設研究）</td><td>心房細動、弁膜症、左室肥大、心不全で高い。<b>エンレスト（ARNI）は ANP の分解を止めるので値が上がる</b>。本人の値の推移で読む</td></tr>
+    <tr><td><b>BNP、NT-proBNP</b></td><td>同じ人の推移で読む</td><td>心機能の影響が大きく、透析患者では基準値が使えない。DW の絶対値にはしない</td></tr>
+    <tr><td><b>下大静脈</b>（エコー）</td><td>透析後に細く、呼吸でよく変動するなら水分は少なめ</td><td>右心不全や三尖弁逆流で太い。測る人で差が出る</td></tr>
+    <tr><td><b>体組成計</b>（生体電気インピーダンス）</td><td>細胞外水分比が高ければ水分過多を疑う</td><td>機種と体格、測る時刻で変わる。区切りは機種ごとに確かめる</td></tr>
+    <tr><td><b>肺エコー</b></td><td>B線が多ければ肺うっ血</td><td>早く拾えるが、これで管理して予後がよくなるかは示されていない</td></tr>
+  </tbody>
+</table></div>
+
+<h3>体重増加と除水の目安</h3>
+<div class="twocol">
+  <div class="panel">
+    <ul>
+      <li><b>中2日（最大の間隔）の増加は DW の 6％未満</b>（日本透析医学会 2013）。中1日は 3％未満を目安にする施設が多い。</li>
+      <li><b>平均の除水速度は 15 mL/kg/時以下</b>。4時間なら除水できるのは体重のおよそ 5％。</li>
+      <li>これを超える日が続けば、まず塩分。それでも無理なら<b>透析時間を延ばす</b>。</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <ul>
+      <li><b>塩分は1日 6 g 未満</b>。のどが渇くのは塩分のせいと伝える。</li>
+      <li><b>水を制限するのは低Na血症の人</b>（透析前 Na 135 以下）。粥、お茶、薬を飲む水も数える。</li>
+      <li>漬物、汁物、加工食品、外食、麺類の汁を減らす。体重は毎日同じ条件で量る。</li>
+    </ul>
+  </div>
+</div>
+
+<h3>DW を下げるか、上げるか</h3>
+<div class="scroll"><table>
+  <thead><tr><th>そろった所見</th><th>判断</th><th>やり方</th></tr></thead>
+  <tbody>
+    <tr><td>高血圧、むくみ、肺うっ血、心胸比の拡大、hANP 100超。透析中の低血圧はない</td><td><span class="pill p-warn">下げる</span></td><td><b>0.3〜0.5 kg ずつ</b>、1〜2週ごとに見直す。血圧が目的なら週 0.3 kg 程度でゆっくり</td></tr>
+    <tr><td>水分が多い所見があるのに、透析中に血圧が下がる</td><td><span class="pill p-bad">下げたいが下がらない</span></td><td>体重増加を減らす。透析時間を延ばすか回数を増やす。降圧薬を透析日の朝に休む。心エコーで心機能と弁をみる。透析液の温度を下げる</td></tr>
+    <tr><td>透析中の低血圧や足のつりが続く。透析後のふらつき。水分が多い所見はない</td><td><span class="pill p-warn">上げる</span></td><td>0.3〜0.5 kg 上げる。体重が増えた（太った）のに DW がそのままでないか確かめる</td></tr>
+    <tr><td>どちらの所見もない</td><td><span class="pill p-ok">保つ</span></td><td>食事量が落ちて体重が減る人は、DW を下げ直さないと気づかないうちに水分が増える。毎月の体重の推移を見る</td></tr>
+  </tbody>
+</table></div>
+
+<h3>透析中の低血圧への対処</h3>
+<ol class="flow">
+  <li><b>体重増加を減らす</b>。除水速度が 15 mL/kg/時を超えていないか。</li>
+  <li><b>DW が低すぎないか</b>見直す。食事で体重が増えていないか。</li>
+  <li><b>降圧薬</b>を透析日の朝は休むか、夜に回す。</li>
+  <li><b>透析の条件</b>：時間を延ばす。透析液の温度を下げる（35.5〜36℃）。透析中の食事を控える。間歇補充型の血液透析ろ過（I-HDF）を施設と相談する。</li>
+  <li><b>原因の病気</b>：心機能低下、弁膜症、心房細動、心嚢液、貧血、低Alb、自律神経障害（糖尿病）、感染、出血。</li>
+  <li><b>薬</b>：アメジニウム（リズミック）10 mg を透析開始時（透析時の血圧低下に適応あり）。ドロキシドパ（ドプス）200〜400 mg を透析の30〜60分前（透析患者の起立時のふらつきに適応あり）。ミドドリン（メトリジン）は透析の低血圧には適応外。</li>
+</ol>
+</section>
+
+<section id="mbd">
+<h2>⑤ CKD-MBD（P、Ca、PTH）</h2>
+<p><b>2025年12月に日本透析医学会のガイドラインが改訂された</b>。国内の大規模データで死亡が増えない範囲に目標を下げた。<b>原則として P と Ca を PTH より先に合わせる</b>。</p>
+<div class="scroll"><table>
+  <thead><tr><th></th><th>2025年改訂版（血液透析）</th><th>前の版（2012年）</th><th>KDIGO（2017）</th></tr></thead>
+  <tbody>
+    <tr><td><b>P</b></td><td><b>3.5 以上 5.5 未満</b></td><td>3.5〜6.0</td><td>高値を正常へ下げる</td></tr>
+    <tr><td><b>補正Ca</b></td><td><b>8.4 以上 9.5 未満</b></td><td>8.4〜10.0</td><td>高Ca血症を避ける</td></tr>
+    <tr><td><b>intact PTH</b></td><td><b>240 未満で人ごとに決める</b>。下限は置かない。活性型ビタミンDだけで管理する人は 60 以上 240 未満</td><td>60〜240</td><td>正常上限の 2〜9 倍</td></tr>
+    <tr><td><b>whole PTH</b></td><td>150 未満（ビタミンDだけなら 35 以上 150 未満）。intact PTH ≒ whole PTH × 1.7</td><td></td><td></td></tr>
+    <tr><td><b>測る間隔</b></td><td>P と Ca は月2回、PTH は2〜3か月に1回。PTH を毎月測ると目標に入りやすい</td><td></td><td></td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><b>上限を下げる人</b>：原疾患が糖尿病の人と、動脈硬化の病気がある人。P 5.0〜5.5 から下げて予後が良くなったのはこの人たちだけだった。</li>
+  <li><b>目標にこだわらない人</b>：栄養の悪い高齢者。P を下げようとして食事を減らさない。</li>
+  <li><b>PTH を低めにする人</b>：高齢、女性、やせ、骨代謝マーカーが高いなど骨折しやすい人。骨折を減らすためのカルシミメティクスは強く勧められている（推奨1、エビデンスA）。</li>
+</ul>
+
+<h3>P と Ca の組み合わせで動かす（9分割の考え方）</h3>
+<div class="scroll"><table>
+  <thead><tr><th></th><th>Ca 低い（&lt;8.4）</th><th>Ca 目標内</th><th>Ca 高い（≥9.5）</th></tr></thead>
+  <tbody>
+    <tr><th>P 高い（≥5.5）</th><td>沈降炭酸Ca が使える。カルシミメティクスを減らす</td><td>透析量と食事を確かめ、Ca非含有の P低下薬を足すか増やす。PTH が高ければカルシミメティクス</td><td>Ca含有の P吸着薬と活性型ビタミンDを減らす。Ca非含有に替える。PTH が高ければカルシミメティクス</td></tr>
+    <tr><th>P 目標内</th><td>活性型ビタミンDか Ca を足す。カルシミメティクスを減らす</td><td>今を続ける</td><td>乳製品とサプリを聞く。Ca製剤と活性型ビタミンDを減らす。PTH が高ければカルシミメティクス</td></tr>
+    <tr><th>P 低い（&lt;3.5）</th><td>栄養をみる。P低下薬を減らし、活性型ビタミンDを考える</td><td>P低下薬を減らす。食事量と栄養をみる</td><td>P低下薬と Ca と活性型ビタミンDを減らす。ほかの病気（悪性腫瘍など）も探す</td></tr>
+  </tbody>
+</table></div>
+<p class="note">高P血症ではまず、透析量（Kt/V と時間）と P の摂り方（加工食品の無機リン、P と蛋白の比）を確かめる。そのうえで薬を調整する（2025年版 Practice Point 3.4.1）。</p>
+
+<h3>P低下薬（国内の全クラス）</h3>
+<div class="scroll"><table>
+  <thead><tr><th>一般名（商品名）</th><th>用量の目安</th><th>向く人</th><th>注意</th></tr></thead>
+  <tbody>
+    <tr><th colspan="4">Ca含有</th></tr>
+    <tr><td><b>沈降炭酸カルシウム</b>（カルタン）</td><td>1日 3 g、分3、食直後</td><td>Ca が低い人。安い</td><td>高Ca血症と血管石灰化。Ca が 9.5 以上なら減らす</td></tr>
+    <tr><th colspan="4">Ca非含有（ポリマー）</th></tr>
+    <tr><td><b>セベラマー塩酸塩</b>（レナジェル、フォスブロック）</td><td>1回 1〜2 g、1日3回、食直前</td><td>Ca が高い人。Ca含有より死亡が少ない（国内外のメタ解析）</td><td>便秘、腹部膨満、錠数が多い、代謝性アシドーシス</td></tr>
+    <tr><td><b>ビキサロマー</b>（キックリン）</td><td>1回 500 mg、1日3回、食直前</td><td>便秘が気になる人</td><td>錠数が多い</td></tr>
+    <tr><th colspan="4">金属</th></tr>
+    <tr><td><b>炭酸ランタン</b>（ホスレノール）</td><td>1日 750 mg、分3、食直後。よく噛む</td><td>錠数を減らしたい人</td><td>嘔気。国内の LANDMARK 試験で Ca製剤と予後に差なし</td></tr>
+    <tr><td><b>クエン酸第二鉄</b>（リオナ）</td><td>1回 500 mg、1日3回、食直後</td><td>鉄が足りない人</td><td>下痢、黒色便、鉄過剰。HIF-PH阻害薬と時間をずらす</td></tr>
+    <tr><td><b>スクロオキシ水酸化鉄</b>（ピートル）</td><td>1回 250 mg、1日3回、食直前</td><td>錠数を減らしたい人</td><td>下痢、黒色便。鉄の吸収はわずか</td></tr>
+    <tr><th colspan="4">吸収を抑える薬</th></tr>
+    <tr><td><b>テナパノル</b>（フォゼベル）</td><td>1回 5 mg、1日2回、朝夕の食直前から。最高 1回 30 mg</td><td>吸着薬で足りない人。錠数が少ない</td><td><b>下痢</b>。2024年2月発売。吸着薬と併用できる</td></tr>
+  </tbody>
+</table></div>
+<p class="note">2025年版は、死亡と血管石灰化のほかに、消化器症状、Ca、酸血症、鉄の状態、錠数、併用薬、費用で選ぶとした。最新のネットワークメタ解析（2025年）では、セベラマーは Ca含有より死亡が少なく、スクロオキシ水酸化鉄とテナパノルも上位だった。</p>
+
+<h3>PTH を下げる薬</h3>
+<div class="scroll"><table>
+  <thead><tr><th>一般名（商品名）</th><th>用量の目安</th><th>注意</th></tr></thead>
+  <tbody>
+    <tr><th colspan="3">カルシミメティクス（経口）</th></tr>
+    <tr><td><b>シナカルセト</b>（レグパラ）</td><td>25 mg 1日1回 → 最高 100 mg</td><td>嘔気と胃の不快感が多い。CYP2D6 の相互作用</td></tr>
+    <tr><td><b>エボカルセト</b>（オルケディア）</td><td>1〜2 mg 1日1回 → 最高 12 mg</td><td>消化器症状が少ない</td></tr>
+    <tr><th colspan="3">カルシミメティクス（静注、透析終了時）</th></tr>
+    <tr><td><b>エテルカルセチド</b>（パーサビブ）</td><td>5 mg 週3回 → 2.5〜15 mg</td><td>飲み薬が増えない。透析室で確実に入る</td></tr>
+    <tr><td><b>ウパシカルセト</b>（ウパシタ）</td><td>25〜50 μg 週3回 → 最高 300 μg</td><td>同上</td></tr>
+    <tr><th colspan="3">活性型ビタミンD</th></tr>
+    <tr><td><b>アルファカルシドール</b>（アルファロール、ワンアルファ）、<b>カルシトリオール</b>（ロカルトロール）、<b>ファレカルシトリオール</b>（ホーネル、フルスタン）</td><td>経口。少量から</td><td>Ca と P を上げる</td></tr>
+    <tr><td><b>カルシトリオール注</b>（ロカルトロール注）、<b>マキサカルシトール</b>（オキサロール注）</td><td>透析終了時に静注、週2〜3回</td><td>同上。PTH が高い人に</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><b>どちらを先に</b>：Ca が高めならカルシミメティクス、低めなら活性型ビタミンD。併用もできる。</li>
+  <li><b>カルシミメティクスを積極的に</b>：副甲状腺の腫大、高齢、心血管の石灰化、骨折しやすい、P が高い（2025年版 Practice Point 4.3.4）。</li>
+  <li><b>始める前</b>：補正Ca 8.4 以上を確かめる。始めた後と増やした後は1〜2週で Ca を測る。低Ca血症とQT延長に注意。</li>
+  <li><b>副甲状腺エコー</b>：腫大腺があれば内科治療が効きにくい。</li>
+</ul>
+<h3>副甲状腺摘出術（PTX）を相談する目安</h3>
+<ul>
+  <li>内科治療をしても PTH が下がらない重い二次性副甲状腺機能亢進症（推奨2、エビデンスB）。</li>
+  <li>PTH は下がっても、<b>高Ca血症が直らない</b>か、<b>高用量のカルシミメティクスが要る</b>。長い予後が見込める。</li>
+  <li><b>腎移植を考えている</b>人は前向きに。移植後の PTX を避けるため。</li>
+  <li>前の版の「intact PTH 500 以上」という一律の値は2025年版で外れた。値だけで決めず、腫大腺と治療への反応で相談する。</li>
+</ul>
+<p class="note">骨折：透析患者の DXA は骨折の予測に使える。ALP も目安になる。まず運動、転倒予防、栄養、禁煙。骨粗鬆症の薬を使うときは Ca を定期的に測る。デノスマブ（プラリア）は透析患者で重い低Ca血症を起こす。</p>
+</section>
+
+<section id="mg">
+<h2>⑥ Mg</h2>
+<p><b>根拠の強さ</b>：目標値を決めた介入試験はない。透析患者で Mg を上げて予後がよくなるかは<b>まだ分かっていない</b>。2025年のCKD-MBDガイドラインにも透析患者の Mg の目標はない。</p>
+<div class="scroll"><table>
+  <thead><tr><th>分かっていること</th><th>根拠</th></tr></thead>
+  <tbody>
+    <tr><td>Mg <b>2.7 未満</b>の透析患者は、心血管死もそれ以外の死亡も多かった</td><td>日本透析医学会の統計調査、約14万人の観察研究（Kidney Int 2014）</td></tr>
+    <tr><td>P が 6.0 以上の人では、Mg が高いほど心血管死が少なかった。Mg が P の害を弱める可能性</td><td>同じデータの観察研究（PLoS One 2014）</td></tr>
+    <tr><td>Mg を補うと血管石灰化が進みにくい</td><td>小規模な介入試験のまとめ（JASN 2022）。死亡や骨折は見ていない</td></tr>
+    <tr><td>透析液の Mg を上げる大きな試験が始まっている</td><td>Dial-Mag（カナダ、計画書 2025）。結果はまだない</td></tr>
+  </tbody>
+</table></div>
+<p class="note">ここでの運用：観察研究で予後のよかった <b>2.7〜3.0 前後</b>を目安に、下がっていれば原因を探す。補充は少量で、高Mg血症に注意しながら行う。国内の透析液の Mg は多くが 1.0 mEq/L（0.5 mmol/L）で、施設で変えにくい（<b>要確認</b>）。</p>
+<div class="twocol">
+  <div class="panel"><h3 style="margin-top:0"><span class="pill p-warn">低い</span> 原因と対処</h3>
+    <ul>
+      <li><b>PPI</b>：長く使うと腸からの吸収が減る。H2 遮断薬（ファモチジンは減量）に替えるか止める。</li>
+      <li><b>食事が少ない、下痢</b>：栄養と下痢の原因をみる。</li>
+      <li><b>利尿薬</b>：尿が出る人ではループ利尿薬とサイアザイド系で尿へ失う。</li>
+      <li><b>そのほか</b>：アルコール、カルシニューリン阻害薬、シスプラチン。</li>
+      <li><b>補う</b>：酸化マグネシウム（マグミット）を少量から。1〜2週で Mg を測る。透析液の Mg を変えるかは施設と相談する。</li>
+      <li>低Mg は低Ca と低K を直りにくくし、不整脈を起こしやすい。</li>
+    </ul>
+  </div>
+  <div class="panel"><h3 style="margin-top:0"><span class="pill p-bad">高い</span> 原因と対処</h3>
+    <ul>
+      <li><b>原因の多くは薬</b>：酸化マグネシウムの下剤、Mg を含む制酸薬、Mg を含む浣腸や腸管洗浄剤。</li>
+      <li><b>対処</b>：Mg を含む薬をやめる。便秘は別の薬にする（ラクツロース、ポリエチレングリコール（モビコール）、エロビキシバット（グーフィス）、リナクロチド（リンゼス）、センノシド）。</li>
+      <li><b>症状</b>：吐き気、脱力、腱反射の低下、傾眠、低血圧、徐脈。4.8 を超えると症状が出やすい。</li>
+      <li>症状があるか値が高ければ<b>当日に透析施設へ連絡</b>する。透析で除ける。</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section id="monthly">
+<h2>⑦ K、透析量、栄養、血圧、シャント、感染症</h2>
+<div class="scroll"><table>
+  <thead><tr><th>項目</th><th>目安</th><th>外れたとき</th></tr></thead>
+  <tbody>
+    <tr><td><b>K</b>（週初めの透析前）</td><td>5.5 未満。4.0〜5.4 で予後がよい（観察研究）</td><td>5.5 以上：果物、野菜、芋、ドライフルーツ、減塩しお（K を含む）、便秘、薬（RAS阻害薬、β遮断薬、NSAIDs、ST合剤）、透析不足、代謝性アシドーシス、消化管出血を探す。K吸着薬：ジルコニウムシクロケイ酸ナトリウム（ロケルマ。透析患者は非透析日に1日1回 5 g から）、パチロマー（ビルタサ）、ポリスチレンスルホン酸Ca（カリメート）。<b>6.5 以上か心電図変化は当日</b>。3.5 未満は低栄養と下痢を探し、透析液の K を施設と相談する</td></tr>
+    <tr><td><b>透析量</b></td><td>spKt/V <b>最低 1.2、目標 1.4 以上</b>。週3回、1回 4時間以上。血流量 200 mL/分以上</td><td>時間を延ばす。血流量、ダイアライザ、シャントの再循環をみる</td></tr>
+    <tr><td><b>β2ミクログロブリン</b></td><td>透析前 30 mg/L 未満（25 未満が望ましい）</td><td>ハイパフォーマンス膜、オンラインHDF、時間延長。手根管症候群とばね指は透析アミロイドを疑う</td></tr>
+    <tr><td><b>酸塩基</b></td><td>透析前 HCO₃⁻ 18 以上（2025年版で酸血症の区切り）</td><td>透析量と蛋白摂取をみる</td></tr>
+    <tr><td><b>栄養</b></td><td>Alb 3.5 以上が目安。GNRI 91.2 未満で栄養障害の危険。nPCR 0.9〜1.2 g/kg/日</td><td>食事療法基準（2014）：エネルギー 30〜35 kcal/kg、蛋白 0.9〜1.2 g/kg、食塩 6 g 未満、K 2000 mg 以下、P は蛋白(g)×15 mg 以下。食べられない人の制限はゆるめる</td></tr>
+    <tr><td><b>血圧</b></td><td>週初めの透析前で 140/90 未満が目安</td><td>先に DW を見直す。降圧薬は透析で抜けにくいものを選び、透析中の低血圧に気をつける</td></tr>
+    <tr><td><b>シャント</b></td><td>スリルと音が続く。脱血が十分</td><td>音が高く短い、スリルが弱い、静脈圧の上昇、止血に時間がかかる、腕のむくみは狭窄を疑う。閉塞は早めに（24〜48時間以内を目安に）透析施設かシャントの専門医へ。赤み、熱、膿は感染</td></tr>
+    <tr><td><b>かゆみ</b></td><td>眠れないかゆみがない</td><td>P と PTH と透析量を見直す。保湿。ナルフラフィン（レミッチ）、ジフェリケファリン（コルスバ、透析終了時に静注）</td></tr>
+    <tr><td><b>感染症</b></td><td>HBs抗原、HBs抗体、HBc抗体、HCV抗体を定期的に</td><td>HBs抗原陽性は肝臓内科と隔離の運用。HBc抗体陽性は HBV-DNA を追う（再活性化）。HCV抗体陽性は HCV-RNA を測り、直接作用型抗ウイルス薬で治す。HBs抗体陰性は B型肝炎ワクチン</td></tr>
+  </tbody>
+</table></div>
+<p class="note">感染症の検査の間隔は、日本透析医会と日本透析医学会の感染予防ガイドライン（最新の改訂版）と施設のきまりに合わせる（<b>要確認</b>）。</p>
+</section>
+
+<section id="next">
+<h2>⑧ 次の一手の順番</h2>
+<div class="twocol">
+  <div class="panel"><h3 style="margin-top:0">貧血</h3>
+    <ol class="steps">
+      <li>出血、炎症、透析不足を除く。TSAT とフェリチンを測る</li>
+      <li>鉄が足りなければ<b>静注鉄</b>（フェジン）</li>
+      <li>Hb 10 未満が続けば <b>ESA</b>（ネスプ、ミルセラ）を始めるか増やす</li>
+      <li>効かなければ原因を探す。見つからなければ HIF-PH阻害薬を考える</li>
+    </ol>
+  </div>
+  <div class="panel"><h3 style="margin-top:0">水分と血圧</h3>
+    <ol class="steps">
+      <li>塩分 6 g 未満と体重増加 6％未満</li>
+      <li>所見を並べて <b>DW を 0.3〜0.5 kg ずつ</b>動かす</li>
+      <li>下げられなければ<b>透析時間を延ばす</b></li>
+      <li>それでも高ければ降圧薬（Ca拮抗薬、ARB、β遮断薬）</li>
+    </ol>
+  </div>
+  <div class="panel"><h3 style="margin-top:0">P、Ca、PTH</h3>
+    <ol class="steps">
+      <li>透析量と P の摂り方（加工食品）</li>
+      <li>Ca で P低下薬を選ぶ。高めなら<b>Ca非含有</b>（セベラマー、ピートル、ホスレノール）</li>
+      <li>まだ高ければ<b>テナパノル</b>（フォゼベル）を足す</li>
+      <li>PTH 240 以上はカルシミメティクスか活性型ビタミンD。効かなければ PTX を相談</li>
+    </ol>
+  </div>
+  <div class="panel"><h3 style="margin-top:0">Mg と K</h3>
+    <ol class="steps">
+      <li>Mg が低ければ PPI と下痢と食事。高ければ Mg を含む下剤を止める</li>
+      <li>K が高ければ食事、便秘、薬、透析量</li>
+      <li>それでも高ければ<b>K吸着薬</b>（ロケルマ）</li>
+      <li>透析液の組成と時間は透析施設と相談</li>
+    </ol>
+  </div>
+</div>
+</section>
+
+<section id="avoid">
+<h2>⑨ 避ける薬、用量を減らす薬</h2>
+<div class="scroll"><table>
+  <thead><tr><th>薬</th><th>扱い</th><th>理由</th></tr></thead>
+  <tbody>
+    <tr><td><b>メトホルミン</b>、<b>SU薬</b></td><td><span class="pill p-bad">使わない</span></td><td>乳酸アシドーシス、遷延する低血糖（透析患者は禁忌）。DPP-4阻害薬のリナグリプチン（トラゼンタ）は調整不要</td></tr>
+    <tr><td><b>スクラルファート</b>（アルサルミン）などアルミニウムを含む薬</td><td><span class="pill p-bad">使わない</span></td><td>透析患者は禁忌。アルミニウム脳症と骨症</td></tr>
+    <tr><td><b>酸化マグネシウム</b>、Mg を含む制酸薬と浣腸</td><td><span class="pill p-warn">慎重に</span></td><td>高Mg血症。使うなら少量にして Mg を測る</td></tr>
+    <tr><td><b>リン酸ナトリウム製剤</b>（ビジクリア）、マグコロール</td><td><span class="pill p-bad">使わない</span></td><td>大腸検査の前処置で。高P血症と高Mg血症</td></tr>
+    <tr><td><b>スピロノラクトン</b>、エプレレノン、フィネレノン</td><td><span class="pill p-bad">使わない</span></td><td>ACHIEVE（2025年）で心血管の利益がなく、重い高K血症が増えた。エプレレノンとフィネレノンは添付文書で禁忌の範囲</td></tr>
+    <tr><td><b>K を含む薬</b>（スローケー、アスパラK）、K保持性利尿薬、ST合剤</td><td><span class="pill p-bad">避ける</span></td><td>高K血症</td></tr>
+    <tr><td><b>NSAIDs</b></td><td><span class="pill p-warn">避ける</span></td><td>残っている尿を減らす。消化管出血。痛みはアセトアミノフェンで</td></tr>
+    <tr><td><b>ビスホスホネート</b></td><td><span class="pill p-warn">避ける</span></td><td>多くが高度腎障害で禁忌か慎重。骨の評価は透析医と</td></tr>
+    <tr><td><b>デノスマブ</b>（プラリア）</td><td><span class="pill p-warn">慎重に</span></td><td>重い低Ca血症。使うなら Ca と活性型ビタミンDを準備し、Ca を頻回に測る</td></tr>
+    <tr><td><b>DOAC</b>、ワルファリン</td><td><span class="pill p-warn">相談</span></td><td>DOAC は国内の添付文書で多くが CCr 15 未満で禁忌。抗凝固は循環器と透析医で決める</td></tr>
+    <tr><td><b>バラシクロビル</b>、アシクロビル</td><td><span class="pill p-warn">大きく減らす</span></td><td>意識障害と精神神経症状。帯状疱疹でも透析後に少量</td></tr>
+    <tr><td><b>ガバペンチン</b>、<b>プレガバリン</b>（リリカ）、ミロガバリン（タリージェ）</td><td><span class="pill p-warn">減らす</span></td><td>ふらつき、傾眠、転倒</td></tr>
+    <tr><td><b>H2遮断薬</b>（ファモチジン）</td><td><span class="pill p-warn">減らす</span></td><td>せん妄。PPI は Mg を下げる</td></tr>
+    <tr><td><b>抗菌薬</b>（レボフロキサシン、セフェピムなど）、オセルタミビル、アロプリノール、ピルシカイニド、ジゴキシン</td><td><span class="pill p-warn">減らす</span></td><td>蓄積する。セフェピムは脳症。透析後に投与する薬も多い</td></tr>
+    <tr><td><b>インスリン</b>、DPP-4阻害薬（リナグリプチンとテネリグリプチン以外）</td><td><span class="pill p-warn">減らす</span></td><td>低血糖。インスリンは腎で分解される分が減る</td></tr>
+  </tbody>
+</table></div>
+<p class="note">用量は国内の添付文書と、日本腎臓病薬物療法学会の「腎機能低下時に最も注意が必要な薬剤投与量一覧」で確かめる。</p>
+</section>
+
+<section id="refer">
+<h2>⑩ 紹介と相談の目安</h2>
+<div class="scroll"><table>
+  <thead><tr><th>いつ</th><th>どんなとき</th></tr></thead>
+  <tbody>
+    <tr><td class="nw"><span class="pill p-bad">当日</span></td><td>K 6.5 以上か心電図変化。肺水腫、起坐呼吸、SpO₂ の低下。高Mg血症の症状（脱力、傾眠、徐脈）。シャントの閉塞（音もスリルもない）。シャントやカテーテルの感染と発熱。黒色便と急な Hb の低下。痛い皮膚潰瘍が広がる（カルシフィラキシーを疑う）</td></tr>
+    <tr><td class="nw"><span class="pill p-warn">1〜2週</span></td><td>透析中の低血圧で予定の除水ができない。ESA を増やしても Hb が上がらず原因が分からない。補正Ca 10 以上が続く。PTH が下がらず副甲状腺が腫れている（PTX の相談）。シャントの狭窄を疑う所見</td></tr>
+    <tr><td class="nw"><span class="pill p-na">予約で</span></td><td>腎移植の希望（移植外来）。HIF-PH阻害薬を始める前の眼科とがんの確認。HBs抗原か HCV抗体が陽性（肝臓内科）。透析アミロイドの症状（整形外科）。栄養障害が続く（栄養士）</td></tr>
+  </tbody>
+</table></div>
+<p class="note">透析の条件（時間、回数、透析液、ダイアライザ）は透析施設と一緒に決める。ここの区切りは国内ガイドラインから組んだ運用の目安。</p>
+</section>
+
+<section id="new">
+<h2>⑪ 新しい知見（2024年以降）</h2>
+<div class="scroll"><table>
+  <thead><tr><th>年</th><th>内容</th><th>外来での意味</th></tr></thead>
+  <tbody>
+    <tr><td class="nw">2025年12月</td><td><b>日本透析医学会 CKD-MBDガイドライン 2025年改訂版</b>。P 3.5〜5.4、補正Ca 8.4〜9.4 に下げた。PTH は 240 未満で人ごとに決め、下限なし。PTX の一律の PTH 値をやめた。骨折予防にカルシミメティクスを強く推奨</td><td>上限を下げて見直す。糖尿病と動脈硬化の人はより厳しく</td></tr>
+    <tr><td class="nw">2026年1月</td><td><b>KDIGO 2026 腎性貧血</b>。ESA 中の Hb は 11.5 以下。血液透析ではフェリチン 500以下かつ TSAT 30％以下で静注鉄を始め、700超か 40％以上で止める。ESA を HIF-PH阻害薬より先に</td><td>国内の2015年版より鉄を多めに入れる考え方。施設の方針と合わせる</td></tr>
+    <tr><td class="nw">2025年9月</td><td><b>日本透析医学会 腎性貧血ガイドライン 2025年版</b>の解説特集が出た</td><td>本文と数値は<b>要確認</b>。学会サイトでは2015年版が最新のまま</td></tr>
+    <tr><td class="nw">2025年8月</td><td><b>ACHIEVE</b>（Lancet）。透析患者 2538人でスピロノラクトン 25 mg は心血管死と心不全入院を減らさなかった（HR 0.92）。重い高K血症が増えた</td><td>透析患者に MRA を新しく始めない</td></tr>
+    <tr><td class="nw">2025年</td><td><b>HiLo</b>（JASN）。P の目標 6.5 以上と 5.5 未満を比べたが、登録が足りず結論が出なかった</td><td>P の目標の根拠は今も観察研究</td></tr>
+    <tr><td class="nw">2025年</td><td><b>P低下薬のネットワークメタ解析</b>（CJASN、70試験）。セベラマーは Ca含有より死亡が少ない（RR 0.59）。スクロオキシ水酸化鉄とテナパノルも上位</td><td>Ca が高めの人は Ca非含有を優先</td></tr>
+    <tr><td class="nw">2026年6月</td><td><b>静注鉄の添付文書改訂</b>。カルボキシマルトース第二鉄と含糖酸化鉄に低P血症と骨軟化症の注意（デルイソマルトース第二鉄は改訂なし）</td><td>くり返し使う人は P を見る</td></tr>
+    <tr><td class="nw">2024年2月</td><td><b>テナパノル</b>（フォゼベル）発売。腸からの P の吸収を抑える新しい作用</td><td>吸着薬で足りない人に足す。下痢に注意</td></tr>
+    <tr><td class="nw">2023年</td><td><b>CONVINCE</b>（NEJM）。高用量のオンラインHDFで、高流量の血液透析より死亡が少なかった（HR 0.77）</td><td>透析条件を見直すときの選択肢</td></tr>
+  </tbody>
+</table></div>
+</section>
+
+<footer id="refs">
+<b>出典</b>（2026-12-20 に確認。論文の抄録は PubMed で読んだ）
+<ol>
+  <li>日本透析医学会. 慢性腎臓病に伴う骨・ミネラル代謝異常の診療ガイドライン（2025年改訂版）. 透析会誌 2026;59(4):127-224. <a href="https://www.jsdt.or.jp/tools/file/download.cgi/4415/CKD_MBD_GL2025_jjsdt59_127.pdf">PDF</a>（本文で Statement 3.1、3.2、4.1〜4.5、5.2 を確認）</li>
+  <li>日本透析医学会. 2015年版 慢性腎臓病患者における腎性貧血治療のガイドライン. 透析会誌 2016;49(2):89-158. <a href="https://www.jsdt.or.jp/tools/file/download.cgi/1684/2015年版「慢性腎臓病患者における腎性貧血治療のガイドライン」.pdf">PDF</a>。2025年版の解説特集：腎と透析 2025;99(3)（<a href="https://webview.isho.jp/journal/toc/03852156/99/3">目次</a>、本文は未確認）</li>
+  <li>日本透析医学会. 維持血液透析ガイドライン：血液透析処方. 透析会誌 2013;46(7):587-632. <a href="https://www.jsdt.or.jp/dialysis/2094.html">学会のガイドライン一覧</a>（体重増加、除水速度、DW の指標、Kt/V を確認）</li>
+  <li>日本腎臓学会. HIF-PH阻害薬適正使用に関するrecommendation（2020年9月29日版）. 日腎会誌 2020;62(7):711-716. <a href="https://cdn.jsn.or.jp/data/HIF-PH_recommendation.pdf">PDF</a></li>
+  <li>KDIGO 2026 Clinical Practice Guideline for the Management of Anemia in CKD. Kidney Int 2026;109(1S):S1-S99 <a href="https://doi.org/10.1016/j.kint.2025.06.006">DOI</a>。Executive Summary <a href="https://doi.org/10.1016/j.kint.2025.06.005">DOI</a>（本文で鉄、ESA、HIF-PH阻害薬の記載を確認）。Synopsis Ann Intern Med 2026 <a href="https://doi.org/10.7326/ANNALS-26-02326">DOI</a></li>
+  <li>Sakaguchi Y, et al. Hypomagnesemia and mortality in hemodialysis. Kidney Int 2014 <a href="https://doi.org/10.1038/ki.2013.327">DOI</a>。Mg と P と心血管死 PLoS One 2014 <a href="https://doi.org/10.1371/journal.pone.0116273">DOI</a>。血管石灰化の介入試験のまとめ JASN 2022 <a href="https://doi.org/10.1681/ASN.2021101327">DOI</a>。Dial-Mag 計画書 Can J Kidney Health Dis 2025 <a href="https://doi.org/10.1177/20543581251385011">DOI</a></li>
+  <li>ACHIEVE. Lancet 2025;406:695-704 <a href="https://doi.org/10.1016/S0140-6736(25)01198-5">DOI</a>。HiLo. J Am Soc Nephrol 2025;36:2445-2455 <a href="https://doi.org/10.1681/ASN.0000000765">DOI</a>。P低下薬のネットワークメタ解析 Clin J Am Soc Nephrol 2025 <a href="https://doi.org/10.2215/CJN.0000000665">DOI</a>。CONVINCE NEJM 2023 <a href="https://doi.org/10.1056/NEJMoa2304820">DOI</a></li>
+  <li>hANP と DW の目安：国内の大学病院の資料（二次資料、50〜100 以下）。透析後 hANP 100 以上で心不全入院と死亡が多かった単施設研究 Clin Exp Nephrol 2023 <a href="https://doi.org/10.1007/s10157-023-02333-1">DOI</a></li>
+  <li>静注鉄の低P血症の注意改訂（PMDA、2026年6月16日）。モノヴァーとフォゼベルの承認と発売：PMDA と薬事ニュースの報道</li>
+  <li>各薬の用量：国内の添付文書（PMDA、KEGG MEDICUS）</li>
+</ol>
+<p><b>要確認</b>：日本透析医学会の腎性貧血ガイドライン2025年版の本文と数値（学会サイトでは2015年版が最新）。日本腎臓学会の HIF-PH阻害薬の recommendation の改訂の有無（2020年版より新しいものは見つからなかった）。国内の透析液の Mg 濃度と変更の選択肢。感染症の定期検査の間隔（感染予防ガイドラインの最新版）。hANP の目安は古い国内基準と観察研究によるもの。HIF-PH阻害薬とESAの用量は添付文書で確かめる。</p>
+<p>このページは診療の補助で、個々の患者の判断に代わるものではない。国内の添付文書と保険のきまりを優先する。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var form = document.getElementById("f");
+  function $(id){ return document.getElementById(id); }
+  function radio(name){ var el = form.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : null; }
+  function setRadio(name, val){ var el = form.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(el){ el.checked = true; } }
+  function checks(name){ var o = {}; form.querySelectorAll('input[name="'+name+'"]:checked').forEach(function(el){ o[el.value] = true; }); return o; }
+  function setCheck(name, val){ var el = form.querySelector('input[name="'+name+'"][value="'+val+'"]'); if(el){ el.checked = true; } }
+  function item(cls, tag, html){ return '<li><span class="pill '+cls+'">'+tag+'</span><span>'+html+'</span></li>'; }
+  function al(cls, html){ return '<div class="alert '+cls+'">'+html+'</div>'; }
+  function R(){ return { badge:"—", cls:"r-y", title:"", sub:"", alerts:[], rows:[], missing:[] }; }
+
+  /* ===== 貧血 ===== */
+  function judgeAn(s){
+    var r = R(), hb = s.hb, t = s.tsat, f = s.fer, rx = s.rx || "none", tr = s.tr || "st", fl = s.fl || {};
+    if(!hb) r.missing.push("Hb");
+    if(!t || t==="t0") r.missing.push("TSAT");
+    if(!f || f==="f0") r.missing.push("フェリチン");
+    if(!s.rx) r.missing.push("今の造血薬（なしとして計算）");
+    var tK = t && t!=="t0", fK = f && f!=="f0";
+    var hold = t==="t4" || f==="f5";
+    var lowJ = t==="t1" && f==="f1";
+    var lowH = t==="t1" || f==="f1";
+    var kd = (t==="t1" || t==="t2") && (f==="f1" || f==="f2" || f==="f3");
+    var ironNeed = false, iron;
+    if(fl.inf) iron = "<b>感染症の間は静注鉄を止める</b>。治ってから再開する（KDIGO 2026）。";
+    else if(hold) iron = "<b>鉄を止める</b>。フェリチン700超か TSAT 40％以上（KDIGO 2026）。国内の2015年版でもフェリチン300以上は足さない。";
+    else if(!tK || !fK) iron = "TSAT とフェリチンを両方測ってから決める。";
+    else if(rx==="hif" && lowH){ ironNeed = true; iron = "<b>鉄を足す</b>。HIF-PH阻害薬の間はフェリチン100未満か TSAT 20％未満で速やかに補う（日本腎臓学会）。例：フェジン 40 mg を透析終了時。"; }
+    else if(lowJ){ ironNeed = true; iron = "<b>鉄を足す</b>。TSAT 20％以下かつフェリチン100以下は国内の開始基準（2015年版）。KDIGO 2026 でも開始の範囲。例：フェジン 40 mg を透析終了時。"; }
+    else if(kd && f!=="f3"){ ironNeed = (hb==="h1"||hb==="h2"||tr==="poor"); iron = "国内の2015年版の基準には届かない。KDIGO 2026 では静注鉄を始める範囲（フェリチン500以下かつ TSAT 30％以下）。"+(ironNeed?"Hb が届かないので<b>少量の静注鉄を考える</b>。":"Hb が保てていれば急がない。"); }
+    else if(kd) iron = "KDIGO 2026 では開始の範囲。国内の2015年版ではフェリチン300以上なら足さない。透析施設の方針に合わせる。";
+    else iron = "今は足さない。鉄は足りている。";
+
+    var drugName = rx==="hif" ? "HIF-PH阻害薬" : "ESA";
+    var esa = "";
+    if(!hb){ r.badge = "選ぶ"; r.cls = "r-n"; r.title = "Hb を選ぶ"; esa = "Hb が分かれば判断できる。"; }
+    else if(hb==="h1" || hb==="h2"){
+      if(tr==="poor" && rx!=="none"){ r.badge = "原因を探す"; r.cls = "r-o"; r.title = drugName+"を増やしても上がらない"; r.sub = "増やす前に原因を探す"; esa = "下の「先に確認」を探す。ESA で原因が見つからないか、鉄の利用障害が強いなら HIF-PH阻害薬への切り替えを考える（日本腎臓学会）。ただし低反応の人での安全性と利益は確かめられていない（KDIGO 2026）。"; }
+      else if(rx==="none"){ r.badge = "始める"; r.cls = "r-o"; r.title = "ESA を始める"+(ironNeed?"（鉄を先か同時に）":""); r.sub = "Hb 10 未満が複数回なら"; esa = "<b>ESA</b>：例 ミルセラ 50 μg 2週1回か、ネスプ 20 μg 週1回を透析時に静注。KDIGO 2026 は HIF-PH阻害薬より ESA を先に勧める。"+(hb==="h1"?" Hb 9 未満なので始めることを強く考える。":" 9 台は個別に（脳卒中やシャント閉塞をくり返す人は待ってもよい）。"); }
+      else { r.badge = "増やす"; r.cls = "r-o"; r.title = drugName+"を増やす"; r.sub = "目標 10 以上に届かない"; esa = drugName+"を 25％前後増やす。"+(ironNeed?"<b>鉄を足すのが先</b>。鉄だけで上がることがある。":""); }
+    }
+    else if(hb==="h3"){
+      if(tr==="fast" && rx!=="none"){ r.badge = "減らす"; r.title = "上がり方が速い"; r.sub = "2週で1 g/dL 以上"; esa = drugName+"を <b>25〜50％減らす</b>（KDIGO 2026）。急な上昇は血圧と血栓を増やす。"; }
+      else if(rx==="none"){ r.badge = "不要"; r.cls = "r-g"; r.title = "造血薬は要らない"; r.sub = "Hb 10 以上"; esa = "毎月 Hb を追う。"; }
+      else { r.badge = "続ける"; r.cls = "r-g"; r.title = "目標の範囲。今の量を続ける"; r.sub = "国内 10〜12 未満、KDIGO 11.5 以下の両方に入る"; esa = "今の"+drugName+"を続ける。"; }
+    }
+    else if(hb==="h4"){
+      if(rx==="none"){ r.badge = "不要"; r.cls = "r-g"; r.title = "造血薬は要らない"; esa = "毎月 Hb を追う。"; }
+      else { r.badge = "減らす"; r.title = "KDIGO の上限 11.5 を超えた"; r.sub = "国内の目標（10以上12未満）には入っている"; esa = (tr==="fast"?"上がり方も速いので <b>25〜50％減らす</b>。":"<b>減量を考える</b>。休むより減らすほうがよい（KDIGO 2026）。脳卒中や血栓の既往があれば必ず減らす。"); }
+    }
+    else if(hb==="h5"){
+      if(rx==="none"){ r.badge = "確かめる"; r.cls = "r-g"; r.title = "造血薬なしで Hb 12 以上"; esa = "治療は要らない。多発性嚢胞腎、腎がん（後天性嚢胞腎）、喫煙、脱水がないかをみる。"; }
+      else { r.badge = "減らす"; r.cls = "r-o"; r.title = drugName+"を減らす"; r.sub = "国内の目標の上限 12 を超えた"; esa = "<b>25〜50％減らす</b>。高血圧とシャント閉塞に注意する。"; }
+    }
+    else {
+      if(rx==="none"){ r.badge = "確かめる"; r.cls = "r-o"; r.title = "造血薬なしで Hb 13 以上"; esa = "多発性嚢胞腎、腎がん、喫煙、脱水、真性多血症を考える。"; }
+      else { r.badge = "休むか大きく減らす"; r.cls = "r-r"; r.title = drugName+"を大きく減らすか休む"; r.sub = "13 以上は脳卒中とシャント閉塞が増える"; esa = "大きく減らすか一時休む。2〜4週後に Hb を測り直す。"; }
+    }
+
+    /* 赤で止める組み合わせ */
+    if(fl.gi || tr==="drop") r.alerts.push(["bad", "<b>出血を探す</b>："+(fl.gi?"黒色便か便潜血陽性。":"Hb が1以上下がった。")+"消化管出血、透析回路の残血、溶血、感染を確かめる。急に下がったなら当日に相談する。"]);
+    if(rx==="hif" && (fl.ca || fl.th || fl.ret)) r.alerts.push(["bad", "<b>HIF-PH阻害薬から ESA への切り替えを考える</b>："+[fl.ca?"治療中のがん":"", fl.th?"最近の血栓":"", fl.ret?"増殖網膜症か加齢黄斑変性":""].filter(Boolean).join("、")+"がある。"]);
+    else if(fl.ca || fl.th || fl.ret || fl.pkd) r.alerts.push(["warn", "HIF-PH阻害薬は選ばない："+[fl.ca?"治療中のがん":"", fl.th?"最近の血栓":"", fl.ret?"網膜の病気":"", fl.pkd?"多発性嚢胞腎":""].filter(Boolean).join("、")+"。"]);
+    if(fl.ca && rx!=="none") r.alerts.push(["warn", "がんの治療中：ESA を続けるかと目標を、本人と治療医で話し合う（KDIGO 2026）。目標は低めにする。"]);
+    if(fl.th && rx!=="none" && (hb==="h4"||hb==="h5"||hb==="h6"||tr==="fast")) r.alerts.push(["warn", "最近の血栓がある：Hb を上げすぎない。入院中は ESA を一時止めることを考える。"]);
+
+    r.rows.push(item(r.cls==="r-g"?"p-ok":"p-warn", rx==="hif"?"HIF-PH":"ESA", esa));
+    r.rows.push(item(ironNeed?"p-warn":"p-na", "鉄", iron));
+    var pre = [];
+    if(hb==="h1"||hb==="h2"||tr==="poor"||tr==="drop") pre.push("出血（便潜血）、炎症（CRP）、透析不足（Kt/V）、PTH");
+    if(tr==="poor") pre.push("ビタミンB12、葉酸、亜鉛、網赤血球、M蛋白。急に効かず網赤血球がほぼ0なら赤芽球癆");
+    if(rx==="none" && (hb==="h1"||hb==="h2")) pre.push("鉄が足りているか。ESA も鉄もなくフェリチン50未満なら鉄を先に");
+    if(rx==="hif" || (hb && (hb==="h1"||hb==="h2") && tr==="poor")) pre.push("HIF-PH阻害薬なら眼科とがんの確認、年1回ほど嚢胞の画像");
+    r.rows.push(item("p-na", "先に確認", pre.length ? pre.join("<br>") : "なし。毎月の Hb を追う。"));
+    r.rows.push(item("p-na", "次の採血", "Hb は毎月（週初めの透析前）。"+(r.badge==="続ける"||r.badge==="不要"?"":"量を変えたら2〜4週後。")+" TSAT とフェリチンは1〜3か月ごと。"));
+    var ref = [];
+    if(tr==="poor") ref.push("原因が分からない ESA 低反応（腎臓内科、血液内科）");
+    if(fl.gi || tr==="drop") ref.push("消化管出血の疑い（消化器内科）");
+    r.rows.push(ref.length ? item("p-bad", "相談", ref.join("<br>")) : item("p-ok", "相談", "今は不要。<a href=\"#refer\">目安</a>"));
+    return r;
+  }
+
+  /* ===== 水分と DW ===== */
+  function judgeDw(s){
+    var r = R(), cf = s.cf || {};
+    var conf = cf.af || cf.valve || cf.hf || cf.arni;
+    if(!s.idh) r.missing.push("透析中の低血圧（ないとして計算）");
+    if(!s.bp) r.missing.push("血圧");
+    if(!s.ed) r.missing.push("むくみ（ないとして計算）");
+    if(!s.ctr || s.ctr==="na") r.missing.push("心胸比");
+    if(!s.anp || s.anp==="a0") r.missing.push("hANP");
+    if(!s.wg) r.missing.push("体重増加");
+    var over = 0, under = 0, why = [];
+    if(s.bp==="hi"){ over += 2; why.push("透析前の収縮期 160 以上"); } else if(s.bp==="mid"){ over += 1; why.push("透析前の収縮期 140〜159"); }
+    if(s.ed==="leg"){ over += 1; why.push("下腿のむくみ"); } else if(s.ed==="lung"){ over += 2; why.push("肺うっ血か息切れ"); }
+    if(s.ctr==="up"){ over += 1; why.push("心胸比が基準を超える"); }
+    if(s.anp==="a3"){ if(!conf){ over += 1; why.push("hANP 101〜200"); } else why.push("hANP 101〜200（心臓の病気で高く出うる）"); }
+    if(s.anp==="a4"){ over += conf ? 1 : 2; why.push("hANP 200超"+(conf?"（心臓の病気で高く出うる）":"")); }
+    if(s.idh==="s"){ under += 1; why.push("透析中の低血圧がときどき"); } else if(s.idh==="f"){ under += 2; why.push("透析中の低血圧がほぼ毎回"); }
+    if(s.bp==="lo"){ under += 1; why.push("透析前の収縮期 100 未満"); }
+    if(s.anp==="a1" && under>0){ under += 1; why.push("hANP 50 未満"); }
+
+    var plan, test;
+    if(over>=2 && under===0){ r.badge = "下げる"; r.cls = "r-o"; r.title = "DW を下げる"; r.sub = "水分が多い所見がそろう"; plan = "<b>0.3〜0.5 kg ずつ</b>下げ、1〜2週ごとに見直す。血圧が目的なら週 0.3 kg 程度でゆっくり。降圧薬はすぐに増やさない（下げてから血圧が下がるまで数週かかる）。"; }
+    else if(over>=2 && under>=1){ r.badge = "下げられない"; r.cls = "r-r"; r.title = "水分は多いが除水で血圧が下がる"; r.sub = "DW を下げる前に条件を変える"; plan = "体重増加を減らす（塩分 6 g 未満）。<b>透析時間を延ばすか回数を増やす</b>。降圧薬を透析日の朝に休む。透析液の温度を下げる。心エコーで心機能と弁をみる。"; }
+    else if(under>=2 && over===0){ r.badge = "上げる"; r.cls = "r-o"; r.title = "DW を上げる"; r.sub = "透析中の低血圧が続き、水分が多い所見はない"; plan = "<b>0.3〜0.5 kg 上げる</b>。食事で体重が増えた（太った）のに DW がそのままでないか確かめる。降圧薬の朝の休薬、心機能、貧血、自律神経障害もみる。"; }
+    else if(under>=1 && over===0){ r.badge = "原因を探す"; r.title = "低血圧の原因を先に探す"; r.sub = "水分が多い所見はない"; plan = "除水速度（15 mL/kg/時以下か）、降圧薬、透析中の食事を見直す。続けば DW を 0.3 kg 上げる。"; }
+    else if(over===1 && under===0){ r.badge = "様子を見る"; r.title = "1つだけ水分が多い所見"; r.sub = "ほかの指標と合わせて判断"; plan = "今の DW のまま次回の所見と並べる。続けば 0.3 kg 下げる。"; }
+    else if(over>=1 && under>=1){ r.badge = "見直す"; r.cls = "r-o"; r.title = "所見がぶつかる"; r.sub = "水分が多い所見と低血圧が同時にある"; plan = "体重増加を減らし、透析時間を延ばす。心エコーで心機能と心嚢液をみる。DW は動かさないか少しずつ。"; }
+    else if(!s.idh && !s.bp && !s.ed && (!s.ctr||s.ctr==="na") && (!s.anp||s.anp==="a0")){ r.badge = "選ぶ"; r.cls = "r-n"; r.title = "所見を選ぶ"; plan = "血圧、透析中の低血圧、むくみ、心胸比、hANP を選ぶと判断できる。"; }
+    else { r.badge = "保つ"; r.cls = "r-g"; r.title = "今の DW を保つ"; r.sub = "どちらの所見もない"; plan = "食事が減って体重（肉）が落ちる人は、DW を下げ直さないと水分が増える。毎月の体重の推移を見る。"; }
+
+    if(s.ed==="lung") r.alerts.push(["bad", "<b>肺うっ血か息切れ</b>：SpO₂ が下がっていれば当日の除水か臨時の透析を透析施設と決める。安静時の呼吸困難は救急。"]);
+    if(s.wg==="w3") r.alerts.push(["warn", "<b>中2日の体重増加が 6％以上</b>：4時間では除水速度が 15 mL/kg/時を超える。まず塩分。続くなら透析時間を延ばす。"]);
+    if(conf && (s.anp==="a3"||s.anp==="a4")) r.alerts.push(["warn", "hANP は心房細動、弁膜症、左室肥大、心不全、エンレストで高く出る。値より本人の推移と、ほかの所見で判断する。"]);
+
+    r.rows.push(item(r.cls==="r-g"?"p-ok":"p-warn", "DW", plan));
+    r.rows.push(item("p-na", "根拠", why.length ? why.join("、")+"。" : "所見が選ばれていない。"));
+    var tip = s.wg==="w1" ? "体重増加は少ない。食事がとれているかも確かめる（増えなさすぎは低栄養のことがある）。" : s.wg==="w2" ? "目安の範囲。塩分を保つ。" : s.wg==="w3" ? "塩分 6 g 未満を具体的に（漬物、汁物、麺の汁、加工食品）。水の制限は低Na（135以下）の人だけ。" : "体重増加を選ぶと助言が出る。";
+    r.rows.push(item("p-na", "食事", tip));
+    test = [];
+    if(!s.ctr || s.ctr==="na") test.push("胸部X線（心胸比、肺うっ血）");
+    if(!s.anp || s.anp==="a0") test.push("透析後の hANP");
+    if(over>=1 && under>=1 || s.ed==="lung" || cf.hf || cf.valve) test.push("心エコー");
+    test.push("下大静脈か体組成計（あれば）");
+    r.rows.push(item("p-na", "検査", test.join("、")));
+    r.rows.push(item("p-na", "見直し", "DW を動かしたら1〜2週後に、血圧、透析中の低血圧、足のつり、むくみを確かめる。"));
+    return r;
+  }
+
+  /* ===== P、Ca、PTH ===== */
+  function judgeMbd(s){
+    var r = R(), rx = s.rx || {}, bg = s.bg || {};
+    var p = s.p, ca = s.ca, pth = s.pth;
+    if(!p) r.missing.push("P");
+    if(!ca) r.missing.push("補正Ca");
+    if(!pth || pth==="t0") r.missing.push("intact PTH");
+    var cm = rx.cmO || rx.cmI, onlyVD = rx.vd && !cm;
+    var pHi = p==="p3"||p==="p4"||p==="p5", caHi = ca==="c3"||ca==="c4", caLo = ca==="c1", pthHi = pth==="t3"||pth==="t4";
+    var pT = "", caT = "", pthT = "";
+
+    /* P */
+    if(!p) pT = "P を選ぶ。";
+    else if(p==="p1") pT = "<b>低い</b>。食事量と栄養をみる。P低下薬を減らすか止める。"+(bg.frail?"食事を減らす指導はしない。":"");
+    else if(p==="p2") pT = "目標内（3.5〜5.4）。";
+    else {
+      pT = (p==="p3" ? "目標の上限を少し超える。"+((bg.dm||bg.cv)?"<b>糖尿病か動脈硬化の病気がある</b>ので下げる利益が大きい（国内の解析）。":"糖尿病も動脈硬化の病気もなければ、下げる利益ははっきりしない。") : "<b>高い</b>。")
+        + "まず透析量（Kt/V、時間）と食事（加工食品の無機リン）と飲み忘れ。";
+      if(caHi) pT += " Ca が高いので<b>Ca含有を減らし Ca非含有へ</b>（セベラマー、ピートル、ホスレノールなど）。"+(rx.vd?"活性型ビタミンDも減らす。":"");
+      else if(caLo) pT += " Ca が低いので<b>沈降炭酸Ca（カルタン）</b>が使える。";
+      else pT += (rx.caB?"カルタンは Ca非含有の P低下薬へ替えるか、Ca非含有を足す":"Ca非含有の P低下薬を足すか増やす")+(bg.cv?"（血管石灰化があるので Ca非含有を優先）":"")+"。"+(rx.ncB && !rx.tena ? "吸着薬で足りなければ<b>テナパノル（フォゼベル）</b>を足す。":"");
+      if(bg.frail) pT += " 栄養の悪い高齢者では目標にこだわらない。";
+    }
+    /* Ca */
+    if(!ca) caT = "補正Ca を選ぶ。";
+    else if(ca==="c2") caT = "目標内（8.4〜9.4）。";
+    else if(ca==="c1"){
+      caT = "<b>低い</b>。"+(cm?"カルシミメティクスを減らす。":"")+"活性型ビタミンDか沈降炭酸Ca を考える。Mg が低くないかもみる。";
+      if(cm) r.alerts.push(["warn", "カルシミメティクス使用中の低Ca：しびれ、テタニー、QT延長を確かめる。7.5 未満やテタニーは当日。"]);
+    } else {
+      caT = "<b>高い</b>。乳製品とサプリを聞く。"+(rx.caB?"カルタンを減らすか止める。":"")+(rx.vd?"活性型ビタミンDを減らす。":"");
+      caT += pthHi ? " PTH も高いので<b>カルシミメティクス</b>を始めるか増やす。" : (pth==="t1" ? " PTH が低いので低回転骨を疑い、Ca と活性型ビタミンDを減らす。" : "");
+      if(ca==="c4") caT += " 10 以上が続けば悪性腫瘍や肉芽腫などほかの病気も探す。";
+    }
+    /* PTH */
+    if(!pth || pth==="t0") pthT = "intact PTH を測る（2〜3か月ごと）。";
+    else if(pth==="t1"){
+      pthT = onlyVD ? "<b>活性型ビタミンDだけで 60 未満</b>。下げすぎなので活性型ビタミンDを減らす（目標 60〜239）。" :
+             cm ? "カルシミメティクス使用中は下限を置かない。ただし Ca が低ければ減らす。" :
+             "低い。活性型ビタミンDや Ca の入れすぎがないか。PTX 後なら低Ca に注意。";
+    }
+    else if(pth==="t2") pthT = "目標内（240 未満）。"+(bg.frac?"骨折しやすいので、より低めをねらってもよい。":"");
+    else {
+      pthT = "<b>高い</b>。";
+      if(caHi) pthT += "Ca が高いので<b>カルシミメティクス</b>（レグパラ、オルケディア、静注ならパーサビブ、ウパシタ）。";
+      else if(caLo) pthT += "Ca が低いので<b>活性型ビタミンD</b>を先に。";
+      else pthT += "活性型ビタミンDかカルシミメティクス、または併用。";
+      var push = [bg.gland?"副甲状腺の腫大":"", bg.frac?"骨折しやすい":"", bg.cv?"心血管の石灰化":"", pHi?"高P":""].filter(Boolean);
+      if(push.length) pthT += " "+push.join("、")+"があるので<b>カルシミメティクスを優先</b>する。";
+      if(cm && rx.vd) pthT += " 両方を使っても高いなら PTX を相談する。";
+    }
+
+    var pthxReason = [];
+    if(pth==="t4" && (bg.gland || (cm && rx.vd))) pthxReason.push("PTH 500 以上で腫大腺があるか内科治療が効かない");
+    if(caHi && cm && pthHi) pthxReason.push("カルシミメティクスを使っても Ca と PTH が高い");
+    if(bg.tx && pthHi) pthxReason.push("腎移植を考えている（移植後の PTX を避ける）");
+
+    /* 全体の判定 */
+    var bad = (p==="p4"||p==="p5") || ca==="c4" || pth==="t4";
+    var off = pHi || caHi || caLo || pthHi || p==="p1" || (pth==="t1" && onlyVD);
+    if(!p && !ca && !pth){ r.badge = "選ぶ"; r.cls = "r-n"; r.title = "P、Ca、PTH を選ぶ"; }
+    else if(!off){ r.badge = "続ける"; r.cls = "r-g"; r.title = "目標の範囲。今の治療を続ける"; r.sub = "2025年改訂版の目標"; }
+    else {
+      r.badge = "調整"; r.cls = bad ? "r-o" : "r-y";
+      var parts = [];
+      if(pHi) parts.push("P 高い"); if(p==="p1") parts.push("P 低い");
+      if(caHi) parts.push("Ca 高い"); if(caLo) parts.push("Ca 低い");
+      if(pthHi) parts.push("PTH 高い"); if(pth==="t1" && onlyVD) parts.push("PTH 低すぎ");
+      r.title = parts.join("、");
+      r.sub = "P と Ca を PTH より先に合わせる";
+    }
+    if(pthxReason.length) r.alerts.push(["warn", "<b>副甲状腺摘出術（PTX）を相談</b>："+pthxReason.join("。")+"。"]);
+    if(ca==="c4" && pHi) r.alerts.push(["bad", "<b>Ca と P が両方高い</b>：血管石灰化とカルシフィラキシーの危険。Ca を含む薬と活性型ビタミンDを先に減らす。"]);
+
+    r.rows.push(item(pHi||p==="p1"?"p-warn":"p-ok", "P", pT));
+    r.rows.push(item(caHi||caLo?"p-warn":"p-ok", "Ca", caT));
+    r.rows.push(item(pthHi||(pth==="t1"&&onlyVD)?"p-warn":"p-ok", "PTH", pthT));
+    r.rows.push(item("p-na", "次の採血", "P と Ca は月2回。PTH は2〜3か月ごと（高い人は毎月）。"+(cm||pthHi?"カルシミメティクスを始めるか増やしたら1〜2週で Ca。":"")));
+    return r;
+  }
+
+  /* ===== Mg、K、透析量 ===== */
+  function judgeMk(s){
+    var r = R(), rx = s.rx || {}, sx = s.sx || {};
+    if(!s.mg || s.mg==="m0") r.missing.push("Mg");
+    if(!s.k) r.missing.push("K");
+    if(!s.ktv || s.ktv==="v0") r.missing.push("Kt/V");
+    if(!s.alb) r.missing.push("Alb");
+    var mgT, kT, dT, nT, level = 0;
+    /* Mg */
+    if(!s.mg || s.mg==="m0") mgT = "測っていない。3か月ごとを目安に測る。";
+    else if(s.mg==="m1"){ level = Math.max(level,2); mgT = "<b>低い</b>。"+(rx.ppi?"<b>PPI を止めるか H2 遮断薬に替える</b>。":"")+(sx.diar?"下痢の原因を探す。":"")+(rx.diu?"利尿薬で尿へ失っていないか。":"")+"食事量をみる。補うなら酸化Mg を少量から、1〜2週で測り直す。"+(sx.arr||rx.dig?" 不整脈とジゴキシンの毒性が出やすい。心電図をとる。":""); }
+    else if(s.mg==="m2"){ level = Math.max(level,1); mgT = "やや低い。2.7 未満は死亡が多い（国内の観察研究）が、上げて予後が良くなるかは分かっていない。"+(rx.ppi?"PPI を見直す。":"")+"原因を探し、補充は少量で。"; }
+    else if(s.mg==="m3") mgT = "観察研究で予後のよかった範囲。今を保つ。";
+    else if(s.mg==="m4") mgT = "透析患者としては高め。"+(rx.mgo?"<b>Mg を含む薬を減らす</b>。":"Mg を含む下剤や制酸薬を飲んでいないか聞く。");
+    else { level = 3; mgT = "<b>高Mg血症</b>。"+(rx.mgo?"<b>Mg を含む薬をすぐ止める</b>。":"Mg を含む下剤、制酸薬、浣腸を探して止める。")+"便秘は別の薬に（ラクツロース、モビコール、グーフィス、リンゼス）。"+(sx.weak?" 脱力か傾眠がある。<b>当日に透析施設へ連絡</b>。":""); }
+    /* K */
+    if(!s.k) kT = "K を選ぶ。";
+    else if(s.k==="k6"){ level = 3; kT = "<b>当日</b>。心電図をとり、救急か臨時の透析を透析施設と決める。"; }
+    else if(s.k==="k5"){ level = Math.max(level,3); kT = "<b>今日のうちに心電図</b>。食事、便秘、薬、透析不足、代謝性アシドーシス、消化管出血を探す。"+(rx.kb?"K吸着薬を増やす。":"K吸着薬（ロケルマを非透析日に 5 g など）を始める。"); }
+    else if(s.k==="k4"){ level = Math.max(level,2); kT = "目標（5.5 未満）を超える。果物、野菜、芋、減塩しお、便秘を聞く。"+(rx.ras?"RAS阻害薬かβ遮断薬が上げている可能性。":"")+(rx.kb?"":"続くなら K吸着薬。"); }
+    else if(s.k==="k3") kT = "目標内。";
+    else if(s.k==="k2"){ level = Math.max(level,1); kT = "やや低い。食事量と下痢をみる。"+(rx.kb?"K吸着薬を減らす。":""); }
+    else { level = Math.max(level,2); kT = "<b>低い</b>。低栄養、下痢、K吸着薬の効きすぎ。透析液の K を施設と相談する。"+(rx.dig?"ジゴキシンの不整脈に注意。":""); }
+    /* 透析量 */
+    if(!s.ktv || s.ktv==="v0") dT = "Kt/V を測る（3か月ごと）。";
+    else if(s.ktv==="v1"){ level = Math.max(level,2); dT = "<b>不足</b>（最低 1.2）。透析時間を延ばす。血流量、ダイアライザ、シャントの再循環をみる。"; }
+    else if(s.ktv==="v2"){ level = Math.max(level,1); dT = "最低ラインは超えたが目標 1.4 に届かない。時間か血流量を見直す。"; }
+    else dT = "目標（1.4 以上）。";
+    /* 栄養 */
+    if(!s.alb) nT = "Alb を選ぶ。";
+    else if(s.alb==="a3"){ level = Math.max(level,2); nT = "<b>栄養障害の危険</b>。食事量、炎症（CRP）、透析量をみる。GNRI を計算する。食事制限をゆるめ、栄養士に相談する。"; }
+    else if(s.alb==="a2"){ level = Math.max(level,1); nT = "やや低い。体重の推移と食事量をみる。"; }
+    else nT = "目安（3.5 以上）。";
+    if(sx.cramp) nT += " 足のつりは除水の速さと DW をまず見直す。";
+
+    if(level===3){ r.badge = "当日"; r.cls = "r-r"; }
+    else if(level===2){ r.badge = "調整"; r.cls = "r-o"; }
+    else if(level===1){ r.badge = "見直す"; r.cls = "r-y"; }
+    else { r.badge = "続ける"; r.cls = "r-g"; }
+    var parts = [];
+    if(s.mg==="m1"||s.mg==="m2") parts.push("Mg 低め"); if(s.mg==="m4"||s.mg==="m5") parts.push("Mg 高め");
+    if(s.k==="k4"||s.k==="k5"||s.k==="k6") parts.push("K 高い"); if(s.k==="k1"||s.k==="k2") parts.push("K 低め");
+    if(s.ktv==="v1"||s.ktv==="v2") parts.push("透析量が足りない");
+    if(s.alb==="a2"||s.alb==="a3") parts.push("栄養が低め");
+    r.title = parts.length ? parts.join("、") : (r.missing.length===4 ? "値を選ぶ" : "目安の範囲");
+    if(r.missing.length===4){ r.badge = "選ぶ"; r.cls = "r-n"; }
+    if(s.k==="k6" || (s.k==="k5" && sx.arr)) r.alerts.push(["bad", "<b>高K血症</b>：K "+(s.k==="k6"?"6.5 以上":"6.0 以上で動悸か脈の乱れ")+"。今日、心電図。救急か臨時の透析。"]);
+    if(s.mg==="m5" && sx.weak) r.alerts.push(["bad", "<b>高Mg血症の症状</b>：脱力か傾眠。当日に透析施設へ。"]);
+    r.rows.push(item(s.mg==="m3"?"p-ok":"p-warn", "Mg", mgT));
+    r.rows.push(item(s.k==="k3"?"p-ok":"p-warn", "K", kT));
+    r.rows.push(item(s.ktv==="v3"?"p-ok":"p-warn", "透析量", dT));
+    r.rows.push(item(s.alb==="a1"?"p-ok":"p-warn", "栄養", nT));
+    return r;
+  }
+
+  function stateOf(tab){
+    if(tab==="an") return {hb:radio("an_hb"), tsat:radio("an_tsat"), fer:radio("an_fer"), rx:radio("an_rx"), tr:radio("an_tr"), fl:checks("an_fl")};
+    if(tab==="dw") return {idh:radio("dw_idh"), bp:radio("dw_bp"), ed:radio("dw_ed"), ctr:radio("dw_ctr"), anp:radio("dw_anp"), cf:checks("dw_cf"), wg:radio("dw_wg")};
+    if(tab==="mbd") return {p:radio("mbd_p"), ca:radio("mbd_ca"), pth:radio("mbd_pth"), rx:checks("mbd_rx"), bg:checks("mbd_bg")};
+    return {mg:radio("mk_mg"), k:radio("mk_k"), ktv:radio("mk_ktv"), alb:radio("mk_alb"), rx:checks("mk_rx"), sx:checks("mk_sx")};
+  }
+  var JUDGE = {an:judgeAn, dw:judgeDw, mbd:judgeMbd, mk:judgeMk};
+
+  function render(){
+    var tab = radio("tab") || "an";
+    form.querySelectorAll(".elp").forEach(function(d){ d.hidden = d.getAttribute("data-el")!==tab; });
+    var r = JUDGE[tab](stateOf(tab));
+    $("badge").className = "badge "+r.cls; $("badge").textContent = r.badge;
+    $("title").innerHTML = "<b>"+(r.title||"—")+"</b>"; $("sub").textContent = r.sub || "";
+    $("alerts").innerHTML = r.alerts.map(function(a){ return al(a[0], a[1]); }).join("");
+    $("rx").innerHTML = r.rows.join("");
+    $("missing").textContent = r.missing.length ? "未選択："+r.missing.join("、") : "";
+    $("exmark").style.display = touched ? "none" : "";
+    $("exnote").textContent = touched ? "入力は保存しません。" : "初期状態は例（架空の患者）。入力は保存しません。";
+  }
+  var touched = false;
+
+  /* ===== 貼り付け：全角を半角にしてから拾う ===== */
+  function norm(t){
+    return t.replace(/[０-９Ａ-Ｚａ-ｚ．％：＋／（）＝，＜＞＃＾－]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)-0xFEE0); })
+      .replace(/₂/g,"2").replace(/₃/g,"3").replace(/β/g,"b").replace(/　/g," ").replace(/[−–—]/g,"-")
+      .replace(/(\d),(\d{3})(?!\d)/g,"$1$2");
+  }
+  function grab(t, re, lo, hi){
+    var m; re.lastIndex = 0;
+    while((m = re.exec(t))){ var v = parseFloat(m[1]); if(!isNaN(v) && v>=lo && v<=hi) return {v:v, m:m}; if(!re.global) break; }
+    return null;
+  }
+  function cut(t, g){ return g ? t.replace(g.m[0], " ") : t; }
+  function parse(text){
+    var t = norm(text), o = {warn:[]}, g;
+    /* 先に長い名前を拾って消す */
+    g = grab(t, /NT-?pro\s*BNP[^\d\n]{0,8}(\d+(?:\.\d+)?)/gi, 1, 100000); if(g){ o.ntbnp = g.v; t = cut(t,g); }
+    g = grab(t, /BNP[^\d\n]{0,8}(\d+(?:\.\d+)?)/g, 1, 20000); if(g){ o.bnp = g.v; t = cut(t,g); }
+    g = grab(t, /(?:hANP|ANP|心房性ナトリウム利尿ペプチド)[^\d\n]{0,8}(\d+(?:\.\d+)?)/gi, 1, 3000); if(g){ o.anp = g.v; t = cut(t,g); }
+    g = grab(t, /(?:whole\s*-?\s*PTH|wPTH|ホールPTH)[^\d\n]{0,8}(\d+(?:\.\d+)?)/gi, 1, 5000); if(g){ o.pth = Math.round(g.v*1.7); o.warn.push("whole PTH "+g.v+" を intact PTH に換算した（×1.7）。"); t = cut(t,g); }
+    g = grab(t, /(?:intact\s*-?\s*PTH|i-?PTH|PTH(?:\s*-?\s*intact)?)[^\d\n]{0,8}(\d+(?:\.\d+)?)/gi, 1, 5000); if(g){ if(o.pth==null) o.pth = g.v; t = cut(t,g); }
+    g = grab(t, /(?:sp\s*)?Kt\s*\/\s*V(?:\s*urea)?[^\d\n]{0,6}(\d(?:\.\d+)?)/gi, 0.3, 4); if(g){ o.ktv = g.v; t = cut(t,g); }
+    g = grab(t, /(?:TSAT|Tf\s*sat|トランスフェリン飽和度|鉄飽和率)[^\d\n]{0,6}(\d{1,3}(?:\.\d+)?)/gi, 1, 100); if(g){ o.tsat = g.v; t = cut(t,g); }
+    g = grab(t, /(?:フェリチン|ferritin|Fer)(?![a-z])[^\d\n]{0,6}(\d+(?:\.\d+)?)/gi, 1, 10000); if(g){ o.fer = g.v; t = cut(t,g); }
+    g = grab(t, /(?:TIBC|総鉄結合能)[^\d\n]{0,6}(\d{2,3})/gi, 50, 700); if(g){ o.tibc = g.v; t = cut(t,g); }
+    g = grab(t, /(?:UIBC|不飽和鉄結合能)[^\d\n]{0,6}(\d{1,3})/gi, 1, 700); if(g){ o.uibc = g.v; t = cut(t,g); }
+    g = grab(t, /(?:血清鉄|(?<![A-Za-z])Fe(?![A-Za-z]))[^\d\n]{0,6}(\d{1,3})/g, 1, 400); if(g){ o.fe = g.v; t = cut(t,g); }
+    if(o.tsat==null && o.fe!=null && (o.tibc!=null || o.uibc!=null)){ var tibc = o.tibc!=null ? o.tibc : o.fe+o.uibc; o.tsat = Math.round(o.fe/tibc*1000)/10; o.tsatCalc = true; }
+    g = grab(t, /(?:Hb|HGB|Hgb|ヘモグロビン|血色素量?)(?![A-Za-z0-9])[^\d\n]{0,6}(\d{1,2}(?:\.\d+)?)/g, 3, 20); if(g){ o.hb = g.v; t = cut(t,g); }
+    g = grab(t, /(?:補正\s*Ca|補正カルシウム|cCa|Ca\s*\(\s*補正\s*\))[^\d\n]{0,6}(\d{1,2}(?:\.\d+)?)/gi, 5, 16); if(g){ o.cca = g.v; t = cut(t,g); }
+    g = grab(t, /(?:(?<![A-Za-z])Ca(?![A-Za-z])|カルシウム)[^\d\n]{0,6}(\d{1,2}(?:\.\d+)?)/g, 5, 16); if(g){ o.ca = g.v; t = cut(t,g); }
+    g = grab(t, /(?:(?<![A-Za-z])(?:Alb|ALB)(?![A-Za-z])|アルブミン)[^\d\n]{0,6}(\d(?:\.\d+)?)/g, 1, 6); if(g){ o.alb = g.v; t = cut(t,g); }
+    g = grab(t, /(?:(?<![A-Za-z化])Mg(?![A-Za-z])|(?<!化)マグネシウム)[^\d\n]{0,6}(\d(?:\.\d+)?)\s*(mEq)?/g, 0.5, 9.9);
+    if(g){ o.mg = g.v; if(g.m[2]){ o.mg = Math.round(g.v*1.2*10)/10; o.warn.push("Mg "+g.v+" mEq/L を mg/dL に換算した（×1.2）。"); } t = cut(t,g); }
+    g = grab(t, /(?:(?<![A-Za-z])K(?![A-Za-z])|カリウム)[^\d\n]{0,6}(\d(?:\.\d+)?)/g, 1.5, 9.9); if(g){ o.k = g.v; t = cut(t,g); }
+    g = grab(t, /(?:無機リン|(?<![A-Za-zァ-ヶー])リン(?![吸酸])|(?<![A-Za-z])i?P(?![A-Za-z]))[^\d\n]{0,6}(\d{1,2}(?:\.\d+)?)/gi, 0.5, 20); if(g){ o.p = g.v; t = cut(t,g); }
+    g = grab(t, /(?:CTR|心胸比|心胸郭比)[^\d\n]{0,6}(\d+(?:\.\d+)?)/gi, 0.2, 90); if(g){ o.ctr = g.v<1 ? Math.round(g.v*1000)/10 : g.v; t = cut(t,g); }
+    g = grab(t, /(?:DW|ドライウ[ェエ]イト|基礎体重)[^\d\n]{0,6}(\d{2,3}(?:\.\d+)?)/gi, 20, 200); if(g){ o.dw = g.v; t = cut(t,g); }
+    var m = t.match(/(?:体重増加|増加量|増加率|IDWG)[^\d\n]{0,8}(\d+(?:\.\d+)?)\s*(kg|%)?/i);
+    if(m){ var w = parseFloat(m[1]);
+      if(m[2]==="%") o.wgp = w;
+      else if(o.dw && w<15) { o.wgkg = w; o.wgp = Math.round(w/o.dw*1000)/10; }
+      else if(!m[2] && w<15 && !o.dw) o.warn.push("体重増加 "+w+" は kg か％か分からない。DW を一緒に貼るか％で貼る。");
+      else if(m[2]==="kg") o.warn.push("体重増加 "+w+" kg：DW も貼ると％にする。");
+    }
+    if(o.cca==null && o.ca!=null){ o.cca = (o.alb!=null && o.alb<4) ? Math.round((o.ca + (4 - o.alb))*10)/10 : o.ca; o.ccaCalc = (o.alb!=null && o.alb<4); if(o.alb==null) o.warn.push("Alb がないので Ca をそのまま使った。"); }
+    return o;
+  }
+  function clearSelections(){ form.querySelectorAll('input:not([name="tab"])').forEach(function(el){ el.checked = false; }); }
+  function band(v, cuts, vals){ for(var i=0;i<cuts.length;i++){ if(v<cuts[i]) return vals[i]; } return vals[vals.length-1]; }
+  function applyPaste(){
+    var o = parse($("paste").value), s = [], tabs = {};
+    var keys = ["hb","tsat","fer","p","cca","pth","mg","k","alb","anp","bnp","ntbnp","ctr","wgp","ktv"];
+    if(!keys.some(function(k){ return o[k]!=null; })){ $("readout").innerHTML = "読み取れる値がなかった。"+o.warn.join(" "); return; }
+    clearSelections(); /* 前の患者の値が残らないよう、貼るたびに選択を消してから入れる */
+    touched = true;
+    if(o.hb!=null){ setRadio("an_hb", band(o.hb,[9,10,11.5,12,13],["h1","h2","h3","h4","h5","h6"])); s.push("Hb <b>"+o.hb+"</b>"); tabs.an=1; }
+    if(o.tsat!=null){ setRadio("an_tsat", band(o.tsat,[20,30,40],["t1","t2","t3","t4"])); s.push("TSAT <b>"+o.tsat+"％</b>"+(o.tsatCalc?"（Fe と TIBC から計算）":"")); tabs.an=1; }
+    if(o.fer!=null){ setRadio("an_fer", o.fer<100?"f1":o.fer<300?"f2":o.fer<500?"f3":o.fer<=700?"f4":"f5"); s.push("フェリチン <b>"+o.fer+"</b>"); tabs.an=1; }
+    if(o.p!=null){ setRadio("mbd_p", band(o.p,[3.5,5.5,6,7],["p1","p2","p3","p4","p5"])); s.push("P <b>"+o.p+"</b>"); tabs.mbd=1; }
+    if(o.cca!=null){ setRadio("mbd_ca", band(o.cca,[8.4,9.5,10],["c1","c2","c3","c4"])); s.push("補正Ca <b>"+o.cca+"</b>"+(o.ccaCalc?"（Ca "+o.ca+" と Alb "+o.alb+" から計算）":"")); tabs.mbd=1; }
+    if(o.pth!=null){ setRadio("mbd_pth", band(o.pth,[60,240,500],["t1","t2","t3","t4"])); s.push("intact PTH <b>"+o.pth+"</b>"); tabs.mbd=1; }
+    if(o.mg!=null){ setRadio("mk_mg", band(o.mg,[2,2.7,3.1,4],["m1","m2","m3","m4","m5"])); s.push("Mg <b>"+o.mg+"</b>"); tabs.mk=1; }
+    if(o.k!=null){ setRadio("mk_k", band(o.k,[3.5,4,5.5,6,6.5],["k1","k2","k3","k4","k5","k6"])); s.push("K <b>"+o.k+"</b>"); tabs.mk=1; }
+    if(o.ktv!=null){ setRadio("mk_ktv", band(o.ktv,[1.2,1.4],["v1","v2","v3"])); s.push("Kt/V <b>"+o.ktv+"</b>"); tabs.mk=1; }
+    if(o.alb!=null){ setRadio("mk_alb", band(o.alb,[3,3.5],["a3","a2","a1"])); s.push("Alb <b>"+o.alb+"</b>"); tabs.mk=1; }
+    if(o.anp!=null){ setRadio("dw_anp", o.anp<50?"a1":o.anp<=100?"a2":o.anp<=200?"a3":"a4"); s.push("hANP <b>"+o.anp+"</b>"); tabs.dw=1; }
+    if(o.ctr!=null){
+      if(o.ctr<=50){ setRadio("dw_ctr","ok"); } else if(o.ctr>53){ setRadio("dw_ctr","up"); } else o.warn.push("心胸比 "+o.ctr+"％は男性なら基準超、女性なら基準内。チップで選ぶ。");
+      s.push("心胸比 <b>"+o.ctr+"％</b>"); tabs.dw=1; }
+    if(o.wgp!=null){ setRadio("dw_wg", band(o.wgp,[3,6],["w1","w2","w3"])); s.push("体重増加 <b>"+(o.wgkg!=null?o.wgkg+" kg、":"")+o.wgp+"％</b>"+(o.dw?"（DW "+o.dw+" kg）":"")); tabs.dw=1; }
+    if(o.bnp!=null){ s.push("BNP <b>"+o.bnp+"</b>（判定には使わない。推移で読む）"); }
+    if(o.ntbnp!=null){ s.push("NT-proBNP <b>"+o.ntbnp+"</b>（判定には使わない。推移で読む）"); }
+    var names = {an:"貧血", dw:"水分とDW", mbd:"P、Ca、PTH", mk:"Mg、K、透析量"};
+    var used = Object.keys(tabs).map(function(k){ return names[k]; });
+    $("readout").innerHTML = "読み取った値："+s.join("、")+(o.warn.length?"<br>確認："+o.warn.join(" "):"")+(used.length?"<br>反映した項目："+used.join("、")+"。残りはチップで選ぶ。":"");
+    render();
+  }
+
+  form.addEventListener("change", function(e){ if(e.target.name){ if(e.target.name!=="tab") touched = true; render(); } });
+  $("clear").addEventListener("click", function(){ clearSelections(); touched = true; $("paste").value = ""; $("readout").innerHTML = ""; render(); });
+  $("readpaste").addEventListener("click", applyPaste);
+  $("uncheck").addEventListener("click", function(){ document.querySelectorAll(".cl input[type=checkbox]").forEach(function(el){ el.checked = false; }); });
+
+  form.reset();
+  /* 例：ESA 使用中で鉄が足りない。DW は高め。P と PTH が高い。Mg 低め、K 高め */
+  setRadio("an_hb","h2"); setRadio("an_tsat","t1"); setRadio("an_fer","f1"); setRadio("an_rx","esa"); setRadio("an_tr","st");
+  setRadio("dw_idh","n"); setRadio("dw_bp","mid"); setRadio("dw_ed","leg"); setRadio("dw_ctr","up"); setRadio("dw_anp","a3"); setRadio("dw_wg","w3");
+  setRadio("mbd_p","p4"); setRadio("mbd_ca","c2"); setRadio("mbd_pth","t3"); setCheck("mbd_rx","caB"); setCheck("mbd_rx","vd");
+  setRadio("mk_mg","m2"); setRadio("mk_k","k4"); setRadio("mk_ktv","v2"); setRadio("mk_alb","a2"); setCheck("mk_rx","ppi"); setCheck("mk_sx","cramp");
+  render();
+
+  /* テスト用（Node で読み込んだときだけ使う） */
+  if(typeof window!=="undefined" && window.__HD_TEST__) window.__HD_TEST__({judgeAn:judgeAn, judgeDw:judgeDw, judgeMbd:judgeMbd, judgeMk:judgeMk, parse:parse});
+})();
+</script>
+
+</body></html>

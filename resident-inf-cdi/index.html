@@ -10879,7 +10879,7 @@ html.rv-dark-page ::highlight(rv-mark){background-color:rgba(242,183,5,.28);colo
       ]));
     });
     panel.appendChild(ul);
-    panel.appendChild(h('p', { 'class': 'rv-note', text: (reach === true ? 'Mac の受け箱に自動で届きます。' : '「まとめて送る」でコピーして、デイリーノートか会話に貼ってください。') + (others ? '（ほかの教材の未送信 ' + others + '件も一緒に送ります）' : '') }));
+    panel.appendChild(h('p', { 'class': 'rv-note', text: (reach === true ? 'Mac の受け箱に自動で届きます。' : MOBILE ? '「まとめて送る」でコピーして、デイリーノートか会話に貼ってください。' : '「まとめて送る」で Mac の受け箱に送ります（小さな窓が開いて閉じます）。') + (others ? '（ほかの教材の未送信 ' + others + '件も一緒に送ります）' : '') }));
     var row = h('div', { 'class': 'rv-row' });
     row.appendChild(h('button', { type: 'button', 'class': 'rv-b rv-pri', text: 'まとめて送る（未送信 ' + un.length + '件）', on: { click: sendAll } }));
     if (a.some(function (x) { return x.sent; })) row.appendChild(h('button', { type: 'button', 'class': 'rv-b', text: '送信済みも含めてコピー', on: { click: function () { exportItems(mine(), false); } } }));
@@ -11042,14 +11042,40 @@ html.rv-dark-page ::highlight(rv-mark){background-color:rgba(242,183,5,.28);colo
     cp.then(function (c) { if (c) ok('コピーしました。デイリーノートか会話に貼ってください'); else if (!sh) fail(); });
     if (sh) sh.then(function () { ok('共有しました'); }, function () { cp.then(function (c) { if (!c) fail(); }); });
   }
+  // Mac で直接届かないとき（Safari は https のページから 127.0.0.1 へ送れない）：押した直後にコピーしておき、
+  // 小さな窓で 127.0.0.1 の中継ページを開いて送る。届いたら窓から知らせが来る。来なければコピーした分を送信済みにする
+  var BRIDGE = 'http://127.0.0.1:8765/review-bridge';
+  function bridgeSend(un) {
+    var ids = un.map(function (x) { return x.id; }), got = false, text = md(un);
+    var cp = copyText(text), w = null;
+    try { w = window.open(BRIDGE + '#' + encodeURIComponent(JSON.stringify({ items: un.map(payload) })), 'rv-bridge', 'width=420,height=260'); } catch (e) { w = null; }
+    function onMsg(e) {
+      if (e.origin !== 'http://127.0.0.1:8765' || !e.data || !Array.isArray(e.data.rvSaved)) return;
+      got = true; removeEventListener('message', onMsg);
+      markSent(e.data.rvSaved, 'mac'); renderPins();
+      if (!panel.hidden) openPanel();
+      toast('受け箱に届きました（' + e.data.rvSaved.length + '件）');
+    }
+    addEventListener('message', onMsg);
+    if (w) toast('開いた小さな窓で「受け箱に送る」を押してください', 6000);
+    setTimeout(function () {
+      if (got) return;
+      removeEventListener('message', onMsg);
+      cp.then(function (c) {
+        if (c) { markSent(ids, 'copy'); renderPins(); if (!panel.hidden) openPanel(); toast('受け箱に届かなかったのでコピーしました。デイリーノートか会話に貼ってください', 5000); }
+        else exportItems(un, true);
+      });
+    }, w ? 90000 : 10);
+  }
   function sendAll() {
     var un = unsent();
     if (!un.length) { toast('未送信のコメントはありません'); return; }
-    if (MOBILE || reach === false) { exportItems(un, true); return; }
+    if (MOBILE) { exportItems(un, true); return; }
+    if (reach === false) { bridgeSend(un); return; }
     post(un).then(function (j) {
       reach = !!j;
       if (j) { markSent(j.saved || [], 'mac'); renderPins(); toast('受け箱に届きました（' + (j.saved || []).length + '件）'); openPanel(); }
-      else exportItems(un, true);
+      else exportItems(un, true);   // 待ったあとは窓を開けないので、コピーと共有メニューで送る
     });
   }
 

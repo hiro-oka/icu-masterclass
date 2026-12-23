@@ -7165,7 +7165,8 @@ html.rv-dark-page ::highlight(rv-mark){background-color:rgba(242,183,5,.28);colo
     return e;
   }
 
-  var TITLE = cut((document.querySelector('h1') || {}).textContent || document.title, 120) || document.title;
+  var H1 = document.querySelector('h1');
+  var TITLE = cut(H1 ? (H1.innerText || H1.textContent) : document.title, 120) || document.title;
   var PAGE = SRC || location.pathname;
   var URL0 = location.origin + location.pathname;
 
@@ -7534,7 +7535,7 @@ html.rv-dark-page ::highlight(rv-mark){background-color:rgba(242,183,5,.28);colo
   }
   function md(items) {
     var by = {}, order = [];
-    items.forEach(function (it) { var k = it.title || it.src || it.page; if (!by[k]) { by[k] = []; order.push(k); } by[k].push(it); });
+    items.forEach(function (it) { var k = (it.src || '').replace(/\.html$/, '') || it.title || it.page; if (!by[k]) { by[k] = []; order.push(k); } by[k].push(it); });
     var out = ['## 💬 教材へのコメント（' + now() + '・' + items.length + '件）', ''];
     order.forEach(function (k) {
       out.push('### ' + k);

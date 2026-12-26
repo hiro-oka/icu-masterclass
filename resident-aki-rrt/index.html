@@ -4147,7 +4147,7 @@ figure.aki-r3-underscore .ak-d4-tk::before {
   border-block-start:1px solid var(--ts-line); pointer-events:none;
 }
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -4228,6 +4228,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -5486,7 +5491,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="rd lv-wrap" data-level="basic"><p>HIT を疑ったら、回路のプライミングとカテーテルのロックを含めて、ヘパリンをすべて止めます。その後の抗凝固と回路の薬は<a href="https://hiro-oka.github.io/icu-masterclass/resident-anticoagulation/#rs-s4-9">抗凝固・VTE予防・HIT の 4-9</a>にあります。</p></div><!--/lv-wrap-->
 <p class="figread">ヘパリンとナファモスタットを直接比べた RCT はありません。回路の凝固を防ぐ薬全体でも、決定的な優劣は示されていません。<span class="src vault src-m src-e">Tsujimoto Cochrane2020</span>クエン酸とナファモスタットを比べた18研究の統合では、回路の寿命は同等で、出血はナファモスタットのほうが少なくなりました（相対リスク 0.54。確実性は低い〜非常に低い）。<span class="src vault src-m src-e">Zou FrontMed2026</span>回路が固まるたびに治療が止まり、実効量が落ちます（<a href="#rs-s5-2">5-2</a>）。<span class="src vault src-m src-e">Passi JICS2026</span></p>
 <div class="box plain"><div class="lv-wrap" data-level="expert"><p><strong>海外の標準：クエン酸局所抗凝固</strong></p>
-<p>クエン酸は、回路の中のイオン化Ca（iCa）をキレートして凝固を止めます。体に戻ると、肝のほか骨格筋や腎で代謝されて重炭酸になります。KDIGOは禁忌がなければヘパリンよりクエン酸を提案していますが（2B）、日本では一般的ではありません。<span class="src ext src-m">KDIGO2012</span><span class="src vault src-m src-e">Yessayan CurrOpinCritCare2026</span>ドイツの RICH 試験（596例）では、クエン酸はヘパリンよりフィルターが長持ちし（中央値 47 対 26 時間）、出血が少なく（5.1% 対 16.9%）、90日死亡は変わりませんでした。<span class="src vault src-m src-e">RICH JAMA2020</span></p>
+<p>クエン酸は、回路の中のイオン化Ca（iCa）をキレートして凝固を止めます。体に戻ると、肝のほか骨格筋や腎で代謝されて重炭酸になります。KDIGOは禁忌がなければヘパリンよりクエン酸を提案していますが（2B）、日本では一般的ではありません。<span class="src ext src-m">KDIGO2012</span><span class="src vault src-m src-e">Yessayan CurrOpinCritCare2026</span>2026年のドイツとオーストリアの指針は、死亡と腎回復に差がないことからクエン酸とヘパリンを同等とし、出血のリスクが高いときはクエン酸を優先するとしています（どちらも弱い推奨）。ナファモスタットの記載はありません。<span class="src vault src-m src-e">Meersch-Dini CritCare2026</span>ドイツの RICH 試験（596例）では、クエン酸はヘパリンよりフィルターが長持ちし（中央値 47 対 26 時間）、出血が少なく（5.1% 対 16.9%）、90日死亡は変わりませんでした。<span class="src vault src-m src-e">RICH JAMA2020</span></p>
 <p>クエン酸がたまると、総Caとイオン化Caの比が上がります。比が2.3以上なら見張りを強める合図とし、たまったと決めるのは、低Ca（またはCaの補充量が説明なく増える）と比の上昇とAG（アニオンギャップ）の開いた代謝性アシドーシスの3つがそろったときとする提案があります。比が上がっただけでクエン酸を止めず、まず血流を下げるか排液量を増やして、血液と排液の比を下げます。<span class="src vault src-m src-e">Teh CritCare2026</span></p></div><!--/lv-wrap--></div>
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
@@ -6804,7 +6809,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-lead rd-one">抗菌薬などの初回量（負荷量）は、腎機能の低下やKRTを理由に減らしません。</p>
 <p data-lead-rest="1">維持量は、CKRT の実効量に合わせて決めます。</p>
 <p>初回量を減らさないのは、分布容積と目標濃度から計算するからです。維持量は、CKRTのクリアランス（mL/分）を腎の働きの目安（<a href="#rs-s5-1">5-1</a>）にして決めます。計算には処方量ではなく実効量を使い、中断、モードの変更、離脱で実効量が変わったときに見直します。<span class="src vault src-m">Pui Pharmaceutics2026</span><span class="src vault src-m src-e">Roger JIntensiveMed2024</span></p>
-<p>蛋白結合の強い薬はKRTで除かれにくく、IHDでは、透析で除かれる薬の維持量を透析の後に入れます。血中濃度を測れる薬は測定します。薬ごとの投与量と、回路が長く止まったときの量の目安は<a href="https://hiro-oka.github.io/icu-masterclass/resident-antibiotic-pkpd/#rs-s7-1">抗菌薬PK／PDの7-1</a>にあります。<span class="src vault src-m src-e">Pui Pharmaceutics2026</span></p>
+<p>蛋白結合の強い薬はKRTで除かれにくく、IHDでは、透析で除かれる薬の維持量を透析の後に入れます。血中濃度を測れる薬は測定します。CKRTを始めたとき、排液量を変えたとき、SLEDなどへ方式を切り替えたときは測り直します。KRT中の381例の観察研究では、バンコマイシンのトラフの55%が15 mg/L未満で、投与量とクリアランスからは濃度を十分に予測できませんでした。<span class="src vault src-m src-e">Roberts ClinInfectDis2021</span>薬ごとの投与量と、回路が長く止まったときの量の目安は<a href="https://hiro-oka.github.io/icu-masterclass/resident-antibiotic-pkpd/#rs-s7-1">抗菌薬PK／PDの7-1</a>にあります。<span class="src vault src-m src-e">Pui Pharmaceutics2026</span></p>
 
 <h3 id="rs-s8-2">8-2. 栄養の喪失に注意</h3>
 <p class="rd-lead rd-one">CKRTではアミノ酸が1日10〜15 g失われ、ブドウ糖を含む液から1日約295 kcalが入ったという報告もあります。</p>
@@ -7260,12 +7265,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <thead><tr><th class="rs-nw">指標</th><th>目安</th><th>出典</th></tr></thead>
 <tbody>
 <tr><td class="rs-nw" data-label="指標">尿量</td><td data-label="目安">利尿薬なしで60 mL/時超、または400 mL/日超（別々の基準）</td><td data-label="出典">Delphiコンセンサス（2025）</td></tr>
-<tr><td class="rs-nw" data-label="指標">尿量</td><td data-label="目安">離脱前24時間で、利尿薬なしなら450 mL/日超、利尿薬ありなら2,300 mL/日超</td><td data-label="出典">KDIGO 2026 草案</td></tr>
+<tr><td class="rs-nw" data-label="指標">尿量</td><td data-label="目安">離脱前24時間で、利尿薬なしなら450 mL/日超、利尿薬ありなら2,300 mL/日超</td><td data-label="出典">KDIGO 2026 草案</td></tr> <tr><td class="rs-nw" data-label="指標">尿量</td><td data-label="目安">利尿薬なしで300〜600 mL/日（最低限の尿量は決められないとしたうえでの目安。確実性は非常に低い）</td><td data-label="出典">ドイツとオーストリアの指針（2026）</td></tr>
 <tr><td class="rs-nw" data-label="指標">2時間クレアチニンクリアランス</td><td data-label="目安">離脱前12時間以内の2時間蓄尿で 23 mL/分以上</td><td data-label="出典">KDIGO 2026 草案</td></tr>
 </tbody>
 </table>
 </div>
-<p class="nf-foot">KDIGO 2026 草案の値は Park Acute Crit Care 2026 の総説による。出典：Raina Crit Care 2025、Park Acute Crit Care 2026。略語：KDIGO＝Kidney Disease: Improving Global Outcomes</p>
+<p class="nf-foot">KDIGO 2026 草案の値は Park Acute Crit Care 2026 の総説による。出典：Raina Crit Care 2025、Park Acute Crit Care 2026、Meersch-Dini Crit Care 2026。略語：KDIGO＝Kidney Disease: Improving Global Outcomes</p>
 <p>どの目安も、単独で離脱の成否を言い当てられるとは検証されていません。止めたあとに確かめます（<a href="#rs-s9-2">9-2</a>）。<span class="src vault src-m">Raina CritCare2025</span><span class="src vault src-m src-e">Park AccCritCare2026</span>フロセミドを1回入れて尿の出方を見る試験（フロセミド負荷試験）で、離脱の成否を見立てる研究もあります。3研究177例の統合では感度 0.81、特異度 0.87 でしたが、根拠の確かさは低いとされています。<span class="src ext src-m src-e">Tran CCM2026</span>試験のやり方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-aki/#rs-s6-1">急性腎障害（AKI）の 6-1</a>にあります。</p>
 
 <h3 id="rs-s9-2">9-2. 止めたあと</h3>
@@ -7472,7 +7477,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li>Zarbock A, Küllmar M, Kindgen-Milles D, et al（RICH）. Effect of Regional Citrate Anticoagulation vs Systemic Heparin Anticoagulation During Continuous Kidney Replacement Therapy on Dialysis Filter Life Span and Mortality Among Critically Ill Patients With Acute Kidney Injury: A Randomized Clinical Trial. JAMA. 2020;324:1629-1639. doi:10.1001/jama.2020.18618</li>
 <li>Teh SP, Bidar F, Müller M, et al. Harmonizing the diagnosis of citrate accumulation - a call for standardized criteria. Crit Care. 2026. doi:10.1186/s13054-026-06347-5</li>
 <li>Yessayan L, Szamosfalvi B, Tolwani A. Monitoring and dose adjustment of regional citrate anticoagulation for continuous renal replacement therapy. Curr Opin Crit Care. 2026. doi:10.1097/mcc.0000000000001433</li>
-<li>Zou ZH, Zhang JQ, Xiang PJ, Chen X, Qing W. Comparing the efficacy and safety of nafamostat mesylate versus citrate for anticoagulation in continuous renal replacement therapy: a systematic review and meta-analysis. Front Med (Lausanne). 2026;13:1831023. doi:10.3389/fmed.2026.1831023</li>
+<li>Zou ZH, Zhang JQ, Xiang PJ, Chen X, Qing W. Comparing the efficacy and safety of nafamostat mesylate versus citrate for anticoagulation in continuous renal replacement therapy: a systematic review and meta-analysis. Front Med (Lausanne). 2026;13:1831023. doi:10.3389/fmed.2026.1831023</li> <li>Meersch-Dini M, Abu-Tair M, Bayer M, et al. Multidisciplinary guidelines on renal replacement therapy in intensive care medicine. Crit Care. 2026;30:46. doi:10.1186/s13054-025-05817-6</li>
 <li>注射用フサン（ナファモスタットメシル酸塩）添付文書. 医薬品医療機器総合機構（PMDA）医療用医薬品情報. https://www.pmda.go.jp/PmdaSearch/iyakuDetail/530169_3999407D1181_2_09</li>
 <li>Tsujimoto H, et al. Pharmacological interventions for preventing clotting of extracorporeal circuits during continuous renal replacement therapy. Cochrane Database Syst Rev. 2020;CD012467. doi:10.1002/14651858.cd012467.pub2</li>
 <li>Guirao Moya A, Esteban Sánchez ME, Fernández Gaute N, et al. Monitorización de presiones en técnicas continuas de depuración extrarrenal. Enferm Intensiva. 2010;21(1):28-33. doi:10.1016/j.enfi.2009.11.001</li>
@@ -7487,7 +7492,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li>Clark EG, Vijayan A. How I prescribe prolonged intermittent renal replacement therapy. Crit Care. 2023;27:88. doi:10.1186/s13054-023-04389-7</li>
 <li>Bitker L, Bayle F, Yonis H, et al. Prevalence and risk factors of hypotension associated with preload-dependence during intermittent hemodialysis in critically ill patients. Crit Care. 2016;20:44. doi:10.1186/s13054-016-1227-3</li>
 <li>Rech MA, Zimmerman DE, Ray L, et al. Diagnosis and management of acute hyperkalaemia. BMJ. 2026;394:e100287. doi:10.1136/bmj-2026-100287</li>
-<li>Roger C. Understanding antimicrobial pharmacokinetics in critically ill patients to optimize antimicrobial therapy: A narrative review. J Intensive Med. 2024;4:287-298. doi:10.1016/j.jointm.2023.12.007</li>
+<li>Roger C. Understanding antimicrobial pharmacokinetics in critically ill patients to optimize antimicrobial therapy: A narrative review. J Intensive Med. 2024;4:287-298. doi:10.1016/j.jointm.2023.12.007</li> <li>Roberts JA, Joynt GM, Lee A, et al（SMARRT）. The Effect of Renal Replacement Therapy and Antibiotic Dose on Antibiotic Concentrations in Critically Ill Patients: Data From the Multinational Sampling Antibiotics in Renal Replacement Therapy Study. Clin Infect Dis. 2021;72(8):1369-1378. doi:10.1093/cid/ciaa224</li>
 <li>Cutuli SL, Chapple LS, De Rosa S, et al. Acute kidney injury and renal replacement therapy: metabolic derangements and nutritional implications. Crit Care. 2026. doi:10.1186/s13054-026-06245-w</li>
 <li>Jin L, Zhou Z, Xu Q, et al. Phosphate-containing versus phosphate-free replacement solution in critically ill patients requiring continuous renal replacement therapy: a randomized controlled trial. Ren Fail. 2026;48:2741989. doi:10.1080/0886022X.2026.2741989</li>
 <li>Chapple L, Bels J, Lee ZY, et al. Interpreting protein dose trials in critical illness: a guide for the bedside clinician. Crit Care. 2026. doi:10.1186/s13054-026-06116-4</li>

@@ -5700,7 +5700,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
   .rrp img.rrp-img.rs-plate{box-shadow:none !important;filter:brightness(.95) !important}
 }
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -5781,6 +5781,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -5819,7 +5824,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <a class="lv3" href="#dx-impact" title="5-2. 速さは死亡を動かしていない">5-2. 速さは死亡を動かしていない</a>
 <a class="lv3" href="#dx-must" title="5-3. 耐性菌で特に大事な検査">5-3. 耐性菌で特に大事な検査</a>
 <a class="lv2" href="#bugs-map" title="菌ごとの薬：全体の地図">菌ごとの薬</a>
-<a class="lv2" href="#esbl" title="§6 ESBL と AmpC を作る腸内細菌目細菌">§6 ESBL と AmpC を作る腸内細菌目…</a>
+<a class="lv2" href="#esbl" title="§6 ESBL と AmpC を作る腸内細菌目細菌">§6 ESBL と AmpC</a>
 <a class="lv3" href="#esbl-what" title="6-1. ESBL：侵襲的な感染はカルバペネム">6-1. ESBL</a>
 <a class="lv3" href="#esbl-ampc" title="6-2. AmpC：作りやすい4菌種にはセフェピム">6-2. AmpC</a>
 <a class="lv2" href="#cre" title="§7 CRE：カルバペネマーゼの型で薬が変わる">§7 CRE</a>

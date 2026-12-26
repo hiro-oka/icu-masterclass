@@ -2541,7 +2541,7 @@ figure.fig.wr3 svg.wr3-overlay {display:block; position:absolute; inset:0; width
 @media(max-width:670px) {.wr3-grid,.wr3-grid.wr3-three {grid-template-columns:minmax(0,1fr)}}
 @media print {.wr3-controls {display:none!important} .wr3-panel {break-inside:avoid}}
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -2622,6 +2622,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -4380,6 +4385,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">30分続けて評価し、120分以上は続けません。耐えられなければ、SBTの前の設定に戻します。<span class="src vault src-m src-e">3学会合同プロトコル2015</span>略語：SBT＝自発呼吸トライアル、SpO₂＝経皮的酸素飽和度、PaO₂＝動脈血酸素分圧</p>
 </div>
 <p>基準を外れたら、30分を待たずにその場で止めます。落ちたSBTを長く続けても、呼吸筋を疲れさせるだけです。落ちた後にすることは<a href="#s-fail">§3</a>で扱います。</p>
+<p>SBTの間は、首と脇腹も見て触ります。胸鎖乳突筋が吸気のたびに縮むのは、呼吸の負荷が筋の能力を上回っている警告で、SBTや抜管の失敗と関連します。側腹部が呼気のたびに固くなるのは腹筋を使った能動呼気で、オピオイドや高いPEEPでも増えます。総説のまとめなので、表9の基準に加えるものではなく、危ない患者に早く気づくための所見として使います。<span class="src vault src-m src-e">Rodrigues AJRCCM2026</span></p>
 <p>合格したら、すぐ抜かずに元の設定に1時間戻して休ませます。スペインの470例のRCTでは、SBTに合格した後に1時間人工呼吸へ戻した群で、抜管後48時間以内の再挿管が14%から5%に減りました（OR 0.33、95%CI 0.16〜0.65）。<span class="src ext src-m">Fernandez ICM2017</span><span class="src vault src-m src-e">De Jong ICM2023</span></p>
 <p>SBTの合格は、補助なしで呼吸を続けられることを確かめただけです。気道を保てるかは別に確かめます（<a href="#rs-s3-1">§4-1</a>）。</p>
 
@@ -9493,6 +9499,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-lead rd-one">国際前向き研究ENIOでは、脳損傷患者の5人に1人が抜管に失敗しました。</p>
 <p data-lead-rest="1">SBTやカフリークでは成功と失敗を分けられませんでした。有意だったのは、気管吸引の頻度（OR 2.1）、嚥下運動（0.6）、咽頭反射（0.5）、視覚追跡（0.7）という気道の防御と覚醒の指標でした（表36）。<span class="src ext src-m src-e">Cinotti ICM2022</span></p>
 <p>SBTは肺と呼吸筋を測る検査で、脳損傷患者の抜管失敗の主因はそこにありません。呼吸は保てているのに気道を守れない、という組み合わせがこの集団の特徴で、P/Fが良くても抜管できない患者がいます。GCSそのものより、咳と前日の水分バランスのほうが実務では頼りになります。再挿管の91%は抜管後5日以内に起こり、回復の時間軸が一般のICU（48時間）より長いことを示しています。</p>
+<p>ENIOの839例の事後解析でも、SBTの方式（PSV、Tピース、CPAP）は抜管失敗と関連しませんでした。背景をそろえた解析で関連が残ったのは力強い咳だけです（失敗のOR 0.52、95%CI 0.32〜0.83）。ただし観察研究で、咳が弱い99例でも69例（70%）は抜管に成功しています。SBTに合格した後に咳の強さを段階で記録し、分泌物の量と合わせて判断します。咳が弱いことだけを抜管を止める根拠にはしません。<span class="src vault src-m src-e">Battaglini ICM2026</span></p>
 <div class="tablewrap">
 <table class="wide tb">
 <caption>表36｜脳損傷患者の抜管失敗を予測するスコア — <span class="ok">どれも気道の防御と覚醒を見る</span></caption>
@@ -9504,7 +9511,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">略語：GCS＝グラスゴー・コーマ・スケール、CRS-R＝昏睡回復スケール改訂版</p>
 </div>
-<p>VISAGEは、3点以上なら自信を持って抜管に進み、2点以下なら分泌物と咳と嚥下を見直す、という使い方をします。低い点数を「抜管を止める根拠」には使いません。<span class="src vault src-m src-e">Asehnoune Anesthesiology2017</span>離脱を始める前に、直近24時間に頭蓋内圧の上昇や新しい神経脱落がなく、再出血や血管攣縮や発作波もないことを確かめる順番を示した提案もあります。患者データの無い概念上の手順なので、抜管の判断そのものはENIOとVISAGEの項目で行います。<span class="src vault src-m src-e">CAPREVI BrainCirc2026</span>重症頭部外傷の気管切開は施設間で7.9〜50.2%とばらつき、晩期は6か月の不良転帰と関連しましたが（OR 1.69）、因果は未証明です（表25）。<span class="src vault src-m src-e">Robba ICM2020</span>重症の脳卒中のRCTでは、早期の気管切開で6か月の機能は変わりませんでした（<a href="#rs-s5-2">§6-2</a>）。<span class="src ext src-m src-e">SETPOINT2 JAMA2022</span>重症筋無力症やギラン・バレー症候群などの神経筋疾患は根拠が未確立で、失敗の代償が大きい前提で個別に評価します。</p>
+<p>VISAGEは、3点以上なら自信を持って抜管に進み、2点以下なら分泌物と咳と嚥下を見直す、という使い方をします。低い点数を「抜管を止める根拠」には使いません。<span class="src vault src-m src-e">Asehnoune Anesthesiology2017</span>離脱を始める前に、直近24時間に頭蓋内圧の上昇や新しい神経脱落がなく、再出血や血管攣縮や発作波もないことを確かめる順番を示した提案もあります。患者データの無い概念上の手順なので、抜管の判断そのものはENIOとVISAGEの項目で行います。<span class="src vault src-m src-e">CAPREVI BrainCirc2026</span>重症頭部外傷の気管切開は施設間で7.9〜50.2%とばらつき、晩期は6か月の不良転帰と関連しましたが（OR 1.69）、因果は未証明です（表25）。<span class="src vault src-m src-e">Robba ICM2020</span>重症の脳卒中のRCTでは、早期の気管切開で6か月の機能は変わりませんでした（<a href="#rs-s5-2">§6-2</a>）。<span class="src ext src-m src-e">SETPOINT2 JAMA2022</span>重症筋無力症やギラン・バレー症候群などの神経筋疾患は根拠が未確立で、失敗の代償が大きい前提で個別に評価します。この2疾患の886例の後ろ向き研究では、咳が無効なまま抜管した66例のうち40例（61%）が再挿管になりました。ほかの因子で調整していない比較ですが、SBTに合格しても咳の回復を確かめる理由になります。<span class="src vault src-m src-e">Thille ICM2025</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図35</span><span class="fig-sep"><span hidden>. </span></span>VISAGEは、抜管に進む自信を持つための点数。</figcaption>
 <style id="cx-wnb15">.wnb15 {
@@ -10277,6 +10284,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Eyiah N, Sohail A, Ali SA, et al. Proportional assist ventilation versus pressure support ventilation for weaning: systematic review and meta-analysis. J Anesth Analg Crit Care. 2026;6:44. doi:10.1186/s44158-026-00355-1</li>
 <li>Wang Y, Da X, Kang X, et al. PAV+ versus PSV for weaning from mechanical ventilation: systematic review and meta-analysis. Front Med. 2026;13:1775614. doi:10.3389/fmed.2026.1775614</li>
 <li>Cinotti R, Mijangos JC, Pelosi P, et al. Extubation in neurocritical care patients: the ENIO international prospective study. Intensive Care Med. 2022;48(11):1539-1550. doi:10.1007/s00134-022-06825-8</li>
+<li>Battaglini D, Taran S, Gualdi F, et al.; ENIO Collaborators. Spontaneous breathing trials as predictors of extubation outcomes in neurocritical care: insights from the ENIO study. Intensive Care Med. 2026;52:252-262. doi:10.1007/s00134-025-08258-5</li>
+<li>Thille AW, Bayon C, Gauvrit M, et al. Characteristics of ventilator weaning in patients intubated for Guillain–Barré syndrome or myasthenia gravis: a nationwide multicenter study. Intensive Care Med. 2025;51:2054-2064. doi:10.1007/s00134-025-08159-7</li>
+<li>Rodrigues A, Schreiber A, Rittayamai N, et al. Extra-diaphragmatic Inspiratory and Expiratory Muscles in Respiratory Failure: Bedside Assessment, Physiological Effects and Clinical Implications. Am J Respir Crit Care Med. 2026. doi:10.1093/ajrccm/aamag684</li>
 <li>Maezawa T, Sakuraya M, Goto T. The relationship between a lower body mass index and reintubation among critically ill patients: a multicenter retrospective cohort study. J Anesth Analg Crit Care. 2026;6:39. doi:10.1186/s44158-026-00352-4</li>
 <li>De Jong A, Wrigge H, Hedenstierna G, et al. How to ventilate obese patients in the ICU. Intensive Care Med. 2020;46(12):2423-2435. doi:10.1007/s00134-020-06286-x</li>
 <li>Macht M, Wimbish T, Bodine C, Moss M. ICU-Acquired Swallowing Disorders. Crit Care Med. 2013;41(10):2396-2405. doi:10.1097/CCM.0b013e31829caf33</li>

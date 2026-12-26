@@ -3434,7 +3434,7 @@ html[data-theme="dark"] body.eh main figure[data-pocus-r3] .rbpocuscx2-legend {c
 @media screen and (max-width:680px) {.r3-ivc-pair{grid-template-columns:1fr}}
 @media print {.r3-pin,.r3-key b,.r3-chips li{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -3515,6 +3515,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -4565,6 +4570,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 <p class="rd-note">略語：E/e′＝拡張早期の僧帽弁流入速度（E）と僧帽弁輪速度（e′）の比、IVC＝inferior vena cava（下大静脈）、LVEF＝left ventricular ejection fraction（左室駆出率）、LVOT VTI＝left ventricular outflow tract velocity-time integral（左室流出路の速度時間積分）、MAPSE＝mitral annular plane systolic excursion（僧帽弁輪収縮期移動距離）、S'＝収縮期の弁輪の移動速度、SCAI＝Society for Cardiovascular Angiography and Interventions（米国心血管造影インターベンション学会）、SVi＝stroke volume index（1回拍出量係数）</p>
 <p class="rd-note">数値の出典はRevCardiovascMed2026。輸液の前に充満圧を拾う目安として、側方E/e′ 8超かつ／または側方e′ 8 cm/秒以下（rule of 8's）、E/A（拡張早期と心房収縮期の僧帽弁流入速度の比）1.8超も使われます。<span class="src vault src-m src-e">ICM2025 5ステップ</span></p>
+<p>LVOT VTIが14 cm未満と低いだけでは、輸液を入れるか止めるかは決まりません。僧帽弁流入のE波、LVEF、肺のBラインと組で読みます。E波も低ければ充満の不足を考えて輸液に傾き、LVEFが40%未満で両側にBラインがあれば左心の心原性ショックを考えて輸液を止めます。専門家の総説の提案で、手順を通しで検証した研究は示されていません。E波の区切りは同じ論文の中でも一致しないので、数字1つでは決めません。重い弁膜症や人工弁の患者には、この読み方を使えません。<span class="src vault src-m src-e">ICM2026 胸部エコー</span></p>
 <p>LVOT径のわずかな誤差はSV（stroke volume：1回拍出量）に2乗で効き、侵襲的な参照法から30%を超えてずれることがあります。<span class="src vault src-m src-e">RevCardiovascMed2026</span>測り方をそろえないと、日をまたいだ比較も検者間の比較も成り立ちません。</p>
 <div class="rd lv-wrap" data-level="expert"><p>ショックに至っていない心不全の低血圧では、GDMT（guideline-directed medical therapy：ガイドラインに基づく薬物治療）を止めるかを灌流で決める2026年の提案があります。まず5つを確かめます。</p>
 <ul>
@@ -11526,6 +11532,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Feng M, McSparron JI, Kien DT, et al. Transthoracic echocardiography and mortality in sepsis: analysis of the MIMIC-III database. <em>Intensive Care Med</em>. 2018;44:884-892. doi:10.1007/s00134-018-5208-7</li>
 <li>Bharwani A, Bunchit W, Pirani R, et al. Accuracy of lung ultrasound in the diagnosis of acute respiratory distress syndrome: a systematic review and meta-analysis. <em>Can J Anaesth</em>. 2026;73:880-895. doi:10.1007/s12630-026-03179-3</li>
 <li>Théry G, Muller L, Hamzaoui O. Echocardiography in ARDS: beyond imaging, toward bedside decision-making. <em>Intensive Care Med</em>. 2026. doi:10.1007/s00134-026-08678-x</li>
+<li>Muller L, Volpicelli G, Mongodi S, et al. Bedside thoracic echography in ICU: new insights for acute circulatory and respiratory failure. <em>Intensive Care Med</em>. 2026;52:76-88. doi:10.1007/s00134-025-08189-1</li>
 <li>Ovesen SH, Skaarup SH, Aagaard R, et al. A point-of-care ultrasound-driven diagnostic pathway for emergency department patients with dyspnoea: a randomised controlled trial. <em>Eur Respir J</em>. 2026;67(3). doi:10.1183/13993003.00070-2025</li>
 <li>Melo P, Amthauer M, Ferri G, et al. Fluid-intolerance signals as bedside safety limits during early septic shock resuscitation: a multicenter randomized trial. <em>Crit Care</em>. 2026;30:574. doi:10.1186/s13054-026-06316-y</li>
 <li>Królicki T, Zawadka M, Lis M, et al. Efficacy and safety of ultrasound-guided infraclavicular axillary vein cannulation for centrally inserted central catheter placement in critically ill patients: systematic review with meta-analysis and trial sequential analysis. <em>Crit Care</em>. 2026;30. doi:10.1186/s13054-026-05869-2</li>

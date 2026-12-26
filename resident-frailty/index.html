@@ -3369,7 +3369,7 @@ body.eh .eh-refs{border-top:0}
 }
 /* ===== /教育用HTMLの共通の殻 ===== */
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -3450,6 +3450,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -9337,7 +9342,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>高齢者の透析導入</td><td>65歳以上391名で30日死亡22.5%、180日44.2%、365日54.5%（全国報告のほぼ2倍）。73%（286名）が入院中の導入で、入院中導入はHR 2.17と85歳以上（1.85）やADL依存（1.88）より重い<span class="src vault">Wachterman JAMAIM<wbr>2019</span></td><td>CKRTから維持透析への移行を機械的に決めず、上限の1項目として個別に判断する。導入しなかった人との比較ではないので「しないほうがよい」には飛ばない</td></tr>
 <tr><td>AKIとCKD、RRTの開始</td><td>90歳以上ではAKIありの1年死亡74%（なし53%）。80歳以上は同じ重症度でもRRTを受ける割合が約半分（OR 0.52）。CKD合併で早期にRRTを始めると90日RRT依存OR 3.18（STARRT-AKI二次解析432例、事後解析）<span class="src vault">Gaudry ICM<wbr>2026</span></td><td>緊急適応が無ければ待機が基本で、CKD合併を「早めに回す理由」にしない。始めるなら目標（循環の安定と尿量の回復、リハビリ参加）と見直し日を先に決めた期限付きの試みとする。退室後はサルコペニアでCr由来eGFRが腎機能を過大評価するので、Cr＋シスタチンCとアルブミン尿で再評価する。高齢者と CKD の患者の開始の考え方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-aki/#rs-s6-5">急性腎障害（AKI）の 6-5</a></td></tr>
 <tr><td>挿管</td><td>救急外来での挿管後低血圧は高齢者3%と非高齢者1%（調整OR 2.6、日本の多施設前向きレジストリ）<span class="src vault">JEAN IntJEmergMed<wbr>2013</span></td><td>導入薬による前負荷と後負荷の低下に耐える余力が小さいので、輸液、薬の減量と昇圧薬の準備を前倒しする。手順は<a href="https://hiro-oka.github.io/icu-masterclass/resident-airway/">重症患者の気道管理・挿管</a></td></tr>
-<tr><td>人工呼吸からの離脱</td><td>CFSでみたフレイルは離脱失敗のオッズ2.52倍（95%CI 1.46–4.34、7研究13,746例）。例数の多い2研究に絞ると1.51倍で、すべて観察研究、異質性が大きく（I² 92.9%）、確実性は非常に低い。<span class="src vault src-m src-e">Mehra IJCCM<wbr>2026</span>韓国の敗血症レジストリで、ICU初日に侵襲的人工呼吸を受けた2,204例のうちCFS 5〜8は66.2%でした。人工呼吸を離れて生きてICUを出るオッズは、CFS 5〜8で低くなりました（調整OR 0.73、95%CI 0.59–0.90）。CFS 5はCFS 1〜4と差がなく、低かったのは6以上です<span class="src ext">Kim JIC<wbr>2026</span></td><td>CFSは予後の目印で、離脱が難しくなりうると見込む材料にはなるが、CFSだけで抜管を判断しない。離脱失敗の定義が研究ごとに違うので、数字は目安にとどめる</td></tr>
+<tr><td>人工呼吸からの離脱</td><td>CFSでみたフレイルは離脱失敗のオッズ2.52倍（95%CI 1.46–4.34、7研究13,746例）。例数の多い2研究に絞ると1.51倍で、すべて観察研究、異質性が大きく（I² 92.9%）、確実性は非常に低い。<span class="src vault src-m src-e">Mehra IJCCM<wbr>2026</span>韓国の敗血症レジストリで、ICU初日に侵襲的人工呼吸を受けた2,204例のうちCFS 5〜8は66.2%でした。人工呼吸を離れて生きてICUを出るオッズは、CFS 5〜8で低くなりました（調整OR 0.73、95%CI 0.59–0.90）。CFS 5はCFS 1〜4と差がなく、低かったのは6以上です。ICU死亡には明確な差がなく（41.2%対42.2%）、多かったのは呼吸器や気管切開が残る生存でした。ICU生存者の呼吸器継続は15.4%対8.4%（調整OR 1.94、95%CI 1.26–2.98）、気管切開は31.9%対13.5%（調整OR 2.89、95%CI 2.03–4.11）です。観察研究で、因果は示せません<span class="src ext">Kim JIC<wbr>2026</span></td><td>CFSは予後の目印で、離脱が難しくなりうると見込む材料にはなるが、CFSだけで抜管を判断しない。退室後も呼吸器や気管切開が残りうることは、早めに家族と話しておく。離脱失敗の定義が研究ごとに違うので、数字は目安にとどめる</td></tr>
 <tr><td>栄養と経管栄養</td><td>長期の経管栄養（経鼻胃管かPEGかを問わず）は誤嚥のリスク因子で、高度認知障害と終末期、高度低栄養の高齢者には適応がない（Grade A）。急性期の経鼻胃管栄養は誤嚥性肺炎の再発を防がない（C-1）。絶食にもしない（C-1）<span class="src ext">SPILF<wbr>2025</span></td><td>経管栄養の是非を単独の議題にせず、治療の上限の話の延長で決める。このガイドラインはICU入室を要する重症の肺炎を対象外にしている</td></tr>
 <tr><td>併存する認知症</td><td>有病率は65–70歳3%→90歳以上35%、混合型が50%超。修正可能な12因子で世界のリスクの約40%（39.7%）を説明するが、どの因子も相対リスク1.9を超えず、予防を確かめたRCTはない。<span class="src vault src-m src-e">Reuben JAMAIM<wbr>2024</span>認知症のある高齢者のICUでの転帰を統合したメタ解析（15研究で約174万例）では、調整後のICU死亡に差は無く（OR 1.05）、12か月死亡は高くなりました（OR 1.95）。人工呼吸を受ける人は少ない結果でした（OR 0.69）。調整した値はどれも1〜3研究からの推定です<span class="src ext">Badell JCritCare<wbr>2026</span></td><td>家族の「もっと早く気をつけていれば」に、自分を責める根拠はないと言える。せん妄は独立した修正可能な危険因子で、約50%は多要素介入で予防できる</td></tr>
 </tbody>
@@ -10809,7 +10814,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Wachterman MW, et al. One-Year Mortality After Dialysis Initiation Among Older Adults. <em>JAMA Intern Med</em>. 2019.</li>
 <li>Hasegawa K, Hagiwara Y, Imamura T, Chiba T, Watase H, Brown CA 3rd, Brown DFM. Increased incidence of hypotension in elderly patients who underwent emergency airway management: an analysis of a multi-centre prospective observational study. <em>Int J Emerg Med</em>. 2013;6:12. doi:10.1186/1865-1380-6-12（JEAN IntJEmergMed2013）</li>
 <li>Mehra SS, Das SK, Das D, Gupta A. Impact of Frailty (Clinical Frailty Scale) on Weaning from Mechanical Ventilation: A Systematic Review and Meta-analysis. <em>Indian J Crit Care Med</em>. 2026;30(4):324-334. doi:10.5005/jp-journals-10071-25180</li>
-<li>Kim YJ, Ko RE, Suh GY, et al. Baseline frailty severity and survival to ICU discharge without ongoing invasive mechanical ventilation in patients with sepsis: a multicenter cohort study. <em>J Intensive Care</em>. 2026;14(1). doi:10.1186/s40560-026-00964-6（Kim JIC2026）</li>
+<li>Kim YJ, Ko RE, Suh GY, et al. Baseline frailty severity and survival to ICU discharge without ongoing invasive mechanical ventilation in patients with sepsis: a multicenter cohort study. <em>J Intensive Care</em>. 2026;14:117. doi:10.1186/s40560-026-00964-6（Kim JIC2026）</li>
 <li>Gaudry S, Leaf DE, Guidet B. Acute kidney injury and chronic kidney disease in the aging critically ill patient. <em>Intensive Care Med</em>. 2026;52:1105-1109. doi:10.1007/s00134-026-08385-7</li>
 <li>Diamantis S, Fraisse T, Bonnet E, et al. Aspiration pneumonia guidelines – Société de Pathologie Infectieuse de Langue Française 2025. <em>Infect Dis Now</em>. 2025;55(5):105081. doi:10.1016/j.idnow.2025.105081</li>
 <li>Mei Q, Chen X. Progress of nursing management for delirium in critically ill geriatric patients: a narrative review. <em>Front Hum Neurosci</em>. 2026;20:1849325. doi:10.3389/fnhum.2026.1849325</li>

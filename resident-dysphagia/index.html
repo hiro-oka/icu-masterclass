@@ -2366,7 +2366,7 @@ body.eh .eh-refs{border-top:0}
 }
 /* ===== /教育用HTMLの共通の殻 ===== */
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -2447,6 +2447,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -8520,7 +8525,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-recovery">10-1. 回復の見通し</h3>
 <p class="rd-lead rd-one">ICUを出る時に嚥下障害がある患者の6割は、退院の時にも残っています。</p>
-<p>DYnAMICS では、ICU退室時に嚥下障害のあった96例の60.4%（58例）が、退院時まで続きました。<span class="src ext src-m src-e">Schefold CCM2017</span>急性呼吸窮迫症候群（ARDS）の生存者115例を5年追った研究では、退院時に嚥下の症状（SSQ：Sydney Swallowing Questionnaire が200以上）があったのは32%（37例）でした。回復の前に3例が亡くなり、残る34例は5年までに全員が回復しました。6か月の時点で生存していた35例のうち、8例（23%）は症状が続いていました。このうち7例は、6か月を過ぎてから回復しました。ICU在室が長いほど回復は遅くなりました（1日ごとの HR 0.96、95%CI 0.93–1.00）。<span class="src ext src-m src-e">Brodsky AnnATS2017</span></p>
+<p>DYnAMICS では、ICU退室時に嚥下障害のあった96例の60.4%（58例）が、退院時まで続きました。<span class="src ext src-m src-e">Schefold CCM2017</span>抜管後に言語聴覚士の評価を依頼された446例の後ろ向き研究（1施設）でも、29%（131例）は退院時に嚥下障害が残っており、ICU退室時と退院時の申し送りに嚥下の状態を入れる根拠になります。<span class="src vault src-m src-e">Macht CritCare2011</span>急性呼吸窮迫症候群（ARDS）の生存者115例を5年追った研究では、退院時に嚥下の症状（SSQ：Sydney Swallowing Questionnaire が200以上）があったのは32%（37例）でした。回復の前に3例が亡くなり、残る34例は5年までに全員が回復しました。6か月の時点で生存していた35例のうち、8例（23%）は症状が続いていました。このうち7例は、6か月を過ぎてから回復しました。ICU在室が長いほど回復は遅くなりました（1日ごとの HR 0.96、95%CI 0.93–1.00）。<span class="src ext src-m src-e">Brodsky AnnATS2017</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図24</span><span class="fig-sep"><span hidden>. </span></span>回復の経過 — ICUを出る時の嚥下障害は6割が退院まで続き、長い人は半年を超える。</figcaption>
 <div class="swf11">

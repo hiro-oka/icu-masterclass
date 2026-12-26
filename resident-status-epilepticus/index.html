@@ -4247,7 +4247,6 @@ body.eh :is(.se-cx-chart, .se-cx-exception, .se-cx-steps .rbsef5-event-title) st
 @media (max-width:560px) {
   .se-cx-steps .rbsef5 {font-size:.86rem}
   .se-cx-steps .rbsef5 .rbsef5-stage-title {font-size:inherit}
-  .se-cx-steps .rbsef6 .rbsef6-card {grid-column:1 / -1; border-block-start:1px solid var(--ts-line)}
 }
 @media print, (prefers-reduced-motion: reduce) {
   .se-cx-controls {display:none !important}
@@ -4288,12 +4287,40 @@ body.eh :is(.se-cx-chart, .se-cx-exception, .se-cx-steps .rbsef5-event-title) st
 .rbsef3 img.rbsef3-pic{width:calc(100% + 1rem);margin:0 -.5rem 0}
 }
 @media screen and (max-width:700px){
-.rbsef6 .rbsef6-lane .rbsef6-pic{grid-column:1/-1;justify-self:end;align-self:center;flex-direction:column;padding:.4rem}
-.rbsef6 .rbsef6-lane .rbsef6-pic img{width:5.6rem;height:5.6rem}
-.rbsef6 .rbsef6-lane .rbsef6-card{position:relative}
-.rbsef6 .rbsef6-lane .rbsef6-card .rbsef6-pic{position:absolute;right:0;top:0;padding:.4rem}
-.rbsef6 .rbsef6-testing .rbsef6-card{min-height:12.6rem!important}
-.rbsef6 .rbsef6-lane .rbsef6-card{grid-column:1/-1;padding-inline-end:6.6rem;min-height:6.6rem}
+.se-cx-steps .rbsef6{grid-template-columns:repeat(5,.42rem) minmax(0,1fr);column-gap:.16rem;padding:.5rem .6rem .6rem .5rem}
+.se-cx-steps .rbsef6 .rbsef6-axis,.se-cx-steps .rbsef6 .rbsef6-lane{display:contents}
+.se-cx-steps .rbsef6 :is(.rbsef6-guide,.rbsef6-heading){display:none}
+.se-cx-steps .rbsef6 .rbsef6-tick{grid-column:1/-1;justify-self:stretch;display:flex;align-items:center;gap:.45rem;height:2rem;padding:0 0 0 3.15rem;transform:none;font-size:.95rem;letter-spacing:0;color:var(--ts-ink)}
+.se-cx-steps .rbsef6 .rbsef6-tick::before{content:"";position:absolute;left:0;width:2.8rem;top:50%;border-top:1px solid var(--ts-sub)}
+.se-cx-steps .rbsef6 .rbsef6-tick::after{content:"";position:static;flex:1;block-size:0;border:0;border-top:1px solid var(--ts-sub)}
+.se-cx-steps .rbsef6 .rbsef6-tick-onset{grid-row:1}
+.se-cx-steps .rbsef6 .rbsef6-tick-48{grid-row:4}
+.se-cx-steps .rbsef6 .rbsef6-tick-72{grid-row:6}
+.se-cx-steps .rbsef6 .rbsef6-tick-7{grid-row:9}
+.se-cx-steps .rbsef6 :is(.rbsef6-bar,.rbsef6-placebar){position:relative;block-size:auto;inline-size:.3rem;justify-self:center;margin:1rem 0;border-radius:.15rem;transform:none!important}
+.se-cx-steps .rbsef6 .rbsef6-placebar{grid-area:2/1/10/2;margin-top:0}
+.se-cx-steps .rbsef6 .rbsef6-second .rbsef6-bar{grid-area:1/2/10/3}
+.se-cx-steps .rbsef6 .rbsef6-ketogenic .rbsef6-bar{grid-area:1/3/10/4}
+.se-cx-steps .rbsef6 .rbsef6-first .rbsef6-bar{grid-area:1/4/7/5}
+.se-cx-steps .rbsef6 .rbsef6-testing .rbsef6-bar{grid-area:1/5/5/6}
+.se-cx-steps .rbsef6 .rbsef6-bar::after{right:auto;left:50%;top:auto;bottom:-.3rem;width:.7rem;height:.7rem;transform:translateX(-50%)}
+.se-cx-steps .rbsef6 .rbsef6-card{grid-column:6;position:relative;margin:.25rem 0 .25rem .25rem;min-height:6.6rem;padding:.48rem 6.3rem .55rem .6rem;border-block-start:1px solid color-mix(in srgb,var(--rbsef6-accent) 38%,var(--ts-line));border-inline-start:.28rem solid var(--rbsef6-accent);border-radius:.44rem}
+.se-cx-steps .rbsef6 .rbsef6-testing .rbsef6-card{min-height:12.4rem}
+.se-cx-steps .rbsef6 .rbsef6-lane>.rbsef6-pic{grid-column:6;justify-self:end;align-self:center;padding:0 .4rem 0 0}
+.se-cx-steps .rbsef6 .rbsef6-card .rbsef6-pic{position:absolute;right:.4rem;top:0;bottom:0;padding:0;flex-direction:column;justify-content:center;gap:.4rem}
+.se-cx-steps .rbsef6 .rbsef6-lane .rbsef6-pic img{width:5.5rem;height:5.5rem}
+.se-cx-steps .rbsef6 .rbsef6-card .rbsef6-title{text-wrap:balance;word-break:auto-phrase}
+.se-cx-steps .rbsef6 .rbsef6-place>:not(.rbsef6-placebar){grid-row:2}
+.se-cx-steps .rbsef6 .rbsef6-testing>.rbsef6-card{grid-row:3}
+.se-cx-steps .rbsef6 .rbsef6-first>.rbsef6-card{grid-row:5}
+.se-cx-steps .rbsef6 .rbsef6-ketogenic>:not(.rbsef6-bar){grid-row:7}
+.se-cx-steps .rbsef6 .rbsef6-second>:not(.rbsef6-bar){grid-row:8}
+}
+@media print{
+.se-cx-steps .rbsef6 .rbsef6-pic img{width:4.8rem;height:4.8rem}
+.se-cx-steps .rbsef6 .rbsef6-testing .rbsef6-pic img{width:4.8rem;height:4.8rem}
+.se-cx-steps .rbsef6 .rbsef6-card .rbsef6-pic{padding-top:.3rem}
+figure.se-cx-steps:has(.rbsef6){break-inside:avoid}
 }
 table.wide tr.rbse-sup td{background:var(--code);color:var(--muted)}
 .box.rbse-lvbox{all:unset;display:block}
@@ -16591,7 +16618,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <figcaption>図42. <b>NORSEで何をいつまでに始めるか</b>（2022年の国際コンセンサス。専門家の合意）。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">略語：NORSE＝new-onset refractory status epilepticus（新規発症難治性重積）、MRI＝magnetic resonance imaging（磁気共鳴画像）</p>
-<p class="figread"><strong>図の読み方</strong> — 時刻の目盛りと、それぞれの札の締め切りを見てください。第1選択の免疫療法は、検査の結果がそろう前の72時間以内に始まります。いちばん上の札は場所の話で、疑った時点から専門の三次施設での診療を考えます。</p>
+<p class="figread"><strong>図の読み方</strong> — 時刻の目盛りと、それぞれの札の締め切りを見てください。丸の付いた色の線は、発症から締め切りまでを示します。第1選択の免疫療法は、検査の結果がそろう前の72時間以内に始まります。いちばん上の札は場所の話で、疑った時点から専門の三次施設での診療を考えます。</p>
 <div class="box good"><p style="margin-bottom:0">当院の運用：NORSE は専門的な機関での治療が必要なため、てんかん専門の病院への転院を検討する（§6-3）<span class="src vault">当院の運用（2026年12月）</span>。</p></div>
 <p>炎症性サイトカインは、治療を選ぶ手がかりとして調べられています。FIRES では、髄液の炎症性サイトカインが、発熱のない重積より高くなります。IL-6 と CXCL10 と IL-8 は血清と髄液で上がり、IL-6 は髄液でより大きく上がります<span class="src vault">Wickstrom Epilepsia2022</span>。中枢神経の炎症が発作を長引かせるという考えには、専門家の97.9%が同意しました。勧告は、自己免疫性脳炎の特徴がない原因不明の例に、IL-1 受容体拮抗薬か IL-6 を抑える薬を挙げています。髄液のサイトカインが経過や治療への反応の目安になるという項目は、同意が79.2%でした。最初の48時間の検査では、あとで測れるように血清と髄液を保存します<span class="src vault">Wickstrom Epilepsia2022 要約</span>。</p>
 <p class="rd-note">略語：IL＝interleukin（インターロイキン）、CXCL10＝C-X-C motif chemokine ligand 10（ケモカインの1つ）。</p>
@@ -16696,7 +16723,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <thead><tr><th>薬剤</th><th>重積での用量</th><th>予防での用量</th><th>参考濃度域</th></tr></thead>
 <tbody>
 <tr><td>レベチラセタム</td><td>負荷60 mg/kg（最大4,500 mg）</td><td>1,000〜3,000 mg/日</td><td>12〜46 µg/mL（未検証）</td></tr>
-<tr><td>（ホス）フェニトイン</td><td>負荷15〜20 mg/kg</td><td>5〜7 mg/kg/日</td><td>遊離1〜2、総10〜20 µg/mL</td></tr>
+<tr><td>（ホス）フェニトイン</td><td>負荷15〜20 mg/kg<br><small>ホスフェニトインは mgPE/kg</small></td><td>5〜7 mg/kg/日</td><td>遊離1〜2、総10〜20 µg/mL</td></tr>
 <tr><td>バルプロ酸</td><td>負荷40 mg/kg（最大3,000 mg）</td><td>10〜30 mg/kg/日</td><td>遊離5〜15、総50〜100 µg/mL</td></tr>
 <tr><td>フェノバルビタール</td><td>負荷20 mg/kg</td><td>1〜2 mg/kg/日</td><td>10〜40 µg/mL</td></tr>
 <tr><td>ラコサミド</td><td>負荷200〜400 mg</td><td>100〜400 mg/日</td><td>10〜20 mg/L（未検証）</td></tr>
@@ -16704,7 +16731,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </tbody>
 </table>
 </div>
-<p class="rd-note">略語：ASM＝antiseizure medication（抗てんかん薬）</p>
+<p class="rd-note">（ホス）フェニトインの量は、フェニトインとしての量です。原典は、ホスフェニトインを mgPE で処方するとしています<span class="src vault">Webb ICM2026</span>。国内のホストインはホスフェニトインナトリウムの mg で量を決めるので、表の数字をそのまま使いません。初回は22.5 mg/kg（約15 mgPE/kg）です。速度は 3 mg/kg/分と 150 mg/分の低いほうを超えません（§2-4）<span class="src vault">国内添付文書 2026</span>。</p>
+<p class="rd-note">略語：ASM＝antiseizure medication（抗てんかん薬）、mgPE＝phenytoin equivalent（フェニトイン換算量）</p>
 <p>フェニトインは、代謝が飽和すると、用量を少し増やしただけで濃度が大きく跳ね上がります。そのため、調整は25〜50 mg/日の小刻みにします。肥満（理想体重の125%超）では、調整体重で負荷量を計算します<span class="src vault">Webb ICM2026</span>。</p>
 <p>ペランパネルは、国内で静注製剤が使えます。半減期が105時間なので、負荷しなければ定常状態まで2〜3週かかります。ラモトリギンは、スティーブンス・ジョンソン症候群のリスクがあるので、ICUで新しく始めません。内服中なら続けます<span class="src vault">Webb ICM2026</span>。</p>
 

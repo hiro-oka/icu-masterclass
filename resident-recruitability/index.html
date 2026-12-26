@@ -3220,7 +3220,7 @@ figure[data-cx-motion] .rc-svg text:is(.tk,.sm,.at) { font-size: 16.5px; }
 }
 </style>
 <link rel="alternate" hreflang="en" href="https://hiro-oka.github.io/icu-masterclass/resident-recruitability/en/" data-lang-sw>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -3301,6 +3301,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -6372,6 +6377,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p class="rc-tnote rc-abbr">略語：P/F＝PaO₂/FiO₂（動脈血酸素分圧÷吸入酸素濃度）、PEEP＝呼気終末陽圧（positive end-expiratory pressure）、R/I ratio＝recruitment-to-inflation ratio（PEEPを上げたとき新しく開いた肺の伸びやすさを、もともと開いていた肺の伸びやすさと比べた比）、P/V、PV＝圧と容量（pressure–volume）、NMD＝normalized maximal distance（ループの最大距離÷最大容量）、EIT＝電気インピーダンストモグラフィ（electrical impedance tomography）、CT＝コンピュータ断層撮影（computed tomography）、PaCO₂＝動脈血二酸化炭素分圧（arterial partial pressure of carbon dioxide）</p>
 <p class="rc-tnote">総説の評価は Grieco ICM 2026 の表による。どの目安も前向きの試験で確かめられていない。stress index は、定流量で送気したときの気道内圧の波形の曲がりを数字にした指標で、この指標で決めたPEEPの転帰のデータは無い。</p>
 <p>総説が最初に使う方法に挙げるのは、P/F と R/I ratio です。<span class="src vault src-m src-e">Grieco ICM2026</span>どの方法の区切りも、前向きの試験で確かめられたものではありません。</p>
+<p>4つの方法を同じ患者で比べた二次解析があります（P/F 100以下の重症ARDS 86例、筋弛緩下、82例は腹臥位で測定）。リクルートメント手技とPEEPの調整で酸素化と肺の力学が短期に良くなった患者を、R/I ratio（AUC〔曲線下面積〕0.90）とPVループのヒステリシス（0.88）はよく見分けました。PVループの形は中間で（0.74）、stress index は見分けられませんでした（0.56）。<span class="src vault src-m src-e">Reis CHESTCC2027</span>stress index が1前後でも、開く肺が無いとは読みません。この研究のヒステリシスは圧20 cmH₂Oでの容量の差（mL）で、表2のNMDとは別の値です。区切り（R/I ratio 0.46、ヒステリシス558 mL）は同じデータから選ばれ、別の患者では確かめられていません。良くなった患者で死亡が少なく見えた差も、時間の経過を考えた解析では消えました（ハザード比0.72、95%CI 0.37〜1.39）。<span class="src vault src-m src-e">Reis CHESTCC2027</span></p>
 
 <h3 id="rs-s3-2" data-level="basic">3-2. 対象</h3>
 <p class="rd-lead rd-one">対象は、挿管中で自発呼吸のない、中等症から重症（P/F 200以下）のARDSです。</p>
@@ -19403,6 +19409,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li>de Matos GF, et al. How large is the lung recruitability in early ARDS: a prospective case series of patients monitored by computed tomography. Crit Care. 2012;16(1):R4. doi:10.1186/cc10602</li>
 <li>Jonkman AH, et al. Lung recruitment assessed by electrical impedance tomography (RECRUIT). Am J Respir Crit Care Med. 2023;208(1):25-38. doi:10.1164/rccm.202212-2300OC</li>
 <li>Chen L, Del Sorbo L, Grieco DL, et al. Potential for lung recruitment estimated by the recruitment-to-inflation ratio in ARDS. Am J Respir Crit Care Med. 2020;201(2):178-187. doi:10.1164/rccm.201902-0334OC</li>
+<li>da Fonseca Reis LF, Luz YR, Arruda JP, et al. Discriminative performance of 4 bedside methods for predicting positive end-expiratory pressure response in severe ARDS. CHEST Crit Care. 2027;5(1):100332. doi:10.1016/j.chstcc.2026.100332</li>
 <li>Chiumello D, Arnal JM, Umbrello M, et al. Hysteresis and lung recruitment in ARDS patients: a CT scan study. Crit Care Med. 2020;48(10):1494-1502. doi:10.1097/CCM.0000000000004518（訂正 Crit Care Med. 2022;50(3):e339）</li>
 <li>Demory D, Arnal JM, Wysocki M, et al. Recruitability of the lung estimated by the pressure volume curve hysteresis in ARDS patients. Intensive Care Med. 2008;34(11):2019-2025. doi:10.1007/s00134-008-1167-8</li>
 <li>Nakayama R, Bunya N, Katayama S, et al. Correlation between the hysteresis of the pressure-volume curve and the recruitment-to-inflation ratio in patients with coronavirus disease 2019. Ann Intensive Care. 2022;12(1):106. doi:10.1186/s13613-022-01081-x</li>

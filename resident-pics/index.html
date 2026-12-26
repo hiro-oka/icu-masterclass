@@ -3786,7 +3786,7 @@ main figure.fig .pics-join-key a { color: var(--ts-teal); }
   .pics-umbrella .pics-umbrella-key { position: static; width: auto; height: auto; clip-path: none; }
 }
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -3867,6 +3867,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -5927,6 +5932,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <h3 id="rs-s2-6">2-6. 長く残るもの</h3>
 <p class="rd-lead rd-one">MRC sum score が満点に戻っても体力の低下は年単位で残るので、退室後は天井効果の少ない尺度に切り替えます（図8）。<span class="src vault src-m src-e">Pierre AnnIntensiveCare2026</span></p>
 <p>1年後の最大筋力は健常対照より約50%低く、持久性筋力は約40%低いままです。倦怠感は57〜93%に及びます。5年後に MRC sum score が中央値60/60（満点）でも、動的筋力と有酸素能、QOL の低下は残りえます。<span class="src vault src-m src-e">Pierre AnnIntensiveCare2026</span></p>
+<p>疲労は後から出ることも、再発することもあります。イタリア6施設の対面外来に来た1,912例の観察研究では、51%が2年以内に一度は重い疲労（Fatigue Severity Scale 36点以上）を経験しました。前回の受診で不安や抑うつがあった人と6分間歩行が短かった人は、次の受診で重い疲労が多い傾向でした。探索的な解析なので、因果は言えません。<span class="src vault src-m src-e">Piva CritCare2026</span></p>
 <p>CIWの残存は、急性肺傷害生存者（ICAP）で退院時36%→1年14%→2年9%、ARDS（acute respiratory distress syndrome：急性呼吸窮迫症候群）生存者（ALTOS）で1年6%です。<span class="src vault src-m src-e">Latronico CritCare2023</span>28日を超える長期ICU滞在の患者では、退室後5年までに90%超で過去のCIPに一致する慢性の脱神経所見が見られます。機能的に完全回復した軽症例でも、深部腱反射の減弱と手袋靴下型の感覚低下、有痛性の知覚過敏が残りえます。このことは患者に説明する価値があります。EPaNICの5年追跡では6分間歩行距離が対照の約70%、VO₂peak（最高酸素摂取量）は約75%にとどまり、運動制限の約60%は筋由来と推定されています。<span class="src vault src-m src-e">Pierre AnnIntensiveCare2026</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図8</span><span class="fig-sep"><span hidden>. </span></span>筋力低下の診断は年単位で減っても、体力は5年たっても戻りきらない。</figcaption>
@@ -9549,7 +9555,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s6-1">6-1. 退室後介入の試験</h3>
 <p class="rd-lead rd-one">退室後に何かを足す介入の多くは陰性か有害だったので、退室後の設計は「どこが途切れているか」から始めます（図20、表15）。</p>
-<p>陰性か有害だったのは、ICUダイアリーと退室後の多職種コンサルテーション、家族ナースの新設です。<span class="src vault src-m">Garrouste-Orgeas JAMA2019</span><span class="src vault src-m">Sharshar ICM2024</span><span class="src vault src-m src-e">Riguzzi ICM2026</span>主要評価項目で効いたのは、家族に向けた2つでした。柔軟な面会と、家族への4ステップの伴走です。<span class="src vault src-m">de Souza ICM2024</span><span class="src vault src-m src-e">Watland ICM2025</span></p>
+<p>陰性か有害だったのは、ICUダイアリーと退室後の多職種コンサルテーション、家族ナースの新設です。<span class="src vault src-m">Garrouste-Orgeas JAMA2019</span><span class="src vault src-m">Sharshar ICM2024</span><span class="src vault src-m src-e">Riguzzi ICM2026</span>主要評価項目で効いたのは、家族に向けた2つでした。柔軟な面会と、家族への4ステップの伴走です。<span class="src vault src-m">de Souza ICM2024</span><span class="src vault src-m src-e">Watland ICM2025</span>ICU在室中から退院後までをつないだブラジルの遠隔リハビリの試験でも、死亡を0点とした90日のQOLは上がりました。ただし生存者のQOLに差はなく、上がった分は主に死亡の減少によるものです。<span class="src vault src-m src-e">Rosa JAMA2026</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure data-pics-round="join" class="fig ts-fig cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図20</span><span class="fig-sep"><span hidden>. </span></span>「足す」型と「継ぐ」型の対比。</figcaption>
 <div class="pics-round-controls" hidden>
@@ -9617,9 +9623,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>2026</td><td>FICUS</td><td>885家族</td><td>家族ナースの構造化ケア（クラスターRCT、16施設）</td><td>主要8アウトカムで差なし。忠実度23.1%のみ<span class="src vault">Riguzzi ICM<wbr>2026</span></td><td>専門役割を1つ足す型は効かない</td></tr>
 <tr><td>2026</td><td>退院後の運動＋蛋白補充</td><td>39例</td><td>退院6週以降もRAND-36 PF 67%未満の人に、12週の集団運動（週2回60分）＋食事指導＋不足分の蛋白補充（単施設RCT）</td><td>介入群内でPF 35→45点（p=0.024）、蛋白1.2 g/kg/日の達成26%→68%。12週の群間差は有意でなく、改善幅は目標28点の約3分の1<span class="src vault">Christiaanse CCM<wbr>2026</span></td><td>対象を絞り不足を測って補っても、小規模では差を示せない</td></tr>
 <tr><td>2026</td><td>遠隔リハビリ（O'Neill）</td><td>429例</td><td>6週間の遠隔の多要素リハビリ。英国52病院、48時間以上の人工呼吸を受けた人（231例対198例）</td><td>8週の EQ-5D-5L は0.69対0.67（調整差0.04、95%CI −0.001〜0.09、P=0.05）で改善せず。副次6項目のうち4つ（下肢筋力と運動耐容能、疲労、不安、受け入れやすさ）は改善<span class="src vault">O'Neill JAMA<wbr>2026</span></td><td>QOL は動かなかったが、機能と症状には届いた。届け方の候補として残る</td></tr>
+<tr><td>2026</td><td>遠隔リハビリ（Tele-Rehab MV）</td><td>1,916例</td><td>ICU、病棟、退院後2か月をつなぐ遠隔リハビリ。ブラジルの公立20病院、人工呼吸を受けた急性低酸素性呼吸不全（段階的ウェッジ RCT）</td><td>90日の EQ-5D-3L（死亡は0点）は0.16対0.12（調整差0.049、95%CI 0.0002〜0.098）。生存者に限ると0.60対0.59で差なし。90日死亡は71.8%対78.3%<span class="src vault">Rosa JAMA<wbr>2026</span></td><td>差は主にICU内の死亡が減った分。退院後のリハビリが回復を良くした証拠ではない</td></tr>
 </tbody>
 </table>
-<p class="rbpics-abbr">略語：ICU Visits、Suivi-Rea、Caregiver Pathway、FICUS＝試験の名前、ICU＝集中治療室、PTSD＝心的外傷後ストレス障害、aPR＝調整有病率比、CI＝信頼区間、SMD＝標準化平均差、IPD＝個別患者データ、FCI＝Functional Comorbidity Index（機能に響く併存疾患の数）、SF-36＝36項目の健康関連QOL尺度、PCS＝SF-36の身体的側面のスコア、SW＝ソーシャルワーカー、OR＝オッズ比、IES-R＝Impact of Event Scale-Revised（PTSD症状の尺度）、RCT＝ランダム化比較試験、RAND-36 PF＝RAND-36（36項目の健康関連QOL尺度）の身体機能の下位尺度、EQ-5D-5L＝5つの次元で健康状態を答える尺度、QOL＝生活の質。</p>
+<p class="rbpics-abbr">略語：ICU Visits、Suivi-Rea、Caregiver Pathway、FICUS、Tele-Rehab MV＝試験の名前、ICU＝集中治療室、PTSD＝心的外傷後ストレス障害、aPR＝調整有病率比、CI＝信頼区間、SMD＝標準化平均差、IPD＝個別患者データ、FCI＝Functional Comorbidity Index（機能に響く併存疾患の数）、SF-36＝36項目の健康関連QOL尺度、PCS＝SF-36の身体的側面のスコア、SW＝ソーシャルワーカー、OR＝オッズ比、IES-R＝Impact of Event Scale-Revised（PTSD症状の尺度）、RCT＝ランダム化比較試験、RAND-36 PF＝RAND-36（36項目の健康関連QOL尺度）の身体機能の下位尺度、EQ-5D-5LとEQ-5D-3L＝5つの次元で健康状態を答える尺度、QOL＝生活の質。</p>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">Webベースの身体と認知のトレーニング（IMPROVE）は3〜6か月の認知機能に便益を示せず、一部のサブグループでは対照群より低下が大きいという逆説を示しました。退院後の運動＋蛋白補充の試験は、完遂者解析で非盲検です。介入群のほうがICU在室と人工呼吸が長く、敗血症が多いという群の不均衡もあり、探索的な結果です。ただ、退院後半年の時点で蛋白1.2 g/kg/日を満たしていたのは両群とも約4分の1で、退院後の蛋白摂取は確かめる価値があります。<span class="src vault src-m src-e">Christiaanse CCM2026</span>教育と心理的介入を柱とするPAIN-COVIDのフォローは患者側にほとんど差をもたらさず、非公式介護者の抑うつとPTSDの有病率をむしろ増やしました。お悔やみの手紙とICU医師が同席しない家族面談もPTSDを増やしたと報告されています。<span class="src vault src-m src-e">Lau SingaporeMedJ2026</span></p>
 </div>
 <details class="rd-ev" open data-level="expert"><summary>根拠を見る（表16：フォローアップ外来の30年）</summary>
@@ -10895,7 +10902,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tbody>
 <tr><td>①情報リーフレット</td><td>ICUでの治療内容を書面で説明</td><td>理解度は改善するが、不安と抑うつは改善しない</td></tr>
 <tr><td>②ICUダイアリー</td><td>医療者と家族が交代で記録</td><td>系統的レビューとメタ解析で家族のPTSD発生率に差なし</td></tr>
-<tr><td>③コミュニケーションファシリテーター</td><td>専門の訓練を受けた担当者が家族との対話を仲介</td><td>RCTで6か月後の抑うつが減る可能性（2日間の専門トレーニングが前提）</td></tr>
+<tr><td>③コミュニケーションファシリテーター</td><td>専門の訓練を受けた担当者が家族との対話を仲介</td><td>結果は一致しない。6か月後の抑うつが減る可能性を示すRCTがある（2日間の専門トレーニングが前提）。一方、フランス5施設のRCT（385例）では、看護師が3か月支えても6か月間の抑うつの推移に差なし（p=0.91）<span class="src vault">Kentish-Barnes ICM<wbr>2024</span></td></tr>
 <tr><td>④グリーフケア支援</td><td>死別した家族への支援</td><td>お悔やみの手紙単独は抑うつとPTSDを増やす可能性。3ステップの支援なら遷延性悲嘆を減らしうる</td></tr>
 <tr><td>⑤ICU退室後フォローアップ</td><td>退室後の継続的な接触</td><td>§6 の退室後の介入と同じく、主要評価項目で差を示せていない</td></tr>
 <tr><td>（バンドルの外）eHealth</td><td>アプリやウェブで家族に情報と心理支援を届ける</td><td>11の RCT、1,200人のメタ解析で、3か月以内の不安、抑うつ、PTSD症状に有意な改善なし。早い時期の心理支援を組み込んだものに限ると、抑うつは少し軽かった（SMD −0.32、95%CI −0.62〜−0.01）<span class="src vault">Huang FrontMed<wbr>2026</span></td></tr>
@@ -11820,6 +11827,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Bates A, Cusack R, Golding H, et al. Eye movement desensitisation and reprocessing for post-traumatic stress in survivors of critical illness (EMERALD): a mixed-methods, randomised, single-blind, parallel group-controlled, feasibility trial. <em>EClinicalMedicine</em>. 2026;97:104082. doi:10.1016/j.eclinm.2026.104082</li>
 <li>Boehm LM, You H, Siao SF, et al. Multidisciplinary telemedicine intervention for ICU recovery: the TelePORT feasibility randomized trial. <em>Crit Care</em>. 2026;30(1). doi:10.1186/s13054-026-06154-y</li>
 <li>Huang B, Li J, Shen K, et al. Effects of eHealth interventions on psychological outcomes of post intensive care syndrome-family: a systematic review and meta-analysis. <em>Front Med (Lausanne)</em>. 2026;13:1847415. doi:10.3389/fmed.2026.1847415</li>
+<li>Kentish-Barnes N, Azoulay E, Reignier J, et al. A randomised controlled trial of a nurse facilitator to promote communication for family members of critically ill patients. <em>Intensive Care Med</em>. 2024;50:712-724. doi:10.1007/s00134-024-07390-y</li>
+<li>Piva S, Bertoni M, Barbieri S, et al. Fatigue after critical illness: prevalence, trajectories, and longitudinal associations in a multicenter ICU survivor follow-up program. <em>Crit Care</em>. 2026;30:428. doi:10.1186/s13054-026-06130-6</li>
+<li>Rosa RG, Moraes RB, Trott G, et al; Tele-Rehab Trial Group. Integrated telehealth rehabilitation and quality of life in mechanically ventilated adults: a randomized clinical trial. <em>JAMA</em>. 2026;336(11):939-949. doi:10.1001/jama.2026.10617</li>
 </ul>
 <style id="rbpics-css">
 .rbpics-abbr{margin:.35rem 0 0;font-size:.82rem;line-height:1.65;color:var(--ts-sub)}

@@ -5252,7 +5252,7 @@ body.eh .eh-refs{border-top:0}
   .padis-r3 .pr3-digits li[data-current] {background:transparent;color:inherit}
 }
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -5333,6 +5333,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -7092,6 +7097,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-lead rd-one">CAM-ICU陽性や意識の変容を見たら、まず次の6つを洗います。</p>
 <p data-lead-rest="1">低血糖、高血糖、高CO₂、高Na、ミダゾラムの蓄積、セフェピムの神経毒性です。続けて低酸素、感染、電解質、尿閉、便秘、疼痛を確かめ、眼鏡と補聴器が戻っているかも見ます。<span class="src vault src-m src-e">Sonneville CritCare2023</span></p>
 <p>セフェピム脳症は腎機能障害が最大のリスクで、開始から中央値4日で起こります。意識障害が93%、ミオクローヌスが37%、非けいれん性発作が28%にみられます。減量か中止で、中央値3日で改善します。全因子に対処してもせん妄が続くときと、鎮静を止めて48時間覚めないときは、MRI（DWI：diffusion-weighted imaging、拡散強調像）と脳波（非けいれん性発作の除外）へ進みます。<span class="src vault src-m src-e">Sonneville CritCare2023</span>脳波の当て方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-status-epilepticus/#rs-s4-1">てんかん重積のICU管理 §4-1</a>にあります。</p>
+<p>がん患者でCAM-ICUが陽性なら、抗がん剤やCAR-Tの投与日、脳転移の有無、血清カルシウムも確かめます。CAR-Tの後に起こるICANS（immune effector cell-associated neurotoxicity syndrome：免疫細胞療法に伴う神経毒性）なら、治療の第一選択は抗精神病薬ではなくステロイドです（総説の記載）。<span class="src vault src-m src-e">Sirohiya WJCCM2026</span>ICANSの管理は<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#crs-icans">血液腫瘍の教科書⑥ 合併症と緊急症 §8</a>にあります。</p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図11</span><span class="fig-sep"><span hidden>. </span></span>せん妄を見たら、原因を3段で探す。</figcaption>
 <style id="cx-rbpadisA2">.rbpadisA2 {
@@ -10917,6 +10923,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Nassar AP Jr, Ely EW, Fiest KM. Long-term outcomes of intensive care unit delirium. Intensive Care Med. 2023;49(6):677–680. doi:10.1007/s00134-023-07029-4</li>
 <li>Sonneville R, Benghanem S, Jeantin L, et al. The spectrum of sepsis-associated encephalopathy: a clinical perspective. Crit Care. 2023;27:386. doi:10.1186/s13054-023-04655-8</li>
 <li>Park S, McDougall V, Juang P, et al. Comparison of cefepime versus piperacillin-tazobactam or meropenem for risk for delirium and neurotoxicity among patients hospitalized for acute infection: two target trial emulation studies. Crit Care. 2026. doi:10.1186/s13054-026-06438-3</li>
+<li>Sirohiya P, Maurya P, Gupta N, et al. Delirium in the oncology intensive care unit: Risk, recognition, and recovery strategies. World J Crit Care Med. 2026;15(3):114792. doi:10.5492/wjccm.114792</li>
 <li>Nguyen DN, Huyghens L, Parra J, et al. Hypotension and a positive fluid balance are associated with delirium in patients with shock. PLoS One. 2018;13(8):e0200495. doi:10.1371/journal.pone.0200495</li>
 <li>Ellberg CC, Trieu M, Malhotra A, et al. Family-administered delirium screening improves satisfaction among ICU caregivers: a prospective cohort study. Intensive Care Med. 2026;52(2):278–288. doi:10.1007/s00134-025-08260-x</li>
 <li>Bannon L, McGaughey J, Verghis R, et al. The effectiveness of non-pharmacological interventions in reducing the incidence and duration of delirium in critically ill patients: a systematic review and meta-analysis. Intensive Care Med. 2019;45(1):1–12. doi:10.1007/s00134-018-5452-x</li>

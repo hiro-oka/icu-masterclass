@@ -4631,7 +4631,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
   .rrp img.rrp-img.rs-plate{box-shadow:none !important;filter:brightness(.95) !important}
 }
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -4712,6 +4712,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -4762,7 +4767,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <a class="lv2" href="#mcl" title="§8 マントル細胞リンパ腫：分類は低悪性度でも、多くは強い治療が要る">§8 マントル細胞リンパ腫</a>
 <a class="lv3" href="#rs-mcl-1" title="8-1. 疫学と症状">8-1. 疫学と症状</a>
 <a class="lv3" href="#rs-mcl-2" title="8-2. 治療">8-2. 治療</a>
-<a class="lv2" href="#burkitt" title="§9 バーキットリンパ腫と高悪性度B細胞リンパ腫：日の単位で進み、腫瘍崩壊に備える">§9 バーキットリンパ腫と高悪性度B…</a>
+<a class="lv2" href="#burkitt" title="§9 バーキットリンパ腫と高悪性度B細胞リンパ腫：日の単位で進み、腫瘍崩壊に備える">§9 バーキットと高悪性度B細胞</a>
 <a class="lv3" href="#rs-burkitt-1" title="9-1. 病態と症状">9-1. 病態と症状</a>
 <a class="lv3" href="#rs-burkitt-2" title="9-2. 予後因子と治療">9-2. 予後因子と治療</a>
 <a class="lv2" href="#pcnsl" title="§10 中枢神経原発リンパ腫（PCNSL）：大量メトトレキサートが土台">§10 中枢神経原発リンパ腫</a>

@@ -3277,7 +3277,7 @@ figure.fig.vap-r2 > figcaption b { color: var(--ts-ink); }
   }
 }
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -3358,6 +3358,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -6303,7 +6308,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 </div>
 <p class="rd-note">略語：HAP＝hospital-acquired pneumonia（院内肺炎）、PCR＝polymerase chain reaction（菌の遺伝子を増やして見つける検査）、vHAP＝院内肺炎のために人工呼吸を始めた例、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）</p>
-<p>培養陽性の VAP の23%には、パネルに無い菌が関わっています。PCR が陰性というだけで抗菌薬を止めません。<span class="src vault src-m src-e">VAPERO論評 ICM2026</span>菌の同定が培養と合っても、PCR から予想した感受性が合ったのは72.2%でした。<span class="src vault src-m src-e">VAPERO論評 ICM2026</span>処方の手引きと組んだ別の試験では、標的治療が80% 対29%に増えました。<span class="src vault src-m src-e">VAPERO論評 ICM2026</span>新しい検査は、判断の手順を先に文書にしてから使い始めます。PCR で分かることと残ることは図9-2 に示します。</p>
+<p>培養陽性の VAP の23%には、パネルに無い菌が関わっています。PCR が陰性というだけで抗菌薬を止めません。<span class="src vault src-m src-e">VAPERO論評 ICM2026</span>菌の同定が培養と合っても、PCR から予想した感受性が合ったのは72.2%でした。<span class="src vault src-m src-e">VAPERO論評 ICM2026</span>耐性遺伝子が陰性でも、薬が効くとは言えません。ポーリン（薬が菌に入る孔）の喪失や排出ポンプによる耐性は、遺伝子のパネルに写らないからです。主な抗緑膿菌薬がどれも効かない DTR（difficult-to-treat resistance：治療困難な耐性）の緑膿菌も見つけられないので、培養の感受性を待って確かめます（ナラティブレビュー）。<span class="src vault src-m src-e">グラム陰性菌総説 CritCare2026</span>処方の手引きと組んだ別の試験では、標的治療が80% 対29%に増えました。<span class="src vault src-m src-e">VAPERO論評 ICM2026</span>新しい検査は、判断の手順を先に文書にしてから使い始めます。PCR で分かることと残ることは図9-2 に示します。</p>
 <figure class="fig vap-r2" id="vap-r2-pcr" aria-labelledby="vap-r2-pcr-title" data-sequence>
 <figcaption class="fig-ttl" id="vap-r2-pcr-title"><span class="fig-no">図9-2</span><span class="fig-sep"><span hidden>. </span></span><b>迅速 PCR で何が分かり、何が残るか</b>（イメージ）</figcaption>
 <div class="vap-r2-ctrl" hidden><button type="button" data-play>順に見る</button><button type="button" data-restart>もう一度</button></div>
@@ -8384,7 +8389,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>そもそも感染ではない（3-2）。カテーテル感染、カンジダ血症、薬剤熱など肺の外の原因も含める</li>
 </ol>
 </div>
-<p>精査は、病歴の取り直し（MRSA や緑膿菌の既往と、30日以内の静注抗菌薬）→ 用量と投与法の確認 → 胸部CT（胸水は肺エコーで）→ BALの順に進めます。BALを中心にした検査で、治療失敗とされたICUの肺炎の40%超で診断が確定に近づきました。<span class="src vault src-m src-e">非反応肺炎 ICM2025</span></p></div><!--/lv-wrap-->
+<p>精査は、病歴の取り直し（MRSA や緑膿菌の既往と、30日以内の静注抗菌薬）→ 用量と投与法の確認 → 胸部CT（胸水は肺エコーで）→ BALの順に進めます。BALを中心にした検査で、治療失敗とされたICUの肺炎の40%超で診断が確定に近づきました。<span class="src vault src-m src-e">非反応肺炎 ICM2025</span>治療中に耐性が出ることもあるので、3〜5日目に良くならなければ、広げる前に培養と感受性も調べ直します（ナラティブレビュー）。<span class="src vault src-m src-e">グラム陰性菌総説 CritCare2026</span></p></div><!--/lv-wrap-->
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図19</span><span class="fig-sep"><span hidden>. </span></span>広げる前に、培養の陰性化や1回の値で決めない。</figcaption>
 <style id="cx-vpP9">.vpP9 {
@@ -11902,6 +11907,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Ehrmann S, Barbier F, Demiselle J, et al. Inhaled amikacin to prevent ventilator-associated pneumonia（AMIKINHAL）. <em>N Engl J Med</em> 2023;389:2052-2062（doi:10.1056/NEJMoa2310307）</li>
 <li>Yu Q, Wu Z, Ge Q, et al. Efficacy and safety of systemic prophylactic antibacterials in mechanically ventilated patients: systematic review and meta-analysis. <em>Crit Care Med</em> 2026;54:2102-2111（doi:10.1097/CCM.0000000000007183）</li>
 <li>Basmaji J, Fero H, Rose L, et al. Impact of gut decontamination strategies on the clinical, microbiological, and ecological outcomes of patients with critical illness requiring mechanical ventilation: a systematic review and meta-analysis. <em>Can J Anaesth</em> 2026（doi:10.1007/s12630-026-03245-w）</li>
+<li>Martin-Loeches I, Zaragoza R, Rodríguez A, et al. Antimicrobial treatment of Gram negative hospital acquired and ventilator associated pneumonia in critically ill patients: a narrative review. <em>Crit Care</em> 2026（doi:10.1186/s13054-026-06526-4）</li>
 </ul>
 
 <style id="rbvap-css">

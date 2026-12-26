@@ -2633,7 +2633,7 @@ body.eh .eh-refs{border-top:0}
 <thead><tr><th>時期</th><th>やること</th><th>詳しくは</th></tr></thead>
 <tbody>
 <tr><td>来院〜1時間</td><td data-label="やること">低血圧と低酸素を作らない（収縮期血圧110 mmHg以上、SpO₂ 94%以上）。GCS 8以下は挿管する。予防的な過換気はしない。CTを撮り、抗血栓薬を飲んでいれば中和を始める</td><td data-label="詳しくは"><a href="#rs-s1-1">§1-1</a>〜<a href="#rs-s1-3">§1-3</a>、<a href="#rs-s1-5">§1-5</a></td></tr>
-<tr><td>〜数時間</td><td data-label="やること">手術になる血腫かを脳神経外科と決める。受傷3時間以内ならトラネキサム酸を考える。意識障害にCTの異常があればICPモニタを考える</td><td data-label="詳しくは"><a href="#rs-s1-4">§1-4</a>、<a href="#rs-s1-6">§1-6</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s2-2">頭蓋内圧管理 §2-2</a></td></tr>
+<tr><td>〜数時間</td><td data-label="やること">手術になる血腫かを脳神経外科と決める。受傷3時間以内で軽症から中等症（GCS 9〜15）ならトラネキサム酸を考える。重症（GCS 3〜8）では利益が示されていない。意識障害にCTの異常があればICPモニタを考える</td><td data-label="詳しくは"><a href="#rs-s1-4">§1-4</a>、<a href="#rs-s1-6">§1-6</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s2-2">頭蓋内圧管理 §2-2</a></td></tr>
 <tr><td>ICUの最初の数日</td><td data-label="やること">Tier zeroを整え、ICPは15〜25の帯で判断し、1段ずつ治療を上げる。悪化したら全身を測り直してCTを撮る</td><td data-label="詳しくは"><a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#s3">頭蓋内圧管理 §3</a></td></tr>
 <tr><td>同じ時期の全身管理</td><td data-label="やること">等張の輸液、狭い範囲のPaCO₂、発熱を作らない、Na、VTEの薬の開始、早い経腸栄養、人工呼吸器関連肺炎に備える</td><td data-label="詳しくは"><a href="#s2">§2</a></td></tr>
 <tr><td>ICPが落ち着いたら</td><td data-label="やること">治療を上の段から下げる。鎮静を切って診察し、モニタを抜く。抜管か気管切開かを決める。早期離床を始める</td><td data-label="詳しくは"><a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s3-9">頭蓋内圧管理 §3-9</a>、<a href="#rs-s3-1">§3-1</a>、<a href="#rs-s3-2">§3-2</a>、<a href="#rs-s3-5">§3-5</a></td></tr>
@@ -3244,6 +3244,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Maas LancetNeurol2022 をもとに作図。略語：GCS＝Glasgow Coma Scale、ICU＝集中治療室、Na＝ナトリウム</p>
 <p class="figread"><strong>図の読み方</strong> — 上の帯は重症度の分け方です。下の時間の流れでは、灰の一次性の損傷は受傷の瞬間に起こります。右のティールの区画の6つが、ICUで防ぐ二次性の損傷です。最初の1時間の目標は§1-2で見ます。いちばん下の絵の左は受傷の瞬間の挫傷で、右は数時間から数日後です。挫傷のまわりにむくみが広がり（赤い点）、側脳室が押されてつぶれます。</p>
+<p>脳に血液を送る圧を、CPP（cerebral perfusion pressure：脳灌流圧）と呼びます。CPPは、平均動脈圧からICP（頭蓋内圧）を引いた値です。血圧が下がってもICPが上がってもCPPは下がり、下がりすぎると脳の血流が足りなくなります。低血圧と頭蓋内圧亢進が二次性の損傷を広げるのは、このためです。目標は60〜70 mmHgです（<a href="#rs-s1-2">§1-2</a>の表1）<span class="src vault">BTF 第4版</span>。</p>
 
 <p>高所得国では、原因の中心が交通事故から高齢者の転倒へ移り、65歳以上が入院の30〜40%を占めます。転倒のような低いエネルギーの受傷では、交通事故などと比べて、集中治療や緊急の処置を受ける割合が約半分でした。年齢だけを理由に治療を控えないことが求められています<span class="src ext">Maas LancetNeurol2022</span>。</p>
 
@@ -3995,6 +3996,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 })();
 </script><figcaption>図2-2. 最初のCTで取れる血腫、5 mmを超える正中偏位、脳底槽の圧排を読む。</figcaption></figure>
 <p>CTは1回では終わりません。神経所見が悪くなったら、年齢を問わずすぐ撮り直します。最初のCTに外傷の異常があり、意識が戻らない患者では、6〜12時間後に撮り直します<span class="src ext">TQIP 2024</span>。挫傷と血腫は最初の数時間に大きくなることがあり（図2-3）、抗血栓薬を飲んでいる患者ではとくに注意します。</p>
+<div class="rd lv-wrap" data-level="basic"><p>神経所見が悪くなったと判断するのは、次のどれかが新しく出たときです<span class="src ext">SIBICC 2019</span>。</p>
+<ul>
+<li>鎮静を深めていないのに、GCSの運動の項目が前の診察より1点以上下がった</li>
+<li>新しい局所の運動障害が出た（片側の手足が動かしにくいなど）</li>
+<li>対光反射が弱くなったか、消えた</li>
+<li>瞳孔の大きさに新しい左右差が出たか、両側が散瞳した</li>
+<li>脳ヘルニアの徴候か、Cushing三徴（高血圧と徐脈と不規則な呼吸）が出た</li>
+</ul>
+<p>どれか1つでも出たら、すぐ医師を呼びます。緊急で原因を調べ、CTを撮り直します。脳ヘルニアを疑うときの初動は<a href="#rs-s4-1">§4-1</a>の表7にあります。</p></div><!--/lv-wrap-->
 <figure class="fig ts-fig cx-fig tbi40" id="tbir-2-3" data-mo="none" data-level="basic">
 <style>
 .tbi40 .tbir-card { margin:0 }
@@ -8766,14 +8776,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <div class="icpx15-comparison">
       <p class="icpx15-chip"><span>人工呼吸期間</span> <strong>14日 対 6日</strong></p>
       <p class="icpx15-chip"><span>ICU 死亡</span> <strong>8.7% 対 2.4%</strong></p>
-      <p class="icpx15-predictors">予測したのは若年と咳嗽と水分バランス（GCS ではない）</p>
+      <p class="icpx15-predictors">McCredie 2017（192例）：成功を予測したのは若年と咳嗽と少ない水分バランス（GCS ではない）</p>
     </div>
   </div>
 </div>
 <figcaption>図14. 低いGCSだけを理由に抜管を遅らせない：VISAGEは高い点数のときだけ使える。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：McCredie 2017、ENIO ICM2022、VISAGE 2017 をもとに作図。略語：ENIO＝脳損傷患者の抜管の国際観察研究、GCS＝Glasgow Coma Scale、ICU＝集中治療室、VISAGE＝抜管成功を予測する4項目のスコア</p>
-<p class="figread"><strong>図の読み方</strong> — 3点以上なら抜管の成功を見込めますが、3点未満でも成功する患者は多いので、低い点数は抜管しない理由になりません。下の帯は、抜管に失敗したときの差です。</p>
+<p class="figread"><strong>図の読み方</strong> — 3点以上なら抜管の成功を見込めますが、3点未満でも成功する患者は多いので、低い点数は抜管しない理由になりません。下の帯は、抜管に失敗したときの差です（ENIO）。帯の最後の1行だけは別の研究（McCredie 2017）で、抜管の成功と関連した因子です。</p>
 
 <p class="rd-note">脳損傷の抜管の評価と再挿管の窓は<a href="https://hiro-oka.github.io/icu-masterclass/resident-weaning/#rs-s7-1">人工呼吸からの離脱 §8-1</a>が正本です。</p>
 
@@ -10079,12 +10089,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </section>
 
 <section class="rd eh-chap" data-part="4">
-<!--eh+--><div class="eh-chap-open"><div class="eh-chap-h"><span class="eh-chap-n" aria-hidden="true">04</span><div><div class="eh-chap-k">PART 4 ｜ PITFALLS</div><!--/eh+--><h2 id="s4"><span class="no">§4</span>落とし穴</h2><!--eh+--></div></div><div class="eh-take eh-nophoto"><div class="eh-take-b"><div class="eh-take-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>この章の3つ</div><ol><li><div><b>まず数字か所見を確かめる</b><span>ICPの急上昇でも新しい瞳孔不同でも、薬はその後にする</span></div></li><li><div><b>閾値を合図にしない</b><span>正常値を余裕と読むのも、よくある思い込みである</span></div></li><li><div><b>出口を決める</b><span>始めた治療をいつやめるかを決めておく</span></div></li></ol></div></div></div><!--/eh+-->
+<!--eh+--><div class="eh-chap-open"><div class="eh-chap-h"><span class="eh-chap-n" aria-hidden="true">04</span><div><div class="eh-chap-k">PART 4 ｜ PITFALLS</div><!--/eh+--><h2 id="s4"><span class="no">§4</span>落とし穴</h2><!--eh+--></div></div><div class="eh-take eh-nophoto"><div class="eh-take-b"><div class="eh-take-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>この章の3つ</div><ol><li><div><b>まず数字か所見を確かめる</b><span>薬はその後にする。新しい瞳孔不同では、確認で治療を遅らせない</span></div></li><li><div><b>閾値を合図にしない</b><span>正常値を余裕と読むのも、よくある思い込みである</span></div></li><li><div><b>出口を決める</b><span>始めた治療をいつやめるかを決めておく</span></div></li></ol></div></div></div><!--/eh+-->
 
 <p>数字と指針を知っていても、当直で手が止まるのは「症状から何を疑うか」の変換がうまくいかないときです。症状から引ける表と、繰り返し起きる思い込みをまとめます。</p>
 
 <h3 id="rs-s4-1" data-level="basic">4-1. 症状から引く</h3>
 <p class="rd-lead">どの症状でも、最初の一手は「数字か所見を確かめる」です。薬はその後です（表7）。</p>
+<p>ただし、新しい瞳孔不同のように脳ヘルニアを疑う所見では、確認で治療を遅らせません。確かめるのは表7の項目だけにして、CTを待たずに治療を始めます<span class="src ext">SIBICC 2019</span>。</p>
 <div class="tablewrap">
 <table class="wide">
 <caption>表7｜症状から引く</caption>
@@ -10332,6 +10343,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Spaite DW, Hu C, Bobrow BJ, et al. Mortality and Prehospital Blood Pressure in Patients With Major Traumatic Brain Injury: Implications for the Hypotension Threshold. JAMA Surg. 2017;152:360–368. DOI: 10.1001/jamasurg.2016.4686</li>
 <li>Lee JW, Wang W, Rezk A, et al. Hypotension and Adverse Outcomes in Moderate to Severe Traumatic Brain Injury: A Systematic Review and Meta-Analysis. JAMA Netw Open. 2024;7:e2444465. DOI: 10.1001/jamanetworkopen.2024.44465</li>
 <li>Carney N, Totten AM, O'Reilly C, et al. Guidelines for the Management of Severe Traumatic Brain Injury, Fourth Edition. Neurosurgery. 2017;80:6–15. DOI: 10.1227/NEU.0000000000001432</li>
+<li>Hawryluk GWJ, Aguilera S, Buki A, et al. A management algorithm for patients with intracranial pressure monitoring: the Seattle International Severe Traumatic Brain Injury Consensus Conference (SIBICC). Intensive Care Med. 2019;45:1783–1794. DOI: 10.1007/s00134-019-05805-9</li>
 <li>Bell RS, Selph S, Ghajar J, et al. Brain Trauma Foundation Guidelines for the Management of Penetrating Traumatic Brain Injury, Second Edition. Neurosurgery. 2026;98(3S):S6–S164. DOI: 10.1227/neu.0000000000003738</li>
 <li>Spaite DW, Bobrow BJ, Keim SM, et al. Association of Statewide Implementation of the Prehospital Traumatic Brain Injury Treatment Guidelines With Patient Survival Following Traumatic Brain Injury: The Excellence in Prehospital Injury Care (EPIC) Study. JAMA Surg. 2019;154:e191152. DOI: 10.1001/jamasurg.2019.1152</li>
 <li>Rossaint R, Afshari A, Bouillon B, et al. The European guideline on management of major bleeding and coagulopathy following trauma: sixth edition. Crit Care. 2023;27:80. DOI: 10.1186/s13054-023-04327-7</li>

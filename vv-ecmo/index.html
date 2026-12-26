@@ -4786,6 +4786,7 @@ svg.fco-ln circle{fill:#5b6770}
 <h3 id="rs-s1-1">1-1. 回路の構成と圧を測る場所</h3>
 
 <p>VV-ECMO（veno-venous extracorporeal membrane oxygenation：静脈から脱血し、人工肺でガス交換した血液を静脈へ戻す体外式膜型人工肺）は、傷んだ肺の代わりに回路でガス交換をする治療です。回路は、<strong>脱血 → 遠心ポンプ → 人工肺 → 送血</strong>と続く血液の流れ道です。人工肺には sweep gas が流れ、ここで血液が酸素を受け取り CO₂ を捨てます（図1 の1〜5）。</p>
+<p>ECMO にはもう1つ、VA-ECMO（veno-arterial ECMO：静脈から脱血し、動脈へ送血する方式）があります。VA-ECMO は肺に加えて循環も補助します。VV-ECMO が補助するのはガス交換だけで、血液を全身へ送り出すのは患者自身の心臓です。循環が足りないときの考え方は <a href="#rs-s5-10">§8-2</a>、心停止のときの違いは <a href="#rs-b35">§12-5</a> にあります。</p>
 <p>圧は3か所で測ります。ポンプの手前の脱血圧（P1）、ポンプと人工肺のあいだの肺前圧（P2）、人工肺の後ろの肺後圧（P3）です（図1 の P1〜P3）。値の読み方と異常の見分け方は <a href="#rs-b25">§12-1</a> で扱います。</p>
 <p class="ec-note">注：機種と回路によっては肺前圧を測らず、脱血圧（陰圧）と肺後圧（陽圧）の2か所だけのことがあります。このときモニタの「P2」は肺後圧です。人工肺の詰まりのいちばんの手がかりになる前後差圧（P2−P3）は出せません。番号ではなく符号（陰圧か陽圧か）で見分けます。対応表と、差圧の代わりに見るものは <a href="#rs-b25">§12-1</a> にあります。</p>
 
@@ -5329,7 +5330,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><strong>SaO₂ が低い</strong> → 血流量（と再循環）を見る（sweep gas を上げても酸素化は改善しません）</li>
 </ul>
 
-<p>表6 の値から計算すると、成人60kgのCO₂産生（約180 mL/分）には血流3 L/minで見合います。CO₂除去が酸素化よりずっと少ない流量で足りることが ECCO₂R（extracorporeal CO₂ removal：体外式二酸化炭素除去。低流量デバイス）成立の理由です。ただし ARDS に ECCO₂R を使うことは、試験の外では勧められていません。ESICM（European Society of Intensive Care Medicine：欧州集中治療医学会）2023 は2試験のメタ解析（死亡 RR 1.03、95%CI 0.82–1.3）をもとに、強く反対しています。REST 試験では脳出血が ECCO₂R 群 4.5%、対照群 0% でした<span class="src vault">ESICM2023</span>。</p>
+<p>表6 の条件（脱血 45 → 送血 35 mmHg）で計算すると、成人60 kg の CO₂ 産生（約180 mL/分）を除くのに要る血流は 3 L/min で、維持期の血流量とほぼ同じです。ただし CO₂ の多くは重炭酸として血液に溶けていて、酸素のように飽和しません。送血の CO₂ をもっと下げれば 1 L あたりに除ける量は増え、血流 1 L/min でも約150 mL/分を除けます<span class="src vault">Karagiannidis CritCare2019</span>。酸素は静脈血1 L に 40〜60 mL しか足せないので、必要量を送るには数 L/min の血流が要ります<span class="src vault">Cove CritCare2012</span>。この差が、低い流量で CO₂ だけを除く ECCO₂R（extracorporeal CO₂ removal：体外式二酸化炭素除去。低流量デバイス）の成り立つ理由です。ただし ARDS に ECCO₂R を使うことは、試験の外では勧められていません。ESICM（European Society of Intensive Care Medicine：欧州集中治療医学会）2023 は2試験のメタ解析（死亡 RR 1.03、95%CI 0.82–1.3）をもとに、強く反対しています。REST 試験では脳出血が ECCO₂R 群 4.5%、対照群 0% でした<span class="src vault">ESICM2023</span>。</p>
 
 <p>CO₂ を下げる速さは <a href="#rs-b7">§4-4</a> です。</p>
 
@@ -6899,7 +6900,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h3 id="rs-b21" data-level="basic">5-4. 目標 SaO₂</h3>
 
 
-<p>ELSO は 80–90%、ECMOnet は 70–80% と幅があります。VV-ECMO では SaO₂ が必ず100%未満になるため、問題は「どこまで下げて許容するか」です。</p>
+<p>許容する SaO₂ の下限は、80–85% から 70–80% まで資料によって幅があります（表17）。ELSO 2021 の「80–90%」は目標ではなく、VV-ECMO で典型的にみられる値の記述です。VV-ECMO では SaO₂ が必ず100%未満になるため、問題は「どこまで下げて許容するか」です。</p>
 
 <div class="tablewrap">
 <table class="wide">
@@ -7007,6 +7008,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </table>
 <p style="font-size:.78rem;color:var(--muted);margin:.3rem 0 0">略語：CaO₂＝動脈血酸素含量、CO＝心拍出量、DO₂＝酸素供給量、Hb＝ヘモグロビン、ICU＝集中治療室、SaO₂＝動脈血酸素飽和度、VO₂＝酸素消費量。</p>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">DO₂/VO₂ が 2 を下回ると嫌気性代謝に入ります（<a href="#rs-b9">§2-1</a>）。</p>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">計算の前提：VO₂ は 234 mL/分と置いています（体重 70 kg なら約 3.3 mL/kg/分で、表1 の 3–4 mL/kg/分 の範囲内）。DO₂ は Hb に結合した酸素だけで計算し（1.34 × Hb × SaO₂ × 10 × CO）、溶存酸素は入れていません（CaO₂ の列には入っています）。VO₂ を表1 の 200 mL/分とすると、比はどの行も約 1.17 倍になります（Hb 7、SaO₂ 80% なら 1.9）。</p>
 </div>
 
 <div class="box danger">
@@ -7033,7 +7035,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </tbody>
 </table>
 <p style="font-size:.78rem;color:var(--muted);margin:.3rem 0 0">略語：CO＝心拍出量、DO₂＝酸素供給量、Hb＝ヘモグロビン、SaO₂＝動脈血酸素飽和度、VO₂＝酸素消費量。</p>
-<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">CO を上げると SaO₂ の分母も増えてさらに下がる自己矛盾があります（<a href="#rs-b10">§2-2</a>）。<a href="#rs-b19">§5-2</a> の計算を Hb だけ変えて繰り返すと Hb 7 では必要流量がカニューレ径の上限を超えるため、この運用は自己肺がまだ働いている場合に限られます。</p>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">表21 と同じ前提（VO₂ 234 mL/分、DO₂ は Hb に結合した酸素だけ）で計算しています。CO を上げると SaO₂ の分母も増えてさらに下がる自己矛盾があります（<a href="#rs-b10">§2-2</a>）。<a href="#rs-b19">§5-2</a> の計算を Hb だけ変えて繰り返すと Hb 7 では必要流量がカニューレ径の上限を超えるため、この運用は自己肺がまだ働いている場合に限られます。</p>
 </div>
 
 <h5>Hb 7 で運用した報告の SaO₂</h5>
@@ -14774,6 +14776,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   <li><strong>Combes ICM2020</strong>：Combes A, Peek GJ, Hajage D, et al. ECMO for severe ARDS: systematic review and individual patient data meta-analysis. <em>Intensive Care Med</em> 2020;46(11):2048-2057. DOI 10.1007/s00134-020-06248-3</li>
   <li><strong>Sud ICM2024</strong>：Sud S, Fan E, Adhikari NKJ, et al. Comparison of venovenous extracorporeal membrane oxygenation, prone position and supine mechanical ventilation for severely hypoxemic acute respiratory distress syndrome: a network meta-analysis. <em>Intensive Care Med</em> 2024;50(7):1021-1034. DOI 10.1007/s00134-024-07492-7</li>
   <li><strong>ESICM2023</strong>：Grasselli G, Calfee CS, Camporota L, et al. ESICM guidelines on acute respiratory distress syndrome: definition, phenotyping and respiratory support strategies. <em>Intensive Care Med</em> 2023;49(7):727-759. DOI 10.1007/s00134-023-07050-7</li>
+  <li><strong>Cove CritCare2012</strong>：Cove ME, MacLaren G, Federspiel WJ, Kellum JA. Bench to bedside review: Extracorporeal carbon dioxide removal, past present and future. <em>Crit Care</em> 2012;16(5):232. DOI 10.1186/cc11356（<a href="#rs-b12">§2-4</a>）</li>
+  <li><strong>Karagiannidis CritCare2019</strong>：Karagiannidis C, Hesselmann F, Fan E. Physiological and Technical Considerations of Extracorporeal CO₂ Removal. <em>Crit Care</em> 2019;23(1):75. DOI 10.1186/s13054-019-2367-z（<a href="#rs-b12">§2-4</a>）</li>
   <li><strong>ARDS GL2021</strong>：Tasaka S, Ohshimo S, Takeuchi M, et al. ARDS Clinical Practice Guideline 2021. <em>J Intensive Care</em> 2022;10:32. DOI 10.1186/s40560-022-00615-6（CQ36）</li>
   <li><strong>Tonetti CritCare2024</strong>：Tonetti T, Di Staso R, Bambini L, et al. Role of age as eligibility criterion for ECMO in patients with ARDS: meta-regression analysis. <em>Crit Care</em> 2024;28:278. DOI 10.1186/s13054-024-05074-z</li>
   <li><strong>Schmidt AJRCCM2014</strong>：Schmidt M, Bailey M, Sheldrake J, et al. Predicting survival after extracorporeal membrane oxygenation for severe acute respiratory failure. The Respiratory Extracorporeal Membrane Oxygenation Survival Prediction (RESP) score. <em>Am J Respir Crit Care Med</em> 2014;189(11):1374-1382. DOI 10.1164/rccm.201311-2023OC</li>

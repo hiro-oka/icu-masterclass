@@ -4576,7 +4576,7 @@ body.eh .eh-refs{border-top:0}
 }
 /* ===== /教育用HTMLの共通の殻 ===== */
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -4657,6 +4657,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -6524,7 +6529,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-s2-2">2-2. 消化管出血</h3>
 <p class="rd-lead rd-one">急性消化管出血では、Hb 7〜8 g/dLを強く推奨します。</p>
 <p data-lead-rest="1">制限的戦略で30日死亡が減りました（RR 0.68、95%CI 0.48〜0.97）。急性輸血反応も減りました（RR 0.35）。<span class="src ext src-m src-e">CHEST2025</span></p>
-<p>Cochraneの消化管出血サブ解析もRR 0.63（0.42〜0.95）と一致します。<span class="src vault src-m src-e">ICM2026PBM</span>Odutayoらのメタ解析（n=1,965）では制限的群で全死亡（p=0.03）、再出血（p=0.004）がともに少なく、赤血球は平均1.73単位少なく（p&lt;0.0001）、虚血性心疾患、肝硬変、非静脈瘤性出血のサブグループでも虚血イベントは増えませんでした。2021年ACGは7 g/dLを、欧州消化器学会は心血管疾患のある患者に8 g/dLを提案しています。<span class="src vault src-m src-e">FrontMed2026</span>消化管出血の初期対応は<a href="https://hiro-oka.github.io/icu-masterclass/resident-gi-bleeding/#rs-s1-3">消化管出血・ストレス潰瘍予防</a>の資料が正本です。</p>
+<p>Cochraneの消化管出血サブ解析もRR 0.63（0.42〜0.95）と一致します。<span class="src vault src-m src-e">ICM2026PBM</span>Odutayoらのメタ解析（n=1,965）では制限的群で全死亡（p=0.03）、再出血（p=0.004）がともに少なく、赤血球は平均1.73単位少なく（p&lt;0.0001）、虚血性心疾患、肝硬変、非静脈瘤性出血のサブグループでも虚血イベントは増えませんでした。2021年ACGは7 g/dLを、欧州消化器学会は心血管疾患のある患者に8 g/dLを提案しています。<span class="src vault src-m src-e">FrontMed2026</span>静脈瘤出血では、門脈圧亢進症の国際合意（Baveno VIII、2026年）がHb 7〜8 g/dLを目標にし、心血管疾患、年齢、循環動態、出血の持続で個別に決めるとしています（強い推奨）。<span class="src vault src-m src-e">BavenoVIII</span>消化管出血の初期対応は<a href="https://hiro-oka.github.io/icu-masterclass/resident-gi-bleeding/#rs-s1-3">消化管出血・ストレス潰瘍予防</a>の資料が正本です。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図6</span><span class="fig-sep"><span hidden>. </span></span>制限的戦略の死亡 — 重症患者全般では差がなく、消化管出血では少ない。</figcaption>
 <style id="cx-rbtrx2">.rbtrx2 {
@@ -6904,8 +6909,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <h3 id="rs-s2-4">2-4. 急性冠症候群と高心リスク</h3>
 <p class="rd-lead rd-one">急性冠症候群（とくにtype 1心筋梗塞）では、制限的戦略をとりません。</p>
-<p data-lead-rest="1">MINT試験（n=3,504）では、30日の心筋梗塞または死亡に有意差はありませんでした（16.9%対14.5%、HR〔hazard ratio：ハザード比〕1.15、95%CI 0.99〜1.34、p=0.07）。6か月の心臓死は、制限的群で9.0%対6.1%（p&lt;0.001）と多くなりました。CHESTはこの結果から、急性冠症候群を制限的戦略の例外にしました。TOP試験の結果から、高心リスクの患者が3つめの例外になりつつあります（表6）。<span class="src vault src-m">MINT</span><span class="src vault src-m src-e">FrontMed2026</span></p>
-<p>心臓死の差の大部分は30日以内のイベントで、リベラルの恩恵はtype 2よりtype 1心筋梗塞で大きくなりました。REALITY試験（n=668）は30日では非劣性を満たしたものの1年では満たさず、30日〜1年の主要心血管イベントが制限的群でHR 1.44（95%CI 1.01〜2.03）と後から増え、持続する貧血による遅発性の害と解釈されています。<span class="src vault src-m src-e">FrontMed2026</span>高心リスク患者については2023年AABB（Association for the Advancement of Blood &amp; Biotherapies：米国の輸血学会）がなお8 g/dLとしており、個別の判断が要ります。<span class="src vault src-m src-e">FrontMed2026</span></p>
+<p data-lead-rest="1">MINT試験（n=3,504）では、30日の心筋梗塞または死亡に有意差はありませんでした（16.9%対14.5%、RR〔risk ratio：リスク比〕1.15、95%CI 0.99〜1.34、p=0.07）。6か月の心臓死は、制限的群で9.0%対6.1%（p&lt;0.001）と多くなりました。CHESTはこの結果から、急性冠症候群を制限的戦略の例外にしました。TOP試験の結果から、高心リスクの患者が3つめの例外になりつつあります（表6）。<span class="src vault src-m">MINT</span><span class="src vault src-m src-e">FrontMed2026</span></p>
+<p>心臓死の差の大部分は30日以内のイベントで、リベラルの恩恵はtype 2よりtype 1心筋梗塞で大きくなりました。REALITY試験（n=668）は30日では非劣性を満たしたものの1年では満たさず、30日〜1年の主要心血管イベントが制限的群でHR〔hazard ratio：ハザード比〕1.44（95%CI 1.01〜2.03）と後から増え、持続する貧血による遅発性の害と解釈されています。<span class="src vault src-m src-e">FrontMed2026</span>高心リスク患者については2023年AABB（Association for the Advancement of Blood &amp; Biotherapies：米国の輸血学会）がなお8 g/dLとしており、個別の判断が要ります。<span class="src vault src-m src-e">FrontMed2026</span></p>
+<p>ACC（American College of Cardiology：米国心臓病学会）の2026年の声明は、急性冠症候群のHbの下限を8 g/dLとし、1型の心筋梗塞では禁忌がなければ10 g/dLを目標にします。敗血症や出血、頻脈で酸素の需給が崩れて起きる2型には、リベラル輸血の利益を認めていません。2型で考えるのは、急性の貧血による虚血が疑われるときだけです。推奨クラスの付かない合意文書で、2型の根拠はMINTのサブグループ解析に限られます。<span class="src vault src-m src-e">ACC2026</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図8</span><span class="fig-sep"><span hidden>. </span></span>急性冠症候群では、制限的にすると心臓の転帰が後から悪くなる</figcaption>
 <style id="cx-rbtz4">.rbtz4 {
@@ -7725,7 +7731,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tbody>
 <tr><td>活動性出血で血行動態不安定</td><td>MAP &lt; 65 / SBP &lt; 100、出血源</td><td>閾値の議論は打ち切り。§5のMTPへ</td></tr>
 <tr><td>急性脳損傷（TBI、動脈瘤性SAH、脳内出血）</td><td>受傷からの日数、Hb</td><td>Hb 9 g/dLでトリガー（TRAIN、§2-3）</td></tr>
-<tr><td>急性冠症候群（とくにtype 1 MI）</td><td>1型か2型か、症状</td><td>制限的戦略をとらない。9〜10 g/dL側で判断し症状と生理指標も加味（§2-4）</td></tr>
+<tr><td>急性冠症候群（とくにtype 1 MI）</td><td>1型か2型か、症状</td><td>制限的戦略をとらない。9〜10 g/dL側で判断し症状と生理指標も加味。2型ではリベラル輸血の利益が示されていない（§2-4）</td></tr>
 <tr><td>高心リスク患者（既知の冠動脈疾患）</td><td>心疾患の既往、心不全の徴候</td><td>7で止めず9〜10 g/dL側に倒すことを検討（TOP、§2-4）</td></tr>
 <tr><td>心臓外科周術期</td><td>術後経過、出血量、年齢</td><td>7.5〜8 g/dL。高齢は制限的、若年は個別に検討（§2-6）</td></tr>
 <tr><td>急性消化管出血</td><td>再出血リスク、内視鏡の予定</td><td>7〜8 g/dL（強い推奨）。ここは制限的が死亡も減らす（§2-2）</td></tr>
@@ -13382,6 +13388,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Bergamin FS, et al. Liberal versus restrictive transfusion strategy in critically ill oncologic patients. <em>Crit Care Med</em> 2017;45:766-773. doi:10.1097/CCM.0000000000002283</li>
 <li>de Almeida JP, Vincent JL, Galas FRBG, et al. Transfusion requirements in surgical oncology patients: a prospective, randomized controlled trial. <em>Anesthesiology</em>. 2015;122(1):29-38. doi:10.1097/ALN.0000000000000511（de Almeida Anesthesiology2015）</li>
 <li>Carson JL, et al.（MINT）Restrictive or liberal transfusion strategy in myocardial infarction and anemia. <em>N Engl J Med</em> 2023;389:2446-2456. doi:10.1056/NEJMoa2307983</li>
+<li>Kontos MC, Badimon JJ, DeWald T, et al. Pharmacologic management of myocardial infarction: 2026 ACC scientific statement. <em>J Am Coll Cardiol</em>. 2026. doi:10.1016/j.jacc.2026.11.127（ACC2026）</li>
+<li>Baveno VIII Faculty. Baveno VIII – Advancing consensus in portal hypertension. <em>J Hepatol</em>. 2026;85(5):993-1018. doi:10.1016/j.jhep.2026.07.030（BavenoVIII）</li>
 <li>Ducrocq G, et al.（REALITY）Effect of a restrictive vs liberal blood transfusion strategy on major cardiovascular events among patients with acute myocardial infarction and anemia. <em>JAMA</em> 2021;325:552-560. doi:10.1001/jama.2021.0135</li>
 <li>Mazer CD, et al.（TRICS-III）Restrictive or liberal red-cell transfusion for cardiac surgery. <em>N Engl J Med</em> 2017;377:2133-2144. doi:10.1056/NEJMoa1711818</li>
 <li>Murphy GJ, et al.（TITRe2）Liberal or restrictive transfusion after cardiac surgery. <em>N Engl J Med</em> 2015;372:997-1008. doi:10.1056/NEJMoa1403612（TITRe2 NEJM2015）</li>

@@ -2591,7 +2591,7 @@ body.eh .eh-refs{border-top:0}
 }
 /* ===== /教育用HTMLの共通の殻 ===== */
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -2672,6 +2672,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -3284,7 +3289,7 @@ figure.fig.cx-fig svg{filter:none !important}
 </table>
 </div>
 <p class="rd-note">略語：ALF＝急性肝不全、AD＝急性代償不全、ACLF＝慢性肝不全の急性増悪</p>
-<p>どの型にも、世界で一つに決まった定義はありません。ALFの分類は3系統、ACLFの定義は4つが並び立ち、胆汁うっ滞の基準も研究ごとに違います。文献の数字は、どの定義によるものかを確かめてから読みます。<span class="src vault src-m src-e">Hepatol2019</span></p>
+<p>ALFの分類は3系統あり、胆汁うっ滞の基準も研究ごとに違います。<span class="src vault src-m src-e">Hepatol2019</span>ACLFの定義は2026年に1つにまとまりましたが、それまでの研究は4つの定義を使い分けていました（6-4）。<span class="src ext src-m src-e">JHepatol2027</span>文献の数字は、どの定義によるものかを確かめてから読みます。</p>
 
 <p>以下、二次性の肝障害（§2）、急性肝不全（§3〜5）、肝硬変の急性増悪（§6 以降）の順に見ます。</p>
 
@@ -6711,7 +6716,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 
 <section class="rd eh-chap" data-part="3">
-<!--eh+--><div class="eh-chap-open"><div class="eh-chap-h"><span class="eh-chap-n" aria-hidden="true">06</span><div><div class="eh-chap-k">PART 3 ｜ ACLF</div><!--/eh+--><h2 id="s6"><span class="no">§6</span>ACLFの診断と重症度</h2><!--eh+--></div></div><div class="eh-take eh-nophoto"><div class="eh-take-b"><div class="eh-take-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>この章の3つ</div><ol><li><div><b>臓器不全を数えて診断する</b><span>数えることが重症度の判定を兼ねる</span></div></li><li><div><b>定義は東西で違う</b><span>APASLは肝不全を必須とする</span></div></li><li><div><b>予後は3〜7日目のgradeで語る</b><span>CANONIC研究では半数が改善か消退をした</span></div></li></ol></div></div></div><!--/eh+-->
+<!--eh+--><div class="eh-chap-open"><div class="eh-chap-h"><span class="eh-chap-n" aria-hidden="true">06</span><div><div class="eh-chap-k">PART 3 ｜ ACLF</div><!--/eh+--><h2 id="s6"><span class="no">§6</span>ACLFの診断と重症度</h2><!--eh+--></div></div><div class="eh-take eh-nophoto"><div class="eh-take-b"><div class="eh-take-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>この章の3つ</div><ol><li><div><b>臓器不全を数えて診断する</b><span>数えることが重症度の判定を兼ねる</span></div></li><li><div><b>定義は2026年に1つになった</b><span>肝不全が必須。これまでの試験は旧定義の数字</span></div></li><li><div><b>予後は3〜7日目のgradeで語る</b><span>CANONIC研究では半数が改善か消退をした</span></div></li></ol></div></div></div><!--/eh+-->
 
 <p class="rd-open1">ここからは肝硬変の急な悪化です。1人の患者を入室から退室まで追います。壊れている臓器を数えることが、診断と重症度の判定を兼ねます。</p>
 
@@ -7013,7 +7018,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 
 <h3 id="rs-s6-3" data-level="basic">6-3. 臓器不全を数える</h3>
-<p class="rd-lead rd-one">臓器不全は CLIF-C OF スコアの区切りで判定し、その数と腎と脳の「機能障害」の有無で ACLF の grade を決めます。<span class="src vault src-m src-e">ICM2023</span></p>
+<p class="rd-lead rd-one">EASL-CLIF の定義では、臓器不全を CLIF-C OF スコアの区切りで判定し、その数と腎と脳の「機能障害」の有無で ACLF の grade を決めます。<span class="src vault src-m src-e">ICM2023</span></p>
 <p>この患者は、救急外来では腎不全だけでした。ICUで特発性細菌性腹膜炎（SBP）が見つかり、輸液とアルブミンの後も平均血圧が60 mmHgを下回ったため、ノルアドレナリンを始めました。下の図は、昇圧薬を始めた後の値を選んだ状態で開きます。区分を押すと grade が変わります。</p>
 <figure class="fig ts-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図16</span><span class="fig-sep"><span hidden>. </span></span><b>ACLFのgradeの判定</b></figcaption>
@@ -7033,13 +7038,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="figread">「循環」を昇圧薬なしに戻すと臓器不全は腎だけになり、grade 1 に下がります。同じ患者でも、昇圧薬が要るかどうかで grade が1つ動きます。腎の機能障害はクレアチニン1.5〜1.9 mg/dL、脳の機能障害は肝性脳症 grade 1〜2 です。呼吸は SpO₂/FiO₂ 214以下でもよく、肝性脳症のための人工呼吸は脳不全、それ以外の人工呼吸は呼吸不全として数えます。<span class="src vault src-m src-e">ICM2023</span></p>
 
 <h3 id="rs-s6-4">6-4. 定義は東西で違う</h3>
-<p class="rd-lead rd-one">ACLFには13以上の定義があり、広く使われるのは4つです（EASL-CLIF、APASL、NACSELD、COSSH）。</p>
-<p data-lead-rest="1">アジア太平洋の APASL は肝不全を必須とし、肝の外の臓器不全を定義に入れません。<span class="src vault src-m">HepatolInt2025</span><span class="src vault src-m src-e">HepatolInt2019</span></p>
-<div class="rd lv-wrap" data-level="expert"><p>定義が変わると、拾われる患者も死亡率も変わります。慢性肝疾患の急な悪化1,861例では、ACLFに当たったのが APASL の定義で9.5%、CLIF-C の定義で18.6%、28日死亡は35.4%と26.4%でした。<span class="src vault src-m src-e">HepatolInt2025</span></p>
-<p>2025年の京都コンセンサスは、肝不全を必須とする定義を type A、肝の外の臓器不全を中心とする定義を type B と呼び分けて、互いに読み替えられるようにしました。<span class="src vault src-m src-e">HepatolInt2025</span>他科と話すときは「ACLFですか」ではなく「どの定義のACLFですか」と確かめます。</p>
-<p>2026年10月には、欧州、米国、アジア太平洋、中南米、アフリカの5つの肝臓学会が、ACLF の定義、診断、重症度の付け方を1つにそろえる合意を出しました。<span class="src ext src-m src-e">JHepatol2027</span>これからの文献は、合意の前の定義か後の定義かも確かめて読みます。</p></div><!--/lv-wrap-->
+<p class="rd-lead rd-one">ACLFの定義は長く東西で違っていましたが、2026年に5つの肝臓学会の合意で1つにまとまりました。<span class="src ext src-m src-e">JHepatol2027</span></p>
+<p data-lead-rest="1">それまでの研究が使っていた定義は13以上あり、広く使われたのは4つです（EASL-CLIF、APASL、NACSELD、COSSH）。アジア太平洋の APASL は肝不全を必須とし、肝の外の臓器不全を定義に入れていませんでした。<span class="src vault src-m">HepatolInt2025</span><span class="src vault src-m src-e">HepatolInt2019</span></p>
+<p>統一定義の対象は、線維化が F3（架橋線維化）以上の慢性肝疾患です。肝不全（総ビリルビン5 mg/dL 以上かつ INR 1.5 以上）を必須とし、肝の外の臓器（腎、脳、循環、呼吸）に障害か不全が1つ以上あれば ACLF と診断します。grade 1 は障害だけで不全がないもの、grade 2 は不全が1つ、grade 3 は不全が2つ以上です。肝不全はこの数に入れません。<span class="src ext src-m src-e">JHepatol2027</span></p>
+<div class="rd lv-wrap" data-level="expert"><p>統一定義でいう障害は、急性腎障害（AKI）のステージ1、肝性脳症 grade 2、平均血圧65 mmHg 未満、P/F比225超300以下です。不全は、AKI のステージ2〜3か新しく始めた腎代替療法、肝性脳症 grade 3〜4かそのための人工呼吸、昇圧薬の使用、P/F比225以下か呼吸不全のための人工呼吸です。循環と呼吸の障害は、高度治療室（HCU）か ICU でだけ数えます。肝腎症候群（HRS-AKI）の治療だけに使う昇圧薬は、循環不全に数えません。<span class="src ext src-m src-e">JHepatol2027</span></p>
+<p>定義が変わると、拾われる患者も死亡率も変わります。慢性肝疾患の急な悪化1,861例では、ACLFに当たったのが APASL の定義で9.5%、CLIF-C の定義で18.6%、28日死亡は35.4%と26.4%でした。<span class="src vault src-m src-e">HepatolInt2025</span></p>
+<p>2025年の京都コンセンサスは、肝不全を必須とする定義を type A、肝の外の臓器不全を中心とする定義を type B と呼び分けて、互いに読み替えられるようにしました。<span class="src vault src-m src-e">HepatolInt2025</span>2026年の統一定義では意味が変わり、代償不全の既往がない患者に起こるものを type A、既往がある肝硬変に起こるものを type B と呼びます。<span class="src ext src-m src-e">JHepatol2027</span>他科と話すときは「ACLFですか」ではなく「どの定義のACLFですか」と確かめます。</p>
+<p>統一定義は、欧州、米国、アジア太平洋、中南米、アフリカの5学会が2026年10月に出した専門家の合意です。grade ごとの死亡率は、まだ公表されていません。<span class="src ext src-m src-e">JHepatol2027</span>本資料の ACLF の頻度や死亡率、試験の結果は旧定義の患者の数字なので、新しい grade には当てはめません。</p></div><!--/lv-wrap-->
 <p>日本の研究班の基準は、2018年に提案され、2022年に正式の基準になりました。対象は Child-Pugh 5〜9点の肝硬変に、次のような誘因が加わった患者です（飲酒、感染、消化管出血、もとの肝疾患の悪化など）。28日以内に、総ビリルビン5.0 mg/dL 以上で、かつプロトロンビン時間40%以下か INR 1.5 以上になったものを ACLF とします。重症度は、肝、腎、脳、凝固、循環、呼吸の障害の程度で4段階に分けます。2017〜2019年の全国調査（501例、うち ACLF 183例）で、予後の悪い患者を拾えました。<span class="src ext src-m src-e">HepatolRes2022</span></p>
-<p>この患者の総ビリルビンは4.6 mg/dL で、日本の基準の5.0 mg/dL に届きません。EASL-CLIF の定義では grade 2 の ACLF でも、日本の基準では ACLF に当たらないことがあります。</p>
+<p>この患者の総ビリルビンは4.6 mg/dL で、日本の基準と統一定義の5 mg/dL に届きません。EASL-CLIF の定義では grade 2 の ACLF でも、この値のままでは日本の基準でも統一定義でも ACLF に当たりません。病状が軽いという意味ではありません。本資料では、死亡率のデータがある EASL-CLIF の grade でこの患者を追います。</p>
 <div class="tablewrap">
 <table style="--tb-n:4" class="wide tb tb-w">
 <caption>表14｜重症度のスコア</caption>
@@ -7089,7 +7096,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </figure>
 
 <h3 id="rs-s6-6" data-level="basic">6-6. この患者の重症度</h3>
-<p class="rd-lead rd-one">この患者は ACLF です。</p>
+<p class="rd-lead rd-one">この患者は、EASL-CLIF の定義では ACLF です。</p>
 <p data-lead-rest="1">救急外来ではクレアチニン2.4 mg/dLの腎不全が単独で grade 1、ICUで昇圧薬が要るようになって grade 2 になりました。</p>
 <p>腎と循環の2つの臓器不全で、移植なしの28日死亡は31%です。<span class="src vault src-m src-e">ICM2023</span>肝性脳症は grade 2 で、まだ「不全」ではなく「機能障害」です。SBPの診断と治療は §7 で見ます。</p>
 
@@ -11049,10 +11056,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="lv-says">
 <p class="lv-say" data-st="1" data-to="1">入室日にすることは3つです。臓器補助を始める、本人から聴けるうちに病歴を取り切る、grade 2・3なら移植施設に早く相談する。</p>
 <p class="lv-say" data-st="2" data-to="2">付け直した grade で、治療を続けるか、移植の評価を進めるか、治療の目標を話し合うかを決めます。京都コンセンサスは、0・3・7・14日目に重症度を評価する運用を示しています。</p>
-<p class="lv-say" data-st="3" data-to="3">移植の選択肢がない患者では、ICU開始3〜7日後の CLIF-C ACLF スコア＞70が、治療を続けることの無益性を話し合うきっかけになります。</p>
+<p class="lv-say" data-st="3" data-to="3">移植の選択肢がない患者では、ICU開始3〜7日後の CLIF-C ACLF スコア＞70が、治療を続けることの無益性を話し合うきっかけになります。2026年の5学会の合意は、3〜7日目に64点を超えるか AARC スコアが10点を超えれば予後は極めて悪いとしていますが、統一定義の患者では確かめられていません。</p>
 <p class="lv-say" data-st="4" data-to="4">入室時の grade 2 で諦めず、相談を先に済ませておいたので、改善しても悪化しても次の一手が決まっていました。</p>
 </div>
-<p class="nf-foot">「次へ」で、入室日 → 3〜7日目 → 次の一手 → この患者 の順に出ます。出典：ICM 2023、Hepatol Int 2025。略語：ACLF＝慢性肝不全の急性増悪、CLIF-C ACLF＝CLIF コンソーシアムの ACLF スコア</p>
+<p class="nf-foot">「次へ」で、入室日 → 3〜7日目 → 次の一手 → この患者 の順に出ます。出典：ICM 2023、Hepatol Int 2025、J Hepatol 2027。略語：ACLF＝慢性肝不全の急性増悪、CLIF-C ACLF＝CLIF コンソーシアムの ACLF スコア、AARC＝APASL ACLF Research Consortium</p>
 
 </figure>
 <p>無益性や差し控えや中止の判断は、次の6つで繰り返し評価し、そのたびに患者と家族に伝えます。<span class="src vault src-m src-e">ICM2018</span></p>
@@ -11101,7 +11108,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <h3 id="rs-s13-4" data-level="expert">13-4. 体外肝補助</h3>
 <p class="rd-lead rd-one">人工の体外肝補助は解毒しか代われず、生存の改善を示せていません。</p>
-<p data-lead-rest="1">京都コンセンサスは、MARSを含む人工肝補助を ACLF に勧めず、血漿交換は移植への橋渡しとして行いうるとしています。<span class="src vault src-m">ICM2023</span><span class="src vault src-m src-e">HepatolInt2025</span></p>
+<p data-lead-rest="1">京都コンセンサスは、MARSを含む人工肝補助を ACLF に勧めず、血漿交換は移植への橋渡しとして行いうるとしています。<span class="src vault src-m">ICM2023</span><span class="src vault src-m src-e">HepatolInt2025</span>2026年の5学会の合意も、移植を待つ患者の血漿交換などを、短期の生存を改善しうる橋渡しとしています（弱い推奨）。<span class="src ext src-m src-e">JHepatol2027</span></p>
 <p>ALFの血漿交換（5-1）とは位置づけが違います。ACLFの血漿交換の役割は、進行中の第III相試験（APACHE）で確かめられているところです。<span class="src vault src-m src-e">ICM2023</span></p>
 <p>2026年に RCT が2本出ました。ACLF の194例に標準治療と血漿交換5回を足した単施設の非盲検の試験では、28日の死亡が44.3%対63.9% で少なくなりました。<span class="src ext src-m src-e">Hepatol2026</span>90日の死亡には差が無く、5回を終えたのは57.7% で、途中でやめた理由は循環の不安定が最多でした。<span class="src ext src-m src-e">Hepatol2026</span>アルコールによる ACLF の100例に血漿交換を3回まで足した試験でも、院内死亡は24%対52% でした。<span class="src ext src-m src-e">EJGH2026</span>どちらもインドの試験で、ASFA の第10版も、ACLF での血漿交換の役割は急性肝不全ほど定まっていないとしています。<span class="src vault src-m src-e">ASFA2026</span></p>
 <p>「人工肝を回せば何とかなる」という期待で始めると、後の方針転換が難しくなります。ACLF の G-CSF は 7-1 にあります。</p>

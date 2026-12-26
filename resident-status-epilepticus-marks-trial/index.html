@@ -21736,7 +21736,7 @@ window.TS={go:function(i,k){var f=figs[i]; if(f&&f._go) f._go(k,false);}, play:f
 .lv-expert{--k:var(--lv-e);--kb:var(--lv-e-band);--kt:var(--lv-e-tint);--kl:var(--lv-e-line)}
 .lv-off{display:none!important}
 .lv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.lv-basic,.lv-expert,.lv-tab,.lv-disc,.lv-word,.lv-sym{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.lv-basic,.lv-expert,.lv-tab,.lv-word,.lv-sym{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 
 /* ---- 帯：節（見出しから節の終わりまで）と塊。はみ出した分だけ内側に余白を足すので、本文の幅は変わらない */
 .lv-sec,.lv-blk{box-sizing:border-box;max-width:none!important;margin-left:calc(-1*var(--lv-out))!important;margin-right:-14px!important;
@@ -21752,23 +21752,26 @@ main .eh-chap-open + .lv-sec,main .eh-chap-open + p + .lv-sec{margin-top:1.4rem}
 main .lv-sec > :last-child{margin-bottom:.4rem}
 main .lv-sec > h3.lv-hd{margin:0 -14px 1.1rem calc(var(--lv-band) - var(--lv-out));border-left:0;background:none;
   padding:.55rem 14px .6rem calc(var(--lv-out) - var(--lv-band));border-bottom:0}
-main .lv-blk{margin-top:1.7rem;margin-bottom:1.7rem;padding-bottom:12px;background:var(--kt)}
-main .lv-blk > .lv-tab + *{margin-top:.75rem!important}
+/* 塊：もとの枠に地色や外枠を重ねない。左の帯と、元の枠の上辺に乗る札だけ */
+main .lv-blk{margin-top:1.7rem;margin-bottom:1.7rem;padding-right:0;margin-right:0!important}
+main .lv-blk .lv-top0{margin-top:0!important}
 main .lv-blk > :last-child{margin-bottom:0!important}
+/* 地色を敷くのは、枠を持たない段落の範囲だけ */
+main .lv-blk.lv-plain{background:var(--kt);margin-right:-14px!important;padding-right:14px;padding-bottom:10px}
+main .lv-blk.lv-plain > .lv-tab + *{margin-top:.75rem!important}
 .lv-chap{border-left:var(--lv-band) solid var(--kb)}
 
 /* ---- 札 */
-.lv-tab{width:fit-content;margin-left:calc(var(--lv-band) - var(--lv-out));padding:.18em 1em .24em .8em;border-radius:0 0 9px 0;background:var(--k);color:var(--lv-on);
-  font-size:15px;font-weight:800;line-height:1.55;letter-spacing:.03em;break-after:avoid;page-break-after:avoid}
-.lv-tab::after,.lv-word::after{content:attr(data-a);margin-left:.7em;font-size:.86em;font-weight:500;letter-spacing:0;opacity:.92}
-.lv-tab::before,.lv-word::before,.lv-disc::before,.lv-sym::before{content:attr(data-t)}
-.lv-disc{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-right:.5em;border-radius:50%;background:var(--k);color:var(--lv-on);
-  font-size:.92em;line-height:1;vertical-align:.02em;text-indent:0}
-.lv-disc::before{font-size:.86em}
+.lv-tab{width:fit-content;margin-left:calc(var(--lv-band) - var(--lv-out));padding:.1em .9em .14em .7em;border-radius:0 8px 0 0;background:var(--k);color:var(--lv-on);
+  font-size:14.5px;font-weight:700;line-height:1.5;letter-spacing:.02em;break-after:avoid;page-break-after:avoid}
+.lv-plain > .lv-tab{border-radius:0 0 8px 0}
+.lv-tab.lv-short{width:calc(var(--lv-out) - var(--lv-band));box-sizing:border-box;padding:.1em 0;text-align:center;font-size:12px;border-radius:0 6px 6px 0;margin-bottom:-1.7em;position:relative;z-index:1}
+.lv-tab[data-a]::after,.lv-word[data-a]::after{content:attr(data-a);margin-left:.7em;font-size:.86em;font-weight:500;letter-spacing:0;opacity:.92}
+.lv-tab::before,.lv-word::before,.lv-sym::before{content:attr(data-t)}
 .lv-word{display:inline-block;margin-left:.75em;padding:.12em .85em .18em;border-radius:999px;background:var(--k);color:var(--lv-on);font-size:14.5px;font-weight:800;
   line-height:1.5;letter-spacing:.03em;white-space:nowrap;vertical-align:.12em;text-indent:0}
 /* もとからある似た飾りを、印の色に寄せる（言葉は変えない） */
-main .lv-blk.lv-expert > .box:not(.good):not(.warn):not(.danger):not(.rbse-lvbox){background:var(--lv-paper);border-color:var(--kl);border-left-color:var(--kb)}
+main .lv-blk.lv-expert > .box:not(.good):not(.warn):not(.danger):not(.rbse-lvbox){background:var(--kt);border-color:var(--kl);border-left-color:var(--kl)}
 main .lv-blk.lv-expert > .box:not(.good):not(.warn):not(.danger):not(.rbse-lvbox) > .label{background:none;color:var(--k);padding-left:0;padding-right:0}
 main table.key caption::before{background:none;color:var(--lv-mute);border:1px solid currentColor}
 main .lv-basic table.key caption::before{background:var(--lv-b);color:var(--lv-on);border-color:var(--lv-b)}
@@ -21797,6 +21800,8 @@ html:not([data-lv-view="all"]) .lv-jump{display:none}
 @media screen and (min-width:1001px) and (max-width:1599px){.lv-bar-in{padding-left:16px;padding-right:28px}}
 @media screen and (min-width:1600px){.lv-bar-in{max-width:1520px}}
 
+.lv-mini-b{display:none}
+
 /* ---- この資料の読み方 */
 .lv-card{margin:0 0 28px;padding:24px 28px 22px;border-radius:18px;background:var(--lv-paper);box-shadow:0 1px 2px rgba(13,43,62,.06),0 6px 20px rgba(13,43,62,.06);color:var(--lv-ink)}
 .lv-card-h{margin:0 0 4px;font-size:20px;font-weight:800;line-height:1.5}
@@ -21813,20 +21818,19 @@ html:not([data-lv-view="all"]) .lv-jump{display:none}
 .lv-keys{display:none}
 
 /* ---- 隠した所の1行 */
-.lv-foldrow{margin:.6rem 0!important;max-width:none!important}
-.lv-fold{font:inherit;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:.7em;min-height:32px;padding:3px 0;cursor:pointer;text-align:left;border:0;border-radius:6px;
-  background:transparent;color:var(--lv-mute);font-size:13.5px;font-weight:500;line-height:1.5}
+.lv-foldrow{margin:1.4rem 0 0!important;max-width:none!important}
+.lv-fold{font:inherit;box-sizing:border-box;max-width:100%;display:flex;align-items:center;gap:.7em;min-height:28px;padding:2px 0;cursor:pointer;text-align:left;border:0;border-radius:6px;
+  background:transparent;color:var(--lv-mute);font-size:12.5px;font-weight:400;line-height:1.5}
 .lv-fold::before{content:attr(data-t);white-space:nowrap;flex:none}
 .lv-fold::after{content:attr(data-n);font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .lv-fold:hover{text-decoration:underline;color:var(--lv-ink)}
 main > .lv-foldrow{margin:0 0 28px!important}
-main > .lv-foldrow .lv-fold{background:var(--lv-paper);min-height:44px;padding:4px 20px}
+main > .lv-foldrow .lv-fold{padding:2px 29px}
 
 /* 見出しだけが残った節は灰色にする */
 .lv-parent{border-left-color:var(--lv-rule)!important}
 .lv-parent::before,.lv-parent::after{background:var(--lv-rule)!important}
-.lv-parent > .lv-hd > .lv-disc{background:none;color:var(--k);border:1.5px solid currentColor;box-sizing:border-box}
-.lv-parent > .lv-hd > .lv-word{background:none;color:var(--k);box-shadow:inset 0 0 0 1.5px currentColor}
+.lv-parent > .lv-hd > .lv-word{background:none;color:var(--k);box-shadow:inset 0 0 0 1px var(--lv-rule)}
 
 /* ---- 目次の印 */
 #rs-nav a{position:relative}
@@ -21856,9 +21860,13 @@ main > .lv-foldrow .lv-fold{background:var(--lv-paper);min-height:44px;padding:4
 
 /* ---- 1000px 以下：バーは画面の下 */
 @media screen and (max-width:1000px){
-  :root{--lv-bar:50px}
+  :root{--lv-bar:44px}
   .lv-bar{position:fixed;left:0;right:0;top:auto;bottom:0;border-bottom:0;border-top:1px solid var(--lv-rule);box-shadow:0 -2px 10px rgba(13,43,62,.12);padding-bottom:env(safe-area-inset-bottom,0px)}
-  .lv-bar-in{padding:3px 8px;gap:6px;justify-content:center}
+  .lv-bar-in{padding:0 8px;gap:6px;justify-content:center}
+  .lv-bar.lv-mini{left:auto;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:0;border:0;background:none;box-shadow:none}
+  .lv-mini .lv-bar-in{display:none}
+  .lv-mini .lv-mini-b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--lv-rule);background:var(--lv-paper);color:var(--k,var(--lv-ink));font:inherit;font-size:17px;font-weight:700;
+    line-height:1;box-shadow:0 2px 8px rgba(13,43,62,.2);cursor:pointer}
   .lv-bar-t,.lv-jump output{display:none}
   body.eh #rs-burger{bottom:calc(var(--lv-bar) + 10px + env(safe-area-inset-bottom,0px))}
   .rv-root .rv-fab{bottom:calc(var(--lv-bar) + 10px + env(safe-area-inset-bottom,0px))}
@@ -21875,21 +21883,23 @@ main > .lv-foldrow .lv-fold{background:var(--lv-paper);min-height:44px;padding:4
   .lv-sec::before,.lv-blk::before{content:"";position:absolute;z-index:2;left:calc(-1*var(--lv-band));top:0;bottom:0;width:var(--lv-band);background:var(--kb);pointer-events:none}
   .lv-word{margin-left:.35em;font-size:13.6px}
   .lv-tab{font-size:14px}
-  .lv-bar-in{padding:3px 6px;gap:4px}
+  .lv-bar-in{padding:0 4px;gap:2px}
   .lv-seg{flex:1;gap:0;padding:0;min-width:0}
-  .lv-seg button{flex:1 1 auto;padding:2px 4px;min-height:44px;font-size:12.5px;letter-spacing:-.01em}
-  .lv-seg button small{display:block;margin:1px 0 0;font-size:11.5px}
-  .lv-jump{gap:4px;margin:0}
-  .lv-jump button{padding:2px 2px;min-height:44px;font-size:12px;white-space:normal;width:34px}
+  .lv-seg button{flex:1 1 auto;padding:0 4px;min-height:44px;font-size:12.5px;letter-spacing:-.02em}
+  .lv-seg button small{display:none}
+  .lv-seg button.lv-basic[aria-checked="true"] small,.lv-seg button.lv-expert[aria-checked="true"] small{display:inline;margin-left:.3em;font-size:11.5px}
+  .lv-seg{background:none}
+  .lv-jump{gap:0;margin:0}
+  .lv-tab.lv-short{margin-bottom:0;width:26px}
+  .lv-jump button{padding:0 2px;min-height:44px;font-size:11.5px;letter-spacing:-.03em}
   html[data-lv-view="all"] .lv-seg button{font-size:12px}
   .lv-card{margin-bottom:14px;padding:20px 16px 18px;border-radius:0}
   .lv-who{grid-template-columns:1fr;gap:10px}
-  .lv-foldrow{margin:.4rem 0!important}
   .lv-fold{min-height:44px}
   main > .lv-foldrow{margin:0 0 14px!important}
-  main > .lv-foldrow .lv-fold{border-radius:0;border-left:0;border-right:0;padding:4px 16px}
+  main > .lv-foldrow .lv-fold{border-radius:0;border-left:0;border-right:0;padding:2px 16px}
 }
-@media screen and (max-width:374px){.lv-seg button{font-size:11.5px;padding:3px 3px}.lv-seg button small{font-size:11px}}
+@media screen and (max-width:374px){html .lv-seg button,html[data-lv-view="all"] .lv-seg button{font-size:11px;padding:0 2px}.lv-jump button{font-size:10.5px;padding:0 1px}}
 
 /* ---- 印刷：いま選んでいる見え方のまま */
 @media print{
@@ -21916,15 +21926,15 @@ main > .lv-foldrow .lv-fold{background:var(--lv-paper);min-height:44px;padding:4
   var main=document.querySelector('main'); if(!main) return;
   var html=document.documentElement, EN=/^en/i.test(html.lang||'');
   var SYM={basic:'★',expert:'◆'};
-  var W=EN?{basic:'Must know',expert:'Expert',all:'Everything',bar:'View',seg:'Choose what to show',pl:function(n){return n+(n===1?' item':' items');},min:function(m){return 'about '+m+' min';},
-      prev:'Previous ★',next:'Next ★',ps:'← ★',ns:'★ →',std:'Standard',and:' and ',open:function(k,n){return 'Open '+n+' '+k+(n===1?' item':' items');},close:function(k,n){return 'Close '+n+' '+k+(n===1?' item':' items');},
+  var W=EN?{basic:'Must know',expert:'Expert',all:'Everything',bar:'View',seg:'Choose what to show',pl:function(n){return n+(n===1?' item':' items');},min:function(m){return 'reading time about '+m+' min';},
+      prev:'Previous ★',next:'Next ★',ps:'← ★',ns:'★ →',std:'Standard',and:' and ',one:'This section: ',open:function(k,n){return 'open '+n+' '+k+(n===1?' item':' items');},close:function(k,n){return 'close '+n+' '+k+(n===1?' item':' items');},
       cut:function(k,n){return '('+n+' '+k+' items omitted)';},ver:{basic:'★ Must-know version',expert:'◆ Expert version'},
       h:'How to read this page',s:'★ marks what to learn first, ◆ marks deeper material. Everything else is the standard (specialist exam) level. You can switch at any time in the bar.',
       who:{basic:['New to the topic (residents, nurses)','Read only the ★ parts'],all:['Specialist exam level (fellows)','Read everything'],expert:['Teachers and experts','Pick out the ◆ parts']},
       aud:{basic:'For newcomers',expert:'For experts'},
       keys:['start here if you are new','No mark','standard (specialist exam level)','going deeper'],rail:'Where the marks are',now:function(v){return 'Showing: '+v;}}
-    :{basic:'ここだけは押さえる',expert:'エキスパート',all:'すべて',bar:'読み方',seg:'表示する範囲を選ぶ',pl:function(n){return n+'か所';},min:function(m){return '約'+m+'分';},
-      prev:'前の★へ',next:'次の★へ',ps:'前の★',ns:'次の★',std:'標準',and:'と',open:function(k,n){return '＋ '+k+'の内容 '+n+' 項目を開く';},close:function(k,n){return '－ '+k+'の内容 '+n+' 項目をたたむ';},
+    :{basic:'ここだけは押さえる',expert:'エキスパート',all:'すべて',bar:'読み方',seg:'表示する範囲を選ぶ',pl:function(n){return n+'か所';},min:function(m){return '読む目安 約'+m+'分';},
+      prev:'前の★へ',next:'次の★へ',ps:'前の★',ns:'次の★',std:'標準',and:'と',one:'この節の',open:function(k,n){return k+'の内容 '+n+' 項目を開く';},close:function(k,n){return k+'の内容 '+n+' 項目をたたむ';},
       cut:function(k,n){return '（'+k+'の内容 '+n+' 項目は省略）';},ver:{basic:'★だけの版（ここだけは押さえる）',expert:'◆だけの版（エキスパート）'},
       h:'この資料の読み方',s:'★は初学者が最初に押さえる所、◆は専門家向けのさらに深い内容です。印の無い所は標準（専門医試験の水準）です。読む範囲は、読み方バーでいつでも切り替えられます。',
       who:{basic:['初めて学ぶ（レジデント、看護師）','★だけ読む'],all:['専門医試験の水準（フェロー）','すべて読む'],expert:['教える立場、専門家','◆を拾い読みする']},
@@ -21941,12 +21951,12 @@ main > .lv-foldrow .lv-fold{background:var(--lv-paper);min-height:44px;padding:4
   var NOTE=/(^|\s)(figread|rd-note|top)(\s|$)/, NOTE_T=/^\s*(出典|略語|図の読み方|表の読み方|Source|Abbreviat|How to read)/;
   function head(el,h,inh){
     var r={el:el,h:h,two:h.tagName==='H2',own:lv(h),show:{},at:h};
-    if(r.two){ h2=r; h3=null; r.up=null; r.eff=r.own||inh; lead=true; } else { h3=r; r.up=h2; r.eff=r.own||inh||(h2&&h2.own); if(h2) h2.has3=true; }
+    if(r.two){ h2=r; h3=null; r.up=null; r.eff=r.own||inh; r.ch=r; lead=true; } else { h3=r; r.up=h2; r.eff=r.own||inh||(h2&&h2.own); r.ch=h2; if(h2) h2.has3=true; }
     mark(r); recs.push(r);
   }
   function mark(r){ if(r.eff){ r.show[r.eff]=true; if(r.up) r.up.show[r.eff]=true; if(!r.h){ if(h3) h3.show[r.eff]=true; if(h2) h2.show[r.eff]=true; } } }
   function leaf(el,inh){
-    var c=h3||h2, r={el:el,own:lv(el),eff:lv(el)||inh||(c&&c.eff)||null,show:{},sec:c,at:el};
+    var c=h3||h2, r={el:el,own:lv(el),eff:lv(el)||inh||(c&&c.eff)||null,show:{},sec:c,ch:h2,at:el};
     var note=NOTE.test(el.className||'')||NOTE_T.test(el.textContent.slice(0,40));
     mark(r); r.note=note||/^H[4-6]$/.test(el.tagName)||(!el.textContent.trim()&&!el.querySelector('img,svg'));
     if(h2&&!h3&&!r.own&&!inh){                   /* 章の導入文は、章に★があれば「★だけ」でも残す */
@@ -21964,28 +21974,42 @@ main > .lv-foldrow .lv-fold{background:var(--lv-paper);min-height:44px;padding:4
       if(t==='H2'||t==='H3') return head(k,k,inh);
       if(k.classList.contains('eh-chap-h')&&k.querySelector('h2')) return head(k,k.querySelector('h2'),inh);
       if(t!=='FIGURE'&&t!=='TABLE'&&k.querySelector('h2,h3,[data-level]')){
-        if(lv(k)) owns.push({el:k,own:lv(k),i:recs.length}); return walk(k,lv(k)||inh);
+        if(lv(k)) owns.push({el:k,own:lv(k),sec:h3||h2,ch:h2}); return walk(k,lv(k)||inh);
       }
       leaf(k,inh);
-      if(lv(k)) owns.push({el:k,own:lv(k),i:recs.length-1});
+      if(lv(k)) owns.push({el:k,own:lv(k),sec:h3||h2,ch:h2});
     });
   }
   walk(main,null);
   recs=recs.filter(function(r){ return r.h||!r.el.matches('h1,.kicker,.sub,.meta,.tools'); });
   recs.forEach(function(r){ if(r.intro&&r.intro.show.basic&&(r.lead||r.intro.has3)) r.show.basic=true; });
-  recs.forEach(function(r){ if(r.h&&r.own) owns.push({el:r.h,own:r.own,rec:r}); });
+  recs.forEach(function(r){ if(r.h&&r.own) owns.push({el:r.h,own:r.own,rec:r,sec:r,ch:r.ch}); });
+  /* 「この章の3つ」は、章に★があれば★だけの表示でも見せる */
+  recs.forEach(function(r){ if(!r.h&&r.ch&&r.ch.show.basic&&r.el.matches('.eh-take')) r.show.basic=true; });
   if(!owns.length) return;
 
   /* ---- 帯と札。見出しの印は、次の見出しの手前までを1つの枠に入れる */
+  owns.sort(function(a,b){ return a.el===b.el?0:(a.el.compareDocumentPosition(b.el)&4?-1:1); });
+  /* 札は節ごとに最初の1つ。同じ節の2つめからは記号だけ。対象の読み手の言葉は、章ごと、印ごとに最初の札だけ */
+  var done=[], said=[];
+  function first(list,k,l){ if(list.some(function(x){return x[0]===k&&x[1]===l;})) return false; list.push([k,l]); return true; }
+  function label(tag,cls,o,short){
+    var n=W[o.own], a=!short&&first(said,o.ch,o.own)?W.aud[o.own]:'', b=sign(tag,cls+(short?' lv-short':''),o.own,SYM[o.own]+(short?'':' '+n),n+(a?(EN?', ':'、')+a:''));
+    if(a) b.setAttribute('data-a',a); return b;
+  }
+  var FRAME='figure,table,.tablewrap,.rs-tw,.box,details,.eh-take';
   owns.forEach(function(o){
-    var name=W[o.own], r=o.rec;
+    var r=o.rec;
     if(!r){
-      var at=o.el.closest('.tablewrap,.rs-tw')||o.el, b=mk('div',(at.parentNode.classList.contains('rd')?'rd ':'')+'lv-blk lv-'+o.own);
-      at.parentNode.insertBefore(b,at); var tb=sign('div','lv-tab',o.own,SYM[o.own]+' '+name,name+(EN?', ':'、')+W.aud[o.own]); tb.setAttribute('data-a',W.aud[o.own]); b.appendChild(tb); b.appendChild(at); o.box=b; return;
+      var at=o.el.closest('.tablewrap,.rs-tw')||o.el; o.box=at;
+      if(o.sec&&o.sec.eff===o.own) return;       /* 同じ印の節の中では、くり返さない */
+      var b=mk('div',(at.parentNode.classList.contains('rd')?'rd ':'')+'lv-blk lv-'+o.own+(at.matches(FRAME)||at.querySelector(FRAME)?'':' lv-plain'));
+      at.parentNode.insertBefore(b,at); b.appendChild(label('div','lv-tab',o,!first(done,o.sec,o.own))); b.appendChild(at); o.box=b;
+      /* 札が元の枠の上辺に乗るように、枠までの上の余白を取る */
+      for(var e=at;e&&!b.classList.contains('lv-plain');e=[].slice.call(e.children).filter(function(x){return !/^(STYLE|SCRIPT)$/.test(x.tagName);})[0]){ e.classList.add('lv-top0'); if(e.matches('figure,table,.box,details,.eh-take')) break; }
+      return;
     }
-    r.h.classList.add('lv-hd','lv-'+o.own);
-    r.h.insertBefore(sign('span','lv-disc',o.own,SYM[o.own]),r.h.firstChild);
-    var wd=sign('span','lv-word',o.own,name,name+(EN?', ':'、')+W.aud[o.own]); wd.setAttribute('data-a',W.aud[o.own]); r.h.appendChild(wd);
+    r.h.classList.add('lv-hd','lv-'+o.own); r.h.appendChild(label('span','lv-word',o,false));
     var ch=r.two&&r.h.closest('section');
     if(ch){ ch.classList.add('lv-chap','lv-'+o.own); o.box=ch; return; }
     var s=mk('div',(r.el.parentNode.classList.contains('rd')?'rd ':'')+'lv-sec lv-'+o.own), n=r.el;
@@ -22009,7 +22033,7 @@ main > .lv-foldrow .lv-fold{background:var(--lv-paper);min-height:44px;padding:4
   function figs(el){ var s='figure,table'; return (el.matches(s)?1:0)+[].slice.call(el.querySelectorAll(s)).filter(function(f){return !f.parentElement.closest(s);}).length; }
   function minutes(v){
     var c=0,f=0; recs.forEach(function(r){ if(r.el.closest('.eh-refs')||(v!=='all'&&!r.show[v])) return; f+=figs(r.el); if(!r.el.matches('figure,table')) c+=chars(r.el); });
-    return Math.max(1,Math.round(c/500+f*.5));
+    var m=Math.max(1,Math.round(c/500+f*.5)); return m<20?m:Math.round(m/10)*10;
   }
   function count(v){ return owns.filter(function(o){return o.own===v;}).length; }
   var N={basic:count('basic'),expert:count('expert')}, M={basic:minutes('basic'),all:minutes('all')};
@@ -22020,9 +22044,9 @@ main > .lv-foldrow .lv-fold{background:var(--lv-paper);min-height:44px;padding:4
   bar.setAttribute('role','region'); bar.setAttribute('aria-label',W.bar); seg.setAttribute('role','radiogroup'); seg.setAttribute('aria-label',W.seg);
   bin.appendChild(mk('span','lv-bar-t',W.bar));
   VIEWS.forEach(function(v){
-    var b=mk('button',v==='all'?'':'lv-'+v,v==='all'?W.all:''), t=v==='basic'?W.pl(N[v])+'・'+W.min(M.basic):v==='expert'?W.pl(N[v]):W.min(M.all);
+    var b=mk('button',v==='all'?'':'lv-'+v,v==='all'?W.all:''), t=v==='all'?'':W.pl(N[v]);
     if(v!=='all'){ b.appendChild(mk('i','',SYM[v])); b.appendChild(document.createTextNode(' '+W[v])); b.title=W.aud[v]; }
-    b.type='button'; b.setAttribute('role','radio'); b.appendChild(document.createTextNode(' ')); b.appendChild(mk('small','',t));
+    b.type='button'; b.setAttribute('role','radio'); if(t){ b.appendChild(document.createTextNode(' ')); b.appendChild(mk('small','',t)); }
     b.addEventListener('click',function(){ set(v); }); segs[v]=b; seg.appendChild(b);
   });
   seg.addEventListener('keydown',function(e){
@@ -22038,7 +22062,16 @@ main > .lv-foldrow .lv-fold{background:var(--lv-paper);min-height:44px;padding:4
     });
     out.setAttribute('aria-hidden','true'); bin.appendChild(jump);
   }
-  bar.appendChild(bin); bar.appendChild(live);
+  var mini=mk('button','lv-mini-b'); mini.type='button'; mini.addEventListener('click',function(){ small(false); segs[view].focus({preventScroll:true}); });
+  bar.appendChild(bin); bar.appendChild(mini); bar.appendChild(live);
+  /* スマホ：下へ読み進めている間は丸いボタンに縮め、上へ戻すと開く。ボタンで飛んだときは縮めない */
+  var quiet=0, lastY=window.scrollY;
+  function small(on){ bar.classList.toggle('lv-mini',on); lastY=window.scrollY; }
+  function still(){ quiet=Date.now()+700; }
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY; if(Date.now()<quiet){ lastY=y; return; }
+    if(y<300||y<lastY-12) small(false); else if(y>lastY+40) small(true);
+  },{passive:true});
   var wrap=main.closest('.eh-wrap')||main;
   wrap.parentNode.insertBefore(bar,wrap);
 
@@ -22096,7 +22129,7 @@ main > .lv-foldrow .lv-fold{background:var(--lv-paper);min-height:44px;padding:4
   /* ---- 移動 */
   function line(){ return window.innerWidth>1000?64:12; }
   function to(el,top){ window.scrollBy({top:el.getBoundingClientRect().top-top,behavior:'instant'}); }
-  function go(o){ to(o.box,line()); o.box.classList.remove('lv-flash'); void o.box.offsetWidth; o.box.classList.add('lv-flash'); }
+  function go(o){ still(); to(o.box,line()); o.box.classList.remove('lv-flash'); void o.box.offsetWidth; o.box.classList.add('lv-flash'); }
   function hop(d){
     var L=line(), b=owns.filter(function(o){return o.own==='basic'&&o.box.getClientRects().length;}), t=null;
     b.forEach(function(o){ var y=o.box.getBoundingClientRect().top; if(d>0?(y>L+8&&!t):(y<L-8)) t=o; });
@@ -22105,18 +22138,26 @@ main > .lv-foldrow .lv-fold{background:var(--lv-paper);min-height:44px;padding:4
 
   /* ---- 切り替え：隠した所は、続きごとに1行にまとめる */
   var runs=[];
-  function full(el){ return recs.every(function(r){ return r.off0||!el.contains(r.el); }); }
-  function spot(r){ var e=r.el; while(e.parentElement!==main&&full(e.parentElement)) e=e.parentElement; return e; }
+  function endOf(c){                             /* 節の終わり：章の枠があればその末尾、無ければ次の h2 の手前 */
+    var s=c&&c.h.closest('section'); if(s) return {p:s,b:null};
+    var last=recs.filter(function(r){return r.ch===c;}).pop().el; while(last.parentElement!==main) last=last.parentElement; return {p:main,b:last.nextSibling};
+  }
   function build(){
     runs.forEach(function(x){ x.row.remove(); }); runs=[];
     recs.forEach(function(r){ r.off0=view!=='all'&&!r.show[view]; r.run=null; });
     if(view==='all') return;
-    var last=null, key=null;
-    recs.forEach(function(r){
-      if(!r.off0){ last=null; return; }
-      var s=spot(r), p=s.parentElement; if(p.classList.contains('eh-chap-open')) p=p.parentElement;
-      if(!last||p!==key){ last={recs:[],open:false,at:s}; key=p; runs.push(last); }
-      last.recs.push(r); r.run=last;
+    var chs=[]; recs.forEach(function(r){ var c=chs[chs.length-1]; if(!c||c.ch!==r.ch){ c={ch:r.ch,recs:[]}; chs.push(c); } c.recs.push(r); });
+    var last=null;
+    chs.forEach(function(c){
+      var off=c.recs.filter(function(r){return r.off0;}), all=off.length===c.recs.length;
+      if(!off.length){ last=null; return; }
+      if(all&&last){ last.many=true; } else {     /* 章ごと隠れたものが続くときは1行にまとめる */
+        var x={recs:[],open:false,whole:all}, e;
+        if(all){ e=off[0].el; while(e.parentElement!==main) e=e.parentElement; x.p=main; x.b=e; } else { e=endOf(c.ch); x.p=e.p; x.b=e.b; }
+        runs.push(x); last=all?x:null; if(!all) last=null; var cur=x;
+      }
+      var run=all&&last?last:runs[runs.length-1];
+      off.forEach(function(r){ run.recs.push(r); r.run=run; });
     });
     /* 隠した所の中身が分かる言葉：見出しがあれば見出し、無ければ囲みの題、小見出し、図と表の番号 */
     function hint(r){
@@ -22131,13 +22172,16 @@ main > .lv-foldrow .lv-fold{background:var(--lv-paper);min-height:44px;padding:4
     }
     runs.forEach(function(x){
       var has={}, n=0, names=[];
-      x.recs.forEach(function(r){ if(r.h){ if(!r.up||!r.up.off0||r.up.run!==x) names.push(r.h.textContent.trim().replace(/^(§\d+)/,'$1 ')); return; } if(r.note) return; n++; has[r.eff||'std']=true; });
+      x.recs.forEach(function(r){ if(r.h){ if(x.whole?r.two:true) names.push(r.h.textContent.trim().replace(/^(§\d+)/,'$1 ')); return; } if(r.note) return; n++; has[r.eff||'std']=true; });
       if(!names.length) x.recs.forEach(function(r){ var t=hint(r); if(t&&names.indexOf(t)<0) names.push(t); });
       var k=[]; if(has.std||!n) k.push(W.std); ['basic','expert'].forEach(function(l){ if(has[l]) k.push(SYM[l]); });
       x.k=k.join(W.and); x.n=Math.max(1,n);
-      x.row=mk('div','lv-foldrow'); x.btn=mk('button','lv-fold'); x.btn.type='button'; x.btn.setAttribute('data-p',W.cut(x.k,x.n)); x.btn.setAttribute('data-n',names.join(EN?', ':'、')); x.names=names;
-      x.btn.addEventListener('click',function(){ x.open=!x.open; paint(); });
-      x.row.appendChild(x.btn); x.at.parentNode.insertBefore(x.row,x.at);
+      x.row=mk('div','lv-foldrow'); x.btn=mk('button','lv-fold'); x.btn.type='button'; if(!x.whole) x.k=W.one+x.k; x.btn.setAttribute('data-p',W.cut(x.k,x.n)); x.btn.setAttribute('data-n',names.join(EN?', ':'、')); x.names=names;
+      x.btn.addEventListener('click',function(){
+        var y=x.btn.getBoundingClientRect().top; still(); x.open=!x.open; paint();
+        if(x.open){ to(x.recs[0].el,line()+12); } else to(x.btn,y);      /* 開いたら、開いた所の先頭へ */
+      });
+      x.row.appendChild(x.btn); x.p.insertBefore(x.row,x.b);
     });
   }
   function paint(){
@@ -22161,8 +22205,8 @@ main > .lv-foldrow .lv-fold{background:var(--lv-paper);min-height:44px;padding:4
     var L=line(), a=null, y=0;
     if(!first&&main.getBoundingClientRect().top<0) recs.forEach(function(r){ if(!r.off&&r.el.getClientRects().length&&r.el.getBoundingClientRect().top<=L+60) a=r; });
     if(a) y=a.el.getBoundingClientRect().top;
-    if(a) runs.forEach(function(x){ var t=x.row.getBoundingClientRect().top; if(!x.open&&t<=L+60&&recs.indexOf(x.recs[0])>recs.indexOf(a)){ a=x.recs[0]; y=t; } });
     if(a&&mem&&Math.abs(window.scrollY-mem.at)<4){ a=mem.a; y=mem.y; }
+    still(); mini.className='lv-mini-b'+(v==='all'?'':' lv-'+v); mini.textContent=SYM[v]||(EN?'All':'全'); mini.setAttribute('aria-label',W.seg+(EN?' (':'（')+(W[v])+(EN?')':'）'));
     view=v; html.setAttribute('data-lv-view',v); build(); paint();
     if(v!=='all') owns.forEach(function(o){ if(o.own!==v) return; var d=o.el.closest('details'); while(d){ d.open=true; d=d.parentElement&&d.parentElement.closest('details'); } });
     VIEWS.forEach(function(k){ var on=k===v; segs[k].setAttribute('aria-checked',on?'true':'false'); segs[k].tabIndex=on?0:-1; whos[k].setAttribute('aria-pressed',on?'true':'false'); });
@@ -22175,7 +22219,7 @@ main > .lv-foldrow .lv-fold{background:var(--lv-paper);min-height:44px;padding:4
       var hold=function(){
         if(!a.off) return to(a.el,y);
         var s=a.h?null:a.sec; if(s&&!s.off) return to(s.el,L+12);
-        to(a.run.row,L+12);
+        var i=recs.indexOf(a), j=i; while(j<recs.length&&recs[j].off) j++; if(j>=recs.length){ j=i; while(j>0&&recs[j].off) j--; } to(recs[j].el,L+12);
       };
       hold(); mem={a:a,y:y,at:window.scrollY}; requestAnimationFrame(function(){ if(mem&&Math.abs(window.scrollY-mem.at)<200){ hold(); mem.at=window.scrollY; } });
     } else mem=null;

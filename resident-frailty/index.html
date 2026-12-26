@@ -3369,6 +3369,103 @@ body.eh .eh-refs{border-top:0}
 }
 /* ===== /教育用HTMLの共通の殻 ===== */
 </style>
+<style id="look-css" data-v="1">
+/* 表、結論の一文、図の題、字の下限 */
+/* ---------- ① 表 ---------- */
+@media screen{
+  body main table.tb{font-size:14px; line-height:1.65}
+  /* 見出し行を画面に張り付ける。枠の overflow を外さないと sticky は効かない。枠に収まらない表だけスクリプトが .tb-over を付けて横送りに戻す */
+  body main .tablewrap:has(table.tb), body main .rs-tw:has(> table.tb){overflow:visible}
+  body main .rs-tw.tb-over:has(> table.tb){overflow-x:auto}
+  body main .rs-tw > table.tb > thead th{position:sticky; top:var(--tb-top,0px); z-index:3}
+  body main .rs-tw.tb-over > table.tb > thead th{top:0}
+  body main .rs-tw > table.tb-h2 > thead th{position:static}
+  body main .rs-tw > table.tb > tbody > tr:last-child > :first-child{border-bottom-left-radius:9px}
+  body main .rs-tw > table.tb > tbody > tr:last-child > :last-child{border-bottom-right-radius:9px}
+}
+@media screen and (min-width:1001px){ html:has(.lv-bar){--tb-top:55px} }  /* 実際の高さはスクリプトが測って上書きする */
+@media screen and (max-width:1000px){
+  body main .rs-tw > table.tb:not(.tb-w){min-width:0; width:100%}
+}
+@media screen and (max-width:600px){
+  body main table.tb :is(th,td){padding:.55rem .6rem; white-space:normal; overflow-wrap:anywhere}
+  /* 3列まで：画面の幅に収めて折り返す */
+  body main table.tb:not(.tb-w) > * > tr > :first-child:not([colspan],.tb-nc){min-width:4.6em}
+  body main table.tb:not(.tb-w) > * > tr > :not(:first-child):not([colspan]){min-width:4.9em}   /* 「RCT」「2,384例」が途中で折れない幅 */
+  /* 4列以上：1列目を固定。残りの列は「画面に2列ずつ」の幅にそろえ、列の切れ目で止める（途中で切れた列が1列目の横に残らない） */
+  body main .rs-tw:has(> table.tb-w){container-type:inline-size; overflow-x:auto; --tb-c1:6.1rem; scroll-padding-left:var(--tb-c1); overscroll-behavior-x:contain}
+  body main .rs-tw.tb-snap:has(> table.tb-w){scroll-snap-type:x proximity}   /* 指で触れてから。最初から効かせると、読み込みの途中で右へ送られることがある */
+  body main .rs-tw > table.tb-w{border-collapse:separate; border-spacing:0; table-layout:fixed; min-width:0!important; width:calc(var(--tb-c1) + (var(--tb-n,4) - 1)*(100cqw - var(--tb-c1))/2 + var(--tb-s,0)*4.9rem)!important}   /* 教材ごとの「width:52rem!important」に負けると、列の幅が0になる */
+  body main table.tb-w > thead > tr > :first-child{width:var(--tb-c1)}
+  /* 文の長い列（tb-x2）は1画面に1列の幅。半分の幅に折ると、行が縦に伸びて空きだらけになる */
+  body main table.tb-w > thead > tr > .tb-x2{width:calc(100cqw - var(--tb-c1))}
+  body main table.tb-w > thead > tr > .tb-x0{width:4.9rem}
+  body main table.tb-w > * > tr > :not(:first-child){scroll-snap-align:start}
+  body main table.tb-w > * > tr > :first-child:not([colspan],.tb-nc){position:sticky; left:0; z-index:2; border-right:1px solid #c3d5de; background-color:var(--bg,#fff)}
+  body main table.tb-w > tbody > tr:nth-child(even) > td:first-child:not([colspan],.tb-nc){background-color:var(--bg,#fff); background-image:linear-gradient(var(--stripe),var(--stripe))}
+  body main .rs-tw > table.tb-w > thead > tr > :first-child{z-index:4; background-color:var(--th-bg)}
+  body main .rs-tw.tb-moved > table.tb-w > * > tr > :first-child:not([colspan],.tb-nc){box-shadow:6px 0 8px -6px rgba(13,43,62,.38)}
+  body main .rs-tw.tb-moved > table.tb-w > thead > tr > :first-child:not([colspan],.tb-nc){box-shadow:inset 0 -2px 0 var(--accent), 6px 0 8px -6px rgba(13,43,62,.38)}
+  body main table.tb-w > caption{position:sticky; left:0; width:100cqw; box-sizing:border-box}
+  body main table.tb-w > caption::after{content:"横に送れます ›"; display:inline-block; margin-left:.7em; padding:0 .6rem; border-radius:999px; background:var(--accent-soft,#e8f4fa); color:#0a6e96; font-size:12px; font-weight:500; line-height:1.75; white-space:nowrap; vertical-align:1px}
+  html[lang="en"] body main table.tb-w > caption::after{content:"Swipe ›"}
+  /* 横に送る表の見出し行：枠の中では sticky が効かないので、同じ見出しの帯を上に出す（文字は data-t から描く。検索やコメントの文字には混ざらない） */
+  body main .tb-head{position:sticky; top:0; height:0; z-index:5; overflow:visible; pointer-events:none}
+  body main .tb-head[hidden]{display:none}
+  .tb-head-in{overflow:hidden; border-inline:1px solid var(--rule,#d5e3ea); background:var(--th-bg); box-shadow:inset 0 -2px 0 var(--accent), 0 3px 6px -3px rgba(13,43,62,.25)}
+  .tb-head-row{display:flex; position:relative}
+  .tb-head-row > span{box-sizing:border-box; flex:none; padding:.55rem .6rem; font-size:14px; font-weight:700; line-height:1.65; color:var(--navy); overflow-wrap:anywhere; word-break:auto-phrase}
+  .tb-head-row > span::before{content:attr(data-t)}
+  .tb-head-row > span:first-child{position:relative; z-index:1; background:var(--th-bg); border-right:1px solid #c3d5de; box-shadow:inset 0 -2px 0 var(--accent)}
+}
+@media print{ .tb-head{display:none!important} }
+
+/* ---------- ② 節の頭の結論は最初の一文だけ ----------
+   続きは無印の段落なので、ふつうの本文の組みになる */
+@media screen{ body main .rd .rd-lead.rd-one{margin-bottom:.6em} }
+@media print{ body main .rd .rd-lead.rd-one{break-after:avoid; page-break-after:avoid} }
+
+/* ---------- ③ 図の題を上に（表の題と同じ字の大きさと色）。注は下に残す ---------- */
+body main figure > figcaption.fig-ttl{margin:0 0 .75rem; padding:0 0 .55rem; border-top:0; border-bottom:1px solid var(--line); font-size:.92rem; line-height:1.6; font-weight:700; color:var(--navy); text-align:left; break-after:avoid; page-break-after:avoid; break-inside:avoid}
+body main figure > figcaption.fig-ttl b{color:inherit; font-weight:700}
+/* 図の右上の「もう一度」ボタンの下に題の1行目が入らないよう、右をあける */
+@media screen{ figure:has(> :is(.mo-replay,.vf-zoom)) > figcaption.fig-ttl::before{content:""; float:right; width:6.6rem; height:1.1rem} }
+/* 図ごとの決まり（span を1行ずつ置くなど）が題の番号に効かないようにする */
+body main figcaption.fig-ttl > :is(.fig-no,.fig-sep){display:inline!important; position:static!important; float:none!important; margin:0!important; padding:0!important; border:0!important; background:none!important; font-size:inherit!important; width:auto!important}
+body main figcaption.fig-ttl .fig-sep > [hidden]{display:none!important}
+.fig-ttl .fig-no{color:var(--accent)}
+.fig-ttl .fig-sep::before{content:"｜"; color:var(--muted); font-weight:400}
+body main figure > figcaption.fig-note{font-size:13px; line-height:1.7}
+body main figure > figcaption.fig-note::before, body main figure > figcaption.fig-note::after{content:none!important}   /* 題に付く札を、注でくり返さない */
+body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padding-bottom:.9rem}
+
+/* ---------- ④ 小さい字の下限 12px（画面） ---------- */
+.src-m{margin-left:.1em!important}
+.src-m + .src-m{margin-left:.25em!important}
+.src-e{margin-right:.35em}
+@media screen{
+  body .src, body td .src{font-size:12px}
+  body .lk-min{font-size:12px!important}       /* 上の決まりに無い小さい字：スクリプトが測って付ける */
+  body main h2:not(#refs) + p::before, body main p.tb-memo::before, body main .gx-mk::before, body main .gx-mk::after, body main table td::before, body main table caption::after{font-size:12px}
+  body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
+  body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
+  body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
+  body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
+}
+@media screen and (max-width:600px){
+  body table .src{white-space:normal}
+  body main .src{white-space:normal; word-break:keep-all; overflow-wrap:anywhere}   /* 長い札は、空白で折る */
+  body .eh-chap-k, html body .lv-jump button{font-size:12px; padding:0 3px}
+  html body .lv-seg button, html[data-lv-view] body .lv-seg button{font-size:12px}
+  html body .lv-seg button.lv-basic[aria-checked="true"] small, html body .lv-seg button.lv-expert[aria-checked="true"] small{font-size:12px}
+}
+/* 幅380px以下の画面で、頁が横にはみ出さないように */
+@media screen and (max-width:380px){
+  body .enk .ak-key span{white-space:normal}
+  body .eh-kpis .eh-kpi{min-width:0; padding-left:12px; padding-right:12px}
+}
+</style>
 <style id="irl-css">
 /* 絵の札を本文と同じ文字で重ねる（2026-12-14） */
 .irl{container-type:inline-size;line-height:1.6;margin:0}
@@ -3411,7 +3508,7 @@ body.eh .eh-refs{border-top:0}
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ GERIATRIC CRITICAL CARE</p>
     <h1 id="top"><span style="display:inline-block">フレイルと</span><span style="display:inline-block">高齢重症患者</span><small>年齢ではなく予備能で語る。入室前の生活でCFSをつけ、何点で切ったかを添え、SOFAと掛けて判断し、治療の上限を項目単位で決める — フレイルとは、測る、何が予後を決めるか、判断と上限、病態ごとに、家族と退院、落とし穴</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-26</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <button class="eh-btn" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3485,6 +3582,7 @@ body.eh .eh-refs{border-top:0}
 
 <p>フレイルは高齢者版の重症度スコアではありません。年齢とも併存疾患とも障害とも別のもので、ストレスから戻ってこられるかを表す予備能です。</p>
 <figure class="fig ts-fig cxmap cx-fig fr3-fig1" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図1</span><span class="fig-sep"><span hidden>. </span></span>フレイルは予備能 — 集中治療が稼いだ時間の先に、戻る力が残っているか</figcaption>
 <style id="cx-frlb1">.frlb1 {
   --frlb1-gap: 1.5rem;
   --frlb1-outcome-gap: .65rem;
@@ -4017,29 +4115,29 @@ figure.fr3-fig1.fig > figcaption { color:var(--ts-sub); }
 <p class="pf-cap">左（スマホでは上）が予備能の残る太ももの断面、右（スマホでは下）がフレイルの断面。予備能は筋肉だけではないが、目に見える例として筋肉の量と質で示した</p>
 <!--/pfx:fr1-->
 <p class="fr3-source">出典　本文1-1。断面はAnatomy Atlasesの大腿横断面を参照した模式図。</p>
-<figcaption>図1. フレイルは予備能 — 集中治療が稼いだ時間の先に、戻る力が残っているか</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">本文の1-1の記載をもとに作図。略語：CFS＝Clinical Frailty Scale（臨床フレイル尺度）。</p>
 <p class="figread"><strong>図の読み方</strong> — 左から右へ読みます。集中治療は肩代わりで時間を稼ぐだけで、戻れるかどうかを分けるのは真ん中の札（残っている回復力）です。その量を測るのがフレイルです。いちばん下の絵は、目に見える予備能の例として太ももの断面を並べたもので、左は厚い筋肉が残り、右はやせた筋肉に脂肪が入り込んでいます。</p>
 
 
 <h3 id="rs-s1-1" data-level="basic">1-1. 定義</h3>
-<p class="rd-lead">フレイル（frailty）は、予備能が減って有害な転帰を招きやすくなった状態です<span class="src vault">ICM2024</span>。</p>
-<p>減るのは生物学的な予備能と生理学的な予備能です。有害な転帰には障害と依存、転倒があり、長期ケアの必要と死亡も含みます。サルコペニアや認知機能低下、認知症と密接に関連します<span class="src vault">ICM2024</span>。</p>
+<p class="rd-lead rd-one">フレイル（frailty）は、予備能が減って有害な転帰を招きやすくなった状態です。<span class="src vault src-m src-e">ICM2024</span></p>
+<p>減るのは生物学的な予備能と生理学的な予備能です。有害な転帰には障害と依存、転倒があり、長期ケアの必要と死亡も含みます。サルコペニアや認知機能低下、認知症と密接に関連します。<span class="src vault src-m src-e">ICM2024</span></p>
 <p>ICUでフレイルが大事なのは、「この患者はストレスから戻ってこられるか」という問いに最も近い指標だからです。集中治療は、急性の生理学的な破綻を器械と薬で肩代わりして、患者自身の回復力が戻るまでの時間を稼ぐ治療です。稼いだ時間の先に回復力が残っていなければ、肩代わりは肩代わりのままで終わります。フレイルはその「残っている回復力」の量です。</p>
 <div class="tablewrap">
-<table class="wide">
+<table class="wide tb">
 <caption>表1｜フレイルと混同されやすい3つの概念</caption>
 <thead><tr><th>概念</th><th>中身</th><th>フレイルとの関係</th></tr></thead>
 <tbody>
-<tr><td>併存疾患<br>comorbidity</td><td>2つ以上の慢性疾患を持っていること</td><td>別の概念。糖尿病と高血圧のある75歳が2人いても、一方は自立して活動的、他方は日常生活を家族に頼っていて、回復の見込みも違う<span class="src vault">ICM2024</span></td></tr>
+<tr><td>併存疾患<br>comorbidity</td><td>2つ以上の慢性疾患を持っていること</td><td>別の概念。糖尿病と高血圧のある75歳が2人いても、一方は自立して活動的、他方は日常生活を家族に頼っていて、回復の見込みも違う<span class="src vault">ICM<wbr>2024</span></td></tr>
 <tr><td>障害<br>disability</td><td>機能の欠損そのもの（歩けない、食べられない）</td><td>結果であって予備能そのものではない。フレイルは「まだ欠損していないが、次のストレスで欠損する」状態を含む</td></tr>
-<tr><td>加齢<br>ageing</td><td>暦年齢</td><td>相関するだけの別の軸。フレイルの相対的な悪影響はむしろ65歳未満で最大（調整HR 1.73）<span class="src vault">Mehta CCM2025</span></td></tr>
+<tr><td>加齢<br>ageing</td><td>暦年齢</td><td>相関するだけの別の軸。フレイルの相対的な悪影響はむしろ65歳未満で最大（調整HR 1.73）<span class="src vault">Mehta CCM<wbr>2025</span></td></tr>
 </tbody>
 </table>
 <p class="rbfrail-abbr">略語：HR＝hazard ratio（ハザード比）。</p>
 </div>
-<p>背後には測れる生物学的な変化があります<span class="src vault">VIP2 ICM2022</span>。</p>
+<p>背後には測れる生物学的な変化があります。<span class="src vault src-m src-e">VIP2 ICM2022</span></p>
 <ul>
 <li>筋量と筋力の低下（サルコペニア）</li>
 <li>慢性の低レベルの炎症（inflammaging）。肺炎でも発熱せず、敗血症でも白血球が上がらないことがあります</li>
@@ -4047,12 +4145,13 @@ figure.fr3-fig1.fig > figcaption { color:var(--ts-sub); }
 <li>多剤併用</li>
 <li>低栄養</li>
 </ul>
-<p>これらが同時に少しずつ進んでいる状態です。転倒とせん妄、失禁と褥瘡、多剤併用は別々の問題に見えます。老年医学ではこれらを老年症候群と呼び、同じ根から出た枝として扱います。対策も個々の症状より、離床と栄養、薬の見直しという共通の土台に向けます。BMI（body mass index：体格指数）が正常から高値なのに筋力が弱いサルコペニア肥満も、見落としやすい型です<span class="src vault">Ling ICM2026</span>。高齢者の低栄養は、身体と認知機能の障害や合併症と結びつきます。在院日数とQOL（quality of life：生活の質）にも響きます。ただし有病率は使う診断基準で大きく変わり、フレイルと同じ定義の問題を抱えています<span class="src ext">Cruz-Jentoft NEJM2025</span>。</p>
+<p>これらが同時に少しずつ進んでいる状態です。転倒とせん妄、失禁と褥瘡、多剤併用は別々の問題に見えます。老年医学ではこれらを老年症候群と呼び、同じ根から出た枝として扱います。対策も個々の症状より、離床と栄養、薬の見直しという共通の土台に向けます。BMI（body mass index：体格指数）が正常から高値なのに筋力が弱いサルコペニア肥満も、見落としやすい型です。<span class="src vault src-m src-e">Ling ICM2026</span>高齢者の低栄養は、身体と認知機能の障害や合併症と結びつきます。在院日数とQOL（quality of life：生活の質）にも響きます。ただし有病率は使う診断基準で大きく変わり、フレイルと同じ定義の問題を抱えています。<span class="src ext src-m src-e">Cruz-Jentoft NEJM2025</span></p>
 
 <h3 id="rs-s1-2" data-level="basic">1-2. CFSの9段階</h3>
-<p class="rd-lead">CFSは1（非常に健常）から9までの9段階の全体観スケールです（図2）<span class="src vault">ICM2024</span><span class="src jp">JAAM2025</span>。</p>
+<p class="rd-lead rd-one">CFSは1（非常に健常）から9までの9段階の全体観スケールです（図2）。<span class="src vault src-m">ICM2024</span><span class="src jp src-m src-e">JAAM2025</span></p>
 <p>老衰の最終段階は8で、9はがんなどで生命予後が短い状態を指します。9を「最も重度のフレイル」とは読みません。論文では何段階版を使っているかまで確かめます。</p>
 <figure class="fig ts-fig cx-fig fr3-fig2" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図2</span><span class="fig-sep"><span hidden>. </span></span>CFSは1段ずつ上がる階段で、上へ行くほど予備能が減る。</figcaption>
 <style>
 figure.fr3-fig2.fig { background:var(--ts-paper); color:var(--ts-ink); }
 figure.fr3-fig2.fig > figcaption { color:var(--ts-sub); }
@@ -4177,12 +4276,12 @@ figure.fr3-fig2 .fr3-stairs .rbfrail1-stairs {
 </script>
 </div>
 <p class="fr3-figure-source">出典　本文1-2と図の読み方（JAAM2025）</p>
-<figcaption>図2. CFSは1段ずつ上がる階段で、上へ行くほど予備能が減る。略語：CFS＝Clinical Frailty Scale（臨床フレイル尺度）。</figcaption>
+<figcaption class="fig-note">略語：CFS＝Clinical Frailty Scale（臨床フレイル尺度）。</figcaption>
 </figure>
-<p class="figread"><strong>図の読み方</strong> — 2は杖なしで自立、5あたりから支えが要りはじめ、8は寝たきりに近づきます。右端の9だけは階段の続きではなく、疾患のために生命予後が短い状態です<span class="src jp">JAAM2025</span>。区分の切り方は研究ごとに違います。ANZICS（Australian and New Zealand Intensive Care Society：豪州・ニュージーランド集中治療学会）のレジストリは、9を除いた8段階版で運用しています。OPTPRESSはCFS 2.0を≤4／5–6／≥7の3区分で使いました<span class="src vault">OPTPRESS CCM2026</span>。OPTPRESSは、日本の65歳以上の敗血症性ショックで目標血圧を比べたRCT（randomized controlled trial：ランダム化比較試験）です。家族には点数より階段の絵を見せます。「入院前の生活はこのどのあたりでしたか」と尋ねると、迷わず段を指せることが多くなります。</p>
-<p>点数は絵ではなく各段の説明文に合わせて決めます。作者の手引き（CFS 2.0）での段の目安は表2のとおりです<span class="src ext">Rockwood CGJ2020</span>。</p>
+<p class="figread"><strong>図の読み方</strong> — 2は杖なしで自立、5あたりから支えが要りはじめ、8は寝たきりに近づきます。右端の9だけは階段の続きではなく、疾患のために生命予後が短い状態です。<span class="src jp src-m src-e">JAAM2025</span>区分の切り方は研究ごとに違います。ANZICS（Australian and New Zealand Intensive Care Society：豪州・ニュージーランド集中治療学会）のレジストリは、9を除いた8段階版で運用しています。OPTPRESSはCFS 2.0を≤4／5–6／≥7の3区分で使いました。<span class="src vault src-m src-e">OPTPRESS CCM2026</span>OPTPRESSは、日本の65歳以上の敗血症性ショックで目標血圧を比べたRCT（randomized controlled trial：ランダム化比較試験）です。家族には点数より階段の絵を見せます。「入院前の生活はこのどのあたりでしたか」と尋ねると、迷わず段を指せることが多くなります。</p>
+<p>点数は絵ではなく各段の説明文に合わせて決めます。作者の手引き（CFS 2.0）での段の目安は表2のとおりです。<span class="src ext src-m src-e">Rockwood CGJ2020</span></p>
 <div class="tablewrap" id="rbfrail-t2">
-<table class="wide">
+<table class="wide tb">
 <caption>表2｜CFS 2.0 の段の目安</caption>
 <thead><tr><th>段</th><th>名前（CFS 2.0）</th><th>目安</th></tr></thead>
 <tbody>
@@ -4197,16 +4296,17 @@ figure.fr3-fig2 .fr3-stairs .rbfrail1-stairs {
 <tr><td class="num">9</td><td>Terminally ill</td><td>今の状態が基準時点より優先される唯一の段。基準時点で身の回りに全面介助が要った人は8とする</td></tr>
 </tbody>
 </table>
-<p class="rbfrail-abbr">4と5は「以前と比べてできなくなったこと」で判断し、もともとしなかったこと（例：銀行の手続き）は数えません。2つの段に同じくらい当てはまるときは重いほうをとります<span class="src ext">Rockwood CGJ2020</span>。略語：CFS＝Clinical Frailty Scale（臨床フレイル尺度）、ADL＝activities of daily living（日常生活動作）。</p>
+<p class="rbfrail-abbr">4と5は「以前と比べてできなくなったこと」で判断し、もともとしなかったこと（例：銀行の手続き）は数えません。2つの段に同じくらい当てはまるときは重いほうをとります。<span class="src ext src-m src-e">Rockwood CGJ2020</span>略語：CFS＝Clinical Frailty Scale（臨床フレイル尺度）、ADL＝activities of daily living（日常生活動作）。</p>
 </div>
-<p>急性期の入室判断の場では、CGA（comprehensive geriatric assessment：包括的高齢者評価）は時間がかかり患者の協力も要るのでできず、簡便な道具としてCFSが使われます<span class="src vault">ICM2024</span>。</p>
-<div class="box warn"><span class="label">注意 — 同じ「フレイル」が別の概念を指す</span><p>frailtyには2つの研究の系譜があります。米国系（Friedのfrailty phenotype）は要介護の手前の可逆的な状態で、日本では介護予防、健康寿命の政策に使われています。カナダ系（RockwoodのCFS）は老化の進行を含み、重度は老衰の最終段階で、英国のNHS（National Health Service：国民保健サービス）はエンドオブライフ・ケアの政策に用いています。ICUで使うCFSは後者で、同じ語が別の概念に使われていることが現場の誤解の最大の原因とされています<span class="src jp">JAAM2025</span>。</p></div>
+<p>急性期の入室判断の場では、CGA（comprehensive geriatric assessment：包括的高齢者評価）は時間がかかり患者の協力も要るのでできず、簡便な道具としてCFSが使われます。<span class="src vault src-m src-e">ICM2024</span></p>
+<div class="box warn"><span class="label">注意 — 同じ「フレイル」が別の概念を指す</span><p>frailtyには2つの研究の系譜があります。米国系（Friedのfrailty phenotype）は要介護の手前の可逆的な状態で、日本では介護予防、健康寿命の政策に使われています。カナダ系（RockwoodのCFS）は老化の進行を含み、重度は老衰の最終段階で、英国のNHS（National Health Service：国民保健サービス）はエンドオブライフ・ケアの政策に用いています。ICUで使うCFSは後者で、同じ語が別の概念に使われていることが現場の誤解の最大の原因とされています。<span class="src jp src-m src-e">JAAM2025</span></p></div>
 
 <h3 id="rs-s1-3">1-3. 落ち幅と戻り幅</h3>
-<p class="rd-lead">同じ重症疾患を受けても、フレイルな人は落ち幅が大きく戻り幅が小さくなります（図3）<span class="src vault">VIP2 ICM2022</span>。</p>
-<p>高齢者ではストレスに対する心拍応答が鈍ります。筋量が減るので、血清クレアチニンも見かけ上低く出ます。このためSOFAやSAPS II（Simplified Acute Physiology Score II：急性期の重症度の点数）は、高齢者の重症度を誤分類しえます<span class="src vault">VIP2 ICM2022</span>。</p>
-<div class="rd lv-wrap" data-level="expert"><p>改訂されたSOFA-2でも、高齢者の読み違いは残ります。MIMIC-IV（米国の公開ICUデータベース）の1施設64,015例では、ICU死亡のAUROC（area under the receiver operating characteristic curve：識別能の指標）は18〜44歳で0.85、75歳以上で0.72でした。高齢者では死亡を一貫して低く見積もっています<span class="src ext">SOFA-2年齢 CCM2026</span>。スコアの側の詳しい話は<a href="https://hiro-oka.github.io/icu-masterclass/resident-severity-scores/#rs-s6-3">重症度スコアと予後予測 6-3</a>が正本です。</p></div><!--/lv-wrap-->
+<p class="rd-lead rd-one">同じ重症疾患を受けても、フレイルな人は落ち幅が大きく戻り幅が小さくなります（図3）。<span class="src vault src-m src-e">VIP2 ICM2022</span></p>
+<p>高齢者ではストレスに対する心拍応答が鈍ります。筋量が減るので、血清クレアチニンも見かけ上低く出ます。このためSOFAやSAPS II（Simplified Acute Physiology Score II：急性期の重症度の点数）は、高齢者の重症度を誤分類しえます。<span class="src vault src-m src-e">VIP2 ICM2022</span></p>
+<div class="rd lv-wrap" data-level="expert"><p>改訂されたSOFA-2でも、高齢者の読み違いは残ります。MIMIC-IV（米国の公開ICUデータベース）の1施設64,015例では、ICU死亡のAUROC（area under the receiver operating characteristic curve：識別能の指標）は18〜44歳で0.85、75歳以上で0.72でした。高齢者では死亡を一貫して低く見積もっています。<span class="src ext src-m src-e">SOFA-2年齢 CCM2026</span>スコアの側の詳しい話は<a href="https://hiro-oka.github.io/icu-masterclass/resident-severity-scores/#rs-s6-3">重症度スコアと予後予測 6-3</a>が正本です。</p></div><!--/lv-wrap-->
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cx-frail cx-frail-recovery cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図3</span><span class="fig-sep"><span hidden>. </span></span>同じ重症疾患でも、頑健な人はほぼ元の生活機能まで戻り、フレイルな人は落ち幅が大きく戻り幅も小さい。</figcaption>
 
 <style data-cx-frail-style>
 figure.cx-frail, .cx-frail-scenes {
@@ -4375,29 +4475,29 @@ figure.cx-frail > figcaption { color: var(--ts-sub); font-size: .9rem; }
 </div>
   <p class="rbfrail2-note"><strong class="rbfrail2-note-label">FORECAST研究：</strong>6か月時点で<strong>CFSが入室時より悪化</strong>していた患者は45.3%</p>
 </div>
-<figcaption>図3. 同じ重症疾患でも、頑健な人はほぼ元の生活機能まで戻り、フレイルな人は落ち幅が大きく戻り幅も小さい。略語：CFS＝Clinical Frailty Scale（臨床フレイル尺度）。</figcaption>
+<figcaption class="fig-note">略語：CFS＝Clinical Frailty Scale（臨床フレイル尺度）。</figcaption>
 
 </figure>
-<p class="figread"><strong>図の読み方</strong> — ICUで議論する「助かるかどうか」は谷の底の話ですが、家族が知りたいのは右端がどこまで戻るかです。FORECAST研究（カナダの前向き多施設コホート）では入室時と比べて6か月時点でCFSが悪化していた患者が45.3%（Frailty Indexでは50.6%）で、約半数が戻っていません<span class="src vault">FORECAST ICM2024</span>。日本のICUで80代の40.0%が自宅に帰らないという数字の正体が、この下の曲線です<span class="src vault">JIPAD高齢者 ICM2024</span>。</p></div><!--/lv-wrap-->
+<p class="figread"><strong>図の読み方</strong> — ICUで議論する「助かるかどうか」は谷の底の話ですが、家族が知りたいのは右端がどこまで戻るかです。FORECAST研究（カナダの前向き多施設コホート）では入室時と比べて6か月時点でCFSが悪化していた患者が45.3%（Frailty Indexでは50.6%）で、約半数が戻っていません。<span class="src vault src-m src-e">FORECAST ICM2024</span>日本のICUで80代の40.0%が自宅に帰らないという数字の正体が、この下の曲線です。<span class="src vault src-m src-e">JIPAD高齢者 ICM2024</span></p></div><!--/lv-wrap-->
 <p>予備能は、複数の生理系の「あそび」の総量です。心血管系の代償と腎臓のクリアランス、筋の蛋白合成と免疫の急性期反応がその例です。1つの臓器だけを見ていては全体がつかめないので、CFSのような全体観の道具が単一の検査値より予後を言い当てる場面が出てきます。</p>
 <h3 id="rs-s1-4">1-4. ICUでどれくらい多いか</h3>
-<p class="rd-lead">成人のICU患者のおよそ3割がフレイルで、80歳以上では4割前後です（表3）<span class="src ext">Muscedere ICM2017</span>。</p>
+<p class="rd-lead rd-one">成人のICU患者のおよそ3割がフレイルで、80歳以上では4割前後です（表3）。<span class="src ext src-m src-e">Muscedere ICM2017</span></p>
 <p>どの研究でも、フレイルの人は亡くなる人が多く自宅に帰る人が少なくなります。</p>
 <div class="tablewrap">
-<table class="wide">
+<table style="--tb-n:5" class="wide tb tb-w">
 <caption>表3｜ICUのフレイルの頻度と転帰（原著）</caption>
-<thead><tr><th>研究</th><th>対象</th><th>フレイルの割合</th><th>転帰</th></tr></thead>
+<thead><tr><th>研究</th><th>対象</th><th>フレイルの割合</th><th class="tb-x2">転帰</th></tr></thead>
 <tbody>
-<tr><td>Muscedere ICM2017（メタ解析）<span class="src ext">Muscedere ICM2017</span></td><td>成人ICU、10研究3,030例</td><td class="num">30%</td><td>院内死亡RR 1.71、長期死亡RR 1.53、自宅への退院RR 0.59</td></tr>
-<tr><td>Bagshaw CMAJ2014<span class="src ext">Bagshaw CMAJ2014</span></td><td>カナダの前向きコホート、50歳以上421例</td><td class="num">32.8%</td><td>院内死亡32%対16%（調整OR 1.81）、1年死亡48%対25%（調整HR 1.82）、1年後に生活機能が依存71%対52%、再入院56%対39%</td></tr>
-<tr><td>VIP1（Flaatten ICM2017）<span class="src ext">Flaatten ICM2017</span></td><td>欧州、80歳以上5,021例</td><td class="num">43.1%</td><td>ICU死亡22.1%、30日死亡32.6%（全体）。フレイルは30日の死亡と独立して関連（HR 1.54、95%CI 1.38–1.73）</td></tr>
-<tr><td>VIP2（Guidet ICM2020）<span class="src ext">Guidet ICM2020</span></td><td>欧州、80歳以上3,920例</td><td class="num">40.2%</td><td>§3-1を参照</td></tr>
-<tr><td>Darvall MJA2019<span class="src ext">Darvall MJA2019</span></td><td>豪州とニュージーランド、80歳以上でCFSの記録があった15,613例</td><td class="num">39.7%</td><td>院内死亡17.6%対8.2%（調整OR 1.87）、新たな施設入所4.9%対2.8%（調整OR 1.61）</td></tr>
+<tr><td>Muscedere ICM2017（メタ解析）<span class="src ext">Muscedere ICM<wbr>2017</span></td><td>成人ICU、10研究3,030例</td><td class="num">30%</td><td>院内死亡RR 1.71、長期死亡RR 1.53、自宅への退院RR 0.59</td></tr>
+<tr><td>Bagshaw CMAJ2014<span class="src ext">Bagshaw CMAJ<wbr>2014</span></td><td>カナダの前向きコホート、50歳以上421例</td><td class="num">32.8%</td><td>院内死亡32%対16%（調整OR 1.81）、1年死亡48%対25%（調整HR 1.82）、1年後に生活機能が依存71%対52%、再入院56%対39%</td></tr>
+<tr><td>VIP1（Flaatten ICM2017）<span class="src ext">Flaatten ICM<wbr>2017</span></td><td>欧州、80歳以上5,021例</td><td class="num">43.1%</td><td>ICU死亡22.1%、30日死亡32.6%（全体）。フレイルは30日の死亡と独立して関連（HR 1.54、95%CI 1.38–1.73）</td></tr>
+<tr><td>VIP2（Guidet ICM2020）<span class="src ext">Guidet ICM<wbr>2020</span></td><td>欧州、80歳以上3,920例</td><td class="num">40.2%</td><td>§3-1を参照</td></tr>
+<tr><td>Darvall MJA2019<span class="src ext">Darvall MJA<wbr>2019</span></td><td>豪州とニュージーランド、80歳以上でCFSの記録があった15,613例</td><td class="num">39.7%</td><td>院内死亡17.6%対8.2%（調整OR 1.87）、新たな施設入所4.9%対2.8%（調整OR 1.61）</td></tr>
 </tbody>
 </table>
 <p class="rbfrail-abbr">フレイルの定義はおおむねCFS 5以上ですが、メタ解析には別の道具を使った研究も入っています。VIP1のHRは抄録では「30-day survival」と書かれていますが、向きはフレイルで死亡が増える方向です。略語：RR＝relative risk（相対リスク）、OR＝オッズ比、HR＝ハザード比、CI＝信頼区間、CFS＝臨床フレイル尺度、VIP＝Very old Intensive care Patients study（欧州の80歳以上のICU患者の研究）、ICU＝集中治療室。</p>
 </div>
-<p>75歳を超えるICU患者では約4割がフレイルという総説の見積もりも、これらとそろっています<span class="src ext">Moïsi AnnIntensiveCare2024</span>。割合が研究ごとに違うのは、対象の年齢と、どこで切ったかと、CFSを記録できた患者だけを数えたかが違うためです（§2-3、§2-4）。</p>
+<p>75歳を超えるICU患者では約4割がフレイルという総説の見積もりも、これらとそろっています。<span class="src ext src-m src-e">Moïsi AnnIntensiveCare2024</span>割合が研究ごとに違うのは、対象の年齢と、どこで切ったかと、CFSを記録できた患者だけを数えたかが違うためです（§2-3、§2-4）。</p>
 </section>
 
 <section class="rd eh-chap" data-part="1">
@@ -4408,9 +4508,10 @@ figure.cx-frail > figcaption { color: var(--ts-sub); font-size: .9rem; }
 <p>CFSは主観的な全体観スケールですが、聞くことを絞れば数分でつけられます。ただし、何を測っているか、どこで切るかをそろえないと、施設や年度のあいだで比べられません。</p>
 
 <h3 id="rs-s2-1" data-level="basic">2-1. 何を、いつ、誰から聞くか</h3>
-<p class="rd-lead">CFSで評価するのは、挿管され鎮静された今の状態ではなく急性の病気の前の生活機能です<span class="src ext">Rockwood CGJ2020</span><span class="src vault">Mehta CCM2025</span>。</p>
+<p class="rd-lead rd-one">CFSで評価するのは、挿管され鎮静された今の状態ではなく急性の病気の前の生活機能です。<span class="src ext src-m">Rockwood CGJ2020</span><span class="src vault src-m src-e">Mehta CCM2025</span></p>
 <p>基準時点は作者の手引き（CFS 2.0）では2週間前、ANZICSのレジストリでは入室前2か月です。どちらで聞いたかを記録に添えます。聞くのは移動と身の回り、この半年の変化の3つです。家族や施設職員、往診医から聞きます。</p>
 <figure class="fig ts-fig cx-frail cx-frail-baseline cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図4</span><span class="fig-sep"><span hidden>. </span></span>CFS は「今」ではなく「急性の病気の前」の生活でつける — 基準時点を記録に添える</figcaption>
 <style>
 .fr3-figure-source { color:var(--ts-sub); font-size:.9rem; margin:.35rem 0; }
 @media screen and (min-width:700px) and (prefers-reduced-motion:no-preference) {
@@ -4821,7 +4922,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   <p class="frlb2-record">どちらの基準時点で聞いたかを記録に添える</p>
 </div>
 <p class="fr3-figure-source">出典　本文2-1</p>
-<figcaption>図4. CFS は「今」ではなく「急性の病気の前」の生活でつける — 基準時点を記録に添える</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Rockwood CGJ2020、Mehta CCM2025 をもとに作図。略語：ANZICS＝Australian and New Zealand Intensive Care Society（豪州・ニュージーランド集中治療学会）、CFS＝臨床フレイル尺度、ICU＝集中治療室。</p>
 <p class="figread"><strong>図の読み方</strong> — 時間軸の左の2つの印が、CFS をつける基準時点です。入室時の挿管され鎮静された状態でつけないことと、どちらの基準時点で聞いたかを書き添えることを確かめます。</p>
@@ -4837,9 +4938,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>65歳未満の人と、脊髄損傷や知的障害のように1つの障害が安定して続いている人では検証が足りないので、使わない<span class="src ext">Rockwood TopTips2020</span></li>
 <li>入院後の48時間の経過に情報が多い（ICUでは最大4日という予備的なデータ）。ベッド上の動きがよくなる人は経過がよく、悪くなる人は特に悪い<span class="src ext">Rockwood CGJ2020</span></li>
 </ul></div>
-<div class="rd lv-wrap" data-level="expert"><p>CFSは、評価者が違ってもおおむね一致します。VIP2の副研究では、欧州20か国129 ICUの80歳以上で、2人が別々につけた1,923組を比べました。一致は重み付きκ（カッパ：評価者間の一致の指標で、1に近いほど一致）0.86でした。家族や診療録から聞いたときのほうが、本人だけから聞いたときより一致しました<span class="src ext">Flaatten AnnIntensiveCare2021</span>。英国の101例では重み付きκ 0.74でしたが、47%で1段以上ずれていました。点数が高くつきやすかったのは、女性とAPACHE II（Acute Physiology and Chronic Health Evaluation II：急性期の重症度の点数）が高い患者、評価者が医師のときでした<span class="src ext">Pugh Anaesthesia2019</span>。急性期の重さに引かれないよう、病前の生活の事実に戻ってつけます。</p></div><!--/lv-wrap-->
+<div class="rd lv-wrap" data-level="expert"><p>CFSは、評価者が違ってもおおむね一致します。VIP2の副研究では、欧州20か国129 ICUの80歳以上で、2人が別々につけた1,923組を比べました。一致は重み付きκ（カッパ：評価者間の一致の指標で、1に近いほど一致）0.86でした。家族や診療録から聞いたときのほうが、本人だけから聞いたときより一致しました。<span class="src ext src-m src-e">Flaatten AnnIntensiveCare2021</span>英国の101例では重み付きκ 0.74でしたが、47%で1段以上ずれていました。点数が高くつきやすかったのは、女性とAPACHE II（Acute Physiology and Chronic Health Evaluation II：急性期の重症度の点数）が高い患者、評価者が医師のときでした。<span class="src ext src-m src-e">Pugh Anaesthesia2019</span>急性期の重さに引かれないよう、病前の生活の事実に戻ってつけます。</p></div><!--/lv-wrap-->
 <p>情報源にはそれぞれ偏りがあります。本人の自己申告は、認知機能の影響を受けやすくなります。家族は「できるはず」という願望を込めて、実際より良く見積もりがちです。施設入所者では、ケアプランの入浴と排泄の介助区分がそのまま根拠になります。家族の記憶より正確なことが多くあります。家族と施設職員、訪問看護師とかかりつけ医の記録のうち、2つ以上が一致する情報を優先します。「歩ける」は、杖なしで屋外なのか手すりで屋内なのかまで聞き分けます。CGAの骨格は、身体機能と認知、気分と社会的支援の4領域です。この4つを意識して聞くと、CFSの根拠をカルテに残せます。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図5</span><span class="fig-sep"><span hidden>. </span></span>CFS のつけ方 — 病前の生活を、2つ以上の情報源で確かめ、1行で書く。</figcaption>
 <style id="cx-frla1">.frla1 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.36fr) auto minmax(0, 1fr);
@@ -5068,7 +5170,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
   </div>
 </div>
-<figcaption>図5. CFS のつけ方 — 病前の生活を、2つ以上の情報源で確かめ、1行で書く。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Rockwood CGJ2020、Mehta CCM2025 をもとに作図。略語：CFS＝Clinical Frailty Scale（臨床フレイル尺度）、ANZICS＝豪州・ニュージーランド集中治療学会。</p>
 <p class="figread"><strong>図の読み方</strong> — 左から右へ読みます。聞くのは今の状態ではなく病前の生活で、基準時点も添えます。情報源にはそれぞれ偏りがあるので、2つ以上が一致する情報を優先します。決められないときも空欄にせず、「評価不能」と理由を書きます。</p>
@@ -5076,39 +5178,39 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="box plain"><span class="label">カルテ記載の例</span><p>「CFS 6（施設入所、入浴、排泄に介助、屋内歩行は手すり使用。情報源：長男、施設ケアプラン）。CFS≥5をフレイルと判定。SOFA 8。CFS高値×SOFA高値の象限として、本日中に治療目標の話し合いを予定」のように1行で書きます。入れるのは点数と根拠、情報源、使ったカットオフと次の一手の5つです。家族と連絡がつかずに決められないときは「CFS評価不能（連絡不可のため）」と書き、翌朝に取り直します。空欄は「フレイルなし」と誤読されます。</p></div>
 
 <h3 id="rs-s2-2">2-2. 評価の道具</h3>
-<p class="rd-lead">CFSとFI（Frailty Index：欠損の数で測るフレイル指数）は測っているものが違うので、場面で使い分けます（表4）<span class="src vault">FORECAST ICM2024</span>。</p>
+<p class="rd-lead rd-one">CFSとFI（Frailty Index：欠損の数で測るフレイル指数）は測っているものが違うので、場面で使い分けます（表4）。<span class="src vault src-m src-e">FORECAST ICM2024</span></p>
 <p>FORECAST研究では、同じ患者を同じ時点で2つの道具で測りました。ICU入室時のフレイル有病率はCFSで29.8%、FIで44.8%と15ポイント違いました。どちらかが誤りなのではありません。急性期の判断にはCFSを使い、介入の設計にはFIの内訳を使います。</p>
 <div class="tablewrap">
-<table class="wide">
+<table style="--tb-n:5" class="wide tb tb-w">
 <caption>表4｜ICUで使われる予備能と体格の指標</caption>
-<thead><tr><th>ツール</th><th>測っているもの</th><th>所要</th><th>実務での位置づけ</th></tr></thead>
+<thead><tr><th>ツール</th><th>測っているもの</th><th>所要</th><th class="tb-x2">実務での位置づけ</th></tr></thead>
 <tbody>
 <tr><td>CFS<br>Clinical Frailty Scale</td><td>全体的な機能と生物学的予備能を1つの数字に落とす全体観の指標（主観的）</td><td>数分</td><td>急性期の判断に向く。入室相談の場で使えるのは実質これだけ。評価者間の一致はおおむね良いが、半数近くで1段ずれうる（§2-1）</td></tr>
 <tr><td>Frailty Index（FI）</td><td>CGAの欠損項目を数え、採用項目の総数で割った比率（0〜1）</td><td>長い（CGAが前提）</td><td>どの項目が欠けているかがわかるので、リハビリと栄養、薬の調整の設計に使える</td></tr>
 <tr><td>併存疾患スコア</td><td>慢性疾患の数と重みづけ</td><td>短い</td><td>フレイルの代わりにならない</td></tr>
-<tr><td>HFRS<br>Hospital Frailty Risk Score</td><td>請求データの診断コードから計算するフレイルの危険度</td><td>不要（データから計算）</td><td>CFSとの相関は弱く、併存疾患の指標に近い。データベース研究でCFSの代わりに使われていたら、その差を割り引いて読む<span class="src ext">Moïsi AnnIntensiveCare2024</span></td></tr>
-<tr><td>BMI</td><td>体の大きさ</td><td>短い</td><td>予備能の代わりにならない。ANZICS 30万件でBMIとフレイルはU字型で、フレイルはBMIの両極で最も多い<span class="src vault">Ling ICM2026</span>。当院ICUの2,172入室では、自宅に退院できない調整確率が非フレイルでBMI 25の20.1%から18.5の32.6%へ上がり、フレイルではBMIによらず4〜5割だった。見通しはBMIとCFSを組で話し、個人の予測や入室の線引きには使わない<span class="src vault">Goto JAnesthAnalgCritCare2026</span></td></tr>
+<tr><td>HFRS<br>Hospital Frailty Risk Score</td><td>請求データの診断コードから計算するフレイルの危険度</td><td>不要（データから計算）</td><td>CFSとの相関は弱く、併存疾患の指標に近い。データベース研究でCFSの代わりに使われていたら、その差を割り引いて読む<span class="src ext">Moïsi AnnIntensiveCare<wbr>2024</span></td></tr>
+<tr><td>BMI</td><td>体の大きさ</td><td>短い</td><td>予備能の代わりにならない。ANZICS 30万件でBMIとフレイルはU字型で、フレイルはBMIの両極で最も多い。<span class="src vault src-m src-e">Ling ICM<wbr>2026</span>当院ICUの2,172入室では、自宅に退院できない調整確率が非フレイルでBMI 25の20.1%から18.5の32.6%へ上がり、フレイルではBMIによらず4〜5割だった。見通しはBMIとCFSを組で話し、個人の予測や入室の線引きには使わない<span class="src vault">Goto JAnesthAnalgCritCare<wbr>2026</span></td></tr>
 <tr><td>SOFA／APACHE</td><td>急性期の臓器障害の重さ</td><td>短い</td><td>予備能とは別の軸。高齢者では単独で読むと誤分類しうるので、CFSと掛け合わせる</td></tr>
 </tbody>
 </table>
 <p class="rbfrail-abbr">略語：CFS＝Clinical Frailty Scale（臨床フレイル尺度）、FI＝Frailty Index（フレイル指数）、CGA＝comprehensive geriatric assessment（包括的高齢者評価）、BMI＝body mass index（体格指数）、HFRS＝Hospital Frailty Risk Score（請求データから計算するフレイルの危険度）、ANZICS＝豪州・ニュージーランド集中治療学会、SOFA＝Sequential Organ Failure Assessment（臓器障害の点数）、APACHE＝Acute Physiology and Chronic Health Evaluation（急性期の重症度の点数）、ICU＝intensive care unit（集中治療室）。</p>
 </div>
-<p>FIの項目は研究ごとに違います。併存疾患と臓器機能（視力、聴力を含む）のほかは、CGAの4領域に整理できます。身体機能（歩行速度、握力、ADL〔activities of daily living：日常生活動作〕）と認知、気分、社会的資源（独居、介護者）です。急性期に全部は聞けませんが、退室後のリハビリ計画を立てる段階でどこが弱いかを残しておくと、退院支援の申し送りが具体的になります。2025年の総説では、ICU研究で使われているフレイル評価法は19種類あり、CFSが60%で最も多く、機能状態まで評価していた研究は40%だけでした<span class="src vault">van der Steen-Dieperink CurrOpin2025</span>。</p>
+<p>FIの項目は研究ごとに違います。併存疾患と臓器機能（視力、聴力を含む）のほかは、CGAの4領域に整理できます。身体機能（歩行速度、握力、ADL〔activities of daily living：日常生活動作〕）と認知、気分、社会的資源（独居、介護者）です。急性期に全部は聞けませんが、退室後のリハビリ計画を立てる段階でどこが弱いかを残しておくと、退院支援の申し送りが具体的になります。2025年の総説では、ICU研究で使われているフレイル評価法は19種類あり、CFSが60%で最も多く、機能状態まで評価していた研究は40%だけでした。<span class="src vault src-m src-e">van der Steen-Dieperink CurrOpin2025</span></p>
 
 <h3 id="rs-s2-3">2-3. カットオフ</h3>
-<p class="rd-lead">フレイルの割合は何点で切るかで大きく変わるので、数字を口にする前にカットオフを言います（表5）<span class="src vault">Munshi ICM2024</span>。</p>
+<p class="rd-lead rd-one">フレイルの割合は何点で切るかで大きく変わるので、数字を口にする前にカットオフを言います（表5）。<span class="src vault src-m src-e">Munshi ICM2024</span></p>
 <p>血液悪性腫瘍の同じコホートで、CFS≥4で切るとフレイル有病率は54%、≥6で切ると22%と2.5倍違いました。この差は、施設や年度のあいだで起きるどんな臨床的変化よりも大きなものです。「フレイル○%」「ハザード比○」と言う前に、何点で切ったかを添えます。</p>
 <div class="tablewrap">
-<table class="wide">
+<table class="wide tb">
 <caption>表5｜同じCFSでも、切る場所が違う</caption>
 <thead><tr><th>カットオフ</th><th>採用している研究</th><th>帰結</th></tr></thead>
 <tbody>
-<tr><td>CFS ≥4</td><td>Munshi 2024（血液悪性腫瘍414例）<span class="src vault">Munshi ICM2024</span></td><td>同じコホートで有病率54%。軽度のフレイルまで拾う</td></tr>
+<tr><td>CFS ≥4</td><td>Munshi 2024（血液悪性腫瘍414例）<span class="src vault">Munshi ICM<wbr>2024</span></td><td>同じコホートで有病率54%。軽度のフレイルまで拾う</td></tr>
 <tr><td>CFS ≥5</td><td>Mehta 2025（ANZICS 57,652例）、FORECAST</td><td>国際的に最も多い設定。ANZICSでは30.2%</td></tr>
 <tr><td>CFS ≥6</td><td>Munshi 2024の「中等度〜重度」</td><td>同じ414例で22%。予後の差は最も明瞭（12か月生存14%）</td></tr>
-<tr><td>≤4／5–6／≥7の3区分</td><td>OPTPRESS（65歳以上、敗血症性ショック生存者339例）<span class="src vault">OPTPRESS CCM2026</span></td><td>no-to-mild 30.4%、moderate 33.6%、severe 36.0%。順序変数として扱う</td></tr>
-<tr><td>fit（1–3）／prefrail（4）／frail（5）／severely frail（6–9）の4区分</td><td>TTM2二次解析（院外心停止1,861例）<span class="src vault">TTM2フレイル ICM2025</span></td><td>77%／13%／4%／6%。上位ほど少ないので6以上をまとめている</td></tr>
-<tr><td>設けない</td><td>百寿者460例（連続値のまま）<span class="src vault">百寿者 CritCare2026</span></td><td>比較できなくなる代わりに情報量を保つ</td></tr>
+<tr><td>≤4／5–6／≥7の3区分</td><td>OPTPRESS（65歳以上、敗血症性ショック生存者339例）<span class="src vault">OPTPRESS CCM<wbr>2026</span></td><td>no-to-mild 30.4%、moderate 33.6%、severe 36.0%。順序変数として扱う</td></tr>
+<tr><td>fit（1–3）／prefrail（4）／frail（5）／severely frail（6–9）の4区分</td><td>TTM2二次解析（院外心停止1,861例）<span class="src vault">TTM2フレイル ICM<wbr>2025</span></td><td>77%／13%／4%／6%。上位ほど少ないので6以上をまとめている</td></tr>
+<tr><td>設けない</td><td>百寿者460例（連続値のまま）<span class="src vault">百寿者 CritCare<wbr>2026</span></td><td>比較できなくなる代わりに情報量を保つ</td></tr>
 <tr><td>測らない</td><td>JIPAD 23万例、DPC 51万例</td><td>年齢層で代用せざるを得ない</td></tr>
 </tbody>
 </table>
@@ -5127,16 +5229,17 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <dt>TTM2の4区分（心停止後の6か月死亡）</dt><dd data-k="tt">frail（CFS 5）：6か月死亡84%</dd>
 <dt>OPTPRESSの3区分（90日後のCFSの分け方）</dt><dd data-k="op">moderate（CFS 5–6）</dd>
 </dl>
-<p class="rbfrail-calc-n">数字はいずれも本文と表5、表14、表18の値です<span class="src vault">Munshi ICM2024</span><span class="src vault">Mehta CCM2025</span><span class="src vault">TTM2フレイル ICM2025</span><span class="src vault">OPTPRESS CCM2026</span>。略語：CFS＝臨床フレイル尺度、ANZICS＝豪州・ニュージーランド集中治療学会、FORECAST＝カナダの前向き多施設コホート研究、TTM2＝心停止後の目標体温管理を比べたRCT、OPTPRESS＝日本の高齢者の敗血症性ショックのRCT、RCT＝ランダム化比較試験。</p>
+<p class="rbfrail-calc-n">数字はいずれも本文と表5、表14、表18の値です。<span class="src vault src-m">Munshi ICM2024</span><span class="src vault src-m">Mehta CCM2025</span><span class="src vault src-m">TTM2フレイル ICM2025</span><span class="src vault src-m src-e">OPTPRESS CCM2026</span>略語：CFS＝臨床フレイル尺度、ANZICS＝豪州・ニュージーランド集中治療学会、FORECAST＝カナダの前向き多施設コホート研究、TTM2＝心停止後の目標体温管理を比べたRCT、OPTPRESS＝日本の高齢者の敗血症性ショックのRCT、RCT＝ランダム化比較試験。</p>
 </div>
 
 <div class="box warn"><span class="label">注意 — 他院、他論文の数字と比べる前に確かめる4点</span><p>①カットオフ（≥4か≥5か≥6か、3区分か4区分か）、②いつ測ったか（入室前の状態か、入室時か、退室時か）、③誰が測ったか（本人、家族からの聴取か、主治医の印象か）、④どの集団か（全入室か、特定の疾患か、生存者だけか）。この4点がそろって初めて「うちのICUのフレイル率は高い、低い」と言えます。</p></div>
 
 <h3 id="rs-s2-4">2-4. 欠損と入力率</h3>
-<p class="rd-lead">CFSは欠けやすいので全例入力を前提にし、入力率そのものを質の指標として追います<span class="src vault">百寿者 CritCare2026</span><span class="src vault">Mehta CCM2025</span>。</p>
+<p class="rd-lead rd-one">CFSは欠けやすいので全例入力を前提にし、入力率そのものを質の指標として追います。<span class="src vault src-m">百寿者 CritCare2026</span><span class="src vault src-m src-e">Mehta CCM2025</span></p>
 <p>百寿者460例ではCFSの54.7%が欠損していました。ANZICSでは、CFSが記録された患者とされなかった患者の背景が系統的に違いました。</p>
-<p>前向きRCTの枠組みで測ったOPTPRESSでは、90日CFSの欠測は516例中3例だけでした<span class="src vault">OPTPRESS CCM2026</span>。入室時チェックリストの必須項目にすれば、欠損は大きく減らせます。90歳以上と100歳以上を対象にした36研究のうち、CFSを報告したのは3研究だけでした<span class="src vault">90+scoping CritCare2025</span>。遷延性重症疾患（PerCI：persistent critical illness）と慢性重症疾患（CCI：chronic critical illness）も、定義次第で有病率と死亡率が変わります。ここでも標準化が求められています<span class="src vault">Nakai CritCare2025</span>。重症患者の身体リハビリ試験のコアアウトカムを決めた国際デルファイがあります。フレイルを決定的な評価項目とみなしたのは、研究者と臨床家の75%に対し患者と介護者では95%でした。フレイルを測ってほしいと最も強く言っているのは、患者の側です<span class="src ext">Connolly AnnalsATS2024</span>。</p>
+<p>前向きRCTの枠組みで測ったOPTPRESSでは、90日CFSの欠測は516例中3例だけでした。<span class="src vault src-m src-e">OPTPRESS CCM2026</span>入室時チェックリストの必須項目にすれば、欠損は大きく減らせます。90歳以上と100歳以上を対象にした36研究のうち、CFSを報告したのは3研究だけでした。<span class="src vault src-m src-e">90+scoping CritCare2025</span>遷延性重症疾患（PerCI：persistent critical illness）と慢性重症疾患（CCI：chronic critical illness）も、定義次第で有病率と死亡率が変わります。ここでも標準化が求められています。<span class="src vault src-m src-e">Nakai CritCare2025</span>重症患者の身体リハビリ試験のコアアウトカムを決めた国際デルファイがあります。フレイルを決定的な評価項目とみなしたのは、研究者と臨床家の75%に対し患者と介護者では95%でした。フレイルを測ってほしいと最も強く言っているのは、患者の側です。<span class="src ext src-m src-e">Connolly AnnalsATS2024</span></p>
 <div class="rd lv-wrap" data-level="expert"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図6</span><span class="fig-sep"><span hidden>. </span></span>CFS は欠けやすい — 必須項目にすれば欠損は大きく減らせる</figcaption>
 <style id="cx-frlb3">.frlb3,
 .frlb3 * {
   box-sizing: border-box;
@@ -5376,7 +5479,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="frlb3-takeaway">全例入力を前提にし、入力率そのものを質の指標として追う</p>
 </div>
-<figcaption>図6. CFS は欠けやすい — 必須項目にすれば欠損は大きく減らせる</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：百寿者 CritCare2026、OPTPRESS CCM2026、90+scoping CritCare2025、Connolly AnnalsATS2024 をもとに作図。略語：CFS＝臨床フレイル尺度、OPTPRESS＝日本の65歳以上の敗血症性ショックで目標血圧を比べたRCT、RCT＝ランダム化比較試験。</p>
 <p class="figread"><strong>図の読み方</strong> — 左の2本の棒で、後ろ向きの研究と前向きRCTの欠損の差を比べます。右の2つの札は、研究で CFS が報告されにくいことと、測ってほしいと最も強く言っているのが患者の側であることを示します。</p>
@@ -5384,23 +5487,23 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-note">当院の運用：聖路加ICUでは入室時にCFSを記録し、年次レポートで毎年集計しています。</p></div><!--/lv-wrap-->
 <details class="rd-ev" open data-level="expert"><summary>根拠を見る（表6：主要研究におけるCFSの欠損と偏り／CFSが無いときの代理指標）</summary>
 <div class="tablewrap">
-<table class="wide">
+<table class="wide tb">
 <caption>表6｜主要研究におけるCFSの欠損と偏り</caption>
 <thead><tr><th>研究</th><th>欠損の状況</th></tr></thead>
 <tbody>
 <tr><td>百寿者460例（ANZICS）</td><td>CFSの54.7%が欠損。測定できた210例の感度解析は探索的にとどまった</td></tr>
 <tr><td>Mehta 2025（ANZICS）</td><td>CFSが記録された患者は、より高齢で男性が少なく、三次公的病院からが少ない。併存症と入室時の治療制限が多く、侵襲的人工呼吸が少ない</td></tr>
-<tr><td>ANZICSの80歳以上（Darvall 2019）<span class="src ext">Darvall MJA2019</span></td><td>CFSが記録されたのは45,773例のうち15,613例（34%）。記録のある患者に偏る</td></tr>
+<tr><td>ANZICSの80歳以上（Darvall 2019）<span class="src ext">Darvall MJA<wbr>2019</span></td><td>CFSが記録されたのは45,773例のうち15,613例（34%）。記録のある患者に偏る</td></tr>
 <tr><td>Munshi 2024</td><td>CFSが取得できたのは414例中330例</td></tr>
-<tr><td>OPTPRESS（敗血症性ショック）<span class="src vault">OPTPRESS CCM2026</span></td><td>90日CFSの欠測は3例（516例中513例）</td></tr>
-<tr><td>TTM2（心停止）<span class="src vault">TTM2フレイル ICM2025</span></td><td>心停止前CFSは1,861例全員で評価。ただし評価者が主治医または研究チームで非盲検で回顧的（§5）</td></tr>
+<tr><td>OPTPRESS（敗血症性ショック）<span class="src vault">OPTPRESS CCM<wbr>2026</span></td><td>90日CFSの欠測は3例（516例中513例）</td></tr>
+<tr><td>TTM2（心停止）<span class="src vault">TTM2フレイル ICM<wbr>2025</span></td><td>心停止前CFSは1,861例全員で評価。ただし評価者が主治医または研究チームで非盲検で回顧的（§5）</td></tr>
 <tr><td>JIPADとDPCの大規模研究</td><td>フレイルの項目そのものがない</td></tr>
-<tr><td>90歳以上と100歳以上のスコーピングレビュー（36研究16,859例）<span class="src vault">90+scoping CritCare2025</span></td><td>CFSを報告したのは3研究のみ。患者報告アウトカム（PROM/PREM）は36研究すべてでゼロ</td></tr>
+<tr><td>90歳以上と100歳以上のスコーピングレビュー（36研究16,859例）<span class="src vault">90+scoping CritCare<wbr>2025</span></td><td>CFSを報告したのは3研究のみ。患者報告アウトカム（PROM/PREM）は36研究すべてでゼロ</td></tr>
 </tbody>
 </table>
 <p class="rbfrail-abbr">略語：CFS＝臨床フレイル尺度、ANZICS＝豪州・ニュージーランド集中治療学会、OPTPRESS＝日本の高齢者の敗血症性ショックのRCT、TTM2＝心停止後の目標体温管理のRCT、JIPAD＝日本の集中治療患者データベース、DPC＝診断群分類に基づく日本の請求データ、PROM＝patient-reported outcome measure（患者報告アウトカム）、PREM＝patient-reported experience measure（患者報告の経験の評価）。</p>
 </div>
-<p>CFSが無い大規模データでは、レセプトと介護保険で代理を取る方法があります。米国発のClaims-based Frailty Indexは、日本の52万人で要介護認定（HR〔hazard ratio：ハザード比〕1.58）と死亡（HR 1.84）を予測しました<span class="src vault">Nakatsuka JEpidemiol2024</span>。レセプトだけの機械学習モデルは、質問票で判定したフレイルをAUC（area under the curve：曲線下面積）0.728で拾いました（推定フレイルの死亡HR 6.75）<span class="src vault">Kawaguchi ExpGerontol2026</span>。敗血症を生き延びた高齢者の46%は1年以内に要介護度の悪化か死亡に至り、入院前に要介護4と5なら死亡HR 1.92でした<span class="src vault">Ge CritCare2024</span>。どれも確定診断ではなくスクリーニングで、ベッドサイドで実測したCFSがその正解ラベルになります。</p>
+<p>CFSが無い大規模データでは、レセプトと介護保険で代理を取る方法があります。米国発のClaims-based Frailty Indexは、日本の52万人で要介護認定（HR〔hazard ratio：ハザード比〕1.58）と死亡（HR 1.84）を予測しました。<span class="src vault src-m src-e">Nakatsuka JEpidemiol2024</span>レセプトだけの機械学習モデルは、質問票で判定したフレイルをAUC（area under the curve：曲線下面積）0.728で拾いました（推定フレイルの死亡HR 6.75）。<span class="src vault src-m src-e">Kawaguchi ExpGerontol2026</span>敗血症を生き延びた高齢者の46%は1年以内に要介護度の悪化か死亡に至り、入院前に要介護4と5なら死亡HR 1.92でした。<span class="src vault src-m src-e">Ge CritCare2024</span>どれも確定診断ではなくスクリーニングで、ベッドサイドで実測したCFSがその正解ラベルになります。</p>
 </details>
 </section>
 
@@ -5411,6 +5514,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <p>この分野の議論は、軸を増やしながら進んできました。「年齢か予備能か」→「院内死亡か退院先か」→「患者か施設か」の3段です。数字を覚えるより、どの研究がどの軸を動かしたかをつかみます。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図7</span><span class="fig-sep"><span hidden>. </span></span>予後の議論は軸を増やしながら進んできた — §3 の3段の地図</figcaption>
 <style id="cx-frlb4">.frlb4 {
   color: var(--ts-ink);
   font-size: .94rem;
@@ -5663,19 +5767,20 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   </p>
   <p class="frlb4-summary">数字を覚えるより、どの研究がどの軸を動かしたかをつかむ</p>
 </div>
-<figcaption>図7. 予後の議論は軸を増やしながら進んできた — §3 の3段の地図</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">本文の§3の構成をもとに作図。略語：ANZICS＝豪州・ニュージーランド集中治療学会、DPC＝Diagnosis Procedure Combination（診断群分類に基づく日本の請求データ）、JIPAD＝Japanese Intensive care PAtient Database（日本の集中治療患者データベース）、VIP2＝Very old Intensive care Patients study の2本目（欧州の80歳以上のICU患者の研究）。</p>
 <p class="figread"><strong>図の読み方</strong> — 左から右へ1段ずつ、問いの軸が1つ増えます。各段の「この段を動かした研究」の欄と節の番号で、どの研究がどの軸を動かしたかを確かめます。下の帯は、軸が積み上がる順です。</p>
 
 
 <h3 id="rs-s3-1">3-1. 年齢は予後因子か</h3>
-<p class="rd-lead">年齢を入室の閾値には使わず、年齢層ごとの転帰は家族への説明に正直に使います（表7）<span class="src vault">百寿者 CritCare2026</span><span class="src vault">Kobayashi JIC2025</span>。</p>
-<p>VIP1とVIP2（Very old Intensive care Patients study）は、欧州集中治療医学会の研究網が行った前向き観察研究です。対象は欧州の80歳以上のICU患者です<span class="src ext">Flaatten ICM2017</span><span class="src ext">Guidet ICM2020</span>。VIP2（3,920例）では、CFSやSOFAなどで補正しても年齢は30日死亡と関連していました（1歳ごとにHR 1.02、p=0.01）。ただし、その大きさはSOFA 1点（HR 1.15）より小さなものでした。生命維持治療の差し控えや中止を変数に加えた解析では、年齢の関連は消えました（HR 1.00、p=0.79）<span class="src ext">Guidet ICM2020</span>。</p>
-<p>同じVIP2の解析で、CFSは生命維持治療の制限を加えたモデルでも30日死亡と独立して関連し（1点あたりHR 1.08、95%CI 1.05–1.12）、差し控えか中止を行ったことのHRは4.25でした<span class="src ext">Guidet ICM2020</span>。</p>
-<p>VIP1とVIP2に、70歳以上のCOVID-19を集めたCOVIPを合わせた10,363例の解析でも、向きは同じでした。年齢やSOFA、臓器補助と治療制限で補正しても、CFSが1点上がるごとに30日死亡は8%増えています（発生率比1.08、95%CI 1.06–1.10）<span class="src ext">Dankl EJIM2026</span>。</p>
-<p>百寿者460例（ANZICS、2010–2024年）は院内死亡13.7%で、54.1%が自宅へ退院しました。ここでも予後を分けたのはSOFAとAPACHE III（Acute Physiology and Chronic Health Evaluation III：急性期の重症度の点数）でした<span class="src vault">百寿者 CritCare2026</span>。一方、日本のDPC（Diagnosis Procedure Combination：診断群分類に基づく請求データ）51万例の敗血症では、年齢とともに死亡が増えました<span class="src vault">Kobayashi JIC2025</span>。</p>
+<p class="rd-lead rd-one">年齢を入室の閾値には使わず、年齢層ごとの転帰は家族への説明に正直に使います（表7）。<span class="src vault src-m">百寿者 CritCare2026</span><span class="src vault src-m src-e">Kobayashi JIC2025</span></p>
+<p>VIP1とVIP2（Very old Intensive care Patients study）は、欧州集中治療医学会の研究網が行った前向き観察研究です。対象は欧州の80歳以上のICU患者です。<span class="src ext src-m">Flaatten ICM2017</span><span class="src ext src-m src-e">Guidet ICM2020</span>VIP2（3,920例）では、CFSやSOFAなどで補正しても年齢は30日死亡と関連していました（1歳ごとにHR 1.02、p=0.01）。ただし、その大きさはSOFA 1点（HR 1.15）より小さなものでした。生命維持治療の差し控えや中止を変数に加えた解析では、年齢の関連は消えました（HR 1.00、p=0.79）。<span class="src ext src-m src-e">Guidet ICM2020</span></p>
+<p>同じVIP2の解析で、CFSは生命維持治療の制限を加えたモデルでも30日死亡と独立して関連し（1点あたりHR 1.08、95%CI 1.05–1.12）、差し控えか中止を行ったことのHRは4.25でした。<span class="src ext src-m src-e">Guidet ICM2020</span></p>
+<p>VIP1とVIP2に、70歳以上のCOVID-19を集めたCOVIPを合わせた10,363例の解析でも、向きは同じでした。年齢やSOFA、臓器補助と治療制限で補正しても、CFSが1点上がるごとに30日死亡は8%増えています（発生率比1.08、95%CI 1.06–1.10）。<span class="src ext src-m src-e">Dankl EJIM2026</span></p>
+<p>百寿者460例（ANZICS、2010–2024年）は院内死亡13.7%で、54.1%が自宅へ退院しました。ここでも予後を分けたのはSOFAとAPACHE III（Acute Physiology and Chronic Health Evaluation III：急性期の重症度の点数）でした。<span class="src vault src-m src-e">百寿者 CritCare2026</span>一方、日本のDPC（Diagnosis Procedure Combination：診断群分類に基づく請求データ）51万例の敗血症では、年齢とともに死亡が増えました。<span class="src vault src-m src-e">Kobayashi JIC2025</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図8</span><span class="fig-sep"><span hidden>. </span></span>年齢の1歳より SOFA の1点 — 治療制限を入れると年齢の関連は消え、CFS は残る。</figcaption>
 <style id="cx-frla2">.frla2 {
   box-sizing: border-box;
   width: 100%;
@@ -6039,17 +6144,17 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="frla2-takeaway">年齢を入室の閾値に使わない。年齢層ごとの転帰は家族への説明に正直に使う</p>
 </div>
-<figcaption>図8. 年齢の1歳より SOFA の1点 — 治療制限を入れると年齢の関連は消え、CFS は残る。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Guidet ICM2020（VIP2、3,920例）をもとに作図。略語：HR＝ハザード比、SOFA＝Sequential Organ Failure Assessment（臓器障害の点数）、CFS＝臨床フレイル尺度、CI＝信頼区間、VIP2＝Very old Intensive care Patients study の2本目。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の2行は年齢と SOFA を並べたモデルで、年齢の1歳差は SOFA の1点差より小さな効果です。下の2行は差し控えと中止を加えたモデルで、年齢の点は1.0に重なり、CFS は1.0から離れたままです。差し控えと中止そのものの HR は4.25と大きく、目盛りの外にあります。</p>
 
 <div class="tablewrap">
-<table class="wide" data-level="expert">
+<table class="wide tb" data-level="expert">
 <caption>表7｜「年齢は予後因子か」— 両論の中身</caption>
 <thead><tr><th>論点</th><th>A：年齢は効かない</th><th>B：年齢は効く</th></tr></thead>
 <tbody>
-<tr><td>代表データ</td><td>百寿者460例：年齢はICU死亡（調整sHR 1.21、p=0.090）とも院内死亡（0.96、p=0.630）とも関連せず。SOFA 1点でICU死亡sHR 1.69、APACHE III 1点で院内死亡1.03<span class="src vault">百寿者 CritCare2026</span></td><td>DPC 51万例の敗血症：院内死亡8.3%（29歳以下）→24.9%（90歳以上）、自宅退院75.2%→29.4%。調整OR（90歳以上対18–29歳）4.75<span class="src vault">Kobayashi JIC2025</span></td></tr>
+<tr><td>代表データ</td><td>百寿者460例：年齢はICU死亡（調整sHR 1.21、p=0.090）とも院内死亡（0.96、p=0.630）とも関連せず。SOFA 1点でICU死亡sHR 1.69、APACHE III 1点で院内死亡1.03<span class="src vault">百寿者 CritCare<wbr>2026</span></td><td>DPC 51万例の敗血症：院内死亡8.3%（29歳以下）→24.9%（90歳以上）、自宅退院75.2%→29.4%。調整OR（90歳以上対18–29歳）4.75<span class="src vault">Kobayashi JIC<wbr>2025</span></td></tr>
 <tr><td>集団</td><td>ICUに入れると決めた、極端に選ばれた高齢者</td><td>全年齢を横断した全国レジストリと請求データ</td></tr>
 <tr><td>参照群</td><td>同じ百寿者どうし（年齢の幅がきわめて狭い）</td><td>18–29歳など若年</td></tr>
 <tr><td>フレイルの扱い</td><td>補正している（VIP2。CFSで補正しても年齢はHR 1.02で残り、生命維持治療の制限を加えると消えた）／欠損で扱えていない（百寿者）</td><td>測っていない</td></tr>
@@ -6059,9 +6164,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rbfrail-abbr">略語：sHR＝subdistribution hazard ratio（競合リスクを考えたハザード比）、SOFA＝臓器障害の点数、APACHE III＝急性期の重症度の点数、DPC＝診断群分類に基づく日本の請求データ、OR＝odds ratio（オッズ比）、VIP2＝Very old Intensive care Patients study の2本目（欧州の80歳以上のICU患者の多国コホート）、ICU＝集中治療室。</p>
 </div>
 <p>AとBは矛盾しません。Aは「同じくらい選ばれた高齢者どうしでは、年齢の1歳差よりSOFAの1点差が効く」と言っています。Bは「全体を見ると、年齢とともに死亡と自宅に帰らない人が増える」と言っています。</p>
-<div class="rd lv-wrap" data-level="expert"><p>CFSのない研究では、周辺の指標が年齢と一緒に前に出てきます。緊急非心臓手術後にICUへ入った18,781例では、院内死亡は11.9%でした。65歳以上（調整OR〔odds ratio：オッズ比〕1.89、95%CI〔confidence interval：信頼区間〕1.69–2.13）と並んで、BMI 20未満（OR 1.30）とアルブミン3.0未満（OR 1.21）が独立して関連しました。栄養指標がフレイルの代理として効いていると読めます<span class="src vault">Goto SciRep2026</span>。</p>
-<p>JIPAD（Japanese Intensive care PAtient Database：日本の集中治療患者データベース）の32万入室では、入室24時間以内の最低pHが低いほどICU死亡が増えました。その関連は65歳以上で強くなります（pH 7.0の調整HR：18〜64歳3.40、65歳以上4.73）。pH≤7.0による死亡の絶対リスクの上乗せは、18〜29歳で43.6ポイント、90歳以上で83.9ポイントでした<span class="src vault">Goto JIC2026</span>。これは予後の見積もりと家族への説明の話で、治療を年齢で変える根拠ではありません。</p>
+<div class="rd lv-wrap" data-level="expert"><p>CFSのない研究では、周辺の指標が年齢と一緒に前に出てきます。緊急非心臓手術後にICUへ入った18,781例では、院内死亡は11.9%でした。65歳以上（調整OR〔odds ratio：オッズ比〕1.89、95%CI〔confidence interval：信頼区間〕1.69–2.13）と並んで、BMI 20未満（OR 1.30）とアルブミン3.0未満（OR 1.21）が独立して関連しました。栄養指標がフレイルの代理として効いていると読めます。<span class="src vault src-m src-e">Goto SciRep2026</span></p>
+<p>JIPAD（Japanese Intensive care PAtient Database：日本の集中治療患者データベース）の32万入室では、入室24時間以内の最低pHが低いほどICU死亡が増えました。その関連は65歳以上で強くなります（pH 7.0の調整HR：18〜64歳3.40、65歳以上4.73）。pH≤7.0による死亡の絶対リスクの上乗せは、18〜29歳で43.6ポイント、90歳以上で83.9ポイントでした。<span class="src vault src-m src-e">Goto JIC2026</span>これは予後の見積もりと家族への説明の話で、治療を年齢で変える根拠ではありません。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図9</span><span class="fig-sep"><span hidden>. </span></span>pH≦7.0 による死亡の上乗せは、年齢が上がるほど大きい — 説明には使い、治療を年齢で変える根拠にはしない</figcaption>
 <style id="cx-frlb5">.frlb5 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -6232,19 +6338,19 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   </div>
   <p class="frlb5-takeaway">予後の見積もりと家族への説明に使う。治療を年齢で変える根拠にはしない</p>
 </div>
-<figcaption>図9. pH≦7.0 による死亡の上乗せは、年齢が上がるほど大きい — 説明には使い、治療を年齢で変える根拠にはしない</figcaption>
+
 
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Goto JIC2026、Goto SciRep2026 をもとに作図。略語：BMI＝body mass index（体格指数）、HR＝hazard ratio（ハザード比）、ICU＝集中治療室、JIPAD＝日本の集中治療患者データベース、OR＝odds ratio（オッズ比）。</p>
 <p class="figread"><strong>図の読み方</strong> — 表の上の2行で、同じ pH≦7.0 でも年齢層で死亡の上乗せと関連の強さが違うことを見ます。3行目は、栄養指標が年齢と並んで残ったことです。下の帯が、この数字の使い道です。</p>
 
-<p>急性白血病2,003例の個別患者データのメタ解析では、65歳超がICU死亡OR 1.98でした。ただしフレイルも全身状態も測られていません。日本のJIPADの血液悪性腫瘍では、年齢は院内死亡と関連しませんでした<span class="src vault">Chean ICM2026</span>。人工呼吸例の死亡は入室年ごとに下がっており（1年あたりOR 0.93）<span class="src vault">Chean ICM2026</span>、65歳を超える急性白血病の患者のICU入室は2010年を境に18%から33%へ増えています<span class="src vault">Berton ICM2026</span>。治療が変われば入室の境界も動くので、疾患名や臓器補助の要否で境界を固定しません。血液腫瘍の患者の入室判断と転帰は<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#outcome">血液腫瘍の教科書 ⑦ §2</a>が正本です。</p></div><!--/lv-wrap-->
+<p>急性白血病2,003例の個別患者データのメタ解析では、65歳超がICU死亡OR 1.98でした。ただしフレイルも全身状態も測られていません。日本のJIPADの血液悪性腫瘍では、年齢は院内死亡と関連しませんでした。<span class="src vault src-m src-e">Chean ICM2026</span>人工呼吸例の死亡は入室年ごとに下がっており（1年あたりOR 0.93）<span class="src vault">Chean ICM2026</span>、65歳を超える急性白血病の患者のICU入室は2010年を境に18%から33%へ増えています。<span class="src vault src-m src-e">Berton ICM2026</span>治療が変われば入室の境界も動くので、疾患名や臓器補助の要否で境界を固定しません。血液腫瘍の患者の入室判断と転帰は<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#outcome">血液腫瘍の教科書 ⑦ §2</a>が正本です。</p></div><!--/lv-wrap-->
 
 <h3 id="rs-s3-2">3-2. 退院先と長期生存</h3>
-<p class="rd-lead">家族には「生きて出られるか」より「どこへ帰り、その後どう生きるか」を話します（表8）<span class="src vault">JIPAD高齢者 ICM2024</span><span class="src vault">Mehta CCM2025</span>。</p>
+<p class="rd-lead rd-one">家族には「生きて出られるか」より「どこへ帰り、その後どう生きるか」を話します（表8）。<span class="src vault src-m">JIPAD高齢者 ICM2024</span><span class="src vault src-m src-e">Mehta CCM2025</span></p>
 <p>JIPAD 23万例では、80代のICU死亡は5.4%でした。それでも40.0%は自宅に帰っていません（院内死亡と転院の合計）。ANZICS 181 ICUで自宅以外に退院した57,652例では、4年生存がフレイル32.5%、非フレイル64.3%に割れました（調整HR 1.50）。</p>
 <div class="tablewrap">
-<table class="wide">
+<table class="wide tb">
 <caption>表8｜自宅以外に退院したICU患者の長期生存（フレイル＝CFS 5–8）</caption>
 <thead><tr><th>時点</th><th>フレイル（30.2%）</th><th>非フレイル</th></tr></thead>
 <tbody>
@@ -6254,11 +6360,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>4年生存</td><td class="num">32.5%</td><td class="num">64.3%</td></tr>
 </tbody>
 </table>
-<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">調整HR 1.50（1.43–1.57）。生存期間の中央値はフレイル群でだけ推定でき27.5か月でした<span class="src vault">Mehta CCM2025</span>。</p>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">調整HR 1.50（1.43–1.57）。生存期間の中央値はフレイル群でだけ推定でき27.5か月でした。<span class="src vault src-m src-e">Mehta CCM2025</span></p>
 <p class="rbfrail-abbr">略語：ICU＝集中治療室、CFS＝臨床フレイル尺度、HR＝ハザード比。</p>
 </div>
-<p>影響の大きさは層で違います（交互作用p&lt;0.001）。年齢別の調整HRは65歳未満1.73（1.59–1.88）、65–80歳1.47（1.38–1.57）、80歳超1.35（1.26–1.45）です。相対的な影響はむしろ若いほど大きくなります<span class="src vault">Mehta CCM2025</span>。50代や60代前半でCFS 5以上なのは、通常の老化の軌道から大きく外れた事態です。背景には担癌状態や進行した慢性臓器不全、重い神経筋疾患があることが多くなります。若さで割り引かずに評価します。ただしCFSの作者らは、検証が足りないとして65歳未満には使わないよう勧めています<span class="src ext">Rockwood TopTips2020</span>。上の数字は16歳以上を登録した研究の結果です。65歳未満の CFS は予後の手がかりにとどめ、点数だけで治療を決めません。退院先別では、他の急性期病院への転院1.56（1.48–1.65）とリハビリ施設1.52（1.39–1.65）で影響が大きく、高齢者施設は0.94（0.83–1.06）で有意差がありませんでした。著者は推測と断ったうえで、高齢者施設の継続的な看護と生活支援がフレイル患者を安定させうると解釈しています（§6）。</p>
+<p>影響の大きさは層で違います（交互作用p&lt;0.001）。年齢別の調整HRは65歳未満1.73（1.59–1.88）、65–80歳1.47（1.38–1.57）、80歳超1.35（1.26–1.45）です。相対的な影響はむしろ若いほど大きくなります。<span class="src vault src-m src-e">Mehta CCM2025</span>50代や60代前半でCFS 5以上なのは、通常の老化の軌道から大きく外れた事態です。背景には担癌状態や進行した慢性臓器不全、重い神経筋疾患があることが多くなります。若さで割り引かずに評価します。ただしCFSの作者らは、検証が足りないとして65歳未満には使わないよう勧めています。<span class="src ext src-m src-e">Rockwood TopTips2020</span>上の数字は16歳以上を登録した研究の結果です。65歳未満の CFS は予後の手がかりにとどめ、点数だけで治療を決めません。退院先別では、他の急性期病院への転院1.56（1.48–1.65）とリハビリ施設1.52（1.39–1.65）で影響が大きく、高齢者施設は0.94（0.83–1.06）で有意差がありませんでした。著者は推測と断ったうえで、高齢者施設の継続的な看護と生活支援がフレイル患者を安定させうると解釈しています（§6）。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図10</span><span class="fig-sep"><span hidden>. </span></span>フレイルの相対的な影響は、むしろ若いほど大きい — 若さで割り引かずに評価する</figcaption>
 <style id="cx-frlb6">.frlb6 {
   max-width: 100%;
   color: var(--ts-ink);
@@ -6546,19 +6653,19 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
   </div>
 </div>
-<figcaption>図10. フレイルの相対的な影響は、むしろ若いほど大きい — 若さで割り引かずに評価する</figcaption>
+
 
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Mehta CCM2025（ANZICS、自宅以外に退院した57,652例）をもとに作図。略語：ANZICS＝豪州・ニュージーランド集中治療学会、CFS＝臨床フレイル尺度、HR＝ハザード比。</p>
 <p class="figread"><strong>図の読み方</strong> — 点が右にあるほど、フレイルの影響が大きいことを示します。65歳未満の点がいちばん右にあります。右の札は、若いのに CFS 5以上のときに背景にあることの多い状態です。</p>
 
 <details class="rd-ev" open data-level="expert"><summary>根拠を見る（日本のICUの運用／90歳以上と100歳以上／地域差）</summary>
-<p>日本のICU病床は、約740 ICUで7,000床（看護配置2:1）です。ほかに810 HCU（high care unit：高度治療室）の約7,400床（4:1）があります。人口10万人あたりのICUは5.6床で、多くの西側諸国より少ない数です。在室時間の中央値は全年齢で27.6〜33.4時間でした。7日以上の長期在室は、90代でむしろ少なくなります（8.7%）<span class="src vault">JIPAD高齢者 ICM2024</span>。</p>
+<p>日本のICU病床は、約740 ICUで7,000床（看護配置2:1）です。ほかに810 HCU（high care unit：高度治療室）の約7,400床（4:1）があります。人口10万人あたりのICUは5.6床で、多くの西側諸国より少ない数です。在室時間の中央値は全年齢で27.6〜33.4時間でした。7日以上の長期在室は、90代でむしろ少なくなります（8.7%）。<span class="src vault src-m src-e">JIPAD高齢者 ICM2024</span></p>
 <p>侵襲的人工呼吸は、18–59歳の39.1%から90代の26.0%へ下がります。NIV（noninvasive ventilation：非侵襲的換気）は4.5%から9.9%へ上がります。「人工呼吸またはNIV」は40.7%から33.8%で、ほぼ横ばいです。NIVはDNI（do not intubate：挿管しない指示）やDNAR（do not attempt resuscitation：心肺蘇生をしない指示）の患者に使われやすい治療です。この動きは、緩やかな治療制限の実態を映している可能性があります。</p>
 <p>人工呼吸とCRRT（continuous renal replacement therapy：持続的腎代替療法）、ECMO（extracorporeal membrane oxygenation：体外式膜型人工肺）のいずれかを受ける調整ORを、18–59歳を基準に見ます。60代0.59、80代0.23、90代0.13でした。単変量では60代と70代に差がありません（1.01／0.98）。重症度をそろえると、年齢が治療の選択に効いていることが見えます。</p>
-<p>ANZICS 194 ICUの232,582例では、80歳以上が入室に占める割合は13年間14.8%のままでした。リスク調整死亡だけが年6.3%ずつ改善しています（若年は4.0%）<span class="src vault">Rai CCM2023</span>。</p>
+<p>ANZICS 194 ICUの232,582例では、80歳以上が入室に占める割合は13年間14.8%のままでした。リスク調整死亡だけが年6.3%ずつ改善しています（若年は4.0%）。<span class="src vault src-m src-e">Rai CCM2023</span></p>
 <div class="tablewrap">
-<table class="wide">
+<table class="wide tb">
 <caption>表9｜90歳以上と100歳以上36研究の統合像</caption>
 <thead><tr><th>指標</th><th>統合値</th><th>読み方</th></tr></thead>
 <tbody>
@@ -6571,11 +6678,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </tbody>
 </table>
 <p class="rbfrail-abbr">略語：CFS＝臨床フレイル尺度。</p>
-<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">16,859例（平均92.4歳、男性39.3%）、1993–2024年です。738本をスクリーニングし、264本を全文評価して36研究を組み入れました。SIGN（Scottish Intercollegiate Guidelines Network：スコットランドの指針作成組織）のチェックリストでhigh-qualityと判定された研究は0本で、100歳以上に特化した研究は1本でした。1研究あたり平均468例の裏には、数十例規模の小さな研究が多く含まれます。著者は年齢だけでのトリアージを否定しています。治療制限を3段階（withholding／withdrawing／advanced withholding）で記載するなど、最低限の標準報告項目も提案しています<span class="src vault">90+scoping CritCare2025</span>。</p>
-<p>90代と80代を比べた11研究138,073例のメタ解析では、ICU死亡に差はありませんでした（OR 1.30、95%CI 0.94–1.80）。院内死亡（OR 1.20、1.04–1.39）と3か月から1年の死亡（OR 1.65、1.58–1.72）は90代で多くなりました。腎代替療法を受ける人は90代で少なくなっています（OR 0.35、0.26–0.48）。在室の短い入室を除くと、ICU死亡も90代で多くなりました（OR 1.46、1.06–2.02）。著者は、軽い90代が選ばれて入室している可能性を挙げています<span class="src ext">Raykateeraroj AustCritCare2025</span>。</p>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">16,859例（平均92.4歳、男性39.3%）、1993–2024年です。738本をスクリーニングし、264本を全文評価して36研究を組み入れました。SIGN（Scottish Intercollegiate Guidelines Network：スコットランドの指針作成組織）のチェックリストでhigh-qualityと判定された研究は0本で、100歳以上に特化した研究は1本でした。1研究あたり平均468例の裏には、数十例規模の小さな研究が多く含まれます。著者は年齢だけでのトリアージを否定しています。治療制限を3段階（withholding／withdrawing／advanced withholding）で記載するなど、最低限の標準報告項目も提案しています。<span class="src vault src-m src-e">90+scoping CritCare2025</span></p>
+<p>90代と80代を比べた11研究138,073例のメタ解析では、ICU死亡に差はありませんでした（OR 1.30、95%CI 0.94–1.80）。院内死亡（OR 1.20、1.04–1.39）と3か月から1年の死亡（OR 1.65、1.58–1.72）は90代で多くなりました。腎代替療法を受ける人は90代で少なくなっています（OR 0.35、0.26–0.48）。在室の短い入室を除くと、ICU死亡も90代で多くなりました（OR 1.46、1.06–2.02）。著者は、軽い90代が選ばれて入室している可能性を挙げています。<span class="src ext src-m src-e">Raykateeraroj AustCritCare2025</span></p>
 </div>
 <div class="tablewrap">
-<table class="wide">
+<table style="--tb-n:4" class="wide tb tb-w">
 <caption>表10｜90歳以上の緊急手術 — 急性期は互角、5年後に差が出る（ANZICS 4,887例）</caption>
 <thead><tr><th>時点</th><th>都市部</th><th>地方</th><th>読み方</th></tr></thead>
 <tbody>
@@ -6589,17 +6696,18 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </tbody>
 </table>
 <p class="rbfrail-abbr">略語：ICU＝集中治療室、ANZICS＝豪州・ニュージーランド集中治療学会、HR＝ハザード比。</p>
-<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">フレイル指標は含まれず、著者自身が効果量はmodestと明記しています<span class="src vault">90+緊急手術 CritCare2026</span>。同じANZICSのデータを順に読むと、三段の流れになります。80歳以上の20.1%は長期療養施設へ退院します。その先の4年生存は、フレイルで32.5%対64.3%に割れます。環境でさらに5年死亡が動きます。</p>
-<p>同じANZICSで、予定手術の後にICUへ入った90歳以上を、フレイルの有無で背景をそろえて比べた研究もあります（各2,699例）。ICU死亡は低く、差はありませんでした。フレイル（CFS 5〜8）では院内死亡（HR 1.66、95%CI 1.22–2.27）と1年死亡（HR 1.66、1.47–1.87）が多くなりました。入院前の住まいに戻れるオッズは、フレイルでない人のほうが高くなっています（OR 1.45、1.29–1.62）<span class="src ext">Suh Anaesthesia2026</span>。90歳以上の中でも、入室前のフレイルで1年後が分かれます。</p>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">フレイル指標は含まれず、著者自身が効果量はmodestと明記しています。<span class="src vault src-m src-e">90+緊急手術 CritCare2026</span>同じANZICSのデータを順に読むと、三段の流れになります。80歳以上の20.1%は長期療養施設へ退院します。その先の4年生存は、フレイルで32.5%対64.3%に割れます。環境でさらに5年死亡が動きます。</p>
+<p>同じANZICSで、予定手術の後にICUへ入った90歳以上を、フレイルの有無で背景をそろえて比べた研究もあります（各2,699例）。ICU死亡は低く、差はありませんでした。フレイル（CFS 5〜8）では院内死亡（HR 1.66、95%CI 1.22–2.27）と1年死亡（HR 1.66、1.47–1.87）が多くなりました。入院前の住まいに戻れるオッズは、フレイルでない人のほうが高くなっています（OR 1.45、1.29–1.62）。<span class="src ext src-m src-e">Suh Anaesthesia2026</span>90歳以上の中でも、入室前のフレイルで1年後が分かれます。</p>
 </div>
-<p>ICUを経験した影響と年齢を重ねた影響を分けるには、一般人口と比べます。ドイツ公的保険326万人の全数データでは、2018年時点で60〜99歳だった加入者のうち、ICU入室から6か月生存した40,441人を5年追跡しました。超過死亡が最大になるのは、入室前に元気だった60〜79歳です（ICU＋人工呼吸群の5年死亡確率0.26対一般人口0.04で差0.22、70–79歳で0.32対0.09で差0.23）。90代では差が消えました<span class="src ext">Jung ICM2025</span>。60–69歳では、機能低下の確率も0.18対0.04と高くなります。軽中等度の障害がすでにあった70代と80代では、ICU生存者のほうが機能低下確率が低いという逆転が起きます。これは、次の状態が死亡になる飽和効果です。退室後フォローの優先順位をどう決めるかは<a href="https://hiro-oka.github.io/icu-masterclass/resident-pics/#rs-s5-3">PICSとICU退室後のフォロー</a>が正本です。</p>
+<p>ICUを経験した影響と年齢を重ねた影響を分けるには、一般人口と比べます。ドイツ公的保険326万人の全数データでは、2018年時点で60〜99歳だった加入者のうち、ICU入室から6か月生存した40,441人を5年追跡しました。超過死亡が最大になるのは、入室前に元気だった60〜79歳です（ICU＋人工呼吸群の5年死亡確率0.26対一般人口0.04で差0.22、70–79歳で0.32対0.09で差0.23）。90代では差が消えました。<span class="src ext src-m src-e">Jung ICM2025</span>60–69歳では、機能低下の確率も0.18対0.04と高くなります。軽中等度の障害がすでにあった70代と80代では、ICU生存者のほうが機能低下確率が低いという逆転が起きます。これは、次の状態が死亡になる飽和効果です。退室後フォローの優先順位をどう決めるかは<a href="https://hiro-oka.github.io/icu-masterclass/resident-pics/#rs-s5-3">PICSとICU退室後のフォロー</a>が正本です。</p>
 </details>
 
 <h3 id="rs-s3-3">3-3. フレイルは動く</h3>
-<p class="rd-lead">フレイルは動くので、CFSは入室時とICU退室時、退院時の3点で測り直します<span class="src vault">FORECAST ICM2024</span>。</p>
+<p class="rd-lead rd-one">フレイルは動くので、CFSは入室時とICU退室時、退院時の3点で測り直します。<span class="src vault src-m src-e">FORECAST ICM2024</span></p>
 <p>カナダの前向き多施設研究FORECAST（687例）では、CFSでみたフレイルは入室時29.8%から退院時54.6%に増えました。6か月後は34.1%でした。6か月時点でも、約半数は入室時より悪いままでした。</p>
-<p>同じ研究でフレイル患者は離床が少なく、せん妄が多く、どちらも介入できる項目でした（§4-5）<span class="src vault">FORECAST ICM2024</span>。退室時のCFSを入室時の点数のまま転記しないこと、退室時の状態で「もう戻らない」と家族に言い切らないことが、この「動く」という事実から出てくる2つの実務です。</p>
+<p>同じ研究でフレイル患者は離床が少なく、せん妄が多く、どちらも介入できる項目でした（§4-5）。<span class="src vault src-m src-e">FORECAST ICM2024</span>退室時のCFSを入室時の点数のまま転記しないこと、退室時の状態で「もう戻らない」と家族に言い切らないことが、この「動く」という事実から出てくる2つの実務です。</p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図11</span><span class="fig-sep"><span hidden>. </span></span>フレイルは動く — 退院時にほぼ倍になり、6か月でも入室時より多い。</figcaption>
 <style id="cx-frla3">.frla3 {
   max-width: 100%;
   min-width: 0;
@@ -6862,19 +6970,20 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
   </div>
 </div>
-<figcaption>図11. フレイルは動く — 退院時にほぼ倍になり、6か月でも入室時より多い。</figcaption>
+
 
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：FORECAST ICM2024（687例）をもとに作図。略語：CFS＝臨床フレイル尺度、FORECAST＝カナダの前向き多施設研究の名前。</p>
 <p class="figread"><strong>図の読み方</strong> — 灰の破線が入室時の割合です。退院時に大きく上がり、6か月でも破線の上に残ります。入室時の点数を退室時に写さず、3点で測り直します。</p></div><!--/lv-wrap-->
-<p>1年まで追った研究もあります。ノルウェーの5病院で、65歳以上で24時間以上の侵襲的人工呼吸を受けた346例を追いました。1年死亡は52%で、亡くなった人の89%は3か月以内でした。フレイル（CFS 5以上）は入室前に全体の23%でしたが、3か月後の生存者では47%、12か月後の生存者では39%でした。3か月から12か月のあいだにCFSが変わらなかった人は71%、良くなった人は19%、悪くなった人は10%です<span class="src ext">Kroken AnnIntensiveCare2026</span>。</p>
-<p>12か月後の生存者の86%は自宅に戻っていました。ただし在宅ケアを受ける人は、入室前の10%から32%に増えています。1年死亡は入室前のCFSで分かれました。頑健（CFS 1〜3）は42%、プレフレイル（CFS 4）は55%、フレイルは73%です<span class="src ext">Kroken AnnIntensiveCare2026</span>。3か月の時点で悪くても、その後に持ち直す人がいます。退院時の状態で言い切らず、3か月以降にも測り直す理由になります。</p>
+<p>1年まで追った研究もあります。ノルウェーの5病院で、65歳以上で24時間以上の侵襲的人工呼吸を受けた346例を追いました。1年死亡は52%で、亡くなった人の89%は3か月以内でした。フレイル（CFS 5以上）は入室前に全体の23%でしたが、3か月後の生存者では47%、12か月後の生存者では39%でした。3か月から12か月のあいだにCFSが変わらなかった人は71%、良くなった人は19%、悪くなった人は10%です。<span class="src ext src-m src-e">Kroken AnnIntensiveCare2026</span></p>
+<p>12か月後の生存者の86%は自宅に戻っていました。ただし在宅ケアを受ける人は、入室前の10%から32%に増えています。1年死亡は入室前のCFSで分かれました。頑健（CFS 1〜3）は42%、プレフレイル（CFS 4）は55%、フレイルは73%です。<span class="src ext src-m src-e">Kroken AnnIntensiveCare2026</span>3か月の時点で悪くても、その後に持ち直す人がいます。退院時の状態で言い切らず、3か月以降にも測り直す理由になります。</p>
 
 
 <h3 id="rs-s3-4" data-level="expert">3-4. 施設による違い</h3>
-<p class="rd-lead">80歳以上への生命維持治療は施設で約10倍違い、強度の高い施設で院内生存がよいわけではありません<span class="src vault">Shiotsuka HF2026</span>。</p>
+<p class="rd-lead rd-one">80歳以上への生命維持治療は施設で約10倍違い、強度の高い施設で院内生存がよいわけではありません。<span class="src vault src-m src-e">Shiotsuka HF2026</span></p>
 <p>JIPAD 127施設の80歳以上60,713例（2015–2023年）の研究です。患者背景をそろえても、生命維持治療の使い方はSTR（standardized treatment ratio：標準化治療比）で0.24〜2.34の幅がありました。必要なのは強度を上げることではありません。集中治療から利益を得る患者を見分けることです。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図12</span><span class="fig-sep"><span hidden>. </span></span>80歳以上への生命維持治療は施設で約10倍違う — 強度の高い施設で生存がよいわけではない。</figcaption>
 <style id="cx-frla4">.frla4 {
   display: grid;
   gap: .85rem;
@@ -7183,13 +7292,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="frla4-takeaway">必要なのは強度を上げることではなく、集中治療から利益を得る患者を見分けること</p>
 </div>
-<figcaption>図12. 80歳以上への生命維持治療は施設で約10倍違う — 強度の高い施設で生存がよいわけではない。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Shiotsuka HF2026（JIPAD 127施設、80歳以上 60,713例）をもとに作図。略語：STR＝standardized treatment ratio（標準化治療比）、IQR＝interquartile range（四分位範囲）、CKRT＝continuous kidney replacement therapy（持続的腎代替療法）、ECMO＝体外式膜型人工肺、OR＝オッズ比、JIPAD＝日本の集中治療患者データベース。</p>
 <p class="figread"><strong>図の読み方</strong> — 帯の幅が施設の間の差で、患者背景をそろえても約10倍あります。設備や人員では説明できず、強度の高い施設で院内生存がよいわけでもありません。この研究には CFS が無いので、STR だけで施設の良し悪しは判定しません。</p>
 
-<p>この研究の生命維持治療は、ICU入室後に始めた侵襲的人工呼吸とCKRT（continuous kidney replacement therapy：持続的腎代替療法。CRRTと同じ治療）、VV/VA ECMOです。1つ以上を受けたのは9,620例（15.9%）で、粗い使用率は施設間で4.8%〜38.0%でした<span class="src vault">Shiotsuka HF2026</span>。全参加施設がCKRTとECMOを使える状態だったので、設備の差では説明できません。病床数や看護師数、集中治療医数でも差はありませんでした。差が出たのは大学病院かどうかだけです。患者レベルだけで調整すると、低STR（OR 1.31）と高STR（OR 1.20）の両方で院内死亡が多いU字に見えます。施設レベルまで調整すると、高STRはOR 1.17（95%信用区間0.91–1.39）で関連しませんでした。著者は背景として、日本ではICU入室前のACP（advance care planning：人生の最終段階の医療とケアを前もって話し合うこと）が一貫して行われていないことを挙げています。記録もされていません。</p>
+<p>この研究の生命維持治療は、ICU入室後に始めた侵襲的人工呼吸とCKRT（continuous kidney replacement therapy：持続的腎代替療法。CRRTと同じ治療）、VV/VA ECMOです。1つ以上を受けたのは9,620例（15.9%）で、粗い使用率は施設間で4.8%〜38.0%でした。<span class="src vault src-m src-e">Shiotsuka HF2026</span>全参加施設がCKRTとECMOを使える状態だったので、設備の差では説明できません。病床数や看護師数、集中治療医数でも差はありませんでした。差が出たのは大学病院かどうかだけです。患者レベルだけで調整すると、低STR（OR 1.31）と高STR（OR 1.20）の両方で院内死亡が多いU字に見えます。施設レベルまで調整すると、高STRはOR 1.17（95%信用区間0.91–1.39）で関連しませんでした。著者は背景として、日本ではICU入室前のACP（advance care planning：人生の最終段階の医療とケアを前もって話し合うこと）が一貫して行われていないことを挙げています。記録もされていません。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図13</span><span class="fig-sep"><span hidden>. </span></span>患者の背景だけをそろえると U字に見えるが、施設の違いまでそろえると関連は消える</figcaption>
 <style id="cx-frlb7">.frlb7 {
   min-width: 0;
   color: var(--ts-ink);
@@ -7446,12 +7556,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </ul>
   </div>
 </div>
-<figcaption>図13. 患者の背景だけをそろえると U字に見えるが、施設の違いまでそろえると関連は消える</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Shiotsuka HF2026（JIPAD 127施設、80歳以上 60,713例）をもとに作図。左のグラフの「中間」は比べる基準の点として描いた。略語：CKRT＝continuous kidney replacement therapy（持続的腎代替療法）、ECMO＝extracorporeal membrane oxygenation（体外式膜型人工肺）、JIPAD＝日本の集中治療患者データベース、OR＝オッズ比、STR＝standardized treatment ratio（標準化治療比）、VV/VA＝静脈脱血静脈送血／静脈脱血動脈送血。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の左右のグラフで、調整の仕方を変えると U字が消えることを比べます。下の3枚の札は、施設差を説明しなかったものと、差が出た唯一の項目です。</p>
 
-<div class="box warn"><span class="label">注意 — この研究にもフレイルが欠けている</span><p>JIPADにはCFSがなく、80歳以上の意思決定で最も重要な変数がモデルから抜けています（残差交絡）。低STR施設の院内死亡が最も高い（23.3%）という所見も、適切なACPによる緩和ケアへの移行とも、必要な治療の不提供とも読め、治療制限の情報がないデータでは区別できません。アウトカムは院内死亡だけで、要介護の生存者が増えている可能性は検証されていないので、STR（中央値0.94、IQR〔interquartile range：四分位範囲〕0.73–1.24）だけで施設の良し悪しは判定しません<span class="src vault">Shiotsuka HF2026</span>。</p></div>
+<div class="box warn"><span class="label">注意 — この研究にもフレイルが欠けている</span><p>JIPADにはCFSがなく、80歳以上の意思決定で最も重要な変数がモデルから抜けています（残差交絡）。低STR施設の院内死亡が最も高い（23.3%）という所見も、適切なACPによる緩和ケアへの移行とも、必要な治療の不提供とも読め、治療制限の情報がないデータでは区別できません。アウトカムは院内死亡だけで、要介護の生存者が増えている可能性は検証されていないので、STR（中央値0.94、IQR〔interquartile range：四分位範囲〕0.73–1.24）だけで施設の良し悪しは判定しません。<span class="src vault src-m src-e">Shiotsuka HF2026</span></p></div>
 </section>
 
 <section class="rd eh-chap" data-part="2">
@@ -7462,9 +7572,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>ここからは動き方です。年齢を判断の軸から外し、CFSとSOFAの2軸で型を見て、「入れる／入れない」ではなく「入れる、ただしここまで」を決めます。</p>
 
 <h3 id="rs-s4-1" data-level="basic">4-1. CFSとSOFAの2軸</h3>
-<p class="rd-lead">年齢でもSOFAだけでも切らず、CFSとSOFAの象限で見ます（図14、表11）<span class="src vault">VIP2 ICM2022</span>。</p>
+<p class="rd-lead rd-one">年齢でもSOFAだけでも切らず、CFSとSOFAの象限で見ます（図14、表11）。<span class="src vault src-m src-e">VIP2 ICM2022</span></p>
 <p>VIP2のクラスター分析では、老年症候群とSOFAの組み合わせで7つの表現型に分かれました。30日死亡は3%〜57%の幅があります。93歳でSOFA 4でも7%の型があり、84歳でSOFA 3でも17%の型がありました。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図14</span><span class="fig-sep"><span hidden>. </span></span>縦軸に予備能の低下（CFS）、横軸に急性期の重症度（SOFA）をとった4象限。</figcaption>
 <div class="rbfrail3">
   <div class="rbfrail3-plot">
     <div class="rbfrail3-cfs">
@@ -7502,12 +7613,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   </div>
   <p class="rbfrail3-note">VIP2では7つの表現型で30日死亡が3%〜57%に分かれた</p>
 </div>
-<figcaption>図14. 縦軸に予備能の低下（CFS）、横軸に急性期の重症度（SOFA）をとった4象限。略語：CFS＝臨床フレイル尺度、SOFA＝Sequential Organ Failure Assessment（臓器障害の点数）。</figcaption>
+<figcaption class="fig-note">略語：CFS＝臨床フレイル尺度、SOFA＝Sequential Organ Failure Assessment（臓器障害の点数）。</figcaption>
 
 </figure>
-<p class="figread"><strong>図の読み方</strong> — 最も見落とされるのは左上（軽症に見えて危険）で、老年症候群あり×低SOFAの30日死亡17%は、SOFA 4の臓器別の型（11%）より悪く、SOFAを単独で読むと順序が入れ替わります。右下（頑健な高齢者×高SOFA）は年齢を理由に断ってはいけない象限です<span class="src vault">VIP2 ICM2022</span>。</p>
+<p class="figread"><strong>図の読み方</strong> — 最も見落とされるのは左上（軽症に見えて危険）で、老年症候群あり×低SOFAの30日死亡17%は、SOFA 4の臓器別の型（11%）より悪く、SOFAを単独で読むと順序が入れ替わります。右下（頑健な高齢者×高SOFA）は年齢を理由に断ってはいけない象限です。<span class="src vault src-m src-e">VIP2 ICM2022</span></p>
 <div class="tablewrap">
-<table class="wide" data-level="expert">
+<table style="--tb-n:4" class="wide tb tb-w" data-level="expert">
 <caption>表11｜VIP2の7表現型（30日死亡）</caption>
 <thead><tr><th>クラスター</th><th>特徴</th><th>年齢／SOFA（中央値）</th><th>30日死亡</th></tr></thead>
 <tbody>
@@ -7520,17 +7631,17 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>G</td><td>老年症候群あり＋高SOFA</td><td>87歳／SOFA 10</td><td class="num">57%</td></tr>
 </tbody>
 </table>
-<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">「老年症候群あり」は1つの病気ではありません。加齢に関わる要素が重なった状態を指します（フレイル、認知機能障害、機能障害、感覚障害、併存症、多剤併用）<span class="src vault">VIP2 ICM2022</span>。何点で切るかという争いを迂回する別解として作られた分類です。</p>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">「老年症候群あり」は1つの病気ではありません。加齢に関わる要素が重なった状態を指します（フレイル、認知機能障害、機能障害、感覚障害、併存症、多剤併用）。<span class="src vault src-m src-e">VIP2 ICM2022</span>何点で切るかという争いを迂回する別解として作られた分類です。</p>
 <p class="rbfrail-abbr">略語：VIP2＝Very old Intensive care Patients study の2本目（欧州の80歳以上のICU患者の多国コホート）、SOFA＝臓器障害の点数。</p>
 </div>
 
 <h3 id="rs-s4-2">4-2. 入室相談の流れ</h3>
-<p class="rd-lead">入室相談は順番を時間で区切っておくと、年齢から始まる判断を意識して切り替えられます（表12）<span class="src vault">ICM2024</span>。</p>
+<p class="rd-lead rd-one">入室相談は順番を時間で区切っておくと、年齢から始まる判断を意識して切り替えられます（表12）。<span class="src vault src-m src-e">ICM2024</span></p>
 <p>年齢を聞いたら、続けて入室前の生活の3つの問いと急性期の重症度を聞きます。ベッドサイドでCFSを確定し、2軸で型を見ます。家族面談では治療の上限を項目単位で決めます。</p>
-<p>入室させる方針そのものを比べたRCTはICE-CUB 2だけです。フランスの救急外来で、がんが無く生活機能の保たれた75歳以上の重症患者3,037例をクラスターで割り付け、ICU入室を一律に勧める方針では入室が61%対34%に増えました。それでも6か月死亡は45%対39%で、調整後の相対リスクは1.05（95%CI 0.96–1.14）と減らず、院内死亡の調整相対リスクは1.18でした。6か月後の生活機能とQOLにも差はありませんでした<span class="src ext">Guidet JAMA2017</span>。入室を広げれば助かる人が増えるわけではない一方、年齢で断ってよいことを示した試験でもないので、判断は§4-1の2軸で一人ずつ行います。</p>
+<p>入室させる方針そのものを比べたRCTはICE-CUB 2だけです。フランスの救急外来で、がんが無く生活機能の保たれた75歳以上の重症患者3,037例をクラスターで割り付け、ICU入室を一律に勧める方針では入室が61%対34%に増えました。それでも6か月死亡は45%対39%で、調整後の相対リスクは1.05（95%CI 0.96–1.14）と減らず、院内死亡の調整相対リスクは1.18でした。6か月後の生活機能とQOLにも差はありませんでした。<span class="src ext src-m src-e">Guidet JAMA2017</span>入室を広げれば助かる人が増えるわけではない一方、年齢で断ってよいことを示した試験でもないので、判断は§4-1の2軸で一人ずつ行います。</p>
 <div class="rbfrail-step" id="rbfrail-t10">
 <div class="tablewrap">
-<table class="wide" data-level="basic">
+<table class="wide tb" data-level="basic">
 <caption>表12｜入室相談から退院支援までの流れ</caption>
 <thead><tr><th>時点</th><th>やること</th></tr></thead>
 <tbody id="rbfrail-t10-b">
@@ -7549,10 +7660,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 
 <h3 id="rs-s4-3" data-level="basic">4-3. 迷ったときの判断表</h3>
-<p class="rd-lead">入室相談で迷う場面は5つにほぼ集約されるので、確かめることと次の一手を先に決めておきます（表13）<span class="src vault">ICM2024</span>。</p>
+<p class="rd-lead rd-one">入室相談で迷う場面は5つにほぼ集約されるので、確かめることと次の一手を先に決めておきます（表13）。<span class="src vault src-m src-e">ICM2024</span></p>
 <p>年齢で断りたくなったとき、軽症に見えるとき、CFSが取れないときが3つです。残りの2つは、決めきれないときとDNARと言われたときです。</p>
 <div class="tablewrap">
-<table class="wide">
+<table class="wide tb">
 <caption>表13｜入室相談で使う判断表</caption>
 <thead><tr><th>状況</th><th>確かめること</th><th>次の一手</th></tr></thead>
 <tbody>
@@ -7563,7 +7674,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>CFSが取れない</td><td>施設と往診医、救急隊の記録に入室前のADLはないか</td><td>取れないことを明記し、翌朝に取り直す</td></tr>
 <tr><td>決めきれない</td><td>何がわかれば決まるのか</td><td>期限付きの試み。期限（例：72時間）と再評価の項目を家族と先に共有する</td></tr>
 <tr><td>「DNARだから挿管しない」と言われた</td><td>DNARの範囲は確かめられているか</td><td>DNARが決めるのは心停止時だけ。挿管と人工呼吸、昇圧薬、RRTは別々に決める（<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/#rs-s8-1">臨床倫理 8-1</a>）</td></tr>
-<tr><td>治療制限をかけることになった</td><td>それは看取りの決定か、治療の設計か</td><td>制限は看取りではない。Ethicus-2では差し控えのあとも34.9%が生きて退院した<span class="src ext">Ethicus2 JAMA2019</span>。他の治療は続ける</td></tr>
+<tr><td>治療制限をかけることになった</td><td>それは看取りの決定か、治療の設計か</td><td>制限は看取りではない。Ethicus-2では差し控えのあとも34.9%が生きて退院した。<span class="src ext src-m src-e">Ethicus2 JAMA<wbr>2019</span>他の治療は続ける</td></tr>
 <tr><td>NIVでしのぐことにした</td><td>それは上限か、なし崩しか</td><td>「挿管はしない、NIVを上限とする」と明記する（<a href="https://hiro-oka.github.io/icu-masterclass/resident-niv/#rs-s9-6">NIV 9-5</a>）</td></tr>
 </tbody>
 </table>
@@ -7571,10 +7682,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 
 <h3 id="rs-s4-4">4-4. 治療の上限と期限付きの試み</h3>
-<p class="rd-lead">不確実なときは期限を決めた治療の試みにし、4つを分けて家族に伝えます<span class="src vault">ICM2024</span>。</p>
+<p class="rd-lead rd-one">不確実なときは期限を決めた治療の試みにし、4つを分けて家族に伝えます。<span class="src vault src-m src-e">ICM2024</span></p>
 <p>期限を決めて試すと、害になりうる治療への曝露を減らしつつ予測の精度を上げられます。伝える4つは「今できること」「いつまで」「その後どうするか」「心停止時の扱い」です。</p>
 <div class="box plain" data-level="basic"><span class="label">家族への伝え方の例</span><p>「人工呼吸器や透析まですべて行うことも技術的にはできますが、それがご本人の望む生活に戻る助けになるかはわかりません。まず72時間、人工呼吸と昇圧薬を全力で行い、その時点でどれだけ反応しているかをもう一度ご相談させてください。人工呼吸のあいだに心臓が止まった場合、胸骨圧迫は行わない方針でよいか、今のうちに確かめさせてください」。72時間後を「続けるかやめるかを迫る日」ではなく「何を根拠に決めるかを一緒に確かめる日」として約束すると、その日の面談が対立の場になりにくくなります。</p></div>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cx-frail cx-frail-trial cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図15</span><span class="fig-sep"><span hidden>. </span></span>期限付きの試み — 4つを分けて伝え、期限の日を「一緒に確かめる日」にする。</figcaption>
 <div class="cx-frail-scenes" style="--cx-frail-columns:2">
 <ol class="cx-frail-panels">
 <li class="cx-frail-panel">
@@ -7981,21 +8093,22 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p class="frla5-source">ETHICUS-2：36か国、199 ICU、12,200例</p>
   </div>
 </div>
-<figcaption>図15. 期限付きの試み — 4つを分けて伝え、期限の日を「一緒に確かめる日」にする。</figcaption>
+
 
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ICM2024、ETHICUS-2 CCM2026 をもとに作図。略語：ICU＝集中治療室、ETHICUS-2＝ICUの終末期の決定を調べた国際観察研究の名前。</p>
 <p class="figread"><strong>図の読み方</strong> — 時間軸の4つは、上の家族への伝え方の例をそのまま分けたものです。72時間後の面談は、続けるかやめるかを迫る日ではありません。何を根拠に決めるかを一緒に確かめる日として、最初に約束しておきます。</p></div><!--/lv-wrap-->
 
-<p>CFSの作者も、入院後48時間（ICUでは最大4日という予備的なデータ）の経過に情報が多いとして、基準時点のフレイルと急性期の重さの両方を見たうえで治療を試すことを勧めています<span class="src ext">Rockwood CGJ2020</span>。</p>
-<p>制限を決めるとき、理由を年齢で書かないことも大切です。36か国、199 ICUの12,200例を年齢別に見た解析では、80歳以上は65歳未満より治療制限が多い（調整OR 1.47）ものの、年齢が主な理由とされたのは80歳以上でも3.9%でした。アジアでは年齢による差がありませんでした（OR 1.06）<span class="src vault">ETHICUS-2 CCM2026</span>。80歳以上で決定のときに本人と話し合えたのは17.9%なので、入室の前に本人の意向を聞いておきます。差し控えと中止の内訳と地域差は<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/#rs-s13-3">臨床倫理 13-3</a>が正本です。</p>
-<p>「Goals of Care」という言葉は文献での使われ方に一貫性がないと指摘されているので、「本人にとって意味のある生活の何を守るか」という具体的な問いに翻訳して使います<span class="src ext">Secunda JGIM2020</span>。差し控え、終了、期限付きの試みの選び方と記録は<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/#s9">ICUの臨床倫理と終末期の意思決定 §9</a>（期限付きの試みの組み立ては<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/#rs-s9-3">9-3</a>）が、家族面談の進め方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-spikes/#s8">悪い知らせの伝え方（SPIKES）§8</a>が正本です。</p>
-<p class="rd-note">ESICM（European Society of Intensive Care Medicine：欧州集中治療医学会）の終末期と緩和ケアのガイドラインは構造化された意思決定、家族面談、コミュニケーション訓練を推奨していますが、8推奨のうち高いエビデンスレベルは2つです<span class="src ext">Kesecioglu ICM2024</span>。</p>
+<p>CFSの作者も、入院後48時間（ICUでは最大4日という予備的なデータ）の経過に情報が多いとして、基準時点のフレイルと急性期の重さの両方を見たうえで治療を試すことを勧めています。<span class="src ext src-m src-e">Rockwood CGJ2020</span></p>
+<p>制限を決めるとき、理由を年齢で書かないことも大切です。36か国、199 ICUの12,200例を年齢別に見た解析では、80歳以上は65歳未満より治療制限が多い（調整OR 1.47）ものの、年齢が主な理由とされたのは80歳以上でも3.9%でした。アジアでは年齢による差がありませんでした（OR 1.06）。<span class="src vault src-m src-e">ETHICUS-2 CCM2026</span>80歳以上で決定のときに本人と話し合えたのは17.9%なので、入室の前に本人の意向を聞いておきます。差し控えと中止の内訳と地域差は<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/#rs-s13-3">臨床倫理 13-3</a>が正本です。</p>
+<p>「Goals of Care」という言葉は文献での使われ方に一貫性がないと指摘されているので、「本人にとって意味のある生活の何を守るか」という具体的な問いに翻訳して使います。<span class="src ext src-m src-e">Secunda JGIM2020</span>差し控え、終了、期限付きの試みの選び方と記録は<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/#s9">ICUの臨床倫理と終末期の意思決定 §9</a>（期限付きの試みの組み立ては<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/#rs-s9-3">9-3</a>）が、家族面談の進め方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-spikes/#s8">悪い知らせの伝え方（SPIKES）§8</a>が正本です。</p>
+<p class="rd-note">ESICM（European Society of Intensive Care Medicine：欧州集中治療医学会）の終末期と緩和ケアのガイドラインは構造化された意思決定、家族面談、コミュニケーション訓練を推奨していますが、8推奨のうち高いエビデンスレベルは2つです。<span class="src ext src-m src-e">Kesecioglu ICM2024</span></p>
 
 <h3 id="rs-s4-5">4-5. 離床とせん妄</h3>
-<p class="rd-lead">フレイル患者では「無理をさせない」方向に流れず、離床とせん妄の予防をむしろ強めます<span class="src vault">FORECAST ICM2024</span>。</p>
+<p class="rd-lead rd-one">フレイル患者では「無理をさせない」方向に流れず、離床とせん妄の予防をむしろ強めます。<span class="src vault src-m src-e">FORECAST ICM2024</span></p>
 <p>FORECASTでは、ケアのプロセス全体はフレイルの有無でほぼ同等でした。フレイル患者で有意に悪かったのは離床とせん妄の2項目だけです。どちらも介入できます。</p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図16</span><span class="fig-sep"><span hidden>. </span></span>フレイル患者で差がついたのは離床とせん妄 — どちらも介入できるので、弱めずに強める。</figcaption>
 <style id="cx-frla6">.frla6 {
   display: grid;
   gap: .85rem;
@@ -8271,12 +8384,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="frla6-caution">効果が証明されたとは言わない。言えるのは<strong>『差がついた場所が、介入できる場所だった』</strong>まで</p>
 </div>
-<figcaption>図16. フレイル患者で差がついたのは離床とせん妄 — どちらも介入できるので、弱めずに強める。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：FORECAST ICM2024、Marcantonio NEJM2017、Reuben JAMAIM2024 をもとに作図。略語：CAM-ICU＝Confusion Assessment Method for the ICU（せん妄の評価法）、IQCODE＝Informant Questionnaire on Cognitive Decline in the Elderly（家族が答える認知機能の質問票）、BPSD＝認知症の行動・心理症状、RCT＝ランダム化比較試験。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の段は、差がついた2項目がどちらも介入できる場所だったことを示します。中段は、その2項目に対して何をするかです。フレイル患者を選んだ介入で長期転帰が改善するかは、まだ確かめられていません。</p></div><!--/lv-wrap-->
 
-<p>せん妄の非薬物ケアの中身は次の5つです<span class="src ext">Marcantonio NEJM2017</span>。</p>
+<p>せん妄の非薬物ケアの中身は次の5つです。<span class="src ext src-m src-e">Marcantonio NEJM2017</span></p>
 <ul>
 <li>身体拘束を避ける</li>
 <li>眼鏡と補聴器をつける</li>
@@ -8284,9 +8397,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>場所と日付を繰り返し伝える</li>
 <li>疼痛を定時投与で抑える</li>
 </ul>
-<p>フレイル患者は認知症を併存しやすいので、入室時に2つの道具を組み合わせます。CAM-ICU（Confusion Assessment Method for the ICU：せん妄の評価法）と、家族が答える入院前の認知機能の質問票IQCODE（Informant Questionnaire on Cognitive Decline in the Elderly）です。「急性のせん妄」と「もともとの認知症」を分けて記録しておくと、その後の変化を読み違えません（新しい試験データではなく総説の整理）<span class="src vault">Mei FrontHumNeurosci2026</span>。具体的な手順は<a href="https://hiro-oka.github.io/icu-masterclass/resident-padis/#rs-s5-4">PADIS §5-4</a>と<a href="https://hiro-oka.github.io/icu-masterclass/resident-early-mobilization/#rs-s5-3">早期離床 §5-3</a>にあります。</p>
-<p>BPSD（behavioral and psychological symptoms of dementia：認知症の行動・心理症状）のために始めた向精神薬は、有効性の根拠が乏しい薬です。死亡の増加と転倒関連の外傷、認知機能低下も伴います。ICUで始めた薬は退院処方に持ち帰らせず、退室時と退院時に中止の候補として挙げます<span class="src vault">Reuben JAMAIM2024</span>。高齢者の鎮痛薬と鎮静薬の量の調整は<a href="https://hiro-oka.github.io/icu-masterclass/resident-padis/#rs-sp-2">PADIS 7-2</a>にあります。入院前の機能低下とフレイルは、早期離床の危険因子の表（<a href="https://hiro-oka.github.io/icu-masterclass/resident-early-mobilization/#rs-s1-risk">早期離床 1-5</a>）にも入っています。</p>
+<p>フレイル患者は認知症を併存しやすいので、入室時に2つの道具を組み合わせます。CAM-ICU（Confusion Assessment Method for the ICU：せん妄の評価法）と、家族が答える入院前の認知機能の質問票IQCODE（Informant Questionnaire on Cognitive Decline in the Elderly）です。「急性のせん妄」と「もともとの認知症」を分けて記録しておくと、その後の変化を読み違えません（新しい試験データではなく総説の整理）。<span class="src vault src-m src-e">Mei FrontHumNeurosci2026</span>具体的な手順は<a href="https://hiro-oka.github.io/icu-masterclass/resident-padis/#rs-s5-4">PADIS §5-4</a>と<a href="https://hiro-oka.github.io/icu-masterclass/resident-early-mobilization/#rs-s5-3">早期離床 §5-3</a>にあります。</p>
+<p>BPSD（behavioral and psychological symptoms of dementia：認知症の行動・心理症状）のために始めた向精神薬は、有効性の根拠が乏しい薬です。死亡の増加と転倒関連の外傷、認知機能低下も伴います。ICUで始めた薬は退院処方に持ち帰らせず、退室時と退院時に中止の候補として挙げます。<span class="src vault src-m src-e">Reuben JAMAIM2024</span>高齢者の鎮痛薬と鎮静薬の量の調整は<a href="https://hiro-oka.github.io/icu-masterclass/resident-padis/#rs-sp-2">PADIS 7-2</a>にあります。入院前の機能低下とフレイルは、早期離床の危険因子の表（<a href="https://hiro-oka.github.io/icu-masterclass/resident-early-mobilization/#rs-s1-risk">早期離床 1-5</a>）にも入っています。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図17</span><span class="fig-sep"><span hidden>. </span></span>入室時に「もともとの認知症」と「急性のせん妄」を分けて記録し、BPSD の薬は持ち帰らせない</figcaption>
 <style id="cx-frlb8">.frlb8 {
   --frlb8-gap: .65rem;
   --frlb8-gray: color-mix(in srgb, var(--ts-paper) 72%, var(--ts-line));
@@ -8754,12 +8868,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
   </div>
 </div>
-<figcaption>図17. 入室時に「もともとの認知症」と「急性のせん妄」を分けて記録し、BPSD の薬は持ち帰らせない</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Mei FrontHumNeurosci2026（総説）、Reuben JAMAIM2024 をもとに作図。略語：BPSD＝behavioral and psychological symptoms of dementia（認知症の行動・心理症状）、CAM-ICU＝Confusion Assessment Method for the ICU（せん妄の評価法）、ICU＝集中治療室、IQCODE＝Informant Questionnaire on Cognitive Decline in the Elderly（家族が答える認知機能の質問票）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の段は入室時の記録の分け方です。下の段の時間の帯で、ICU で始めた薬を退室時と退院時に中止の候補として挙げることを確かめます。</p>
 
-<div class="box warn"><span class="label">注意 — 効果が証明されているとは言わない</span><p>フレイル患者を選んで離床、栄養、せん妄のバンドルを試し、長期転帰を改善したRCTはまだありません。サルコペニアやフレイルの患者を選んで組み入れた介入RCTは1本もないと総説も指摘しています<span class="src vault">van der Steen-Dieperink CurrOpin2025</span>。言えるのは「差がついた場所が、介入できる場所だった」までです。</p></div>
+<div class="box warn"><span class="label">注意 — 効果が証明されているとは言わない</span><p>フレイル患者を選んで離床、栄養、せん妄のバンドルを試し、長期転帰を改善したRCTはまだありません。サルコペニアやフレイルの患者を選んで組み入れた介入RCTは1本もないと総説も指摘しています。<span class="src vault src-m src-e">van der Steen-Dieperink CurrOpin2025</span>言えるのは「差がついた場所が、介入できる場所だった」までです。</p></div>
 </section>
 
 <section class="rd eh-chap" data-part="2">
@@ -8770,10 +8884,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>単一の病態に絞ると、フレイルと予後の関係はさらに具体的な数字になります。同時に、フレイルが予後を予測するだけでなく、受けるケアそのものを変えてしまうことも見えてきます。</p>
 
 <h3 id="rs-s5-1">5-1. 心停止後</h3>
-<p class="rd-lead">心停止後の転帰はCFSで大きく分かれますが、フレイルだけでCPR（cardiopulmonary resuscitation：心肺蘇生）の差し控えを決めません（表14）<span class="src vault">TTM2フレイル ICM2025</span>。</p>
-<p>TTM2試験は、目標温度33℃と37.5℃未満を比べて転帰に差のなかったRCTです。その院外心停止1,861例を、心停止2週間前のCFSで4群に分けた解析があります。6か月死亡はfitで40%、prefrailで75%でした。frailは84%、severely frailは92%です。CFS 7以上の6か月生存者はゼロでした（severely frailで生存した9例はすべてCFS 6）。それでもフレイル群の10人に1人は生存しています。神経予後予測は、心停止後ケアの手順どおり72時間以降に行います。TTM2では独立した医師が96時間後に行う決まりでした<span class="src vault">TTM2フレイル ICM2025</span>。</p>
+<p class="rd-lead rd-one">心停止後の転帰はCFSで大きく分かれますが、フレイルだけでCPR（cardiopulmonary resuscitation：心肺蘇生）の差し控えを決めません（表14）。<span class="src vault src-m src-e">TTM2フレイル ICM2025</span></p>
+<p>TTM2試験は、目標温度33℃と37.5℃未満を比べて転帰に差のなかったRCTです。その院外心停止1,861例を、心停止2週間前のCFSで4群に分けた解析があります。6か月死亡はfitで40%、prefrailで75%でした。frailは84%、severely frailは92%です。CFS 7以上の6か月生存者はゼロでした（severely frailで生存した9例はすべてCFS 6）。それでもフレイル群の10人に1人は生存しています。神経予後予測は、心停止後ケアの手順どおり72時間以降に行います。TTM2では独立した医師が96時間後に行う決まりでした。<span class="src vault src-m src-e">TTM2フレイル ICM2025</span></p>
 <div class="tablewrap">
-<table class="wide" data-level="expert">
+<table style="--tb-n:4" class="wide tb tb-w" data-level="expert">
 <caption>表14｜TTM2 — CFS群別の6か月死亡と機能転帰不良（fit比の調整オッズ比）</caption>
 <thead><tr><th>アウトカム</th><th>Prefrail（13%）</th><th>Frail（4%）</th><th>Severely frail（6%）</th></tr></thead>
 <tbody>
@@ -8783,11 +8897,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>6か月機能転帰不良 mRS 4–6（調整OR）</td><td class="num">2.9（1.9–4.2）</td><td class="num">3.9（1.9–8.1）</td><td class="num">35.4（8.4–148.8）</td></tr>
 </tbody>
 </table>
-<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">群の区切りはfit＝CFS 1〜3、prefrail＝4、frail＝5、severely frail＝6〜9です。fit（77%）の6か月死亡は40%でした。調整に使った変数は9つです（性別、年齢、Charlson指数、初期波形、推定原因、来院時ショック、ROSCまでの時間、目撃、バイスタンダーCPR）。severely frailのORは、単変量の16.6から調整後は8.9へ小さくなりました。機能転帰不良のOR 35.4は、分子が105/107とほぼ飽和した値です。「ほぼ全員が転帰不良だった」と言うほうが正確です<span class="src vault">TTM2フレイル ICM2025</span>。</p>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">群の区切りはfit＝CFS 1〜3、prefrail＝4、frail＝5、severely frail＝6〜9です。fit（77%）の6か月死亡は40%でした。調整に使った変数は9つです（性別、年齢、Charlson指数、初期波形、推定原因、来院時ショック、ROSCまでの時間、目撃、バイスタンダーCPR）。severely frailのORは、単変量の16.6から調整後は8.9へ小さくなりました。機能転帰不良のOR 35.4は、分子が105/107とほぼ飽和した値です。「ほぼ全員が転帰不良だった」と言うほうが正確です。<span class="src vault src-m src-e">TTM2フレイル ICM2025</span></p>
 <p class="rbfrail-abbr">略語：TTM2＝心停止後の目標体温管理を比べたRCT、CFS＝臨床フレイル尺度、OR＝オッズ比、mRS＝modified Rankin Scale（機能障害の尺度。0＝症状なし、6＝死亡）、ROSC＝return of spontaneous circulation（自己心拍再開）、CPR＝心肺蘇生。</p>
 </div>
 <div class="tablewrap" id="rbfrail-t13">
-<table class="wide">
+<table style="--tb-n:5" class="wide tb tb-w">
 <caption>表15｜TTM2 — 神経学的予後予測とWLSTの実施率</caption>
 <thead><tr><th>群</th><th>予後予測を受けた</th><th>WLSTを受けた</th><th>WLSTまでの時間（中央値）</th><th>WLSTの理由が神経学的予後不良</th></tr></thead>
 <tbody>
@@ -8799,7 +8913,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 <p class="rbfrail-abbr">棒は各群の実施率（青緑＝予後予測、橙＝WLST）。フレイルが重くなるほど2本の棒が逆向きに開きます。略語：TTM2＝心停止後の目標体温管理を比べたRCT、WLST＝withdrawal of life-sustaining treatment（生命維持治療の中止）、IQR＝interquartile range（四分位範囲）。</p>
 </div>
-<div class="box danger"><span class="label">危険 — 予後予測が省かれ、WLSTだけが早まる</span><p>重度フレイル群で予後予測を受けたのは29%でした。それでもWLST（withdrawal of life-sustaining treatment：生命維持治療の中止）は66%に行われています。中止の理由が神経学的予後不良だったのは20%でした。WLSTまでの時間のIQRの下限は17時間で、プロトコル上96時間後に行う予後予測より前です（図18）。死因も違います。fitでは58%が脳（低酸素性脳症）でしたが、フレイル群では39%でした。フレイル群では心血管死と多臓器不全が増えます<span class="src vault">TTM2フレイル ICM2025</span>。フレイルの生物学的な影響とWLSTのようなケアの判断は、観察研究では原理的に分けられないと著者自身が明記しています。神経予後予測の手順は<a href="https://hiro-oka.github.io/icu-masterclass/resident-post-arrest/#s7">心停止後ケア §7</a>が正本で、心停止後ケアの側のフレイルの要点は<a href="https://hiro-oka.github.io/icu-masterclass/resident-post-arrest/#rs-s8-2">同 8-2</a>にあります。</p></div><figure class="fig ts-fig cx-fig cx-frail cx-frail-assessment" data-mo="none">
+<div class="box danger"><span class="label">危険 — 予後予測が省かれ、WLSTだけが早まる</span><p>重度フレイル群で予後予測を受けたのは29%でした。それでもWLST（withdrawal of life-sustaining treatment：生命維持治療の中止）は66%に行われています。中止の理由が神経学的予後不良だったのは20%でした。WLSTまでの時間のIQRの下限は17時間で、プロトコル上96時間後に行う予後予測より前です（図18）。死因も違います。fitでは58%が脳（低酸素性脳症）でしたが、フレイル群では39%でした。フレイル群では心血管死と多臓器不全が増えます。<span class="src vault src-m src-e">TTM2フレイル ICM2025</span>フレイルの生物学的な影響とWLSTのようなケアの判断は、観察研究では原理的に分けられないと著者自身が明記しています。神経予後予測の手順は<a href="https://hiro-oka.github.io/icu-masterclass/resident-post-arrest/#s7">心停止後ケア §7</a>が正本で、心停止後ケアの側のフレイルの要点は<a href="https://hiro-oka.github.io/icu-masterclass/resident-post-arrest/#rs-s8-2">同 8-2</a>にあります。</p></div><figure class="fig ts-fig cx-fig cx-frail cx-frail-assessment" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図18</span><span class="fig-sep"><span hidden>. </span></span>重度フレイル群では、予後予測の時点（96時間後）より前に生命維持治療の中止が行われていた。</figcaption>
 <div class="cx-frail-scenes" style="--cx-frail-columns:3">
 <ol class="cx-frail-panels">
 <li class="cx-frail-panel">
@@ -8889,15 +9004,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
   <p class="fr3-source">出典　本文5-1の表15と「危険」の枠（TTM2フレイル ICM2025）</p>
 </div>
-<figcaption>図18. 重度フレイル群では、予後予測の時点（96時間後）より前に生命維持治療の中止が行われていた。TTM2フレイル ICM2025 をもとに作図。略語：TTM2＝心停止後の目標体温管理を比べたRCT、RCT＝ランダム化比較試験、WLST＝withdrawal of life-sustaining treatment（生命維持治療の中止）。</figcaption>
+<figcaption class="fig-note">TTM2フレイル ICM2025 をもとに作図。略語：TTM2＝心停止後の目標体温管理を比べたRCT、RCT＝ランダム化比較試験、WLST＝withdrawal of life-sustaining treatment（生命維持治療の中止）。</figcaption>
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 重度フレイル群で予後予測を受けたのは29%でした。中止までの時間は中央値74時間で、4人に1人は17時間までに中止されています。17時間は中止までの時間の分布の値で、96時間は研究の手順で決めた時点です。フレイルの影響とケアの判断の影響は、この解析では分けられません。</p>
 <details class="rd-ev" open data-level="expert"><summary>根拠を見る（TTM2の患者背景と転帰の尺度）</summary>
-<p>4群でROSC（return of spontaneous circulation：自己心拍再開）までの時間（中央値25〜27分）と目撃率（91〜93%）はほぼ同じで、フレイル群の悪さは発見の遅れでは説明できません<span class="src vault">TTM2フレイル ICM2025</span>。一方でショック適応の初期波形はfit 81%からフレイル群43%に半減しました。自宅での心停止もfit 49%に対しfrail 75%、severely frail 68%と多く、高齢の配偶者1人が目撃する状況で心室細動を捕まえにくい構図が示唆されます。年齢の中央値はfit 63歳とフレイル群74歳、Charlson指数は2と5でした。</p>
-<p>6か月生存はfrail群で13/81（16%）、severely frail群で9/107（8%）でしたが、mRS（modified Rankin Scale：機能障害の尺度）0–3の良好な転帰はそれぞれ10/80（12%）と2/107（2%）で、「生存」と「良好な機能での生存」は別物です<span class="src vault">TTM2フレイル ICM2025</span>。心停止前は自立していたのに6か月時点で機能が下がった割合はfit 5%、prefrail 9%でした。frailでは17%、severely frailでは44%（n=9中4例）です。</p>
-<p class="rd-note">mRSは0（症状なし）〜6（死亡）で、4–6を転帰不良とします。GOSE（Glasgow Outcome Scale–Extended：拡大グラスゴー転帰尺度）は1（死亡）〜8（完全回復）で、心停止前4–8から6か月時点2–3への悪化を機能低下と定義しています。QOLはEQ-5D-5L（移動、身の回り、ふだんの活動、痛み/不快感、不安/ふさぎ込み）とEQ-VAS（visual analogue scale：0〜100の健康の目盛り）で測ります。いずれもCOSCA（Core Outcome Set for Cardiac Arrest：心停止のコアアウトカムセット）の尺度です。6か月時点で移動の問題は、フレイル度とともに増えました。痛みと不安の頻度は、群間で差がはっきりしませんでした。重度フレイル群（n=4）の生活満足度が最も高いという結果は、標本がきわめて小さく解釈に注意が要ります<span class="src vault">TTM2フレイル ICM2025</span>。検証済みの道具を使い、盲検化されたフォローアップ評価者と患者報告アウトカムまで備えた点は、この規模の心停止研究として例外的に充実しています。</p>
+<p>4群でROSC（return of spontaneous circulation：自己心拍再開）までの時間（中央値25〜27分）と目撃率（91〜93%）はほぼ同じで、フレイル群の悪さは発見の遅れでは説明できません。<span class="src vault src-m src-e">TTM2フレイル ICM2025</span>一方でショック適応の初期波形はfit 81%からフレイル群43%に半減しました。自宅での心停止もfit 49%に対しfrail 75%、severely frail 68%と多く、高齢の配偶者1人が目撃する状況で心室細動を捕まえにくい構図が示唆されます。年齢の中央値はfit 63歳とフレイル群74歳、Charlson指数は2と5でした。</p>
+<p>6か月生存はfrail群で13/81（16%）、severely frail群で9/107（8%）でしたが、mRS（modified Rankin Scale：機能障害の尺度）0–3の良好な転帰はそれぞれ10/80（12%）と2/107（2%）で、「生存」と「良好な機能での生存」は別物です。<span class="src vault src-m src-e">TTM2フレイル ICM2025</span>心停止前は自立していたのに6か月時点で機能が下がった割合はfit 5%、prefrail 9%でした。frailでは17%、severely frailでは44%（n=9中4例）です。</p>
+<p class="rd-note">mRSは0（症状なし）〜6（死亡）で、4–6を転帰不良とします。GOSE（Glasgow Outcome Scale–Extended：拡大グラスゴー転帰尺度）は1（死亡）〜8（完全回復）で、心停止前4–8から6か月時点2–3への悪化を機能低下と定義しています。QOLはEQ-5D-5L（移動、身の回り、ふだんの活動、痛み/不快感、不安/ふさぎ込み）とEQ-VAS（visual analogue scale：0〜100の健康の目盛り）で測ります。いずれもCOSCA（Core Outcome Set for Cardiac Arrest：心停止のコアアウトカムセット）の尺度です。6か月時点で移動の問題は、フレイル度とともに増えました。痛みと不安の頻度は、群間で差がはっきりしませんでした。重度フレイル群（n=4）の生活満足度が最も高いという結果は、標本がきわめて小さく解釈に注意が要ります。<span class="src vault src-m src-e">TTM2フレイル ICM2025</span>検証済みの道具を使い、盲検化されたフォローアップ評価者と患者報告アウトカムまで備えた点は、この規模の心停止研究として例外的に充実しています。</p>
 </details>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図19</span><span class="fig-sep"><span hidden>. </span></span>心停止後 — 「生存」と「良好な機能での生存」は別物。</figcaption>
 <style id="cx-frla7">.frla7 {
   box-sizing: border-box;
   display: grid;
@@ -9156,17 +9272,17 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   <p class="frla7-takeaway">家族には、生存と良好な機能での生存を分けて話す</p>
   <p class="frla7-note">fit＝CFS 1〜3、<wbr>prefrail＝4、<wbr>frail＝5、<wbr>severely frail＝6〜9</p>
 </div>
-<figcaption>図19. 心停止後 — 「生存」と「良好な機能での生存」は別物。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：TTM2フレイル ICM2025（1,861例）をもとに作図。略語：TTM2＝心停止後の目標体温管理を比べたRCT、mRS＝modified Rankin Scale（機能障害の尺度）、CFS＝臨床フレイル尺度。</p>
 <p class="figread"><strong>図の読み方</strong> — 左は、フレイルの2群で生存の棒と良好な機能での生存の棒を並べたものです。severely frail 群では生存8%のうち良好な機能は2%でした。右は、もともと自立していた人が6か月で機能を落とした割合で、フレイルが重いほど高くなります。</p>
 
 
 <h3 id="rs-s5-2">5-2. 敗血症性ショックの生存者</h3>
-<p class="rd-lead">敗血症性ショックを生き延びた高齢者の約7割は90日後にフレイルなので、家族には生存と回復を分けて話します（表16）<span class="src vault">OPTPRESS CCM2026</span>。</p>
+<p class="rd-lead rd-one">敗血症性ショックを生き延びた高齢者の約7割は90日後にフレイルなので、家族には生存と回復を分けて話します（表16）。<span class="src vault src-m src-e">OPTPRESS CCM2026</span></p>
 <p>OPTPRESS試験は、日本29施設で65歳以上の敗血症性ショックを対象にしたRCTです。その事後解析では、90日生存者339例の69.6%がCFS 5以上でした。独立した予測因子は3つです。発症前CFS（1点あたり調整OR 2.03）とSOFA（1.16）、ステロイド使用（1.72）でした。</p>
 <div class="tablewrap">
-<table class="wide">
+<table class="wide tb">
 <caption>表16｜OPTPRESS生存者339例 — 90日フレイルの区分と予測因子</caption>
 <thead><tr><th>項目</th><th>値</th><th>読み方</th></tr></thead>
 <tbody>
@@ -9180,14 +9296,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>せん妄</td><td class="num">1.66（0.97–2.83、p=0.063）</td><td>示唆的だが有意ではなく、ステロイドの下流の媒介変数の可能性</td></tr>
 </tbody>
 </table>
-<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">516例中、90日CFSが得られた513例のうち生存339例を解析。90日死亡は174例（うち敗血症関連死70.7%）。組織低灌流あり（乳酸≥2 mmol/L）ではSOFAのORが1.15、なしでは1.11（非有意）でした<span class="src vault">OPTPRESS CCM2026</span>。</p>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">516例中、90日CFSが得られた513例のうち生存339例を解析。90日死亡は174例（うち敗血症関連死70.7%）。組織低灌流あり（乳酸≥2 mmol/L）ではSOFAのORが1.15、なしでは1.11（非有意）でした。<span class="src vault src-m src-e">OPTPRESS CCM2026</span></p>
 <p class="rbfrail-abbr">略語：OPTPRESS＝日本の65歳以上の敗血症性ショックで目標血圧を比べたRCT、CFS＝臨床フレイル尺度、SOFA＝臓器障害の点数、APACHE II＝Acute Physiology and Chronic Health Evaluation II（急性期の重症度の点数）、IQR＝四分位範囲、OR＝オッズ比。</p>
 </div>
-<div class="box warn"><span class="label">注意 — 「ステロイドを避けるのが選択肢」は事後解析の関連から踏み込んだ結論</span><p>ステロイドの曝露はランダム化されておらず、使用率は非生存者71.3%、no-to-mild群46.6%と重症度にきれいに沿っていて、昇圧薬の効かない重いショックに使われるという適応による交絡が中心にあります。バソプレシン量も重度フレイル群で中央値26 U、no-to-mild群で13 Uでした<span class="src vault">OPTPRESS CCM2026</span>。ステロイドの適応は<a href="https://hiro-oka.github.io/icu-masterclass/resident-steroids/#rs-s8-3">ステロイドをいつ使うか §5-5</a>が正本で、この論文だけで投与を控える根拠にはしません。</p></div>
-<p>24時間乳酸値や72時間の昇圧薬量など早期蘇生の指標はフレイル区分のあいだで同等で、集中治療後のフレイルを早く予測するのは難しく、逆に言えば重症度だけで予後を悲観しないことになります<span class="src vault">OPTPRESS CCM2026</span>。親試験では、目標MAP（mean arterial pressure：平均動脈圧）80–85 mmHgは65–70 mmHgより90日死亡を増やしました（39.3%対28.6%）<span class="src vault">Endo ICM2025</span>。高齢者で「もっとやれば助かる」が成り立たない例で、MAP目標は<a href="https://hiro-oka.github.io/icu-masterclass/resident-vasopressors/#s3">昇圧薬と難治性ショック</a>が正本です。</p>
+<div class="box warn"><span class="label">注意 — 「ステロイドを避けるのが選択肢」は事後解析の関連から踏み込んだ結論</span><p>ステロイドの曝露はランダム化されておらず、使用率は非生存者71.3%、no-to-mild群46.6%と重症度にきれいに沿っていて、昇圧薬の効かない重いショックに使われるという適応による交絡が中心にあります。バソプレシン量も重度フレイル群で中央値26 U、no-to-mild群で13 Uでした。<span class="src vault src-m src-e">OPTPRESS CCM2026</span>ステロイドの適応は<a href="https://hiro-oka.github.io/icu-masterclass/resident-steroids/#rs-s8-3">ステロイドをいつ使うか §5-5</a>が正本で、この論文だけで投与を控える根拠にはしません。</p></div>
+<p>24時間乳酸値や72時間の昇圧薬量など早期蘇生の指標はフレイル区分のあいだで同等で、集中治療後のフレイルを早く予測するのは難しく、逆に言えば重症度だけで予後を悲観しないことになります。<span class="src vault src-m src-e">OPTPRESS CCM2026</span>親試験では、目標MAP（mean arterial pressure：平均動脈圧）80–85 mmHgは65–70 mmHgより90日死亡を増やしました（39.3%対28.6%）。<span class="src vault src-m src-e">Endo ICM2025</span>高齢者で「もっとやれば助かる」が成り立たない例で、MAP目標は<a href="https://hiro-oka.github.io/icu-masterclass/resident-vasopressors/#s3">昇圧薬と難治性ショック</a>が正本です。</p>
 <details class="rd-ev" open data-level="expert"><summary>根拠を見る（表17：TTM2とOPTPRESSをどう割り引いて読むか）</summary>
 <div class="tablewrap">
-<table class="wide">
+<table class="wide tb">
 <caption>表17｜TTM2とOPTPRESSに共通する読み方の注意点</caption>
 <thead><tr><th>論点</th><th>TTM2（心停止後）</th><th>OPTPRESS（敗血症性ショック）</th></tr></thead>
 <tbody>
@@ -9196,7 +9312,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>過調整と媒介</td><td>Charlson指数はCFSの構成要素でもあり、調整するとフレイルの総効果を小さく見積もる</td><td>せん妄はステロイドの下流の媒介変数の可能性が高く、同じモデルに入れるとステロイドの効果を小さく見積もる</td></tr>
 <tr><td>回顧的な聴取</td><td>心停止前の機能は単一の非検証設問で、6か月時点に家族へ後ろ向きに尋ねている</td><td>発症前CFSも急性期に家族から回顧的に聞いており、重い状態を前に発症前も悪く見積もる回想バイアスがある</td></tr>
 <tr><td>数値の不整合</td><td>24か月死亡の分母と分子が表と図の説明で系統的にずれている</td><td>非生存者数が表で171例、他で174例と食い違う</td></tr>
-<tr><td>選ばれた集団</td><td>治療の制限が無い患者だけを入れたので、フレイルは10%と、ほかの院外心停止の研究より少ない。最も重い人は入っていない<span class="src vault">TTM2フレイル ICM2025</span></td><td>—</td></tr>
+<tr><td>選ばれた集団</td><td>治療の制限が無い患者だけを入れたので、フレイルは10%と、ほかの院外心停止の研究より少ない。最も重い人は入っていない<span class="src vault">TTM2フレイル ICM<wbr>2025</span></td><td>—</td></tr>
 <tr><td>デザイン</td><td>事前登録のない探索的二次解析で、独自のサンプルサイズ計算なし</td><td>データ駆動の2段階の変数選択で、95%CIは実際より狭い可能性。90日を超える推移は未解析で、対象は日本の高齢者のみ</td></tr>
 </tbody>
 </table>
@@ -9206,31 +9322,31 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </details>
 
 <h3 id="rs-s5-3">5-3. その他の病態</h3>
-<p class="rd-lead">家族面談では全診断の平均ではなく、疾患ごとの数字を使います（表18）<span class="src vault">Sekiya JIC2026</span><span class="src vault">Munshi ICM2024</span><span class="src vault">Wachterman JAMAIM2019</span><span class="src vault">Gaudry ICM2026</span>。</p>
+<p class="rd-lead rd-one">家族面談では全診断の平均ではなく、疾患ごとの数字を使います（表18）。<span class="src vault src-m">Sekiya JIC2026</span><span class="src vault src-m">Munshi ICM2024</span><span class="src vault src-m">Wachterman JAMAIM2019</span><span class="src vault src-m src-e">Gaudry ICM2026</span></p>
 <p>誤嚥性肺炎の85歳以上は80.1%が自宅に帰りません。血液悪性腫瘍の12か月生存は、入室時CFSで34%から14%に分かれます。透析を導入した65歳以上の1年死亡は54.5%でした。90歳以上のAKI（acute kidney injury：急性腎障害）では、1年死亡は74%です。</p>
 <div class="rbfrail-tabs" id="rbfrail-t16">
 <div class="rbfrail-howto" hidden><b>使い方</b>表の上の場面のボタンを押すと、表18はその場面の1行だけになります。最初は誤嚥性肺炎の行が出ています。「すべて」を押すと全部の行に戻ります。印刷では全部の行が出ます。</div>
 <div class="rbfrail-tl" role="tablist" aria-label="表18の場面" hidden></div>
 <div class="tablewrap">
-<table class="wide">
+<table class="wide tb">
 <caption>表18｜病態ごとに知っておく数字</caption>
 <thead><tr><th>場面</th><th>知っておく数字</th><th>実務での扱い</th></tr></thead>
 <tbody id="rbfrail-t16-b">
-<tr><td>誤嚥性肺炎</td><td>JIPAD 3,906例、130 ICU。85歳以上はAPACHE III中央値96と最重症なのに人工呼吸は55.4%と最少で、ノルアドレナリンは58.9%と減っていない。院内死亡39.3%＋転院40.8%＝80.1%が自宅に帰らない（自宅退院19.9%）<span class="src vault">Sekiya JIC2026</span></td><td>全診断の80代40.0%の約2倍で、全体の数字では甘すぎる。呼吸補助だけが減る理由（治療制限か治療不足か）は区別できていない。診断と治療は<a href="https://hiro-oka.github.io/icu-masterclass/resident-dysphagia/#s5">ICUの嚥下障害 §9</a></td></tr>
-<tr><td>血液悪性腫瘍</td><td>12か月生存は入室時CFS 1–3で34%、4–5で28%、6–9で14%<span class="src vault">Munshi ICM2024</span></td><td>入室を断る根拠ではなく、治療目標の話し合いの材料。高齢AMLの治療が根治志向に変わり、入室の境界は動いている。正本は<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#outcome">血液腫瘍の教科書 ⑦ §2</a></td></tr>
-<tr><td>高齢者の透析導入</td><td>65歳以上391名で30日死亡22.5%、180日44.2%、365日54.5%（全国報告のほぼ2倍）。73%（286名）が入院中の導入で、入院中導入はHR 2.17と85歳以上（1.85）やADL依存（1.88）より重い<span class="src vault">Wachterman JAMAIM2019</span></td><td>CKRTから維持透析への移行を機械的に決めず、上限の1項目として個別に判断する。導入しなかった人との比較ではないので「しないほうがよい」には飛ばない</td></tr>
-<tr><td>AKIとCKD、RRTの開始</td><td>90歳以上ではAKIありの1年死亡74%（なし53%）。80歳以上は同じ重症度でもRRTを受ける割合が約半分（OR 0.52）。CKD合併で早期にRRTを始めると90日RRT依存OR 3.18（STARRT-AKI二次解析432例、事後解析）<span class="src vault">Gaudry ICM2026</span></td><td>緊急適応が無ければ待機が基本で、CKD合併を「早めに回す理由」にしない。始めるなら目標（循環の安定と尿量の回復、リハビリ参加）と見直し日を先に決めた期限付きの試みとする。退室後はサルコペニアでCr由来eGFRが腎機能を過大評価するので、Cr＋シスタチンCとアルブミン尿で再評価する。高齢者と CKD の患者の開始の考え方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-aki/#rs-s6-5">急性腎障害（AKI）の 6-5</a></td></tr>
-<tr><td>挿管</td><td>救急外来での挿管後低血圧は高齢者3%と非高齢者1%（調整OR 2.6、日本の多施設前向きレジストリ）<span class="src vault">JEAN IntJEmergMed2013</span></td><td>導入薬による前負荷と後負荷の低下に耐える余力が小さいので、輸液、薬の減量と昇圧薬の準備を前倒しする。手順は<a href="https://hiro-oka.github.io/icu-masterclass/resident-airway/">重症患者の気道管理・挿管</a></td></tr>
-<tr><td>人工呼吸からの離脱</td><td>CFSでみたフレイルは離脱失敗のオッズ2.52倍（95%CI 1.46–4.34、7研究13,746例）。例数の多い2研究に絞ると1.51倍で、すべて観察研究、異質性が大きく（I² 92.9%）、確実性は非常に低い<span class="src vault">Mehra IJCCM2026</span>。韓国の敗血症レジストリで、ICU初日に侵襲的人工呼吸を受けた2,204例のうちCFS 5〜8は66.2%でした。人工呼吸を離れて生きてICUを出るオッズは、CFS 5〜8で低くなりました（調整OR 0.73、95%CI 0.59–0.90）。CFS 5はCFS 1〜4と差がなく、低かったのは6以上です<span class="src ext">Kim JIC2026</span></td><td>CFSは予後の目印で、離脱が難しくなりうると見込む材料にはなるが、CFSだけで抜管を判断しない。離脱失敗の定義が研究ごとに違うので、数字は目安にとどめる</td></tr>
-<tr><td>栄養と経管栄養</td><td>長期の経管栄養（経鼻胃管かPEGかを問わず）は誤嚥のリスク因子で、高度認知障害と終末期、高度低栄養の高齢者には適応がない（Grade A）。急性期の経鼻胃管栄養は誤嚥性肺炎の再発を防がない（C-1）。絶食にもしない（C-1）<span class="src ext">SPILF2025</span></td><td>経管栄養の是非を単独の議題にせず、治療の上限の話の延長で決める。このガイドラインはICU入室を要する重症の肺炎を対象外にしている</td></tr>
-<tr><td>併存する認知症</td><td>有病率は65–70歳3%→90歳以上35%、混合型が50%超。修正可能な12因子で世界のリスクの約40%（39.7%）を説明するが、どの因子も相対リスク1.9を超えず、予防を確かめたRCTはない<span class="src vault">Reuben JAMAIM2024</span>。認知症のある高齢者のICUでの転帰を統合したメタ解析（15研究で約174万例）では、調整後のICU死亡に差は無く（OR 1.05）、12か月死亡は高くなりました（OR 1.95）。人工呼吸を受ける人は少ない結果でした（OR 0.69）。調整した値はどれも1〜3研究からの推定です<span class="src ext">Badell JCritCare2026</span></td><td>家族の「もっと早く気をつけていれば」に、自分を責める根拠はないと言える。せん妄は独立した修正可能な危険因子で、約50%は多要素介入で予防できる</td></tr>
+<tr><td>誤嚥性肺炎</td><td>JIPAD 3,906例、130 ICU。85歳以上はAPACHE III中央値96と最重症なのに人工呼吸は55.4%と最少で、ノルアドレナリンは58.9%と減っていない。院内死亡39.3%＋転院40.8%＝80.1%が自宅に帰らない（自宅退院19.9%）<span class="src vault">Sekiya JIC<wbr>2026</span></td><td>全診断の80代40.0%の約2倍で、全体の数字では甘すぎる。呼吸補助だけが減る理由（治療制限か治療不足か）は区別できていない。診断と治療は<a href="https://hiro-oka.github.io/icu-masterclass/resident-dysphagia/#s5">ICUの嚥下障害 §9</a></td></tr>
+<tr><td>血液悪性腫瘍</td><td>12か月生存は入室時CFS 1–3で34%、4–5で28%、6–9で14%<span class="src vault">Munshi ICM<wbr>2024</span></td><td>入室を断る根拠ではなく、治療目標の話し合いの材料。高齢AMLの治療が根治志向に変わり、入室の境界は動いている。正本は<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#outcome">血液腫瘍の教科書 ⑦ §2</a></td></tr>
+<tr><td>高齢者の透析導入</td><td>65歳以上391名で30日死亡22.5%、180日44.2%、365日54.5%（全国報告のほぼ2倍）。73%（286名）が入院中の導入で、入院中導入はHR 2.17と85歳以上（1.85）やADL依存（1.88）より重い<span class="src vault">Wachterman JAMAIM<wbr>2019</span></td><td>CKRTから維持透析への移行を機械的に決めず、上限の1項目として個別に判断する。導入しなかった人との比較ではないので「しないほうがよい」には飛ばない</td></tr>
+<tr><td>AKIとCKD、RRTの開始</td><td>90歳以上ではAKIありの1年死亡74%（なし53%）。80歳以上は同じ重症度でもRRTを受ける割合が約半分（OR 0.52）。CKD合併で早期にRRTを始めると90日RRT依存OR 3.18（STARRT-AKI二次解析432例、事後解析）<span class="src vault">Gaudry ICM<wbr>2026</span></td><td>緊急適応が無ければ待機が基本で、CKD合併を「早めに回す理由」にしない。始めるなら目標（循環の安定と尿量の回復、リハビリ参加）と見直し日を先に決めた期限付きの試みとする。退室後はサルコペニアでCr由来eGFRが腎機能を過大評価するので、Cr＋シスタチンCとアルブミン尿で再評価する。高齢者と CKD の患者の開始の考え方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-aki/#rs-s6-5">急性腎障害（AKI）の 6-5</a></td></tr>
+<tr><td>挿管</td><td>救急外来での挿管後低血圧は高齢者3%と非高齢者1%（調整OR 2.6、日本の多施設前向きレジストリ）<span class="src vault">JEAN IntJEmergMed<wbr>2013</span></td><td>導入薬による前負荷と後負荷の低下に耐える余力が小さいので、輸液、薬の減量と昇圧薬の準備を前倒しする。手順は<a href="https://hiro-oka.github.io/icu-masterclass/resident-airway/">重症患者の気道管理・挿管</a></td></tr>
+<tr><td>人工呼吸からの離脱</td><td>CFSでみたフレイルは離脱失敗のオッズ2.52倍（95%CI 1.46–4.34、7研究13,746例）。例数の多い2研究に絞ると1.51倍で、すべて観察研究、異質性が大きく（I² 92.9%）、確実性は非常に低い。<span class="src vault src-m src-e">Mehra IJCCM<wbr>2026</span>韓国の敗血症レジストリで、ICU初日に侵襲的人工呼吸を受けた2,204例のうちCFS 5〜8は66.2%でした。人工呼吸を離れて生きてICUを出るオッズは、CFS 5〜8で低くなりました（調整OR 0.73、95%CI 0.59–0.90）。CFS 5はCFS 1〜4と差がなく、低かったのは6以上です<span class="src ext">Kim JIC<wbr>2026</span></td><td>CFSは予後の目印で、離脱が難しくなりうると見込む材料にはなるが、CFSだけで抜管を判断しない。離脱失敗の定義が研究ごとに違うので、数字は目安にとどめる</td></tr>
+<tr><td>栄養と経管栄養</td><td>長期の経管栄養（経鼻胃管かPEGかを問わず）は誤嚥のリスク因子で、高度認知障害と終末期、高度低栄養の高齢者には適応がない（Grade A）。急性期の経鼻胃管栄養は誤嚥性肺炎の再発を防がない（C-1）。絶食にもしない（C-1）<span class="src ext">SPILF<wbr>2025</span></td><td>経管栄養の是非を単独の議題にせず、治療の上限の話の延長で決める。このガイドラインはICU入室を要する重症の肺炎を対象外にしている</td></tr>
+<tr><td>併存する認知症</td><td>有病率は65–70歳3%→90歳以上35%、混合型が50%超。修正可能な12因子で世界のリスクの約40%（39.7%）を説明するが、どの因子も相対リスク1.9を超えず、予防を確かめたRCTはない。<span class="src vault src-m src-e">Reuben JAMAIM<wbr>2024</span>認知症のある高齢者のICUでの転帰を統合したメタ解析（15研究で約174万例）では、調整後のICU死亡に差は無く（OR 1.05）、12か月死亡は高くなりました（OR 1.95）。人工呼吸を受ける人は少ない結果でした（OR 0.69）。調整した値はどれも1〜3研究からの推定です<span class="src ext">Badell JCritCare<wbr>2026</span></td><td>家族の「もっと早く気をつけていれば」に、自分を責める根拠はないと言える。せん妄は独立した修正可能な危険因子で、約50%は多要素介入で予防できる</td></tr>
 </tbody>
 </table>
 <p class="rbfrail-abbr">略語：JIPAD＝日本の集中治療患者データベース、APACHE III＝急性期の重症度の点数、CFS＝臨床フレイル尺度、HR＝ハザード比、ADL＝日常生活動作、CKRT＝持続的腎代替療法、AKI＝acute kidney injury（急性腎障害）、CKD＝chronic kidney disease（慢性腎臓病）、RRT＝腎代替療法、OR＝オッズ比、STARRT-AKI＝重症AKIで腎代替療法の開始時期を比べたRCT、AML＝acute myeloid leukemia（急性骨髄性白血病）、CI＝信頼区間、I²＝研究間の異質性の指標、PEG＝percutaneous endoscopic gastrostomy（経皮内視鏡的胃瘻）、RCT＝ランダム化比較試験、ICU＝集中治療室。Grade A、C-1＝フランス感染症学会（SPILF）の指針の格付け（A〜Cは文献の根拠の水準、-1〜-3は専門家の支持の強さ）。</p>
 </div>
 </div>
 <details class="rd-ev" open><summary>根拠を見る（誤嚥性肺炎の予後、認知症の家族面談の補足）</summary>
-<p>誤嚥性肺炎の30日死亡は17〜31%（非誤嚥性肺炎の約2倍）、1年死亡は50〜65%で、超過死亡は感染そのものより併存疾患に由来するとされます<span class="src ext">SPILF2025</span>。同ガイドラインは経口摂取の前に嚥下テストを行うこと（C-1）と、再発時の医学的介入のレベルを本人と信頼できる支援者と前もって話し合っておくことを推奨しており、ICU退室時に「次に起きたらどうするか」を残す根拠になります。認知症のBPSDは、非薬物的な管理（DICE：Describe, Investigate, Create, Evaluate）が第一です。認知症治療薬（ChEI〔cholinesterase inhibitor：コリンエステラーゼ阻害薬〕とメマンチン）は続けます。BPSDのために始めた薬を、先に中止の候補にします。非薬物的なせん妄予防を1,000人に行うと認知症の新規発症が6例減るという値はシミュレーションの推定で、ICU患者で検証された効果ではありません<span class="src vault">Reuben JAMAIM2024</span>。</p>
+<p>誤嚥性肺炎の30日死亡は17〜31%（非誤嚥性肺炎の約2倍）、1年死亡は50〜65%で、超過死亡は感染そのものより併存疾患に由来するとされます。<span class="src ext src-m src-e">SPILF2025</span>同ガイドラインは経口摂取の前に嚥下テストを行うこと（C-1）と、再発時の医学的介入のレベルを本人と信頼できる支援者と前もって話し合っておくことを推奨しており、ICU退室時に「次に起きたらどうするか」を残す根拠になります。認知症のBPSDは、非薬物的な管理（DICE：Describe, Investigate, Create, Evaluate）が第一です。認知症治療薬（ChEI〔cholinesterase inhibitor：コリンエステラーゼ阻害薬〕とメマンチン）は続けます。BPSDのために始めた薬を、先に中止の候補にします。非薬物的なせん妄予防を1,000人に行うと認知症の新規発症が6例減るという値はシミュレーションの推定で、ICU患者で検証された効果ではありません。<span class="src vault src-m src-e">Reuben JAMAIM2024</span></p>
 </details>
 </section>
 
@@ -9242,9 +9358,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>家族が知りたいのは「死ぬかどうか」より「元の生活に戻れるか」であることが多く、死亡率だけではその問いに答えていません。</p>
 
 <h3 id="rs-s6-1" data-level="basic">6-1. 家族に示す数字</h3>
-<p class="rd-lead">面談では死亡率より退院先の見通しから話し、相手の状況に最も近い行の数字を選びます（表19）<span class="src vault">JIPAD高齢者 ICM2024</span>。</p>
+<p class="rd-lead rd-one">面談では死亡率より退院先の見通しから話し、相手の状況に最も近い行の数字を選びます（表19）。<span class="src vault src-m src-e">JIPAD高齢者 ICM2024</span></p>
 <p>日本のICUでは、80代のICU死亡5.4%に対し自宅に帰らないのは40.0%です。90代では7.2%に対し53.1%でした。100歳以上では59.7%が自宅に帰りません。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図20</span><span class="fig-sep"><span hidden>. </span></span>生きて出られる人は多いが、自宅に帰れない人も多い — 面談は退院先の見通しから話す</figcaption>
 <style id="cx-frlb9">.frlb9 {
   box-sizing: border-box;
   inline-size: 100%;
@@ -9495,30 +9612,30 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p class="frlb9-callout">面談は死亡率より退院先の見通しから話す。相手の状況に最も近い年齢層の数字を選ぶ</p>
   </div>
 </div>
-<figcaption>図20. 生きて出られる人は多いが、自宅に帰れない人も多い — 面談は退院先の見通しから話す</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：JIPAD高齢者 ICM2024（JIPAD 23万例）をもとに作図。「自宅に帰らない」は院内死亡と他院への転院の合計。略語：ICU＝集中治療室、JIPAD＝日本の集中治療患者データベース。</p>
 <p class="figread"><strong>図の読み方</strong> — どの年齢層でも、ティールの棒（自宅に帰らない）が灰の棒（ICU死亡）よりずっと高くなります。死亡率だけでは家族の問いに答えていないことを見ます。</p>
 
 <div class="tablewrap">
-<table class="wide">
+<table style="--tb-n:4" class="wide tb tb-w">
 <caption>表19｜日本のICUの実データ（家族への説明用）</caption>
 <thead><tr><th>集団</th><th>ICU死亡</th><th>自宅に帰らない割合</th><th>出典</th></tr></thead>
 <tbody>
-<tr><td>80代（全診断）</td><td class="num">5.4%</td><td class="num">40.0%</td><td>JIPAD 23万例<span class="src vault">JIPAD高齢者 ICM2024</span></td></tr>
+<tr><td>80代（全診断）</td><td class="num">5.4%</td><td class="num">40.0%</td><td>JIPAD 23万例<span class="src vault">JIPAD高齢者 ICM<wbr>2024</span></td></tr>
 <tr><td>90代（全診断）</td><td class="num">7.2%</td><td class="num">53.1%</td><td>JIPAD 23万例</td></tr>
 <tr><td>100歳以上（全診断）</td><td class="num">—</td><td class="num">59.7%</td><td>JIPAD 23万例</td></tr>
-<tr><td>誤嚥性肺炎の85歳以上</td><td class="num">9.7%（全年齢）</td><td class="num">80.1%</td><td>JIPAD 3,906例<span class="src vault">Sekiya JIC2026</span></td></tr>
-<tr><td>敗血症の90歳以上</td><td class="num">—</td><td class="num">自宅退院29.4%（院内死亡24.9%）</td><td>DPC 51万例<span class="src vault">Kobayashi JIC2025</span></td></tr>
-<tr><td>敗血症性ショック生存者（65歳以上）</td><td class="num">—</td><td class="num">90日後にCFS 5以上が69.6%</td><td>OPTPRESS 339例<span class="src vault">OPTPRESS CCM2026</span></td></tr>
+<tr><td>誤嚥性肺炎の85歳以上</td><td class="num">9.7%（全年齢）</td><td class="num">80.1%</td><td>JIPAD 3,906例<span class="src vault">Sekiya JIC<wbr>2026</span></td></tr>
+<tr><td>敗血症の90歳以上</td><td class="num">—</td><td class="num">自宅退院29.4%（院内死亡24.9%）</td><td>DPC 51万例<span class="src vault">Kobayashi JIC<wbr>2025</span></td></tr>
+<tr><td>敗血症性ショック生存者（65歳以上）</td><td class="num">—</td><td class="num">90日後にCFS 5以上が69.6%</td><td>OPTPRESS 339例<span class="src vault">OPTPRESS CCM<wbr>2026</span></td></tr>
 </tbody>
 </table>
 <p class="rbfrail-abbr">JIPADの「自宅に帰らない」は院内死亡と他院への転院の合計です。略語：ICU＝集中治療室、JIPAD＝日本の集中治療患者データベース、DPC＝診断群分類に基づく日本の請求データ、OPTPRESS＝日本の高齢者の敗血症性ショックのRCT、CFS＝臨床フレイル尺度。</p>
 </div>
-<div class="box warn"><span class="label">注意 — 「自宅退院」は「元どおり」ではない</span><p>JIPADの自宅退院は住居への退院で、機能的な自立の回復ではありません。訪問看護、在宅医療の有無や有料老人ホームなどへの退院を区別できないためです<span class="src vault">JIPAD高齢者 ICM2024</span>。誤嚥性肺炎ではICU死亡9.7%に対し院内死亡28.3%で、差の18.6%（725例）はICUを出たあとに院内で亡くなっています<span class="src vault">Sekiya JIC2026</span>。ICUを出ることは通過点だと言葉にします。</p></div>
+<div class="box warn"><span class="label">注意 — 「自宅退院」は「元どおり」ではない</span><p>JIPADの自宅退院は住居への退院で、機能的な自立の回復ではありません。訪問看護、在宅医療の有無や有料老人ホームなどへの退院を区別できないためです。<span class="src vault src-m src-e">JIPAD高齢者 ICM2024</span>誤嚥性肺炎ではICU死亡9.7%に対し院内死亡28.3%で、差の18.6%（725例）はICUを出たあとに院内で亡くなっています。<span class="src vault src-m src-e">Sekiya JIC2026</span>ICUを出ることは通過点だと言葉にします。</p></div>
 
 <h3 id="rs-s6-2">6-2. 退院支援</h3>
-<p class="rd-lead">退院支援の厚みは、転院とリハビリ転院の経路にかけます<span class="src vault">Mehta CCM2025</span>。</p>
+<p class="rd-lead rd-one">退院支援の厚みは、転院とリハビリ転院の経路にかけます。<span class="src vault src-m src-e">Mehta CCM2025</span></p>
 <p>フレイルの悪影響は、他の急性期病院への転院（HR 1.56）とリハビリ施設（1.52）で大きくなりました。高齢者施設（0.94）では有意ではありませんでした。</p>
 <ul>
 <li>他院へ転院するとき — 入室時から退室時までのCFSの推移と、行った治療の上限、治療目標の内容を診療情報提供書に書いて引き継ぐ</li>
@@ -9526,6 +9643,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>高齢者施設に戻るとき — 継続的な看護と生活支援がすでにあるので、新しい内服や注意すべき症状など「何が変わったか」を中心に申し送る</li>
 </ul>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図21</span><span class="fig-sep"><span hidden>. </span></span>退院先によって、フレイルの影響も申し送る中身も違う</figcaption>
 <style id="cx-frlb10">.frlb10 {
   --frlb10-gap: .85rem;
   box-sizing: border-box;
@@ -9788,30 +9906,30 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </article>
   </div>
 </div>
-<figcaption>図21. 退院先によって、フレイルの影響も申し送る中身も違う</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Mehta CCM2025（ANZICS、自宅以外に退院した57,652例）をもとに作図。略語：ANZICS＝豪州・ニュージーランド集中治療学会、CFS＝臨床フレイル尺度、CGA＝comprehensive geriatric assessment（包括的高齢者評価）、HR＝ハザード比。</p>
 <p class="figread"><strong>図の読み方</strong> — 各カードの上の HR が、その退院先でのフレイルの影響の大きさです。左の2枚は影響が大きく、退院支援を厚くする経路です。下の段がそれぞれ申し送る中身です。</p></div><!--/lv-wrap-->
 
-<p>ICUを出たあとの病棟にも目を向けます。ANZICS 203 ICUの615,719入室では、フレイル（CFS 5以上）の人は19%でした。フレイルの人はICUへの再入室がやや多くなりました（sHR〔subdistribution hazard ratio：競合リスクを考えたハザード比〕1.10、95%CI 1.07–1.14）。再入室せずに病棟で亡くなる危険は、大きく上がっています（sHR 2.83、2.72–2.94）。60日までの院内死亡は、フレイルで再入室した人が22.7%と最も高くなりました<span class="src ext">Walker CCM2026</span>。退室のときに、治療の上限と治療目標を病棟へも申し送る理由になります。</p>
+<p>ICUを出たあとの病棟にも目を向けます。ANZICS 203 ICUの615,719入室では、フレイル（CFS 5以上）の人は19%でした。フレイルの人はICUへの再入室がやや多くなりました（sHR〔subdistribution hazard ratio：競合リスクを考えたハザード比〕1.10、95%CI 1.07–1.14）。再入室せずに病棟で亡くなる危険は、大きく上がっています（sHR 2.83、2.72–2.94）。60日までの院内死亡は、フレイルで再入室した人が22.7%と最も高くなりました。<span class="src ext src-m src-e">Walker CCM2026</span>退室のときに、治療の上限と治療目標を病棟へも申し送る理由になります。</p>
 
-<p>ANZICSの90歳以上の緊急手術でも、地方は他院への転院が都市部の2倍（25.6%対12.1%）で、調整後の5年死亡だけが地方で不利でした（HR 1.133）<span class="src vault">90+緊急手術 CritCare2026</span>。急性期の成績が同じでも、退院後の環境で予後は変わります。ICU生存者の長期の身体、認知、精神の障害はPICS（post-intensive care syndrome：集中治療後症候群）として退院後も長く残りうるので<span class="src ext">Butcher JAMA2026</span><span class="src ext">Rousseau CritCare2021</span>、退院後の追跡の設計は<a href="https://hiro-oka.github.io/icu-masterclass/resident-pics/#s5">PICSとICU退室後のフォロー</a>に沿って行います。社会的な孤立や経済的な困窮もICUの後の転帰に響くとされるので、退院支援では住まいと介護者の状況も聞き取ります<span class="src ext">Moïsi AnnIntensiveCare2024</span>。</p>
+<p>ANZICSの90歳以上の緊急手術でも、地方は他院への転院が都市部の2倍（25.6%対12.1%）で、調整後の5年死亡だけが地方で不利でした（HR 1.133）。<span class="src vault src-m src-e">90+緊急手術 CritCare2026</span>急性期の成績が同じでも、退院後の環境で予後は変わります。ICU生存者の長期の身体、認知、精神の障害はPICS（post-intensive care syndrome：集中治療後症候群）として退院後も長く残りうるので<span class="src ext">Butcher JAMA2026</span><span class="src ext">Rousseau CritCare2021</span>、退院後の追跡の設計は<a href="https://hiro-oka.github.io/icu-masterclass/resident-pics/#s5">PICSとICU退室後のフォロー</a>に沿って行います。社会的な孤立や経済的な困窮もICUの後の転帰に響くとされるので、退院支援では住まいと介護者の状況も聞き取ります。<span class="src ext src-m src-e">Moïsi AnnIntensiveCare2024</span></p>
 
 <h3 id="rs-s6-3">6-3. 学会の指針</h3>
-<p class="rd-lead">2つの学会の指針に強い推奨は1つも無いので、導入するなら自施設のデータを取りに行く形にします（表20）<span class="src vault">Beil ICM2026</span><span class="src ext">SCCM2026</span>。</p>
+<p class="rd-lead rd-one">2つの学会の指針に強い推奨は1つも無いので、導入するなら自施設のデータを取りに行く形にします（表20）。<span class="src vault src-m">Beil ICM2026</span><span class="src ext src-m src-e">SCCM2026</span></p>
 <p>SCCM（Society of Critical Care Medicine：米国集中治療医学会）2026は65歳以上を対象にし、GRADE（推奨の強さを決める方法）で作られました。ESICM 2025は80歳以上を対象にし、デルファイ法で作られました。一致した柱は老年医学的ケアモデルの実装だけです。その根拠も小規模RCT 2件とパイロット試験1件で、確実性はきわめて低いとされています。</p>
 <div class="tablewrap">
-<table class="wide">
+<table style="--tb-n:4;--tb-s:2" class="wide tb tb-w">
 <caption>表20｜2つの学会指針を1枚に</caption>
-<thead><tr><th>指針</th><th>対象</th><th>方法</th><th>出た推奨</th><th>強い推奨</th></tr></thead>
+<thead><tr><th>指針</th><th class="tb-x0">対象</th><th>方法</th><th class="tb-x2">出た推奨</th><th class="tb-x0">強い推奨</th></tr></thead>
 <tbody>
-<tr><td>SCCM 2026<span class="src ext">SCCM2026</span></td><td>65歳以上</td><td>GRADE、PICO 5問</td><td>条件付きの2つだけ：①老年医学的ケアモデルの使用を支持、②せん妄予防目的の抗精神病薬は使わない。ICU退室後のフォローアップとせん妄の治療、MAP目標の3問は推奨なし</td><td class="num">0</td></tr>
-<tr><td>ESICM 2025<span class="src ext">ESICM2025</span></td><td>80歳以上</td><td>GRADEでは支えられないとしてデルファイへ（運営28名＋専門家82名）</td><td>48ステートメント＋2つのチェックリスト（基本原則と治療目標、入室の意思決定、ICUでの治療方針と退室後の管理）。実装には資源の分析を伴う段階的な導入が必要と明記</td><td class="num">0</td></tr>
+<tr><td>SCCM 2026<span class="src ext">SCCM<wbr>2026</span></td><td>65歳以上</td><td>GRADE、PICO 5問</td><td>条件付きの2つだけ：①老年医学的ケアモデルの使用を支持、②せん妄予防目的の抗精神病薬は使わない。ICU退室後のフォローアップとせん妄の治療、MAP目標の3問は推奨なし</td><td class="num">0</td></tr>
+<tr><td>ESICM 2025<span class="src ext">ESICM<wbr>2025</span></td><td>80歳以上</td><td>GRADEでは支えられないとしてデルファイへ（運営28名＋専門家82名）</td><td>48ステートメント＋2つのチェックリスト（基本原則と治療目標、入室の意思決定、ICUでの治療方針と退室後の管理）。実装には資源の分析を伴う段階的な導入が必要と明記</td><td class="num">0</td></tr>
 </tbody>
 </table>
 <p class="rbfrail-abbr">略語：SCCM＝Society of Critical Care Medicine（米国集中治療医学会）、ESICM＝European Society of Intensive Care Medicine（欧州集中治療医学会）、GRADE＝Grading of Recommendations Assessment, Development and Evaluation（推奨の強さを決める方法）、PICO＝patient, intervention, comparison, outcome（臨床の問いの型）、MAP＝mean arterial pressure（平均動脈圧）、ICU＝集中治療室。</p>
 </div>
-<p>老年医学的ケアモデルの要素を、導入しやすい順に並べると次の5つです<span class="src ext">ESICM2025</span><span class="src ext">SCCM2026</span>。</p>
+<p>老年医学的ケアモデルの要素を、導入しやすい順に並べると次の5つです。<span class="src ext src-m">ESICM2025</span><span class="src ext src-m src-e">SCCM2026</span></p>
 <ol>
 <li>入室時CFS評価の必須化（入室記録に1項目足すだけ）</li>
 <li>薬剤師によるポリファーマシーの見直し（向精神薬とBPSDの薬を退院時に見直す）</li>
@@ -9819,8 +9937,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>多職種での治療目標カンファレンス</li>
 <li>退室後のフォローアップ外来</li>
 </ol>
-<p>低コストの要素から始めます。導入の前後で、せん妄の発生率と退院先の分布、再入院率がどう動くかを自施設のデータとして追います。これが、この領域が求める実臨床のデータへの貢献になります<span class="src vault">Beil ICM2026</span>。ESICMの48項目の多くは禁止事項ではなく、「この視点を忘れずに」という確認事項です。新しい業務として足すより、今の運用を点検するチェックリストとして使います。</p>
+<p>低コストの要素から始めます。導入の前後で、せん妄の発生率と退院先の分布、再入院率がどう動くかを自施設のデータとして追います。これが、この領域が求める実臨床のデータへの貢献になります。<span class="src vault src-m src-e">Beil ICM2026</span>ESICMの48項目の多くは禁止事項ではなく、「この視点を忘れずに」という確認事項です。新しい業務として足すより、今の運用を点検するチェックリストとして使います。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図22</span><span class="fig-sep"><span hidden>. </span></span>老年医学的ケアモデルは、導入しやすい要素から始めて自施設のデータで追う</figcaption>
 <style id="cx-frlb11">.frlb11 {
   --frlb11-rise: 1.5rem;
   box-sizing: border-box;
@@ -10104,7 +10223,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
   </div>
 </div>
-<figcaption>図22. 老年医学的ケアモデルは、導入しやすい要素から始めて自施設のデータで追う</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ESICM2025、SCCM2026、Beil ICM2026 をもとに作図。略語：BPSD＝認知症の行動・心理症状、CFS＝臨床フレイル尺度、ESICM＝European Society of Intensive Care Medicine（欧州集中治療医学会）、SCCM＝Society of Critical Care Medicine（米国集中治療医学会）。</p>
 <p class="figread"><strong>図の読み方</strong> — ①から⑤へ、導入の手間が増えます。①から始め、右の3つの指標を導入の前後で追います。</p>
@@ -10126,9 +10245,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>どれも悪意ではなく、時間に追われた現場で無意識に起きる近道です。だから個人の注意力ではなく、テンプレート、カルテの型、カンファレンスの構成で防ぎます。</p>
 
 <h3 id="rs-s7-1" data-level="basic">7-1. 年齢で断る</h3>
-<p class="rd-lead">年齢はカルテの1行目にあり、CFSはどこにも書かれていないので年齢で語りがちです。</p>
-<p>入室相談のテンプレートで、年齢の隣にCFSの欄を置きます。数字にはカットオフを添え、CFSは3回測ります。CFSは予備能の把握であって価値の格付けではないと線を引きます（§2、§3）<span class="src vault">Munshi ICM2024</span><span class="src vault">FORECAST ICM2024</span>。</p>
+<p class="rd-lead rd-one">年齢はカルテの1行目にあり、CFSはどこにも書かれていないので年齢で語りがちです。</p>
+<p>入室相談のテンプレートで、年齢の隣にCFSの欄を置きます。数字にはカットオフを添え、CFSは3回測ります。CFSは予備能の把握であって価値の格付けではないと線を引きます（§2、§3）。<span class="src vault src-m">Munshi ICM2024</span><span class="src vault src-m src-e">FORECAST ICM2024</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図23</span><span class="fig-sep"><span hidden>. </span></span>年齢で語る近道をふさぐ — 入室相談の型で、年齢の隣に CFS を置く。</figcaption>
 <style id="cx-frla8">.frla8 {
   --frla8-half-gap: 1.65rem;
   --frla8-padding: clamp(.75rem, 2.2vw, 1.35rem);
@@ -10427,19 +10547,20 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
   </div>
 </div>
-<figcaption>図23. 年齢で語る近道をふさぐ — 入室相談の型で、年齢の隣に CFS を置く。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Munshi ICM2024、FORECAST ICM2024、Rockwood CGJ2020、Rockwood TopTips2020 をもとに作図。略語：CFS＝臨床フレイル尺度、ICU＝集中治療室。</p>
 <p class="figread"><strong>図の読み方</strong> — 左は、年齢しか書く欄がない入室相談です。右のように年齢の隣に CFS とカットオフの欄を置くと、年齢だけでは語れなくなります。下の2つの集団には CFS を使いません。</p>
 
-<div class="box warn"><span class="label">注意 — 「92歳だからICUは無理」</span><p>年齢の隣にCFSが並べば、年齢だけでは語れなくなります。同じコホートでもカットオフで54%にも22%にもなり、退院時のフレイルは入室時のほぼ倍（29.8%→54.6%）です<span class="src vault">Munshi ICM2024</span><span class="src vault">FORECAST ICM2024</span>。</p></div>
-<div class="box danger"><span class="label">危険 — CFSを門前払いの道具にする（エイブリズム）</span><p>知的障害のある患者はCOVID-19でICUに入る確率が低く、非侵襲的呼吸補助や気管挿管を受ける確率も低く、併存疾患を調整してもそうでした<span class="src ext">Taccone ICM2023</span>。フレイルの評価は予備能の把握で、この一線を越えるとCFSはトリアージの言い訳になります。COVID-19の流行の初期に英国NICE（National Institute for Health and Care Excellence：英国国立医療技術評価機構）が出した、CFS 5以上を目安に入室を考える助言は、障害のある人を不利にするとして後に改められました<span class="src ext">Moïsi AnnIntensiveCare2024</span>。CFSの作者も、65歳未満の人や安定した単一の障害のある人には使わないよう書いています<span class="src ext">Rockwood CGJ2020</span><span class="src ext">Rockwood TopTips2020</span>。</p></div>
+<div class="box warn"><span class="label">注意 — 「92歳だからICUは無理」</span><p>年齢の隣にCFSが並べば、年齢だけでは語れなくなります。同じコホートでもカットオフで54%にも22%にもなり、退院時のフレイルは入室時のほぼ倍（29.8%→54.6%）です。<span class="src vault src-m">Munshi ICM2024</span><span class="src vault src-m src-e">FORECAST ICM2024</span></p></div>
+<div class="box danger"><span class="label">危険 — CFSを門前払いの道具にする（エイブリズム）</span><p>知的障害のある患者はCOVID-19でICUに入る確率が低く、非侵襲的呼吸補助や気管挿管を受ける確率も低く、併存疾患を調整してもそうでした。<span class="src ext src-m src-e">Taccone ICM2023</span>フレイルの評価は予備能の把握で、この一線を越えるとCFSはトリアージの言い訳になります。COVID-19の流行の初期に英国NICE（National Institute for Health and Care Excellence：英国国立医療技術評価機構）が出した、CFS 5以上を目安に入室を考える助言は、障害のある人を不利にするとして後に改められました。<span class="src ext src-m src-e">Moïsi AnnIntensiveCare2024</span>CFSの作者も、65歳未満の人や安定した単一の障害のある人には使わないよう書いています。<span class="src ext src-m">Rockwood CGJ2020</span><span class="src ext src-m src-e">Rockwood TopTips2020</span></p></div>
 <p>エイブリズムを点検する3つの問いは<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/#rs-s13-1">臨床倫理 13-1</a>にあります。</p>
 
 <h3 id="rs-s7-2" data-level="basic">7-2. 自己成就的予言</h3>
-<p class="rd-lead">治療制限の理由と範囲は項目ごとにカルテに残し、フレイルを理由に予後予測の手順を省いていないかを確かめます（図24）<span class="src vault">TTM2フレイル ICM2025</span>。</p>
+<p class="rd-lead rd-one">治療制限の理由と範囲は項目ごとにカルテに残し、フレイルを理由に予後予測の手順を省いていないかを確かめます（図24）。<span class="src vault src-m src-e">TTM2フレイル ICM2025</span></p>
 <p>フレイルの患者では、生命維持治療の制限がより多く行われます。その結果として転帰が悪くなると、「フレイルは予後不良」が確かめられたように見えます。こうして輪が回ります。残す項目は、CPRと挿管と人工呼吸、昇圧薬とRRT（renal replacement therapy：腎代替療法）の5つです。</p>
 <figure class="fig ts-fig cx-frail cx-frail-cycle cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図24</span><span class="fig-sep"><span hidden>. </span></span>自己成就的予言の輪。</figcaption>
 <div class="cx-frail-scenes" style="--cx-frail-columns:2">
 <ol class="cx-frail-panels">
 <li class="cx-frail-panel">
@@ -10533,7 +10654,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   </div>
 </div>
 <p class="fr3-cycle-source">出典　本文7-2と5-1の「危険」の枠（TTM2フレイル ICM2025）</p>
-<figcaption>図24. 自己成就的予言の輪。CFSが高いと治療の制限が増え、転帰が悪くなりうる。観察研究では、フレイルの影響とケアの判断の影響を分けられない。略語：CFS＝臨床フレイル尺度、CPR＝cardiopulmonary resuscitation（心肺蘇生）、DNAR＝do not attempt resuscitation（心停止時に蘇生を試みない指示）、RRT＝renal replacement therapy（腎代替療法）。</figcaption>
+<figcaption class="fig-note">CFSが高いと治療の制限が増え、転帰が悪くなりうる。観察研究では、フレイルの影響とケアの判断の影響を分けられない。略語：CFS＝臨床フレイル尺度、CPR＝cardiopulmonary resuscitation（心肺蘇生）、DNAR＝do not attempt resuscitation（心停止時に蘇生を試みない指示）、RRT＝renal replacement therapy（腎代替療法）。</figcaption>
 
 <script data-cx-frail-script>
 (() => {
@@ -10619,13 +10740,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 })();
 </script>
 </figure>
-<p class="figread"><strong>図の読み方</strong> — 輪の外に出る方法は、制限の理由と範囲を「DNAR」の一語ではなく項目ごとに書き残すことです。心停止後の神経予後予測と同じ構造で、TTM2二次解析の「予後予測29%とWLST 66%」は、この輪が回っている瞬間の数字です<span class="src vault">TTM2フレイル ICM2025</span>。</p>
+<p class="figread"><strong>図の読み方</strong> — 輪の外に出る方法は、制限の理由と範囲を「DNAR」の一語ではなく項目ごとに書き残すことです。心停止後の神経予後予測と同じ構造で、TTM2二次解析の「予後予測29%とWLST 66%」は、この輪が回っている瞬間の数字です。<span class="src vault src-m src-e">TTM2フレイル ICM2025</span></p>
 
 <h3 id="rs-s7-3">7-3. 数字を文脈から切り離す</h3>
-<p class="rd-lead">どの数字も「いつ」「誰が」「何を基準に測ったか」とセットで使います<span class="src vault">Shiotsuka HF2026</span><span class="src vault">OPTPRESS CCM2026</span><span class="src vault">Sekiya JIC2026</span>。</p>
+<p class="rd-lead rd-one">どの数字も「いつ」「誰が」「何を基準に測ったか」とセットで使います。<span class="src vault src-m">Shiotsuka HF2026</span><span class="src vault src-m">OPTPRESS CCM2026</span><span class="src vault src-m src-e">Sekiya JIC2026</span></p>
 <p>JIPADでは治療強度が約10倍違っても、高STRは院内生存と関連しませんでした（OR 1.17、95%CrI〔credible interval：信用区間〕0.91–1.39）。OPTPRESSのステロイドの関連（調整OR 1.72）は、適応による交絡が強いものです。誤嚥性肺炎では、院内死亡がICU死亡の約3倍でした。</p>
-<div class="box warn"><span class="label">注意 — 事後解析の関連をそのまま治療変更の根拠にする</span><p>オッズ比という具体的な数字が出ると、因果のように見えます。ランダム化されていない曝露の関連は、まず交絡を疑ってから読みます（§5-2）<span class="src vault">OPTPRESS CCM2026</span>。</p></div>
-<div class="box warn" data-level="basic"><span class="label">注意 — 重症だから望みは薄い、と決めつける</span><p>OPTPRESSでは重症でも約3割が独歩で自立し、TTM2では重度フレイルでも10人に1人が6か月生存しました<span class="src vault">OPTPRESS CCM2026</span><span class="src vault">TTM2フレイル ICM2025</span>。フレイルは何もしない理由ではなく、何を、どこまで、なぜするかを一緒に決めるための言葉です。</p></div>
+<div class="box warn"><span class="label">注意 — 事後解析の関連をそのまま治療変更の根拠にする</span><p>オッズ比という具体的な数字が出ると、因果のように見えます。ランダム化されていない曝露の関連は、まず交絡を疑ってから読みます（§5-2）。<span class="src vault src-m src-e">OPTPRESS CCM2026</span></p></div>
+<div class="box warn" data-level="basic"><span class="label">注意 — 重症だから望みは薄い、と決めつける</span><p>OPTPRESSでは重症でも約3割が独歩で自立し、TTM2では重度フレイルでも10人に1人が6か月生存しました。<span class="src vault src-m">OPTPRESS CCM2026</span><span class="src vault src-m src-e">TTM2フレイル ICM2025</span>フレイルは何もしない理由ではなく、何を、どこまで、なぜするかを一緒に決めるための言葉です。</p></div>
 </section><!--eh+--><section class="eh-chap eh-plain"><!--/eh+-->
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
@@ -12688,6 +12809,62 @@ body:not(.eh) #rs-nav .lv3 .lv-syms:not(:has(.lv-sym + .lv-sym)){left:5px}
 })();
 </script>
 <!-- level:end -->
+<script id="look-js">
+(function(){
+  /* 表の補助。無くても読める：これが動かないと、横に送る表の見出しの帯が出ないだけ */
+  var D=document, R=D.documentElement, main=D.querySelector('main'); if(!main) return;
+  /* 画面の字の下限 12px（図の中は除く） */
+  function floor(){
+    [].forEach.call(D.querySelectorAll('.lk-min'),function(e){ e.classList.remove('lk-min'); });
+    var w=D.createTreeWalker(D.body,NodeFilter.SHOW_TEXT), n, e, last=null, small=[];
+    while((n=w.nextNode())){ e=n.parentElement; if(e===last||!n.nodeValue.trim()) continue; last=e; if(e instanceof SVGElement||e.closest('figure,script,style,noscript,template,.rv-root')) continue; if(parseFloat(getComputedStyle(e).fontSize)<11.95) small.push(e); }
+    small.forEach(function(e){ e.classList.add('lk-min'); });
+  }
+  var ft; function floorLater(){ clearTimeout(ft); ft=setTimeout(floor,150); }
+  floor(); addEventListener('load',floorLater); addEventListener('resize',floorLater); D.addEventListener('input',floorLater); D.addEventListener('click',floorLater);
+  var list=[].slice.call(main.querySelectorAll('.rs-tw > table.tb')).map(function(t){ return {t:t,s:t.parentElement}; });
+  if(!list.length) return;
+  /* 横に送る表の見出しの帯。文字は data-t に置いて CSS で描く */
+  function head(x){
+    var tr=x.t.tHead&&x.t.tHead.rows.length===1&&x.t.tHead.rows[0]; if(!tr) return;
+    var h=D.createElement('div'), a=D.createElement('div'), row=D.createElement('div');
+    h.className='tb-head'; h.hidden=true; h.setAttribute('aria-hidden','true'); a.className='tb-head-in'; row.className='tb-head-row';
+    x.c=[].map.call(tr.cells,function(c){ var s=D.createElement('span'); s.setAttribute('data-t',c.textContent.trim()); row.appendChild(s); return s; });
+    a.appendChild(row); h.appendChild(a); x.s.parentNode.insertBefore(h,x.s); x.h=h; x.a=a; x.tr=tr;
+  }
+  function slide(x){
+    var l=x.s.scrollLeft; x.s.classList.toggle('tb-moved',l>1);
+    if(x.h&&!x.h.hidden){ x.a.firstChild.style.transform='translateX('+(-l)+'px)'; x.c[0].style.transform='translateX('+l+'px)'; }
+  }
+  function show(){
+    list.forEach(function(x){
+      if(!x.h) return; var on=false;
+      if(x.s.classList.contains('tb-over')){ var r=x.tr.getBoundingClientRect(), b=x.t.getBoundingClientRect().bottom, top=x.top||0; on=r.height>0&&r.top<top&&b>top+r.height+24; }
+      if(x.h.hidden===on){ x.h.hidden=!on; if(on) size(x); }
+      if(on) slide(x);
+    });
+  }
+  function size(x){ [].forEach.call(x.tr.cells,function(c,i){ x.c[i].style.width=c.getBoundingClientRect().width+'px'; }); }
+  function fit(){
+    var bar=D.querySelector('.lv-bar'), top=bar&&getComputedStyle(bar).position==='sticky'?bar.getBoundingClientRect().height:0;
+    if(bar) R.style.setProperty('--tb-top',Math.floor(top)+'px');
+    list.forEach(function(x){
+      x.s.classList.remove('tb-over'); if(!x.s.clientWidth) return;
+      var over=x.t.getBoundingClientRect().width>x.s.getBoundingClientRect().width+2; x.s.classList.toggle('tb-over',over);
+      if(over&&!x.h) head(x); if(x.h&&!x.h.hidden) size(x); slide(x);
+    });
+    show();
+  }
+  list.forEach(function(x){
+    x.s.addEventListener('scroll',function(){ slide(x); },{passive:true});
+    ['touchstart','pointerdown'].forEach(function(k){ x.s.addEventListener(k,function(){ x.s.classList.add('tb-snap'); },{passive:true,once:true}); });
+  });
+  var tick=false; addEventListener('scroll',function(){ if(tick) return; tick=true; requestAnimationFrame(function(){ tick=false; show(); }); },{passive:true});
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(fit,120); }
+  fit(); addEventListener('load',fit); addEventListener('resize',later); D.addEventListener('toggle',later,true);
+  if(D.fonts&&D.fonts.ready) D.fonts.ready.then(fit);
+})();
+</script>
 <script id="fig-fit-js" data-ver="2026-12-15b">
 (function(){
 if(window.__figFit) return; window.__figFit=1;

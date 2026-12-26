@@ -3277,6 +3277,103 @@ figure.fig.vap-r2 > figcaption b { color: var(--ts-ink); }
   }
 }
 </style>
+<style id="look-css" data-v="1">
+/* 表、結論の一文、図の題、字の下限 */
+/* ---------- ① 表 ---------- */
+@media screen{
+  body main table.tb{font-size:14px; line-height:1.65}
+  /* 見出し行を画面に張り付ける。枠の overflow を外さないと sticky は効かない。枠に収まらない表だけスクリプトが .tb-over を付けて横送りに戻す */
+  body main .tablewrap:has(table.tb), body main .rs-tw:has(> table.tb){overflow:visible}
+  body main .rs-tw.tb-over:has(> table.tb){overflow-x:auto}
+  body main .rs-tw > table.tb > thead th{position:sticky; top:var(--tb-top,0px); z-index:3}
+  body main .rs-tw.tb-over > table.tb > thead th{top:0}
+  body main .rs-tw > table.tb-h2 > thead th{position:static}
+  body main .rs-tw > table.tb > tbody > tr:last-child > :first-child{border-bottom-left-radius:9px}
+  body main .rs-tw > table.tb > tbody > tr:last-child > :last-child{border-bottom-right-radius:9px}
+}
+@media screen and (min-width:1001px){ html:has(.lv-bar){--tb-top:55px} }  /* 実際の高さはスクリプトが測って上書きする */
+@media screen and (max-width:1000px){
+  body main .rs-tw > table.tb:not(.tb-w){min-width:0; width:100%}
+}
+@media screen and (max-width:600px){
+  body main table.tb :is(th,td){padding:.55rem .6rem; white-space:normal; overflow-wrap:anywhere}
+  /* 3列まで：画面の幅に収めて折り返す */
+  body main table.tb:not(.tb-w) > * > tr > :first-child:not([colspan],.tb-nc){min-width:4.6em}
+  body main table.tb:not(.tb-w) > * > tr > :not(:first-child):not([colspan]){min-width:4.9em}   /* 「RCT」「2,384例」が途中で折れない幅 */
+  /* 4列以上：1列目を固定。残りの列は「画面に2列ずつ」の幅にそろえ、列の切れ目で止める（途中で切れた列が1列目の横に残らない） */
+  body main .rs-tw:has(> table.tb-w){container-type:inline-size; overflow-x:auto; --tb-c1:6.1rem; scroll-padding-left:var(--tb-c1); overscroll-behavior-x:contain}
+  body main .rs-tw.tb-snap:has(> table.tb-w){scroll-snap-type:x proximity}   /* 指で触れてから。最初から効かせると、読み込みの途中で右へ送られることがある */
+  body main .rs-tw > table.tb-w{border-collapse:separate; border-spacing:0; table-layout:fixed; min-width:0!important; width:calc(var(--tb-c1) + (var(--tb-n,4) - 1)*(100cqw - var(--tb-c1))/2 + var(--tb-s,0)*4.9rem)!important}   /* 教材ごとの「width:52rem!important」に負けると、列の幅が0になる */
+  body main table.tb-w > thead > tr > :first-child{width:var(--tb-c1)}
+  /* 文の長い列（tb-x2）は1画面に1列の幅。半分の幅に折ると、行が縦に伸びて空きだらけになる */
+  body main table.tb-w > thead > tr > .tb-x2{width:calc(100cqw - var(--tb-c1))}
+  body main table.tb-w > thead > tr > .tb-x0{width:4.9rem}
+  body main table.tb-w > * > tr > :not(:first-child){scroll-snap-align:start}
+  body main table.tb-w > * > tr > :first-child:not([colspan],.tb-nc){position:sticky; left:0; z-index:2; border-right:1px solid #c3d5de; background-color:var(--bg,#fff)}
+  body main table.tb-w > tbody > tr:nth-child(even) > td:first-child:not([colspan],.tb-nc){background-color:var(--bg,#fff); background-image:linear-gradient(var(--stripe),var(--stripe))}
+  body main .rs-tw > table.tb-w > thead > tr > :first-child{z-index:4; background-color:var(--th-bg)}
+  body main .rs-tw.tb-moved > table.tb-w > * > tr > :first-child:not([colspan],.tb-nc){box-shadow:6px 0 8px -6px rgba(13,43,62,.38)}
+  body main .rs-tw.tb-moved > table.tb-w > thead > tr > :first-child:not([colspan],.tb-nc){box-shadow:inset 0 -2px 0 var(--accent), 6px 0 8px -6px rgba(13,43,62,.38)}
+  body main table.tb-w > caption{position:sticky; left:0; width:100cqw; box-sizing:border-box}
+  body main table.tb-w > caption::after{content:"横に送れます ›"; display:inline-block; margin-left:.7em; padding:0 .6rem; border-radius:999px; background:var(--accent-soft,#e8f4fa); color:#0a6e96; font-size:12px; font-weight:500; line-height:1.75; white-space:nowrap; vertical-align:1px}
+  html[lang="en"] body main table.tb-w > caption::after{content:"Swipe ›"}
+  /* 横に送る表の見出し行：枠の中では sticky が効かないので、同じ見出しの帯を上に出す（文字は data-t から描く。検索やコメントの文字には混ざらない） */
+  body main .tb-head{position:sticky; top:0; height:0; z-index:5; overflow:visible; pointer-events:none}
+  body main .tb-head[hidden]{display:none}
+  .tb-head-in{overflow:hidden; border-inline:1px solid var(--rule,#d5e3ea); background:var(--th-bg); box-shadow:inset 0 -2px 0 var(--accent), 0 3px 6px -3px rgba(13,43,62,.25)}
+  .tb-head-row{display:flex; position:relative}
+  .tb-head-row > span{box-sizing:border-box; flex:none; padding:.55rem .6rem; font-size:14px; font-weight:700; line-height:1.65; color:var(--navy); overflow-wrap:anywhere; word-break:auto-phrase}
+  .tb-head-row > span::before{content:attr(data-t)}
+  .tb-head-row > span:first-child{position:relative; z-index:1; background:var(--th-bg); border-right:1px solid #c3d5de; box-shadow:inset 0 -2px 0 var(--accent)}
+}
+@media print{ .tb-head{display:none!important} }
+
+/* ---------- ② 節の頭の結論は最初の一文だけ ----------
+   続きは無印の段落なので、ふつうの本文の組みになる */
+@media screen{ body main .rd .rd-lead.rd-one{margin-bottom:.6em} }
+@media print{ body main .rd .rd-lead.rd-one{break-after:avoid; page-break-after:avoid} }
+
+/* ---------- ③ 図の題を上に（表の題と同じ字の大きさと色）。注は下に残す ---------- */
+body main figure > figcaption.fig-ttl{margin:0 0 .75rem; padding:0 0 .55rem; border-top:0; border-bottom:1px solid var(--line); font-size:.92rem; line-height:1.6; font-weight:700; color:var(--navy); text-align:left; break-after:avoid; page-break-after:avoid; break-inside:avoid}
+body main figure > figcaption.fig-ttl b{color:inherit; font-weight:700}
+/* 図の右上の「もう一度」ボタンの下に題の1行目が入らないよう、右をあける */
+@media screen{ figure:has(> :is(.mo-replay,.vf-zoom)) > figcaption.fig-ttl::before{content:""; float:right; width:6.6rem; height:1.1rem} }
+/* 図ごとの決まり（span を1行ずつ置くなど）が題の番号に効かないようにする */
+body main figcaption.fig-ttl > :is(.fig-no,.fig-sep){display:inline!important; position:static!important; float:none!important; margin:0!important; padding:0!important; border:0!important; background:none!important; font-size:inherit!important; width:auto!important}
+body main figcaption.fig-ttl .fig-sep > [hidden]{display:none!important}
+.fig-ttl .fig-no{color:var(--accent)}
+.fig-ttl .fig-sep::before{content:"｜"; color:var(--muted); font-weight:400}
+body main figure > figcaption.fig-note{font-size:13px; line-height:1.7}
+body main figure > figcaption.fig-note::before, body main figure > figcaption.fig-note::after{content:none!important}   /* 題に付く札を、注でくり返さない */
+body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padding-bottom:.9rem}
+
+/* ---------- ④ 小さい字の下限 12px（画面） ---------- */
+.src-m{margin-left:.1em!important}
+.src-m + .src-m{margin-left:.25em!important}
+.src-e{margin-right:.35em}
+@media screen{
+  body .src, body td .src{font-size:12px}
+  body .lk-min{font-size:12px!important}       /* 上の決まりに無い小さい字：スクリプトが測って付ける */
+  body main h2:not(#refs) + p::before, body main p.tb-memo::before, body main .gx-mk::before, body main .gx-mk::after, body main table td::before, body main table caption::after{font-size:12px}
+  body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
+  body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
+  body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
+  body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
+}
+@media screen and (max-width:600px){
+  body table .src{white-space:normal}
+  body main .src{white-space:normal; word-break:keep-all; overflow-wrap:anywhere}   /* 長い札は、空白で折る */
+  body .eh-chap-k, html body .lv-jump button{font-size:12px; padding:0 3px}
+  html body .lv-seg button, html[data-lv-view] body .lv-seg button{font-size:12px}
+  html body .lv-seg button.lv-basic[aria-checked="true"] small, html body .lv-seg button.lv-expert[aria-checked="true"] small{font-size:12px}
+}
+/* 幅380px以下の画面で、頁が横にはみ出さないように */
+@media screen and (max-width:380px){
+  body .enk .ak-key span{white-space:normal}
+  body .eh-kpis .eh-kpi{min-width:0; padding-left:12px; padding-right:12px}
+}
+</style>
 </head>
 <body data-refstyle="1" class="eh">
 <div id="rs-progress"></div>
@@ -3288,7 +3385,7 @@ figure.fig.vap-r2 > figcaption b { color: var(--ts-ink); }
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ INFECTION</p>
     <h1 id="top"><span style="display:inline-block">VAPの診断と</span><span style="display:inline-block">抗菌薬</span><small>疑ったら抗菌薬の前に検体を採り、広さは危険因子と自施設の菌で選び、48〜72時間で狭めて7〜8日で止める</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-26</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <button class="eh-btn" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3349,7 +3446,7 @@ figure.fig.vap-r2 > figcaption b { color: var(--ts-ink); }
 <main>
 <!--eh+--><section class="eh-chap eh-intro" id="eh-intro"><div class="eh-chap-k-only">INTRODUCTION</div><!--/eh+--><p>VAP（ventilator-associated pneumonia：人工呼吸器関連肺炎）は、確定する方法が無いまま抗菌薬が始まる病気です。だから抗菌薬の害の多くは、始めたあとに止められないことから生まれます。この資料は、VAP を疑った夜から抗菌薬を終える日までを、時間の順に進めます。</p>
 <div class="tablewrap">
-<table class="wide" data-level="basic">
+<table class="wide tb" data-level="basic">
 <caption>この資料の早見：いつ、何をするか</caption>
 <thead><tr><th>いつ</th><th>すること</th><th>詳しく</th></tr></thead>
 <tbody>
@@ -3363,7 +3460,7 @@ figure.fig.vap-r2 > figcaption b { color: var(--ts-ink); }
 </table>
 </div>
 <div class="tablewrap">
-<table class="wide">
+<table class="wide tb">
 <caption>どの資料を読むか</caption>
 <thead><tr><th>知りたいこと</th><th>読む資料</th></tr></thead>
 <tbody>
@@ -3383,12 +3480,14 @@ figure.fig.vap-r2 > figcaption b { color: var(--ts-ink); }
 <!--eh+--><div class="eh-chap-open"><div class="eh-chap-h"><span class="eh-chap-n" aria-hidden="true">01</span><div><div class="eh-chap-k">PART 1 ｜ DEFINITION &amp; CAUSE</div><!--/eh+--><h2 id="s1"><span class="no">§1</span>定義と疫学</h2><!--eh+--></div></div><div class="eh-take eh-nophoto"><div class="eh-take-b"><div class="eh-take-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>この章の3つ</div><ol><li><div><b>確定できない病気</b><span>だから、始める前に止め方を決める</span></div></li><li><div><b>48時間を超えてから</b><span>肺炎が先にあって挿管した患者は、VAPに入らない</span></div></li><li><div><b>寄与死亡は小さい</b><span>全死亡は最大50%でも、VAPそのものによる死亡は小さく見積もられる</span></div></li></ol></div></div></div><!--/eh+-->
 
 <p>覚えることは1つです。VAP は確定できない病気なので、始める前に止め方を決めます。定義と頻度の詳しい説明は<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-vap/#define">① VAP の §1</a>にあります。</p>
-<p>VAPには参照基準がなく、肺生検ですら病変の分布が不均一で病理医の判定もばらつきます<span class="src vault">ICM2020</span>。</p>
+<p>VAPには参照基準がなく、肺生検ですら病変の分布が不均一で病理医の判定もばらつきます。<span class="src vault src-m src-e">ICM2020</span></p>
 
 <h3 id="rs-s1-1" data-level="basic">1-1. 定義</h3>
-<p class="rd-lead">VAPは少なくとも48時間人工呼吸を受けているICU（intensive care unit：集中治療室）の患者に起きた院内肺炎で、肺炎が先にあって挿管した患者はVAPに入りません。新しい浸潤影を伴わないものはVAT（ventilator-associated tracheobronchitis：人工呼吸器関連気管気管支炎）と呼びます。IDSA/ATS（米国感染症学会と米国胸部学会）2016は、VATに抗菌薬を使わないことを提案しています（弱い推奨、低い質）<span class="src ext">ERJ2017</span><span class="src ext">IDSA/ATS2016</span>。</p>
-<p>早期（入院4日以内）と晩期（入院5日以降）の線は便宜的な境界で、生物学的な根拠はありません<span class="src vault">NatCommun2024</span>。薬の広さは日数ではなく危険因子で選びます（<a href="#rs-s2-3">2-3</a>）。VAP、vHAP（院内肺炎のために人工呼吸を始めた例）、VAT、VAE の使い分けは<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-vap/#define-terms">感染症の教科書 ① VAP の 1-1</a>にあります。</p>
+<p class="rd-lead rd-one">VAPは少なくとも48時間人工呼吸を受けているICU（intensive care unit：集中治療室）の患者に起きた院内肺炎で、肺炎が先にあって挿管した患者はVAPに入りません。</p>
+<p data-lead-rest="1">新しい浸潤影を伴わないものはVAT（ventilator-associated tracheobronchitis：人工呼吸器関連気管気管支炎）と呼びます。IDSA/ATS（米国感染症学会と米国胸部学会）2016は、VATに抗菌薬を使わないことを提案しています（弱い推奨、低い質）。<span class="src ext src-m">ERJ2017</span><span class="src ext src-m src-e">IDSA/ATS2016</span></p>
+<p>早期（入院4日以内）と晩期（入院5日以降）の線は便宜的な境界で、生物学的な根拠はありません。<span class="src vault src-m src-e">NatCommun2024</span>薬の広さは日数ではなく危険因子で選びます（<a href="#rs-s2-3">2-3</a>）。VAP、vHAP（院内肺炎のために人工呼吸を始めた例）、VAT、VAE の使い分けは<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-vap/#define-terms">感染症の教科書 ① VAP の 1-1</a>にあります。</p>
 <figure class="fig ts-fig cx-fig vap-cx" id="vap-cx-definition" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図1</span><span class="fig-sep"><span hidden>. </span></span>VAPに入るのは、48時間以上の人工呼吸の後に起きた肺炎。</figcaption>
 
 <style>
 .vap-cx{background:var(--bg);color:var(--fg);font:inherit;font-family:"Noto Sans JP",sans-serif;line-height:1.55}
@@ -3491,7 +3590,7 @@ figure.fig.vap-r2 > figcaption b { color: var(--ts-ink); }
     <p>2日を超えて侵襲的人工呼吸を受けた患者の <strong class="vap-cx-value">5〜40%</strong> にVAPが発症します。幅は国、ICUの種類、診断基準によります。</p>
   </footer>
 </div>
-<figcaption>図1. VAPに入るのは、48時間以上の人工呼吸の後に起きた肺炎。新しい浸潤影がなければVAT。（イメージ）</figcaption>
+<figcaption class="fig-note">新しい浸潤影がなければVAT。（イメージ）</figcaption>
 
 <script id="vap-cx-motion">
 document.addEventListener('DOMContentLoaded', () => {
@@ -3546,17 +3645,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 <h3 id="rs-s1-2">1-2. 頻度</h3>
-<p class="rd-lead">VAPは2日を超えて侵襲的人工呼吸を受けた患者の5〜40%に起き、幅は国、ICUの種類、診断の基準の違いによります<span class="src vault">ICM2020</span>。</p>
+<p class="rd-lead rd-one">VAPは2日を超えて侵襲的人工呼吸を受けた患者の5〜40%に起き、幅は国、ICUの種類、診断の基準の違いによります。<span class="src vault src-m src-e">ICM2020</span></p>
 <p>数字の幅が広いのは、病気の差より定義と検体の採り方の差が大きいためです。地域ごとの頻度は<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-vap/#define-epi">① VAP の 1-2</a>にあります。</p>
 
 <h3 id="rs-s1-3">1-3. 寄与死亡</h3>
-<p class="rd-lead">VAP の患者の全死亡は最大50%ですが、VAP そのものによる死亡（寄与死亡）は小さく見積もられています<span class="src vault">ICM2020</span>。</p>
-<p>寄与死亡は、フランス4,479例の競合リスク解析で30日約1%、24試験6,284例の個別患者データメタ解析でも13%にとどまりました。死亡の大半は、患者の基礎疾患と重症度によるものです<span class="src vault">ICM2020</span>。</p>
+<p class="rd-lead rd-one">VAP の患者の全死亡は最大50%ですが、VAP そのものによる死亡（寄与死亡）は小さく見積もられています。<span class="src vault src-m src-e">ICM2020</span></p>
+<p>寄与死亡は、フランス4,479例の競合リスク解析で30日約1%、24試験6,284例の個別患者データメタ解析でも13%にとどまりました。死亡の大半は、患者の基礎疾患と重症度によるものです。<span class="src vault src-m src-e">ICM2020</span></p>
 <p>VAPは人工呼吸期間とICU滞在を延ばしますが、死亡への寄与は小さいという非対称があります。予防のバンドルは徹底しつつ、個々の患者に広域薬を長く使う理由にはなりません。</p>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る（寄与死亡の推定）</summary>
-<p>58のVAP予防RCT（randomized controlled trial：ランダム化比較試験）の集計では、寄与死亡は9%でした。個別患者データメタ解析の13%は、外科系ICUと入室時に中等度の重症度（APACHE II〔Acute Physiology and Chronic Health Evaluation II〕20〜29、SAPS II〔Simplified Acute Physiology Score II〕35〜58）の患者に集中していました。外傷と内科系の患者では、ほぼゼロでした。重症度が低い群と高い群でも同じです。がん患者と外傷性脳損傷の患者ではVAPは死亡と関連しませんでした<span class="src vault">ICM2020</span>。PROSEVA二次解析ではVAPは調整HR（hazard ratio：ハザード比）2.21の独立した死亡リスクでした<span class="src vault">ICM2016</span>。VAPの発症は最初の10日に偏り、ICU死亡と退室が競合するので、推定には競合リスクモデルが要ります<span class="src vault">ICM2020</span>。</p>
+<p>58のVAP予防RCT（randomized controlled trial：ランダム化比較試験）の集計では、寄与死亡は9%でした。個別患者データメタ解析の13%は、外科系ICUと入室時に中等度の重症度（APACHE II〔Acute Physiology and Chronic Health Evaluation II〕20〜29、SAPS II〔Simplified Acute Physiology Score II〕35〜58）の患者に集中していました。外傷と内科系の患者では、ほぼゼロでした。重症度が低い群と高い群でも同じです。がん患者と外傷性脳損傷の患者ではVAPは死亡と関連しませんでした。<span class="src vault src-m src-e">ICM2020</span>PROSEVA二次解析ではVAPは調整HR（hazard ratio：ハザード比）2.21の独立した死亡リスクでした。<span class="src vault src-m src-e">ICM2016</span>VAPの発症は最初の10日に偏り、ICU死亡と退室が競合するので、推定には競合リスクモデルが要ります。<span class="src vault src-m src-e">ICM2020</span></p>
 </details>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図2</span><span class="fig-sep"><span hidden>. </span></span>VAPの患者の全死亡は最大50%だが、VAPそのものによる死亡（寄与死亡）は小さい。</figcaption>
 <style id="cx-vpU1">.vpU1 {
   --vpU1-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   --vpU1-gap: 1rem;
@@ -3865,7 +3965,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   </div>
   <p class="vpU1-note"><strong class="vpU1-highlight">13%</strong>は外科系ICUと中等度の重症度（APACHE II 20〜29、SAPS II 35〜58）に集中し、外傷、内科系、重症度が低いか高い群ではほぼゼロ</p>
 </div>
-<figcaption>図2. VAPの患者の全死亡は最大50%だが、VAPそのものによる死亡（寄与死亡）は小さい。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ICM2020 をもとに作図。寄与死亡の3つの値は推定の方法が違うので、横に並べて大小を比べるものではありません。略語：VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）、RCT＝randomized controlled trial（ランダム化比較試験）、APACHE II＝Acute Physiology and Chronic Health Evaluation II、SAPS II＝Simplified Acute Physiology Score II。</p>
 <p class="figread"><strong>図の読み方</strong> — 灰の棒は VAP の患者の全死亡で、ティールの3本が VAP そのものによる死亡の推定です。どの推定でも全死亡よりずっと短く、死亡の大半は基礎疾患と重症度によります。下の帯のとおり、13%という値も一部の患者に集中していました。広域薬を長く使う理由にはなりません。</p>
@@ -3882,14 +3982,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>覚えることは1つです。耐性菌の危険は、発症の日数ではなく7つの危険因子で見ます。</p>
 
 <h3 id="rs-s2-1" data-level="basic">2-1. 菌が入る経路</h3>
-<p class="rd-lead">中心は、カフの上にたまった口と喉の分泌物がカフの襞を伝って気管に落ちる微小誤嚥です<span class="src vault">ICM2020</span>。</p>
-<p>気管チューブは咳と嚥下を妨げ、内腔には挿管後数時間でバイオフィルムができます<span class="src vault">NatCommun2024</span>。だから気管吸引痰にはチューブと太い気道に定着した菌も混ざります。培養が陽性でも感染とは限らない理由はここにあります（§3）。入口の4つと予防の手は<a href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s2-3">人工呼吸器関連合併症の2-3</a>に、病態の詳しい説明は<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-vap/#pathophys">感染症の教科書 ① VAPの§2</a>にあります。</p>
+<p class="rd-lead rd-one">中心は、カフの上にたまった口と喉の分泌物がカフの襞を伝って気管に落ちる微小誤嚥です。<span class="src vault src-m src-e">ICM2020</span></p>
+<p>気管チューブは咳と嚥下を妨げ、内腔には挿管後数時間でバイオフィルムができます。<span class="src vault src-m src-e">NatCommun2024</span>だから気管吸引痰にはチューブと太い気道に定着した菌も混ざります。培養が陽性でも感染とは限らない理由はここにあります（§3）。入口の4つと予防の手は<a href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s2-3">人工呼吸器関連合併症の2-3</a>に、病態の詳しい説明は<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-vap/#pathophys">感染症の教科書 ① VAPの§2</a>にあります。</p>
 
 <h3 id="rs-s2-2">2-2. 起因菌</h3>
-<p class="rd-lead">起因菌の中心は、グラム陰性菌と黄色ブドウ球菌です<span class="src vault">ICM2020</span>。</p>
-<p>グラム陰性菌では、緑膿菌、大腸菌、肺炎桿菌、<em>Acinetobacter</em>属が多くみられます。腸内細菌目のESBL（extended-spectrum β-lactamase：基質特異性拡張型βラクタマーゼ）やAmpC（セファロスポリンを分解するβラクタマーゼの一群）によるセフェム耐性が、大きな懸念です<span class="src vault">ICM2020</span>。日本呼吸器学会の2024年の指針がまとめた集計では、VAP の検出菌は緑膿菌が29.2%、MRSA（methicillin-resistant <em>Staphylococcus aureus</em>：メチシリン耐性黄色ブドウ球菌）が12.0%でした<span class="src vault">JRS2024</span>。</p>
-<p>早期発症（入院4日以内。挿管からの日数で分ける文献もあります）は口腔咽頭の常在菌、晩期発症（入院5日以降）は耐性菌が多いとされますが、時期だけでは決められません。日数ではなくリスク因子で判断します（2-3）<span class="src ext">ERJ2017</span><span class="src vault">ICM2020</span>。頭部外傷の早期VAPは黄色ブドウ球菌（CENTER-TBIで40.8%）、インフルエンザ菌、肺炎球菌が中心です（7-3）<span class="src vault">Martin-Loeches ICM2026</span>。VAPの約15%は菌血症を伴います<span class="src ext">IDSA/ATS2016</span>。</p>
+<p class="rd-lead rd-one">起因菌の中心は、グラム陰性菌と黄色ブドウ球菌です。<span class="src vault src-m src-e">ICM2020</span></p>
+<p>グラム陰性菌では、緑膿菌、大腸菌、肺炎桿菌、<em>Acinetobacter</em>属が多くみられます。腸内細菌目のESBL（extended-spectrum β-lactamase：基質特異性拡張型βラクタマーゼ）やAmpC（セファロスポリンを分解するβラクタマーゼの一群）によるセフェム耐性が、大きな懸念です。<span class="src vault src-m src-e">ICM2020</span>日本呼吸器学会の2024年の指針がまとめた集計では、VAP の検出菌は緑膿菌が29.2%、MRSA（methicillin-resistant <em>Staphylococcus aureus</em>：メチシリン耐性黄色ブドウ球菌）が12.0%でした。<span class="src vault src-m src-e">JRS2024</span></p>
+<p>早期発症（入院4日以内。挿管からの日数で分ける文献もあります）は口腔咽頭の常在菌、晩期発症（入院5日以降）は耐性菌が多いとされますが、時期だけでは決められません。日数ではなくリスク因子で判断します（2-3）。<span class="src ext src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2020</span>頭部外傷の早期VAPは黄色ブドウ球菌（CENTER-TBIで40.8%）、インフルエンザ菌、肺炎球菌が中心です（7-3）。<span class="src vault src-m src-e">Martin-Loeches ICM2026</span>VAPの約15%は菌血症を伴います。<span class="src ext src-m src-e">IDSA/ATS2016</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図3</span><span class="fig-sep"><span hidden>. </span></span>起因菌の中心はグラム陰性菌と黄色ブドウ球菌。</figcaption>
 <style id="cx-vpP2">.vpP2 {
   display: grid;
   gap: 1rem;
@@ -4080,16 +4181,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   </section>
   <p class="vpP2-footer">VAPの約15%は菌血症を伴う</p>
 </div>
-<figcaption>図3. 起因菌の中心はグラム陰性菌と黄色ブドウ球菌。時期だけでは耐性を決められない。</figcaption>
+<figcaption class="fig-note">時期だけでは耐性を決められない。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ICM2020、ERJ2017、IDSA/ATS2016をもとに作図。略語：ESBL＝extended-spectrum β-lactamase（基質特異性拡張型βラクタマーゼ）、AmpC＝セファロスポリンを分解するβラクタマーゼの一群、MRSA＝methicillin-resistant <i>Staphylococcus aureus</i>（メチシリン耐性黄色ブドウ球菌）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の2つの箱が起因菌の中心で、グラム陰性菌ではセフェム耐性が懸念です。中段の早期と晩期の目安は、重ねた札のとおり時期だけでは決められないので、2-3の危険因子で判断します。</p></div><!--/lv-wrap-->
 
 
 <h3 id="rs-s2-3" data-level="basic">2-3. 耐性菌のリスク因子</h3>
-<p class="rd-lead">耐性菌の危険は、発症の日数ではなく7つの危険因子で見ます<span class="src ext">ERJ2017</span><span class="src vault">ICM2020</span>。</p>
-<p>早期発症肺炎に占めるMDR（multidrug-resistant：多剤耐性）菌は、研究により10〜51%と振れます。施設全体のMDR頻度が25%を超えると、院内肺炎全体とほぼ同じになります<span class="src ext">ERJ2017</span><span class="src vault">ICM2020</span>。</p>
-<p>MDRのリスク因子は次の7つです<span class="src ext">ERJ2017</span><span class="src vault">ICM2020</span>。</p>
+<p class="rd-lead rd-one">耐性菌の危険は、発症の日数ではなく7つの危険因子で見ます。<span class="src ext src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2020</span></p>
+<p>早期発症肺炎に占めるMDR（multidrug-resistant：多剤耐性）菌は、研究により10〜51%と振れます。施設全体のMDR頻度が25%を超えると、院内肺炎全体とほぼ同じになります。<span class="src ext src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2020</span></p>
+<p>MDRのリスク因子は次の7つです。<span class="src ext src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2020</span></p>
 <ul>
 <li>直近90日の抗菌薬投与</li>
 <li>入院5日超</li>
@@ -4099,12 +4200,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>MDR菌の定着の既往</li>
 <li>自施設の耐性率25%超</li>
 </ul>
-<p class="rd-note">この資料の閾値（MRSA 20%、耐性率25%）は国際的な考え方の数字で、特定の施設の実数ではありません。経験的治療の初期選択は、自ユニットのVAP起因菌のアンチバイオグラムをもとにします<span class="src ext">ERJ2017</span>。</p>
-<p>ICUの外で挿管され、ICU入室が24時間以上遅れた患者は、VAPの独立した危険因子でした（調整OR〔odds ratio：オッズ比〕3.29）。MDR菌、とくに <em>A. baumannii</em> が目立ちました<span class="src vault">ClinRespirJ2018</span>。他院やICUの外から来た挿管患者はリスクありの側で考えます。</p>
+<p class="rd-note">この資料の閾値（MRSA 20%、耐性率25%）は国際的な考え方の数字で、特定の施設の実数ではありません。経験的治療の初期選択は、自ユニットのVAP起因菌のアンチバイオグラムをもとにします。<span class="src ext src-m src-e">ERJ2017</span></p>
+<p>ICUの外で挿管され、ICU入室が24時間以上遅れた患者は、VAPの独立した危険因子でした（調整OR〔odds ratio：オッズ比〕3.29）。MDR菌、とくに <em>A. baumannii</em> が目立ちました。<span class="src vault src-m src-e">ClinRespirJ2018</span>他院やICUの外から来た挿管患者はリスクありの側で考えます。</p>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る（「早期だから低リスク」が外れる）</summary>
-<p>689例の前向きコホートでは、「人工呼吸5日未満かつ古典的なMDRリスクなし」とされた152例のうち77例（51%）が実際には耐性菌に感染していました。MDR病原体と強く関連した因子は、人工呼吸7日以上（OR 6.0）、先行する抗菌薬（OR 13.5）、広域薬の先行使用（OR 4.1）でした<span class="src ext">ERJ2017</span>。</p>
+<p>689例の前向きコホートでは、「人工呼吸5日未満かつ古典的なMDRリスクなし」とされた152例のうち77例（51%）が実際には耐性菌に感染していました。MDR病原体と強く関連した因子は、人工呼吸7日以上（OR 6.0）、先行する抗菌薬（OR 13.5）、広域薬の先行使用（OR 4.1）でした。<span class="src ext src-m src-e">ERJ2017</span></p>
 </details>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図4</span><span class="fig-sep"><span hidden>. </span></span>耐性菌の危険は、発症の日数ではなく7つの危険因子で見る。</figcaption>
 <style id="cx-vpU2">.vpU2 {
   display: grid;
   gap: 0.85rem;
@@ -4412,7 +4514,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
   </div>
 </div>
-<figcaption>図4. 耐性菌の危険は、発症の日数ではなく7つの危険因子で見る。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ERJ2017、ICM2020、ClinRespirJ2018 をもとに作図。耐性率25%は国際的な考え方の数字で、特定の施設の実数ではありません。略語：MDR＝multidrug-resistant（多剤耐性）、ARDS＝acute respiratory distress syndrome（急性呼吸窮迫症候群）、OR＝odds ratio（オッズ比）、ICU＝intensive care unit（集中治療室）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）。</p>
 <p class="figread"><strong>図の読み方</strong> — 左の日数の線は便宜的な境界なので、薬の広さは右の7つの因子で選びます。中段の帯は、日数と古典的なリスクで「低リスク」とされた152例の内訳です。その半数が耐性菌でした。下段の3つの OR は、耐性菌と強く関連した因子です。</p>
@@ -4429,7 +4531,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>覚えることは1つです。抗菌薬の前に下気道の検体を採ります。採るのは、結果を見て止めるか狭めるためです。</p>
 
 <h3 id="rs-s3-1" data-level="basic">3-1. 疑う所見</h3>
-<p class="rd-lead">人工呼吸48時間超の患者で、6つの所見のうち2つ以上がそろえば VAP を疑います。新しい浸潤影は必須にしません<span class="src vault">ICM2020</span>。</p>
+<p class="rd-lead rd-one">人工呼吸48時間超の患者で、6つの所見のうち2つ以上がそろえば VAP を疑います。</p>
+<p data-lead-rest="1">新しい浸潤影は必須にしません。<span class="src vault src-m src-e">ICM2020</span></p>
 <ul>
 <li>発熱</li>
 <li>膿性痰</li>
@@ -4438,12 +4541,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>酸素化の悪化</li>
 <li>昇圧薬の増量</li>
 </ul>
-<p>咳、頻呼吸、呼吸困難は鎮静と陽圧換気で隠れます。膿性分泌物はチューブ上の定着でも増えます。所見が乏しいことを否定の根拠にせず、膿性痰だけを感染の根拠にもしません<span class="src vault">NatCommun2024</span>。</p>
+<p>咳、頻呼吸、呼吸困難は鎮静と陽圧換気で隠れます。膿性分泌物はチューブ上の定着でも増えます。所見が乏しいことを否定の根拠にせず、膿性痰だけを感染の根拠にもしません。<span class="src vault src-m src-e">NatCommun2024</span></p>
 <div class="box warn">
 <span class="label">培養が陽性でも、それだけでは感染ではない</span>
-<p>人工呼吸5日目に痰が膿性になり、肺炎桿菌が発育したとします。発熱がなく、酸素化が変わらず、新しい浸潤影も無ければ VAT です。まず抗菌薬なしで経過を見ます<span class="src ext">IDSA/ATS2016</span>。</p>
+<p>人工呼吸5日目に痰が膿性になり、肺炎桿菌が発育したとします。発熱がなく、酸素化が変わらず、新しい浸潤影も無ければ VAT です。まず抗菌薬なしで経過を見ます。<span class="src ext src-m src-e">IDSA/ATS2016</span></p>
 </div>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図5</span><span class="fig-sep"><span hidden>. </span></span>人工呼吸中は所見が隠れ、膿性痰と培養陽性は紛らわしい。</figcaption>
 <style id="cx-vpP3">.vpP3 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4901,16 +5005,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 <p class="pf-cap">左（スマホでは上）が VAT、右（スマホでは下）が VAP。膿性痰と培養陽性はどちらにもある。熱と酸素化と浸潤影がどれも変わらなければ VAT とみて、まず抗菌薬なしで経過を見る</p>
 <!--/pfx:vp5-->
-<figcaption>図5. 人工呼吸中は所見が隠れ、膿性痰と培養陽性は紛らわしい。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：NatCommun2024、IDSA/ATS2016をもとに作図。略語：VAT＝ventilator-associated tracheobronchitis（人工呼吸器関連気管気管支炎）。</p>
 <p class="figread"><strong>図の読み方</strong> — 左の列の所見は鎮静と陽圧換気で隠れるので、乏しくても否定の根拠にしません。右の列の膿性痰と培養陽性はチューブの定着でも出るので、それだけで感染としません。下の帯のとおり、熱、酸素化、浸潤影が変わらなければVATです。いちばん下の絵の左は VAT で、膿と菌はチューブと太い気管支までです。右は VAP で、肺の奥の肺胞まで膿で固まります。</p>
 
 
 <h3 id="rs-s3-2" data-level="basic">3-2. 鑑別</h3>
-<p class="rd-lead">人工呼吸中に抗菌薬が始まる出来事の多くは、感染ではありません<span class="src vault">ICM2020</span>。</p>
-<p>ESBL産生腸内細菌目の保菌者に起きたIVAC（infection-related ventilator-associated complication：感染関連の人工呼吸器関連合併症）576件（フランス17 ICU、人工呼吸48時間超の318例）では、63%で感染が確認されませんでした。VAPによるものは16%です<span class="src vault">ICM2020</span><span class="src ext">ICM2018</span>。広域薬は、感染の確からしさが高い患者にだけ使います。</p>
-<p>6つの所見が2つ未満なら、次を先に確かめます<span class="src vault">ICM2020</span>。</p>
+<p class="rd-lead rd-one">人工呼吸中に抗菌薬が始まる出来事の多くは、感染ではありません。<span class="src vault src-m src-e">ICM2020</span></p>
+<p>ESBL産生腸内細菌目の保菌者に起きたIVAC（infection-related ventilator-associated complication：感染関連の人工呼吸器関連合併症）576件（フランス17 ICU、人工呼吸48時間超の318例）では、63%で感染が確認されませんでした。VAPによるものは16%です。<span class="src vault src-m">ICM2020</span><span class="src ext src-m src-e">ICM2018</span>広域薬は、感染の確からしさが高い患者にだけ使います。</p>
+<p>6つの所見が2つ未満なら、次を先に確かめます。<span class="src vault src-m src-e">ICM2020</span></p>
 <ul>
 <li>無気肺</li>
 <li>肺水腫</li>
@@ -4920,9 +5024,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li>肺塞栓</li>
 <li>薬剤熱</li>
 </ul>
-<p>ICUで肺炎として入室した患者の19%が、最終的に心不全、腫瘍、肺胞出血、器質化肺炎などの非感染性疾患でした<span class="src vault">非反応肺炎 ICM2025</span>。</p>
-<p>ICUの不必要な抗菌薬曝露の多くは、VAT、無症候性細菌尿、肺炎所見のないCOPD（慢性閉塞性肺疾患）増悪への処方から生まれます<span class="src vault">NatCommun2024</span>。広域で長期の投与を正当化するのは重症度ではなく、感染の確からしさと感染源の制御の状態です<span class="src vault">ICM2020</span>。</p>
+<p>ICUで肺炎として入室した患者の19%が、最終的に心不全、腫瘍、肺胞出血、器質化肺炎などの非感染性疾患でした。<span class="src vault src-m src-e">非反応肺炎 ICM2025</span></p>
+<p>ICUの不必要な抗菌薬曝露の多くは、VAT、無症候性細菌尿、肺炎所見のないCOPD（慢性閉塞性肺疾患）増悪への処方から生まれます。<span class="src vault src-m src-e">NatCommun2024</span>広域で長期の投与を正当化するのは重症度ではなく、感染の確からしさと感染源の制御の状態です。<span class="src vault src-m src-e">ICM2020</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図6</span><span class="fig-sep"><span hidden>. </span></span>6つの所見のうち2つ以上でVAPを疑い、2つ未満なら先に感染以外を確かめる。</figcaption>
 <style id="cx-vpU3">.vpU3 {
   --vpU3-gray: color-mix(in srgb, var(--ts-line) 45%, var(--ts-paper));
   --vpU3-branch-gap: 1rem;
@@ -5299,17 +5404,17 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
   </div>
 </div>
-<figcaption>図6. 6つの所見のうち2つ以上でVAPを疑い、2つ未満なら先に感染以外を確かめる。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ICM2020、ICM2018、NatCommun2024、IDSA/ATS2016 をもとに作図。略語：VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）、VAT＝ventilator-associated tracheobronchitis（人工呼吸器関連気管気管支炎）、IVAC＝infection-related ventilator-associated complication（感染関連の人工呼吸器関連合併症）、ESBL＝extended-spectrum β-lactamase（基質特異性拡張型βラクタマーゼ）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の箱の6つの所見を数え、2つ以上なら左へ進んで検体を採ります。2つ未満なら右の7つを先に確かめます。紫の枠の VAT は流れの外にあり、まず抗菌薬なしで経過を見ます。下の帯のとおり、人工呼吸中に抗菌薬が始まる出来事の多くは感染ではありません。</p>
 
 
 <h3 id="rs-s3-3">3-3. 検査の精度</h3>
-<p class="rd-lead">単独で確定にも除外にも使える検査はありません（表1）<span class="src vault">NatCommun2024</span>。</p>
-<p>系統的レビューでは、臨床所見の感度は66.4%、特異度は53.9%でした。胸部X線は88.9%と26.1%、CPIS（Clinical Pulmonary Infection Score：臨床肺感染スコア）6点超でも73.8%と66.4%です<span class="src ext">Fernando ICM2020</span><span class="src vault">NatCommun2024</span>。</p>
+<p class="rd-lead rd-one">単独で確定にも除外にも使える検査はありません（表1）。<span class="src vault src-m src-e">NatCommun2024</span></p>
+<p>系統的レビューでは、臨床所見の感度は66.4%、特異度は53.9%でした。胸部X線は88.9%と26.1%、CPIS（Clinical Pulmonary Infection Score：臨床肺感染スコア）6点超でも73.8%と66.4%です。<span class="src ext src-m">Fernando ICM2020</span><span class="src vault src-m src-e">NatCommun2024</span></p>
 <div class="tablewrap">
-<table class="wide">
+<table style="--tb-n:4" class="wide tb tb-w">
 <caption>表1｜VAPの診断に使う検査の精度 — <span class="ok">単独では確定にも除外にも使えない</span></caption>
 <thead><tr><th>検査</th><th>感度</th><th>特異度</th><th>使いどころ</th></tr></thead>
 <tbody>
@@ -5342,6 +5447,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <p>数字で考えてみます。VAP を疑った100人のうち、本当に VAP なのが30人だとします（仮の数字です）。胸部X線は、VAP の30人のうち27人で浸潤影を示します。VAP でない70人のうち52人にも浸潤影が出ます。浸潤影のある79人のうち VAP は27人で、約3人に1人です（図6-2）。</p>
 <figure class="fig vap72" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図6-2</span><span class="fig-sep"><span hidden>. </span></span><b>胸部X線で浸潤影が出た79人の内訳</b></figcaption>
 <p class="v72-title">VAP を疑った100人の例（仮の数字）</p>
 <div class="v72-pair">
 <div class="v72-group ">
@@ -5358,15 +5464,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 </div>
 <p class="v72-sum">浸潤影があった <b>79人</b>のうち、VAP は <b>27人</b>（約3人に1人）。</p>
-<figcaption>図6-2. <b>胸部X線で浸潤影が出た79人の内訳</b></figcaption>
+
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 青の四角が VAP のある30人、橙の四角が VAP のない70人です。塗った四角は浸潤影のある人です。浸潤影のある79人のうち、VAP は27人にとどまります。</p>
 <ul>
-<li>画像：ARDS（acute respiratory distress syndrome：急性呼吸窮迫症候群）で両肺がすでに白い患者では「新しい浸潤影」という基準そのものが使えず、前日と変わらないことは否定の根拠になりません<span class="src vault">ICM2020</span>。CTは最も正確ですが搬送の有害事象が最大30%で、診断に困る患者に限ります。肺エコーは感度と特異度のデータがまだ足りません<span class="src vault">NatCommun2024</span></li>
+<li>画像：ARDS（acute respiratory distress syndrome：急性呼吸窮迫症候群）で両肺がすでに白い患者では「新しい浸潤影」という基準そのものが使えず、前日と変わらないことは否定の根拠になりません。<span class="src vault src-m src-e">ICM2020</span>CTは最も正確ですが搬送の有害事象が最大30%で、診断に困る患者に限ります。肺エコーは感度と特異度のデータがまだ足りません<span class="src vault">NatCommun2024</span></li>
 <li>CPIS：抗菌薬を止める判断に使ったRCTでは消費が減りましたが、始める判断に使うと特異度の低さから不要な投与につながるので、ガイドラインは診断に推奨していません<span class="src vault">ICM2020</span></li>
 <li>バイオマーカー（PCT〔procalcitonin：プロカルシトニン〕、CRP〔C-reactive protein：C反応性蛋白〕、sTREM-1〔soluble triggering receptor expressed on myeloid cells-1〕、IL〔interleukin：インターロイキン〕-8、IL-1β）：非感染性の炎症でも上がり、抗菌薬で修飾されるので診断には使いません。出番は止める判断の補助です（5-4）<span class="src vault">NatCommun2024</span></li>
 </ul>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図7</span><span class="fig-sep"><span hidden>. </span></span>画像、CPIS、バイオマーカーは、診断を決める道具ではない。</figcaption>
 <style id="cx-vpP4">.vpP4 {
   position: relative;
   color: var(--ts-ink);
@@ -5582,17 +5689,19 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="vpP4-summary">CPISとバイオマーカーの出番は、始める判断ではなく止める判断</p>
 </div>
-<figcaption>図7. 画像、CPIS、バイオマーカーは、診断を決める道具ではない。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ICM2020、NatCommun2024をもとに作図。略語：ARDS＝acute respiratory distress syndrome（急性呼吸窮迫症候群）、CT＝computed tomography（コンピュータ断層撮影）、CPIS＝Clinical Pulmonary Infection Score（臨床肺感染スコア）、RCT＝randomized controlled trial（ランダム化比較試験）、PCT＝procalcitonin（プロカルシトニン）、CRP＝C-reactive protein（C反応性蛋白）、sTREM-1＝soluble triggering receptor expressed on myeloid cells-1、IL＝interleukin（インターロイキン）。</p>
 <p class="figread"><strong>図の読み方</strong> — 左の列が使える場面、右の列が使わないか限る場面です。CPISとバイオマーカーは、始める判断には使わず、止める判断の補助に回します。</p>
 
 
 <h3 id="rs-s3-4">3-4. 下気道検体と血液培養</h3>
-<div class="rd lv-wrap" data-level="basic"><p class="rd-lead">抗菌薬の前に下気道の検体を採ります。第一選択は気管吸引痰で足ります<span class="src ext">ERJ2017</span><span class="src vault">ICM2020</span>。</p></div><!--/lv-wrap-->
-<p><strong>検体の種類</strong>：欧州のガイドライン（ERJ2017）で、診断の強い推奨は「抗菌薬の前に下気道検体（種類は問わない）を採る」だけです。侵襲的検体（BAL〔bronchoalveolar lavage：気管支肺胞洗浄〕やPSB〔protected specimen brush：保護検体ブラシ〕）とETA（endotracheal aspirate：気管吸引痰）を比べた5つのRCTのメタ解析で、患者の転帰に差はありませんでした<span class="src ext">ERJ2017</span><span class="src vault">ICM2020</span>。IDSA/ATS 2016も、検体の第一選択を気管吸引痰の半定量培養としています（弱い推奨、低い質）。気管支鏡で定量培養をしたときの止める線も示しています。PSB 10³、BAL 10⁴ CFU（colony-forming unit：集落形成単位）/mLに届かなければ、抗菌薬を止めることを提案しています（弱い推奨、非常に低い質）<span class="src ext">IDSA/ATS2016</span>。日本呼吸器学会の2024年の指針は、気管支鏡で検体を採ることを勧めていません（弱い推奨）<span class="src vault">JRS2024</span>。この指針の表は、BAL で10⁴ CFU/mL 以上、気管吸引痰で10⁶ CFU/mL 以上を陽性としています<span class="src vault">JRS2024</span>。半定量の培養では、BAL で2+以上、気管吸引痰で3+以上です<span class="src vault">JRS2024</span>。</p>
-<p><strong>BAL は切るために使う</strong>：BALの価値は「切る」ことにあります。陰性結果で抗菌薬の中止を義務づけた試験だけが14日死亡の低下と関連し、中止を求めない試験群のメタ解析では死亡、ICU滞在、人工呼吸期間のいずれにも差がありませんでした。BAL液の好中球50%未満とグラム染色陰性がそろえば、陰性的中率はほぼ100%です<span class="src vault">ICM2022</span>。BALの質を左右するのは、確実なウェッジ、最初の20〜30 mLを捨てる、合計120 mL以上の3点で、満たさなければ気管支洗浄にすぎません。世界の調査では注入量の中央値は30 mLで、77%が100 mL未満でした<span class="src vault">CritCare2024</span>。</p>
+<div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">抗菌薬の前に下気道の検体を採ります。</p>
+<p data-lead-rest="1">第一選択は気管吸引痰で足ります。<span class="src ext src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2020</span></p></div><!--/lv-wrap-->
+<p><strong>検体の種類</strong>：欧州のガイドライン（ERJ2017）で、診断の強い推奨は「抗菌薬の前に下気道検体（種類は問わない）を採る」だけです。侵襲的検体（BAL〔bronchoalveolar lavage：気管支肺胞洗浄〕やPSB〔protected specimen brush：保護検体ブラシ〕）とETA（endotracheal aspirate：気管吸引痰）を比べた5つのRCTのメタ解析で、患者の転帰に差はありませんでした。<span class="src ext src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2020</span>IDSA/ATS 2016も、検体の第一選択を気管吸引痰の半定量培養としています（弱い推奨、低い質）。気管支鏡で定量培養をしたときの止める線も示しています。PSB 10³、BAL 10⁴ CFU（colony-forming unit：集落形成単位）/mLに届かなければ、抗菌薬を止めることを提案しています（弱い推奨、非常に低い質）。<span class="src ext src-m src-e">IDSA/ATS2016</span>日本呼吸器学会の2024年の指針は、気管支鏡で検体を採ることを勧めていません（弱い推奨）。<span class="src vault src-m src-e">JRS2024</span>この指針の表は、BAL で10⁴ CFU/mL 以上、気管吸引痰で10⁶ CFU/mL 以上を陽性としています。<span class="src vault src-m src-e">JRS2024</span>半定量の培養では、BAL で2+以上、気管吸引痰で3+以上です。<span class="src vault src-m src-e">JRS2024</span></p>
+<p><strong>BAL は切るために使う</strong>：BALの価値は「切る」ことにあります。陰性結果で抗菌薬の中止を義務づけた試験だけが14日死亡の低下と関連し、中止を求めない試験群のメタ解析では死亡、ICU滞在、人工呼吸期間のいずれにも差がありませんでした。BAL液の好中球50%未満とグラム染色陰性がそろえば、陰性的中率はほぼ100%です。<span class="src vault src-m src-e">ICM2022</span>BALの質を左右するのは、確実なウェッジ、最初の20〜30 mLを捨てる、合計120 mL以上の3点で、満たさなければ気管支洗浄にすぎません。世界の調査では注入量の中央値は30 mLで、77%が100 mL未満でした。<span class="src vault src-m src-e">CritCare2024</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図8</span><span class="fig-sep"><span hidden>. </span></span>BALは「切る」ために使う。</figcaption>
 <style id="cx-vpU4">.vpU4 {
   display: grid;
   gap: .85rem;
@@ -6153,48 +6262,50 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <p class="pf-cap">左（スマホでは上）が肺の中、右（スマホでは下）が回収した液。番号は上段左の3条件と同じ</p>
 <!--/pfx:vp8-->
-<figcaption>図8. BALは「切る」ために使う。質の3条件を満たし、陰性なら早く止める。</figcaption>
+<figcaption class="fig-note">質の3条件を満たし、陰性なら早く止める。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ICM2022、CritCare2024、ERJ2017 をもとに作図。下段の89例は定量BALが陰性（10⁴ CFU/mL未満）だった患者。略語：BAL＝bronchoalveolar lavage（気管支肺胞洗浄）、CFU＝colony-forming unit（集落形成単位）、MDR＝multidrug-resistant（多剤耐性）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上段左の3条件を満たさない BAL は気管支洗浄にすぎません。右の目盛りのとおり、世界の注入量の中央値は必要な量に遠く届きません。下段は陰性のあと1日以内に止めた群と遅れて止めた群の比較で、死亡は差がなく、二次感染は早く止めた群で少なくなりました。いちばん下の絵は BAL の手技で、番号は上段左の3条件と同じです。気管支鏡をはまり込ませてその区域だけを洗い、最初に戻った分を捨てて、残りを検査に出します。</p>
 
-<div class="rd lv-wrap" data-level="basic"><p><strong>血液培養</strong>：IDSA/ATS 2016は、VAPを疑った全例で血液培養を勧めています。VAPの約15%が菌血症で、疑い例の陽性の血液培養の少なくとも25%は肺以外が感染源です<span class="src ext">IDSA/ATS2016</span>。血液培養は、肺の外の感染源と、最初の薬で覆えていない菌を見つける手がかりになります。</p></div><!--/lv-wrap-->
-<p><strong>グラム染色で最初の広さを絞る（GRACE-VAP）</strong>：日本の12の三次病院のICUで206例を割り付けた非劣性RCTです。気管吸引痰のグラム染色で初期薬を絞る群と、IDSA/ATS 2016どおりに広く始める群を比べました<span class="src ext">GRACE-VAP JAMANetwOpen2022</span>。</p>
+<div class="rd lv-wrap" data-level="basic"><p><strong>血液培養</strong>：IDSA/ATS 2016は、VAPを疑った全例で血液培養を勧めています。VAPの約15%が菌血症で、疑い例の陽性の血液培養の少なくとも25%は肺以外が感染源です。<span class="src ext src-m src-e">IDSA/ATS2016</span>血液培養は、肺の外の感染源と、最初の薬で覆えていない菌を見つける手がかりになります。</p></div><!--/lv-wrap-->
+<p><strong>グラム染色で最初の広さを絞る（GRACE-VAP）</strong>：日本の12の三次病院のICUで206例を割り付けた非劣性RCTです。気管吸引痰のグラム染色で初期薬を絞る群と、IDSA/ATS 2016どおりに広く始める群を比べました。<span class="src ext src-m src-e">GRACE-VAP JAMANetwOpen2022</span></p>
 <ul>
 <li>臨床的な反応は76.7%対71.8%でした（リスク差0.05、95%CI〔confidence interval：信頼区間〕−0.07〜0.17、非劣性マージン20%）</li>
 <li>抗緑膿菌薬の使用は30.1%減りました</li>
 <li>抗MRSA薬の使用は38.8%減りました</li>
 <li>培養を見て薬を広げたのは6.8%対1.0%でした（p=0.03）</li>
 </ul>
-<p>28日死亡は13.6%対17.5%で、差はありませんでした（p=0.39）<span class="src ext">GRACE-VAP JAMANetwOpen2022</span>。グラム染色は起因菌を決める検査ではありませんが、最初の広さを絞る材料になります。広げ直しが要る患者が少し増えるので、48〜72時間の見直しとセットで使います。</p>
+<p>28日死亡は13.6%対17.5%で、差はありませんでした（p=0.39）。<span class="src ext src-m src-e">GRACE-VAP JAMANetwOpen2022</span>グラム染色は起因菌を決める検査ではありませんが、最初の広さを絞る材料になります。広げ直しが要る患者が少し増えるので、48〜72時間の見直しとセットで使います。</p>
 <figure class="fig">
+<figcaption class="fig-ttl"><span class="fig-no">図9</span><span class="fig-sep"><span hidden>. </span></span>喀痰のグラム染色の実物。</figcaption>
 <img src="data:image/webp;base64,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"
  alt="喀痰のグラム染色。中央の好中球の中に、紫色のグラム陽性球菌の集まりが取り込まれている。" style="display:block;width:100%;max-width:560px;margin:0 auto" loading="lazy">
-<figcaption>図9. 喀痰のグラム染色の実物。中央の大きな好中球の細胞質に、ブドウの房のように集まったグラム陽性球菌（紫の粒）が取り込まれています（貪食像）。周りのピンク色の丸い細胞も好中球です。グラム染色で見るのは、好中球がどれだけいるかと、好中球の中や周りに菌が見えるかの2点で、BAL液で好中球が50%未満かつ菌が見えなければVAPはほぼ否定できます（本文）。逆に、この像があるだけでは起因菌とは言えません。原典では、喀痰からMRSAが出た患者で、この像のあった65例となかった65例を比べ、MRSA肺炎の割合（46.2%対32.3%）に有意な差はありませんでした。略語：BAL＝bronchoalveolar lavage（気管支肺胞洗浄）、MRSA＝methicillin-resistant <em>Staphylococcus aureus</em>（メチシリン耐性黄色ブドウ球菌）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）。出典：Herai Y Cureus 2026；doi:10.7759/cureus.112615。CC BY 4.0（<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>）。改変：日本語の説明の追加</figcaption>
+<figcaption class="fig-note">中央の大きな好中球の細胞質に、ブドウの房のように集まったグラム陽性球菌（紫の粒）が取り込まれています（貪食像）。周りのピンク色の丸い細胞も好中球です。グラム染色で見るのは、好中球がどれだけいるかと、好中球の中や周りに菌が見えるかの2点で、BAL液で好中球が50%未満かつ菌が見えなければVAPはほぼ否定できます（本文）。逆に、この像があるだけでは起因菌とは言えません。原典では、喀痰からMRSAが出た患者で、この像のあった65例となかった65例を比べ、MRSA肺炎の割合（46.2%対32.3%）に有意な差はありませんでした。略語：BAL＝bronchoalveolar lavage（気管支肺胞洗浄）、MRSA＝methicillin-resistant <em>Staphylococcus aureus</em>（メチシリン耐性黄色ブドウ球菌）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）。出典：Herai Y Cureus 2026；doi:10.7759/cureus.112615。CC BY 4.0（<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>）。改変：日本語の説明の追加</figcaption>
 </figure>
 <div class="box danger" data-level="basic">
 <span class="label">ショックが進んでいれば、検体を理由に抗菌薬を遅らせない</span>
-<p>敗血症性ショックに進んでいるなら、培養を採ったらすぐに経験的抗菌薬を始めます。血行動態が安定した患者には「開始を急がない」戦略が許されます。ショックか免疫不全があるとき、検体の前に抗菌薬が入っていたとき、非感染性の原因に対処しても改善しないときは当てはめません<span class="src vault">ICM2020</span>。ショックの有無で急ぐ度合いを変える考え方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/#rs-s3-2">敗血症の診断・抗菌薬・感染源管理の3-1</a>にあります。</p>
+<p>敗血症性ショックに進んでいるなら、培養を採ったらすぐに経験的抗菌薬を始めます。血行動態が安定した患者には「開始を急がない」戦略が許されます。ショックか免疫不全があるとき、検体の前に抗菌薬が入っていたとき、非感染性の原因に対処しても改善しないときは当てはめません。<span class="src vault src-m src-e">ICM2020</span>ショックの有無で急ぐ度合いを変える考え方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/#rs-s3-2">敗血症の診断・抗菌薬・感染源管理の3-1</a>にあります。</p>
 </div>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る（陰性なら早く止める）</summary>
-<p>定量BALが陰性（10⁴ CFU〔colony-forming unit：集落形成単位〕/mL未満）だった89例で、1日以内に中止した群と遅れて中止した群を比べました。死亡は25.0%対30.6%で差がありません。二次感染は22.5%対43%、MDRによる二次感染は7.5%対36%で、早く止めた群に少ない結果でした<span class="src ext">ERJ2017</span>。培養陰性には「治って除菌された」と「そもそも肺感染がなかった」の2通りの意味があり、後者なら他の疾患を探し、抗菌薬を止めます<span class="src ext">ERJ2017</span>。</p>
+<p>定量BALが陰性（10⁴ CFU〔colony-forming unit：集落形成単位〕/mL未満）だった89例で、1日以内に中止した群と遅れて中止した群を比べました。死亡は25.0%対30.6%で差がありません。二次感染は22.5%対43%、MDRによる二次感染は7.5%対36%で、早く止めた群に少ない結果でした。<span class="src ext src-m src-e">ERJ2017</span>培養陰性には「治って除菌された」と「そもそも肺感染がなかった」の2通りの意味があり、後者なら他の疾患を探し、抗菌薬を止めます。<span class="src ext src-m src-e">ERJ2017</span></p>
 </details>
 
 <h3 id="rs-s3-5">3-5. 迅速PCR</h3>
-<p class="rd-lead">迅速 PCR は処方を早く変えますが、患者の経過が良くなるとはまだ言えません<span class="src vault">VAPERO ICM2026</span><span class="src ext">INHALE ICM2025</span>。</p>
+<p class="rd-lead rd-one">迅速 PCR は処方を早く変えますが、患者の経過が良くなるとはまだ言えません。<span class="src vault src-m">VAPERO ICM2026</span><span class="src ext src-m src-e">INHALE ICM2025</span></p>
 <div class="tablewrap">
-<table class="wide">
+<table style="--tb-n:7" class="wide tb tb-w">
 <caption>迅速 PCR の2つの試験</caption>
-<thead><tr><th>試験</th><th>対象と方法</th><th>処方は変わったか</th><th>患者の経過</th><th>読むときの注意</th></tr></thead>
+<thead><tr><th>試験</th><th>対象と方法</th><th class="tb-x2">処方は変わったか</th><th class="tb-x2">患者の経過</th><th>読むときの注意</th></tr></thead>
 <tbody>
-<tr><td><b>VAPERO</b><br>（156例を割り付け、146例を解析）<span class="src vault">VAPERO ICM2026</span></td><td>VAP か vHAP の疑い。培養に PCR を上乗せ。調整は「提案」だけ</td><td>24時間後の標的治療は35.1% 対23.6%（差11.5%、95%CI −0.03〜26.2、p=0.13）。培養陽性の患者では55.3% 対31.0%（p=0.048）</td><td>示していない</td><td>結果は中央値2.2時間で返った。判断の手順が無いと処方は変わらない</td></tr>
-<tr><td><b>INHALE</b><br>（成人453人、小児92人）<span class="src ext">INHALE ICM2025</span></td><td>英国14 ICU。HAP か VAP の疑い。ICU 内の PCR と処方の手引き</td><td>24時間後に適切な抗菌薬は76.5% 対55.9%（差21%、95%CI 13〜28）</td><td>14日の治癒は56.7% 対64.5%（差−6%、95%CI −15〜2）。非劣性（マージン−13%）は示せず</td><td>選び方は良くなったが、経過は良くなっていない</td></tr>
+<tr><td><b>VAPERO</b><br>（156例を割り付け、146例を解析）<span class="src vault">VAPERO ICM<wbr>2026</span></td><td>VAP か vHAP の疑い。培養に PCR を上乗せ。調整は「提案」だけ</td><td>24時間後の標的治療は35.1% 対23.6%（差11.5%、95%CI −0.03〜26.2、p=0.13）。培養陽性の患者では55.3% 対31.0%（p=0.048）</td><td>示していない</td><td>結果は中央値2.2時間で返った。判断の手順が無いと処方は変わらない</td></tr>
+<tr><td><b>INHALE</b><br>（成人453人、小児92人）<span class="src ext">INHALE ICM<wbr>2025</span></td><td>英国14 ICU。HAP か VAP の疑い。ICU 内の PCR と処方の手引き</td><td>24時間後に適切な抗菌薬は76.5% 対55.9%（差21%、95%CI 13〜28）</td><td>14日の治癒は56.7% 対64.5%（差−6%、95%CI −15〜2）。非劣性（マージン−13%）は示せず</td><td>選び方は良くなったが、経過は良くなっていない</td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">略語：HAP＝hospital-acquired pneumonia（院内肺炎）、PCR＝polymerase chain reaction（菌の遺伝子を増やして見つける検査）、vHAP＝院内肺炎のために人工呼吸を始めた例、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）</p>
-<p>培養陽性の VAP の23%には、パネルに無い菌が関わっています。PCR が陰性というだけで抗菌薬を止めません<span class="src vault">VAPERO論評 ICM2026</span>。菌の同定が培養と合っても、PCR から予想した感受性が合ったのは72.2%でした<span class="src vault">VAPERO論評 ICM2026</span>。処方の手引きと組んだ別の試験では、標的治療が80% 対29%に増えました<span class="src vault">VAPERO論評 ICM2026</span>。新しい検査は、判断の手順を先に文書にしてから使い始めます。PCR で分かることと残ることは図9-2 に示します。</p>
+<p>培養陽性の VAP の23%には、パネルに無い菌が関わっています。PCR が陰性というだけで抗菌薬を止めません。<span class="src vault src-m src-e">VAPERO論評 ICM2026</span>菌の同定が培養と合っても、PCR から予想した感受性が合ったのは72.2%でした。<span class="src vault src-m src-e">VAPERO論評 ICM2026</span>処方の手引きと組んだ別の試験では、標的治療が80% 対29%に増えました。<span class="src vault src-m src-e">VAPERO論評 ICM2026</span>新しい検査は、判断の手順を先に文書にしてから使い始めます。PCR で分かることと残ることは図9-2 に示します。</p>
 <figure class="fig vap-r2" id="vap-r2-pcr" aria-labelledby="vap-r2-pcr-title" data-sequence>
+<figcaption class="fig-ttl" id="vap-r2-pcr-title"><span class="fig-no">図9-2</span><span class="fig-sep"><span hidden>. </span></span><b>迅速 PCR で何が分かり、何が残るか</b>（イメージ）</figcaption>
 <div class="vap-r2-ctrl" hidden><button type="button" data-play>順に見る</button><button type="button" data-restart>もう一度</button></div>
 <ol class="vap-r2-scenes">
 <li>
@@ -6211,10 +6322,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </li>
 </ol><p class="vap-r2-note">絵は遺伝子の増幅と検出範囲を示す模式図です。VAPERO では培養に迅速 PCR を足しても、標的を絞った治療は増えませんでした（35.1% 対23.6%、p＝0.13）。薬を狭める基準と止める基準は先に決め、PCR の陰性だけでは抗菌薬を止めません。</p>
 <p class="vap-r2-note">出典：<a href="https://pubmed.ncbi.nlm.nih.gov/42622675/">VAPERO ICM2026</a>、<a href="https://pubmed.ncbi.nlm.nih.gov/42862320/">VAPERO論評 ICM2026</a>、<a href="https://doi.org/10.1007/s00134-026-08548-6">ICM2026</a> をもとに作図。略語：PCR＝polymerase chain reaction（菌の遺伝子を増やして見つける検査）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）。</p>
-<figcaption id="vap-r2-pcr-title">図9-2. <b>迅速 PCR で何が分かり、何が残るか</b>（イメージ）</figcaption>
+
 </figure>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る（VAPERO の詳しい結果）</summary>
-<p>結果は中央値2.2時間で返り、培養との一致率は菌の同定で81.5%でした。治療を変えたのは介入群28.4%、対照群16.7%にとどまりました。陽性の閾値も判断の手順も与えず、調整は「提案」にとどまる導入だったためです<span class="src vault">VAPERO ICM2026</span>。不安定な患者で培養の確認なしに狭めることへのためらいも、処方が変わらなかった背景にあります<span class="src vault">ICM2026</span>。</p>
+<p>結果は中央値2.2時間で返り、培養との一致率は菌の同定で81.5%でした。治療を変えたのは介入群28.4%、対照群16.7%にとどまりました。陽性の閾値も判断の手順も与えず、調整は「提案」にとどまる導入だったためです。<span class="src vault src-m src-e">VAPERO ICM2026</span>不安定な患者で培養の確認なしに狭めることへのためらいも、処方が変わらなかった背景にあります。<span class="src vault src-m src-e">ICM2026</span></p>
 </details>
 
 <div class="box plain"><p><strong>覚え方</strong>：2つ以上で疑う。抗菌薬の前に採る。陰性なら止める。</p></div>
@@ -6227,8 +6338,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <p>覚えることは1つです。広さは危険因子、ショック、自ユニットの菌で選びます。広く始めるなら、48〜72時間で狭めるところまでが1組です。</p>
 
-<p>検体を採ったら、広さを決めます。初期治療を外した代償は大きく（115例のコホートで不適切な経験的治療の死亡47%、適切20%）、疑いが強くMDRリスクがあれば広く始めます<span class="src ext">ERJ2017</span>。そのぶん48〜72時間で狭める（§5）ことがセットです。</p>
+<p>検体を採ったら、広さを決めます。初期治療を外した代償は大きく（115例のコホートで不適切な経験的治療の死亡47%、適切20%）、疑いが強くMDRリスクがあれば広く始めます。<span class="src ext src-m src-e">ERJ2017</span>そのぶん48〜72時間で狭める（§5）ことがセットです。</p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図10</span><span class="fig-sep"><span hidden>. </span></span>初期治療を外した代償は大きい。</figcaption>
 <style id="cx-vpP5">.vpP5 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6453,18 +6565,20 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
   </div>
 </div>
-<figcaption>図10. 初期治療を外した代償は大きい。広く始めるなら、48〜72時間で狭めるまでが1組。</figcaption>
+<figcaption class="fig-note">広く始めるなら、48〜72時間で狭めるまでが1組。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ERJ2017をもとに作図。略語：MDR＝multidrug-resistant（多剤耐性）。</p>
 <p class="figread"><strong>図の読み方</strong> — 左の2本の棒は115例のコホートの死亡で、不適切な経験的治療では47%でした。右の流れのとおり、広く始めるときは、48〜72時間で狭めるところまでを最初に決めておきます。</p></div><!--/lv-wrap-->
 
 
 <h3 id="rs-s4-1">4-1. 治療の広さ</h3>
-<p class="rd-lead">広さは3つの型から選びます。2剤で始めるのは、危険が高くショックのある患者だけです（図11）<span class="src ext">ERJ2017</span><span class="src vault">ICM2020</span>。</p>
-<p>MDRリスクが低く死亡リスクが15%以下なら、狭域の単剤です。高リスクでもショックがなく、自施設でグラム陰性菌の90%超に効く薬があれば、その単剤です。高リスクでショックがあれば、抗緑膿菌βラクタムと非βラクタムの抗緑膿菌薬の2剤で始めます。MRSAと新規βラクタムは、保菌と自ユニットの菌で足します（図11、表3）<span class="src ext">ERJ2017</span><span class="src vault">ICM2020</span>。</p>
+<p class="rd-lead rd-one">広さは3つの型から選びます。</p>
+<p data-lead-rest="1">2剤で始めるのは、危険が高くショックのある患者だけです（図11）。<span class="src ext src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2020</span></p>
+<p>MDRリスクが低く死亡リスクが15%以下なら、狭域の単剤です。高リスクでもショックがなく、自施設でグラム陰性菌の90%超に効く薬があれば、その単剤です。高リスクでショックがあれば、抗緑膿菌βラクタムと非βラクタムの抗緑膿菌薬の2剤で始めます。MRSAと新規βラクタムは、保菌と自ユニットの菌で足します（図11、表3）。<span class="src ext src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2020</span></p>
 <p>図11は欧州の指針（ERJ2017）の流れ、表3 の非βラクタムの群は総説（ICM2020）の表です。総説の表は高リスクなら2剤で始める書き方で、欧州の指針はショックのない患者を単剤にしています。</p>
-<p>日本呼吸器学会の2024年の指針は、最初から一律に2剤を併用することを勧めていません。最初の薬にカルバペネムを使うことも勧めていません（どちらも弱い推奨、表2）<span class="src vault">JRS2024</span>。</p>
+<p>日本呼吸器学会の2024年の指針は、最初から一律に2剤を併用することを勧めていません。最初の薬にカルバペネムを使うことも勧めていません（どちらも弱い推奨、表2）。<span class="src vault src-m src-e">JRS2024</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig">
+<figcaption class="fig-ttl"><span class="fig-no">図11</span><span class="fig-sep"><span hidden>. </span></span>経験的治療の広さは、MDRリスク、死亡リスク、保菌の3つから選ぶ。</figcaption>
 <div class="nf"><div class="nf-map">
 <div class="nf-sec">MDRリスクと死亡リスクで型を選ぶ</div>
 <div class="nf-key">MDRリスクが低く、死亡リスク15%以下</div><div class="nf-arr">→</div><div class="nf-val">狭域の単剤（第3世代セフェム、アモキシシリン/クラブラン酸など）</div>
@@ -6474,14 +6588,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="nf-key">MRSA保菌、または自ユニットのMRSA比率20%超</div><div class="nf-arr">→</div><div class="nf-val">抗MRSA薬を足す（4-3）</div>
 <div class="nf-key is-danger">CREなど新規βラクタムにしか効かない菌の保菌が判明</div><div class="nf-arr is-danger">→</div><div class="nf-val is-danger">新規βラクタム。保菌が事前に分かっている患者に限る</div>
 </div><p class="nf-foot">どの型も48〜72時間で見直す前提（§5）。耐性菌が確定したあとの型別の選択は<a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/#rs-s4-4">敗血症の診断・抗菌薬・感染源管理の4-4</a></p></div>
-<figcaption>図11. 経験的治療の広さは、MDRリスク、死亡リスク、保菌の3つから選ぶ。略語：CRE＝carbapenem-resistant Enterobacterales（カルバペネム耐性腸内細菌目細菌）、MDR＝multidrug-resistant（多剤耐性）、MRSA＝methicillin-resistant <em>Staphylococcus aureus</em>（メチシリン耐性黄色ブドウ球菌）</figcaption>
+<figcaption class="fig-note">略語：CRE＝carbapenem-resistant Enterobacterales（カルバペネム耐性腸内細菌目細菌）、MDR＝multidrug-resistant（多剤耐性）、MRSA＝methicillin-resistant <em>Staphylococcus aureus</em>（メチシリン耐性黄色ブドウ球菌）</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ERJ2017、ICM2020 をもとに作図。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の段で基本の型を1つ選び、下の段の条件があれば足します。2剤にするのはショックを伴う高リスク例だけで、ショックのない患者まで併用を広げる理由にはなりません。</p></div><!--/lv-wrap-->
 <div class="rd lv-wrap" data-level="expert"><div class="tablewrap">
-<table class="wide">
+<table style="--tb-n:8" class="wide tb tb-w">
 <caption>表2｜4つの指針の比較 — <span class="ok">最初から2剤にする患者を絞る向きは同じ</span></caption>
-<thead><tr><th>項目</th><th>IDSA/ATS 2016（米国）</th><th>ERS/ESICM/ESCMID/ALAT 2017（欧州）</th><th>ドイツ 2024</th><th>日本呼吸器学会 2024</th></tr></thead>
+<thead><tr><th>項目</th><th class="tb-x2">IDSA/ATS 2016（米国）</th><th class="tb-x2">ERS/ESICM/ESCMID/ALAT 2017（欧州）</th><th>ドイツ 2024</th><th class="tb-x2">日本呼吸器学会 2024</th></tr></thead>
 <tbody>
 <tr><td>検体</td><td>気管吸引痰の半定量培養（弱い推奨）</td><td>抗菌薬の前に下気道検体。安定例では遠位の定量検体（弱い推奨）</td><td>気管支鏡は非気管支鏡より優れるとはしない。細菌の迅速PCRはルーチンに使わない</td><td>気管支鏡による検体採取を行わない（弱い推奨）。定量培養の線は BAL で10⁴、気管吸引痰で10⁶ CFU/mL 以上</td></tr>
 <tr><td>最初から2剤にする条件</td><td>耐性菌のリスク因子がある、単剤の候補薬にグラム陰性菌の10%超が耐性、ユニットの感受性が分からない、のいずれか</td><td>MDRリスクが高いか死亡リスク15%超で、敗血症性ショックがある。ショックがなければグラム陰性菌の90%超に効く単剤</td><td>敗血症性ショックがあり、かつ耐性菌のリスク因子がある患者だけ</td><td>経験的な併用を行わない（弱い推奨）。最初の薬にカルバペネムも使わない（弱い推奨）。耐性のグラム陰性桿菌を考える条件は、90日以内の抗菌薬、耐性菌の定着、4日を超える人工呼吸</td></tr>
@@ -6492,12 +6606,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </tbody>
 </table>
 </div>
-<p class="rd-note">略語：IDSA/ATS＝米国感染症学会と米国胸部学会、ERS/ESICM/ESCMID/ALAT＝欧州呼吸器学会、欧州集中治療医学会、欧州臨床微生物感染症学会、中南米胸部学会、MDR＝multidrug-resistant（多剤耐性）、MRSA＝methicillin-resistant <em>Staphylococcus aureus</em>（メチシリン耐性黄色ブドウ球菌）、PCT＝procalcitonin（プロカルシトニン）、PCR＝polymerase chain reaction（菌の遺伝子を増やして見つける検査）。ドイツ 2024 は要約の論文の抄録によります<span class="src ext">Infection2024</span>。日本呼吸器学会 2024 は英文の要約版によります<span class="src vault">JRS2024</span>。4つの推奨はどれも弱い推奨で、根拠の確実性は4段階の下から2番目（C）です。</p></div><!--/lv-wrap-->
-<p>4つとも、最初から2剤にする患者を絞る向きは同じです。新しい指針ほど条件が厳しく、日本の2024年の指針は最初からの併用を勧めていません<span class="src ext">IDSA/ATS2016</span><span class="src ext">ERJ2017</span><span class="src ext">Infection2024</span><span class="src vault">JRS2024</span>。</p>
+<p class="rd-note">略語：IDSA/ATS＝米国感染症学会と米国胸部学会、ERS/ESICM/ESCMID/ALAT＝欧州呼吸器学会、欧州集中治療医学会、欧州臨床微生物感染症学会、中南米胸部学会、MDR＝multidrug-resistant（多剤耐性）、MRSA＝methicillin-resistant <em>Staphylococcus aureus</em>（メチシリン耐性黄色ブドウ球菌）、PCT＝procalcitonin（プロカルシトニン）、PCR＝polymerase chain reaction（菌の遺伝子を増やして見つける検査）。ドイツ 2024 は要約の論文の抄録によります。<span class="src ext src-m src-e">Infection2024</span>日本呼吸器学会 2024 は英文の要約版によります。<span class="src vault src-m src-e">JRS2024</span>4つの推奨はどれも弱い推奨で、根拠の確実性は4段階の下から2番目（C）です。</p></div><!--/lv-wrap-->
+<p>4つとも、最初から2剤にする患者を絞る向きは同じです。新しい指針ほど条件が厳しく、日本の2024年の指針は最初からの併用を勧めていません。<span class="src ext src-m">IDSA/ATS2016</span><span class="src ext src-m">ERJ2017</span><span class="src ext src-m">Infection2024</span><span class="src vault src-m src-e">JRS2024</span></p>
 
 <h3 id="rs-s4-2">4-2. 薬剤と用量</h3>
 <div class="rd lv-wrap" data-level="basic"><div class="tablewrap">
-<table class="wide">
+<table style="--tb-n:4" class="wide tb tb-w">
 <caption>表3｜型ごとの薬剤と用量 — <span class="ok">原典の記載と国内の添付文書</span></caption>
 <thead><tr><th>薬</th><th>原典の量</th><th>国内の添付文書の量</th><th>比較</th></tr></thead>
 <tbody>
@@ -6528,7 +6642,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 </div>
 <p class="rd-note">略語：CRE＝carbapenem-resistant Enterobacterales（カルバペネム耐性腸内細菌目細菌）、MDR＝multidrug-resistant（多剤耐性）、MRSA＝methicillin-resistant <em>Staphylococcus aureus</em>（メチシリン耐性黄色ブドウ球菌）。添付文書：KEGG MEDICUS、2026-11-20、2026-11-27、2026-12-01に確認</p>
-<div class="rd lv-wrap" data-level="basic"><p class="rd-note">2列目は原典の記載、3列目は国内の添付文書です<span class="src vault">ICM2020</span>。原典の量が国内の上限を超える薬が4つあるので、増量、延長投与、腎機能に応じた調整は<a href="https://hiro-oka.github.io/icu-masterclass/resident-antibiotic-pkpd/#s3">重症患者の抗菌薬PK／PDの§3</a>の考え方で、薬剤部の基準と照合して決めます。当院の運用：ピペラシリン・タゾバクタムは4.5 g、メロペネムは1 gを標準量にしています。メロペネム/バボルバクタムなど日本で使えない薬の代わりは<a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/#rs-s4-4">敗血症の診断・抗菌薬・感染源管理の4-4</a>にあります。セフィデロコルを含む新しい抗菌薬の使い分けは<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-mdr/#newdrugs">感染症の教科書 ⑥ 耐性菌の §11</a>にあります。</p></div><!--/lv-wrap--></div><!--/lv-wrap-->
+<div class="rd lv-wrap" data-level="basic"><p class="rd-note">2列目は原典の記載、3列目は国内の添付文書です。<span class="src vault src-m src-e">ICM2020</span>原典の量が国内の上限を超える薬が4つあるので、増量、延長投与、腎機能に応じた調整は<a href="https://hiro-oka.github.io/icu-masterclass/resident-antibiotic-pkpd/#s3">重症患者の抗菌薬PK／PDの§3</a>の考え方で、薬剤部の基準と照合して決めます。当院の運用：ピペラシリン・タゾバクタムは4.5 g、メロペネムは1 gを標準量にしています。メロペネム/バボルバクタムなど日本で使えない薬の代わりは<a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/#rs-s4-4">敗血症の診断・抗菌薬・感染源管理の4-4</a>にあります。セフィデロコルを含む新しい抗菌薬の使い分けは<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-mdr/#newdrugs">感染症の教科書 ⑥ 耐性菌の §11</a>にあります。</p></div><!--/lv-wrap--></div><!--/lv-wrap-->
 <div class="rbvap-viz rbvap-pick" id="rbvap-pick" hidden>
 <p class="rbvap-viz-h">条件を選ぶと、図11と表3の型が出ます</p>
 <fieldset class="rbvap-opts"><legend>当てはまるものを選ぶ</legend>
@@ -6542,9 +6656,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <div class="box warn" data-level="basic">
 <span class="label">「AND」と「OR」を読み違えない</span>
-<p>晩期発症か MDR リスクありの型は「抗緑膿菌βラクタムを1剤＋非βラクタムの抗緑膿菌薬を1剤」で、βラクタムを2剤重ねる意味ではありません<span class="src vault">ICM2020</span>。</p>
+<p>晩期発症か MDR リスクありの型は「抗緑膿菌βラクタムを1剤＋非βラクタムの抗緑膿菌薬を1剤」で、βラクタムを2剤重ねる意味ではありません。<span class="src vault src-m src-e">ICM2020</span></p>
 </div>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図12</span><span class="fig-sep"><span hidden>. </span></span>2剤は「βラクタム1剤＋非βラクタム1剤」。</figcaption>
 <style id="cx-vpP6">.vpP6 {
   display: grid;
   gap: .75rem;
@@ -6786,19 +6901,19 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p>耐性菌カバーの<strong class="vpP6-survey-response">2剤を全例に使う</strong>と答えたのは、<span class="vpP6-survey-result">VAPで<strong>47.5%</strong></span></p>
   </div>
 </div>
-<figcaption>図12. 2剤は「βラクタム1剤＋非βラクタム1剤」。併用の利益はショックの患者に限られる。</figcaption>
+<figcaption class="fig-note">併用の利益はショックの患者に限られる。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ERJ2017、ICM2020、CritCare2024をもとに作図。略語：HR＝hazard ratio（ハザード比）、OR＝odds ratio（オッズ比）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の段が2剤の組み方で、βラクタムを2剤重ねるのではありません。中段の左は単剤でよい側、右は併用で死亡が少なかったショックと重症の側です。下の帯のとおり、実際には2剤を全例に使う施設が多く残っています。</p>
 
 <details class="rd-ev" data-level="expert"><summary>根拠を見る（併用の利益はショックに限られる）</summary>
-<p>単剤と併用を分ける「死亡確率15%以下」の線は、重篤な感染症で死亡確率15%以下の集団では単剤のほうが転帰が良かったメタ解析とメタ回帰に由来します。敗血症性ショックを伴う培養陽性の細菌感染4,662例のコホートでは適切な併用が適切な単剤より28日死亡が低く（HR 0.77）、ショックと重症の患者に限った12研究のメタ解析でも併用で死亡が少ない結果でした（OR 0.51）<span class="src ext">ERJ2017</span>。一方、世界の調査で耐性菌カバーの2剤を全例に使うと答えたのはVAPで47.5%でした<span class="src vault">CritCare2024</span>。</p>
+<p>単剤と併用を分ける「死亡確率15%以下」の線は、重篤な感染症で死亡確率15%以下の集団では単剤のほうが転帰が良かったメタ解析とメタ回帰に由来します。敗血症性ショックを伴う培養陽性の細菌感染4,662例のコホートでは適切な併用が適切な単剤より28日死亡が低く（HR 0.77）、ショックと重症の患者に限った12研究のメタ解析でも併用で死亡が少ない結果でした（OR 0.51）。<span class="src ext src-m src-e">ERJ2017</span>一方、世界の調査で耐性菌カバーの2剤を全例に使うと答えたのはVAPで47.5%でした。<span class="src vault src-m src-e">CritCare2024</span></p>
 </details>
 
 <h3 id="rs-s4-3">4-3. 抗MRSA薬</h3>
-<p class="rd-lead">抗 MRSA 薬を足すのは、患者が保菌しているか、自ユニットの VAP で MRSA が多いときだけです<span class="src ext">ERJ2017</span><span class="src vault">ICM2020</span>。</p>
+<p class="rd-lead rd-one">抗 MRSA 薬を足すのは、患者が保菌しているか、自ユニットの VAP で MRSA が多いときだけです。<span class="src ext src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2020</span></p>
 <div class="tablewrap">
-<table class="wide" data-level="basic">
+<table class="wide tb" data-level="basic">
 <caption>抗 MRSA 薬を足す条件と、足さない材料</caption>
 <thead><tr><th>足す条件</th><th>足さない、止める材料</th></tr></thead>
 <tbody>
@@ -6808,16 +6923,17 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </tbody>
 </table>
 </div>
-<p>病院全体の比率で判断すると、過剰治療が増えます。MRSA有病率20%超の病院の院内肺炎3,562例で、呼吸器検体からMRSAが出たのは5%でした。最大95%が過剰治療になる計算です<span class="src ext">ERJ2017</span><span class="src vault">ICM2020</span>。</p>
-<p>線は指針で違います（表2）。ICM2020の著者は、ユニットのVAPに占めるMRSAが20%超を線にしています<span class="src vault">ICM2020</span>。どの線でも、分母は病院全体ではなく自ユニットの検体です。</p>
-<p>培養陽性の重症敗血症と敗血症性ショックで、MRSAと緑膿菌をカバーして1人を救うのに必要な治療数は38人という推計があります<span class="src vault">CritCare2025</span>。「念のため」足す前に、この数字と自ユニットの比率を照らします。</p>
-<p>鼻腔のMRSAスクリーニングが陰性なら、抗MRSA薬を足さない、または止める根拠になります<span class="src vault">非反応肺炎 ICM2025</span>。22研究5,163例のメタ解析で、陰性的中率は肺炎全体で96.5%（有病率10%として）でした。VAPに限ると感度40.3%、特異度93.7%、陰性的中率94.8%です<span class="src ext">CID2018</span>。VAPでは感度が低いので、陰性は抗MRSA薬を止める後押しにはなりますが、それだけで決めず呼吸器の培養と合わせます。</p>
+<p>病院全体の比率で判断すると、過剰治療が増えます。MRSA有病率20%超の病院の院内肺炎3,562例で、呼吸器検体からMRSAが出たのは5%でした。最大95%が過剰治療になる計算です。<span class="src ext src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2020</span></p>
+<p>線は指針で違います（表2）。ICM2020の著者は、ユニットのVAPに占めるMRSAが20%超を線にしています。<span class="src vault src-m src-e">ICM2020</span>どの線でも、分母は病院全体ではなく自ユニットの検体です。</p>
+<p>培養陽性の重症敗血症と敗血症性ショックで、MRSAと緑膿菌をカバーして1人を救うのに必要な治療数は38人という推計があります。<span class="src vault src-m src-e">CritCare2025</span>「念のため」足す前に、この数字と自ユニットの比率を照らします。</p>
+<p>鼻腔のMRSAスクリーニングが陰性なら、抗MRSA薬を足さない、または止める根拠になります。<span class="src vault src-m src-e">非反応肺炎 ICM2025</span>22研究5,163例のメタ解析で、陰性的中率は肺炎全体で96.5%（有病率10%として）でした。VAPに限ると感度40.3%、特異度93.7%、陰性的中率94.8%です。<span class="src ext src-m src-e">CID2018</span>VAPでは感度が低いので、陰性は抗MRSA薬を止める後押しにはなりますが、それだけで決めず呼吸器の培養と合わせます。</p>
 
 <h3 id="rs-s4-4">4-4. カンジダとウイルス</h3>
-<p class="rd-lead">カンジダ、HSV、CMV が出ただけでは治療しません<span class="src vault">ICM2020</span>。</p>
-<p>カンジダは人工呼吸患者の最大27%で下気道に定着しますが、起因菌としての役割を支持するデータはありません（213例で気管定着68.5%、細菌性VAPとの関連なし）。HSV（herpes simplex virus：単純ヘルペスウイルス）やCMV（cytomegalovirus：サイトメガロウイルス）の再活性化も、治療すべきかの答えが出ていません<span class="src vault">ICM2020</span>。</p>
-<p><em>Aspergillus</em>属が関わるのは一部の晩期発症VAP、とくに直近にインフルエンザにかかった患者です。HSVの口腔咽頭の再活性化へのアシクロビルは人工呼吸器なし日数を変えず、バラシクロビルの予防投与は124例のランダム化研究で28日死亡がむしろ高く、早期に中止されました<span class="src vault">ICM2020</span>。</p>
+<p class="rd-lead rd-one">カンジダ、HSV、CMV が出ただけでは治療しません。<span class="src vault src-m src-e">ICM2020</span></p>
+<p>カンジダは人工呼吸患者の最大27%で下気道に定着しますが、起因菌としての役割を支持するデータはありません（213例で気管定着68.5%、細菌性VAPとの関連なし）。HSV（herpes simplex virus：単純ヘルペスウイルス）やCMV（cytomegalovirus：サイトメガロウイルス）の再活性化も、治療すべきかの答えが出ていません。<span class="src vault src-m src-e">ICM2020</span></p>
+<p><em>Aspergillus</em>属が関わるのは一部の晩期発症VAP、とくに直近にインフルエンザにかかった患者です。HSVの口腔咽頭の再活性化へのアシクロビルは人工呼吸器なし日数を変えず、バラシクロビルの予防投与は124例のランダム化研究で28日死亡がむしろ高く、早期に中止されました。<span class="src vault src-m src-e">ICM2020</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図13</span><span class="fig-sep"><span hidden>. </span></span>カンジダ、HSV、CMVは出ただけでは治療しない。</figcaption>
 <style id="cx-vpP7">.vpP7 {
   display: grid;
   gap: .9rem;
@@ -7050,7 +7166,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p>関わるのは一部の晩期発症VAP。とくに<strong>直近にインフルエンザにかかった患者</strong></p>
   </div>
 </div>
-<figcaption>図13. カンジダ、HSV、CMVは出ただけでは治療しない。Aspergillus属は直近のインフルエンザの後に考える。</figcaption>
+<figcaption class="fig-note">Aspergillus属は直近のインフルエンザの後に考える。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ICM2020をもとに作図。略語：HSV＝herpes simplex virus（単純ヘルペスウイルス）、CMV＝cytomegalovirus（サイトメガロウイルス）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の2つの箱は、培養や検査で出ても治療しないものです。HSVへのバラシクロビルの予防投与は、28日死亡がむしろ高く中止されました。下のAspergillus属だけは、直近にインフルエンザにかかった晩期発症の患者で考えます。</p>
@@ -7067,9 +7183,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>覚えることは1つです。止め方は、始める指示に書いておきます。48〜72時間で見直し、反応がよければ7〜8日で終えます。</p>
 
 <h3 id="rs-s5-1" data-level="basic">5-1. 48〜72時間の見直し</h3>
-<p class="rd-lead">48〜72時間で培養と経過を見て、止めるか狭めます（図14）<span class="src vault">ICM2020</span><span class="src ext">ERJ2017</span>。</p>
-<p>カルバペネムは、「カルバペネムにだけ感受性」の菌に限ります<span class="src vault">ICM2020</span><span class="src ext">ERJ2017</span>。</p>
+<p class="rd-lead rd-one">48〜72時間で培養と経過を見て、止めるか狭めます（図14）。<span class="src vault src-m">ICM2020</span><span class="src ext src-m src-e">ERJ2017</span></p>
+<p>カルバペネムは、「カルバペネムにだけ感受性」の菌に限ります。<span class="src vault src-m">ICM2020</span><span class="src ext src-m src-e">ERJ2017</span></p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図14</span><span class="fig-sep"><span hidden>. </span></span>VAPの抗菌薬は、始める時点で止め方まで決める。</figcaption>
 <div class="rbvap3">
   <p class="rbvap3-banner">3つとも、最初の指示に書き込む</p>
 
@@ -7122,22 +7239,23 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p>効かないときに延ばす前の点検は <strong class="rbvap3-reference">§6</strong></p>
   </div>
 </div>
-<figcaption>図14. VAPの抗菌薬は、始める時点で止め方まで決める。略語：ETA＝endotracheal aspirate（気管吸引痰）、MDR＝multidrug-resistant（多剤耐性）、MRSA＝methicillin-resistant <i>Staphylococcus aureus</i>（メチシリン耐性黄色ブドウ球菌）、PCT＝procalcitonin（プロカルシトニン）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）</figcaption>
+<figcaption class="fig-note">略語：ETA＝endotracheal aspirate（気管吸引痰）、MDR＝multidrug-resistant（多剤耐性）、MRSA＝methicillin-resistant <i>Staphylococcus aureus</i>（メチシリン耐性黄色ブドウ球菌）、PCT＝procalcitonin（プロカルシトニン）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ICM2020、ERJ2017 をもとに作図。</p>
 <p class="figread"><strong>図の読み方</strong> — 時間は左から右へ（スマホでは上から下へ）進みます。3つの関門を最初の指示に書き込み、48〜72時間のタイムアウトは口頭ではなく記録に残る形で行えば、経験的治療を広く始めても後で狭められます。効かないときに延ばす前の点検は§6です。</p>
 <div class="box warn">
 <span class="label">感受性が出ても併用を続けない</span>
-<p>併用の価値は治療が当たる確率を上げることにあり、予後を良くすることにはありません。緑膿菌でも経過が良ければ単剤で構いません<span class="src ext">ERJ2017</span><span class="src vault">ICM2020</span>。</p>
+<p>併用の価値は治療が当たる確率を上げることにあり、予後を良くすることにはありません。緑膿菌でも経過が良ければ単剤で構いません。<span class="src ext src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2020</span></p>
 </div>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る（狭めても安全か）</summary>
-<p>DIANA試験は28か国152 ICU の1,495例の研究です。3日目のデエスカレーションの実施率は16%にとどまりました。実施した患者で7日と28日の死亡に差はなく、臨床的治癒はむしろ高い結果でした。観察研究を含むメタ解析ではデエスカレーションは死亡の低下と関連しました（RR〔risk ratio：リスク比〕0.68、95%CI〔confidence interval：信頼区間〕0.52〜0.88）<span class="src vault">CritCare2025</span>。感染症全般のデエスカレーションの考え方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/#rs-s7-1">敗血症の診断・抗菌薬・感染源管理の7-1</a>にあります。</p>
+<p>DIANA試験は28か国152 ICU の1,495例の研究です。3日目のデエスカレーションの実施率は16%にとどまりました。実施した患者で7日と28日の死亡に差はなく、臨床的治癒はむしろ高い結果でした。観察研究を含むメタ解析ではデエスカレーションは死亡の低下と関連しました（RR〔risk ratio：リスク比〕0.68、95%CI〔confidence interval：信頼区間〕0.52〜0.88）。<span class="src vault src-m src-e">CritCare2025</span>感染症全般のデエスカレーションの考え方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/#rs-s7-1">敗血症の診断・抗菌薬・感染源管理の7-1</a>にあります。</p>
 </details>
 
 <h3 id="rs-s5-2">5-2. 菌が分かったあとの薬</h3>
-<p class="rd-lead">感受性が出たら、その菌に効く最も狭い薬の単剤に替えます。菌ごとの第一選択は表4のとおりです<span class="src ext">IDSA/ATS2016</span>。</p>
+<p class="rd-lead rd-one">感受性が出たら、その菌に効く最も狭い薬の単剤に替えます。</p>
+<p data-lead-rest="1">菌ごとの第一選択は表4のとおりです。<span class="src ext src-m src-e">IDSA/ATS2016</span></p>
 <div class="tablewrap">
-<table class="wide">
+<table class="wide tb">
 <caption>表4｜菌が分かったあとの薬（IDSA/ATS 2016）</caption>
 <thead><tr><th>菌</th><th>推奨</th><th>強さ</th></tr></thead>
 <tbody>
@@ -7151,32 +7269,34 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 </div>
 <p class="rd-note">略語：ESBL＝extended-spectrum β-lactamase（基質特異性拡張型βラクタマーゼ）、MRSA＝methicillin-resistant <em>Staphylococcus aureus</em>（メチシリン耐性黄色ブドウ球菌）、MSSA＝methicillin-susceptible <em>Staphylococcus aureus</em>（メチシリン感性黄色ブドウ球菌）</p>
-<p>これは2016年の推奨で、新しいβラクタムが出る前のものです<span class="src ext">IDSA/ATS2016</span><span class="src vault">非反応肺炎 ICM2025</span>。菌ごとの今の選び方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-mdr/">⑥ 耐性菌</a>にあります。国内のスルバクタム/アンピシリンは、適応菌種に<em>Acinetobacter</em>属が入っていません（添付文書：KEGG MEDICUS）。<em>S. maltophilia</em>は7-2で扱います。</p>
+<p>これは2016年の推奨で、新しいβラクタムが出る前のものです。<span class="src ext src-m">IDSA/ATS2016</span><span class="src vault src-m src-e">非反応肺炎 ICM2025</span>菌ごとの今の選び方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-mdr/">⑥ 耐性菌</a>にあります。国内のスルバクタム/アンピシリンは、適応菌種に<em>Acinetobacter</em>属が入っていません（添付文書：KEGG MEDICUS）。<em>S. maltophilia</em>は7-2で扱います。</p>
 
 <h3 id="rs-s5-3">5-3. 治療期間</h3>
-<div class="rd lv-wrap" data-level="basic"><p class="rd-lead">反応がよい VAP は7〜8日で終えます。緑膿菌でも既定は同じで、止めたあとの再発を見張ります<span class="src ext">ERJ2017</span><span class="src ext">IDSA/ATS2016</span>。</p></div><!--/lv-wrap-->
-<p>米国のIDSA/ATS（Infectious Diseases Society of America／American Thoracic Society：米国感染症学会と米国胸部学会）2016は、7日を勧めています（強い推奨、中等度の質）。欧州のERS/ESICM/ESCMID/ALAT（欧州呼吸器学会、欧州集中治療医学会、欧州臨床微生物感染症学会、中南米胸部学会）2017は7〜8日です（弱い推奨、中等度の質）。どちらも、緑膿菌などの非発酵菌に別の期間を設けていません。日本呼吸器学会の2024年の指針も、短い期間（7〜8日）を弱く推奨しています<span class="src vault">JRS2024</span>。長くするのは免疫不全と膿胸、肺膿瘍、壊死性肺炎で、その場合も先に感染源のドレナージを確かめます<span class="src ext">IDSA/ATS2016</span><span class="src ext">ERJ2017</span><span class="src vault">ICM2020</span>。</p>
+<div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">反応がよい VAP は7〜8日で終えます。</p>
+<p data-lead-rest="1">緑膿菌でも既定は同じで、止めたあとの再発を見張ります。<span class="src ext src-m">ERJ2017</span><span class="src ext src-m src-e">IDSA/ATS2016</span></p></div><!--/lv-wrap-->
+<p>米国のIDSA/ATS（Infectious Diseases Society of America／American Thoracic Society：米国感染症学会と米国胸部学会）2016は、7日を勧めています（強い推奨、中等度の質）。欧州のERS/ESICM/ESCMID/ALAT（欧州呼吸器学会、欧州集中治療医学会、欧州臨床微生物感染症学会、中南米胸部学会）2017は7〜8日です（弱い推奨、中等度の質）。どちらも、緑膿菌などの非発酵菌に別の期間を設けていません。日本呼吸器学会の2024年の指針も、短い期間（7〜8日）を弱く推奨しています。<span class="src vault src-m src-e">JRS2024</span>長くするのは免疫不全と膿胸、肺膿瘍、壊死性肺炎で、その場合も先に感染源のドレナージを確かめます。<span class="src ext src-m">IDSA/ATS2016</span><span class="src ext src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2020</span></p>
 <div class="tablewrap">
-<table class="wide">
+<table style="--tb-n:6" class="wide tb tb-w">
 <caption>治療期間を比べた試験</caption>
-<thead><tr><th>試験</th><th>比べたもの</th><th>結果</th><th>読むときの注意</th></tr></thead>
+<thead><tr><th>試験</th><th>比べたもの</th><th class="tb-x2">結果</th><th class="tb-x2">読むときの注意</th></tr></thead>
 <tbody>
-<tr><td><b>PneumA</b><br>（401例、フランス51 ICU）<span class="src vault">PneumA JAMA2003</span></td><td>8日 対15日</td><td>28日死亡18.8% 対17.2%、再発28.9% 対26.0%。抗菌薬を使わない日数は13.1日 対8.7日</td><td>非発酵菌では8日で再発が多い（40.6% 対25.4%、図14-2）。死亡は増えていない。再発した例の耐性菌は8日の群で少ない（42.1% 対62.0%）</td></tr>
-<tr><td><b>iDIAPASON</b><br>（緑膿菌186例）<span class="src ext">iDIAPASON ICM2022</span></td><td>8日 対15日</td><td>ICU での死亡か再発（90日まで）は35.2% 対25.5%（差9.7%、90%CI −1.9〜21.2）。再発は17% 対9.2%</td><td>8日の非劣性は示せず。登録が進まず24か月で打ち切られ、検出力が足りない</td></tr>
-<tr><td><b>6つの RCT のメタ解析</b><br><span class="src ext">JCritCare2023</span></td><td>短い治療 対長い治療</td><td>非発酵菌では短い治療で再発が多い（RR 1.73、95%CI 1.17〜2.54）。28日死亡は差なし</td><td>—</td></tr>
-<tr><td><b>REGARD-VAP</b><br>（460例を解析）<span class="src vault">REGARD-VAP LancetRespirMed2024</span></td><td>解熱48時間と循環の安定で止める方法 対通常診療</td><td>治療期間の中央値は6日 対14日。60日の死亡か再発は41% 対44%。副作用は8% 対38%</td><td>比べた相手は中央値14日で、指針の7〜8日ではない。SOFA 11点超と免疫不全は除外</td></tr>
+<tr><td><b>PneumA</b><br>（401例、フランス51 ICU）<span class="src vault">PneumA JAMA<wbr>2003</span></td><td>8日 対15日</td><td>28日死亡18.8% 対17.2%、再発28.9% 対26.0%。抗菌薬を使わない日数は13.1日 対8.7日</td><td>非発酵菌では8日で再発が多い（40.6% 対25.4%、図14-2）。死亡は増えていない。再発した例の耐性菌は8日の群で少ない（42.1% 対62.0%）</td></tr>
+<tr><td><b>iDIAPASON</b><br>（緑膿菌186例）<span class="src ext">iDIAPASON ICM<wbr>2022</span></td><td>8日 対15日</td><td>ICU での死亡か再発（90日まで）は35.2% 対25.5%（差9.7%、90%CI −1.9〜21.2）。再発は17% 対9.2%</td><td>8日の非劣性は示せず。登録が進まず24か月で打ち切られ、検出力が足りない</td></tr>
+<tr><td><b>6つの RCT のメタ解析</b><br><span class="src ext">JCritCare<wbr>2023</span></td><td>短い治療 対長い治療</td><td>非発酵菌では短い治療で再発が多い（RR 1.73、95%CI 1.17〜2.54）。28日死亡は差なし</td><td>—</td></tr>
+<tr><td><b>REGARD-VAP</b><br>（460例を解析）<span class="src vault">REGARD-VAP LancetRespirMed<wbr>2024</span></td><td>解熱48時間と循環の安定で止める方法 対通常診療</td><td>治療期間の中央値は6日 対14日。60日の死亡か再発は41% 対44%。副作用は8% 対38%</td><td>比べた相手は中央値14日で、指針の7〜8日ではない。SOFA 11点超と免疫不全は除外</td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">略語：CI＝confidence interval（信頼区間）、RCT＝randomized controlled trial（ランダム化比較試験）、RR＝risk ratio（リスク比）、SOFA＝Sequential Organ Failure Assessment（臓器障害スコア）</p>
-<p>ERJ2017の16の推奨に、エビデンスの質が「高い」ものはありません（表5）<span class="src ext">ERJ2017</span>。7日未満への短縮はまだ標準ではありません。REGARD-VAPはネパール、シンガポール、タイの39 ICUで461例を割り付け、日数を固定せずに止め方を試しました。解熱48時間と、昇圧薬なしの血圧安定（収縮期90 mmHg以上）を満たした時点で止めます。培養陰性なら3日目から、陽性なら5日目から、遅くとも7日以内です。副作用は主にAKI（acute kidney injury：急性腎障害）で、表の値は計画どおりに治療を受けた集団のものです<span class="src vault">REGARD-VAP LancetRespirMed2024</span>。</p>
+<p>ERJ2017の16の推奨に、エビデンスの質が「高い」ものはありません（表5）。<span class="src ext src-m src-e">ERJ2017</span>7日未満への短縮はまだ標準ではありません。REGARD-VAPはネパール、シンガポール、タイの39 ICUで461例を割り付け、日数を固定せずに止め方を試しました。解熱48時間と、昇圧薬なしの血圧安定（収縮期90 mmHg以上）を満たした時点で止めます。培養陰性なら3日目から、陽性なら5日目から、遅くとも7日以内です。副作用は主にAKI（acute kidney injury：急性腎障害）で、表の値は計画どおりに治療を受けた集団のものです。<span class="src vault src-m src-e">REGARD-VAP LancetRespirMed2024</span></p>
 <div class="box warn" data-level="basic">
 <span class="label">止めたあとの数日を見張る</span>
 <p>緑膿菌などの非発酵菌でも7〜8日が既定ですが、再発は増えうると考えておきます（図14-2）。止めたあとの数日は、発熱、膿性痰、酸素化を見張り、疑ったら早く検体を採ります。</p>
 </div>
 <figure class="fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図14-2</span><span class="fig-sep"><span hidden>. </span></span><b>ブドウ糖非発酵菌の VAP では、8日の治療で再発が増えた</b>（PneumA）</figcaption>
 <div class="v4r-figure"><p class="v4r-conclusion">ブドウ糖非発酵菌の VAP では、8日の治療で再発が増えた</p><div class="v4r-chart"><div class="v4r-chart-header"><p class="v4r-measure">ブドウ糖非発酵菌の VAP</p><p class="v4r-trial">PneumA（JAMA 2003）</p></div><p class="v4r-axis-title">28日時点の VAP 再発率</p><div class="v4r-axis" aria-hidden="true"><span class="v4r-tick"><span>0</span></span><span class="v4r-tick"><span>25</span></span><span class="v4r-tick"><span>50%</span></span></div><div class="v4r-row"><div class="v4r-series">15日群<span class="v4r-count">63例</span></div><div class="v4r-track" style="--v4r-bar-width:50.8%"><span class="v4r-bar v4r-fifteen" aria-hidden="true"></span><span class="v4r-value">25.4%</span></div></div><div class="v4r-row"><div class="v4r-series">8日群<span class="v4r-count">64例</span></div><div class="v4r-track" style="--v4r-bar-width:81.2%"><span class="v4r-bar v4r-eight" aria-hidden="true"></span><span class="v4r-value">40.6%</span></div></div><div class="v4r-difference"><span class="v4r-delta">8日群で <span class="v4r-nowrap"><strong>+15.2</strong> ポイント</span></span><span class="v4r-ci">差の90%信頼区間 <span class="v4r-nowrap">3.9〜26.6ポイント</span></span></div><p class="v4r-difference-key">差＝8日群−15日群</p></div><p class="v4r-outcome">試験全体では、死亡と VAP の再発は8日と15日で同じ程度</p><p class="v4r-note">全体の死亡と再発は上の表。</p><p class="v4r-note">再発例における耐性菌の割合は、<span class="v4r-nowrap">8日群 42.1%</span>、<span class="v4r-nowrap">15日群 62.0%</span></p></div>
-<figcaption>図14-2. <b>ブドウ糖非発酵菌の VAP では、8日の治療で再発が増えた</b>（PneumA）<br><small>略語：VAP＝人工呼吸器関連肺炎。ブドウ糖非発酵菌＝緑膿菌や <i>Acinetobacter</i> 属など、ブドウ糖を発酵しないグラム陰性桿菌。出典：PneumA JAMA2003 をもとに作図。</small></figcaption>
+<figcaption class="fig-note"><br><small>略語：VAP＝人工呼吸器関連肺炎。ブドウ糖非発酵菌＝緑膿菌や <i>Acinetobacter</i> 属など、ブドウ糖を発酵しないグラム陰性桿菌。出典：PneumA JAMA2003 をもとに作図。</small></figcaption>
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 2本の棒は、非発酵菌の VAP に限った28日までの再発です。8日の群で15.2ポイント多くなりました。試験全体では死亡も再発も差がありません。7〜8日を既定にしたまま、止めたあとを見張る根拠になります。</p>
 <div class="rbvap-viz rbvap-cmp" id="rbvap-cmp">
@@ -7205,6 +7325,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rbvap-viz-n">本文の数値を棒にしたもの。棒の長さは項目ごとに大きい方を基準にしています。死亡と再発はほぼ並び、差が開くのは抗菌薬の日数と副作用です。緑膿菌に限った試験では、8日で再発が多くなりました。REGARD-VAP の副作用は計画どおりに治療を受けた集団の値です。</p>
 </div>
 <div class="rd lv-wrap" data-level="expert"><figure id="vap-cx-regard" class="fig ts-fig cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図15</span><span class="fig-sep"><span hidden>. </span></span>REGARD-VAP（460例）の主要評価項目、60日の死亡か肺炎の再発 — A：短期群から通常診療群を引いた絶対リスク差と片側95%CI。</figcaption>
 <div class="enk vapf15" data-ms="1100" data-hold="5">
 <div class="ak-fx-bar"><p class="ak-key"><span><i class="enk-k" style="background:#1F8FB8"></i>短期群</span><span><i class="enk-k" style="background:#B0234A"></i>通常診療</span><span><i class="enk-k" style="background:#C2262D;opacity:.5"></i>非劣性マージン</span></p><button type="button" class="ak-fx-btn" aria-pressed="false"><i></i><span>一時停止</span></button><button type="button" class="ak-fx-btn vap-cx-regard-replay" data-vap-regard-replay>もう一度</button></div>
 <div class="rv15"><div class="rv-hero"><div class="rv-pt"><span class="enk-well"><img class="enk-im rs-plate"  src="data:image/webp;base64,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"
@@ -7245,12 +7366,12 @@ function init(){[].forEach.call(document.querySelectorAll('.enk'),function(f){
     f.classList.remove('enk-live','enk-run','fx-live');seq.forEach(function(e){e.classList.remove('enk-on','enk-done');});}});
 });}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();</script>
-<figcaption>図15. REGARD-VAP（460例）の主要評価項目、60日の死亡か肺炎の再発 — A：短期群から通常診療群を引いた絶対リスク差と片側95%CI。4つの解析とも点は0より左（短期群で少ない）にあり、区間の上限は4〜5%で、点線の非劣性マージン12%を下回りました。B：死亡も再発もない人の割合の推移で、2本の曲線は60日まで重なっています（log-rank p=0.80）。比べた相手は通常診療（中央値14日）で、ガイドラインの7〜8日ではありません（本文）。略語：CI＝confidence interval（信頼区間）、ICU＝intensive care unit（集中治療室）、ITT＝intention-to-treat（割り付けどおりの解析）、PP＝per-protocol（計画どおりに治療を受けた患者の解析）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）。出典：Mo Y, et al. Lancet Respir Med 2024；doi:<a href="https://doi.org/10.1016/S2213-2600(23)00418-6">10.1016/S2213-2600(23)00418-6</a>（Figure 2）をもとに作図。CC BY 4.0（<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>）。</figcaption>
+<figcaption class="fig-note">4つの解析とも点は0より左（短期群で少ない）にあり、区間の上限は4〜5%で、点線の非劣性マージン12%を下回りました。B：死亡も再発もない人の割合の推移で、2本の曲線は60日まで重なっています（log-rank p=0.80）。比べた相手は通常診療（中央値14日）で、ガイドラインの7〜8日ではありません（本文）。略語：CI＝confidence interval（信頼区間）、ICU＝intensive care unit（集中治療室）、ITT＝intention-to-treat（割り付けどおりの解析）、PP＝per-protocol（計画どおりに治療を受けた患者の解析）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）。出典：Mo Y, et al. Lancet Respir Med 2024；doi:<a href="https://doi.org/10.1016/S2213-2600(23)00418-6">10.1016/S2213-2600(23)00418-6</a>（Figure 2）をもとに作図。CC BY 4.0（<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>）。</figcaption>
 </figure>
 <p class="figread"><strong>図の読み方</strong> — A は、点が0より左なら短期群で死亡か再発が少なく、線の右の端（上限）が赤の点線の12%より左なら非劣性です。4つの解析とも上限は5%前後で、12%を大きく下回りました。B の2本の曲線は60日まで重なり、60日の死亡か再発は短期群41%、通常診療44%でした。比べた相手は中央値14日の通常診療で、7〜8日と比べた試験ではありません。</p></div><!--/lv-wrap-->
 <details class="rd-ev" data-level="expert"><summary>根拠を見る（表5：ERJ2017の7つの問い）</summary>
 <div class="tablewrap">
-<table class="wide">
+<table class="wide tb">
 <caption>表5｜ERJ2017の7つの問いと推奨の強さ</caption>
 <thead><tr><th>問い</th><th>推奨（強さ、質）</th></tr></thead>
 <tbody>
@@ -7265,17 +7386,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </table>
 </div>
 <p class="rd-note">略語：CRE＝carbapenem-resistant Enterobacterales（カルバペネム耐性腸内細菌目細菌）、ERJ＝<em>European Respiratory Journal</em>（欧州のガイドラインの掲載誌）、PCT＝procalcitonin（プロカルシトニン）、PDR＝pandrug-resistant（汎耐性）、SDD＝selective digestive decontamination（選択的消化管除菌）、SOD＝selective oropharyngeal decontamination（選択的口腔咽頭除菌）、XDR＝extensively drug-resistant（超多剤耐性）</p>
-<p>強い推奨は「検体を採る」「高リスクは広域で併用」「バイオマーカーを足さない」「PCTをルーチンに測らない」の4種類に集約され、それ以外は弱い推奨かgood practice statementです<span class="src ext">ERJ2017</span>。</p>
+<p>強い推奨は「検体を採る」「高リスクは広域で併用」「バイオマーカーを足さない」「PCTをルーチンに測らない」の4種類に集約され、それ以外は弱い推奨かgood practice statementです。<span class="src ext src-m src-e">ERJ2017</span></p>
 </details>
 
 <h3 id="rs-s5-4">5-4. PCT</h3>
-<p class="rd-lead">抗菌薬が先行した例ではPCT 0.5 ng/mL未満かピークから80%超の低下を中止の補助に使えますが、指針によって向きが違います<span class="src vault">ICM2020</span>。</p>
-<p>IDSA/ATS 2016は、中止の判断に臨床所見とPCTを合わせて使うことを提案しています（弱い推奨）。ドイツの2024年の指針も、期間を短くするために使ってよいとしています<span class="src ext">IDSA/ATS2016</span><span class="src ext">Infection2024</span>。欧州の指針は、7〜8日を想定するならルーチンの連続測定をしません（強い推奨、中等度の質）。PCTに役割が残るのは、高度の免疫抑制、初期治療が不適切だった例、非発酵菌の感染です<span class="src vault">ICM2020</span><span class="src ext">ERJ2017</span>。</p>
-<p>腎機能障害、血液透析、血液濾過、心停止後では、PCTの解釈の価値が落ちるか閾値を変える必要があります<span class="src ext">ERJ2017</span>。PCTの使い方の一般論は<a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/#rs-s2-2">敗血症の診断・抗菌薬・感染源管理の2-2</a>にあります。</p>
+<p class="rd-lead rd-one">抗菌薬が先行した例ではPCT 0.5 ng/mL未満かピークから80%超の低下を中止の補助に使えますが、指針によって向きが違います。<span class="src vault src-m src-e">ICM2020</span></p>
+<p>IDSA/ATS 2016は、中止の判断に臨床所見とPCTを合わせて使うことを提案しています（弱い推奨）。ドイツの2024年の指針も、期間を短くするために使ってよいとしています。<span class="src ext src-m">IDSA/ATS2016</span><span class="src ext src-m src-e">Infection2024</span>欧州の指針は、7〜8日を想定するならルーチンの連続測定をしません（強い推奨、中等度の質）。PCTに役割が残るのは、高度の免疫抑制、初期治療が不適切だった例、非発酵菌の感染です。<span class="src vault src-m">ICM2020</span><span class="src ext src-m src-e">ERJ2017</span></p>
+<p>腎機能障害、血液透析、血液濾過、心停止後では、PCTの解釈の価値が落ちるか閾値を変える必要があります。<span class="src ext src-m src-e">ERJ2017</span>PCTの使い方の一般論は<a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/#rs-s2-2">敗血症の診断・抗菌薬・感染源管理の2-2</a>にあります。</p>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る（PCTで短くなる幅）</summary>
-<p>標準期間群が7〜8日より長かった3つのRCT（308例）では、PCTのルーチン測定で治療期間が3.2日短くなり、28日死亡の低下と関連しました（4つのRCT、748例、OR 0.67）。重症患者全般の5RCTでは短縮は平均2日でした<span class="src ext">ERJ2017</span>。PCTガイドで抗菌薬曝露を減らした中心的なRCTはPRORATAです<span class="src ext">Lancet2010</span>。7〜8日を守れば、同じ程度の短縮はPCTなしで達成できます。</p>
+<p>標準期間群が7〜8日より長かった3つのRCT（308例）では、PCTのルーチン測定で治療期間が3.2日短くなり、28日死亡の低下と関連しました（4つのRCT、748例、OR 0.67）。重症患者全般の5RCTでは短縮は平均2日でした。<span class="src ext src-m src-e">ERJ2017</span>PCTガイドで抗菌薬曝露を減らした中心的なRCTはPRORATAです。<span class="src ext src-m src-e">Lancet2010</span>7〜8日を守れば、同じ程度の短縮はPCTなしで達成できます。</p>
 </details>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図16</span><span class="fig-sep"><span hidden>. </span></span>PCTは止める判断の補助。</figcaption>
 <style id="cx-vpU5">.vpU5,
 .vpU5 * {
   box-sizing: border-box;
@@ -7464,17 +7586,18 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="vpU5-summary">7〜8日を守れば、同じ程度の短縮はPCTなしで達成できる</p>
 </div>
-<figcaption>図16. PCTは止める判断の補助。使える値は2つで、指針の向きは分かれる。</figcaption>
+<figcaption class="fig-note">使える値は2つで、指針の向きは分かれる。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ICM2020、IDSA/ATS2016、Infection2024、ERJ2017 をもとに作図。略語：PCT＝procalcitonin（プロカルシトニン）、IDSA/ATS＝米国感染症学会と米国胸部学会、ERJ＝European Respiratory Journal（欧州のガイドラインの掲載誌）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の帯は中止の補助に使える2つの値です。中段の3つの指針のうち、欧州は7〜8日を想定するならルーチンの連続測定をしません。下段左の3つの場面では PCT に役割が残り、右の4つの場面では解釈の価値が落ちます。</p>
 
 
 <h3 id="rs-s5-5">5-5. 期間を短くする仕組み</h3>
-<p class="rd-lead">期間を短くできていた施設を分けたのは、個人の知識ではなく仕組みでした<span class="src vault">CritCare2024</span>。</p>
-<p>72か国1,296人の調査（D-PRISM）で、VAPの予定期間は5〜7日が49.6%、8日以上が47.4%と割れました。短くできていた施設には、抗菌薬適正使用支援（AMS）プログラムと48〜72時間のタイムアウトがありました<span class="src vault">CritCare2024</span>。</p>
-<p>AMSプログラムは79%、院内の抗菌薬ガイドラインは80%の施設にあったのに、期間は割れていました。差を生むのは制度があることではなく、タイムアウトを症例ごとに実際に回しているかです<span class="src vault">CritCare2024</span>。</p>
+<p class="rd-lead rd-one">期間を短くできていた施設を分けたのは、個人の知識ではなく仕組みでした。<span class="src vault src-m src-e">CritCare2024</span></p>
+<p>72か国1,296人の調査（D-PRISM）で、VAPの予定期間は5〜7日が49.6%、8日以上が47.4%と割れました。短くできていた施設には、抗菌薬適正使用支援（AMS）プログラムと48〜72時間のタイムアウトがありました。<span class="src vault src-m src-e">CritCare2024</span></p>
+<p>AMSプログラムは79%、院内の抗菌薬ガイドラインは80%の施設にあったのに、期間は割れていました。差を生むのは制度があることではなく、タイムアウトを症例ごとに実際に回しているかです。<span class="src vault src-m src-e">CritCare2024</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図17</span><span class="fig-sep"><span hidden>. </span></span>期間を短くできた施設を分けたのは、制度ではなくタイムアウトを回していること。</figcaption>
 <style id="cx-vpP8">.vpP8 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 1.15rem minmax(0, 1fr) 1.15rem minmax(0, 1fr);
@@ -7729,7 +7852,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p class="vpP8-message">48〜72時間のタイムアウトを、<span class="vpP8-practice">症例ごとに実際に回しているか</span></p>
   </div>
 </div>
-<figcaption>図17. 期間を短くできた施設を分けたのは、制度ではなくタイムアウトを回していること。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：CritCare2024（D-PRISM）をもとに作図。略語：AMS＝antimicrobial stewardship（抗菌薬適正使用支援）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）。D-PRISMは調査名。</p>
 <p class="figread"><strong>図の読み方</strong> — 左の2つの数字のとおり、予定期間はほぼ半々に割れました。中央の制度は8割の施設にあったので、差は右の箱、つまり48〜72時間のタイムアウトを症例ごとに回しているかで生まれます。</p>
@@ -7746,16 +7869,18 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>覚えることは1つです。良くならないときは、足す前に3方向で原因を探します。</p>
 
 <h3 id="rs-s6-1">6-1. 効いているかの判定</h3>
-<p class="rd-lead">3日目に反応が無い患者は、ICU 死亡が約2倍でした（12.8% 対6.1%）。3日目に「効いているか」を言葉にします<span class="src vault">治療成否の枠組み CritCare2026</span>。</p>
-<p>研究では、治療が効いたかを4つの基準（再挿管の無い抜管、酸素化と炎症の改善、画像の改善、原因菌の消失）で毎日判定しました。10日目の治療失敗は混合 ICU で22.2%、外傷 ICU で43%でした。失敗した患者は90日死亡が33.5% 対21.6%で、10日目以降も抗菌薬が続いていました<span class="src vault">治療成否の枠組み CritCare2026</span>。</p>
+<p class="rd-lead rd-one">3日目に反応が無い患者は、ICU 死亡が約2倍でした（12.8% 対6.1%）。</p>
+<p data-lead-rest="1">3日目に「効いているか」を言葉にします。<span class="src vault src-m src-e">治療成否の枠組み CritCare2026</span></p>
+<p>研究では、治療が効いたかを4つの基準（再挿管の無い抜管、酸素化と炎症の改善、画像の改善、原因菌の消失）で毎日判定しました。10日目の治療失敗は混合 ICU で22.2%、外傷 ICU で43%でした。失敗した患者は90日死亡が33.5% 対21.6%で、10日目以降も抗菌薬が続いていました。<span class="src vault src-m src-e">治療成否の枠組み CritCare2026</span></p>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る（研究で使った基準の細部）</summary>
-<p>①再挿管のない抜管、②酸素化の改善と炎症3項目のうち2つ、③画像の改善、④原因菌の消失、のいずれかが5日続けば効いたと判定します。②の酸素化はP/F（PaO₂/FiO₂比）300 mmHg超か、治療開始時から100 mmHg以上の上昇です（PEEP〔positive end-expiratory pressure：呼気終末陽圧〕5 cmH₂O以上で）。炎症は、体温38.3℃未満、白血球4〜12×10⁹/L、CRP 20%超の低下です<span class="src vault">治療成否の枠組み CritCare2026</span>。</p>
+<p>①再挿管のない抜管、②酸素化の改善と炎症3項目のうち2つ、③画像の改善、④原因菌の消失、のいずれかが5日続けば効いたと判定します。②の酸素化はP/F（PaO₂/FiO₂比）300 mmHg超か、治療開始時から100 mmHg以上の上昇です（PEEP〔positive end-expiratory pressure：呼気終末陽圧〕5 cmH₂O以上で）。炎症は、体温38.3℃未満、白血球4〜12×10⁹/L、CRP 20%超の低下です。<span class="src vault src-m src-e">治療成否の枠組み CritCare2026</span></p>
 </details>
 <div class="box warn" data-level="expert">
 <span class="label">研究用の定義を、抗菌薬を変える命令として読まない</span>
-<p>この枠組みは研究で再現できるように作られた定義です。初期の誤診、非感染性の肺障害、肺の外の臓器障害でも基準は満たされず、画像の項目は33.7%が判定できませんでした。抜管が定義に入っているので、挿管していないHAP（hospital-acquired pneumonia：院内肺炎）にはそのまま使えません<span class="src vault">治療成否の枠組み CritCare2026</span>。</p>
+<p>この枠組みは研究で再現できるように作られた定義です。初期の誤診、非感染性の肺障害、肺の外の臓器障害でも基準は満たされず、画像の項目は33.7%が判定できませんでした。抜管が定義に入っているので、挿管していないHAP（hospital-acquired pneumonia：院内肺炎）にはそのまま使えません。<span class="src vault src-m src-e">治療成否の枠組み CritCare2026</span></p>
 </div>
 <div class="rd lv-wrap" data-level="expert"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図18</span><span class="fig-sep"><span hidden>. </span></span>3日目に「効いているか」を言葉にする。</figcaption>
 <style id="cx-vpU6">.vpU6 {
   box-sizing: border-box;
   display: grid;
@@ -8241,15 +8366,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="vpU6-note">研究で再現できるように作られた定義。抜管が入っているので、挿管していないHAPにはそのまま使えない</p>
 </div>
-<figcaption>図18. 3日目に「効いているか」を言葉にする。研究の枠組みでは、4つの基準のどれかが5日続けば効いたと判定する。</figcaption>
+<figcaption class="fig-note">研究の枠組みでは、4つの基準のどれかが5日続けば効いたと判定する。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：治療成否の枠組み CritCare2026 をもとに作図。略語：ICU＝intensive care unit（集中治療室）、P/F＝PaO₂/FiO₂比、PEEP＝positive end-expiratory pressure（呼気終末陽圧）、CRP＝C-reactive protein（C反応性蛋白）、HAP＝hospital-acquired pneumonia（院内肺炎）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上段の時間軸で、3日目に反応が無い患者は ICU 死亡が約2倍でした。中段の4つの箱が効いた判定の基準で、②は酸素化と炎症3項目のうち2つを満たすことです。下の帯のとおり研究用の定義なので、挿管していない患者にはそのまま当てはめません。</p></div><!--/lv-wrap-->
 
 
 <h3 id="rs-s6-2">6-2. 72時間で反応しないとき</h3>
-<div class="rd lv-wrap" data-level="basic"><p class="rd-lead">72時間で良くならない肺炎は、HAP と VAP の20〜40%にあります。抗菌薬を足す前に、3方向で原因を探します<span class="src vault">非反応肺炎 ICM2025</span>。</p>
-<p>適切と考えた抗菌薬を始めて48〜72時間で改善しない（またはそれ以前に悪化する）肺炎を、「非反応」とします。3日目に初日と比べ、発熱の持続、酸素化の不改善か悪化、画像の悪化、CRPかPCTの高値持続か上昇の4項目で判定します<span class="src vault">非反応肺炎 ICM2025</span>。</p>
+<div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">72時間で良くならない肺炎は、HAP と VAP の20〜40%にあります。</p>
+<p data-lead-rest="1">抗菌薬を足す前に、3方向で原因を探します。<span class="src vault src-m src-e">非反応肺炎 ICM2025</span></p>
+<p>適切と考えた抗菌薬を始めて48〜72時間で改善しない（またはそれ以前に悪化する）肺炎を、「非反応」とします。3日目に初日と比べ、発熱の持続、酸素化の不改善か悪化、画像の悪化、CRPかPCTの高値持続か上昇の4項目で判定します。<span class="src vault src-m src-e">非反応肺炎 ICM2025</span></p>
 <div class="rd-check">
 <p class="rd-check-h">足す前に探す3方向</p>
 <ol>
@@ -8258,8 +8384,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>そもそも感染ではない（3-2）。カテーテル感染、カンジダ血症、薬剤熱など肺の外の原因も含める</li>
 </ol>
 </div>
-<p>精査は、病歴の取り直し（MRSA や緑膿菌の既往と、30日以内の静注抗菌薬）→ 用量と投与法の確認 → 胸部CT（胸水は肺エコーで）→ BALの順に進めます。BALを中心にした検査で、治療失敗とされたICUの肺炎の40%超で診断が確定に近づきました<span class="src vault">非反応肺炎 ICM2025</span>。</p></div><!--/lv-wrap-->
+<p>精査は、病歴の取り直し（MRSA や緑膿菌の既往と、30日以内の静注抗菌薬）→ 用量と投与法の確認 → 胸部CT（胸水は肺エコーで）→ BALの順に進めます。BALを中心にした検査で、治療失敗とされたICUの肺炎の40%超で診断が確定に近づきました。<span class="src vault src-m src-e">非反応肺炎 ICM2025</span></p></div><!--/lv-wrap-->
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図19</span><span class="fig-sep"><span hidden>. </span></span>広げる前に、培養の陰性化や1回の値で決めない。</figcaption>
 <style id="cx-vpP9">.vpP9 {
   display: grid;
   gap: 0.75rem;
@@ -8482,7 +8609,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="vpP9-option">臨床的な悪化がなく診断が曖昧なら、広げずに止めて経過を見ることも選択肢（専門家15人の提案）</p>
 </div>
-<figcaption>図19. 広げる前に、培養の陰性化や1回の値で決めない。値は推移で見る。</figcaption>
+<figcaption class="fig-note">値は推移で見る。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：非反応肺炎 ICM2025、ERJ2017をもとに作図。略語：PCT＝procalcitonin（プロカルシトニン）、CRP＝C-reactive protein（C反応性蛋白）、RCT＝randomized controlled trial（ランダム化比較試験）、ICU＝intensive care unit（集中治療室）、MRSA＝methicillin-resistant <i>Staphylococcus aureus</i>（メチシリン耐性黄色ブドウ球菌）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の3つの札は、抗菌薬を足す前に確かめることです。中段の2本の棒は、10日目のCRP比で分けた観察研究の死亡で、値は1回ではなく推移で読みます。下の帯のとおり、悪化がなく診断が曖昧なら止めて見ることも選択肢です。</p>
@@ -8495,6 +8622,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </ul>
 <p class="rd-note">薬の届き方の点検（ARC、RRT〔renal replacement therapy：腎代替療法〕、ECMO〔extracorporeal membrane oxygenation：体外式膜型人工肺〕、延長投与）は<a href="https://hiro-oka.github.io/icu-masterclass/resident-antibiotic-pkpd/">重症患者の抗菌薬PK／PD</a>にあります。当院の運用：βラクタムのTDM（therapeutic drug monitoring：血中濃度測定）は日常の検査として出せないので、予測と観察で点検します。</p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図20</span><span class="fig-sep"><span hidden>. </span></span>72時間で良くならない肺炎は、抗菌薬を足す前に3方向で原因を探す。</figcaption>
 <style id="cx-vpU7">.vpU7 {
   --vpU7-neutral: color-mix(in srgb, var(--ts-line) 35%, var(--ts-paper));
   --vpU7-branch-gap: .85rem;
@@ -8968,16 +9096,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="vpU7-caution">PCTが下がらないことだけを理由に広げない</p>
 </div>
-<figcaption>図20. 72時間で良くならない肺炎は、抗菌薬を足す前に3方向で原因を探す。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：非反応肺炎 ICM2025、ERJ2017 をもとに作図。略語：HAP＝hospital-acquired pneumonia（院内肺炎）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）、CRP＝C-reactive protein（C反応性蛋白）、PCT＝procalcitonin（プロカルシトニン）、ARC＝augmented renal clearance（過大腎クリアランス）、CT＝computed tomography、BAL＝bronchoalveolar lavage（気管支肺胞洗浄）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の4項目で3日目に初日と比べ、非反応なら3つの箱を順に考えます。左は待てばよい場合、真ん中は薬か処置を直す場合、右は診断を見直す場合です。下段の精査は左から右へ進め、最後に BAL を置きます。</p></div><!--/lv-wrap-->
 
 
 <h3 id="rs-s6-3">6-3. 再発の分類</h3>
-<p class="rd-lead">再発と言われたら、初回と同じ菌か、抗菌薬を終えてから48〜72時間の前か後かで4つに分け（表6、図20-2）、同じレジメンを続けるのか新しい培養から選び直すのかを決めます<span class="src vault">ICM2025</span>。</p>
+<p class="rd-lead rd-one">再発と言われたら、初回と同じ菌か、抗菌薬を終えてから48〜72時間の前か後かで4つに分け（表6、図20-2）、同じレジメンを続けるのか新しい培養から選び直すのかを決めます。<span class="src vault src-m src-e">ICM2025</span></p>
 <div class="tablewrap">
-<table class="wide">
+<table style="--tb-n:4" class="wide tb tb-w">
 <caption>表6｜VAPの再発の4分類 — <span class="ok">菌が同じか、時期、臨床経過で分ける</span></caption>
 <thead><tr><th>用語</th><th>菌（初回と比べて）</th><th>時期</th><th>臨床の経過</th></tr></thead>
 <tbody>
@@ -8990,6 +9118,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <p class="rd-note">略語：VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）</p>
 <figure class="fig vap-r2" id="vap-r2-recur" aria-labelledby="vap-r2-recur-title">
+<figcaption class="fig-ttl" id="vap-r2-recur-title"><span class="fig-no">図20-2</span><span class="fig-sep"><span hidden>. </span></span><b>VAP の再発を菌と時期の2つで分ける</b>（イメージ）</figcaption>
 
 <ol class="vap-r2-scenes">
 <li>
@@ -9014,10 +9143,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 <p class="vap-r2-note">培養皿は前の菌と今回の菌を照らし合わせるためのイメージです。見た目は菌種や耐性の型の判定に使いません。菌種が同じで耐性の型が異なるときは臨床医が判断します。この分類は専門家の合意で、臨床の転帰では検証されていません。</p>
 <p class="vap-r2-note">出典：<a href="https://pubmed.ncbi.nlm.nih.gov/40163131/">ICM2025</a> をもとに作図。略語：VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）。</p>
-<figcaption id="vap-r2-recur-title">図20-2. <b>VAP の再発を菌と時期の2つで分ける</b>（イメージ）</figcaption>
+
 </figure>
-<p>抗菌薬を始めて5日より前は、どの再発としても扱いません<span class="src vault">ICM2025</span>。</p>
-<p class="rd-note">36名の欧州の専門家によるDelphiコンセンサスで、94%が「初回のVAPの診断基準を再発にも使える」ことに同意しました。臨床の転帰による検証はまだです<span class="src vault">ICM2025</span>。「同じ菌」の決め方と持続性 VAP の手がかりは<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-vap/#dx-recur">① VAP の §5</a>にあります。</p>
+<p>抗菌薬を始めて5日より前は、どの再発としても扱いません。<span class="src vault src-m src-e">ICM2025</span></p>
+<p class="rd-note">36名の欧州の専門家によるDelphiコンセンサスで、94%が「初回のVAPの診断基準を再発にも使える」ことに同意しました。臨床の転帰による検証はまだです。<span class="src vault src-m src-e">ICM2025</span>「同じ菌」の決め方と持続性 VAP の手がかりは<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-vap/#dx-recur">① VAP の §5</a>にあります。</p>
 
 <div class="box plain"><p><strong>覚え方</strong>：足す前に3方向。遅いだけか、合っていないか、感染でないか。</p></div>
 
@@ -9030,11 +9159,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>原則をそのまま当てはめにくい場面を並べます。どの場面でも、広げる前に対象を絞ります。</p>
 
 <h3 id="rs-s7-1" data-level="expert">7-1. 高度耐性菌と吸入抗菌薬</h3>
-<p class="rd-lead">吸入抗菌薬を考えるのは、コリスチンかアミノグリコシドにしか感受性の無い XDR のグラム陰性菌だけです<span class="src vault">ICM2020</span>。</p>
-<p>吸入抗菌薬を受けるべき患者は、明確に定義されていません<span class="src vault">ICM2020</span>。XDR（extensively drug-resistant：超多剤耐性）グラム陰性菌のVAPでは、3つのメタ解析で、静注コリスチンへの吸入コリスチンの併用が静注単独より転帰が良く、腎毒性も少ないと報告されています<span class="src vault">ICM2020</span><span class="src ext">ICM2023</span>。</p>
-<p>有効な静注治療への上乗せは推奨されていません。理由は3つです。データが足りないこと、VAP患者の10〜20%が菌血症を伴うこと、繰り返すネブライゼーションで人工呼吸期間が延びうることです。その後の3つのRCTも無効を追認しました<span class="src vault">ICM2020</span><span class="src ext">ICM2023</span>。</p>
-<p>2026年のメタ解析（32の RCT）は、静注への上乗せをプラセボか上乗せなしと比べました。上乗せで臨床的治癒が多くなりました（16試験、1,425例、RR 1.24、95%CI 1.07〜1.43）。死亡も少ない結果でした（21試験、1,855例、RR 0.84、95%CI 0.71〜0.98）<span class="src ext">Lyu CritCareMed2026</span>。ただし差が出たのは VAP だけを対象にした試験です（臨床的治癒は11試験775例で RR 1.29、95%CI 1.10〜1.52。死亡は15試験1,152例で RR 0.77、95%CI 0.65〜0.90）。ほかの肺炎も混ぜた試験では差がありませんでした。著者の結論も「死亡を減らすかもしれない」にとどまり、質の高い試験を求めています<span class="src ext">Lyu CritCareMed2026</span>。指針の推奨はまだ変わっていないので、ルーチンの上乗せはせず、今は適応を広げません。</p>
+<p class="rd-lead rd-one">吸入抗菌薬を考えるのは、コリスチンかアミノグリコシドにしか感受性の無い XDR のグラム陰性菌だけです。<span class="src vault src-m src-e">ICM2020</span></p>
+<p>吸入抗菌薬を受けるべき患者は、明確に定義されていません。<span class="src vault src-m src-e">ICM2020</span>XDR（extensively drug-resistant：超多剤耐性）グラム陰性菌のVAPでは、3つのメタ解析で、静注コリスチンへの吸入コリスチンの併用が静注単独より転帰が良く、腎毒性も少ないと報告されています。<span class="src vault src-m">ICM2020</span><span class="src ext src-m src-e">ICM2023</span></p>
+<p>有効な静注治療への上乗せは推奨されていません。理由は3つです。データが足りないこと、VAP患者の10〜20%が菌血症を伴うこと、繰り返すネブライゼーションで人工呼吸期間が延びうることです。その後の3つのRCTも無効を追認しました。<span class="src vault src-m">ICM2020</span><span class="src ext src-m src-e">ICM2023</span></p>
+<p>2026年のメタ解析（32の RCT）は、静注への上乗せをプラセボか上乗せなしと比べました。上乗せで臨床的治癒が多くなりました（16試験、1,425例、RR 1.24、95%CI 1.07〜1.43）。死亡も少ない結果でした（21試験、1,855例、RR 0.84、95%CI 0.71〜0.98）。<span class="src ext src-m src-e">Lyu CritCareMed2026</span>ただし差が出たのは VAP だけを対象にした試験です（臨床的治癒は11試験775例で RR 1.29、95%CI 1.10〜1.52。死亡は15試験1,152例で RR 0.77、95%CI 0.65〜0.90）。ほかの肺炎も混ぜた試験では差がありませんでした。著者の結論も「死亡を減らすかもしれない」にとどまり、質の高い試験を求めています。<span class="src ext src-m src-e">Lyu CritCareMed2026</span>指針の推奨はまだ変わっていないので、ルーチンの上乗せはせず、今は適応を広げません。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図21</span><span class="fig-sep"><span hidden>. </span></span>吸入の上乗せ：2026年のメタ解析は有利な向きだが、差が出たのはVAPだけの試験だった。</figcaption>
 <style id="cx-vpP10">.vpP10 {
   min-width: 0;
   color: var(--ts-ink);
@@ -9315,12 +9445,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <li class="vpP10-card vpP10-card-practice">指針の推奨はまだ変わっていない：ルーチンの上乗せはせず、今は適応を広げない</li>
   </ul>
 </div>
-<figcaption>図21. 吸入の上乗せ：2026年のメタ解析は有利な向きだが、差が出たのはVAPだけの試験だった。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Lyu CritCareMed2026、ICM2020、ICM2023をもとに作図。略語：RR＝risk ratio（リスク比）、CI＝confidence interval（信頼区間）、RCT＝randomized controlled trial（ランダム化比較試験）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上のグラフで、臨床的治癒は1より右、死亡は1より左にあり、どちらも上乗せが有利な向きです。下の札のとおり、差はVAPだけの試験に限られ、指針の推奨はまだ変わっていないので、今は適応を広げません。</p>
 
-<p>ネブライザーに入れた薬のうち肺に届くのは名目用量の5%未満で、質量中央空気力学径が5 µmを超える粒子は肺実質に届きません。アミノグリコシドとポリミキシンは濃度依存なので、気管支への沈着を抑えられるかが効果を左右します<span class="src ext">ICM2023</span>。静注の代わりとしても推奨されません<span class="src vault">ICM2020</span>。予防のための吸入（アミカシン）は治療とは別の話で、<a href="#rs-s7-4">7-4</a>で扱います。</p>
+<p>ネブライザーに入れた薬のうち肺に届くのは名目用量の5%未満で、質量中央空気力学径が5 µmを超える粒子は肺実質に届きません。アミノグリコシドとポリミキシンは濃度依存なので、気管支への沈着を抑えられるかが効果を左右します。<span class="src ext src-m src-e">ICM2023</span>静注の代わりとしても推奨されません。<span class="src vault src-m src-e">ICM2020</span>予防のための吸入（アミカシン）は治療とは別の話で、<a href="#rs-s7-4">7-4</a>で扱います。</p>
 <div class="rd-check">
 <p class="rd-check-h">吸入抗菌薬を使う前に確かめる</p>
 <ol>
@@ -9331,8 +9461,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>菌血症を合併していないか（合併していれば吸入だけでは足りない）</li>
 </ol>
 </div>
-<p class="rd-note">人工呼吸器の設定を工夫すると送達量は増えますが、治療効果の上乗せは報告されていません<span class="src ext">ICM2023</span>。</p>
+<p class="rd-note">人工呼吸器の設定を工夫すると送達量は増えますが、治療効果の上乗せは報告されていません。<span class="src ext src-m src-e">ICM2023</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図22</span><span class="fig-sep"><span hidden>. </span></span>吸入抗菌薬は、コリスチンかアミノグリコシドにしか感受性のないXDRグラム陰性菌だけ。</figcaption>
 <style id="cx-vpU8">.vpU8 {
   --vpU8-gap: .65rem;
   --vpU8-muted-fill: color-mix(in srgb, var(--ts-ink) 8%, var(--ts-paper));
@@ -9971,17 +10102,18 @@ function scan(){[].forEach.call(document.querySelectorAll('[data-fx]'),claim);}
 window.__akfx={scan:scan};scan();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);
 })();</script><!--/pfx:vp22-->
-<figcaption>図22. 吸入抗菌薬は、コリスチンかアミノグリコシドにしか感受性のないXDRグラム陰性菌だけ。肺に届くのは名目用量の5%未満。</figcaption>
+<figcaption class="fig-note">肺に届くのは名目用量の5%未満。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ICM2020、ICM2023 をもとに作図。右上の帯は割合の模式です。略語：VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）、XDR＝extensively drug-resistant（超多剤耐性）。</p>
 <p class="figread"><strong>図の読み方</strong> — 左の漏斗の一番下だけが対象です。有効な静注治療があれば上乗せしません。右の帯のとおり、肺に届く薬はわずかで、粒子が大きいと肺実質に届きません。下の5つを確かめてから使います。いちばん下の絵は、薬の霧の粒がどこで減るかを示します。粒は蛇管と気管チューブ、太い気管支に付いて減り、大きな粒は細い気管支の壁で止まります。肺胞まで届くのは小さな粒だけです。</p>
 
 
 <h3 id="rs-s7-2" data-level="expert">7-2. <em>S. maltophilia</em></h3>
-<p class="rd-lead"><em>S. maltophilia</em> が出たら、まず定着か感染かを見極めます<span class="src vault">DTR S. maltophilia CritCare2026</span>。</p>
-<p>元のコホートでも、閾値陽性391例の63%は定着として除外されていました。ST合剤（スルファメトキサゾール・トリメトプリム）とキノロンの両方に耐性（DTR：difficult-to-treat resistance）の肺炎では、チゲサイクリンを主軸にしません（30日死亡の調整RR 1.95、95%CI 1.21〜3.13）<span class="src vault">DTR S. maltophilia CritCare2026</span>。</p>
-<p>併用療法も8日を超える投与も、どの転帰にも利益が見えなかったので、7〜8日で畳む原則から外れる理由はありません。経験的治療が当たっていたのは22%で、DTRの58%は先行する非DTRのエピソードをST合剤かキノロンで治療したあとに出ていました。初回の薬の選び方と期間が、次のDTRを作ります。後ろ向きの119例で、著者自身が仮説生成的と書いています<span class="src vault">DTR S. maltophilia CritCare2026</span>。</p>
+<p class="rd-lead rd-one"><em>S. maltophilia</em> が出たら、まず定着か感染かを見極めます。<span class="src vault src-m src-e">DTR S. maltophilia CritCare2026</span></p>
+<p>元のコホートでも、閾値陽性391例の63%は定着として除外されていました。ST合剤（スルファメトキサゾール・トリメトプリム）とキノロンの両方に耐性（DTR：difficult-to-treat resistance）の肺炎では、チゲサイクリンを主軸にしません（30日死亡の調整RR 1.95、95%CI 1.21〜3.13）。<span class="src vault src-m src-e">DTR S. maltophilia CritCare2026</span></p>
+<p>併用療法も8日を超える投与も、どの転帰にも利益が見えなかったので、7〜8日で畳む原則から外れる理由はありません。経験的治療が当たっていたのは22%で、DTRの58%は先行する非DTRのエピソードをST合剤かキノロンで治療したあとに出ていました。初回の薬の選び方と期間が、次のDTRを作ります。後ろ向きの119例で、著者自身が仮説生成的と書いています。<span class="src vault src-m src-e">DTR S. maltophilia CritCare2026</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図23</span><span class="fig-sep"><span hidden>. </span></span>S. maltophilia：まず定着か感染か。</figcaption>
 <style id="cx-vpP11">.vpP11 {
   box-sizing: border-box;
   max-inline-size: 100%;
@@ -10371,17 +10503,18 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p class="vpP11-limitation" id="vpP11-limitation">後ろ向きの119例。著者自身が仮説生成的と書いている</p>
   </div>
 </div>
-<figcaption>図23. S. maltophilia：まず定着か感染か。DTRならチゲサイクリンを主軸にせず、7〜8日で畳む。</figcaption>
+<figcaption class="fig-note">DTRならチゲサイクリンを主軸にせず、7〜8日で畳む。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：DTR S. maltophilia CritCare2026をもとに作図。略語：DTR＝difficult-to-treat resistance（ST合剤とキノロンの両方に耐性）、ST合剤＝スルファメトキサゾール・トリメトプリム、RR＝risk ratio（リスク比）、CI＝confidence interval（信頼区間）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上から順にたどり、最初に定着を外します。DTRならチゲサイクリンを主軸にせず、どちらの場合も7〜8日で畳みます。下の帯は、初回の治療が次のDTRを作るという観察で、後ろ向きの119例の仮説です。</p>
 
 
 <h3 id="rs-s7-3">7-3. 頭部外傷と多発外傷</h3>
-<p class="rd-lead">頭部外傷の VAP は、受傷後の早い時期に集中します（1,000人工呼吸日あたり16.6）<span class="src vault">Martin-Loeches ICM2026</span>。</p>
-<p>昏睡で気道を守る力が失われ、中枢神経の損傷で免疫も抑えられます。胸部外傷、ショック、輸血も、受傷後24〜72時間に重なります<span class="src vault">Martin-Loeches ICM2026</span>。</p>
-<p>早期VAPの起因菌は、黄色ブドウ球菌（CENTER-TBIで40.8%）、インフルエンザ菌、肺炎球菌が中心です。晩期になると緑膿菌や腸内細菌目へ移るので、受傷からの日数も薬を選ぶ手がかりになります<span class="src vault">Martin-Loeches ICM2026</span>。急性脳損傷で昏睡の患者では、挿管後12時間以内のセフトリアキソン1回で早期 VAP が減りました。28日死亡は低かったものの、60日では有意でありません（<a href="#rs-s7-4">7-4</a>）<span class="src ext">PROPHY-VAP LancetRespirMed2024</span>。受傷早期の数日は予防バンドルの漏れを毎日確かめ、VAP を疑う閾値を下げておきます<span class="src vault">Martin-Loeches ICM2026</span>。</p>
+<p class="rd-lead rd-one">頭部外傷の VAP は、受傷後の早い時期に集中します（1,000人工呼吸日あたり16.6）。<span class="src vault src-m src-e">Martin-Loeches ICM2026</span></p>
+<p>昏睡で気道を守る力が失われ、中枢神経の損傷で免疫も抑えられます。胸部外傷、ショック、輸血も、受傷後24〜72時間に重なります。<span class="src vault src-m src-e">Martin-Loeches ICM2026</span></p>
+<p>早期VAPの起因菌は、黄色ブドウ球菌（CENTER-TBIで40.8%）、インフルエンザ菌、肺炎球菌が中心です。晩期になると緑膿菌や腸内細菌目へ移るので、受傷からの日数も薬を選ぶ手がかりになります。<span class="src vault src-m src-e">Martin-Loeches ICM2026</span>急性脳損傷で昏睡の患者では、挿管後12時間以内のセフトリアキソン1回で早期 VAP が減りました。28日死亡は低かったものの、60日では有意でありません（<a href="#rs-s7-4">7-4</a>）。<span class="src ext src-m src-e">PROPHY-VAP LancetRespirMed2024</span>受傷早期の数日は予防バンドルの漏れを毎日確かめ、VAP を疑う閾値を下げておきます。<span class="src vault src-m src-e">Martin-Loeches ICM2026</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図24</span><span class="fig-sep"><span hidden>. </span></span>頭部外傷のVAPは受傷後の早い時期に集中し、起因菌は日数とともに移る。</figcaption>
 <style id="cx-vpU9">.vpU9 {
   display: grid;
   grid-template-columns: minmax(0, .64fr) minmax(0, 2.35fr) minmax(0, 2.45fr) repeat(2, minmax(0, .6fr)) minmax(0, 1.65fr);
@@ -10847,13 +10980,14 @@ figure.fig.cx-fig svg{filter:none !important}
 
   <p class="vpU9-footer">受傷早期は予防バンドルの漏れを毎日確かめ、VAPを疑う閾値を下げる</p>
 </div>
-<figcaption>図24. 頭部外傷のVAPは受傷後の早い時期に集中し、起因菌は日数とともに移る。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Martin-Loeches ICM2026 をもとに作図。区間の境目の日数は示していません。略語：VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）。CENTER-TBI は研究名。</p>
 <p class="figread"><strong>図の読み方</strong> — オレンジの帯の受傷後24〜72時間に、上に積んだ5つの要因が重なります。早期の起因菌はティールの箱の3つが中心で、晩期は紫の箱の菌へ移ります。早い時期は予防バンドルの漏れを毎日確かめます。</p>
 
-<p>多発外傷でも結果は同じ向きです。フランスの外傷レジストリ（15施設、1,321例）で、受傷早期（72時間以内）の予防的抗菌薬は早期VAPと関連しませんでした（32%対34%、重み付けOR 0.87、95%CI 0.66〜1.22）。開放骨折や誤嚥の疑いで始めた抗菌薬を、VAP予防のつもりで延ばす根拠にはなりません<span class="src vault">Traumabase CritCare2026</span>。</p>
+<p>多発外傷でも結果は同じ向きです。フランスの外傷レジストリ（15施設、1,321例）で、受傷早期（72時間以内）の予防的抗菌薬は早期VAPと関連しませんでした（32%対34%、重み付けOR 0.87、95%CI 0.66〜1.22）。開放骨折や誤嚥の疑いで始めた抗菌薬を、VAP予防のつもりで延ばす根拠にはなりません。<span class="src vault src-m src-e">Traumabase CritCare2026</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図25</span><span class="fig-sep"><span hidden>. </span></span>多発外傷の早期の予防的抗菌薬は、早期VAPと関連しなかった。</figcaption>
 <style id="cx-vpP12">.vpP12 {
   --vpP12-gap: .75rem;
   display: grid;
@@ -11058,15 +11192,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p class="vpP12-note vpP12-note-gray"><span>予防投与で早期VAPが減った試験の対象は、心停止後と急性脳損傷の昏睡に限られる<wbr><span class="vpP12-nowrap">（7-4）</span></span></p>
   </div>
 </div>
-<figcaption>図25. 多発外傷の早期の予防的抗菌薬は、早期VAPと関連しなかった。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Traumabase CritCare2026、PROPHY-VAP LancetRespirMed2024、NEJM2019をもとに作図。略語：OR＝odds ratio（オッズ比）、CI＝confidence interval（信頼区間）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）。</p>
 <p class="figread"><strong>図の読み方</strong> — 左の2本の棒は、予防的抗菌薬があってもなくても早期VAPがほぼ同じだったことを示します。右の札のとおり、ほかの理由で始めた抗菌薬をVAP予防として延ばしません。</p>
 
 
 <h3 id="rs-s7-4" data-level="expert">7-4. 予防投与</h3>
-<p class="rd-lead">予防的抗菌薬で早期 VAP は減りますが、試験の対象は心停止後と急性脳損傷の昏睡に限られます<span class="src ext">NEJM2019</span><span class="src ext">PROPHY-VAP LancetRespirMed2024</span>。</p>
+<p class="rd-lead rd-one">予防的抗菌薬で早期 VAP は減りますが、試験の対象は心停止後と急性脳損傷の昏睡に限られます。<span class="src ext src-m">NEJM2019</span><span class="src ext src-m src-e">PROPHY-VAP LancetRespirMed2024</span></p>
 <figure class="fig ts-fig cx-fig vap-cx" id="vap-cx-prevention" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図26</span><span class="fig-sep"><span hidden>. </span></span>予防的抗菌薬の試験で対象になった2群（イメージ）。</figcaption>
 <div class="vap-cx-prevent">
   <div class="vap-cx-panel">
     <p><strong data-vap-title>院外心停止後</strong></p>
@@ -11082,21 +11217,22 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   </div>
   <p class="vap-cx-context">早期VAPが減った2試験は、どちらも対象を絞っていました。</p>
 </div>
-<figcaption>図26. 予防的抗菌薬の試験で対象になった2群（イメージ）。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：NEJM2019（ANTHARTIC）、PROPHY-VAP LancetRespirMed2024 をもとに作図。絵はイメージです。略語：VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）、GCS＝Glasgow Coma Scale（意識レベルの尺度）。ANTHARTIC と PROPHY-VAP は試験名。</p>
 <p class="figread"><strong>図の読み方</strong> — 左右の絵は、次の段落で扱う2つの試験の対象を示しています。</p>
 <ul>
-<li><strong>院外心停止（ANTHARTIC、194例）</strong>：ショック適応リズムで32〜34℃の体温管理を受ける患者に、アモキシシリン/クラブラン酸を2日間。早期 VAP は34%から19%に減りました。28日死亡と人工呼吸器なしの日数は変わりませんでした<span class="src ext">NEJM2019</span>。</li>
-<li><strong>急性脳損傷（PROPHY-VAP、345例を割り付け319例を解析）</strong>：GCS（Glasgow Coma Scale）12以下の成人に、挿管後12時間以内のセフトリアキソン 2 g を1回。早期 VAP は14% 対32%に減りました（HR 0.60、95%CI 0.38〜0.95）。28日死亡は15% 対25%と低かったものの（HR 0.62、95%CI 0.39〜0.97）、60日では有意でありません（20% 対30%、HR 0.66、95%CI 0.42〜1.04）。対象は急性脳損傷に限ります<span class="src ext">PROPHY-VAP LancetRespirMed2024</span>。</li>
-<li><strong>急性脳損傷のメタ解析（10研究、1,673例）</strong>：PROPHY-VAP と ANTHARTIC を含む10研究（RCT 5本、非RCT 5本）を統合すると、挿管後早期の短期βラクタムで早期 VAP は11.7% 対28.8%に減りました（RR〈risk ratio：リスク比〉0.41、95%CI 0.33〜0.52）。晩期 VAP（RR 1.13）と ICU 死亡（RR 0.91）は変わりません。歴史的対照の研究も混ざり、本文と表の数字の食い違いも多いので、薬剤や回数を決める根拠にはしません<span class="src vault">Infection2026</span>。</li>
-<li><strong>全身投与のメタ解析（11の RCT、5,562例）</strong>：人工呼吸患者への予防的な全身投与で、VAP は減りました（RR 0.65、95%CI 0.55〜0.77）。早期 VAP も減りました（RR 0.52、95%CI 0.41〜0.66）。院内死亡は変わりません（RR 0.85、95%CI 0.68〜1.06）。下位解析で利益が示されたのは脳損傷の患者です<span class="src ext">Yu CritCareMed2026</span>。</li>
-<li><strong>吸入アミカシン（AMIKINHAL、847例）</strong>：人工呼吸72〜96時間の成人に、理想体重あたり20 mg/kg を1日1回、3日間吸入。28日までの VAP は15% 対22%に減りました。死亡と抗菌薬の使用量は変わりません。国内では適応外です<span class="src vault">AMIKINHAL NEJM2023</span>。</li>
-<li><strong>人工呼吸患者の全体（SuDDICU、9,289例）</strong>：SDD（selective digestive decontamination：選択的消化管除菌）で90日院内死亡は27.9% 対29.5%（OR 0.94、95%CI 0.84〜1.05）と差がありませんでした<span class="src vault">SuDDICU NEJM2026</span>。</li>
-<li><strong>消化管除菌のメタ解析（39の RCT、37,449例）</strong>：院内死亡は少なくなりました（RR 0.92、95%CI 0.86〜0.97、確実性は中等度）。VAP も減りました（RR 0.44、95%CI 0.35〜0.54）。死亡の差は、静注の抗菌薬を含む方法で出ていました<span class="src ext">Basmaji CanJAnaesth2026</span>。</li>
+<li><strong>院外心停止（ANTHARTIC、194例）</strong>：ショック適応リズムで32〜34℃の体温管理を受ける患者に、アモキシシリン/クラブラン酸を2日間。早期 VAP は34%から19%に減りました。28日死亡と人工呼吸器なしの日数は変わりませんでした。<span class="src ext src-m src-e">NEJM2019</span></li>
+<li><strong>急性脳損傷（PROPHY-VAP、345例を割り付け319例を解析）</strong>：GCS（Glasgow Coma Scale）12以下の成人に、挿管後12時間以内のセフトリアキソン 2 g を1回。早期 VAP は14% 対32%に減りました（HR 0.60、95%CI 0.38〜0.95）。28日死亡は15% 対25%と低かったものの（HR 0.62、95%CI 0.39〜0.97）、60日では有意でありません（20% 対30%、HR 0.66、95%CI 0.42〜1.04）。対象は急性脳損傷に限ります。<span class="src ext src-m src-e">PROPHY-VAP LancetRespirMed2024</span></li>
+<li><strong>急性脳損傷のメタ解析（10研究、1,673例）</strong>：PROPHY-VAP と ANTHARTIC を含む10研究（RCT 5本、非RCT 5本）を統合すると、挿管後早期の短期βラクタムで早期 VAP は11.7% 対28.8%に減りました（RR〈risk ratio：リスク比〉0.41、95%CI 0.33〜0.52）。晩期 VAP（RR 1.13）と ICU 死亡（RR 0.91）は変わりません。歴史的対照の研究も混ざり、本文と表の数字の食い違いも多いので、薬剤や回数を決める根拠にはしません。<span class="src vault src-m src-e">Infection2026</span></li>
+<li><strong>全身投与のメタ解析（11の RCT、5,562例）</strong>：人工呼吸患者への予防的な全身投与で、VAP は減りました（RR 0.65、95%CI 0.55〜0.77）。早期 VAP も減りました（RR 0.52、95%CI 0.41〜0.66）。院内死亡は変わりません（RR 0.85、95%CI 0.68〜1.06）。下位解析で利益が示されたのは脳損傷の患者です。<span class="src ext src-m src-e">Yu CritCareMed2026</span></li>
+<li><strong>吸入アミカシン（AMIKINHAL、847例）</strong>：人工呼吸72〜96時間の成人に、理想体重あたり20 mg/kg を1日1回、3日間吸入。28日までの VAP は15% 対22%に減りました。死亡と抗菌薬の使用量は変わりません。国内では適応外です。<span class="src vault src-m src-e">AMIKINHAL NEJM2023</span></li>
+<li><strong>人工呼吸患者の全体（SuDDICU、9,289例）</strong>：SDD（selective digestive decontamination：選択的消化管除菌）で90日院内死亡は27.9% 対29.5%（OR 0.94、95%CI 0.84〜1.05）と差がありませんでした。<span class="src vault src-m src-e">SuDDICU NEJM2026</span></li>
+<li><strong>消化管除菌のメタ解析（39の RCT、37,449例）</strong>：院内死亡は少なくなりました（RR 0.92、95%CI 0.86〜0.97、確実性は中等度）。VAP も減りました（RR 0.44、95%CI 0.35〜0.54）。死亡の差は、静注の抗菌薬を含む方法で出ていました。<span class="src ext src-m src-e">Basmaji CanJAnaesth2026</span></li>
 </ul>
-<p>予防投与は誰にでもではなく、対象を絞って考えます<span class="src vault">ICM2026</span>。国内の添付文書に予防の効能はありません（<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-vap/#prevent-label">① VAP の 6-2</a>）。試験の表と SDD の詳しい説明は<a href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-8">人工呼吸器関連合併症の3-8</a>にあります。</p>
+<p>予防投与は誰にでもではなく、対象を絞って考えます。<span class="src vault src-m src-e">ICM2026</span>国内の添付文書に予防の効能はありません（<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-vap/#prevent-label">① VAP の 6-2</a>）。試験の表と SDD の詳しい説明は<a href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-8">人工呼吸器関連合併症の3-8</a>にあります。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図27</span><span class="fig-sep"><span hidden>. </span></span>予防的抗菌薬で早期VAPは減ったが、試験の対象は心停止後と急性脳損傷の昏睡に限られる。</figcaption>
 <style id="cx-vpU10">.vpU10 {
   display: grid;
   gap: .75rem;
@@ -11360,7 +11496,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="vpU10-summary">対象を絞って考える。国内の添付文書に予防の効能はない</p>
 </div>
-<figcaption>図27. 予防的抗菌薬で早期VAPは減ったが、試験の対象は心停止後と急性脳損傷の昏睡に限られる。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：NEJM2019（ANTHARTIC）、PROPHY-VAP LancetRespirMed2024、SuDDICU NEJM2026 をもとに作図。略語：VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）、SDD＝selective digestive decontamination（選択的消化管除菌）。ANTHARTIC、PROPHY-VAP、SuDDICU は試験名。</p>
 <p class="figread"><strong>図の読み方</strong> — 上段の2つの試験では、予防の群で早期 VAP が減りました。下段の札のとおり、死亡の差は長く追うとはっきりしません。人工呼吸患者の全体に SDD を使った SuDDICU では、90日院内死亡に差がありませんでした。</p>
@@ -11371,12 +11507,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 
 <h3 id="rs-s7-5">7-5. 免疫不全</h3>
-<p class="rd-lead">免疫不全は7〜8日の例外で、期間を個別に決めます（5-3）。REGARD-VAPも免疫不全を除いています<span class="src vault">REGARD-VAP LancetRespirMed2024</span>。</p>
-<p><em>Aspergillus</em>属は、直近にインフルエンザにかかった患者の晩期発症VAPで関わります（4-4）<span class="src vault">ICM2020</span>。ドイツの2024年の指針は、ICUの患者に侵襲性肺アスペルギルス症の危険があるとしています。疑えば、気管支の洗浄液で抗原検査をするよう勧めています<span class="src ext">Infection2024</span>。病原体ごとの診断と治療は<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-immunocompromised/">感染症の教科書 ⑤ 免疫不全の感染症</a>にあります。</p>
+<p class="rd-lead rd-one">免疫不全は7〜8日の例外で、期間を個別に決めます（5-3）。</p>
+<p data-lead-rest="1">REGARD-VAPも免疫不全を除いています。<span class="src vault src-m src-e">REGARD-VAP LancetRespirMed2024</span></p>
+<p><em>Aspergillus</em>属は、直近にインフルエンザにかかった患者の晩期発症VAPで関わります（4-4）。<span class="src vault src-m src-e">ICM2020</span>ドイツの2024年の指針は、ICUの患者に侵襲性肺アスペルギルス症の危険があるとしています。疑えば、気管支の洗浄液で抗原検査をするよう勧めています。<span class="src ext src-m src-e">Infection2024</span>病原体ごとの診断と治療は<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-immunocompromised/">感染症の教科書 ⑤ 免疫不全の感染症</a>にあります。</p>
 
 <h3 id="rs-s7-6">7-6. sCAPとの違い</h3>
-<p class="rd-lead">sCAP は治療の組み立てが違うので、VAP の広さや期間をそのまま持ち込みません<span class="src vault">ICM2026sCAP</span>。</p>
+<p class="rd-lead rd-one">sCAP は治療の組み立てが違うので、VAP の広さや期間をそのまま持ち込みません。<span class="src vault src-m src-e">ICM2026sCAP</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図28</span><span class="fig-sep"><span hidden>. </span></span>sCAPはVAPと組み立てが違う。</figcaption>
 <style id="cx-vpP13">.vpP13 {
   display: grid;
   gap: 0.5rem;
@@ -11611,13 +11749,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="vpP13-note">HCAP（医療ケア関連肺炎）という区分はガイドラインから外れた。施設入所歴を理由に広域にしない</p>
 </div>
-<figcaption>図28. sCAPはVAPと組み立てが違う。VAPの広さや期間をそのまま持ち込まない。</figcaption>
+<figcaption class="fig-note">VAPの広さや期間をそのまま持ち込まない。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ICM2026 sCAP、ERJ2017、ICM2020をもとに作図。略語：VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）、sCAP＝severe community-acquired pneumonia（重症市中肺炎）、HCAP＝医療ケア関連肺炎。</p>
 <p class="figread"><strong>図の読み方</strong> — 左右の列を行ごとに比べます。最初の薬の選び方も期間の考え方も違い、ステロイドはsCAPの高炎症の早期例に限られます。下の帯のとおり、施設入所歴を理由に広域にはしません。</p>
 
-<p>重症市中肺炎（sCAP：severe community-acquired pneumonia）は、耐性リスクがなければβラクタム＋マクロライドで始めます。臨床的に安定すれば短く畳み、ステロイドは高炎症の早期例に絞ります<span class="src vault">ICM2026sCAP</span>。</p>
-<p>sCAPの期間（重症は5日以上）、ステロイド、HCAPの扱いは<a href="https://hiro-oka.github.io/icu-masterclass/resident-scap/">重症市中肺炎（sCAP）</a>にあります。HCAP（医療ケア関連肺炎）という区分はガイドラインから外れており、施設入所歴を理由に広域にはしません<span class="src ext">ERJ2017</span>。</p>
+<p>重症市中肺炎（sCAP：severe community-acquired pneumonia）は、耐性リスクがなければβラクタム＋マクロライドで始めます。臨床的に安定すれば短く畳み、ステロイドは高炎症の早期例に絞ります。<span class="src vault src-m src-e">ICM2026sCAP</span></p>
+<p>sCAPの期間（重症は5日以上）、ステロイド、HCAPの扱いは<a href="https://hiro-oka.github.io/icu-masterclass/resident-scap/">重症市中肺炎（sCAP）</a>にあります。HCAP（医療ケア関連肺炎）という区分はガイドラインから外れており、施設入所歴を理由に広域にはしません。<span class="src ext src-m src-e">ERJ2017</span></p>
 
 <div class="box plain"><p><strong>覚え方</strong>：吸入は XDR だけ。予防投与は対象を絞る。</p></div>
 
@@ -11629,7 +11767,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <p>回診で確かめる7つです。</p>
 <div class="tablewrap">
-<table class="wide" data-level="basic">
+<table class="wide tb" data-level="basic">
 <caption>やりがちなことと、こうすること</caption>
 <thead><tr><th>やりがちなこと</th><th>こうする</th></tr></thead>
 <tbody>
@@ -11643,7 +11781,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </tbody>
 </table>
 </div>
-<p>腹臥位はVAPを減らさず（PROSEVA二次解析で90日累積46.5%対33.5%、有意差なし）、VAPは独立した死亡リスクでした<span class="src vault">ICM2016</span>。腹臥位は生存のために行い、その間も予防のバンドルを緩めません（<a href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s4-4">人工呼吸器関連合併症の4-4</a>）。</p>
+<p>腹臥位はVAPを減らさず（PROSEVA二次解析で90日累積46.5%対33.5%、有意差なし）、VAPは独立した死亡リスクでした。<span class="src vault src-m src-e">ICM2016</span>腹臥位は生存のために行い、その間も予防のバンドルを緩めません（<a href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s4-4">人工呼吸器関連合併症の4-4</a>）。</p>
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
 </section>
@@ -11657,11 +11795,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>人工呼吸9日目の患者に発熱、膿性痰、酸素化の悪化が出た。10日前から別の感染症で抗菌薬を使っていた。循環は安定し、昇圧薬は使っていない。MRSA の保菌は無い。自ユニットでは、ピペラシリン・タゾバクタムがグラム陰性菌の92%に効く。下気道の検体と血液培養は採った。欧州の指針（ERJ2017、図11）に沿うと、最初の薬はどれか。</p>
 <ol type="a"><li>セフトリアキソンの単剤</li><li>ピペラシリン・タゾバクタムの単剤</li><li>セフェピムとピペラシリン・タゾバクタムの2剤</li><li>メロペネム、アミカシン、バンコマイシンの3剤</li></ol>
 <details class="rd-ev"><summary>答えと解説</summary>
-<p><b>答え：b</b>。90日以内の抗菌薬があるので、耐性菌の危険は高い側です。ショックが無く、自ユニットでグラム陰性菌の90%超に効く薬があれば、その単剤で始めます<span class="src ext">ERJ2017</span>。</p>
+<p><b>答え：b</b>。90日以内の抗菌薬があるので、耐性菌の危険は高い側です。ショックが無く、自ユニットでグラム陰性菌の90%超に効く薬があれば、その単剤で始めます。<span class="src ext src-m src-e">ERJ2017</span></p>
 <p><b>ほかの選択肢が違う理由</b></p>
-<ul><li>a：狭い薬の単剤は、危険因子も免疫抑制も無い早期発症の患者の型です。</li><li>c：併用の型は「抗緑膿菌βラクタムを1剤と、非βラクタムの抗緑膿菌薬を1剤」です。βラクタムを2剤重ねる意味ではありません<span class="src vault">ICM2020</span>。</li><li>d：2剤で始めるのはショックのある高リスクの患者です。抗 MRSA 薬は、保菌があるか自ユニットで MRSA が多いときに足します。</li></ul>
-<p><b>数値の基準</b>：単剤と併用を分ける線は、死亡リスク15%とショックの有無です。単剤の薬は自ユニットのグラム陰性菌の90%超に効くことが条件です<span class="src ext">ERJ2017</span>。</p>
-<p><b>ICU での次の一手</b>：指針で答えが変わる場面です。米国の IDSA/ATS 2016 は危険因子があれば2剤、ドイツ 2024 はショックと危険因子がそろった患者だけ2剤です（表2）。日本の2024年の指針は、最初からの併用を勧めていません<span class="src vault">JRS2024</span>。どちらで始めても、48〜72時間で見直します（<a href="#rs-s4-1">4-1</a>、<a href="#rs-s5-1">5-1</a>）。</p>
+<ul><li>a：狭い薬の単剤は、危険因子も免疫抑制も無い早期発症の患者の型です。</li><li>c：併用の型は「抗緑膿菌βラクタムを1剤と、非βラクタムの抗緑膿菌薬を1剤」です。βラクタムを2剤重ねる意味ではありません。<span class="src vault src-m src-e">ICM2020</span></li><li>d：2剤で始めるのはショックのある高リスクの患者です。抗 MRSA 薬は、保菌があるか自ユニットで MRSA が多いときに足します。</li></ul>
+<p><b>数値の基準</b>：単剤と併用を分ける線は、死亡リスク15%とショックの有無です。単剤の薬は自ユニットのグラム陰性菌の90%超に効くことが条件です。<span class="src ext src-m src-e">ERJ2017</span></p>
+<p><b>ICU での次の一手</b>：指針で答えが変わる場面です。米国の IDSA/ATS 2016 は危険因子があれば2剤、ドイツ 2024 はショックと危険因子がそろった患者だけ2剤です（表2）。日本の2024年の指針は、最初からの併用を勧めていません。<span class="src vault src-m src-e">JRS2024</span>どちらで始めても、48〜72時間で見直します（<a href="#rs-s4-1">4-1</a>、<a href="#rs-s5-1">5-1</a>）。</p>
 </details>
 </div>
 <div class="box plain cv-q">
@@ -11669,10 +11807,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>人工呼吸6日目に VAP を疑い、抗緑膿菌薬を始めるところである。病院全体では黄色ブドウ球菌の35%が MRSA である。自ユニットの VAP の起因菌に占める MRSA は4%で、この患者の入室時の鼻腔スクリーニングは陰性だった。循環は安定している。抗 MRSA 薬はどうするか。</p>
 <ol type="a"><li>病院全体の MRSA が20%を超えるので、バンコマイシンを足す</li><li>足さずに始め、呼吸器の培養で確かめる</li><li>リネゾリドを足し、7〜8日続ける</li><li>鼻腔スクリーニングが陰性なので、MRSA 肺炎は否定できる。培養も要らない</li></ol>
 <details class="rd-ev"><summary>答えと解説</summary>
-<p><b>答え：b</b>。抗 MRSA 薬を足すのは、患者が保菌しているか、自ユニットの VAP で MRSA が多いときです。分母は病院全体ではなく自ユニットの検体です<span class="src ext">ERJ2017</span><span class="src vault">ICM2020</span>。</p>
+<p><b>答え：b</b>。抗 MRSA 薬を足すのは、患者が保菌しているか、自ユニットの VAP で MRSA が多いときです。分母は病院全体ではなく自ユニットの検体です。<span class="src ext src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2020</span></p>
 <p><b>ほかの選択肢が違う理由</b></p>
-<ul><li>a：MRSA 有病率が20%を超える病院の院内肺炎3,562例で、呼吸器の検体から MRSA が出たのは5%でした。病院全体の比率で足すと、最大95%が過剰治療になります<span class="src ext">ERJ2017</span><span class="src vault">ICM2020</span>。</li><li>c：足す理由が無く、期間を決める前に培養で確かめる場面です。</li><li>d：VAP では鼻腔スクリーニングの感度は40.3%です。陰性は足さない後押しになりますが、それだけでは否定できません<span class="src ext">CID2018</span>。</li></ul>
-<p><b>数値の基準</b>：線は指針で違います。ICM2020 の著者はユニットの VAP に占める MRSA が20%超、ERJ2017 は黄色ブドウ球菌の25%超、IDSA/ATS 2016 は10〜20%超です。鼻腔スクリーニングは、VAP で特異度93.7%、陰性的中率94.8%です<span class="src ext">CID2018</span>。</p>
+<ul><li>a：MRSA 有病率が20%を超える病院の院内肺炎3,562例で、呼吸器の検体から MRSA が出たのは5%でした。病院全体の比率で足すと、最大95%が過剰治療になります。<span class="src ext src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2020</span></li><li>c：足す理由が無く、期間を決める前に培養で確かめる場面です。</li><li>d：VAP では鼻腔スクリーニングの感度は40.3%です。陰性は足さない後押しになりますが、それだけでは否定できません。<span class="src ext src-m src-e">CID2018</span></li></ul>
+<p><b>数値の基準</b>：線は指針で違います。ICM2020 の著者はユニットの VAP に占める MRSA が20%超、ERJ2017 は黄色ブドウ球菌の25%超、IDSA/ATS 2016 は10〜20%超です。鼻腔スクリーニングは、VAP で特異度93.7%、陰性的中率94.8%です。<span class="src ext src-m src-e">CID2018</span></p>
 <p><b>ICU での次の一手</b>：自ユニットの VAP の起因菌の一覧を手元に置きます。足して始めたときは、3日目に MRSA が出なければ止めます（<a href="#rs-s4-3">4-3</a>、<a href="#rs-s5-1">5-1</a>）。</p>
 </details>
 </div>
@@ -11681,10 +11819,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>人工呼吸7日目に発熱と新しい浸潤影があり、抗菌薬の前に BAL を採ってピペラシリン・タゾバクタムを始めた。循環は安定している。3日目、BAL の定量培養は10⁴ CFU/mL 未満で、BAL 液の好中球は30%、グラム染色は陰性だった。熱は下がっている。どうするか。</p>
 <ol type="a"><li>効いているので、7〜8日まで続ける</li><li>抗菌薬を止め、肺炎以外の原因を探す</li><li>狭い薬に替えて7日続ける</li><li>PCT が0.5 ng/mL 未満になるまで続ける</li></ol>
 <details class="rd-ev"><summary>答えと解説</summary>
-<p><b>答え：b</b>。抗菌薬の前に採った検体が陰性なら、止めます。培養陰性には「そもそも肺の感染が無かった」という意味があり、その場合はほかの病気を探します<span class="src ext">ERJ2017</span>。</p>
+<p><b>答え：b</b>。抗菌薬の前に採った検体が陰性なら、止めます。培養陰性には「そもそも肺の感染が無かった」という意味があり、その場合はほかの病気を探します。<span class="src ext src-m src-e">ERJ2017</span></p>
 <p><b>ほかの選択肢が違う理由</b></p>
-<ul><li>a、c：BAL の価値は「切る」ことにあります。陰性なら止めると決めていた試験だけが、14日死亡の低下と関連しました<span class="src vault">ICM2022</span>。</li><li>d：7〜8日を予定するなら、欧州の指針は PCT をルーチンに測りません<span class="src ext">ERJ2017</span>。この患者は PCT を待たずに止められます。</li></ul>
-<p><b>数値の基準</b>：定量 BAL が陰性だった89例で、1日以内に止めた群と遅れて止めた群の死亡は25.0% 対30.6%で差がありませんでした。二次感染は22.5% 対43%、MDR による二次感染は7.5% 対36%で、早く止めた群に少ない結果でした<span class="src ext">ERJ2017</span>。BAL 液の好中球が50%未満でグラム染色が陰性なら、陰性的中率はほぼ100%です<span class="src vault">ICM2022</span>。</p>
+<ul><li>a、c：BAL の価値は「切る」ことにあります。陰性なら止めると決めていた試験だけが、14日死亡の低下と関連しました。<span class="src vault src-m src-e">ICM2022</span></li><li>d：7〜8日を予定するなら、欧州の指針は PCT をルーチンに測りません。<span class="src ext src-m src-e">ERJ2017</span>この患者は PCT を待たずに止められます。</li></ul>
+<p><b>数値の基準</b>：定量 BAL が陰性だった89例で、1日以内に止めた群と遅れて止めた群の死亡は25.0% 対30.6%で差がありませんでした。二次感染は22.5% 対43%、MDR による二次感染は7.5% 対36%で、早く止めた群に少ない結果でした。<span class="src ext src-m src-e">ERJ2017</span>BAL 液の好中球が50%未満でグラム染色が陰性なら、陰性的中率はほぼ100%です。<span class="src vault src-m src-e">ICM2022</span></p>
 <p><b>ICU での次の一手</b>：無気肺、肺水腫、肺塞栓、薬剤熱を確かめます。この判断ができるのは、抗菌薬の前に検体を採っていたからです（<a href="#rs-s3-2">3-2</a>、<a href="#rs-s3-4">3-4</a>）。検体の前に抗菌薬が入っていた患者とショックの患者には、そのまま当てはめません。</p>
 </details>
 </div>
@@ -11693,10 +11831,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>緑膿菌の VAP をセフェピムで8日治療し、熱と酸素化が良くなって抗菌薬を終えた。終えて5日目に、発熱、膿性痰、新しい浸潤影が出た。気管吸引痰から、前回と同じ感受性の緑膿菌が出た。この再発の呼び方はどれか。</p>
 <ol type="a"><li>persistent VAP（持続性 VAP）</li><li>superinfection（重複感染）</li><li>relapse（再燃）</li><li>new-pathogen VAP（新規病原体 VAP）</li></ol>
 <details class="rd-ev"><summary>答えと解説</summary>
-<p><b>答え：c</b>。初回と同じ菌で、抗菌薬を終えて48〜72時間より後に起きています。初回の症状はいったん消えていました<span class="src vault">ICM2025</span>。</p>
+<p><b>答え：c</b>。初回と同じ菌で、抗菌薬を終えて48〜72時間より後に起きています。初回の症状はいったん消えていました。<span class="src vault src-m src-e">ICM2025</span></p>
 <p><b>ほかの選択肢が違う理由</b></p>
 <ul><li>a：持続性 VAP は、同じ菌で治療中に良くならないものです。時期は、抗菌薬を始めて5日目から、終えて48〜72時間までです。</li><li>b：重複感染は、治療中に違う菌で起きたものです。</li><li>d：新規病原体 VAP は、治療の後に違う菌で起きたものです。</li></ul>
-<p><b>数値の基準</b>：軸は2つです。菌が初回と同じか違うかと、抗菌薬を終えて48〜72時間より前か後かです（表6）。緑膿菌の VAP では、8日の治療で再発が17%、15日で9.2%でした<span class="src ext">iDIAPASON ICM2022</span>。非発酵菌では、短い治療で再発が多くなります（RR 1.73、95%CI 1.17〜2.54）<span class="src ext">JCritCare2023</span>。</p>
+<p><b>数値の基準</b>：軸は2つです。菌が初回と同じか違うかと、抗菌薬を終えて48〜72時間より前か後かです（表6）。緑膿菌の VAP では、8日の治療で再発が17%、15日で9.2%でした。<span class="src ext src-m src-e">iDIAPASON ICM2022</span>非発酵菌では、短い治療で再発が多くなります（RR 1.73、95%CI 1.17〜2.54）。<span class="src ext src-m src-e">JCritCare2023</span></p>
 <p><b>ICU での次の一手</b>：新しい検体で感受性が変わっていないかを確かめます。長くする前に、膿胸や膿瘍が残っていないかと、薬の量が足りていたかを点検します（<a href="#rs-s6-2">6-2</a>、<a href="#rs-s6-3">6-3</a>）。7〜8日で止めた判断が誤りだったとは言えません。止めたあとを見張っていたから、早く気づけました。</p>
 </details>
 </div>
@@ -11705,9 +11843,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>重症の頭部外傷で GCS 6の患者が挿管され、6時間たった。同僚が「セフトリアキソンを1回入れておけば死亡が減る」と言う。PROPHY-VAP の読み方として正しいのはどれか。</p>
 <ol type="a"><li>早期 VAP は減った。28日死亡は低かったが、60日では有意でない。対象は急性脳損傷の昏睡に限る</li><li>早期 VAP も死亡も変わらなかった</li><li>人工呼吸を受ける患者の全員に勧められる</li><li>効果を保つには、7日間続ける</li></ol>
 <details class="rd-ev"><summary>答えと解説</summary>
-<p><b>答え：a</b>。急性脳損傷で GCS 12以下の成人に、挿管後12時間以内のセフトリアキソン 2 g を1回投与した試験です<span class="src ext">PROPHY-VAP LancetRespirMed2024</span>。</p>
+<p><b>答え：a</b>。急性脳損傷で GCS 12以下の成人に、挿管後12時間以内のセフトリアキソン 2 g を1回投与した試験です。<span class="src ext src-m src-e">PROPHY-VAP LancetRespirMed2024</span></p>
 <p><b>ほかの選択肢が違う理由</b></p>
-<ul><li>b：早期 VAP は14% 対32%に減りました（HR 0.60、95%CI 0.38〜0.95）。</li><li>c：対象は急性脳損傷に限られます。人工呼吸患者の全体を対象にした SuDDICU では、SDD で90日院内死亡に差がありませんでした（27.9% 対29.5%）<span class="src vault">SuDDICU NEJM2026</span>。</li><li>d：投与は1回です。重症外傷のレジストリでは、72時間以内の予防的抗菌薬は早期 VAP と関連しませんでした（32% 対34%）<span class="src vault">Traumabase CritCare2026</span>。</li></ul>
+<ul><li>b：早期 VAP は14% 対32%に減りました（HR 0.60、95%CI 0.38〜0.95）。</li><li>c：対象は急性脳損傷に限られます。人工呼吸患者の全体を対象にした SuDDICU では、SDD で90日院内死亡に差がありませんでした（27.9% 対29.5%）。<span class="src vault src-m src-e">SuDDICU NEJM2026</span></li><li>d：投与は1回です。重症外傷のレジストリでは、72時間以内の予防的抗菌薬は早期 VAP と関連しませんでした（32% 対34%）。<span class="src vault src-m src-e">Traumabase CritCare2026</span></li></ul>
 <p><b>数値の基準</b>：28日死亡は15% 対25%（HR 0.62、95%CI 0.39〜0.97）、60日死亡は20% 対30%（HR 0.66、95%CI 0.42〜1.04）です。</p>
 <p><b>ICU での次の一手</b>：使うかどうかは、施設の方針として先に決めておきます。入れても入れなくても、頭位、カフ圧、口腔ケアのバンドルは毎日確かめます（<a href="#rs-s7-3">7-3</a>、<a href="#rs-s7-4">7-4</a>）。</p>
 </details>
@@ -13795,6 +13933,62 @@ body:not(.eh) #rs-nav .lv3 .lv-syms:not(:has(.lv-sym + .lv-sym)){left:5px}
 })();
 </script>
 <!-- level:end -->
+<script id="look-js">
+(function(){
+  /* 表の補助。無くても読める：これが動かないと、横に送る表の見出しの帯が出ないだけ */
+  var D=document, R=D.documentElement, main=D.querySelector('main'); if(!main) return;
+  /* 画面の字の下限 12px（図の中は除く） */
+  function floor(){
+    [].forEach.call(D.querySelectorAll('.lk-min'),function(e){ e.classList.remove('lk-min'); });
+    var w=D.createTreeWalker(D.body,NodeFilter.SHOW_TEXT), n, e, last=null, small=[];
+    while((n=w.nextNode())){ e=n.parentElement; if(e===last||!n.nodeValue.trim()) continue; last=e; if(e instanceof SVGElement||e.closest('figure,script,style,noscript,template,.rv-root')) continue; if(parseFloat(getComputedStyle(e).fontSize)<11.95) small.push(e); }
+    small.forEach(function(e){ e.classList.add('lk-min'); });
+  }
+  var ft; function floorLater(){ clearTimeout(ft); ft=setTimeout(floor,150); }
+  floor(); addEventListener('load',floorLater); addEventListener('resize',floorLater); D.addEventListener('input',floorLater); D.addEventListener('click',floorLater);
+  var list=[].slice.call(main.querySelectorAll('.rs-tw > table.tb')).map(function(t){ return {t:t,s:t.parentElement}; });
+  if(!list.length) return;
+  /* 横に送る表の見出しの帯。文字は data-t に置いて CSS で描く */
+  function head(x){
+    var tr=x.t.tHead&&x.t.tHead.rows.length===1&&x.t.tHead.rows[0]; if(!tr) return;
+    var h=D.createElement('div'), a=D.createElement('div'), row=D.createElement('div');
+    h.className='tb-head'; h.hidden=true; h.setAttribute('aria-hidden','true'); a.className='tb-head-in'; row.className='tb-head-row';
+    x.c=[].map.call(tr.cells,function(c){ var s=D.createElement('span'); s.setAttribute('data-t',c.textContent.trim()); row.appendChild(s); return s; });
+    a.appendChild(row); h.appendChild(a); x.s.parentNode.insertBefore(h,x.s); x.h=h; x.a=a; x.tr=tr;
+  }
+  function slide(x){
+    var l=x.s.scrollLeft; x.s.classList.toggle('tb-moved',l>1);
+    if(x.h&&!x.h.hidden){ x.a.firstChild.style.transform='translateX('+(-l)+'px)'; x.c[0].style.transform='translateX('+l+'px)'; }
+  }
+  function show(){
+    list.forEach(function(x){
+      if(!x.h) return; var on=false;
+      if(x.s.classList.contains('tb-over')){ var r=x.tr.getBoundingClientRect(), b=x.t.getBoundingClientRect().bottom, top=x.top||0; on=r.height>0&&r.top<top&&b>top+r.height+24; }
+      if(x.h.hidden===on){ x.h.hidden=!on; if(on) size(x); }
+      if(on) slide(x);
+    });
+  }
+  function size(x){ [].forEach.call(x.tr.cells,function(c,i){ x.c[i].style.width=c.getBoundingClientRect().width+'px'; }); }
+  function fit(){
+    var bar=D.querySelector('.lv-bar'), top=bar&&getComputedStyle(bar).position==='sticky'?bar.getBoundingClientRect().height:0;
+    if(bar) R.style.setProperty('--tb-top',Math.floor(top)+'px');
+    list.forEach(function(x){
+      x.s.classList.remove('tb-over'); if(!x.s.clientWidth) return;
+      var over=x.t.getBoundingClientRect().width>x.s.getBoundingClientRect().width+2; x.s.classList.toggle('tb-over',over);
+      if(over&&!x.h) head(x); if(x.h&&!x.h.hidden) size(x); slide(x);
+    });
+    show();
+  }
+  list.forEach(function(x){
+    x.s.addEventListener('scroll',function(){ slide(x); },{passive:true});
+    ['touchstart','pointerdown'].forEach(function(k){ x.s.addEventListener(k,function(){ x.s.classList.add('tb-snap'); },{passive:true,once:true}); });
+  });
+  var tick=false; addEventListener('scroll',function(){ if(tick) return; tick=true; requestAnimationFrame(function(){ tick=false; show(); }); },{passive:true});
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(fit,120); }
+  fit(); addEventListener('load',fit); addEventListener('resize',later); D.addEventListener('toggle',later,true);
+  if(D.fonts&&D.fonts.ready) D.fonts.ready.then(fit);
+})();
+</script>
 <script id="fig-fit-js" data-ver="2026-12-15b">
 (function(){
 if(window.__figFit) return; window.__figFit=1;

@@ -4602,6 +4602,103 @@ body.eh .eh-refs{border-top:0}
 }
 /* ===== /教育用HTMLの共通の殻 ===== */
 </style>
+<style id="look-css" data-v="1">
+/* 表、結論の一文、図の題、字の下限 */
+/* ---------- ① 表 ---------- */
+@media screen{
+  body main table.tb{font-size:14px; line-height:1.65}
+  /* 見出し行を画面に張り付ける。枠の overflow を外さないと sticky は効かない。枠に収まらない表だけスクリプトが .tb-over を付けて横送りに戻す */
+  body main .tablewrap:has(table.tb), body main .rs-tw:has(> table.tb){overflow:visible}
+  body main .rs-tw.tb-over:has(> table.tb){overflow-x:auto}
+  body main .rs-tw > table.tb > thead th{position:sticky; top:var(--tb-top,0px); z-index:3}
+  body main .rs-tw.tb-over > table.tb > thead th{top:0}
+  body main .rs-tw > table.tb-h2 > thead th{position:static}
+  body main .rs-tw > table.tb > tbody > tr:last-child > :first-child{border-bottom-left-radius:9px}
+  body main .rs-tw > table.tb > tbody > tr:last-child > :last-child{border-bottom-right-radius:9px}
+}
+@media screen and (min-width:1001px){ html:has(.lv-bar){--tb-top:55px} }  /* 実際の高さはスクリプトが測って上書きする */
+@media screen and (max-width:1000px){
+  body main .rs-tw > table.tb:not(.tb-w){min-width:0; width:100%}
+}
+@media screen and (max-width:600px){
+  body main table.tb :is(th,td){padding:.55rem .6rem; white-space:normal; overflow-wrap:anywhere}
+  /* 3列まで：画面の幅に収めて折り返す */
+  body main table.tb:not(.tb-w) > * > tr > :first-child:not([colspan],.tb-nc){min-width:4.6em}
+  body main table.tb:not(.tb-w) > * > tr > :not(:first-child):not([colspan]){min-width:4.9em}   /* 「RCT」「2,384例」が途中で折れない幅 */
+  /* 4列以上：1列目を固定。残りの列は「画面に2列ずつ」の幅にそろえ、列の切れ目で止める（途中で切れた列が1列目の横に残らない） */
+  body main .rs-tw:has(> table.tb-w){container-type:inline-size; overflow-x:auto; --tb-c1:6.1rem; scroll-padding-left:var(--tb-c1); overscroll-behavior-x:contain}
+  body main .rs-tw.tb-snap:has(> table.tb-w){scroll-snap-type:x proximity}   /* 指で触れてから。最初から効かせると、読み込みの途中で右へ送られることがある */
+  body main .rs-tw > table.tb-w{border-collapse:separate; border-spacing:0; table-layout:fixed; min-width:0!important; width:calc(var(--tb-c1) + (var(--tb-n,4) - 1)*(100cqw - var(--tb-c1))/2 + var(--tb-s,0)*4.9rem)!important}   /* 教材ごとの「width:52rem!important」に負けると、列の幅が0になる */
+  body main table.tb-w > thead > tr > :first-child{width:var(--tb-c1)}
+  /* 文の長い列（tb-x2）は1画面に1列の幅。半分の幅に折ると、行が縦に伸びて空きだらけになる */
+  body main table.tb-w > thead > tr > .tb-x2{width:calc(100cqw - var(--tb-c1))}
+  body main table.tb-w > thead > tr > .tb-x0{width:4.9rem}
+  body main table.tb-w > * > tr > :not(:first-child){scroll-snap-align:start}
+  body main table.tb-w > * > tr > :first-child:not([colspan],.tb-nc){position:sticky; left:0; z-index:2; border-right:1px solid #c3d5de; background-color:var(--bg,#fff)}
+  body main table.tb-w > tbody > tr:nth-child(even) > td:first-child:not([colspan],.tb-nc){background-color:var(--bg,#fff); background-image:linear-gradient(var(--stripe),var(--stripe))}
+  body main .rs-tw > table.tb-w > thead > tr > :first-child{z-index:4; background-color:var(--th-bg)}
+  body main .rs-tw.tb-moved > table.tb-w > * > tr > :first-child:not([colspan],.tb-nc){box-shadow:6px 0 8px -6px rgba(13,43,62,.38)}
+  body main .rs-tw.tb-moved > table.tb-w > thead > tr > :first-child:not([colspan],.tb-nc){box-shadow:inset 0 -2px 0 var(--accent), 6px 0 8px -6px rgba(13,43,62,.38)}
+  body main table.tb-w > caption{position:sticky; left:0; width:100cqw; box-sizing:border-box}
+  body main table.tb-w > caption::after{content:"横に送れます ›"; display:inline-block; margin-left:.7em; padding:0 .6rem; border-radius:999px; background:var(--accent-soft,#e8f4fa); color:#0a6e96; font-size:12px; font-weight:500; line-height:1.75; white-space:nowrap; vertical-align:1px}
+  html[lang="en"] body main table.tb-w > caption::after{content:"Swipe ›"}
+  /* 横に送る表の見出し行：枠の中では sticky が効かないので、同じ見出しの帯を上に出す（文字は data-t から描く。検索やコメントの文字には混ざらない） */
+  body main .tb-head{position:sticky; top:0; height:0; z-index:5; overflow:visible; pointer-events:none}
+  body main .tb-head[hidden]{display:none}
+  .tb-head-in{overflow:hidden; border-inline:1px solid var(--rule,#d5e3ea); background:var(--th-bg); box-shadow:inset 0 -2px 0 var(--accent), 0 3px 6px -3px rgba(13,43,62,.25)}
+  .tb-head-row{display:flex; position:relative}
+  .tb-head-row > span{box-sizing:border-box; flex:none; padding:.55rem .6rem; font-size:14px; font-weight:700; line-height:1.65; color:var(--navy); overflow-wrap:anywhere; word-break:auto-phrase}
+  .tb-head-row > span::before{content:attr(data-t)}
+  .tb-head-row > span:first-child{position:relative; z-index:1; background:var(--th-bg); border-right:1px solid #c3d5de; box-shadow:inset 0 -2px 0 var(--accent)}
+}
+@media print{ .tb-head{display:none!important} }
+
+/* ---------- ② 節の頭の結論は最初の一文だけ ----------
+   続きは無印の段落なので、ふつうの本文の組みになる */
+@media screen{ body main .rd .rd-lead.rd-one{margin-bottom:.6em} }
+@media print{ body main .rd .rd-lead.rd-one{break-after:avoid; page-break-after:avoid} }
+
+/* ---------- ③ 図の題を上に（表の題と同じ字の大きさと色）。注は下に残す ---------- */
+body main figure > figcaption.fig-ttl{margin:0 0 .75rem; padding:0 0 .55rem; border-top:0; border-bottom:1px solid var(--line); font-size:.92rem; line-height:1.6; font-weight:700; color:var(--navy); text-align:left; break-after:avoid; page-break-after:avoid; break-inside:avoid}
+body main figure > figcaption.fig-ttl b{color:inherit; font-weight:700}
+/* 図の右上の「もう一度」ボタンの下に題の1行目が入らないよう、右をあける */
+@media screen{ figure:has(> :is(.mo-replay,.vf-zoom)) > figcaption.fig-ttl::before{content:""; float:right; width:6.6rem; height:1.1rem} }
+/* 図ごとの決まり（span を1行ずつ置くなど）が題の番号に効かないようにする */
+body main figcaption.fig-ttl > :is(.fig-no,.fig-sep){display:inline!important; position:static!important; float:none!important; margin:0!important; padding:0!important; border:0!important; background:none!important; font-size:inherit!important; width:auto!important}
+body main figcaption.fig-ttl .fig-sep > [hidden]{display:none!important}
+.fig-ttl .fig-no{color:var(--accent)}
+.fig-ttl .fig-sep::before{content:"｜"; color:var(--muted); font-weight:400}
+body main figure > figcaption.fig-note{font-size:13px; line-height:1.7}
+body main figure > figcaption.fig-note::before, body main figure > figcaption.fig-note::after{content:none!important}   /* 題に付く札を、注でくり返さない */
+body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padding-bottom:.9rem}
+
+/* ---------- ④ 小さい字の下限 12px（画面） ---------- */
+.src-m{margin-left:.1em!important}
+.src-m + .src-m{margin-left:.25em!important}
+.src-e{margin-right:.35em}
+@media screen{
+  body .src, body td .src{font-size:12px}
+  body .lk-min{font-size:12px!important}       /* 上の決まりに無い小さい字：スクリプトが測って付ける */
+  body main h2:not(#refs) + p::before, body main p.tb-memo::before, body main .gx-mk::before, body main .gx-mk::after, body main table td::before, body main table caption::after{font-size:12px}
+  body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
+  body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
+  body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
+  body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
+}
+@media screen and (max-width:600px){
+  body table .src{white-space:normal}
+  body main .src{white-space:normal; word-break:keep-all; overflow-wrap:anywhere}   /* 長い札は、空白で折る */
+  body .eh-chap-k, html body .lv-jump button{font-size:12px; padding:0 3px}
+  html body .lv-seg button, html[data-lv-view] body .lv-seg button{font-size:12px}
+  html body .lv-seg button.lv-basic[aria-checked="true"] small, html body .lv-seg button.lv-expert[aria-checked="true"] small{font-size:12px}
+}
+/* 幅380px以下の画面で、頁が横にはみ出さないように */
+@media screen and (max-width:380px){
+  body .enk .ak-key span{white-space:normal}
+  body .eh-kpis .eh-kpi{min-width:0; padding-left:12px; padding-right:12px}
+}
+</style>
 </head>
 <body data-refstyle="1" class="eh">
 <div id="rs-progress"></div>
@@ -4613,7 +4710,7 @@ body.eh .eh-refs{border-top:0}
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ NEURO</p>
     <h1 id="top">心停止後ケア<small>ROSCは終わりではない。体温は37.5℃以下で発熱を作らせず、循環と酸素は正常域に置き、神経予後は72時間以降に2つ以上の所見で判断する — 心停止後症候群・最初の1時間・体温・循環と呼吸・神経予後予測・特殊な集団・落とし穴</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-26</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <a class="eh-btn" href="https://hiro-oka.github.io/icu-masterclass/resident-post-arrest-lecture/">🎞 スライド</a>
@@ -4707,9 +4804,11 @@ body.eh .eh-refs{border-top:0}
 <p>心拍が戻った瞬間に病気が終わるわけではありません。脳、心筋、全身の炎症、もとの原因疾患が同時に進み、ROSC後の低血圧の多くは心筋だけでは説明できません。</p>
 
 <h3 id="rs-s1-1">1-1. 入院と退院の落差</h3>
-<p class="rd-lead">米国の院外心停止レジストリでは、入院にたどり着いた人が24%、生きて退院した人が9%でした。蘇生に成功して病院に着いた人の3人に2人は、ICUに来てから亡くなっています<span class="src vault">JClinMed2024</span>。</p>
-<p>院内での死因は、再発する心停止、不可逆な低酸素性脳損傷、併存疾患を理由にした治療の差し控えの3つに大別されます（図1）<span class="src vault">AnnIntensiveCare2020</span>。前の2つは病態への介入で、3つ目は私たちの判断の質が結果を左右します。日本とはバイスタンダーCPR（cardiopulmonary resuscitation：心肺蘇生）の実施率や搬送体制が違いますが、入院と退院の間に大きな落差があるという構造は国を問わず繰り返し観察されています<span class="src vault">JClinMed2024</span>。</p>
+<p class="rd-lead rd-one">米国の院外心停止レジストリでは、入院にたどり着いた人が24%、生きて退院した人が9%でした。</p>
+<p data-lead-rest="1">蘇生に成功して病院に着いた人の3人に2人は、ICUに来てから亡くなっています。<span class="src vault src-m src-e">JClinMed2024</span></p>
+<p>院内での死因は、再発する心停止、不可逆な低酸素性脳損傷、併存疾患を理由にした治療の差し控えの3つに大別されます（図1）。<span class="src vault src-m src-e">AnnIntensiveCare2020</span>前の2つは病態への介入で、3つ目は私たちの判断の質が結果を左右します。日本とはバイスタンダーCPR（cardiopulmonary resuscitation：心肺蘇生）の実施率や搬送体制が違いますが、入院と退院の間に大きな落差があるという構造は国を問わず繰り返し観察されています。<span class="src vault src-m src-e">JClinMed2024</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図1</span><span class="fig-sep"><span hidden>. </span></span>病院に着いても3人に2人はICUで亡くなる。</figcaption>
 <style id="cx-pcP1">.pcP1 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
@@ -4993,12 +5092,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   </section>
   <p class="pcP1-summary">入院と退院の間の大きな落差は、<wbr>国を問わず繰り返し観察されている</p>
 </div>
-<figcaption>図1. 病院に着いても3人に2人はICUで亡くなる。院内の死因は3つに分かれる。</figcaption>
+<figcaption class="fig-note">院内の死因は3つに分かれる。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：JClinMed2024、AnnIntensiveCare2020 をもとに作図。略語：ICU＝intensive care unit（集中治療室）。</p>
 <p class="figread"><strong>図の読み方</strong> — 左の2段は米国のレジストリの入院と退院の割合です。右の3つの死因のうち、上の2つは病態への介入で、3つ目の治療の差し控えは私たちの判断の質で結果が変わります。</p>
 
-<p>亡くなる時期で原因が変わります。最初の48〜72時間は循環の破綻と多臓器不全が中心で、その後の死亡のおよそ3分の2は脳の傷害によるものです。その多くは脳死ではなく、予後不良の見込みにもとづいて治療を中止した後の死亡です。蘇生された患者の約80%は、脳の傷害のために昏睡で入室します<span class="src vault">ICM2021</span>。</p>
+<p>亡くなる時期で原因が変わります。最初の48〜72時間は循環の破綻と多臓器不全が中心で、その後の死亡のおよそ3分の2は脳の傷害によるものです。その多くは脳死ではなく、予後不良の見込みにもとづいて治療を中止した後の死亡です。蘇生された患者の約80%は、脳の傷害のために昏睡で入室します。<span class="src vault src-m src-e">ICM2021</span></p>
 <!--pen:pcaA--><style id="pen-pcaA-css">
 /* 流れのドット（aki_flow.py） */
 :root{--fx-b:#D62839;--fx-d:#1F6FD1;--fx-r:#1E9E5A;--fx-e:#E0A100;--fx-c:#E8731A;--fx-ca:#7B4FC9}
@@ -5117,6 +5216,7 @@ figure.fig .pcaA svg.pca-svg{filter:none !important}  /* 暗色で旧来の図�
 @media print{.pca-cur{display:none}.pca-wk{fill-opacity:.12}.pca-m3 line,.pca-m7 line{opacity:1}}
 </style>
 <figure class="fig">
+<figcaption class="fig-ttl"><span class="fig-no">参考図A</span><span class="fig-sep"><span hidden>. </span></span>TTM試験の昏睡患者939例の、ROSC後3週間の経過。</figcaption>
 <div class="enk pen pcaAf" data-ms="2600" data-hold="2">
 <div class="ak-fx-bar"><p class="ak-key"><span><i class="enk-k" style="background:#3FA7A3"></i>覚醒</span><span><i class="enk-k" style="background:#34507E"></i>昏睡</span><span><i class="enk-k" style="background:#F4A6A6"></i>死亡（脳）</span><span><i class="enk-k" style="background:#D2333B"></i>死亡（心臓）</span><span><i class="enk-k" style="background:#E8873A"></i>死亡（多臓器不全）</span></p><button type="button" class="ak-fx-btn" aria-pressed="false"><i></i><span>一時停止</span></button></div>
 <div class="pcaA"><div class="pca-ch"><span class="pca-rosc"><span class="enk-well"><img class="enk-im rs-plate"  src="data:image/webp;base64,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"
@@ -5202,13 +5302,15 @@ function init(){[].forEach.call(document.querySelectorAll('.pen'),function(f){
 });}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();</script>
 
-<figcaption>参考図A. TTM試験の昏睡患者939例の、ROSC後3週間の経過。下から多臓器不全、心臓、脳が原因の死亡、昏睡、覚醒の割合を積み上げた。覚醒は最初の1週間に集中し、脳が原因の死亡は3日目から増えます。面の境界は原図のグラフから読み取った値。脳と臓器の絵は模式。略語：TTM＝targeted temperature management（体温管理療法。試験名）、ROSC＝return of spontaneous circulation（自己心拍再開）。<br>出典：Sandroni C, Cronberg T, Sekhon M. Intensive Care Med 2021；doi:<a href="https://doi.org/10.1007/s00134-021-06548-2">10.1007/s00134-021-06548-2</a>（Fig. 3）をもとに作図。</figcaption>
+<figcaption class="fig-note">下から多臓器不全、心臓、脳が原因の死亡、昏睡、覚醒の割合を積み上げた。覚醒は最初の1週間に集中し、脳が原因の死亡は3日目から増えます。面の境界は原図のグラフから読み取った値。脳と臓器の絵は模式。略語：TTM＝targeted temperature management（体温管理療法。試験名）、ROSC＝return of spontaneous circulation（自己心拍再開）。<br>出典：Sandroni C, Cronberg T, Sekhon M. Intensive Care Med 2021；doi:<a href="https://doi.org/10.1007/s00134-021-06548-2">10.1007/s00134-021-06548-2</a>（Fig. 3）をもとに作図。</figcaption>
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 各色の面の厚さが、その日の患者の割合です。0日（自己心拍再開）にはほぼ全員が昏睡で、1週間のうちに覚醒（青緑）が増え、昏睡（濃い青）が減ります。死亡は下の3つの面で、早い時期は心臓と多臓器不全、3日目からは脳が原因の死亡（薄い赤）が増え、死亡の多くを占めます。</p><!--/pen:pcaA-->
 
 <h3 id="rs-s1-2" data-level="basic">1-2. 心停止後症候群とは</h3>
-<p class="rd-lead">ROSC後には、全身の虚血と再灌流による障害が始まります。低酸素性脳損傷と心筋機能障害に、全身の虚血再灌流反応ともとの原因疾患が重なります。この4つが同時に進む状態をPCAS（post-cardiac arrest syndrome：心停止後症候群）と呼びます（図2）<span class="src vault">Resuscitation2025</span><span class="src ext">Resuscitation2008</span>。</p>
+<p class="rd-lead rd-one">ROSC後には、全身の虚血と再灌流による障害が始まります。</p>
+<p data-lead-rest="1">低酸素性脳損傷と心筋機能障害に、全身の虚血再灌流反応ともとの原因疾患が重なります。この4つが同時に進む状態をPCAS（post-cardiac arrest syndrome：心停止後症候群）と呼びます（図2）。<span class="src vault src-m">Resuscitation2025</span><span class="src ext src-m src-e">Resuscitation2008</span></p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図2</span><span class="fig-sep"><span hidden>. </span></span>心停止後症候群は4つの障害が同時に走る。</figcaption>
 <div class="rbpcaf1">
   <div class="rbpcaf1-origin">
     <span>ROSC後</span>
@@ -5347,12 +5449,13 @@ function scan(){[].forEach.call(document.querySelectorAll('[data-fx]'),claim);}
 window.__akfx={scan:scan};scan();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);
 })();</script>
-<figcaption>図2. 心停止後症候群は4つの障害が同時に走る。</figcaption>
+
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 血圧が上がらないときは、4つのどれで説明できるかを分けて考えます。心筋なら強心薬、全身の炎症と血管麻痺なら昇圧薬と輸液、原因疾患ならカテーテル、手術、抗菌薬と、打つ手がまったく違います。下の4つの絵は、脳、心臓、全身の細い血管、原因の例（冠動脈の閉塞）の順で、上の4つの箱に対応します。</p>
 
 <h3 id="rs-s1-3">1-3. 蘇生後ショック</h3>
-<p class="rd-lead">蘇生後ショックは心停止患者の50〜70%に起こります。心筋の気絶だけでは説明できません。駆出率は24時間以内に戻るのに、全例が最初の72時間に大量の輸液と高用量の昇圧薬を要していました。血管麻痺と容量不足に、腸管障害と相対的副腎不全が重なった、敗血症に似た病態です（図3）<span class="src vault">AnnIntensiveCare2020</span>。</p>
+<p class="rd-lead rd-one">蘇生後ショックは心停止患者の50〜70%に起こります。</p>
+<p data-lead-rest="1">心筋の気絶だけでは説明できません。駆出率は24時間以内に戻るのに、全例が最初の72時間に大量の輸液と高用量の昇圧薬を要していました。血管麻痺と容量不足に、腸管障害と相対的副腎不全が重なった、敗血症に似た病態です（図3）。<span class="src vault src-m src-e">AnnIntensiveCare2020</span></p>
 <style>
 .pcar3 {color:var(--ts-ink); font-family:"Noto Sans JP",sans-serif}
 .pcar3-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
@@ -5413,6 +5516,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   .pcar3-card,.pcar3-air .pcar3-plate {break-inside:avoid}
 }
 </style><figure class="fig ts-fig cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図3</span><span class="fig-sep"><span hidden>. </span></span>蘇生後ショックは、治療そのものが加わる悪循環になりうる。</figcaption>
 <div class="rbpcaf2" role="img" aria-label="蘇生後ショックは、治療そのものが加わる悪循環になりうる">
   <div class="rbpcaf2-ring">
     <svg class="rbpcaf2-arrows" width="1000" height="1200" viewBox="0 0 1000 1200" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -5558,15 +5662,17 @@ function scan(){[].forEach.call(document.querySelectorAll('[data-fx]'),claim);}
 window.__akfx={scan:scan};scan();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);
 })();</script>
-<figcaption>図3. 蘇生後ショックは、治療そのものが加わる悪循環になりうる。</figcaption>
+
 </figure>
-<p class="figread"><strong>図の読み方</strong> — 心筋障害→心拍出量低下→内臓循環と腸管の障害→炎症とエンドトキシン→ホルモンのストレス→昇圧薬が効きにくい→高用量の昇圧薬→心筋障害の悪化、と時計回りに回ります。昇圧薬を増やすことそのものが輪の一部になりうる、というのがこの図の主張です<span class="src vault">AnnIntensiveCare2020</span>。</p>
-<p>容量不足は血管が広がった分の相対的なもので、心筋障害への不安から絞られて「しばしば治療不足になる」と総説が明記しています。相対的副腎不全は52%に見られ、ショックによる死亡と関連します<span class="src vault">AnnIntensiveCare2020</span>。急性腎障害は37%（定義で10〜80%）、低酸素性肝炎は約15%に合併します。</p>
+<p class="figread"><strong>図の読み方</strong> — 心筋障害→心拍出量低下→内臓循環と腸管の障害→炎症とエンドトキシン→ホルモンのストレス→昇圧薬が効きにくい→高用量の昇圧薬→心筋障害の悪化、と時計回りに回ります。昇圧薬を増やすことそのものが輪の一部になりうる、というのがこの図の主張です。<span class="src vault src-m src-e">AnnIntensiveCare2020</span></p>
+<p>容量不足は血管が広がった分の相対的なもので、心筋障害への不安から絞られて「しばしば治療不足になる」と総説が明記しています。相対的副腎不全は52%に見られ、ショックによる死亡と関連します。<span class="src vault src-m src-e">AnnIntensiveCare2020</span>急性腎障害は37%（定義で10〜80%）、低酸素性肝炎は約15%に合併します。</p>
 
 <h3 id="rs-s1-4" data-level="basic">1-4. 最初の2週間の時間割</h3>
-<p class="rd-lead">心停止後ケアは、時期ごとにすることが変わります。最初の1時間は呼吸と循環を整えて原因を探し、72時間までは脳をこれ以上傷めない管理を続け、72時間を過ぎてから予後を評価します（図4）<span class="src vault">Resuscitation2025</span>。この資料の章は、この順に並んでいます。</p>
+<p class="rd-lead rd-one">心停止後ケアは、時期ごとにすることが変わります。</p>
+<p data-lead-rest="1">最初の1時間は呼吸と循環を整えて原因を探し、72時間までは脳をこれ以上傷めない管理を続け、72時間を過ぎてから予後を評価します（図4）。<span class="src vault src-m src-e">Resuscitation2025</span>この資料の章は、この順に並んでいます。</p>
 <div class="rbpca-howto"><b>使い方</b>図が画面に入ると、最初の1時間から退院後3か月までの5つの時期が0.5秒ごとに1段ずつ出ます。「前へ」「次へ」で1段ずつ動かせます。「もう一度」で最初から出し直し、「全部」で5段が一度に出ます。印刷では5段とも出ます。</div>
 <figure class="fig ts-fig cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図4</span><span class="fig-sep"><span hidden>. </span></span>心停止後ケアの時間割。</figcaption>
 <div class="rbpcatl">
   <p class="rbpcatl-band">予後を語らない（最初の1時間〜72時間）</p>
   <div class="rbpcatl-cutoff" aria-hidden="true"></div>
@@ -5618,7 +5724,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 
 <p class="nf-foot">出典：Resuscitation2025</p>
-<figcaption>図4. 心停止後ケアの時間割。略語：ROSC＝return of spontaneous circulation（自己心拍再開）、SpO₂＝経皮的動脈血酸素飽和度、PaCO₂＝動脈血二酸化炭素分圧、MAP＝mean arterial pressure（平均動脈圧）、CT＝computed tomography</figcaption>
+<figcaption class="fig-note">略語：ROSC＝return of spontaneous circulation（自己心拍再開）、SpO₂＝経皮的動脈血酸素飽和度、PaCO₂＝動脈血二酸化炭素分圧、MAP＝mean arterial pressure（平均動脈圧）、CT＝computed tomography</figcaption>
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 上の帯が切れる72時間まで、予後の話はしません。</p>
 
@@ -5631,14 +5737,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p>ROSC後の最初の1時間は、検査を増やすほど良いわけではありません。心電図、冠動脈造影、CT、エコー、血液検査には、正しい使い方と同じくらい「使ってはいけない使い方」があります。</p>
 
 <h3 id="rs-s2-1" data-level="basic">2-1. ABCで整える</h3>
-<p class="rd-lead">ERC・ESICM 2025は、ROSC後をABC（Airway, Breathing, Circulation：気道、呼吸、循環）の順に整えます。ERC・ESICM 2025は、欧州蘇生協議会（European Resuscitation Council）と欧州集中治療医学会（European Society of Intensive Care Medicine）の合同ガイドラインです。</p>
+<p class="rd-lead rd-one">ERC・ESICM 2025は、ROSC後をABC（Airway, Breathing, Circulation：気道、呼吸、循環）の順に整えます。</p>
+<p data-lead-rest="1">ERC・ESICM 2025は、欧州蘇生協議会（European Resuscitation Council）と欧州集中治療医学会（European Society of Intensive Care Medicine）の合同ガイドラインです。</p>
 <ul>
 <li><strong>A 気道</strong>：短い心停止の後すぐに意識が戻り、普通に呼吸している患者は、挿管しなくてかまいません。SpO₂が94%を下回るときだけ酸素を足します。昏睡が続く患者は、心肺蘇生中に挿管されていなければ挿管します。気道は波形カプノグラフィで位置を確かめます。</li>
 <li><strong>B 呼吸</strong>：呼吸はSpO₂ 94〜98%、PaCO₂ 35〜45 mmHg、一回換気量6〜8 mL/kg理想体重に置きます。</li>
-<li><strong>C 循環</strong>：循環は動脈ラインと早期の心エコーで見て、収縮期血圧100 mmHg超かMAP 60〜65 mmHg超を保ちます<span class="src vault">Resuscitation2025</span>。</li>
+<li><strong>C 循環</strong>：循環は動脈ラインと早期の心エコーで見て、収縮期血圧100 mmHg超かMAP 60〜65 mmHg超を保ちます。<span class="src vault src-m src-e">Resuscitation2025</span></li>
 </ul>
 <div class="tablewrap">
-<table>
+<table class="tb">
 <caption>表1｜CPR中とROSC後の人工呼吸の設定</caption>
 <thead><tr><th>項目</th><th>CPR中</th><th>ROSC後</th></tr></thead>
 <tbody>
@@ -5649,9 +5756,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </tbody>
 </table>
 </div>
-<p class="rd-note">略語：CPR＝cardiopulmonary resuscitation（心肺蘇生）、ROSC＝return of spontaneous circulation（自己心拍再開）、PEEP＝positive end-expiratory pressure（呼気終末陽圧）、FiO₂＝吸入酸素濃度、SpO₂＝経皮的動脈血酸素飽和度、PaCO₂＝動脈血二酸化炭素分圧。出典：<span class="src vault">ICM2026a</span><span class="src vault">Resuscitation2025</span>。パルスオキシメータは皮膚の色が濃い患者で酸素飽和度を高く見せることがあり、血液ガスで確かめます。カリウムを正常に戻し、ステロイドのルーチン投与はしません<span class="src vault">Resuscitation2025</span>。</p>
-<p>院外心停止の現場では声門上デバイスが気管挿管と対等で（RCT〔randomized controlled trial：ランダム化比較試験〕4本、13,412例でROSCが多く、30日の神経学的生存は同等）<span class="src vault">ICM2026a</span>、ICUで挿管するならビデオ喉頭鏡が食道挿管を減らします。ただし心停止中のビデオ喉頭鏡がROSCや生存を改善したRCTはありません（図5）<span class="src vault">Resuscitation2026</span>。詳細は<a href="https://hiro-oka.github.io/icu-masterclass/resident-airway/#rs-s6-4">気道管理・挿管の6-4</a>にあります。</p>
+<p class="rd-note">略語：CPR＝cardiopulmonary resuscitation（心肺蘇生）、ROSC＝return of spontaneous circulation（自己心拍再開）、PEEP＝positive end-expiratory pressure（呼気終末陽圧）、FiO₂＝吸入酸素濃度、SpO₂＝経皮的動脈血酸素飽和度、PaCO₂＝動脈血二酸化炭素分圧。出典：<span class="src vault">ICM2026a</span><span class="src vault">Resuscitation2025</span>。パルスオキシメータは皮膚の色が濃い患者で酸素飽和度を高く見せることがあり、血液ガスで確かめます。カリウムを正常に戻し、ステロイドのルーチン投与はしません。<span class="src vault src-m src-e">Resuscitation2025</span></p>
+<p>院外心停止の現場では声門上デバイスが気管挿管と対等で（RCT〔randomized controlled trial：ランダム化比較試験〕4本、13,412例でROSCが多く、30日の神経学的生存は同等）<span class="src vault">ICM2026a</span>、ICUで挿管するならビデオ喉頭鏡が食道挿管を減らします。ただし心停止中のビデオ喉頭鏡がROSCや生存を改善したRCTはありません（図5）。<span class="src vault src-m src-e">Resuscitation2026</span>詳細は<a href="https://hiro-oka.github.io/icu-masterclass/resident-airway/#rs-s6-4">気道管理・挿管の6-4</a>にあります。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図5</span><span class="fig-sep"><span hidden>. </span></span>心停止の気道：現場では声門上デバイスと挿管が対等。</figcaption>
 <style id="cx-pcP2">.pcP2 {
   color: var(--ts-ink);
   line-height: 1.55;
@@ -5836,18 +5944,19 @@ fill="none" stroke="url(#pca44-tube)" stroke-width="6.5"/>
 stroke="#e4771f" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
 <circle class="pcar3-moving" r="4" fill="#e4771f" stroke="white" stroke-width="1.2"><animateMotion path="M207 383 Q201 398 201 419 L201 516" dur="2.5s" repeatCount="indefinite"/></circle></svg>
 </div><p>透明なブレードを舌の付け根に沿わせて喉頭蓋谷へ入れます。画面で声帯を見ながら、声帯の手前にあるチューブをオレンジの点の向きへ進めます。食道は閉じています。</p></section></div><p class="pf-cap">上のカードを気道の断面にしたもの（向きは3つとも同じ。絵の左が前（気管）、右が後ろ（食道））。1 と 2 は院外心停止の現場の比べで、ROSC は声門上デバイスで多く、30日の神経学的生存は同等でした。3 は ICU で挿管する途中で、画面で声帯を見ながら管を気管へ進めます。入れた後の位置は波形カプノグラフィで確かめます。点（止めると矢じり）は、青が送気、オレンジが管を進める向き</p></div><!--/pfx:pca5-->
-<figcaption>図5. 心停止の気道：現場では声門上デバイスと挿管が対等。ICUで挿管するならビデオ喉頭鏡。</figcaption>
+<figcaption class="fig-note">ICUで挿管するならビデオ喉頭鏡。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ICM2026a、Resuscitation2026 をもとに作図。略語：ROSC＝return of spontaneous circulation（自己心拍再開）、RCT＝randomized controlled trial（ランダム化比較試験）、ICU＝intensive care unit（集中治療室）。</p>
 <p class="figread"><strong>図の読み方</strong> — 左は院外の現場で、声門上デバイスと気管挿管は対等でした。右のとおり、ICUで挿管するならビデオ喉頭鏡で食道挿管を減らします。ただし心停止中に使って転帰が良くなった試験はありません。</p>
 
 
 <h3 id="rs-s2-2">2-2. 冠動脈造影のタイミング</h3>
-<p class="rd-lead">ROSC後の心電図でST上昇か冠閉塞を強く疑う所見があれば即時の冠動脈造影に進み、なければ即時と待機の造影で90日生存は変わらないので急ぎません（COACT）（図6）<span class="src ext">NEJM2019b</span><span class="src vault">JClinMed2024</span>。</p>
-<p>ST上昇のある蘇生後の患者では、早期の造影で約80%に急性の冠閉塞が見つかります。一方、蘇生された院外心停止の70%以上はST上昇がなく、その場合に急性閉塞の責任病変があるのは20〜30%です<span class="src vault">Circulation2024</span>。</p>
-<p>ST上昇のない患者を急いでカテーテル室に運んでも、利益は示されていません。TOMAHAWK（ST上昇のない院外心停止554例）では、30日死亡が即時造影54.0%、待機または選択的な造影46.0%でした（ハザード比1.28、95%信頼区間1.00〜1.63）。死亡または重い神経障害も64.3%対55.6%でした（相対リスク1.16、95%信頼区間1.00〜1.34）<span class="src vault">NEJM2021b</span>。EMERGE（279例）でも、180日の良好な神経学的転帰に差はありませんでした<span class="src vault">Circulation2024</span>。急ぐのは、ST上昇があるときと、循環や不整脈が落ち着かず冠閉塞を強く疑うときです<span class="src vault">Resuscitation2025</span>。</p>
-<p>ST上昇のない心停止でも約30%にPCI（percutaneous coronary intervention：経皮的冠動脈インターベンション）を要する冠動脈疾患があり、心電図は「造影に行く理由」にはなっても「行かない理由」にはなりません。死因の大半は神経学的で、冠動脈を開けても変わらない患者が多いことが、この2つの事実を両立させます<span class="src vault">JClinMed2024</span>。待機の造影を予定に入れておきます。トロポニンはCPRと除細動そのもので上がるので、造影の適応はトロポニンで決めません<span class="src vault">JClinMed2024</span>。</p>
+<p class="rd-lead rd-one">ROSC後の心電図でST上昇か冠閉塞を強く疑う所見があれば即時の冠動脈造影に進み、なければ即時と待機の造影で90日生存は変わらないので急ぎません（COACT）（図6）。<span class="src ext src-m">NEJM2019b</span><span class="src vault src-m src-e">JClinMed2024</span></p>
+<p>ST上昇のある蘇生後の患者では、早期の造影で約80%に急性の冠閉塞が見つかります。一方、蘇生された院外心停止の70%以上はST上昇がなく、その場合に急性閉塞の責任病変があるのは20〜30%です。<span class="src vault src-m src-e">Circulation2024</span></p>
+<p>ST上昇のない患者を急いでカテーテル室に運んでも、利益は示されていません。TOMAHAWK（ST上昇のない院外心停止554例）では、30日死亡が即時造影54.0%、待機または選択的な造影46.0%でした（ハザード比1.28、95%信頼区間1.00〜1.63）。死亡または重い神経障害も64.3%対55.6%でした（相対リスク1.16、95%信頼区間1.00〜1.34）。<span class="src vault src-m src-e">NEJM2021b</span>EMERGE（279例）でも、180日の良好な神経学的転帰に差はありませんでした。<span class="src vault src-m src-e">Circulation2024</span>急ぐのは、ST上昇があるときと、循環や不整脈が落ち着かず冠閉塞を強く疑うときです。<span class="src vault src-m src-e">Resuscitation2025</span></p>
+<p>ST上昇のない心停止でも約30%にPCI（percutaneous coronary intervention：経皮的冠動脈インターベンション）を要する冠動脈疾患があり、心電図は「造影に行く理由」にはなっても「行かない理由」にはなりません。死因の大半は神経学的で、冠動脈を開けても変わらない患者が多いことが、この2つの事実を両立させます。<span class="src vault src-m src-e">JClinMed2024</span>待機の造影を予定に入れておきます。トロポニンはCPRと除細動そのもので上がるので、造影の適応はトロポニンで決めません。<span class="src vault src-m src-e">JClinMed2024</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図6</span><span class="fig-sep"><span hidden>. </span></span>冠動脈造影を急ぐのは、ST上昇があるときと冠閉塞を強く疑うときだけ。</figcaption>
 <style id="cx-rbpcaa1">.rbpcaa1 {
   --rbpcaa1-gap: 1.25rem;
   --rbpcaa1-stem: .8rem;
@@ -6093,14 +6202,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   </div>
   <p class="rbpcaa1-footer">トロポニンはCPRと除細動で上がる → <strong>造影の適応はトロポニンで決めない</strong></p>
 </div>
-<figcaption>図6. 冠動脈造影を急ぐのは、ST上昇があるときと冠閉塞を強く疑うときだけ。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：NEJM2021b（TOMAHAWK）、Circulation2024、JClinMed2024、Resuscitation2025 をもとに作図。略語：ROSC＝return of spontaneous circulation（自己心拍再開）、PCI＝percutaneous coronary intervention（経皮的冠動脈インターベンション）、CPR＝cardiopulmonary resuscitation（心肺蘇生）</p>
 <p class="figread"><strong>図の読み方</strong> — 左は、ST上昇があるか、循環や不整脈が落ち着かず冠閉塞を強く疑う患者で、即時に造影します。右のST上昇のない患者では急いでも利益がなく、TOMAHAWKでは即時の群で30日死亡が多い向きでした。それでも冠動脈疾患は残るので、待機の造影を予定に入れます。</p></div><!--/lv-wrap-->
 
 
 <h3 id="rs-s2-3" data-level="basic">2-3. 治せる原因の探し方</h3>
-<p class="rd-lead">血液検査のうち原因として介入できるのは、カリウムと血糖、カルシウムとマグネシウムです。乳酸と肝機能とDダイマーは状態の重さを映す予後の指標なので、原因として扱いません（図7）<span class="src vault">JClinMed2024</span>。</p>
+<p class="rd-lead rd-one">血液検査のうち原因として介入できるのは、カリウムと血糖、カルシウムとマグネシウムです。</p>
+<p data-lead-rest="1">乳酸と肝機能とDダイマーは状態の重さを映す予後の指標なので、原因として扱いません（図7）。<span class="src vault src-m src-e">JClinMed2024</span></p>
 <ul>
 <li>CTを撮るのは2つの場面です。冠動脈造影で原因の病変が見つからないときと、発症前に症状（頭痛、けいれん、神経症状、息切れ、腹痛）があったときです。範囲は頭部から骨盤までで、CT肺動脈造影を含めます。ERC・ESICM 2025は、入院時の心エコーと全身CTで冠動脈以外の原因を早く見つけられるとしています<span class="src vault">Resuscitation2025</span></li>
 <li>心エコーは、ROSC後に全体を評価します（壁運動、右室、心嚢液、容量）。蘇生中のエコーは心窩部に固定し、目的を3つに絞ります（<a href="https://hiro-oka.github.io/icu-masterclass/resident-pocus/#rs-s9-1">POCUSの9-1</a>）</li>
@@ -6109,6 +6219,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </ul>
 <p class="rd-note">出典はCTの項目のほかは<span class="src vault">JClinMed2024</span>。原因が分からないまま退院させません（§9-3）。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図7</span><span class="fig-sep"><span hidden>. </span></span>血液検査は、介入できる値と重さを映す値を分けて読む。</figcaption>
 <style id="cx-rbpcaa2">.rbpcaa2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6338,16 +6449,18 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </ul>
   </div>
 </div>
-<figcaption>図7. 血液検査は、介入できる値と重さを映す値を分けて読む。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：JClinMed2024、Resuscitation2025 をもとに作図。略語：CT＝computed tomography（コンピュータ断層撮影）、CPR＝cardiopulmonary resuscitation（心肺蘇生）</p>
 <p class="figread"><strong>図の読み方</strong> — 左上の4つは、原因として直せる値です。右上の3つは状態の重さを映す予後の指標で、原因探しには使いません。下の左はCTを撮る2つの条件、右は原因と取り違えやすい所見です。</p>
 
 
 <h3 id="rs-s2-4">2-4. どこで診るか</h3>
-<p class="rd-lead">心停止後の患者は、カテーテルと体温管理、脳波と予後予測の検査がそろった施設で診るのが原則です。ただし、ST上昇のない患者を現場から直接そこへ運んでも、30日死亡は変わりませんでした（ARREST：63%対63%）（図8）<span class="src vault">Lancet2023</span>。</p>
-<p>ERC・ESICM 2025は、外傷によらない成人の院外心停止を、できるかぎり心停止センターで診るよう勧めています<span class="src vault">Resuscitation2025</span>。AHA（American Heart Association：米国心臓協会）とNCS（Neurocritical Care Society：神経集中治療学会）の声明が心停止センターに求めるのは、24時間365日のカテーテルチームと体温管理、予後予測の検査とそれを読める人、心停止後ケアに慣れた集中治療チーム、脳波の監視、退院時の支援とフォローです<span class="src vault">Circulation2024</span>。ARRESTはロンドンの862例の無作為化試験で、ST上昇のない患者を現場から直接心停止センターへ運ぶ戦略を検証したものです<span class="src vault">Lancet2023</span>。自施設に脳波や機械的循環補助がなければ、搬送できる状態の患者では転院を考えます<span class="src vault">Circulation2024</span>。</p>
+<p class="rd-lead rd-one">心停止後の患者は、カテーテルと体温管理、脳波と予後予測の検査がそろった施設で診るのが原則です。</p>
+<p data-lead-rest="1">ただし、ST上昇のない患者を現場から直接そこへ運んでも、30日死亡は変わりませんでした（ARREST：63%対63%）（図8）。<span class="src vault src-m src-e">Lancet2023</span></p>
+<p>ERC・ESICM 2025は、外傷によらない成人の院外心停止を、できるかぎり心停止センターで診るよう勧めています。<span class="src vault src-m src-e">Resuscitation2025</span>AHA（American Heart Association：米国心臓協会）とNCS（Neurocritical Care Society：神経集中治療学会）の声明が心停止センターに求めるのは、24時間365日のカテーテルチームと体温管理、予後予測の検査とそれを読める人、心停止後ケアに慣れた集中治療チーム、脳波の監視、退院時の支援とフォローです。<span class="src vault src-m src-e">Circulation2024</span>ARRESTはロンドンの862例の無作為化試験で、ST上昇のない患者を現場から直接心停止センターへ運ぶ戦略を検証したものです。<span class="src vault src-m src-e">Lancet2023</span>自施設に脳波や機械的循環補助がなければ、搬送できる状態の患者では転院を考えます。<span class="src vault src-m src-e">Circulation2024</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図8</span><span class="fig-sep"><span hidden>. </span></span>心停止センターに求めるものと、運び方の試験の結果。</figcaption>
 <style id="cx-pcP3">.pcP3 {
   display: grid;
   gap: .75rem;
@@ -6515,7 +6628,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
   </div>
 </div>
-<figcaption>図8. 心停止センターに求めるものと、運び方の試験の結果。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Circulation2024、Resuscitation2025、Lancet2023（ARREST）をもとに作図。略語：AHA＝American Heart Association（米国心臓協会）、NCS＝Neurocritical Care Society（神経集中治療学会）、ERC＝European Resuscitation Council（欧州蘇生協議会）、ESICM＝European Society of Intensive Care Medicine（欧州集中治療医学会）。ARREST は試験名。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の6つは心停止センターにそろえたい機能です。下の左のとおり、ST上昇のない患者を現場から直接運んでも30日死亡は同じでした。自施設に脳波や機械的循環補助がなければ、右のとおり転院を考えます。</p>
@@ -6530,9 +6643,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>酸素も二酸化炭素も血圧も、ガイドラインが示すのは主に「ここを下回らない」という下限と目標の帯で、上を狙って良くなるという証拠はありません。</p>
 
 <h3 id="rs-s3-1">3-1. 酸素</h3>
-<p class="rd-lead">ROSC直後は循環が不安定でSpO₂を信頼できないので、100%酸素で始めます。測れるようになったらSpO₂ 94〜98%（PaO₂ 75〜100 mmHg）へ速やかに下げます<span class="src vault">Resuscitation2025</span>。</p>
-<p>ICUに入ってからは、PaO₂を70 mmHg前後にしても100 mmHg前後にしても転帰は変わりませんでした。BOX（院外心停止789例、PaO₂ 68〜75 mmHg対98〜105 mmHg）で、90日の死亡または重い障害は32.0%対33.9%でした（ハザード比0.95、95%信頼区間0.75〜1.21）<span class="src vault">NEJM2022c</span>。一方、救急隊の段階でSpO₂を90〜94%に絞ると低酸素が倍に増え、生存退院は少ない向きでした。EXACT（救急隊がROSC直後からSpO₂ 90〜94%と98〜100%に割り付け、425例を解析）では、生存退院が38.3%対47.9%（差−9.6ポイント、95%信頼区間−18.9〜−0.2）、ICU到着前の低酸素（SpO₂ 90%未満）が31.3%対16.1%でした。予定1,416例のところ、428例の登録で早期に中止されています<span class="src vault">JAMA2022</span>。直後は絞らず、測れるようになってから94〜98%へ下げます（図9）。</p>
+<p class="rd-lead rd-one">ROSC直後は循環が不安定でSpO₂を信頼できないので、100%酸素で始めます。</p>
+<p data-lead-rest="1">測れるようになったらSpO₂ 94〜98%（PaO₂ 75〜100 mmHg）へ速やかに下げます。<span class="src vault src-m src-e">Resuscitation2025</span></p>
+<p>ICUに入ってからは、PaO₂を70 mmHg前後にしても100 mmHg前後にしても転帰は変わりませんでした。BOX（院外心停止789例、PaO₂ 68〜75 mmHg対98〜105 mmHg）で、90日の死亡または重い障害は32.0%対33.9%でした（ハザード比0.95、95%信頼区間0.75〜1.21）。<span class="src vault src-m src-e">NEJM2022c</span>一方、救急隊の段階でSpO₂を90〜94%に絞ると低酸素が倍に増え、生存退院は少ない向きでした。EXACT（救急隊がROSC直後からSpO₂ 90〜94%と98〜100%に割り付け、425例を解析）では、生存退院が38.3%対47.9%（差−9.6ポイント、95%信頼区間−18.9〜−0.2）、ICU到着前の低酸素（SpO₂ 90%未満）が31.3%対16.1%でした。予定1,416例のところ、428例の登録で早期に中止されています。<span class="src vault src-m src-e">JAMA2022</span>直後は絞らず、測れるようになってから94〜98%へ下げます（図9）。</p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig pca44" data-mo="none" data-pca44-motion>
+<figcaption class="fig-ttl"><span class="fig-no">図9</span><span class="fig-sep"><span hidden>. </span></span>酸素はROSC直後に絞らず、測れるようになってから94〜98%へ下げる。</figcaption>
 <style id="pca44-style">
 figure.pca44 {
   background: var(--bg);
@@ -6662,13 +6777,13 @@ figure.pca44 :is(p, ol, ul) { margin: 0; }
       <p class="pca44-key">70 mmHg前後でも100 mmHg前後でも転帰は変わらない</p></div>
   </div>
 </details>
-<figcaption>図9. 酸素はROSC直後に絞らず、測れるようになってから94〜98%へ下げる。肺と血液の絵（イメージ）。</figcaption>
+<figcaption class="fig-note">肺と血液の絵（イメージ）。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Resuscitation2025、JAMA2022（EXACT）、NEJM2022c（BOX）をもとに作図。略語：ROSC＝return of spontaneous circulation（自己心拍再開）、SpO₂＝経皮的動脈血酸素飽和度、PaO₂＝動脈血酸素分圧、ICU＝intensive care unit（集中治療室）。EXACT と BOX は試験名。</p>
 <p class="figread"><strong>図の読み方</strong> — ①から②へ進みます。直後は100%酸素で始め、救急隊の段階で絞った EXACT では低酸素が増えました。測れるようになったら94〜98%へ下げ、ICUでは PaO₂ を70前後にしても100前後にしても転帰は同じでした。</p></div><!--/lv-wrap-->
 
-<div class="rd lv-wrap" data-level="expert"><p>心停止後の患者で酸素を控えると良いという仮説は、LOGICALで支持されませんでした。53のICU、1,840例のRCTで、酸素を控える群（SpO₂ 95%以上でFiO₂を0.21まで下げる）は180日の良好な機能転帰を増やしませんでした（38.2%対39.7%、RR〔risk ratio：リスク比〕0.97、95%CI〔confidence interval：信頼区間〕0.87〜1.09）。PaO₂ 60 mmHg未満の記録は43.4%対27.5%と増えました<span class="src vault">NEJM2026</span>。</p>
-<p>論説は、ROSCから割り付けまで中央値7時間と遅く、群間のPaO₂の差も小さかった（74対86 mmHg）ため、ROSC直後の極端な高酸素の害は未検証のままとしています。そのうえで、心停止後の支持療法は他のICU患者と変えなくてよいと結論しています<span class="src vault">NEJM2026</span>。</p></div><!--/lv-wrap-->
+<div class="rd lv-wrap" data-level="expert"><p>心停止後の患者で酸素を控えると良いという仮説は、LOGICALで支持されませんでした。53のICU、1,840例のRCTで、酸素を控える群（SpO₂ 95%以上でFiO₂を0.21まで下げる）は180日の良好な機能転帰を増やしませんでした（38.2%対39.7%、RR〔risk ratio：リスク比〕0.97、95%CI〔confidence interval：信頼区間〕0.87〜1.09）。PaO₂ 60 mmHg未満の記録は43.4%対27.5%と増えました。<span class="src vault src-m src-e">NEJM2026</span></p>
+<p>論説は、ROSCから割り付けまで中央値7時間と遅く、群間のPaO₂の差も小さかった（74対86 mmHg）ため、ROSC直後の極端な高酸素の害は未検証のままとしています。そのうえで、心停止後の支持療法は他のICU患者と変えなくてよいと結論しています。<span class="src vault src-m src-e">NEJM2026</span></p></div><!--/lv-wrap-->
 <p>上限を厳しく絞るより、下限（SpO₂ 90%、PaO₂ 60 mmHg）を割らないことが優先です。覚えるべきは絶対的な閾値ではなく、94〜98%の帯を保ち、97%を超えたまま放置しない滴定の習慣です。根拠と滴定の手順は<a href="https://hiro-oka.github.io/icu-masterclass/resident-oxygen-targets/#rs-s5-5">酸素化目標と高酸素の害の5-5</a>が正本です。</p>
 <div class="rbpca-viz rbpca-grow" id="rbpca-logical" role="group" aria-label="LOGICALの2群の比較" data-level="expert">
 <p class="rbpca-viz-h">LOGICAL：酸素を控えても良い転帰は増えず、低酸素の記録が増えた</p>
@@ -6682,7 +6797,7 @@ figure.pca44 :is(p, ol, ul) { margin: 0; }
 </div>
 <details class="rd-ev" open data-level="expert"><summary>根拠を見る（表2：酸素と二酸化炭素の主要試験）</summary>
 <div class="tablewrap">
-<table class="wide">
+<table class="wide tb">
 <caption>表2｜酸素と二酸化炭素の目標を比べた主要試験</caption>
 <thead><tr><th>試験（年）</th><th>n と比較</th><th>主要結果</th></tr></thead>
 <tbody>
@@ -6693,15 +6808,17 @@ figure.pca44 :is(p, ol, ul) { margin: 0; }
 </tbody>
 </table>
 </div>
-<p>略語：SpO₂＝経皮的動脈血酸素飽和度、PaO₂＝動脈血酸素分圧、PaCO₂＝動脈血二酸化炭素分圧、ICU＝intensive care unit（集中治療室）。EXACT、BOX、LOGICAL、TAMEは試験名。出典：<span class="src vault">JAMA2022</span><span class="src vault">NEJM2022c</span><span class="src vault">NEJM2026</span><span class="src vault">NEJM2023b</span>。ICU-ROXの低酸素性脳症疑い例の事後解析では、酸素を控えた群の点推定は有利でしたが、調整すると有意性は消え（180日の死亡または不良神経転帰の調整OR〔odds ratio：オッズ比〕0.54、95%CI〔confidence interval：信頼区間〕0.23〜1.26）、必要な586例に届かない仮説にとどまっていました<span class="src vault">ICM2020b</span>。</p>
+<p>略語：SpO₂＝経皮的動脈血酸素飽和度、PaO₂＝動脈血酸素分圧、PaCO₂＝動脈血二酸化炭素分圧、ICU＝intensive care unit（集中治療室）。EXACT、BOX、LOGICAL、TAMEは試験名。出典：<span class="src vault">JAMA2022</span><span class="src vault">NEJM2022c</span><span class="src vault">NEJM2026</span><span class="src vault">NEJM2023b</span>。ICU-ROXの低酸素性脳症疑い例の事後解析では、酸素を控えた群の点推定は有利でしたが、調整すると有意性は消え（180日の死亡または不良神経転帰の調整OR〔odds ratio：オッズ比〕0.54、95%CI〔confidence interval：信頼区間〕0.23〜1.26）、必要な586例に届かない仮説にとどまっていました。<span class="src vault src-m src-e">ICM2020b</span></p>
 </details>
-<div class="rd lv-wrap" data-level="basic"><p class="rd-note">当院の運用：酸素の目標はSpO₂ 93%前後とし、COPD（chronic obstructive pulmonary disease：慢性閉塞性肺疾患）など高二酸化炭素血症のリスクがある患者では88〜92%にします。93%前後は、ERC・ESICM 2025の94〜98%より少し低く、米国のAHAとNCSの声明（2024）の92〜98%には入ります<span class="src vault">Resuscitation2025</span><span class="src vault">Circulation2024</span>。88〜92%を目標にする患者を除き、SpO₂ 90%とPaO₂ 60 mmHgを下回らないことを優先します。</p></div><!--/lv-wrap-->
+<div class="rd lv-wrap" data-level="basic"><p class="rd-note">当院の運用：酸素の目標はSpO₂ 93%前後とし、COPD（chronic obstructive pulmonary disease：慢性閉塞性肺疾患）など高二酸化炭素血症のリスクがある患者では88〜92%にします。93%前後は、ERC・ESICM 2025の94〜98%より少し低く、米国のAHAとNCSの声明（2024）の92〜98%には入ります。<span class="src vault src-m">Resuscitation2025</span><span class="src vault src-m src-e">Circulation2024</span>88〜92%を目標にする患者を除き、SpO₂ 90%とPaO₂ 60 mmHgを下回らないことを優先します。</p></div><!--/lv-wrap-->
 
 <h3 id="rs-s3-2">3-2. 二酸化炭素と換気設定</h3>
-<p class="rd-lead">PaCO₂は35〜45 mmHgの正常域に置きます<span class="src vault">Resuscitation2025</span>。軽い高二酸化炭素血症（50〜55 mmHg）を24時間ねらっても、6か月の良好な神経学的転帰は43.5%対44.6%で増えませんでした（TAME、1,700例）（図10）<span class="src vault">NEJM2023b</span>。</p>
-<p>一回換気量は表1の肺保護換気の設定にします<span class="src vault">Resuscitation2025</span>。低体温で管理している患者や偶発性低体温の患者は低二酸化炭素血症になりやすいので、PaCO₂をこまめに測ります。血液ガスは、体温補正をするかしないかを一貫させます。代謝性アシドーシスが強い間は、pHを7.2より上に保つためにPaCO₂を正常域の下のほうに置いてかまいません<span class="src vault">Circulation2024</span>。</p>
-<p class="rd-note">COMACAREのガス目標の群では、高めの正常PaCO₂（43.5〜45 mmHg）と中等度の高酸素の組み合わせで脳の酸素化が良くなりましたが、NSEは変わらず、正常域から外す根拠にはなりません<span class="src vault">AnnIntensiveCare2020</span>。原因が肺塞栓、COPD、心原性肺水腫、頭部外傷だったときの換気設定は、その病態の設定に切り替えます<span class="src vault">ICM2026a</span>。</p>
+<p class="rd-lead rd-one">PaCO₂は35〜45 mmHgの正常域に置きます。<span class="src vault src-m src-e">Resuscitation2025</span></p>
+<p data-lead-rest="1">軽い高二酸化炭素血症（50〜55 mmHg）を24時間ねらっても、6か月の良好な神経学的転帰は43.5%対44.6%で増えませんでした（TAME、1,700例）（図10）。<span class="src vault src-m src-e">NEJM2023b</span></p>
+<p>一回換気量は表1の肺保護換気の設定にします。<span class="src vault src-m src-e">Resuscitation2025</span>低体温で管理している患者や偶発性低体温の患者は低二酸化炭素血症になりやすいので、PaCO₂をこまめに測ります。血液ガスは、体温補正をするかしないかを一貫させます。代謝性アシドーシスが強い間は、pHを7.2より上に保つためにPaCO₂を正常域の下のほうに置いてかまいません。<span class="src vault src-m src-e">Circulation2024</span></p>
+<p class="rd-note">COMACAREのガス目標の群では、高めの正常PaCO₂（43.5〜45 mmHg）と中等度の高酸素の組み合わせで脳の酸素化が良くなりましたが、NSEは変わらず、正常域から外す根拠にはなりません。<span class="src vault src-m src-e">AnnIntensiveCare2020</span>原因が肺塞栓、COPD、心原性肺水腫、頭部外傷だったときの換気設定は、その病態の設定に切り替えます。<span class="src vault src-m src-e">ICM2026a</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図10</span><span class="fig-sep"><span hidden>. </span></span>PaCO₂は35〜45 mmHgの正常域に置く。</figcaption>
 <style id="cx-pcP5">.pcP5 {
   color: var(--ts-ink);
   font-size: .94rem;
@@ -6946,7 +7063,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="pcP5-footer">一回換気量は表1の肺保護換気の設定</p>
 </div>
-<figcaption>図10. PaCO₂は35〜45 mmHgの正常域に置く。外すのは理由のあるときだけ。</figcaption>
+<figcaption class="fig-note">外すのは理由のあるときだけ。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Resuscitation2025、NEJM2023b（TAME）、AnnIntensiveCare2020（COMACARE）、Circulation2024、ICM2026a をもとに作図。略語：PaCO₂＝動脈血二酸化炭素分圧、NSE＝neuron-specific enolase（神経特異エノラーゼ）、COPD＝chronic obstructive pulmonary disease（慢性閉塞性肺疾患）。TAME と COMACARE は試験名。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の目盛りのティールの帯が目標の正常域で、灰の帯の軽い高二酸化炭素血症をねらっても転帰は良くなりませんでした。下の4つの札は、正常域の中で動かすか、病態の設定に切り替える場面です。</p>
@@ -6961,12 +7078,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>ROSC後の低血圧は、心筋、血管、容量のどれが足りないかで手が変わります（§1-3）。この章は、どこまで上げるか、何で上げるか、薬で足りないときにどうするかの順に進みます。</p>
 
 <h3 id="rs-s4-1">4-1. 血圧の目標</h3>
-<p class="rd-lead">COMACARE（120例）でMAP 65〜75と80〜100を比べても、NSE（neuron-specific enolase：神経特異エノラーゼ。脳損傷の血中マーカー）、死亡、神経学的転帰に差はありませんでした。ERC・ESICM 2025が示すのは下限（MAP 60〜65 mmHg超）だけです<span class="src ext">ICM2018</span><span class="src vault">Resuscitation2025</span>。</p>
-<p>二重盲検のBOX（院外心停止789例）でMAP 63 mmHgと77 mmHgを比べても、90日の死亡または重い障害は高い目標で34%、低い目標で32%でした（ハザード比1.08、95%信頼区間0.84〜1.37）。90日死亡は31%対29%です<span class="src vault">NEJM2022b</span>。</p>
-<p>一方、脳の侵襲的モニタリングを行った10例の探索的研究では、自己調節能から求めた最適MAPは平均89 mmHgで、監視時間の38%で脳組織の低酸素が起きていました。ただし最適値を10 mmHg以上超えても脳の酸素化は伸びず、昇圧薬の害だけが残ります<span class="src vault">CCM2019</span>。2つを合わせると、一律の数値を決め打ちせず、乳酸、尿量、意識で確かめながら、上げるなら上限と見直す時刻を決める、という運用になります。</p>
-<p>目標の数字は指針で割れています。ERC・ESICM 2025はMAP 60〜65 mmHg超、AHAとNCSの声明（2024）は専門家の合意として80 mmHg超です。声明は、脳のモニタリングを日常的に使っていないICUでは、懸念や害の徴候がないかぎりMAP 80 mmHgを超えて保つとし（賛成82.6%）、自己調節能を測れるICUでは最適MAPの近くに保つとしています<span class="src vault">Circulation2024</span>。韓国の指針（2025）は60〜65 mmHg以上とし、慢性の高血圧がある患者や、無尿や乳酸の高値が続く患者では高めの目標が要ることがあるとしています<span class="src vault">ClinExpEmergMed2026</span>。</p>
-<p>無作為化試験（COMACARE、BOX）では、高い目標で転帰は良くなっていません。65 mmHgを下回らないことを共通の線にし、高血圧の既往や乳酸の高値が続く患者で上げるかどうかを個別に決めます（図11）。MAP 65 mmHg以上と85 mmHg以上を比べる大規模試験（STEPCARE）は、2026年5月に3,500例の登録を終えました。結果はまだ発表されていません<span class="src vault">ActaAnaesth2026</span><span class="src ext">ActaAnaesth2027</span>。</p>
+<p class="rd-lead rd-one">COMACARE（120例）でMAP 65〜75と80〜100を比べても、NSE（neuron-specific enolase：神経特異エノラーゼ。脳損傷の血中マーカー）、死亡、神経学的転帰に差はありませんでした。</p>
+<p data-lead-rest="1">ERC・ESICM 2025が示すのは下限（MAP 60〜65 mmHg超）だけです。<span class="src ext src-m">ICM2018</span><span class="src vault src-m src-e">Resuscitation2025</span></p>
+<p>二重盲検のBOX（院外心停止789例）でMAP 63 mmHgと77 mmHgを比べても、90日の死亡または重い障害は高い目標で34%、低い目標で32%でした（ハザード比1.08、95%信頼区間0.84〜1.37）。90日死亡は31%対29%です。<span class="src vault src-m src-e">NEJM2022b</span></p>
+<p>一方、脳の侵襲的モニタリングを行った10例の探索的研究では、自己調節能から求めた最適MAPは平均89 mmHgで、監視時間の38%で脳組織の低酸素が起きていました。ただし最適値を10 mmHg以上超えても脳の酸素化は伸びず、昇圧薬の害だけが残ります。<span class="src vault src-m src-e">CCM2019</span>2つを合わせると、一律の数値を決め打ちせず、乳酸、尿量、意識で確かめながら、上げるなら上限と見直す時刻を決める、という運用になります。</p>
+<p>目標の数字は指針で割れています。ERC・ESICM 2025はMAP 60〜65 mmHg超、AHAとNCSの声明（2024）は専門家の合意として80 mmHg超です。声明は、脳のモニタリングを日常的に使っていないICUでは、懸念や害の徴候がないかぎりMAP 80 mmHgを超えて保つとし（賛成82.6%）、自己調節能を測れるICUでは最適MAPの近くに保つとしています。<span class="src vault src-m src-e">Circulation2024</span>韓国の指針（2025）は60〜65 mmHg以上とし、慢性の高血圧がある患者や、無尿や乳酸の高値が続く患者では高めの目標が要ることがあるとしています。<span class="src vault src-m src-e">ClinExpEmergMed2026</span></p>
+<p>無作為化試験（COMACARE、BOX）では、高い目標で転帰は良くなっていません。65 mmHgを下回らないことを共通の線にし、高血圧の既往や乳酸の高値が続く患者で上げるかどうかを個別に決めます（図11）。MAP 65 mmHg以上と85 mmHg以上を比べる大規模試験（STEPCARE）は、2026年5月に3,500例の登録を終えました。結果はまだ発表されていません。<span class="src vault src-m">ActaAnaesth2026</span><span class="src ext src-m src-e">ActaAnaesth2027</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図11</span><span class="fig-sep"><span hidden>. </span></span>ROSC後の血圧は、65 mmHgを下回らないことが共通の線。</figcaption>
 <style id="cx-rbpcaa3">.rbpcaa3 {
   box-sizing: border-box;
   width: 100%;
@@ -7359,15 +7478,17 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="rbpcaa3-action">上げるなら上限と見直す時刻を決め、乳酸、尿量、意識で確かめる</p>
 </div>
-<figcaption>図11. ROSC後の血圧は、65 mmHgを下回らないことが共通の線。高い目標で転帰は良くならなかった。</figcaption>
+<figcaption class="fig-note">高い目標で転帰は良くならなかった。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ICM2018（COMACARE）、NEJM2022b（BOX）、CCM2019、Circulation2024、Resuscitation2025、ActaAnaesth2026、ActaAnaesth2027 をもとに作図。略語：MAP＝mean arterial pressure（平均動脈圧）、ERC＝European Resuscitation Council（欧州蘇生協議会）、ESICM＝European Society of Intensive Care Medicine（欧州集中治療医学会）、AHA＝American Heart Association（米国心臓協会）、NCS＝Neurocritical Care Society（神経集中治療学会）</p>
 <p class="figread"><strong>図の読み方</strong> — 上は指針の目標で、ERC・ESICMと、AHA と NCS で線の位置が違います。下は無作為化試験で、高い目標と低い目標の転帰に差がありませんでした。ティールの縦線の65 mmHgを割らないことを共通にし、それより上は患者ごとに上限と見直す時刻を決めます。</p>
 
 
 <h3 id="rs-s4-2">4-2. 輸液、昇圧薬、強心薬</h3>
-<p class="rd-lead">昇圧薬はノルアドレナリンが第一選択です。MAP 70超の目標を全例に置きません。二剤目にバソプレシンを足す前に、心エコーで左右の心機能を評価します。ROSC後901例のレジストリで、ノルアドレナリンにバソプレシンを足した群は生存退院が少なかったからです（補正OR〔odds ratio：オッズ比〕0.45）<span class="src vault">CritCare2025</span>。強心薬はドブタミンが最も確立していますが、根拠は動物実験です<span class="src vault">AnnIntensiveCare2020</span>。EGDT（early goal-directed therapy：早期目標指向療法）は死亡も神経学的転帰も改善しませんでした（図12）<span class="src vault">AnnIntensiveCare2020</span>。目標が変わる集団の比較は<a href="https://hiro-oka.github.io/icu-masterclass/resident-vasopressors/#rs-s3-3">昇圧薬と難治性ショックの3-3</a>にあります。</p>
+<p class="rd-lead rd-one">昇圧薬はノルアドレナリンが第一選択です。</p>
+<p data-lead-rest="1">MAP 70超の目標を全例に置きません。二剤目にバソプレシンを足す前に、心エコーで左右の心機能を評価します。ROSC後901例のレジストリで、ノルアドレナリンにバソプレシンを足した群は生存退院が少なかったからです（補正OR〔odds ratio：オッズ比〕0.45）。<span class="src vault src-m src-e">CritCare2025</span>強心薬はドブタミンが最も確立していますが、根拠は動物実験です。<span class="src vault src-m src-e">AnnIntensiveCare2020</span>EGDT（early goal-directed therapy：早期目標指向療法）は死亡も神経学的転帰も改善しませんでした（図12）。<span class="src vault src-m src-e">AnnIntensiveCare2020</span>目標が変わる集団の比較は<a href="https://hiro-oka.github.io/icu-masterclass/resident-vasopressors/#rs-s3-3">昇圧薬と難治性ショックの3-3</a>にあります。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図12</span><span class="fig-sep"><span hidden>. </span></span>昇圧薬と強心薬：第一選択と、根拠の弱いところ。</figcaption>
 <style id="cx-pcP6">.pcP6 {
   min-width: 0;
   color: var(--ts-ink);
@@ -7579,14 +7700,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
   </div>
 </div>
-<figcaption>図12. 昇圧薬と強心薬：第一選択と、根拠の弱いところ。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：CritCare2025、AnnIntensiveCare2020 をもとに作図。略語：MAP＝mean arterial pressure（平均動脈圧）、ROSC＝return of spontaneous circulation（自己心拍再開）、OR＝odds ratio（オッズ比）、EGDT＝early goal-directed therapy（早期目標指向療法）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上から順に、ノルアドレナリンが第一選択です。二剤目のバソプレシンは、足す前に心エコーで左右の心機能を見ます。ドブタミンの根拠は動物実験で、EGDT は転帰を改善しませんでした。</p>
 
-<p>心エコーは入室後できるだけ早く行い、循環が安定するまで繰り返します。見るのは左右の心機能、心拍出量、下大静脈です<span class="src vault">Circulation2024</span>。輸液を足すか、昇圧薬か、強心薬かは、エコーで足りないものを見て選びます。容量が足りなければ輸液、血管の緊張が足りなければノルアドレナリン、収縮力が足りなければドブタミンです（図13）<span class="src vault">Resuscitation2025</span>。容量不足の考え方は§1-3のとおりです。</p>
-<p>乳酸は、灌流が良くなっても、シバリング、敗血症、低体温による代謝の変化、肝障害で高いまま残ることがあります。乳酸だけを目標に蘇生を続けません。ステロイドはルーチンには使わず、昇圧薬が効かないショックで副腎不全が証明されるか疑われるときに補充を考えます<span class="src vault">Circulation2024</span><span class="src vault">Resuscitation2025</span>。</p>
+<p>心エコーは入室後できるだけ早く行い、循環が安定するまで繰り返します。見るのは左右の心機能、心拍出量、下大静脈です。<span class="src vault src-m src-e">Circulation2024</span>輸液を足すか、昇圧薬か、強心薬かは、エコーで足りないものを見て選びます。容量が足りなければ輸液、血管の緊張が足りなければノルアドレナリン、収縮力が足りなければドブタミンです（図13）。<span class="src vault src-m src-e">Resuscitation2025</span>容量不足の考え方は§1-3のとおりです。</p>
+<p>乳酸は、灌流が良くなっても、シバリング、敗血症、低体温による代謝の変化、肝障害で高いまま残ることがあります。乳酸だけを目標に蘇生を続けません。ステロイドはルーチンには使わず、昇圧薬が効かないショックで副腎不全が証明されるか疑われるときに補充を考えます。<span class="src vault src-m">Circulation2024</span><span class="src vault src-m src-e">Resuscitation2025</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図13</span><span class="fig-sep"><span hidden>. </span></span>ROSC後の低血圧は、心エコーで足りないものを見て、輸液、昇圧薬、強心薬を選ぶ。</figcaption>
 <style id="cx-rbpcaa4">.rbpcaa4 {
   --rbpcaa4-column-gap: 1rem;
   --rbpcaa4-stem: .9rem;
@@ -7872,21 +7994,23 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <li>乳酸はシバリング、敗血症、低体温、肝障害でも高いまま残る。<strong>乳酸だけを目標にしない</strong></li>
   </ul>
 </div>
-<figcaption>図13. ROSC後の低血圧は、心エコーで足りないものを見て、輸液、昇圧薬、強心薬を選ぶ。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Resuscitation2025、Circulation2024、CritCare2025 をもとに作図</p>
 <p class="figread"><strong>図の読み方</strong> — 上の心エコーで3つのうち何が足りないかを見て、下の列から手を選びます。二剤目にバソプレシンを足す前にも、心エコーで左右の心機能を評価します。乳酸は灌流以外の理由でも高いまま残るので、乳酸だけを目標にしません。</p></div><!--/lv-wrap-->
 
 
 <h3 id="rs-s4-3">4-3. 機械的循環補助</h3>
-<p class="rd-lead">薬で保てない心原性ショックでは、機械的循環補助を考えます。ERC・ESICM 2025が例に挙げるのは、次の3つがそろう患者です<span class="src vault">Resuscitation2025</span>。</p>
+<p class="rd-lead rd-one">薬で保てない心原性ショックでは、機械的循環補助を考えます。</p>
+<p data-lead-rest="1">ERC・ESICM 2025が例に挙げるのは、次の3つがそろう患者です。<span class="src vault src-m src-e">Resuscitation2025</span></p>
 <ul>
 <li>来院時に意識がある程度保たれている（Glasgow Coma Scale 8以上）</li>
 <li>ST上昇型心筋梗塞である</li>
 <li>心停止が10分未満である</li>
 </ul>
-<p>輸液、強心薬、血管作動薬で足りない左室不全による心原性ショックが続くとき、こうした患者で大動脈内バルーンパンピング、左室補助装置、VA-ECMO（veno-arterial extracorporeal membrane oxygenation：静脈脱血・動脈送血の体外式膜型人工肺）を考えます。急性冠症候群で、最適な治療をしても心室頻拍や心室細動を繰り返し循環が保てない患者でも、左室補助装置かVA-ECMOを考えます（図14）<span class="src vault">Resuscitation2025</span>。装置と患者の選び方を決める無作為化試験はありません。自施設になければ、早めに転院を相談します<span class="src vault">Circulation2024</span>。装置ごとの使い方と離脱は<a href="https://hiro-oka.github.io/icu-masterclass/resident-cardiogenic-shock/#s6">心原性ショックと強心薬の§6</a>にあります。</p>
+<p>輸液、強心薬、血管作動薬で足りない左室不全による心原性ショックが続くとき、こうした患者で大動脈内バルーンパンピング、左室補助装置、VA-ECMO（veno-arterial extracorporeal membrane oxygenation：静脈脱血・動脈送血の体外式膜型人工肺）を考えます。急性冠症候群で、最適な治療をしても心室頻拍や心室細動を繰り返し循環が保てない患者でも、左室補助装置かVA-ECMOを考えます（図14）。<span class="src vault src-m src-e">Resuscitation2025</span>装置と患者の選び方を決める無作為化試験はありません。自施設になければ、早めに転院を相談します。<span class="src vault src-m src-e">Circulation2024</span>装置ごとの使い方と離脱は<a href="https://hiro-oka.github.io/icu-masterclass/resident-cardiogenic-shock/#s6">心原性ショックと強心薬の§6</a>にあります。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図14</span><span class="fig-sep"><span hidden>. </span></span>機械的循環補助を考えるのは、薬で保てない左室不全の心原性ショックと、繰り返す心室性不整脈。</figcaption>
 <style id="cx-pcP7">.pcP7 {
   --pcP7-neutral: color-mix(in srgb, var(--ts-line) 24%, var(--ts-paper));
   display: grid;
@@ -8098,15 +8222,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p class="pcP7-transfer">自施設になければ、早めに転院を相談する</p>
   </div>
 </div>
-<figcaption>図14. 機械的循環補助を考えるのは、薬で保てない左室不全の心原性ショックと、繰り返す心室性不整脈。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Resuscitation2025、Circulation2024 をもとに作図。略語：ERC＝European Resuscitation Council（欧州蘇生協議会）、ESICM＝European Society of Intensive Care Medicine（欧州集中治療医学会）、GCS＝Glasgow Coma Scale、VA-ECMO＝veno-arterial extracorporeal membrane oxygenation（静脈脱血・動脈送血の体外式膜型人工肺）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の3つは指針が例に挙げる患者像です。中段の2つの場面で、矢印の先の装置を考えます。装置と患者の選び方を決める試験はないので、自施設になければ早めに転院を相談します。</p>
 
 
 <h3 id="rs-s4-4" data-level="basic">4-4. ROSC後の不整脈</h3>
-<p class="rd-lead">ROSC後に不整脈がなければ、抗不整脈薬を予防で続ける必要はありません。出たときは、薬を足す前に冠閉塞とカリウムを確かめます。低カリウム血症も高カリウム血症も心室性不整脈と関連するので避けます<span class="src vault">Resuscitation2025</span>。</p>
-<p class="rd-note">ICUで心停止を繰り返し、除細動3回以上でもVF（ventricular fibrillation：心室細動）が止まらないときの抗不整脈薬は、リドカインとアミオダロンで生存退院が26.2%対23.5%と差がなかったので（院外心停止2,451例の解析）、手元にあるほうを速やかに使います<span class="src vault">CCM2026</span>。</p>
+<p class="rd-lead rd-one">ROSC後に不整脈がなければ、抗不整脈薬を予防で続ける必要はありません。</p>
+<p data-lead-rest="1">出たときは、薬を足す前に冠閉塞とカリウムを確かめます。低カリウム血症も高カリウム血症も心室性不整脈と関連するので避けます。<span class="src vault src-m src-e">Resuscitation2025</span></p>
+<p class="rd-note">ICUで心停止を繰り返し、除細動3回以上でもVF（ventricular fibrillation：心室細動）が止まらないときの抗不整脈薬は、リドカインとアミオダロンで生存退院が26.2%対23.5%と差がなかったので（院外心停止2,451例の解析）、手元にあるほうを速やかに使います。<span class="src vault src-m src-e">CCM2026</span></p>
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
 </section>
@@ -8117,9 +8242,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>低体温療法は2000年代初頭の2つの小規模RCTで世界の標準になり、その後の大規模試験で上乗せの効果を示せなくなりました。いま残っている共通の介入は、発熱を作らせないことだけです。</p>
 
 <h3 id="rs-s5-1" data-level="basic">5-1. 目標体温と期間</h3>
-<p class="rd-lead">ERC・ESICM 2025は、ROSC後に昏睡が続く患者で37.5℃以下を36〜72時間保って発熱を能動的に予防し、32〜36℃にある患者を正常体温に戻すために温めないとしています（図15）<span class="src vault">Resuscitation2025</span>。</p>
-<p>36〜72時間という幅には根拠があります。BOXは、36℃を24時間保った後、37℃を目標にした機器での発熱予防を合計36時間で終える群と72時間まで続ける群を比べました。90日の死亡または重い障害は32.3%対33.6%で変わりませんでした（ハザード比0.99、95%信頼区間0.77〜1.26）<span class="src vault">NEJM2023a</span>。病院前に冷たい輸液を急速に大量投与する冷却は、ルーチンにはしません<span class="src vault">Resuscitation2025</span>。</p>
+<p class="rd-lead rd-one">ERC・ESICM 2025は、ROSC後に昏睡が続く患者で37.5℃以下を36〜72時間保って発熱を能動的に予防し、32〜36℃にある患者を正常体温に戻すために温めないとしています（図15）。<span class="src vault src-m src-e">Resuscitation2025</span></p>
+<p>36〜72時間という幅には根拠があります。BOXは、36℃を24時間保った後、37℃を目標にした機器での発熱予防を合計36時間で終える群と72時間まで続ける群を比べました。90日の死亡または重い障害は32.3%対33.6%で変わりませんでした（ハザード比0.99、95%信頼区間0.77〜1.26）。<span class="src vault src-m src-e">NEJM2023a</span>病院前に冷たい輸液を急速に大量投与する冷却は、ルーチンにはしません。<span class="src vault src-m src-e">Resuscitation2025</span></p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図15</span><span class="fig-sep"><span hidden>. </span></span>体温は32〜37.5℃のどこかを選んで一定に保ち、37.5℃を超える発熱を作らせない。</figcaption>
 <div class="rbpcaf3">
   <p class="rbpcaf3-duration">ROSC後に昏睡が続く患者：37.5℃以下を36〜72時間保つ</p>
   <div class="rbpcaf3-ruler">
@@ -8133,13 +8259,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p class="rbpcaf3-prevention">作らせない<span class="rbpcaf3-prevention-detail">（発熱を能動的に予防）</span></p>
   </div>
 </div>
-<figcaption>図15. 体温は32〜37.5℃のどこかを選んで一定に保ち、37.5℃を超える発熱を作らせない。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Resuscitation2025 をもとに作図。</p>
-<p class="figread"><strong>図の読み方</strong> — 青の帯のどこを選ぶかより、赤の帯（発熱）に入れないことが大事です。急性脳損傷全体を見渡した総説も、外傷性脳損傷、脳卒中、心停止後に共通する介入は発熱を作らせないことだけと整理しました<span class="src vault">ICM2026b</span>。</p>
+<p class="figread"><strong>図の読み方</strong> — 青の帯のどこを選ぶかより、赤の帯（発熱）に入れないことが大事です。急性脳損傷全体を見渡した総説も、外傷性脳損傷、脳卒中、心停止後に共通する介入は発熱を作らせないことだけと整理しました。<span class="src vault src-m src-e">ICM2026b</span></p>
 <details class="rd-ev" open data-level="expert"><summary>根拠を見る（表3：体温管理の主要試験）</summary>
 <div class="tablewrap">
-<table class="wide">
+<table class="wide tb">
 <caption>表3｜体温管理の主要試験</caption>
 <thead><tr><th>試験（年）</th><th>n と比較</th><th>主要結果</th></tr></thead>
 <tbody>
@@ -8159,10 +8285,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </details>
 
 <h3 id="rs-s5-2" data-level="expert">5-2. 非ショック波形と33℃</h3>
-<p class="rd-lead">HYPERIONは、非ショック波形で33℃が90日のCPC（Cerebral Performance Category：脳機能カテゴリー）1〜2を10.2%対5.7%に増やした唯一の陽性試験です。ただし死亡は動かず、fragility index（何人の転帰が変われば有意差が消えるか）は1でした。対照群は搬入時35.4℃から37℃へ能動的に温められていました<span class="src vault">NEJM2019a</span>。</p>
+<p class="rd-lead rd-one">HYPERIONは、非ショック波形で33℃が90日のCPC（Cerebral Performance Category：脳機能カテゴリー）1〜2を10.2%対5.7%に増やした唯一の陽性試験です。</p>
+<p data-lead-rest="1">ただし死亡は動かず、fragility index（何人の転帰が変われば有意差が消えるか）は1でした。対照群は搬入時35.4℃から37℃へ能動的に温められていました。<span class="src vault src-m src-e">NEJM2019a</span></p>
 <p>減ったのは死亡ではなく高度障害（CPC 3）で、動いたのは生存者に占める良好転帰の割合でした。「33℃が良い」のか「温めた37℃が悪い」のかを、この試験は区別できません（図16）。TTM2とは対象（非ショック波形か一般の集団か）も比較対象（37℃か発熱の治療か）も違い、同じ問いに答えていません。既定は発熱予防に置き、非ショック波形で33℃を選ぶなら根拠の弱さをチームで共有したうえで選びます。</p>
-<p>「重症に見えるから、せめて33℃」にも裏づけはありません。TTMとTTM2の院外心停止2,789例を、3種類の機械学習で解析した研究があります。入院時の瞳孔や角膜反射、ROSCまでの時間で分けても、33℃が効く患者は見つかりませんでした。個別の効果の幅は6か月死亡で−1.2〜2.1%でした。33℃が有益である事後確率は42〜53%で、誰にとっても五分五分でした<span class="src vault">CritCare2026f</span>。院内心停止、非心原性、ECPR（extracorporeal cardiopulmonary resuscitation：体外循環式心肺蘇生）はこの解析の対象外です。</p>
+<p>「重症に見えるから、せめて33℃」にも裏づけはありません。TTMとTTM2の院外心停止2,789例を、3種類の機械学習で解析した研究があります。入院時の瞳孔や角膜反射、ROSCまでの時間で分けても、33℃が効く患者は見つかりませんでした。個別の効果の幅は6か月死亡で−1.2〜2.1%でした。33℃が有益である事後確率は42〜53%で、誰にとっても五分五分でした。<span class="src vault src-m src-e">CritCare2026f</span>院内心停止、非心原性、ECPR（extracorporeal cardiopulmonary resuscitation：体外循環式心肺蘇生）はこの解析の対象外です。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図16</span><span class="fig-sep"><span hidden>. </span></span>HYPERION は、33℃が良いのか、温めた37℃が悪いのかを区別できない。</figcaption>
 <style id="cx-rbpcaa5">.rbpcaa5 {
   display: grid;
   gap: 1.25rem;
@@ -8429,16 +8557,18 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="rbpcaa5-conclusion"><strong>既定は発熱予防。</strong>33℃を選ぶなら根拠の弱さをチームで共有する</p>
 </div>
-<figcaption>図16. HYPERION は、33℃が良いのか、温めた37℃が悪いのかを区別できない。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：NEJM2019a（HYPERION）、CritCare2026f をもとに作図。略語：CPC＝Cerebral Performance Category（脳機能カテゴリー）、TTM＝targeted temperature management（体温管理療法の試験名）</p>
 <p class="figread"><strong>図の読み方</strong> — 上の2つの数字が唯一の陽性の結果ですが、死亡は動いていません。中段の3つの注意のとおり、1人の転帰で有意差が消え、対照群は能動的に温められていました。重症に見える患者を選んでも33℃が効く患者は見つからなかったので、既定は発熱予防に置きます。</p>
 
 
 <h3 id="rs-s5-3" data-level="expert">5-3. 冷却の時間と復温</h3>
-<p class="rd-lead">全員を33℃に冷やして冷却時間だけを割り付けたICECAP（米国71施設、1,158例）で、用量反応曲線は平坦でした。非ショック波形の883例では、最短6時間が最適の事後確率は約0.51でした（ショック適応波形の275例でも同様）。12時間以内が最適の確率は約0.81でした<span class="src vault">JAMA2026</span>。</p>
-<p>正しい要約は「6時間で十分」ではなく「延ばしても得はない」です（図17）。無冷却の群がないので、低体温そのものの是非には答えていません。60時間と72時間には1例も割り付けられず、48時間より右はモデルによる外挿です<span class="src vault">JAMA2026</span>。復温を0.25℃/時に遅くしても0.50℃/時と比べてIL-6も90日転帰も変わらなかったので<span class="src vault">CritCare2021</span>、復温の速さより復温後のリバウンド発熱を作らせないことが大事です。</p>
+<p class="rd-lead rd-one">全員を33℃に冷やして冷却時間だけを割り付けたICECAP（米国71施設、1,158例）で、用量反応曲線は平坦でした。</p>
+<p data-lead-rest="1">非ショック波形の883例では、最短6時間が最適の事後確率は約0.51でした（ショック適応波形の275例でも同様）。12時間以内が最適の確率は約0.81でした。<span class="src vault src-m src-e">JAMA2026</span></p>
+<p>正しい要約は「6時間で十分」ではなく「延ばしても得はない」です（図17）。無冷却の群がないので、低体温そのものの是非には答えていません。60時間と72時間には1例も割り付けられず、48時間より右はモデルによる外挿です。<span class="src vault src-m src-e">JAMA2026</span>復温を0.25℃/時に遅くしても0.50℃/時と比べてIL-6も90日転帰も変わらなかったので<span class="src vault">CritCare2021</span>、復温の速さより復温後のリバウンド発熱を作らせないことが大事です。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図17</span><span class="fig-sep"><span hidden>. </span></span>冷却時間を延ばしても得はない（ICECAP）。</figcaption>
 <style id="cx-rbpcaa6">.rbpcaa6 {
   inline-size: 100%;
   color: var(--ts-ink);
@@ -8726,14 +8856,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p>復温の速さ（別の試験）：復温を0.25℃/時に遅くしても0.50℃/時と転帰は変わらない</p>
   </div>
 </div>
-<figcaption>図17. 冷却時間を延ばしても得はない（ICECAP）。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：JAMA2026（ICECAP）、CritCare2021 をもとに作図。線は模式で、縦の目盛りは無い</p>
 <p class="figread"><strong>図の読み方</strong> — 転帰の線は6時間から48時間までほぼ平らです。非ショック波形では、6時間が最適の確率は約0.51でした。12時間以内が最適の確率は約0.81でした。48時間より右は割り付けの無い外挿なので、下の右の札の「延ばしても得はない」が正しい読み方です。</p>
 
 
 <h3 id="rs-s5-4" data-level="basic">5-4. 機器と測り方</h3>
-<p class="rd-lead">冷却の機器は、体表か血管内かではなく、体温のフィードバック制御があるかで選びます（体表と血管内のRCTに差はありません）。測るのは深部温で、挿管患者では食道温を第一にします<span class="src vault">ICM2022b</span><span class="src vault">Resuscitation2025</span>。</p>
+<p class="rd-lead rd-one">冷却の機器は、体表か血管内かではなく、体温のフィードバック制御があるかで選びます（体表と血管内のRCTに差はありません）。</p>
+<p data-lead-rest="1">測るのは深部温で、挿管患者では食道温を第一にします。<span class="src vault src-m">ICM2022b</span><span class="src vault src-m src-e">Resuscitation2025</span></p>
 
 <div class="rd-check">
 <p class="rd-check-h">体温管理で確かめること</p>
@@ -8748,9 +8879,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-note">熱中症と偶発性低体温の体温管理は目標も速さも違い、<a href="https://hiro-oka.github.io/icu-masterclass/resident-thermal-emergencies/">体温の救急（熱中症・低体温）</a>で扱います。病態ごとの目標の対比は<a href="https://hiro-oka.github.io/icu-masterclass/resident-icu-fever/#rs-s7-8">ICUの発熱 4-3</a>にあります。</p>
 
 <h3 id="rs-s5-5" data-level="basic">5-5. シバリング</h3>
-<p class="rd-lead">シバリングは、体温管理の最も大きな妨げです。4段階の尺度で毎シフト記録します（表4）。抑える手は3段です。温める、鎮痛と鎮静を足す、筋弛緩薬を使うの順に強めます<span class="src vault">ICM2026b</span>。</p>
+<p class="rd-lead rd-one">シバリングは、体温管理の最も大きな妨げです。</p>
+<p data-lead-rest="1">4段階の尺度で毎シフト記録します（表4）。抑える手は3段です。温める、鎮痛と鎮静を足す、筋弛緩薬を使うの順に強めます。<span class="src vault src-m src-e">ICM2026b</span></p>
 <div class="tablewrap">
-<table>
+<table class="tb">
 <caption>表4｜シバリングの尺度（BSAS）</caption>
 <thead><tr><th>点</th><th>内容</th></tr></thead>
 <tbody>
@@ -8761,9 +8893,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </tbody>
 </table>
 </div>
-<p class="rd-note">略語：BSAS＝Bedside Shivering Assessment Scale（ベッドサイドのシバリング評価尺度）。Lavinio ICM2026 の Table 2 をもとに作成（原典は Badjatia Stroke2008）<span class="src vault">ICM2026b</span>。</p>
+<p class="rd-note">略語：BSAS＝Bedside Shivering Assessment Scale（ベッドサイドのシバリング評価尺度）。Lavinio ICM2026 の Table 2 をもとに作成（原典は Badjatia Stroke2008）。<span class="src vault src-m src-e">ICM2026b</span></p>
 
-<p>シバリングは酸素消費と二酸化炭素の産生を増やします。冷やしていない顔や手足を温める方法（カウンターウォーミング）は、深部温を上げずにシバリングを減らせますが、効果は限られ、補助として使います。鎮静薬、オピオイド、筋弛緩薬は効きますが、神経学的評価を隠し、予後予測を遅らせます。筋弛緩薬は持続ではなく必要なときに使い、使っている間は発作が見えなくなるので脳波を当てます（§6-1、§6-2）<span class="src vault">Circulation2024</span>。</p>
+<p>シバリングは酸素消費と二酸化炭素の産生を増やします。冷やしていない顔や手足を温める方法（カウンターウォーミング）は、深部温を上げずにシバリングを減らせますが、効果は限られ、補助として使います。鎮静薬、オピオイド、筋弛緩薬は効きますが、神経学的評価を隠し、予後予測を遅らせます。筋弛緩薬は持続ではなく必要なときに使い、使っている間は発作が見えなくなるので脳波を当てます（§6-1、§6-2）。<span class="src vault src-m src-e">Circulation2024</span></p>
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
 </section>
@@ -8774,10 +8906,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>ROSC後の脳は、低血圧、低酸素、発熱、発作でもう一度傷みます。この章は、72時間の評価までのあいだに脳を傷めないための管理です。鎮静の選び方は、後の予後予測の確かさにも響きます。</p>
 
 <h3 id="rs-s6-1">6-1. 鎮静と筋弛緩</h3>
-<p class="rd-lead">鎮静は短時間作用型で、毎日中断します（図18）<span class="src vault">Resuscitation2025</span>。長く効く薬は覚醒を遅らせ、72時間の診察を当てにならないものにします。神経学的評価を鎮静で交絡させないためです（§7）。</p>
-<p>鎮静の目的は、苦痛を取る、シバリングを抑える、筋弛緩中の記憶を防ぐ、の3つです<span class="src vault">Circulation2024</span>。プロポフォール、レミフェンタニル、フェンタニルを、ミダゾラムやモルヒネの持続より優先します<span class="src vault">Resuscitation2025</span>。無作為化試験では、プロポフォールとレミフェンタニルの組み合わせはミダゾラムとフェンタニルより人工呼吸の期間が短くなりましたが、昇圧薬が多く要りました。低体温は鎮静薬、鎮痛薬、筋弛緩薬の代謝を遅らせます。腎不全や肝不全でも効果が長引きます<span class="src vault">Circulation2024</span>。</p>
-<p>筋弛緩薬は系統的には使いません。重い低酸素血症とARDS（acute respiratory distress syndrome：急性呼吸窮迫症候群）があるときは考えてよく、使うなら持続ではなく必要なときに使います<span class="src vault">Resuscitation2025</span>。SSEP（somatosensory evoked potential：体性感覚誘発電位）を評価するときは、筋弛緩薬の使用の影響を考えます（§7-2）。深い鎮静36時間と最小限の鎮静は、STEPCAREで比べられています。登録は終わり、結果はまだ発表されていません<span class="src vault">ActaAnaesth2026</span><span class="src ext">ActaAnaesth2027</span>。</p>
+<p class="rd-lead rd-one">鎮静は短時間作用型で、毎日中断します（図18）。<span class="src vault src-m src-e">Resuscitation2025</span></p>
+<p data-lead-rest="1">長く効く薬は覚醒を遅らせ、72時間の診察を当てにならないものにします。神経学的評価を鎮静で交絡させないためです（§7）。</p>
+<p>鎮静の目的は、苦痛を取る、シバリングを抑える、筋弛緩中の記憶を防ぐ、の3つです。<span class="src vault src-m src-e">Circulation2024</span>プロポフォール、レミフェンタニル、フェンタニルを、ミダゾラムやモルヒネの持続より優先します。<span class="src vault src-m src-e">Resuscitation2025</span>無作為化試験では、プロポフォールとレミフェンタニルの組み合わせはミダゾラムとフェンタニルより人工呼吸の期間が短くなりましたが、昇圧薬が多く要りました。低体温は鎮静薬、鎮痛薬、筋弛緩薬の代謝を遅らせます。腎不全や肝不全でも効果が長引きます。<span class="src vault src-m src-e">Circulation2024</span></p>
+<p>筋弛緩薬は系統的には使いません。重い低酸素血症とARDS（acute respiratory distress syndrome：急性呼吸窮迫症候群）があるときは考えてよく、使うなら持続ではなく必要なときに使います。<span class="src vault src-m src-e">Resuscitation2025</span>SSEP（somatosensory evoked potential：体性感覚誘発電位）を評価するときは、筋弛緩薬の使用の影響を考えます（§7-2）。深い鎮静36時間と最小限の鎮静は、STEPCAREで比べられています。登録は終わり、結果はまだ発表されていません。<span class="src vault src-m">ActaAnaesth2026</span><span class="src ext src-m src-e">ActaAnaesth2027</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図18</span><span class="fig-sep"><span hidden>. </span></span>鎮静は短時間作用型で毎日中断し、72時間の診察を当てになるものにする。</figcaption>
 <style id="cx-pcP8">.pcP8,
 .pcP8 * {
   box-sizing: border-box;
@@ -9051,19 +9185,21 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </ul>
   </div>
 </div>
-<figcaption>図18. 鎮静は短時間作用型で毎日中断し、72時間の診察を当てになるものにする。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Resuscitation2025、Circulation2024 をもとに作図。略語：ARDS＝acute respiratory distress syndrome（急性呼吸窮迫症候群）、SSEP＝somatosensory evoked potential（体性感覚誘発電位）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の3つが鎮静の目的です。中段の左の短時間作用型を、右の持続より優先します。下の筋弛緩薬は系統的には使わず、使うなら必要なときだけにします。</p></div><!--/lv-wrap-->
 
 
 <h3 id="rs-s6-2">6-2. 発作と脳波の監視</h3>
-<p class="rd-lead">発作は予防せず、見つけて治します。意識が戻らない患者ではROSC後早くから脳波を始めて72〜120時間続け、発作があればレベチラセタムかバルプロ酸を使います（図19）<span class="src vault">Resuscitation2025</span><span class="src vault">Circulation2024</span>。</p>
-<p>予防の抗てんかん薬は使いません。持続脳波がなければ、72〜120時間は毎日とります。臨床的なけいれんを見たら、脳波で電気的な発作かどうかを確かめ、治療の効果も脳波で見ます。第一選択のレベチラセタムかバルプロ酸は、鎮静薬に加えて使います<span class="src vault">Resuscitation2025</span>。治療の強さは、治療の目標と合うかぎり、ほかの原因の発作や重積と同じ基準にします。重積の治療目標は、発作の抑制かバーストサプレッションを少なくとも24時間です。発作が脳波上で止まった後も、意識が戻らなければ少なくとも24時間は脳波を続けます<span class="src vault">Circulation2024</span>。</p>
+<p class="rd-lead rd-one">発作は予防せず、見つけて治します。</p>
+<p data-lead-rest="1">意識が戻らない患者ではROSC後早くから脳波を始めて72〜120時間続け、発作があればレベチラセタムかバルプロ酸を使います（図19）。<span class="src vault src-m">Resuscitation2025</span><span class="src vault src-m src-e">Circulation2024</span></p>
+<p>予防の抗てんかん薬は使いません。持続脳波がなければ、72〜120時間は毎日とります。臨床的なけいれんを見たら、脳波で電気的な発作かどうかを確かめ、治療の効果も脳波で見ます。第一選択のレベチラセタムかバルプロ酸は、鎮静薬に加えて使います。<span class="src vault src-m src-e">Resuscitation2025</span>治療の強さは、治療の目標と合うかぎり、ほかの原因の発作や重積と同じ基準にします。重積の治療目標は、発作の抑制かバーストサプレッションを少なくとも24時間です。発作が脳波上で止まった後も、意識が戻らなければ少なくとも24時間は脳波を続けます。<span class="src vault src-m src-e">Circulation2024</span></p>
 <div class="rd lv-wrap" data-level="basic"><p class="rd-note">当院の運用：当院ICUでは、簡易脳波に日本光電の EEGヘッドセット（AE-120A）を使うことが多いです。装着は日勤のみとしています。夜間は SedLine（前額部に貼るセンサーで脳波を表示するモニター）の波形で判断し、発作が疑わしければてんかん発作として対応します。翌朝に、10-20法の脳波か EEGヘッドセットで確かめます。着け方と画面の読み方は「<a href="https://hiro-oka.github.io/icu-masterclass/resident-status-epilepticus/#rs-s4-6">てんかん重積のICU管理</a>」の4-6にあります。</p></div><!--/lv-wrap-->
-<p>治療しないものもあります。散発するてんかん性放電と、脳波に対応する変化のないミオクローヌスです（人工呼吸の妨げになるなど、ケアに支障があるときを除く）。筋弛緩薬の使用中は発作が見えません。発作や重積を止める目的で低体温を続けません<span class="src vault">Circulation2024</span>。</p>
-<p>TELSTARでは、律動性や周期性のパターンを積極的な抗発作療法で56%（対照2%）完全に抑えても、3か月の神経学的転帰は変わらず、不良転帰は治療群90%、対照群92%でした<span class="src ext">NEJM2022</span>。波形を止めることと脳を救うことは別です。ただし、ほかに不良の所見がない患者を選んで治療する利益は、無作為化試験では確かめられていません。前向きコホートでは、不良の予測因子がない難治性の重積36例を積極的に治療しました。6か月後に生存していたのは54.3%で、CPC 1〜2の良好な転帰は36例の44.4%でした<span class="src ext">Neurology2018</span>。心停止後のてんかん重積の扱いは「<a href="https://hiro-oka.github.io/icu-masterclass/resident-status-epilepticus/#rs-s8-4">てんかん重積のICU管理</a>」の資料が正本です。</p>
+<p>治療しないものもあります。散発するてんかん性放電と、脳波に対応する変化のないミオクローヌスです（人工呼吸の妨げになるなど、ケアに支障があるときを除く）。筋弛緩薬の使用中は発作が見えません。発作や重積を止める目的で低体温を続けません。<span class="src vault src-m src-e">Circulation2024</span></p>
+<p>TELSTARでは、律動性や周期性のパターンを積極的な抗発作療法で56%（対照2%）完全に抑えても、3か月の神経学的転帰は変わらず、不良転帰は治療群90%、対照群92%でした。<span class="src ext src-m src-e">NEJM2022</span>波形を止めることと脳を救うことは別です。ただし、ほかに不良の所見がない患者を選んで治療する利益は、無作為化試験では確かめられていません。前向きコホートでは、不良の予測因子がない難治性の重積36例を積極的に治療しました。6か月後に生存していたのは54.3%で、CPC 1〜2の良好な転帰は36例の44.4%でした。<span class="src ext src-m src-e">Neurology2018</span>心停止後のてんかん重積の扱いは「<a href="https://hiro-oka.github.io/icu-masterclass/resident-status-epilepticus/#rs-s8-4">てんかん重積のICU管理</a>」の資料が正本です。</p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図19</span><span class="fig-sep"><span hidden>. </span></span>発作は予防せず、脳波で見つけて治す。</figcaption>
 <style id="cx-rbpcaa7">.rbpcaa7 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -9355,19 +9491,21 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="rbpcaa7-footnote">筋弛緩薬の使用中は発作が見えない</p>
 </div>
-<figcaption>図19. 発作は予防せず、脳波で見つけて治す。波形を止めることと脳を救うことは別。</figcaption>
+<figcaption class="fig-note">波形を止めることと脳を救うことは別。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Resuscitation2025、Circulation2024、NEJM2022（TELSTAR）をもとに作図。略語：ROSC＝return of spontaneous circulation（自己心拍再開）</p>
 <p class="figread"><strong>図の読み方</strong> — 上の帯の期間、意識が戻らない患者に脳波を当てます。左は治療する脳波上の発作、右は治療しないものです。下の TELSTAR では、律動性や周期性のパターンを半数以上で完全に抑えても、不良転帰は減りませんでした。</p></div><!--/lv-wrap-->
 
 
 <h3 id="rs-s6-3">6-3. ミオクローヌス</h3>
-<div class="rd lv-wrap" data-level="basic"><p class="rd-lead">ミオクローヌスは、筋の収縮か抑制による、突然の短い不随意の動きです。全般性で30分以上続くものをミオクローヌス重積と呼びます。転帰不良と関連するのは、早い時期（48時間未満）に出る全般性のものです。同期した同じ形の繰り返しと、30分を超える持続も不良の側です。連続した背景や反応性のある脳波は良好の側です<span class="src vault">ICM2021</span>。</p>
-<p>Lance-Adams症候群は、低酸素の後に残る慢性のミオクローヌスです。多くは意識が戻った患者に起こり、手足を動かそうとしたときや刺激で出ます。てんかん性放電を伴う全般性ミオクローヌスがその早い徴候のことがあり、大量の鎮静薬や抗てんかん薬で診察が隠れると悲観的すぎる判断につながります<span class="src vault">Resuscitation2025</span>。</p></div><!--/lv-wrap-->
-<p>Lance-Adams症候群272例のレビューで、38%は昏睡中に発症し、その79%は全般性でした。「悪い所見」に見えるので、WLST（withdrawal of life-sustaining therapy：生命維持治療の中止）を議論する前にFzとCz（頭の正中線上の電極）を含むフルモンタージュの脳波を1回とります<span class="src vault">BrainCommun2025</span>。</p>
-<p>ミオクローヌスそのものも、それだけで予後を決めません。臨床の定義だけで分けると、良好転帰は5.7〜9.8%です。脳波の背景で分けると差が開きます。連続〜不連続の背景でてんかん重積がなければ22.2%、抑制やバーストサプレッションの背景では1.6%です（図20）<span class="src vault">JClinNeurophysiol2026</span>。見たら持続（動画）脳波で背景と重積の有無を確かめ、鎮静、シバリング、薬剤の影響を除いてから判断します。</p>
-<p>Lance-Adams症候群の治療はクロナゼパム、レベチラセタム、バルプロ酸で、Naチャネル遮断薬は選びません<span class="src vault">BrainCommun2025</span>。ミオクローヌスがあって脳波の背景が良ければ、数日後に鎮静を切って覚醒を試します<span class="src vault">Resuscitation2025</span>。AHAの2025年の指針には、ミオクローヌスの定義と治療の節が新しく入りました<span class="src ext">Circulation2025</span>。</p>
+<div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">ミオクローヌスは、筋の収縮か抑制による、突然の短い不随意の動きです。</p>
+<p data-lead-rest="1">全般性で30分以上続くものをミオクローヌス重積と呼びます。転帰不良と関連するのは、早い時期（48時間未満）に出る全般性のものです。同期した同じ形の繰り返しと、30分を超える持続も不良の側です。連続した背景や反応性のある脳波は良好の側です。<span class="src vault src-m src-e">ICM2021</span></p>
+<p>Lance-Adams症候群は、低酸素の後に残る慢性のミオクローヌスです。多くは意識が戻った患者に起こり、手足を動かそうとしたときや刺激で出ます。てんかん性放電を伴う全般性ミオクローヌスがその早い徴候のことがあり、大量の鎮静薬や抗てんかん薬で診察が隠れると悲観的すぎる判断につながります。<span class="src vault src-m src-e">Resuscitation2025</span></p></div><!--/lv-wrap-->
+<p>Lance-Adams症候群272例のレビューで、38%は昏睡中に発症し、その79%は全般性でした。「悪い所見」に見えるので、WLST（withdrawal of life-sustaining therapy：生命維持治療の中止）を議論する前にFzとCz（頭の正中線上の電極）を含むフルモンタージュの脳波を1回とります。<span class="src vault src-m src-e">BrainCommun2025</span></p>
+<p>ミオクローヌスそのものも、それだけで予後を決めません。臨床の定義だけで分けると、良好転帰は5.7〜9.8%です。脳波の背景で分けると差が開きます。連続〜不連続の背景でてんかん重積がなければ22.2%、抑制やバーストサプレッションの背景では1.6%です（図20）。<span class="src vault src-m src-e">JClinNeurophysiol2026</span>見たら持続（動画）脳波で背景と重積の有無を確かめ、鎮静、シバリング、薬剤の影響を除いてから判断します。</p>
+<p>Lance-Adams症候群の治療はクロナゼパム、レベチラセタム、バルプロ酸で、Naチャネル遮断薬は選びません。<span class="src vault src-m src-e">BrainCommun2025</span>ミオクローヌスがあって脳波の背景が良ければ、数日後に鎮静を切って覚醒を試します。<span class="src vault src-m src-e">Resuscitation2025</span>AHAの2025年の指針には、ミオクローヌスの定義と治療の節が新しく入りました。<span class="src ext src-m src-e">Circulation2025</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図20</span><span class="fig-sep"><span hidden>. </span></span>ミオクローヌスは、それだけで予後を決めない。</figcaption>
 <style id="cx-rbpcaa8">.rbpcaa8 {
   --rbpcaa8-gap: 2rem;
   --rbpcaa8-branch-gap: .75rem;
@@ -9678,21 +9816,22 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
   </div>
 </div>
-<figcaption>図20. ミオクローヌスは、それだけで予後を決めない。脳波の背景で分ける。</figcaption>
+<figcaption class="fig-note">脳波の背景で分ける。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：JClinNeurophysiol2026、BrainCommun2025、ICM2021、Resuscitation2025 をもとに作図。略語：WLST＝withdrawal of life-sustaining therapy（生命維持治療の中止）</p>
 <p class="figread"><strong>図の読み方</strong> — 見た目だけで分けると良好転帰は1割に届きません。持続脳波で背景を見ると、上の連続〜不連続の背景で重積が無い群と、下の抑制やバーストサプレッションの群で、良好転帰の割合が大きく分かれます。Lance-Adams症候群を見逃さないために、WLSTを話す前に脳波を1回とります。</p>
 
 
 <h3 id="rs-s6-4">6-4. 脳浮腫と頭蓋内圧</h3>
-<div class="rd lv-wrap" data-level="basic"><p class="rd-lead">心停止後の脳は腫れます。CTでびまん性の浮腫があるとき、瞳孔反射が消えるなど診察が悪くなったときは頭蓋内圧の上昇を疑い、頭部外傷と同じ治療で下げます。ただし心停止後に限った根拠は限られています<span class="src vault">Circulation2024</span>。</p></div><!--/lv-wrap-->
-<p>低酸素と再灌流による脳浮腫（細胞性と血管性）はよく起こり、転帰不良と関連します<span class="src vault">ICM2021</span>。頭蓋内圧が20 mmHgを超える患者が一部にいて、低体温中にも復温中にも起こりえます。心停止後に何mmHgから異常とするかの合意はなく、頭部外傷の22 mmHgを借りることが多いのが現状です。視神経鞘径や経頭蓋ドプラは間接的な手がかりです。侵襲的な頭蓋内圧測定は、慣れた施設で、治療の目標と合うときに考えます<span class="src vault">Circulation2024</span>。段階的な治療は<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#s3">頭蓋内圧管理の§3</a>にあります。</p>
-<p>脳浮腫があるときの輸液は生理食塩液を選びます。浮腫がなければ、高クロール血症と腎障害を避けるためにバランス液でかまいません<span class="src vault">Circulation2024</span>。脳浮腫が進んで脳死に至る例があります（§9-2）。</p>
+<div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">心停止後の脳は腫れます。</p>
+<p data-lead-rest="1">CTでびまん性の浮腫があるとき、瞳孔反射が消えるなど診察が悪くなったときは頭蓋内圧の上昇を疑い、頭部外傷と同じ治療で下げます。ただし心停止後に限った根拠は限られています。<span class="src vault src-m src-e">Circulation2024</span></p></div><!--/lv-wrap-->
+<p>低酸素と再灌流による脳浮腫（細胞性と血管性）はよく起こり、転帰不良と関連します。<span class="src vault src-m src-e">ICM2021</span>頭蓋内圧が20 mmHgを超える患者が一部にいて、低体温中にも復温中にも起こりえます。心停止後に何mmHgから異常とするかの合意はなく、頭部外傷の22 mmHgを借りることが多いのが現状です。視神経鞘径や経頭蓋ドプラは間接的な手がかりです。侵襲的な頭蓋内圧測定は、慣れた施設で、治療の目標と合うときに考えます。<span class="src vault src-m src-e">Circulation2024</span>段階的な治療は<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#s3">頭蓋内圧管理の§3</a>にあります。</p>
+<p>脳浮腫があるときの輸液は生理食塩液を選びます。浮腫がなければ、高クロール血症と腎障害を避けるためにバランス液でかまいません。<span class="src vault src-m src-e">Circulation2024</span>脳浮腫が進んで脳死に至る例があります（§9-2）。</p>
 
 <h3 id="rs-s6-5">6-5. その他のICU管理</h3>
-<p class="rd-lead">残りは一般のICU管理と同じですが、心停止後に特有の理由がいくつかあります（表5）<span class="src vault">Resuscitation2025</span>。</p>
+<p class="rd-lead rd-one">残りは一般のICU管理と同じですが、心停止後に特有の理由がいくつかあります（表5）。<span class="src vault src-m src-e">Resuscitation2025</span></p>
 <div class="tablewrap">
-<table class="wide">
+<table class="wide tb">
 <caption>表5｜ROSC後の一般的なICU管理</caption>
 <thead><tr><th>項目</th><th>推奨</th><th>心停止後ならではの理由</th></tr></thead>
 <tbody>
@@ -9706,10 +9845,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </tbody>
 </table>
 </div>
-<p class="rd-note">略語：ICU＝intensive care unit（集中治療室）、ROSC＝自己心拍再開、AHA＝American Heart Association、NCS＝Neurocritical Care Society。出典：<span class="src vault">Resuscitation2025</span><span class="src vault">Circulation2024</span><span class="src vault">NEJM2019c</span>。根拠の試験（ANTHARTIC）は、ショック適応波形で32〜34℃の体温管理を受けた患者に、ROSC後6時間以内に始めるアモキシシリンとクラブラン酸を2日間使ったものです。AHAとNCSの声明は、低体温を目標に管理する患者では経験的な抗菌薬を使ってよいとしています<span class="src vault">Circulation2024</span>。</p>
-<p>再灌流障害を薬で抑える治療は、どれも転帰を改善していません。ERC・ESICM 2025も、勧められる神経保護薬はないとしています<span class="src vault">Resuscitation2025</span>。</p>
+<p class="rd-note">略語：ICU＝intensive care unit（集中治療室）、ROSC＝自己心拍再開、AHA＝American Heart Association、NCS＝Neurocritical Care Society。出典：<span class="src vault">Resuscitation2025</span><span class="src vault">Circulation2024</span><span class="src vault">NEJM2019c</span>。根拠の試験（ANTHARTIC）は、ショック適応波形で32〜34℃の体温管理を受けた患者に、ROSC後6時間以内に始めるアモキシシリンとクラブラン酸を2日間使ったものです。AHAとNCSの声明は、低体温を目標に管理する患者では経験的な抗菌薬を使ってよいとしています。<span class="src vault src-m src-e">Circulation2024</span></p>
+<p>再灌流障害を薬で抑える治療は、どれも転帰を改善していません。ERC・ESICM 2025も、勧められる神経保護薬はないとしています。<span class="src vault src-m src-e">Resuscitation2025</span></p>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る（高用量ビタミンCと代謝を狙う薬）</summary>
-<p>再灌流障害を狙った高用量ビタミンCは使いません。院外心停止273例のRCTで、10 g/日は96時間の臓器障害スコアの改善を2.5点少なくし、腎代替療法を要した患者が10%（プラセボ1%）でした<span class="src vault">ICM2026c</span>。180日死亡もプラセボ、3 g、10 gの順に28%、29%、36%と高用量ほど悪い方向で、論説は用量反応を示唆するとして、院外心停止後のビタミンCは試験外では使わないと結論しています<span class="src vault">ICM2026d</span>。低体温、酸素制限、亜硝酸ナトリウム、コエンザイムQ10、チアミンを含め、再灌流障害を代謝で抑える介入はRCTでいずれも転帰を改善しておらず、ビタミンC以外の既存薬の転用も試験外では使いません<span class="src vault">CritCare2026e</span>。</p>
+<p>再灌流障害を狙った高用量ビタミンCは使いません。院外心停止273例のRCTで、10 g/日は96時間の臓器障害スコアの改善を2.5点少なくし、腎代替療法を要した患者が10%（プラセボ1%）でした。<span class="src vault src-m src-e">ICM2026c</span>180日死亡もプラセボ、3 g、10 gの順に28%、29%、36%と高用量ほど悪い方向で、論説は用量反応を示唆するとして、院外心停止後のビタミンCは試験外では使わないと結論しています。<span class="src vault src-m src-e">ICM2026d</span>低体温、酸素制限、亜硝酸ナトリウム、コエンザイムQ10、チアミンを含め、再灌流障害を代謝で抑える介入はRCTでいずれも転帰を改善しておらず、ビタミンC以外の既存薬の転用も試験外では使いません。<span class="src vault src-m src-e">CritCare2026e</span></p>
 </details>
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
@@ -9721,15 +9860,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>予後予測を誤って悲観的にすれば回復しえた患者の治療を止め、楽観的にすれば家族に届かない期待を持たせ続けます。だから主役は「拾い上げる力（感度）」ではなく「誤って見捨てない力（偽陽性率）」です。</p>
 
 <h3 id="rs-s7-1">7-1. 始める条件と判断の手順</h3>
-<p class="rd-lead">予後予測を始める条件は3つです。</p>
+<p class="rd-lead rd-one">予後予測を始める条件は3つです。</p>
 <ul>
 <li>ROSC後72時間以上たっている</li>
 <li>GCS（Glasgow Coma Scale：意識障害の尺度）の運動反応が6未満である</li>
 <li>交絡を除けている（残った鎮静と筋弛緩、低体温による代謝の遅れ、臓器障害）</li>
 </ul>
-<p>6項目のうち2つ以上がそろって初めて「不良転帰の可能性が高い」と言えます（表6、図21）<span class="src vault">Resuscitation2025</span>。</p>
+<p>6項目のうち2つ以上がそろって初めて「不良転帰の可能性が高い」と言えます（表6、図21）。<span class="src vault src-m src-e">Resuscitation2025</span></p>
 <div class="rd lv-wrap" data-level="basic"><div class="tablewrap">
-<table>
+<table class="tb">
 <caption>表6｜予後予測に使う6項目と、評価してよい時点</caption>
 <thead><tr><th>不良所見</th><th>時点</th><th>単独で決めない理由</th></tr></thead>
 <tbody>
@@ -9743,8 +9882,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 </div>
 <p class="rd-note">略語：SSEP＝somatosensory evoked potential（体性感覚誘発電位。N20はその皮質の波）、EEG＝electroencephalogram（脳波）、NSE＝neuron-specific enolase（神経特異エノラーゼ）、CT＝computed tomography、MRI＝magnetic resonance imaging。出典：<span class="src vault">Resuscitation2025</span><span class="src vault">ICM2020a</span>。予後予測と治療の中止の判断は分けます（§9-1）。</p></div><!--/lv-wrap-->
-<p>ERC・ESICM 2025の臨床診察の項は、96時間以内のミオクローヌス、特に72時間以内のミオクローヌス重積を不良の所見に挙げています。2つ以上の判定に使うのは、72時間以内のミオクローヌス重積です<span class="src vault">Resuscitation2025</span>。</p>
+<p>ERC・ESICM 2025の臨床診察の項は、96時間以内のミオクローヌス、特に72時間以内のミオクローヌス重積を不良の所見に挙げています。2つ以上の判定に使うのは、72時間以内のミオクローヌス重積です。<span class="src vault src-m src-e">Resuscitation2025</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図21</span><span class="fig-sep"><span hidden>. </span></span>神経予後予測は、時間を置き、所見を重ね、1つなら保留する。</figcaption>
 <div class="rbpcaf4">
   <div class="rbpcaf4-flow">
     <div class="rbpcaf4-step rbpcaf4-step1">
@@ -9791,12 +9931,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   </div>
   <p class="rbpcaf4-source">出典：ERC・ESICM 2025、早期WLSTを除外した多施設コホート（Crit Care 2026）</p>
 </div>
-<figcaption>図21. 神経予後予測は、時間を置き、所見を重ね、1つなら保留する。略語：GCS＝Glasgow Coma Scale、WLST＝withdrawal of life-sustaining therapy（生命維持治療の中止）、ERC＝European Resuscitation Council、ESICM＝European Society of Intensive Care Medicine。</figcaption>
+<figcaption class="fig-note">略語：GCS＝Glasgow Coma Scale、WLST＝withdrawal of life-sustaining therapy（生命維持治療の中止）、ERC＝European Resuscitation Council、ESICM＝European Society of Intensive Care Medicine。</figcaption>
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 段を順にたどり、灰色の2段で「始めてよいか」と「保留か」を決めます。不良所見が1つ以下なら3段目で止まって評価し直し、塗りの最終段に進めるのは2つ以上そろったときだけです。72時間より前の段には、予後を判断する検査が入っていません。</p></div><!--/lv-wrap-->
-<p>72時間より前に使えるのは、治療を進めるためのリスク評価だけです（図22）。早い時期のリスク評価は、カテーテルや機械的循環補助に進むかどうかを考える材料で、治療を中止する道具ではありません。最初の6時間は、年齢、心肺蘇生の時間、けいれん、乳酸やpH、鎮静や筋弛緩を受けた患者の運動反応、アトロピンを受けた患者の瞳孔、視神経鞘径のどれも、神経学的なリスクを確かには分けられません<span class="src vault">Circulation2024</span>。</p>
-<div class="rd lv-wrap" data-level="expert"><p>入室時の見通しには、病院前の5項目で付けるR-EDByUSスコアがあります（年齢、蘇生時間、バイスタンダーCPR、目撃、初期波形）。三次救急29,345例でAUC（area under the curve：判別の精度。1に近いほどよい）は0.91でした。ただしPCIやTTM（targeted temperature management：体温管理療法）やECMOを受けた例では、0.62〜0.66に落ちます。見通しの幅の共有にとどめ、ECPRの適応や治療の差し控えには使いません<span class="src vault">Resuscitation2026b</span>。</p></div><!--/lv-wrap-->
+<p>72時間より前に使えるのは、治療を進めるためのリスク評価だけです（図22）。早い時期のリスク評価は、カテーテルや機械的循環補助に進むかどうかを考える材料で、治療を中止する道具ではありません。最初の6時間は、年齢、心肺蘇生の時間、けいれん、乳酸やpH、鎮静や筋弛緩を受けた患者の運動反応、アトロピンを受けた患者の瞳孔、視神経鞘径のどれも、神経学的なリスクを確かには分けられません。<span class="src vault src-m src-e">Circulation2024</span></p>
+<div class="rd lv-wrap" data-level="expert"><p>入室時の見通しには、病院前の5項目で付けるR-EDByUSスコアがあります（年齢、蘇生時間、バイスタンダーCPR、目撃、初期波形）。三次救急29,345例でAUC（area under the curve：判別の精度。1に近いほどよい）は0.91でした。ただしPCIやTTM（targeted temperature management：体温管理療法）やECMOを受けた例では、0.62〜0.66に落ちます。見通しの幅の共有にとどめ、ECPRの適応や治療の差し控えには使いません。<span class="src vault src-m src-e">Resuscitation2026b</span></p></div><!--/lv-wrap-->
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図22</span><span class="fig-sep"><span hidden>. </span></span>72時間より前のリスク評価は、治療を進める材料。</figcaption>
 <style id="cx-pcP9">.pcP9 {
   display: grid;
   gap: .85rem;
@@ -10047,20 +10188,22 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
   </div>
 </div>
-<figcaption>図22. 72時間より前のリスク評価は、治療を進める材料。中止の道具ではない。</figcaption>
+<figcaption class="fig-note">中止の道具ではない。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Circulation2024、Resuscitation2026b をもとに作図。略語：pH＝水素イオン指数、AUC＝area under the curve（判別の精度。1に近いほどよい）、PCI＝percutaneous coronary intervention（経皮的冠動脈インターベンション）、TTM＝targeted temperature management（体温管理療法）、ECMO＝extracorporeal membrane oxygenation（体外式膜型人工肺）、ECPR＝extracorporeal cardiopulmonary resuscitation（体外循環式心肺蘇生）、CPR＝cardiopulmonary resuscitation（心肺蘇生）。R-EDByUS はスコアの名前。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の左右で使い道を分けます。中段の7つは、最初の6時間には神経学的なリスクを確かには分けられない項目です。下のグラフのとおり、R-EDByUS は治療を受けた例で精度が落ちるので、見通しの共有にとどめます。</p>
 
 
 <h3 id="rs-s7-2">7-2. 6つの検査の読み方</h3>
-<p class="rd-lead">6項目には、それぞれ取る時期と取り方、結果を狂わせるものがあります。順に見ます。</p>
+<p class="rd-lead rd-one">6項目には、それぞれ取る時期と取り方、結果を狂わせるものがあります。</p>
+<p data-lead-rest="1">順に見ます。</p>
 <h4>診察（瞳孔、角膜反射、運動反応）</h4>
 <p>意識がない間は毎日診察し、鎮静薬、オピオイド、筋弛緩薬の残りを必ず除きます。72時間以降に運動反応がないか、異常な屈曲か伸展（GCSの運動3以下）にとどまる所見は、不良転帰の感度は高いものの特異度は低いので、手順の入口として使います。瞳孔と角膜反射は脳幹の反射で、脳幹は低酸素に比較的強いため、両側の消失は運動反応より特異的です。</p>
-<p>瞳孔は、使えるなら自動瞳孔計で測ります（表7のNPiの行）<span class="src vault">ICM2021</span><span class="src vault">Resuscitation2025</span>。閾値は2以下を使います。欧州10施設の二重盲検研究（456例）では、1〜3日目のNPi 2以下は3か月の転帰不良を特異度100%で予測しましたが、感度は32%でした。メーカーの異常基準の3未満では偽陽性が出ます。陰性的中率は51%なので、2を超えていても良い方向の説明には使いません。用手の対光反射消失は3日目でも特異度94%で、外れた例は全員が縮瞳していました<span class="src vault">ICM2018b</span>。</p>
+<p>瞳孔は、使えるなら自動瞳孔計で測ります（表7のNPiの行）。<span class="src vault src-m">ICM2021</span><span class="src vault src-m src-e">Resuscitation2025</span>閾値は2以下を使います。欧州10施設の二重盲検研究（456例）では、1〜3日目のNPi 2以下は3か月の転帰不良を特異度100%で予測しましたが、感度は32%でした。メーカーの異常基準の3未満では偽陽性が出ます。陰性的中率は51%なので、2を超えていても良い方向の説明には使いません。用手の対光反射消失は3日目でも特異度94%で、外れた例は全員が縮瞳していました。<span class="src vault src-m src-e">ICM2018b</span></p>
 <h4>体性感覚誘発電位（SSEP）</h4>
-<p>手首で正中神経を刺激し、約20ミリ秒後に反対側の頭皮で記録される皮質の波がN20です（図22-2）。SSEPは低体温と鎮静薬に強い検査です（深い鎮静では振幅が下がることがあります）。両側の消失は、ほぼ必ず重い脳の傷害を示します。ただし感度は低く、40%を超えないことが多い検査です<span class="src vault">ICM2021</span>。系統的レビューのまとめでは約50%で、研究ごとの幅は表7のとおりです<span class="src vault">ICM2020a</span>。筋の活動がアーチファクトになるので、記録のときは筋弛緩薬を使います<span class="src vault">ICM2021</span>。</p>
+<p>手首で正中神経を刺激し、約20ミリ秒後に反対側の頭皮で記録される皮質の波がN20です（図22-2）。SSEPは低体温と鎮静薬に強い検査です（深い鎮静では振幅が下がることがあります）。両側の消失は、ほぼ必ず重い脳の傷害を示します。ただし感度は低く、40%を超えないことが多い検査です。<span class="src vault src-m src-e">ICM2021</span>系統的レビューのまとめでは約50%で、研究ごとの幅は表7のとおりです。<span class="src vault src-m src-e">ICM2020a</span>筋の活動がアーチファクトになるので、記録のときは筋弛緩薬を使います。<span class="src vault src-m src-e">ICM2021</span></p>
 <!--pcar3:22-2--><figure id="pca-fig-22-2" class="fig ts-fig pcar3" data-mo="none" data-pcar3-motion>
+<figcaption class="fig-ttl"><span class="fig-no">図22-2</span><span class="fig-sep"><span hidden>. </span></span>SSEP は、手首の刺激が約20ミリ秒後に反対側の皮質へ届くかを見る（模式）。</figcaption>
 <div class="pcar3-controls">
 <button type="button" data-pcar3-pause aria-pressed="false">一時停止</button>
 <button type="button" data-pcar3-restart>もう一度</button></div><div class="pcar3-grid">
@@ -10105,13 +10248,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </section></div>
 <p class="pcar3-band">低体温と鎮静薬に強い（深い鎮静では振幅が下がることがある）。</p>
 <p class="pcar3-band">筋の活動がアーチファクトになるため、記録のときは筋弛緩薬を使う。</p>
-<figcaption>図22-2. SSEP は、手首の刺激が約20ミリ秒後に反対側の皮質へ届くかを見る（模式）。</figcaption>
+
 </figure>
 <p class="pcar3-note" style="font-size:.9em;color:var(--muted)">出典：ICM2021、Resuscitation2025、ICM2022c をもとに作図。波形は模式。略語：SSEP＝somatosensory evoked potential（体性感覚誘発電位）、N20＝刺激の約20ミリ秒後に出る皮質の波、ROSC＝return of spontaneous circulation（自己心拍再開）。</p>
 <p class="figread"><strong>図の読み方</strong> — 点が手首から反対側の皮質まで上ります。波形の上段では N20 があり、下段では両側で消えています。消失は重い脳の傷害を示しますが、感度は高くないので、N20 があっても良好とは限りません。</p><!--/pcar3:22-2-->
 <h4>脳波</h4>
-<p>全体の振幅が10 µV未満のものを抑制、抑制と活動の群発が交代し、群発が記録の50%未満のものをバーストサプレッションと呼びます。highly malignantは、抑制（周期性放電を伴うものを含む）とバーストサプレッションです（図23-2）<span class="src vault">ICM2021</span>。</p>
+<p>全体の振幅が10 µV未満のものを抑制、抑制と活動の群発が交代し、群発が記録の50%未満のものをバーストサプレッションと呼びます。highly malignantは、抑制（周期性放電を伴うものを含む）とバーストサプレッションです（図23-2）。<span class="src vault src-m src-e">ICM2021</span></p>
 <!--pcar3:23-2--><figure id="pca-fig-23-2" class="fig ts-fig pcar3" data-mo="none" data-pcar3-motion>
+<figcaption class="fig-ttl"><span class="fig-no">図23-2</span><span class="fig-sep"><span hidden>. </span></span>脳波の背景の4つの型。</figcaption>
 <div class="pcar3-controls">
 <button type="button" data-pcar3-pause aria-pressed="false">一時停止</button>
 <button type="button" data-pcar3-restart>もう一度</button></div><div class="pcar3-eeg"><section class="pcar3-card pcar3-good"><strong>連続した背景</strong><svg class="pcar3-wave" viewBox="0 0 600 66" aria-hidden="true">
@@ -10133,13 +10277,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </svg><p>抑制した背景の上に、同じ形の鋭い波が等間隔で並ぶ。</p></section></div></div>
 <div class="pcar3-card"><svg class="pcar3-wave" viewBox="0 0 600 27" aria-hidden="true"><path d="M528 1V23H588" fill="none" stroke="var(--ts-ink)" stroke-width="1.3"/></svg><div class="pcar3-axes">各段10秒、目盛りは横1秒・縦50 µV</div></div>
 <p class="pcar3-band pcar3-alert">下の3段が highly malignant。24時間より後に、ほかの不良所見と合わせて使う。</p>
-<figcaption>図23-2. 脳波の背景の4つの型。下の3つが highly malignant（模式）。</figcaption>
+<figcaption class="fig-note">下の3つが highly malignant（模式）。</figcaption>
 </figure>
 <p class="pcar3-note" style="font-size:.9em;color:var(--muted)">出典：ICM2021、ICM2022a をもとに作図。波形は模式で、実際の記録ではありません。略語：EEG＝electroencephalogram（脳波）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上段は切れ目のない背景で、良好の側の所見です。下の3段は抑制した背景を含みます。ROSC後12〜24時間は良好に回復する患者にも抑制が出るので、不良の判定は24時間より後にします。</p><!--/pcar3:23-2-->
-<p>ROSC後12〜24時間は、良好に回復する患者でも抑制のパターンが出ます。そのためhighly malignant EEG（electroencephalogram：脳波）は、24時間より後に他の不良所見と組み合わせて使います。1つだけでWLSTを決めません<span class="src vault">ICM2022a</span>。</p>
-<p>不良の判定を24時間以降にすることと、記録を24時間まで待つことは別です。不良パターンの感度は、時間とともに下がります。12時間で47%、24時間で30%、36時間で22%でした。良好な背景の特異度も、12〜24時間（86〜95%）のほうが72時間（65〜78%）より高くなります。そこで初回の脳波は12〜24時間にとり、改善がなければ48〜72時間で再検します（図23）。鎮静はプロポフォールの軽〜中等量にとどめ、2剤併用の深い鎮静で良好な背景を隠さないようにします<span class="src vault">AnnIntensiveCare2026</span>。</p>
+<p>ROSC後12〜24時間は、良好に回復する患者でも抑制のパターンが出ます。そのためhighly malignant EEG（electroencephalogram：脳波）は、24時間より後に他の不良所見と組み合わせて使います。1つだけでWLSTを決めません。<span class="src vault src-m src-e">ICM2022a</span></p>
+<p>不良の判定を24時間以降にすることと、記録を24時間まで待つことは別です。不良パターンの感度は、時間とともに下がります。12時間で47%、24時間で30%、36時間で22%でした。良好な背景の特異度も、12〜24時間（86〜95%）のほうが72時間（65〜78%）より高くなります。そこで初回の脳波は12〜24時間にとり、改善がなければ48〜72時間で再検します（図23）。鎮静はプロポフォールの軽〜中等量にとどめ、2剤併用の深い鎮静で良好な背景を隠さないようにします。<span class="src vault src-m src-e">AnnIntensiveCare2026</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図23</span><span class="fig-sep"><span hidden>. </span></span>脳波は12〜24時間に初回をとり、不良の判定は24時間より後に、他の所見と組み合わせる。</figcaption>
 <style id="cx-pcP10">.pcP10 {
   --pcP10-gutter: 2.1rem;
   --pcP10-end: .8rem;
@@ -10444,21 +10589,23 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p class="pcP10-note pcP10-sedation"><strong>鎮静はプロポフォールの軽〜中等量。</strong>2剤併用の深い鎮静で良好な背景を隠さない</p>
   </div>
 </div>
-<figcaption>図23. 脳波は12〜24時間に初回をとり、不良の判定は24時間より後に、他の所見と組み合わせる。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：AnnIntensiveCare2026、ICM2022a をもとに作図。略語：ROSC＝return of spontaneous circulation（自己心拍再開）、EEG＝electroencephalogram（脳波）、WLST＝withdrawal of life-sustaining therapy（生命維持治療の中止）。</p>
 <p class="figread"><strong>図の読み方</strong> — 折れ線のとおり、不良パターンの感度は時間とともに下がるので、初回の記録は12〜24時間にとります。下の帯のとおり、不良の判定は24時間より後に、他の不良所見と組み合わせて行います。</p>
 
-<p>プロポフォールは高用量でバーストサプレッションを作りえますが、ICUの鎮静で普通に使う量より多い量での話です。反応性のなさは単独では使いません（表7の注）<span class="src vault">ICM2021</span>。</p>
+<p>プロポフォールは高用量でバーストサプレッションを作りえますが、ICUの鎮静で普通に使う量より多い量での話です。反応性のなさは単独では使いません（表7の注）。<span class="src vault src-m src-e">ICM2021</span></p>
 <figure class="fig rbpca-priv is-tall" data-private-omitted="1" data-license="CC BY-NC 4.0" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">参考図B</span><span class="fig-sep"><span hidden>. </span></span>highly malignantに分類される脳波の例。</figcaption>
 <p class="rd-note">この図は版権のため公開版では省略しています（出典の原図をご覧ください）。</p>
-<figcaption>参考図B. highly malignantに分類される脳波の例。a：放電を伴わない抑制、b：連続する放電を伴う抑制、c：バーストサプレッション。略語：EEG＝electroencephalogram（脳波）。<br>出典：Sandroni C, Cronberg T, Sekhon M. Intensive Care Med 2021. Fig. 6。CC BY-NC 4.0。改変：日本語の説明を追加</figcaption>
+<figcaption class="fig-note">a：放電を伴わない抑制、b：連続する放電を伴う抑制、c：バーストサプレッション。略語：EEG＝electroencephalogram（脳波）。<br>出典：Sandroni C, Cronberg T, Sekhon M. Intensive Care Med 2021. Fig. 6。CC BY-NC 4.0。改変：日本語の説明を追加</figcaption>
 </figure>
 <h4>神経特異エノラーゼ（NSE）</h4>
-<p>不良転帰の患者では48〜72時間で頂点になります。赤血球にも含まれるので、溶血（心肺蘇生、補助循環）で高く出ます。遊離ヘモグロビンの半減期（2〜4時間）はNSEの半減期（約30時間）より短いので、溶血が検査で見えなくなった後もNSEは高いまま残ります。高い値が24〜48時間で半分以下に速く下がるときは、溶血を考えます。正常値（17 µg/L未満）は良好の側の所見です（§7-6）<span class="src vault">ICM2021</span>。</p>
+<p>不良転帰の患者では48〜72時間で頂点になります。赤血球にも含まれるので、溶血（心肺蘇生、補助循環）で高く出ます。遊離ヘモグロビンの半減期（2〜4時間）はNSEの半減期（約30時間）より短いので、溶血が検査で見えなくなった後もNSEは高いまま残ります。高い値が24〜48時間で半分以下に速く下がるときは、溶血を考えます。正常値（17 µg/L未満）は良好の側の所見です（§7-6）。<span class="src vault src-m src-e">ICM2021</span></p>
 <h4>CT</h4>
-<p>細胞性浮腫で灰白質の濃度が下がり、灰白質と白質の濃度の比（GWR：grey-white matter ratio）が下がります。脳溝が消え、脳室が狭くなります（図23-3）。偽陽性ゼロのGWRの閾値は、測る場所、装置、ソフトの違いで、研究によって1.07〜1.23と幅があります。数値より慣れた人の読影を使い、読める人がいなければ遠隔で相談します。ROSC後1時間以内に所見が出る例もあれば、2〜6日後に出る例もあるので、初回に所見がなければ撮り直します（§7-3）<span class="src vault">ICM2021</span>。</p>
+<p>細胞性浮腫で灰白質の濃度が下がり、灰白質と白質の濃度の比（GWR：grey-white matter ratio）が下がります。脳溝が消え、脳室が狭くなります（図23-3）。偽陽性ゼロのGWRの閾値は、測る場所、装置、ソフトの違いで、研究によって1.07〜1.23と幅があります。数値より慣れた人の読影を使い、読める人がいなければ遠隔で相談します。ROSC後1時間以内に所見が出る例もあれば、2〜6日後に出る例もあるので、初回に所見がなければ撮り直します（§7-3）。<span class="src vault src-m src-e">ICM2021</span></p>
 <!--pcar3:23-3--><figure id="pca-fig-23-3" class="fig ts-fig pcar3" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図23-3</span><span class="fig-sep"><span hidden>. </span></span>頭部CT：びまん性の浮腫では、灰白質と白質の境目と脳溝が消え、脳室が狭くなる（模式）。</figcaption>
 <div class="pcar3-grid">
 <section class="pcar3-card"><strong>正常</strong>
 <div class="pcar3-plate"><img src="data:image/webp;base64,UklGRnisAABXRUJQVlA4WAoAAAAQAAAAvAEA8gEAQUxQSJYJAAABHLVt2zD2/2c7vewRMQGYzGDGRFAexFhKULY9bqNgiNNLOJDJHbq453egd8gEkks0XYRAln65nfzf92k2IgKS20aSpAkHMuByOC6BmVowH5AYSZIiSWv9NEoczI0OT/qjDnuoBNMvdlXlmGU8RoQcNpIcSaoXgZyK6rGnVvmr/z9Hl0UasCiaZEsq0Q+7FEOfBiyIoW+GFbK3xIz9OB1Pp+P0/JwGVOM4jftlKyR4bz/YW2LG5S2keLukAQvi7VJdIXuKzL21ValvR8wiDVgU1RUypujbavfWViX+ujCm2K2KSudr1d54S1FrLaRS+s7XlvXeYmsuzS4J6Ztdix4il2aXhl67ouIbXUV26Tg9beff27oxdV9vl97Oh3G/k6zdZKLjmH9vF+1i6bdPJuO6KNqTXCr94VxlnLfncqn0EUlk8sxaJj2cEMh6uR6OtS7VIj0ka1mqBXpI1tP9phOmwldcX0YxmsoKZRR3vDKwm/vJqjCSRSFC1/hyzSrAhQpD4pJAecckyhCkd0yCDGmiO6ZlQ0DPYM3WhzTTjG4ZC30G4xukyCLokvYNEhGSqKfRxYUkenMb8+BCJhVLWWQUmYqrjJGKqIyUip+MWcygJ6MHcjKCYCZrNBSyRsPmPpPxBKVsNHR5kgWdkXRBZiRhUBnZaFjnHo2Gbju9xthsuBvPITIHftF7jK2GTSYiD/hJH+BTAEBPCQA8RQDslAGgUwhATiWwbreM8XXadmhfgkvxE87jHdiX4GLEe9JAfgkuhQHgl+BiGMB1kMMAbOphgNVdEQOo7pIYIHTXBkDdRTGH6SCLOUgHXcwxOihjDtBBHAN4DvIYgBMJZABNpJABMpFGBrBEMmlAiYTSQBI1maY3REpp1kjOt5hCLgrMqRcF5mw06i4/G41aF4+WklFARohG4ehRjULRoxrVQ+ix7c9bOlD02DYCose4EQw9zo0g6LFuBMHp3Yjv00D4Pv3D0Hk+/cPPH53f9wIO1mXsfb8XcFD2/F7AQtltj41w2uMjnJ5GwuWJDcMGrYTDEV7C4Qgz4a7HTXju8XAt7vc0cS3u9zRxLe7t9FN2dvopezqpoR2siQ3t5HRFbHj7+erx2Vb4Uju6IHCldnRB4Om0dEHg5fRVngl9ledAamgHa5oL/cWAu1BfDNgLdRsbhg3bXgyzf5+hfd9LIfw+Q4P/XH85aLN4tnR2szqHGWc3q4MyPW7PnTi+jWnYQ383BNq3cHhDIHkLozGozvg8ojnj9IgknR5RpNcjYvQbWnQcUnQcSvQcQvQcOnQdMnQdKvQdIvQdGvQdB02WLr8Hag6U9r88Nei8LEHn5XpSQztY034ofIbT+4MFPsPp/cH12fyDq7P/cm0GINdmaHIblysCwHIsqumMQZ1NrbKDYLiuQ6FReiqB/UBZphArM4P9QGFmsB+oytDkdridKewHyl67p7AfKLI5DJfYKBpFNof9QL4NI+bbNGK6TSNm2zhits0jFmQWy52CzGK5k5uBNHIzkUZuBnJoZkYSEzOUmJmRHJqZgRw6tsyM5Akz72MtUMS0j7VgEbM6WMSkDpdGUodLI6kDppHTAdNI6ZBppHSwNdq47qBpZBSaRsIkm0bCJJtGwiScRt4klDfQxDtwYriDJ0Y7eGK0gydGVwN8YtyEs9yJm3CWOzETUCNmEmqETEANdHU2ttAkITEyiUiMTDISA5OMxIBJSERaE6fqncRU3ZOUqncSXZ39FqsJXV19ftt/FqW9XPdZlPZyvWdhEvvOQldn/yuoCV1dfX7bW5yWquDqcTmiq7P//pfHRW+nCu/VDHavI/62ewX/bPzvf/33v/7qryW6uv1y0FvcfhKgjUtKdTa1zt+f4mT2/vIbuGrT2SOoSWzi7ZeD7uL0+1Odg5x++a1zkJPZO4ipegcxTfaKlCa7RUqT3SKlyX4RktkvQjL7G4zMQIORGWkgMiMNSJ3+9QCiTkRE1ImIhDoxEdBqICYCMmMiIDMm8jGDIh8zKuIxoyIeMyriMaMiHTMs0jHjIhszipNTOJUQ2VRGhFPUnjAflxsVPxTN42VGA83jZUoDzeNlxqFkzJQIxkyKXMykyMXEFh9PT1bMilhyVqSS0yKVnBUvH5nkLBx+uaWS82QoOU9mkhNlJjlTRpIzZR45GzhyNojk3IOB5NyDgeTUg6+55cXizfsfdyhy+p8BwyGPl1uZ2SG3Xw63mf6MycEuAge7ChTsMlCw6wDBrgMDuxII7EoQsGsBwK4FALsUV48s7ILXE4HYue8+BGAXy/bb1bL5tgCspwLsZ/nB5p9cf7D5J9cfbP3JErLxtoZsuy0D06kD0ykEy6kE4ymyILCdKgsCFKz4mCAKlnxMkARrPiZoOLUOsZxSz5hWUxFWUxJGUxNGUxQ2UxTXBtf1buLaENz9eP9mofpnWF3y99qw2CjVEZtnZEcMntGGwRSHydS9g8kUvoPFBHaH622qj9i7F5AfMXcvoD9i7jX9kRtXr83jz7vVgdZem8WBzl6bxYHGXpvJgbZem8uB5l4jtZ272XFtViNOSu8Wq5rbJTul2V0SU+SQklLUZtS1ELmkrqKmo3erQqZTjYzpVaNi+tVomI41V/ESAKRLCBAuQUC2hAG1hoY8YWA6v2n1vxDnKSWO6LejVKr3l3Hbr5BEN1tI9d2wW4GJGVp9N0QEpb4bthryQaigUuKCRokMCiU26JPooE7igzaJEMokRuiSKKFKNhpCnkgRFPtu2Cafha/f9t2wTT4Lz7JuBTa62UIRf6wWiviDtZfDH669GP6A7aXwbyr7mgdwCwmysSxCLcFb0B8J3yIQH0lCRXtke6lsDyYqxslFxTfZqALXJKPKSJ5JiySZLUYGI6mRZF/nMHpYYfo6h9PDCsXXOdyG8fNgNyyw8uBIPh2YNAXLgyXJpCkk1vRorKa38+HJZNk2BQpdBcuWLAoOXe1VBKurwYq8mlkJioB7iALFdLy8BcxDNCiG/YjTOphDZChwWoe3y3GqD2kl61k/7odaJYU1NHnh3WWVJIUhD7AqWy+LHNCkYFfiFHgmheV3RwJNQsEsujsSaBIAwmKySqrCJILT/vmJxGZUI04OL4XUfzpO5hOJbsSuvOREGkL593Vn/IGVjrAuzdI8blp7OhV/X0u9ipcK6SmbYsVtLIut3SVf65qMlwrpzpqyZIHC926KuSwnW2sxgkqtKdYC2Rv0tahuirksu4VaZadYC1TboK9FdVOsZcm0kkdX26CvhrkpRqzaIbrvixX6WABWUDggvKIAAHBGAp0BKr0B8wE+KRKHQqGhCH0LeAwBQlpbvxwG4ByDRNUH8693LL+68Up34efr180vEP7f/a/178y/yX5z/L/27/Lf9f/Gf/H57/tz/i76Ppf8l/8/9H6i/zH8M/wP8R+5v5o/JP/n/2Hif8hfqH2Bfyf+rf73/Bfun+XX2PvYXB3zD7ofmJ/ovh1/N81P231CP6N/gP99+bH+R//H1n+6/jv0DP0h/2/8f+Yf0+f73/p/2n+v/ab4D/t/+6/8X+q/Kv7Df5v/X/93/fP8r/4P9H////Z97H/h92n7af9D3Qf1u/8h+YcL4EkUofuQnuPRfcjZbsiJapEt9Ti1a+9b64yI8nI3ddQ+zdue4Q4z4VN6a0GTekWDJvTWerUJswN/zegIHqgHsOd16tW3Fy2V2wXPcS+GJyoN3TO335/wJInwNUOVZtPqLmcmVUElVa1PQbQUHBGUL/RXAGiVa+Y2Ii1uu2pD/slPkw5Wja7uRYRumshrcVJwZZJYeVezuzUQQy1kfZyE5k/Hi40MxhaTp0VCfsadlzT7n2qYs1EBxu/HYopBnebbebTEmF75ToK4AzKx3kzXDbIsOEHvyNB7WP2f7DJ1T90t969eqNi/9YshNSrDO4mPagkW2V4cOwkekUvkMKuAnJp/FIvphaFdpRemiFG90VkOs0LF9JD6qmyOGn6KO5Jw+uTEGC2p1vCD5A4+O6UEmF8CSKSk7RcUgBszg/uShpbtXIGkI5RgQxU2a+yDh2KJAxiHo2z9VAhTKvqXWoDYtDtcN9niFCKXJIazcb5e+S6a2bPfLLMlGQ2owdPowppEHGFeTFED9omVrzk/pa9hyG+UVW79BXIPIq3rYQPj76w936hCuywFJE/0dgVRCGen0VtUmSnM8aTXmfdyiEK3dyPiaMPJG9ZDDFge/AUv7UOkisPT+oeZN5I2cuaCJdKwX+Uo5dwhVnHZDUY4A3648n82fhtD6DtPOKJq4bVbciPAp1nSDcGs93t4JDmpUq3udte2uuWiiVX/HVMCV5mXhBqKlZOt3y16maKRzIMA/F3qBL4hvTsXd0BSSht4rFIIIXrDlZ/HaTiojDif6G8QgxpjhSstW8itrhyqlK2p58/NVYK7bDY89PuRMA5WLfbHeIuKOvn51a38ESkb8PLmuZKNWqiWHZU1GusOqLgBlXRhGnkkjukBoOew+4+zkbGa6rVvBfMLy61eW7TKlAArgg6buRsX7Vl4ECh6rWi5SyP4wgUj8bAhnvdBuigYqKc6u/asiuD3H0+ORC9WAtDhE61pdpriFkhk+DyT0040NgdARAm/iqXe8rrI6rPfgZbYy4JJX7B43jTXgEfi0NOvtsb4ZMcQR4mrehsu14vMjBR0fnPyqvibGoV2ky59R3l7KiqHxJO/X8IgA8RphHOvetmn5Duim3ryvg5wbN+P8nk0bkRDDGo7Z+gB/HbC0D0uwBLX90LgXAQws8/PBy3X3ssAuNolkyqnHO8bhZxtX1PKHnepFq6lq46BmdSeDWRNkvl+G0iBepXv+kplXGbETVnbU05rY9DaWtustl1B91T7Rbucd6niGJ/pwejA45zCRWzpHy9rHNlYk5r/BIkeF7+Y1+A3Rxf55JCzH5I6cXOi3W7sg2692Ss0LKO3liIbE2IsAoT8EDu88uANJPfoqn4uiOiwZNLxWbCk+h80iBbD29MYf7V9j5oGplMvFLu3L4v9JxmuJJhKP/74BIn5i1PN2L8K2lcz+dNycGCjtZUMtVQEyD1Duyr0Ei+0UWhty/DgJsPZ1crBeqzEzyGO6kUFOgjOmfdTnbfYf/4CtNSY1/e11P8s9RmOM6pfvj39C2NjrwUd20s10VQTKNDhwhQ5Frv96Pxr60yvBovlAB7wtgO+3TAm+F99frgA7sOskPRei8pZ5q83UhRaGIMl2PkafXqakRhEDVOqPpUycbaQjZinoKRvyw0VqE1NQIPLu90KPiKIXQTmO/7Y3ZZd1TKVUawhm20m4w2zkiSyv+sqUAsInFf1nMiKWmf8zGI+N3PxKTzo9p2v237OeCeKC2DZv9kyxQUjLXG/jCXTfAZ2kC2Ujk3s3S7p5cLCkfsMKMuvFFF6mJmCMQM5+PRvf1gVW2Ha7v9bViShpNBmVkoYO/bvZ+T/i0OGSXhnq0RjdF9+4fH9FKOVrQeVZ8HjyXdaY147HwXjChJxA9pRsLzlLvag4DbPYfmdUh58hsZGEEcaPxBhRvJdZefVuH9VVnV4X4a1DwOv17fJpJFNKEn8f14asbytzgUsEEtteN/9jkJDTv6VeKxYQOVVVkcH+QWNHYkomX1vnLDprmxKpahF92ARdqbTO9rO/iFIPpHHst3wVje1yjgzfAO1voKIuUd0yR7aSwWKl5Cdc0nvyhDQjluh0ru5DeFfJZjm+PFMuq38xx5xQeEG+AeEMorviGl8BAgJak+PpwQSc3J3dLgUVYBVAzB7AvBL05g3dJbaKaJw/SWNgi8PDH+1bBWC4buPvSMqMx+REahSym++rsilRVDwGxPy+M4LDxKzZPca3XLbQng9eek4XuH2p7ynI2LP916T+J86iUTeO9cfOV1qHkUTrAuL3KTfyCqJf/cb3K6AjsFwPDSFg1o+leVU4DFiakGdEtvClw12c0aSwQa51BJDKip2wE4PT6DOxMoRf+7/MaHIfJey3duQyF7yqz4XfHOhtyaGnI5+ZJPtgCfUxyFwjOykf2XxW+uf8/vtdTuZkXLqRw5F7vv8lKuZ5S136AIw78CfVffhPp5YiOksHCxPKFAAjuRWVJCBSbaHBWD5wkUuZuR3gtuA1wnPs7KK3mLVAhV7dXxXMps7HAlzeyWdZZvlkm/putwGuGc0XcLHbCqkwFjD36I3POh4xh9mF0VqBNxP4DnP1MWNdeD/0y0rVj/xRDCX0ueD2uGQm2/eIjANbQkJZNZ/PmVOKiz0n9uwsUWQ0MDp4Qq03jMN3nAIj8B9ZBHc82Ke2kuHkuBesrbbiIGZzLWfuI8VMuBeXuuDbQHo93TrJild0gQINpXvw7+AKxgnzIfrvxRgBi+Sa4yAi2VBNPpegWaDDTHlXQUH8roHO4eHShYvkqjudcZXjBAW16kZyK/M7UzIhDGrExBRWoxfYAWt9/t9XiaibK4UlnBJTNZuvvEPL2Z5Lv99eEcS7w+9IBPdbenaQEth+u6jCTrKQpGxV6nkAD3rl9eExix4XCNKjqaMdasafHK0EoLNRNeFdIK35J25CWMtJvC1LX+3odEuu+lW/9RJZ/rzu7rymri1R9+AiuGq6nxBNzZpCKBn0HY45jAqj1HlwpoQU99LfZ2SkgrmKz7BfavRXhqe6vkBDAEZ3ydp8XTRt5gSKkJJwkuhtkxPfsdWXPFxqFHw9U0qkViZAbeUM4L8TcovnILh5MLqnq3fHeQ/qjDpM896+IX4B8MqBhDkZSF4BunI95J5fjvCEhItBqcqhS8f7pojGwSFEMQA8fsc+xNdns8EKCvwEWAKUbEg1KO21T7x7/0iep+QB75W5SYGuySXuTGQWe+jLYzK9lL5npEuZJKL7OcjD7LWfBQpC5yhy9a+dVslofrSD61FCOe0GOD99jy1dzkRx62sgrYe3wJYyX6xYoE8vxVqXC4dCAUejydxmJfPqbDTzxzq/SCm2mi4johdQWovabpqhe4qXDQNRo6dVYMQxYvhKGVp/TdWY240hj2CKEz2RAaXlNonMGTIRlR6LmWXQD19Ld3NkWnDw6xPm1RhDanRKCbzX0IkkAfhTzP6i6zWkaw9N5MEasxes8StWXjddv8V2/HONw/xzdFEladrgn3KF+hrsCUuCZ6uY/s1hiz128VbwfzR6vwPGWTPmR2M455EeaSzdCz/d1d4qJTQi1OckET+jo3QSSIASSvg2Hev9egsiUMqXEorDOxv1CNkuN2bHnnjD30mWGiTMseHweVTSTYZCrs8RwG+C2pFs6DKF5IJdtUFkuEq/AVKDkS5+avsyA9juEsR4DpiIvkTgWx+S5cwpZhhrMyIaLCAzhvDVcXXK596O9Imnvt6f/4Wzdf1APYyQEicE/acwqnIPRA6ptNDOD83g3y2rL5hvtd93NmVF0k+DjIojgrK8U+JT1GEQdsYIHeox7Z5SNkBLqCcGGiBzmRXRSfB7EbVum/QPZiXKBlk2Va1/qN/yTbLAw5KjPbeC+J4O70GxwtOEB5DAj+AMC1+Zo/i1t8+NGfzGmfNRo4CghfzXdLkXXL1BuqHSnRXdbmyUUVziIK3aLmWpDYLp24D8gSbB3ZDGizdqqR+NV8ldyi2Zh69djsRHhU8nnYvYCogHZ8Z6L3empYMC4eKVHzmfspG+mp5miffn1nIp1Gfgk6A7X/KOxv5+BVcj8AN326M2OPRqT5PwDu0xY1v3xB4PbRP3aZNq3wPidMsnCQe6uEaUX4USSBsIgUZJ9X+mZ+dE8xozmR/3oKxoBV/0Ok7rLkZfFh/0SkcwAG7sfg9hfWtJURrcfCPN0sGyKGrT1ZtwHZ+EBg6xjm/YtPdR8ONSfI5Ap/Y0UXmx3jJAoxcVaXJaoJxYlOhfr0VaB2fp/obzg1G352DnHUFa99AOUjeA/u0J2oBcbK1uRoy7vqHViIl16nI0jCX1Mda0H1Ho5atDqluAIo/pKNg6jVnCf5+7DOL7YRFvAYK975assZdwXPioPMz8VUUxq6y+SL7DnOfAQOCzPQktg4sWB04DFMgZuWpHzIJTqzgfUyk62XnFDUwRcRvQfYRpjXGlZ4pY/k1iGlYPaGudph+KSxbTo1jm9EtfsLI1kOLqwGpF5+2HDflZEv82mAVvDsZzg4+a/Im9IGOt22isG57YHUl9BHRjsbMD37gmdzJhEwP4wmB9JxxE/+V6PN7/s4gRaHLOeFgPE6x+hFIgPJ+mzcLjoLVHoyZBpQCLM+Fkqchkjr5ZOdHfiVnu7khWmx7J5Blu7jxJMnHypw+UaS8HgOjKoxMeqievCSVMjQc4OCOkviSV+rLeMZa09JWjmcIy4ld62oSttqt8scMP9vTAZ476jlTCcHMu71fzUmpg+J+7xt4xOEqmzs6HsXUIsRIZvQvZyW5Krpfenn8o8kJHf18k28lJSjLk8u27EU0GwJzesuZmfq8IiFYBRFMPhuRe1iuj4k94si0cRcHiukbJjpFiZ2HczLpQImT11NOND11qlG59eW7ofw0J1kjjkmD9LW/DXX9PkdWJtlOh3fPNdOJ1XhurEMiEvVOl4vJ94mw9iAYW906qo73XtfSjC9ja5ZMtmtWm6yOVjJzFp+SnqCl+CEna6Rpk5nbZCf6mG91hzOToa7BHp+r98eg/aq/UshODy+D3vH5e8CDPhAAANpe8Mt8np71LWTMiM4m2ai57wlIJaiyF8FRLb6uhxblaxiuXlsRoTn/cz+UxPFTNZCTbNrJzUE/KfyW4t0x4l6bjbk1m7ijoSKAsbSXGGTTq6yyySidPUCwOgqEHg/iDcHaQi9imWKZqBue0a7ILjjJMeVTSJcWxatI21IFdgrYvnLhShxaJF/QLe2qdaj2k1iOYue2KxaafOXNhob6RW5kjbDeL4Uc/jhQn44Wo70xQdWfLezUy1TfvYJua6N2ujQL8YlzgD+DSdCI2yLhheBemRYukq2v9HfPr7Cs0qhqcTjRRyvB0qLu9qtFW11I3z+x3SbWCsl8FyuO+qH855rZgyXxjqAhuznz60hDcq0M5rcZXdE1fUD3wbC/vNcqk8w4avXvEHQzga/Bg2MfY/OckhdpN4iJxO3NfV8ltw7eCF56bwmVOr3fJWPBf7vcrUbOHTcMvd0HFuXgXRqum3BXC7alKxquZToA1M9oRFkHNWkDCCBBBgQvj8OrOhxRYroQm4If7oJBW3rYcl8dWOUXzNWSU7ffmIVv4ePgaIjG0JjPDJo0fjtQ72GOT02aNdXAZlvWNPdtg907YGTTXxCS/Piajom6tnxoTdhn/V1LQuGfENL1QetFPwElLleRiIR76XL1C74Dmv0iry1UWCMv4wl9fZWl/IGqgzoZKhmCZTNI84I2OqCmf0h1JvpabUuE0rVBwRlCuF21Kd82mH3WSexTiil0DwYY+Yuyfbtn/wGMVPyZTJdsHRtw/XY13uCuV2aXtGiK5R27UmYIzImf58+oh3LLAmKgTlU+MQ0vY8OrLIXGUkYewBeRTvucZOlxzqvvmXWQRajpZgBLHtPD2AD++IAFjBRjRW9u6H4R6CGqDrGqiu2KW2otWm8DJK0LziRn3DsIWr7O7DDjymkENj4fGDpuxLcq+8rqD+3+umedmuWS4VKrY9EI1L/UF0e7okpo9Qf2sCxypvUYbB4Lmp+vGyFISbvxyqe8nkVvP1pip7ZPQAtmTPjQ8+p9sWiK/4DWORb6Rk9tTJkdhDvqlXn8373cSx2hYF7vNWqJX+srW70xf8Cu8uQk9d15Ay80U45mFQEz11uySNjefY7AuzQT1VsYxAviHT23DeuAMGDBHgIaokzymaJWZE8nUehgJ69QrPqFmtHL+1xaJtX/mvU9LRZQArfPFZ65BRUbiHHa0tSM1eQAjDUZcH89dbPz+KGBYsc6u4D/GjadA4sUqqoczQ6A8tT7qPuV1WmwVODJE4raDmplg3U6n/ynREObkzRv/vA5whD2wVvwgp2j9NUN1ND69DfTzArckIUa1haGq1uQmfyNL0TuviBlarD1xh5eLoU8XQhPK6laMOhonVi49A+kyu6+DadHYOZ0tP0O9PL0/qw2Cxx4RXcM9uNuys3//iws+iBnA8dC4IbbTyN++Tx/Ht2nSR8AfOl3peTI6T/PFelAup8Loi78XVJb9rl9ZwzF56nSm5aDGfVZh1r9t5seY/u1tsiYzE/i65CbjUjGc2pFwiG1HuDx/+UBfHnc/5V9cR3d5xTmytVDBG5+3HX1Fi7XA2NqPYi48K9ySu2xzijmug31o0gZBRyGDXsTRmu1oCn/KZod9v+GZlBVvfkQIbeFqe4W2sFnz1YhwAtxqZIixF/JNgfCUMe+PLVgBnYdMV+JTEsm3amjLb8aZte+1arSRnsxoQXgK69wxaw7V564ox4q8/Tf//M+twIMiQ/y3OsBR6iWb7QB6BLLtwIi2K32nhNl//hFUXDcDhHP7T33jpuZoYMrjQcD36wotZ4LKBOAKLyn1NWd7P4p031UZ1OOzFUQkBkB1VdoOFZWHSWqY5jcjsNWu/2WAIYCXceLQPfHVcPrJ5oElXU+v2oG/rPyypN6ZYqoQ6cxOzxYXOY1ASMJiDk424zGNwem+kts3bbNP9pC/EM+ZVndj4hkMAFhTgbCrJWBgNRI/r33MR03S2wadd0ZRHz1NGPzX0oyRw6n70V/gTxsUyJ2FKOEFnOMk4jUBumW6URHrB2fGNhayuDubIdx2hVIxoSm3lHiZoz21OMBOyszkvcIBrzMpg2j7L7sPkXPlUCsEYpeHXXpxQSaNE2D7vgwDIfCP4zlJaY/KQL1dVMp+My1EbNZNQcrsYpt0N3Mr+VExCB/eod9lXA96gOgDIAAwnNnFZeliIdYhwcKFc/2ZO9L+EWPaDJRCEZgmMu9JRJZvG3MQp21TuUSV5AdA7OQ3GBMl1vz5fL+6dUnulOOYKUTvIfBIepMp7pAPcCAtVNKiLEvxbUT5+73cfhvypMLk12LWL01bOW1e0DQsyXS5wYDArGVyoEg4N0ZI/mcX3ZMWWlj3Kvvydm9IM5rTvpe2PfmdXBKDOIiXpIktRtkmKav9yN3yOt0u2LRUjFFOdm0JIgrm4MVWOVjPi+cQyvVysr4X08Wu5o42vWyB68LVF77BiIKGV9k06fyvxwnCKbbF3KCDNwHg38OAahZ6pC4ke6CTZTlSXgnUKB4CSwpILqV0DEAEMARAYy1zAcd+gVVg/liQSk78EjIzfl9bKblN56NOYaXAQzPnpu7lAmw7g1aQw0MspuqbxSoBj0cq9VUtqdpf1IFn3iYzwWmPGhyW1D4ThD65jn5GUIlehfo8/vyskR9m2z3rt/7iquWhzPJaYD/+B1OlTZc9G2GFRBHeQ4Amr7n0o4UW2m52UTG/5e4H3+vtNrZB+Lkos4NPQFGFHsdAGJy1muIPezMPJvVhAL8EQ8EEXw2M/1AsVK9HkitRhotDN3hIXl0/KkkQPgKAqR7oNapF4BLhfQgjVJJWiFRHmiiXKKbyRrooRrqwpRm+lLMs3Sz6Lb+Pa2TadnTBLEShGgJS35HmygDeRp8eMAeab5Uoizi/1iEIRluv0zlIDQrF2XQ9hP/Oh/HreUdGyblNzAw1V7W7FqJRwNovWfypu7g8yI6baQRmK0236I9PUy95OVI7LJXGRQwMCVTXhBXm1PfLxbq394sfDMyVjlXNJ8Ix1nl6Nk0GudN080OQE9o0O8v2+2yXnQutdBfMY1emKYkf9vqKOPi1AeC/gnkTeekv4IWHG9EOiCbnUzOUQ89DLUNOgynQVhVkHc3twqT7dzDd5mar+odzAamy+8jxqOgkun/dQ62IEaUGPYg7C4yJXJdiIESYTuJ+zhfvb0DNXMJguK15Ov/YXuIEoC9vf0KZz9K1/Dbw5jJl3naUiVdH8IDKk5PlXBX8HtcPIOSTP7NE0y2FIYxxJRqknVFCAMTF0/N/JwllB3oOzK+nELxBu0JehDYPeao3dZ5aryu1iZalrqrJoGlHcs3QWr3tuYYeoy4bdrqPXyoxfCBmNzJXPXQx1N1bFc2t3q/zljwUKilAAsf3KMGH5ovwozplaNYG//5V+KlSGtYdTKcSxNmVX7cqpRz5xcT+S9QYdW1h49XPACtkM2g3jG928Hj7siTYH2dC8lfB1jcRjih22pzgsmFUHtN1WyszcBWw4b4po+IpW+ThkjTQMhw/PqfoTNPdzOCyOvubQeTlGHhsZYuRgNekkUK/GF7obniH3w7it9+fQZvurl09M9/Vl5zMI5WCLMmwAz5izcN/9/PB20ZZlBbeeCJhkXSUp77lvC6eSBRX3G07KC1DPjFpL5mTIFzfcioVAXxHtAbUxgdYfh2sIBPA8JUypQBAUT92mxA2mCa6aekAIR6rDpjkt3BQJO4x+BLe+u+eQdWEPHVhD0hx1xqUldKn3wr2jk1xa299BzjqZUrOCobeFoSRumNiqfXOFh1ymDxkuhVEPgQGqVUCG2p4xwSxFk2xKFDS+yDm+Z48qNtsx7zqhN105emjvOseJscZnKmNbXk1jt6SeQNw0PxpM4UvmLRMnB+41xHwiLg5Lgl8pVZ0Pap+o99MwUGkLw4WNC2pDljTDhvYcRypxOqeDMD/xzXfbiRVVOcWg2MtB+iQB1lLUokskcAdaS1XeAdO3dNzolrRS9i3DIAfN8nEqVyc/vbaUp8dPJL1moUguGCgrWRlmIM6BoeEW4at8sz7ERL4M1dLX7/nMHygx8ApfZLww1fA8rsP+tTRTgxSMzR0IZKnjXayVKeKFQvKgw2Fxx6Jpn1uUGZU+9JzgZ7lQs5IPZS5c4zwQ2eEHQ6vLUWV6FHVCF9ebe0D5BdYNaurIHlRf55fgVFnAYwLY75jTXccABn/82PzJ5B6tTH+tj0Z825fpbwpiGYdDnSJm75T2NESp0rQ41W5HSw1EYfLBfS3yTg8qxVJYtbCcHve/bOa6Y028wXj5PB3w7eIUtMtDNnaZcxy9jj0OIkFLneH3NgtjOaBPoU5NMN7FARqJg/VZh2os0AMur9MnccIGKEss7eL6Vz0KBAaIRX804bAQ/DqRHEO2afOd/vq3YCgvw/LJSWWmMEmAx2HWJkZhYUZtHV/rag0g4CpaxsdrP28rH1MaDPuETiRjQ4nQB9xw3xeh2Z54LrTPTjdWaTApZIEuPUCiRJeQsXsIhxMCeLSbEfd31ZGdLTMg33h1h5cdaDBvlii5lng0s2/PDD0rz7XuYuGLgPyS0/RABGbxQMbRCiLttXYwTcGbutwFBg6Zo5FHKdpzgfv0m/DH1sqzFvsQ0UVC9GN+NylwMsQo1h4mlG3FOAQxGqj6MkFy0/p/gId89oUd6h4cfWNA/M4tDb5NiqXUnM+VCagatfNmehPjieU8tWwMrt6SwEKSDsMcX+JgIQwOZi61fG4lnDUu/opmXc81Fhvk7wLx3y4m8UhBMFvD3BsSKsVZEP8tqFzWYc0bksPxOlYwqwJt1Fm0ylHe1xHcZcc44XN94sPAIoJ+RRT2SAQ9iZxv9tdy0V68mWOfviNNdj3b514DmXF3A8KtTitAvt2fILhtQHnYgDaG2dF+scVkr5VGG63802o56MZ9DeX4Y2cgtkBgW3Ptf8kDND+BOT0FxE+J5onMF90f7g2WAauLufN0PtJxjj2J6sB5bOppcKeJWh9/r5kmG+RRggzFjehwSpXq97yMjLYBkd35zOOkr2U5xIWUMGmpfyaa/s875zdOze9ColAwv2MoHbyXeoHrfZqarukJZQ7hkKU8XK6rpJoB8dXOTy8B5QbPDL50PbOgjdxc08f2wzm5iV5hXAyFBKBgg6BOsEmc0hjBAbwaWhJOO+HfRDVE9whs33k4+Lw6k65NEMtSbHt/yXA0DeDAqhgxYGqf9z+dbT2A2jtfECSlUFebMxnFMxZ8s5eDkl8iesCK3jMLtpwJqIGKk8hh5439D+x377WhqcfrN2+Nsx8qa6p+ZuciK+4wcYNGniG/uxnEJrg/EQ6I2R0KiSbMMpK7pVP7XLjbov9ZxHotWLK7rSpG3zANyS42KH7YjITwIk5dzWoduMMcZ4BqI7BWI+D8TUOm/c2BprlGChnvjTLv2EJGhNoEtTVd4MWrhpRnqfR7Omv+fiYqz9YIoejSoAxkGyOmSpb9EKgpze+TfNVBk6jT2ky7eV79oufqiKIKRlx9Za+wAO7u+0n2kHh9invqZLGfzlAX9u8TO6zmeK9dIx4wqWNaqprQJCpGAQMgfCt4X8Xh5CCAxHR2BpQAVZePcYjL5xMcLB3lcjNiKxuq6wFY8dDVNJz5NZQpU3m5WW+pIeptZfsGd5h0OLAa8uttpkFYcINXlgYmQd2alNiun9TUpBR9IZZXfkiMPTfDWgr39iD0H7jpiBR6F+wMd5XE0opUiNPLxIS2XcPPoNvY0doQbb4rbLMV7fZfUs5MngIWLdFjSpkU3UzISKsrw0IWtvDf4PVsonPb2sCzPbsyxf5Zkg+byOJN43AIbilTjDtYoTuwvnNhmNnxJtTdjzSnLjXwaxpdJEHeM/JdwBcH8ZIZERWk5FjgST5vEuOfWQqrapcnqhV3MlOnfQSAiOVnUvm5c2p5odVkUPQC0x4OpCB4R/tNfg8PxeU2a0XnDI+1uJ1yHs8Pp9hjv7U0C3T8yYC+xqse/DW1Kzt3boO+ixAwJVzX0QCDIZ2TDrI4VHPEpPv2A+GhZYRfWpTdDArvCXdkeSaYjIoTPBeTH1yKnjuFpp4j77RDeFDqDx5cAtPWLq6mBwUzIUdZYH+JAn3N1npVdBAtHOUg9d1B0l3eerFjnyK4f7Ufg9lTqXNWVlQCqXFMa4NrJfdxKeBNUBxnr0WXX16FgvMBvJKqtYDUmwc1LMx0OIZQuh2b/ubqDzYaule7wSAeeBPq57//4uUtTRU5Og58HuJFuHltwzTzte5fCRe4ETYGXWRs8aYg16QrjX3awDSmgJTSMG6v55vCBu0Zp/KTATTErlhShEkEoO2SHjoDeM64wqLKF5AVi+2rp//I/mU294mwOjUBU1UOk5H/u23EZSau/zS/JTeN+ZuiM8oBJKljFXKIWwuLJo4MqadV1ImsHoOZTfhPIckcPROzj512Nx5VQ+sPQiViYXAbmk0ApxqnwqK2TmYSMHWGlBQZU/6MxLfwa2NDb0PD5DWZuWrgk+We6OsjQqOrHBsqJMNlcyaGZaSq22/JyU7w9PnCRhoG5eeRZe3L3ZMK7Nrbh75Rg9VXE87xKdMoVl7xlaAjTb7U/KWNeQw70Do0MtUYM0MjaLNS7C51My4YVRGRtBO5IYeTjFDHtPDFhb594P5LIjbqGjrP/E1w8ViczB4J/DS5MMvbWaINVtBJvEw+Wp/Dt/TBbFgR7O/81I44EDEwGsp0EdorzpA0oAWDRWKLos8ZgXjkie0V52Iya1JqzVINz+gPEo1kYbZzzNz9lH0YTHy78nPlBHgLlI2dnLKL0oykyqMO4WWOyYO+HY/uwwvg5rr0xanuawXUCGzMuhus+baBwXLBCE1gpbis7V/5H7PMIP+IA99iN7afJ7jRIphpamYGHeOTpKH279yQ9bi4VvTZSypzDw4Shj3k42c3kAgcwJFGzyRhtTWKr6M34+v/feMGHdMVQ1IsuhAgg9DAFx6DujgAR0ddiTujnLFvNrXMNtMAENQRcRhB+0FRcAc42vxMemszhCTdtKynIT7kAHfMn9aYVMm31G+kmag8xnc+SsjFA+EuvPji5joA/IKwFl+XQgt+nHneWVdJLlbdB6j44UcZA2/lL3O+2FQECO9XXaM0SvYjhDKcGvDnw/nocpuVS9D7+JI6uR83Mo06qnzMUHwTPoZcLhUJDW7mD10o3H3uGqOxQ4iLJjlHlNHxSf5/ViuPZbims6e+l+3BKpo8RX05RsDbSnUe5stpJ1HFmB/rjcvCMoQKlAI3mjasdVay7IfORFqKECsyPhkxRtvBa3pr+HI9G9KWcsCxaT7IGRTnrRjPEXTD0+/jKUkYG0mFbJ41yQPOa19eKusJp7BomXEX9jxC/NE2HPUjTNbw2B61CQ3/Bmstacup6wFAgNblKIqVDFSZ4E9E2P4PMiGrmefgu886hGuxaM6mGALX44I3eZCdVbZlzjOn6AbfVOpgrTYVgG5PK341YPb+C+HQDqS/h3P2NQ2nn+F9b2q5XXvaLjSoY8BSmSv3oOqOgJG/i0V1pWf8keG877bJ9Nl4lffbIXjdHRF8W5gnu2lQ+aBNl0F9uUdpTTuqsyA1oaxxgpXIdtcvg801T/YBVUoM6mBU09qu7nLNEO2iMBHcWLQFN/kVeTmoCNEIBuPlnoCxnov/TH1IQAZ0rd6fGKfVp5/RrcVvkub15wxzg4TejdTMgPz7AzQ5FJeA9201DtH8cAAl+H8Nb21NU32FAK9d+do27y+E7GgLhEQNX/ODngzwoyldiBySFCgh7r0LDlrhG5Jh7GJJyqW+v7D8+reTAe10XVWzqj/+l5ED45gar8hV/39yNT1VvW3qEg+veoXh+zXte50LAb5naBViVDq38tF+GAMLuTLGsK8/Btl1X1qS05TVKcschsaJ5Me8ZTFhAbva4NoAuoMsIEJvXhGkFiXRLUdtPvyLIeiKx/i+/cCfqxr5Psb1ls1FPgh6vrM8qRE47ojJzQb02q0z1Ur0/Irt3k+xEp9VuVlvD8tMWYaaY/B04kxaDgDVYVcii7dhJFwuBn5FmMVSC4TmwnkFwz4IxitOn/PP2Exygpf/35ehP3jHq7zD7sAfersndxvHAxDqCENLrABwNMj7eiu211Oo2Xi1v4pvU7m/FXXqodSR+M9Uehekwh17O21YX+T4aw90M+A5Ud4cixWggHxA9Iv9jyiBHbbZ6lWNG9wHuK630R66DUqrewP6kRZhV08JqDu9f2SGUn3cfKqMY3x6A0pfNJuyNROhV/oR5RzHZyqnktbRqkLwXgZc13nGuwegdY9InLUxC7J2Ju3da/MrUiz/JHL/GZX0RkKO/UbbD2Fgua+RSNKL30jqdTrWuHxrHDR16WWUfad3faA038bKQcjH3k3ihx0Wry80oyJlzgcPsaCVGRgqpFKHDtSd5SR7i9ykjerML51C3Si1/2nuZiHzjMt58qEgU13kUd1mZYaYMzbULgoxo/w8pWq5dmXT+PxwPIBKF/eNDBbwvUwSRpN/TYZeesrx6CqKJzw4KuH0t4SAwKy1ZgGTCmgoVnAQxEbMO/DtQeFqnqFfn2Lf3IQcQX1QU4zmKQVVCRrQTzq/6yEwyJHwNDGQJ6UivcsIyJkJd1HQineQog9nFWy2mQU5TlYLlAGMcWtL5E9gArErHZ3tBp2gBNhjMyx9Vw8X1IWW/BRsK2oUhDw3Kb4ZgOd0Kvijq5WnZvkF2aIrEyik3IqrdeUqmqgeNzW8TRWqY4V6v6yvS+zhKUkOaa7xjikZz7/HVzdphaOwtP5oMkJqT80kS88Mkr2QYKLCKMaaY4SqiRnIYiljREfBGk0UWuQxRRC/2IEqiTf4mK7niFTU13GHThjezMj5foB1j8Bl2utMzC+un6rE2i5Sd79D3+bUw0PG+WIKiLj2ZSc0X5JUY+/2Y+IAGKUZzgZ/sNdq+EjexZmXobxh/4HJg9y+issb76mIVIwfsyhmHyC0E8W5MAJ/fpQGT6ouCGcQ9E/f1u2WhF32ii3UCinuYI7uxRTyEZQDaUg9iL75Ot6PsQjd4zK8Kn79y9xaEGuDg3LMKTUS1iLfPYaIt3Con2pXM68Dx/HcaSKL2GguN5AoEtQfJPKEfmLjyMSodEOtYCH4e16QRQh5tryjyMiVQadwxPbmckNrEqc+dHBuoQ/hVWqrAP57GzNjUuCUyH9dvSchYoGH218FC/fBiSvP6XJklfl7pv6Lf3pWnNJufHzaGzFKsnq7w9fvkMSOT10KCz817aEMoCQsi6SaHXACHAM5Domx71zc15DRbmBovcb6eMtkbuDHV1DqycA8C9bnQoAyCuxMu2hq8IgLoR0RuaZ2zMlP0Lu3Gpl1j6zSgd9pCHE+mliKWm3D4s0yXMWnxnCiVW2GrjBVpG1O2T7oeTl3RVaFU4LADwo8ml/P8mUoNzOSLLqWQiGjjpdNGMFprj0d/4LNEEfQurrMatgo3XsrEBiK0Y3Kd/hxNpDS3R+ydJwECVZvqTfMFo4eTbEx2iPIvRjk/QDMAARWN4dM56sQu5mdj0F8uGX7/um/oPL/ZaVs5UgA4Pemi/Mq1FKbv0EeoX5MZOCKQQb32EJ66no4t4DKXdlj4/Dr1JHTYHQdGVg7/kZOy6AGAKh9ZuoNlf/tAnBVLMb2dzE+VsV1QfuAmm1r0gZJvsqp1Ti1Bhyv53rqsor5m+upaan90yqOcsPkZsSyaUUbYE4yA817zfFBOs2T6UnhWeZDwL3q9IeOFpj5+I8ZxSEsiDF5c3+C6OO7rX6wZaVE2zEYGt2+9d78uI+96tEiu5BF1LZKIDjjUZQniuCJ0nSTtZvws+DQqvcr4EhHNiq0X2vTU5prCq91vIWpYjaKDv66+L4hhrhN6KX8/Wt2deMndSCtPJKm+3Xj1o4J+21LuzYDqVTymtwZnpKHtnUkfoN2RqhBlzv0QRRLP+7LZAMS0Gplzy78jHSn5oWqW4WjdJPOA0iCTsxFQ/YpRCp757FUgSWAj1MKq5h6OQmINMZi0nGfQkKygUplIyptgYNNexiiwRSX07oaRosjqiNpgXOR7u1BmDRTpq8APuoeyjEvV2tALvJvQ2t8/OEDMKta9Gk9o2CIvPHzs365zoDYAfNZuUrfHGJKjDs1e7z7kzbRVHSLPUGj/fi8GagNKzlmsKwqUu2YBS4axx3cKwBRdeogrrjTTJGUm7CS4df1+Ha725bbFV9b/1YxSZHqMFcKId9ekuLmmFc4OW2wtSoer3c6br8vzmJPYXHjNgOu+ovJw/m7pc6RWrncL5DMy2F1pf87zgdvG19Lie1tXsCzlaJ39VmdxW5TLj+J36Yw96SkuQqz/NdUtdd6Y+YeavgMDEn0aTkle3uNR94mxXTPdnd70I4a9yfmGqRoEClGDVtmTn3cvg6cC9uoFN2THtKvKXTBO1kW5GsyOAmktng4+Y2OuTBn37cIwBZkZFRY6aI79dW2ctqlWXSc4zC+jarkZA5MI6bGP4U0zYNYGsQfi+pOrrnKLu1C9fDegGU8vj/xdU5U63GbZn/cDyJCNYMgNGzNSOlrq4Jsn0sK514OiY3CJPfFb2MFnf1TxclcGwWWKBmXvKTNBIs4w6NVAryqfnBRzC8xl1bFMvqf1hD8+HS1/dk4dC1nqSlOvbsH2XPBxVnlN70nNxzzwr3gnNRuyhuC2q0P9XX/0mHx9OCisMj1j5W6Xo3QdGgSXGl+2hv7PbsUPO4sm5viks70W4JM0TH7LIVbH+x8BjGXdo+kO9GuX42//niIaWU1oPtJpRF+/9CCw+o9JdYm8j4BGdP2OD/yIfuTLDV/2HOG+i5gPMUh+nEQkV22B4n8+VLhFWiM1oar5RU+4dZYRg59DfLHzF+SY9dEWI8tm3MciXnojx2bImj3rcekD3FjVq3dvcOUqS5GXfefYGfDTj7Lmfy+UHw8GrPZplEUwlzjrW+EEq0O0Y/czkTbgZFVMaI5amrPB/lxpgYnRL6NyYGPAj5+pgvBtLRd890qDtvaBLW2U1j0LtgxKgzqezQUlk52f/WHPoKo+BkQdKOXUrO+lKYBNMFxANVfO5KfA/Wcg44DssvuMCzqDoHbcplBGMk+vZ4PjBT/duzZC+WK/SaEPuOgAb3Ux/FwE6ByW3E+5vtjNZV7i0yBmZZWHCTXhdwESBVnkM9H71l9W/WqwsSuwrn6dxrZcx9YvvUf7M3cEAE3wGelBLM9Ubr2CKIXsyOJe1u+LeEwaHwqLlENYriPhPFkAHXstchhJn3FiaBLQCyYQQMmLUVpfRy5aMr0I/YbJsB3AF0eEdRtwSCVbXT4Iibu4mQ0gF1jSuP1IbF6NwSUFFkACwJEgffEUtzlxYPShCbppHnLbpuyO6GwVNSsGT2oRS3zSdOi4eOIFSnKj3O8GLvhSoSztfJmLnQkX/txHMkM5wCYVJcoT2jxnah4K0HF1COoYLKN4Ru4Y6/7A2B7VTyC7Gdys23U4YJ3EP8lKRSS8tMKBvqCQKkweLHDvuxTQb/Okjse76ZfBep++khkv7RTmaHaq/rvbwOWdxnn6LKJj8X0FPhzhtU1nV5kSzEKdMVAHhlISYBbYH9rPrc41r1aWW+VhNFqVabLUnobPygtrJZ1OZE5S7nKpf14WFgSvphudHy8VR9QieF2fKTGG2zV3vnYu3Z0Z+1lFNg8jlhq6IMPfHCy/eapEXSVZEuynADC8noLz7SKRk2TinytKMAzpQuUwuaWMgM9IB7vl9MFTEIJhWj2BgP0fwtrchSLqY9GLjc//tLhqjA9vZQ8v0H1XtINYbZnG4C992UkhEKjeFih5NOY5pIsG1REkgWIw2TGmuo45Itzpu46pee9yeXGbBbsNGjzXjmehmYi5e2OWPIT2YYbufHw2go6PjTzUo+yOD1207OCHc2SBj27n34NC61tQFBm8tOKBC2Nb7UNYZyiO+mchXaySEWbF0DfdCZaNJwOrMMJYqOM5+qdXYlQtKGh+zuZhwS5PPsA3u2Q2Z2yzoWmK5dkqqDO9k6bjfiMl5SxMIaWFRUW7QWhzh3SYLohzHamgzC5lRnBi1cffGsgcUbOH/QO9VhNJ65vmwpsmnn42vfVbTs+9ZIvNZbAnNmArbOAGAgS4S0Ry32SlTVEopFixvhPkZovIUh/H+HVIS2rAVplV/qn8OPhZJWguk/mqqaW1RzQoe1s+x+kDTw/NZfRoF96tkTOsY3GFZskHyvDOfSGmL2TCd2SMaVB24XblvXvkAB8+qqP7rHpMaD50oeulIs/nHUq9XfQffeEMi+r7QaaOkzIKB9pdW3ASHOk2fEZhqxoViOy9DehoZ7+1sHnh7HBJJinMh6v7r0VaIWbWmZ6JBUUz+w23GK6HCUB2yhkWm+cLEeFMkyUb3ZjXATUP0MByjhgmtPuVMXY7L7qYQsFr27GOa7IjonwSckKTQKB8DQ0hhJf7dhH5Enp5f+Jd8N94fNQDD++tfUF/s+1AZCQWLothUhYsuVqaJ2F4XtwwwSUsundjP555AWVTkgztYl52s2WSxajiCAErcfgsP7JqVm5aYCI5BfSmLGsg3QSPHJFDwI/4t7dEK8XsjgGEZO9KoTG6USZZIgadtHD9JNRSpFgOfe8QMpIfV36MrSyn+zE3JqYSlWQqBJnLudEtaBQS9uuMPsXYnUJPK4QBMSimVxE2xT5FRZvO4ugglN/oAjnH1iVplBdhSYQya1yFszwa9EsSMc3Pkwdjao2oy6gh+SCsR92xa+Ecj9c6Z5GHXxTe9LmStO00LvQRIAiD9Bunpe8DHbxa0t7qhgbgjfEN1l6o/RCRCgXXnfhET1NkWCXpg1GDJu4tN76Nt7Ypt3Uh70dWM1YHbD5IZDqn7hbq5u9qf+GodfaKdgaLsasxx2usHSMDiPwmdyhDukT00mKKKLCYpX6ByKbo7jC7Y0SvYNMdDKO4H0xKuykNnBwJ4KdMVJ9AdzFnzOFKFE0BPCrcQl7rM7lPWs9Sf90DaEAAdUPjF0fnCWUmnEWk0CSMSBDQhZFWzLvnAEl7zNjUjONS1tegJ3CFrNN0GPQjTFhQcj9mgOrrJ214uJOMWan/fGlgNP4CoaFCC3FgadxHSLY+tajDPs1b6EHkoH0gM2AkvkoYLn9Vocb+diEqasiJYqIexFplr8ubSqhkfiC7h8umBdKj+qiY0IAd2cudZwm7op3y/dcIuoeSBz4CE+kYuSp5SfkAitrm0R0s56C0mujNZPNnB7szUXq4OtWr+vS+QNQCMZGZ7ixREZyIoj/9ggz9ELoCLkEwzEexpAw91l5Jk91jkjreU+bBI+q0a9EAuuYw1PEsWhZbFW12es5m+NmMBsZ2X0JsG3lJSal9bAXEzQRDj1CI1INMbCV7Ayyq/Mdv5wB55L7uhvTSmlHPop4S77B/Yj5EsCkLpXgBR1/s+SAD5E5/pTiZ+6wWRq3o+Vv/Xv+7cNGY+4X3LdqRsKdW8fvHsplUPYY6BiUIa37kfHdIV4FDPARisoK3ckDQRTPTuJP7oYxcrOLpNir+tmeqaww3Unb7PC4ksrvfbQ95vwglay6iuQASIW0JZgZSKM7JxGy6ALiTsLUEV0NXSNLOTs4Gb+IBsKAoQMnw1gusV2uVcAynYCDSconacss8+tYTDxrjsuB8EMEHjvpxZpskaUoLTooZ5itrB5mC8KxzGm/wxVOu+GDiK4IKx7UbWi1yNn3vTJEhfXUQ743uw/1zyQwBJYuh7YhTyDuc/WT9iGVQnLIGYgfViXeMHGSUUFlNMY7kUV6W4p6gC93Ce0vqHftu5rplYCjhCybxp88BndpMRRILPGBgOL49BjF1+o1KcAO04F+G4KtgNstTadhX5gTfJgcv05NS1nH9/bN2LJHChdnuoZ3jwTgO1YVDLExOMG1vD7o+FQ4rfsuvDztW2W2xtVhRerSriTmAJJ4Vi5mbuceupC3d0acgI1XAm0SC3RWpmPNoEFF3xw00vXpuGts+rfBeFgPJlEp4CLcuAsaNuuD4Bf9IwCtDirBuvZbX8UPKYJm5tfRDvtZVYgX6Jf/Eg3WuDlNSh6NS/zvHv95Cg8vN3o1Z7LD/x9zZqvs0CZbQWSFIf4N4k4RSOegjvEibuVYzDGHWdZe6uQWGLqffb6cSVVa/JA4OT0p4igv+XR9XBJI/ayG4YRtJLAjhJPBailgquiLUZOMlQHT8pAGxpMslC/738KiHEVVm80q5jzxfeEt4sBByew4Vkr2oHsHQMIm1h7IGDe999SmUY+a8wp7jSBt5lKBPjMc4KIeNTQkBnTjoTAmXG1+8aqZ9pR7ryKVkiqLx+4Dzlnf6OonafJD2/CpKWHxBVXtKdGDnDb0N5vU4FrrvrvJGAC+4XkLfsYVb+MGogewQdRMkRTuYOnmeYRB82n5pykkf9KKjOsO1fhjIUIV5215SKmziYELzD5Krz6XZA6zE/0RAYd0YzCi7gvQzs+1CepzqujSsWffG8b8OXl8KUuLih5UCw3J8gbs6HGqjuUCm1C5WDiZQZtkkyyF6UICtxBfWYKZweOnTLYwfeN3mGgETosjT0t0XgJ6WfUdJ7WwuJrApSYSk2TrgXj4uopkvVfJ7JO2s7LwKvLdedXsm08vFQqSlHCQYmjRH1laaUr2Lf8YlOiVQ/p+VJaorfP8dqozmGCGugK5FQXZr5mskLL9LeTq+uhDBSj7Ll169fHsxflvUGC0fCwv2AolzWS51pAMZrkl0FsUPHavLjfv56fQ9F0/CSl58xwVDehC1hfeL4CaOYINH8yyRaTDPhib7yI7iMq/hbGq1EiEURdrL063jeTzfuZ+atG4YCDNPFhgMJCAhQHGItIpKYj55a1hlPJk8a+A6gloDhiRjC9x5kSgIt8fkqlVEe7XxudDkrRJaulEtR+/EhjxuHJJKIA+dhSJsL5wCP8ismo3rQGidqa2QHycnEclFnQQf3KB3S8bz9uyXuzfyvSce06AccZ/NaBsnk/uXUA0BwifGcB7MvY+RouDz0pE/XuOcutz9OPbSYOZSL7+OH49UCiX8lBIJ1ojGy3OHILwxYutpZ352B6sinx4gaWkmj8znVqEPRKqYAt+xtzr9hXf4wuvLt/HjeKv5hVui0JsCde7y/ttUJnUhUcAY6pF+4/+djiXUdnBiTD5mqATKk2jqcfIgDF6WQf68eQTg5zJTS7veHkTtrXojxbv+KuOhVcbqJ7Cd3Anso9QlP0Mhsi9VtdF1XRWAdBeJuSUvUNl3W2sfIpA2fCLudPCHeX+jAOIs8SbLQ3lCttKZZAGLUhyOeCSMCXs0KXQMMUrbRLrNuk+wkpUx5YOT1S7RvqommgrzyZ3PiCHNCQGZeHOnmU1HCsGa2apMxTfsgDzZcjN8Sbh5kUQcQyCUVLwy7fR8Vdh+XYrzCTMNlTNNev3mH/Hv4/sppy8ohpcUM54UQKQ61c2lnXRzzyJwXg5wSttC1xKAAADuOWLGg4cDQRK/4CSIBqPuucdN0j4Z2ndovBjO/7TRwM4VnxKE7Y0TY2VTOSO2TI7BSp+2ZHda2XoY7Y149MeMslHhCsVQ3AsTUzIvzjdTMEaqIYAFy5eAKUACxPY3AmyzPbGwuKGzaG5RLhfbO9buqAq96s1I3YqnhWD+sg5n61hWL+lICBIL/suZjDyhfmxPjkqQhiT8UgEicS4JKrqhqCzwxyYqev+vXU/7fcxSC/LtgX4VG0ZxVtNEs4BIOy67pG4w9qnWHq99WcCKxmli9M9XOly/bjJS+UKnDKpgh98zwc+0W7H3Z+DbpLZPBYjqxZTSIMakZGRrEuZZy/xQtQoS7AgKoOxZMCg05G3pyO6BqLiO1hWvuOYQIRue7Yjc0Ss+YFBGab/wFTExuzCYxdr6xcarYmJkQWMsYhgLbgXdz42Ae37w4ZKrbDFqU7vm46jBQEQxo94KZoUUHHbjB7Se1RCW/ODNibSBrdPUzRDxj3OLDWELEVt1ForYZ1m8yw2lnoDHXHH5Z8XPyihVlvwD2NCQ93Nwx3uu/j6Ms8WvFQo/GYC7gOwf7L6kM9TxNpkZc6GK87yPMefac9wzdhknsiC/M9mtmkxMPPtQ3rlvUH7BZxYWbIl51ftkNfatTTJEV3xo7WeyjlCbfd/1AIfLU/b36mGIMnvmerShfFEeRsREyhqb6DimG2NmYXmB3XsGk/cHLoMpI1zMTNdStoWP8vMUZFEv72ETjyNJbM7peeAi898zwz4p4xa66Q77G+Y8fmAlHIVG5PaOYM3GBv09Skw8/uyWx0u8jIOUrIdIxFjV8jir7uO/LlKBaMD9n8XHQ4wxlv1Il3p8smsW5HjeockHbTOOZSDHr0Y32MhcK6S+PZb4K+MvuyXGX/pQuSMaFodI4FKz9TD7m7GoE79drgqBSleZ2iVHvLJLLJE1c0JWcaA0uTbzVLS74l5Pj4wnjTgt6IIwlmTBUE2DZ3wUe70DwiFTGIU30t74ZZoCD62tX9VGvcpQShOxZUHMjtpkRvI5dOFUMD4K9XRw0jwe7HVPH+QamMEAaPnhK+OsUp6Rk48Ltd1M/but0q8LslqOLPUBQLOFziKfpWd38Ry/8NyID1urm9y2ZgkLh93RTP+QmeQ7viTLcUpwVQx0/rIk7bm3vbboSoiGibTZOQeahUqpXYquEZs7ve+fBUdLWWVAnnfaeWODt3tq0O0D3kHB0gBl5wj2cd5A5ThmckDCnDEPEPRdnpbkNRT1iVIH+qgJVpPhjDvt/dq0slPREKkacBqtJLIH5u4tdtP3UuzZHNFfAjDevi1ESb6rpIg1D0I/XpR5z17PwMQEFw3KR4WIoIAG3AI2JohGA39RSBrWac/0i2fgTbyXqKiU3Y2UCSdg0+NPgGRsIZ4Q1EMmD3LpeO2ne99Ifa2A/F8f1bvvr6hqYiojfYRmqsL54vPkpfrtVbBFscSnz7sh5VRfEjIkCpPUNuRxVbxnvrIXzgWLsIO4n52d78iyuIrLWsR3WRXajrC4fY9wbAHS4GK+gxr6tVR6hR3whjUScYbn4VZlI6wV3T2OQ47WAvszDXr9Q0BXr7b6TZYrhxjwekU+XoVQa5TYcHx/DY0mmg4118wxt1lUDPj58uYKXwOW9MGdliUbqHE1iuMAOVEa5XmI8S4cZmGKeC1nP/SSFK5RMST637cEoPpfvyyEsHUfVrnxJmhdstppkbp73lCJLoyolkdI/6M9qzFBlpUNBbDFd//tvypezrmOt6eaYFNgNGQ0c2AbTRXLta4ikdygJAuN/HA5hnr0C0CKAeC/TUYB0sqWNTv5cl8UtHUE/j/2Aw5KiU/rfE1NX3tBqNfP7ABbNpGsaq7rnWGfF9ulHyMDL0esE8rG4wHt1UePJLfVj8U71ljnC/Y8KpmZ+59rP5rS3+aL7BeRB5NXJlqB/2NWrGWDOsFAwHRce+OnguH6DAGvovRToi/O8qZJQFvmLRycPFZXSAqCY/QM0T7jpGATog61+cK50Dh7jjeMhYz50ayKB1+BuWWJkjiUlIEQtgxYti2NxkZOKqz00VsmM0MEoQmQH7mKCAfStv6CjlLoEnp5zbKeTwxdRXeobW0nQnyoViKOswz1D7juzDVQoa1l4mHP2jkAMFMpuY3fQ3s17lEh+8ugdYbrSolW6G3tuB0UapJ7QPOb8GRPzIaiCgy4U58eev+0XxSUs1qKeRBT/vJtjsSgD6CGkekI6pJnj5JRDZjHnRMhW8G1CEGJtZRUmBadlv5wamxnzRJap7qkozhWvbsjIkgez0VR4MlXnFBhBtZCIHbv9PDdSwumch2wMxlfiRhlJZZ/N5D+925khABIcofcXjwrsMX7TDowZ6X9fICZ+1BuRdTGUnkA0A44CO/xgnUZYjsX21W/Ko7C+JsZGGzcwVgaMwIJ8fM7SmIXwZ8p41vk0/+pDdAqlmFqnBBWM2AGmbN1GLSq62QLzkuJtNofz2TF4SSRmIlaiDrGHlF62u2f5VDCkfxwkeZlbIvnZ355Vppk+g3XTFe+51auZHNb2QxtJgn2i7CHVRMSCJ4lJ6Wt7E0mAXz63gbj1zIned0k6lqN4cZEKgryasp0z8a1wR1bJ92iz5rR0wCxMaJtmE69XVgFLDn+nYurzbR8vHMSG5IJaqs/YvlXWUuwoM84Vf3I2j8C6ERClDTqXqUVlReCn+XFyJwntVI/rD7zJvb6jJhz2yK0WORLGvUtMBrtGXgoz8vkYYH3OuQZDqke761fyHZnNUTepKp5ksF0uuFtbhojt8JysIOQnTX8EgX08JxYba+vY8PY6/pd6T7m0OR4cGqzM+5ARwdlEvRkLanH1Rm4iDuRvjAh+UDecX5nkJ2F/OjT2IUYhJ1nWj+ibuGAwZUCdx6Zl2kqsBqjYjmBJuoasH6SLoPxko8PzbrohAMnTcZFZvx7JGUGpKlncbvQb19dn0qRhbvAVGTAJ0MDr8uYtfnOAEyiOINW4V8o71b6FsCLAE7XnDYnP1xppsx3DkM84lmvq7fmYzTgxUDCjjO1jZzAv1Bhi86XVzpqCHiLhnXffeQSie6LmaxdYeq0MZWAMRSWQaaie+gTc2uopdVvXsPEag7hSZblU020qjaNogE2ppohhUaUQ5F/6nMWlv5hDN3MuW+mDMm4AP2/hcdLXCkvDeQTy0y9l29f9bM7Tui7r6dqTauE1bPvjFOeurMQ2cZh6V8uYBfYevuOw63X2fvpIaZyVTXNpSlhqdrxzBM1FSitGNjQ9HZMCZba5cJi9uUdfYGY9GQrYn2zWONBJVeISTG5Y86TaIHNFkh5DOVhVdETUml1gEoYxdvFPhkxPcx2vWiJhM3lKZGKcUryQGhfokGNMfGOPD3c78jG6iwwQkcx7q2icxJDeh4DLfrikzMLlgEG3qXsd0jfdOaPyLuALNHOtBAeob5IDi0ugWF/fYvVukX7Y3u/DO6I0VXluBIkNwtYpX4uqV9TbODVEVz++O72m0St2qASp2WqrU/UzcvrQiVF/2esa5c39MZvuuMLn2QGJ9MXUW7ZnlUgcjM/f1PY2ARo9dfmt5NRiTn9dwjKSSfUlbWrtoM61lEgj1R7+nPHZwtPKrs97tMB/fgNxwEFsw/d7O48NVR3W//yosmAV3EJaD2AVGMZV49YcDIMtt1hbbnML0T4Qd+KnNvVywjcm+iUNYFw2iBvMSRSetPkoj8PmAdkn49f7ANuU9UllERhPsN6jrZO9HlGP8Jwxjq5mzmu4uBcYCtbjG7pEnt05u2dFACG/9hi3qUI2g1NX8MedS8P31YFfn+AAHXWENudl9WtDw9lsv+Nhc4WnytlC43jZ/JAW9X3dIbNi6NoRylxbnTE7MtlKDYNelCiK3BgNl2CpVjtG8RxLF08spQMQrE6E8XUtjNYM3iy8jw0c4/5yE96n7b5+YcSdvnxWP/yEUSEUndSBJ6kJREcNxMjh85HcOvNRlod9PGgP6tIFguAj6OYItTkre3NCKnCCRg8r9TEgcGxE9qZCaM8/jYt7Uc3wkuOdTVPrPcfo0RZCq/kbW8IDQFGpTJ0knuStWuhiZUfb1BQSVIj3f2SJDJKsoxv+KuudH0X1GCkKKaTQmeEoKahQRc+5pgV9bcSDeO1gozFnuFP35gF5Kvj4ty7jjeKrvFUJZrnoezDT8ERAnldoZsbI+iYUYSDcoX9xDQfalMcWRTvxKzv2ScwhpM4sNeWGv1YGTZgVg+aodCyPNnUkgNeECP20WqNgjrdLUydqgoJq9zNiqwqMwxzUTzvTpIbm6A2I5eSh8DP0nEeoOxmQ8xShEbeHfpzGgP4LDsyZYJ1rC8mBYpq9n/iTsu3yxKnqSEt7PajbiaGz5eo0iaGAQEc9QrZmUMbHzK9Oz8dF9IyIydaJNGwfARdk5Rj8J6G7ddzlKrrh5UBIZY6HvrDMPjYlVgo8lZNKVZhf1jPf71iNVKeP8tZtlz++/4U6fS1Inw25FhkoFj8d8cRyIDRNhT57endTclpLZf4yy+Vr9c3vrFBVkYyGOB0unU0GbuSB+rZLPrdju8e6mzrQCc3xzjTIwDyt+f4RulCqLsucbJC1OPKG33NMhTBDrWWGGN72m+dvkO7guv1oor7zoZvDwyAbT+F9qPlVLMmbHaTjyErrQaDAO3E4IMJlRd/rRHWqJbyFHw3nCEwaoOjnKW6de/MUYY7UUTmP60upNZ4eSLNsDvQ1JBTv3Qes1Lp8HPWxpGhRM6GyE1olhJm2pzfFZY0ll5u80lybo15llNCJdpfwZhhJPi3OQHjWbeF8d94XqS/mLK8LqqPOBG9VBNZQYxjydjUcLOJwP7XemtFuUQ0ueGfol0sgsP93bBzT28gmCW+gKyLlhR26frRgzcjgSAsT0AvZxfnSEmHst7mBLtZrRkzTBx7bNqMUR7Akv4a4FVfhB+yPZ85L7C+9tTf9mXFjcqs+mtVKwPIu+pWaSbT9720FPIHXoPK9OdTF7jM8dfWlmjEneDHExWMl1pGcoD77jg95XXZZ5oZGXUBxgTzvgcYsnhLq9SuM9oEwLmEkw51ijixmmVgqGEaQT9wk8KqTRdGpVwrbXtoRWBr9byl4x9XRkLKIjXRIVVbuQsbiEiLPnIXpuK9I0LlsfcMDXxNa3dJL58/pRBtmzP5Eo4RvL6zSwCIXOJyMKrxGQQfNMtNiDdJxuaPPb5yRkLqIaq67Q1DsNHVIYFc420VkLUczOchPhQ/ZqvYOue9e6aeclesVMGxrEyXznRsnwm++QWYDlyon6estaqGoC5iVyjWG/t0daEW9VuIfCrX7ynBH1m4qAZO6Cy4ks47gaxtf0DAQ2Cam48WNhXo2V0n71IAzdpJeYEQc8oSTlgOciA7kSTSYdewOViGXZ3k10epfzVArJb7n50AsXJHsGJ6ycKBeEPBscXSXwD5vACd2V33bqnEjxG4VIgaNxDxfR2pyuYItdN/4InQrQv8ApeFgkdmQspbxmqpttbw4Etuw6pUEPkW+Uf2g90Z7zhoH51OraJbgrAMR0V2UTRAWw0gy/GQuEb6GLn5Bxbf4Zm5wo2lb1SuNr/WTPknJHHodSPpyBTfRs7ZW5BAhaWfI43e7SVxtmSiZOM3aMnPS70FX63P2l7atKPsKyr9v/lZr7fy2j8zVghiqhK4/fKFnF+DNbR195r51/zz/iOdGgIJZSKN1iSB9R9fFNkja4xjN7+9ZmncO2rV6jgkz0SsxdN7fYOxCMQ+B5Kk9NUjplQYthasdj+jC3+YXHS6wpSDp1FgRaEeL1qvSggmUy+j6Z/Ck3d7Nzdai2O34KIQA0ch423vw4gi36qcu/KTgfwwESa5X1JssfLajoW/J1Zy318mJPFee4w5uG5SoStmBdBVsMJogcW4il63DF/J49oybt92PTi8IHVcQ+vwxxwwOLx3pYDxnUTAhwQ5OqJ9wtmp2TL69/8V2D2SMB/zrV0jSGjRPVHRGzINSL6TPI+jmztznkyxYhfVFmNgHI5ga5gRHBKJkz0jTQ5f9AnbYQhPugtnV3AfbxpRdDt/cCyGheqXkinjiwypjOqsJ6vSh6xAyXM5HkqSwsxPhylqRBxadKNmn1nIayVB14gydABgVaj0/BBz9dRqZMCQ+YJdJVfbONpkKr8hhHMef8Oezv5Y8LpkpzeBLvJy/bDih12Phga/U0wnKVYFH+8w2oBfzLqf2mKxub2s+iD/vPXTsV9/D2j/njR8o8PsWsg2LxdqqHaLeyaN14StY1v+ko7mRs9KuBpJC/WL7FaRV3LbZXvK+hh2uzEVrzWYHctRJYIv3Og9wzK5/+3oRD+mFiQ0xy44SiZmHyKqwQgw9OSgAk3uVCYD24fHarfl9AR/Knarp9k7CTxrxIr5560b+EZ4wTsrN/qpLi5kHdqR63V3nsqOAU+EfqbJc4O0u3Q+ggI7jRJLNMYE1Assh8XQIGCTvJGupvOPLImayddZYZCL4pdFgm0Bla3Jdnxz4O8JOA6jWR7WOYVYEeAquJMcdZMiQoFfauQzMoChcyPoTGaO6/yXXgwfTNcqkt62myVpPmN9H8khlkWOwEvdOdeoyBaUWfMzD9jmIMruhRshREr9A2AUIymftgxN0iofy72r69RtdIUhnhckeai5oFWu3QWhtoGWksY70vKffP9sjb13ORmOQ8XQTpebwpBgEO+xmIaT1XqigoqxCQAqdE7ECFfpyyhOf+GOAcS++KRzA+m2PQrZsqI3y4vw4VgEet3+fJiNjgG7zVGscjJPxUcvsEzh9pT2PVoiGwPt7eHsdwUr/Y0D3qwDp6vdjoMm6hFyApyaVM/bzBMYApEr9B+z3LeZC9j6m3Demnr1i/C0/0sxvjS3ne9c6wjd/Myc2mpeBhJ8ccNKNp4agiIr6JqMZO5VMdLzyA6Y0+Ahc2HkTMK0Ph0/oGapdPH3lubQ/UX6flNnAcVkK6m2HdyYJMZJkPdGsKXXFIrVzyE3O5q67WYcPCwXX2/AYoZULMfIgKr+krh++wj734w4fLSiXsGzDe9yj6lmJLAvCkNgeKPbUvnVV0gaDNBU2FKRnKArIos61VAcK86FMU2kll56OLcEi+DkegT8WApG+XGU0Fxyd/Vzx3N+Qtg5t5xawlxHuAZmttJ3O4Xm2Hu2+V3PMVeFrvUMLVEF09QTYgTYQSjzcPk4UuD7d9+LuYk3OWm9D9dGvHe9TDgQWtldf+CLQypCs+ZCbQIr2AsBMtICgb+9LcrV+S/13gqzGkl/I5F1CVD1fpi/4noEI2GKBj/nZxRtjg2zIouBtOy5r+eAAIIm5wfzEV/drX2OehG9scqjscCnDumzrpeczPHarb33Pa7bswjRqGZdfHwuTh2uUu4hsAhzTObEJIOcFcBUgF+bCvVNKgCsTlWFxQuvHPAHujMwXP7tArLNtBmx1WXKaLRK0y/8YB1ouD2IKPBHRWmIhmdglD5EoD+4lCv6N9beCXT5vPmWte8YTCQhEUN+urirCCoLisTP6upoR+C//2DIWAO8E3Sm6Y6+fGoifLSfbOUuLdlonp/gFLb7mlZ8SKcpU2eHtyr0RKFph7+IyJF9MAF7gki/eoS4MAAlrBd1zRAqIGS1gw/enEvJVfdMllfijm02YCcwQOp8lY9+A5FUoXFARI5dR1RKmpXeYT/HQWbIdkXeVlyXbVqAX7rbvcONq9Eni+QJqXX9cm1mcUVaG+drA1LrRefgmTafBtkyQBw9m/UaHmRgveEHz5eeNwCP083wxkyJWQKZt6vWN0KKf/ONP7IpS2Bz6SZTdm387xx1aGNxZv78t0oHzRVePM93VvTZ7JzVeM27Kzbk53Yp1dMbTejqqlsv/YPSyBcpFm5h6kA8cbhG1uBunTmtw0vbgfxsfSwiNHCeoe9kla5KpbOayTuFmUe1Uq3roqxwqrymM7B5n2XTlm3XB5X1CVsi+wRueRMfWhdJNq3bg1eYE+USVFMr0LGqtniKQEyYZmgUzTt5q6OSR0JzdIxSYwXsySM8rcdxLxg+hBBkKam/+MOwSmoA+MYdyAV/ggOkODGgU9cWNoHpAfG58+1oNWrJpLOewC+7iCuiDw5WFHKHhVJDXKA7/HAVwgpWtGCNLPxOzO2i5FptSI/6wnU9be3orgpcRh/7nkB9TGQRdyVBtukI35IxzyULZQvXpLhtOzhv5igHfag6/YDIX8uLDy7fo8jrIsyUp0txlsj67OvcKZ6FETI8oo2ZYdQLc/Te2umKsmB87wA9zQdvfsztG4BDLSD0ECkmmFhgB9f2Fh68iTfmIWpOgu+nA+8Pm0vBdCZfFIQE+6jdQQZwef4rlHqD0fMzAvKnfU17SE6hVWhw74O8skgwmtxa9k6XBk8Zi9abxa/IGE0QyVOD4WbLxr8g41sYFB8mA/AcONRYE6mBcJ8kZR+ZUpaLgVl+j6vWcEo4NA9X989cTxlkG68q/AS6nyvYgIvov5Iu0hmtUQph71sp/cCDYRNjRekm4PDUqQbqdbw/ETV9j4oiqZWk6vg0FadQzwCtLzirNxiax8JqWguhjqC65Npz/YcoInkx52BEABqX/Pg1s+9H/DGw44sUPVQPtMupNpJIqXty3zSezRqoypOaluZG0GfUeaJoR09VBWsRPaxpvsTWYnNro/X0WcetSh50ba6kPUHHUb3Prxq5QcuqqlqReju117NS66fLuGB6xyAZQ7JOxprDEeesBdQdnbWQz5KN3gC/2VJ7yU6/DvGS4yHJ/RcAjczYkApvlCa5xFhGD3mTGhJidJjpi52g8SNAugb6qkRIJzbItmWAVukXgAr4M+iCpd5rSxTSjOyYrk0aTNxGrtDdZ2u2j/VMrWnQ+pvKzi6vUzzdpN5H6EqaB+DI0KWKAZrAliQVufvCtZSdp+IS3aHNTRxO9k6BmIiUIajmyRrzPUxNHN9gZFoAs+M0UMC1D3FjM6nJdP1+ud+naNYIrXHRBDM5dO784gtsRBhMx1r5ZOKVDhth82K97uvuIUyHKSTJ1yTgnQnZsFykTYrQ+v8t8hqHMD2o7/V4YtTuB0jDYiqe8olxBPvWv+OAowRwzUfOCOqRPmKmZx9b5NsbX1iGY5Hu+606CBiejeFvZFRtzs55OIj+wWrtM0568flyBNHoBC3tEA+61nJiiVcAXSLSn2d1xQqO5HDYUGgWWPy+7NMsVVTeA118/NPiQQA3JnNszcnAa31yeWFebeDGFKTL88SI02gDigSYNvZdZ4JqdaJene48oFlkB+e9/Qp7V4SsOsL7swahxYSBTysEFV9HH5bZ3OTYYOiFf3w6ixtLLWail65jjFASD/jzteXZFj8tq0oLHRnb8X1wv9DIDkeiU/TQfy/NEgKQkCz/Jq3aaUtUIxh1VG2R2gJ/n4vDK9LID/kUC6rsegICx/U3OamRahr1q0IAfhOUddaqePiNj2ta5c8Uwx/E7l/Y2qvEDci9MMrggTfvVDDzuCwIuk6fxFxG8Aywlp4SBVKFFwL6hC2WzSPzeYhPKN8vXEax5IcD1rvP3zNHzowWVgf887j98wv8jld85DEcieWnYoWaejWrI1g7Nn8xILKhBHqJl39krxHj51GI1/mB4cTEAuSwdqFJaJiJCmDQe1CudvtxEmWF9eLDD9uN2OIJa1/jVFXDFKxvX3EhKgiOMYj8aVC7kOFYVBP0FEqp13BqF1IrbkTUuH38OzBzQ7XDh4VMlyqEW5Pgx+vCUfcw8YCL8+OiJTSfeoDJ2whR/WC23kqksRX4muvq8YSx+YBzJYtQaolajhp0nnOrRGEIukt42UXfKh2WEJcYuDLtXE1nN3qIy/6+bpL8UdT49yqJwiwvAS2vgC25GcJdRclI3atyJ/aP5oa++8XwP06AUy7+Undu5aDKSPcXT4w9sikB72CrBZ37G3vT0e9EhxEn8IW+/8zu2oUd/7mXPZ1M9qc0+3mUQueiBp+7CU9TzvHS19x91xKtM0EPtPHPmdslLz9WWNNhGA3uwcQG9K+818HjpGm6Iti72jNzESjRumJAfCKBhPr0ekAaruILKEkGM0QaGa/eJjvnUoMhj+7J1dqklQP+EvRAZMz19tU34oZn4e3NVSPWCR2cG11wB/Rn2UNlY/tuMrS/vCAIaOxtTy525SgQyEO+UQYPWVtytc/oYKpGsOu3vttz0kmNCh9zDfgZ7Bes/DfkrkjwA08HCJjXnvtNdfJTO8HYNRe6+l8YbjC4x4k4cEh9eGpcdljNOEZxqVFi7lozUWPt3ziDDA3TtiSDrrxJhVfkjcImwC9hI5HkQNE8uWm6cD+Ps1UcBbtDUOWpO2MY4HihaWdkNcjq2aazW7Mv/lP0rNt9iM3lSXENqI7S/BJZ9gupBoeHQSGMczSRxd7RZr4rsCTpW3xGEttmTebthlT7FydyqR8rzaCTIuNaigxVCX9mXowqpRLMvxnWRVWjiC4DXi/EW2NWCCUJ1x8RbR4SkkR61yrWOS481NmrX/L6xvlexnjRMRVwspksBuBqtVBOMMV3R4xHjOnro1NgVL3kkmxEONwFJ9lzr7duirq5/QYHasmPfmmlVoFonpEzTSY7xgNa8FkwGg3hyot1cia0gibgklog5LvU41CGqzK+4OSs0tHl4qoDd3bystA8exXoaBwp8JhY4KzaD8e7G64qk6WtRifMOQrdQ3dCMDR34R/RLNQfLtELOoKSttJka2Ej12arE76ofkI13xW1KyUkFWiHtGg/VjTiHv9CJw+Slyffz3/Ka7pxV86Ek+UVj00WOcoRu23BvKpIqtCb8ZUn9SkFeyu6q0p70Fp+SHB/rxr+7bhuLRr1G7+D9+SG2BkwLd7EdawIdBbi9TbzU9H7VZfh7tZ/S8xk6j8jN96exE3NQaNv3LoANZ9ZbyRPq3bwBrPlIeqH+aAk+hvLhMHCoxet2lEigwuzcK1BLH165Zn0P7f3J69e3AlosRyY9+oMeOX4mUUG4/Tl34ADueq1UVw6JuvUcyUVPQb3dE2QbGr7UauZYQeIUnZLiJmbnIE8vVmHiAlZoDCsy+YA5sbOF/ktsK0cEFiZRebGsBH3wlk2hfsWVItpSUuzU/O+Wx/YoY9Feep9c4DMg0Orv3HcfIz25ClgUDAuKBwRKbWoYMMmOiEPAfKAoyzUsr+btSllhHEr+M1LNPkvH5pVS0+WYbZgcRzZUAPwsEkG1XzB8wSFyJsP3LJ4gv+x4ffQ1pMyeNfmrPXAanu1dk51yuNiyA4Eu/6ju++lJWmUpelmQ37Lr9TQsBDHJiYdgf7BCFX7KuYtg8nSW4EaMXUKlvHP6sBXwSizoHSFoY/FMzAjAQgm2ND/+Hn9gshoX94OgII0gC2eK3EgkpxEEzvWfB1BrqBG5Dle0tjBZn95sZY+EMCCAwrZy26ipL7z+lCd5QTzRny2g4/XTQ/HSeNwNFCrGq1xCqePzqvxuaYubsdkr+lYb/IlwfX888bmda1LysHBccOkWxw/XdBXJOn2y+ka6UzRQVc7hzbO5qgIGasNbllHgssWFDbt+PoqxVKZzvcrE4NHyiAUcKWSB3wwmIZDQLfy3z53BJGKqZ/lDoAsvh44W+YA9IHdKynkv6bHMQda2/Hd1DhdP5ncB3gylZEH28VJtEN0hA+aRPBsGepTvfpS4qTZw8RnIyslrkgSPM8iIP7vMOqoZpGZRM7Zd0tcg5yCLIf22QIawt4Bwc2G8IFwEjlFqaPEx2syYPA0LoR+Uq0ixvDeAem1QM+GVDwdvj/R6okAvgCiU5id4uXaie3p5iWJhUmCyVk2nGAHyn+ZEE7XgcJ39+GHjXLcdJEJonWzSKhzlDIdWQ6YI5D47rOUDMl2gGiRFHBPQ20qZF8nzKDH5FrgH3kmhbBV6OXgOhNdmrZ/MSLO4ypq1sHTlb/lSaWHxDTRLsZfc1tWJKaycu0HlVnyg6V7T2WEzxrAAFB7eCYXwIcvg+TReZvHRgnurebBdhN0vNrOVhxYZcaWQ6TRi43YmmilX/70xJfy/d6lTHuO0YPAm94wIibUbd9YL4PbeA6ZeM4WgPe0CwnfM44lCoy2mWlIYageWtwiVdg6RrJe2Bsw6m4B0XjUT1dEfcCmBEIDMnsyVtTPeFMDPm0Yes8mPFLunAKGOirTK95S7DiFcBty2rehyl7tGP9H7ovfqpIMndeXjYuHatDp7zL52GqL+TZk04pjdPnJFOU9U9/BuoJ3Z/0zyUZG+QWjwXSY/CMi8tYblTjL0Mv1vIRwrwp2fzFG3VlNpqKuWrqUACgazkPsQ5uif8AliJb/wV8+5Rju0x9wjpkyhVQ3eVrJMAZMF+Aipvb7jVqWPG7Djuy+Z34HJlBXtB3tg21C9U+YYeUNBj/ElZlMFKyzhn6XSytvemf7DlV1ISeRZfjRgpf84vgO89Yf4LpVad4dR0pBAvhUOhibsLoi6WrDEU0llmEA/iBekYF1jPd8HGw+vjOLGkizRiohDnHIIhIR0hrtwhmqNQsI+nv0wCYWpjCUA/LYydz6UiCXQMJEZpMCQSUd7FUB8DSNk5VpXHEtghhmxjVmqEupW3bAs64vV6n53FObJT48FLTNRooH3m/LpbgHt23Sn5+uLzV65PjHmW+YQzeRtWjBbqc/2DarhOXDpLaPgF7Mlbe83bRe2FYf1/XchprRVgpmWSYSVtLDe9b07OI/XKbEBHTX5O0IiREOA/jMLFzzy5w6lvwXkZxlxAwD/To4jG9jirif+HCA48mkrCzUXwrO9z103gxD1/c6Rag9UqmzG+xnvmBAkoIOFEXZlUepQOhmofFkzlbNv1Ku+kf+aKpBa/D06+KQujSJNty4A+N/Pj2Gm9WZ6UzAkzz666YlGegCnGIzFdGrSmhdA7JmDN5bv6Zn3ZLqAt7lT1AIHmEouKzn6RIE1pvBMq2yeH75FYY7DVzok2xC8ZBdaqcpBbraj9gwc7Bgs59DD/wmBU5r/4YHFdw/tta+jr2oxIxb32x+RP3A3Pf1G8dyUZTGNSZGjSkmbeU/UVXYojyh1A4OgL+1vZ7mJl9Xa+hy93JvpIT2+XoN4PDm79mhX6iOqooIc6rVL+bAurBOeoZN1jVhSgP80VxLlgZjw1kchRWxJ85JodWVgDmqMDwN/rrmZMID+GCGkYymKNdtUFzqlstWZa5RaxUhGBqVIY+zmrAcWBGGzzYTf7Bn/HXFNBaraqBre3reexGu9cEJV6pPhVlKT9X0rL3I7VlzN4efxei0hFPvqJ0xLTf+IX4mJNR7+bl3nxNBvvvJsge1ui4RcD1VGstQt4i8Vrr46AEy3pyqeBP5AaAWwhH/Bxtw3wO+kz8M+G6u64CTf+PlpoGORmJoHzdydC0eoTwqJgqE1s++cQfLpDCXsDfzSwNCGXRmeIW54h5RIF/H0P/RUt6nd90rsAmpTnAQtor0Vk6vFZ4s+hkYIO2dqotiGHVWK+MgozbhrL9x5VajDFzwETvORNVaLiXv6t3MVGCfvxYrkHLY+/iS4HkncvZu32Cj84xlc1aqnplUA5MtG0ujzxPGOWbqblmQuGMEEC8yVmMXnoTt93CxArGaT98Ckd+KkRhIFNHzM4ksnigsaBZgnC2zHvx0zOrMYwLejVrpQbtda1nqOUHeZajKfJ5e8aWBbCtuFmzw3tlavjKcW+l0SrFqwc5WD4vuMWhp972Dy/uj+oMDvBGjMhg8d5qNqfFv7ahMnC8DHXLJdBOAw45yH+W6DtRnqO1hTS/VNufqZsbcNn7oIiXtdxJgG8aSV0OXLUbzO2oJUcrU7BSv5AvdpsmIUfDS92jFmoj05devQWgFl4kGJxEcY3rF2XO1E8nLbcfPX6dBsx2s55y+Q7SY579NxtbRq6ajBYew3BycTaNrwPp2IMXgbYQPMe4QEAmdjROsSNx4O0JofaofgjCtQQ4rWGA+6SOaOMRxPgc8Dhbnk9Wm62rKX8OhyewNGyCqgxOnWqij2pKsaXZSz7JJWLzTTE3d0iJuVDnMhmWrGmXjqduR58/RwpfAuuIudmPmgay0DEnJOQzb6+W/5ZnDI64qvkp8m5pMmT8GH6zWgn/Fyl8iALD01VkdyXk/cWQCCWK9NhWOZCPI/1SL4b4Ol4bigw3ZuORuapKW7mwZWiiwzejc/RnbpACxePIdHz2RVH2eGoRZtbMbdGJ66KOPrlkiM/iPvbFXujrcEc6j31ex2j7R0m0YZUZIfqsvV0lcOhG2duzSQA+Gu0IRh2qq2z0nm8PQm6R7u/XsKvC9iOo+R6CYV3Cvnr+WyX4gSMZ2C+NEXpRa/6rYNTMnogMCc6blTvKc4d/IIRAOXfFuN39bmb1y3ZPt5/Uds0K0dQwA7X6LS/5TSSpke1o9eFjdQHsNFeD2F/VLom+y+B5i9agpIpyZAY21JAhY9XBCzwOSrfC+NaWbk/ggHH9sWE5l8cbrNycpIegeA3w5aoI9dsImHn8sfsN3Z6/vjbnEKESWgucibAn4+DOX/H5RSeaERXbnOKfyrIdmmE4VSm1TGqi5uS9DGAjItLewVlL5nZp/1cljdecnfQ0zxcmkDvrkRrUnJHHYFyBi3Nn6qx8Ra4Y2QBR4SNvsFZjJt1qlYRXwgMrGmF8Eyhv7yLL3E+UesoKVS0F/4oRjEyxGnJnI0nWpZGxeIEvTBe6hV9OLEnVaShm6ztcIG754i4Tfo0h4gIPEI48uYzMx9jV2cBIslV3IQE8JCO+MqzF9mhzSHvU1gJSO4eph6wO83q01l5yTxPtkBVyeDCAT+qu9wuEI0pvZpZJys+t2Pj7Fbmw4TR+eJMTz19mF+rNHVHivQ71dOz6QyMu9fPpcoV4VAJzmVx1Q2rMOw0P5x0Zo5KnnnfzgeVB69V7LejL/xkdG9ntUOyEQ8ibC9fY9WeEM8SMpyN7St1nw5C6p6a2hMkrPKau9B3c6hvhGN2JMl+NtHykWk6TRn9IAdRjRAGBUzkT1CCqug+KwLgJLdM3E0sCZ7ViNrVx+tu3Vh/GK834A+WBaBJADA/9ViA6BzLE046d0yvbCRmzl/4MQGJzpsGB5hnjr/h2Ce75kF4csvPkQt7Unpzr0Wv+Rsbk41YzzUBWZnSMYi7M4i8/GGtSAO+3UeFfv5eQpqdzww5H4/WskNC3/uZjehgzGn/1Q00maqsv9xbqo9nQekp6PU5vnKjNHovkX5ltTSJYZayV9Nt1ybCTpCnF/ZJyGir8JPnQotMIRfsI1/ad+YVEnUnHQRH7qqCiOX+O9s9f1lJvZbxgMZraoz9FGJmd/vJOS8eNJzk5hp6YkB3zR2XKjK5NqnTtHXGXhiMGPOCCb0Cx0KRwwO2rz0KzKARCJ6SM4wC/GC6dhIG0nMmxYZFkz2TtEAtpWjjC184wA2nWgaNEGfRnFl2OVICoadOhdeRMvJIxHzCAvcl3ACQJtL7LS2SxFNrfw0kifQGJ+NIza8ep0f/oj/BQuzlUJbX2aEXXG9t7Ysx0SsKBmNLRcdMmKmaD1H9hx5MobfnjQcvHvSQ/5tFt7tlfTVQFNs7tq18j1Rz/qBkE68XNMC8b/3fzX/x9SNIn0x+FcOEgz2zs6T97IOcEQJRLo4q24JOEfAqbUNMbv0vECLkWvno9uKGny5LJOltwtI3vlJ4GbvCvaZAjhCfAEH2dw4AezjwYc1GHF1NsqEStseHNyn9JYPiOTahxA9cUqMKUbxftw6V5zFEqFE0AN5KLKMAfERCvu1HROHwUFyr2kdxqaxLi3BnVshEX9kYOt7Jqtu0Prg0EjpDWKOMsq1rbZHQalylKT4QJKgKqBo619iC8tes02gdZbECi4AQqa3yxapW5f0ewrpQlBVaemZ2nMFSuBhnZixsypmLfJitLbEOq9uhaRuPUfiP7MnTDfptGKVt9CmuKzg2rEkjAkeIquCIGJXyiyRWyYlpj9RB93FTMBO929XAkiYFTdiL3lFf03egPH2d1qKH1YC+TAsvWoW8EMffTPbJReMZUxuhAKFzN8h2i5UEQj0+59XPXBDg3qpJ+QYteFKWrvznLaMIkvNDMFTOi9SQZ8DrgoxeRW4IV7K3II2bt63il/w3K7sFnuEIwW4WwYoWQfoDO3EqElJrm6tJKoUESpvnYGCgmoOc0lb4tB+t4HnCSlZ4Cm9/PAi2MZgd56N6erdTJcxFf0etSwWUe6hAhZHy8i4zoUyf8K6g0JvCvFUVx/Y2cUqlKR34jCYu6gUqt86FM6NeqAFANG8mwV5iepwIzIgtAh1A2bA+iktBdMthBHPpa7MsQBdxuJgs4lty0rwl+Vy+rdX8+KOCE/Scq1Ozrf7q4zJFyWN31VZ+563CbFMuLfb4is8ZXX5bVcKDBYNOkiWs5AprR2OlTQacmwqCDs69K4ocu0bGd9y41aGhaePdjl0kRa+4gDhF7QImxF+CnS4PUUQshA6RFlxj/2D1rnKitFJe4qRVRIt5EjG0ljrET6hwbi6uDY8xo0mEtonABi+8eloBqUoUqPSSzoNypomwXKZInkyAq9uWq4Q3P0BJfvn6tLRbII7cYyku3UDQ3mgPimwG5B1e11G9QOvXe3DfQJRv6KXGpi27gBp30hQTdHtQFPU6KYWx18IXZ8Bi7hMrfhx/ZR2myQzFvK8rmkwSqi1KPOZ3+h1xwawsum5Akm32kSQr7Sd2HawAAOhC5zBYalzb4V8BQflqYObevrLPp5mJbr8TluOgV41tS+WSZs7QeFkkMnDF5RWo1YUwtUMn1jaoqZ4jaSmnJKHm528zIDioj+Ms1OA1o8jFBKnBl67b1wGr7ITfR3wGxWGN9WrFLHk4mbVXEJX+w/C4zoL3Jyk3gMMvApTNTZJ9xRR2aR/ko1EMO4LFYWJ9BjfMKkRBE1KRnl6HNSEM99BRI+W2tm4REliI+7tFxfRugADVSlocZO4Sj2xR4bnZbi6UJUUSQ2Z6RAbkpOlMBCStuXZmgRR/eoszO//gMBrAultJAQrq6pAV234anBToMAsskXAHZmWWwyJ/mGU4iJIJL8ShuE1Xjkad4QleK+zBEbaetQhIo3vpR9vLoLomYE3/neT8TUqYh94L4FYlIO2+bRh0t2zw6CfF5zP7cCGgBnvbseqNO6ZmEKlohoPxFrVzvvV8Z+TiqnnWt+199Itt0lCXpG/Wq1JohlKk8WzaO8MW02NkislddNo4mm4gltQX0DHj68gEkSJ62eQd2E6dt9jyL5YSx0YTJYcJdIgE21OpuY9n+I0pyNz499C/wPXWYWnhdYyKo5EFCziscaHDMZn9d6iQfpW/dEZX2QWZbE1WN1qiKDZzgDoa3NCzd+YUQLfvOLb4cI/Aong0zskIZ3bX29yItjnZ+P0R3QEcD3Xk3Em53QZxB09D9Vsj4X0KBP3by3I6vJrS3erMHaPTFTo/dhSZeMA9o3IbJtbB4HiQ9aJMiMyZqnGgUPKGvSvqTsPz3t6A/pr480M8sYHc5eQDPJZ65mdRKFJCtEnPochVXtiJxGF9WKUZExwFqmXmG1VqibREa2hMqgK41a1HWifa6WCdg9Q7gbeQ7ISCE4UJ+JazHFGL2ycU2c+WDKCsKEzaeSsrspp37J57w/oOzAoDPM3RZnvqFDJ/G96lVHb/LR916YCac9TSHSC/bUOGPc1TXfH12wKsVXPz6a8fKV3WLpGpDKVpbhe3o+SKbCH3hWp63ihcok47f9K31fYqz+zUpvzPwgAqYGJUBh6E7yMvtcLxU4hnnJjI1f2j9BfGK8uHI7y3LkbBaROLHI9oSso08PIOSX1ZGXRi+EVyIj2JM3ER8WhN7beDBcJckv1/50iUdSjoCVftoeSNTQvqvYdofmnCJdfo60mjzusURFlC/pcidvD0O23vorczX/T6XaKbMsf0LPaJ+vw5089i1fCS3t6C9sta7LgiEf4IS9tVpQMEP6LweB1T48RfI45FpZDFqRDLHOke91zBYdCPYG+9YH/QknBWBNf1sTXWvQtmHXcsWye4CJDwXkkcxoeoy2yL9iAeUyTu2/FDSTS7Pd/ausitpS2Ah+2lC+NgtT4xgS7NkZc6uuaeh7JN0xUzrm/Re/R6fLzN+LxcjS78JLCaJUbPRXDxAeGymNSa2la3f+TA46U77ffbhWGFE+F5QhMce2QORLGgirS3e6/bdLn6ewJcZW6EfARok8+i6/0HNOgQaV5SY4KIABKhnzwbfFLia3BVzHKq0DKV6/8oHVY0rqjhWSZXkY2bUejgNFpykUhGtnVVN+m3KP0ewy7ILLJc1d5BGm8uoNsiIynzPABtyKvDK6SArbjrgjAL1P5IpnYUEY5cvnJhILAwRJHjtafaWJgV9TbbzMItdixENuLuZLBnrhYuDC/6OM34zdTIsl6JdV/aiHknZHLFFiPRyulbX769z32Rk0ulC7hVSdpx9bW5C/h/zhZdLOI08e2jlRiMTJZSxdgct0sQjt3Vvimdo0Y4F3xSFvfeCan5VD6BiNzM9EQsdN+dqBtanNHxIIuc1AbsZ+F6LMwswQ/8HIrDxdvZvjOToBHDAzpU1+hYI8KreBqWr2JYdRpBGXj64BvNgGjs1MZzkJSIg3JwZSs2J6o26JV67P2w8r4FADXOO/FtTQYcPYVAN0Wv1wOsrvvGWvyVAN4CxTbXDNi5EMY6hrxZlqEZ7McXA/XUjHZDJGNHFgtbLgjkPgZ06k78/Ii7LvJRdXiyK/x6Xbz7t3attCva5uEJEcQznYkZaZJTcPHjEsx14gpzRhPXnShS6uTDzkrYMiyPUjrgNBwuGqD8mlRg07UsCzzEw5x3WGzZljj6xfezJmJ49jGVYiMKvBfneHv6qUKwVBpuMYDt3WXlVzmDSt6cIK9Wf8vImCsQd7QEDRvOihjh15eVrMdWdEpU/u8nIPtZvKlxVJZjVKpTy5qd+FLF6MvCx6nbo0M1tdUUSPuJVadYt5yYc670YrEBxNRgTIGRPuC+P+mYiz78Og4EPFK+KyGsgmCkYDKEFH2vrIxizoDBpBQsjwvNFNMMDOSsx91jkmGRUkdeamwx420uMcyhlb3nV6ggOwIr/4mP4bnF06T1C+C/6A41mLx+kMurKeueyMNFqQ1j5RXhldoRF+QL7jjwvUOQ894nUJ0iz8Ro9iHpjHGpcys8aWV3ORDFZQ9/Fn9p8DnS4XKv1rjKzjfq05UMAsFlLEN2CnbOZJ24o+W0lI+cCwHksm9VgMhfnw/YcsYwzKZDvu2BJ1liPFoCGJVJCmEdawFSSfGnFk/HnU8NkWyc8q9ygT08h3PYUt/WP7std0xizYk3Hf0s4poJlVuqspJkAWe92BTkA1cVhgjGuFSrLLdhTcyHjoyJh0LC1TPyKd65j9ZngyVqG86pHJs8YpYNGAmRzzSMEsveRcn/wQgLw0StmJiLSeQZDfOElCnFXa8WgLmaN63TZwm6Z86UQ5T59tP05IyMcbNVKlKkQUqBsowMNlcs4fzjgc5V5RKlwlhM8v/9sXI2u1dtPjuuXeYPkv2E/6VazEuJyO/nGhQB9KCa6Z/x/Sk0/T7XYTvU9iHVDiNRMm8MqSfWXLA3aopA7KPqf4NEK27DyFMjVGfAVo2AP4966SNoR6GdvC38m5wn+NDtV6peBJqSGKkzxYszMDpVUAxfLCc/pKsJYV6Wiz4AoT4J+Sa0PnqC9WBISpDADTBy5jNM51cQ95QmPN8lWDz53uPISjPQ/7qjWQD7+kcY8weKYu1uxhfBca4bMkaLs+c/3gJgjKdvyJc1VhJilPOLHJDMC3M0Gius2l9XTNf0oCIPu89bZD+7IpGxAQ2rPXGga/NHo6iXvQZksmt1AOYblXMEDrqBvBAlzybicoojw+AVgs/FNsRJBXCzg0kLdMg5EXa4TKze1KSzoNyGcsS0hMtzlZW+VVWI7LMQyVq+xfmdnN+uL9h1Q3EDeTVVmtpfgpOLHBUH9wWbwGNc5imRdq71Zu8YlcwtNm3p8d1kLnPPVz/lbR/JpeinPEjL/6/eAAelmnxzAQ8RA4vqam5yaZ5ZguDxmLlkI4r5tTitdO35un6KWrTSzBd3R5An0o2YIEsMmfRjjXAdsptTx1epZVL1j9Wau00WcBtrsQ8xmyTrNJxzYa8D07mTo/sTGxK19JRbcRSVR35ur5gHGiwHPQyJ3qORpY1aNjV0hUJqNGLvyG7lHChAUkjUGGPeRH5/XyftOmgCA8xVoju6WGiCpr2v4KEZ1/2q/JSbCEcAY5iT1REr9wSTSgt3gbstq3c2m/qjuiIk7vOWyilJQ9sq449fV0gwOf/TRm7aCd3/ZHHzRo0bVnFpTJtaXyX+Ga5F0ElcdhCMy/yFbuvHx+Ykv9ofQqxBp2PravAbDqTMlm5R5QNixVLiyWskWzsLamGRmMGw/m07SZbP3anJiFhTBogYoaOOeP24fu95NAPkTSNcBF9ur44dgXwjUI+K5RcZG0qYzAF+/uWDmkw+7WmskSC6xlVRxpdHdNtr9ez99tu7q5ANAltBnYa+Hv6YhzuV+ZDebabW5VZRz4HMkdS9NPgTM9yXSwSJqDN84NPKHV5pyniPbpdHzWkRJnl7tO6S0Il6p2mm/EvlqtSfsFylB5DXZqtDXRGhg4sR1klNfvFm3gQq6v54K5jD9RuJj3clJZ9T21rf9Nwm1XgpoxyDJPpd9fKTQub1rEqNJZgabKyVTK30y4QWx8y042vITDk3bfMiBB3geZa0aKOT/1Ej6DATmEL+u/wIPugtaTVP+nIoxfsB1dhCKBKPwog9Pi1wM6OkcSwT+NvWEkn8SmL3D1Zx1sjvdJCZOGRujtRexwpV8zLRgbvr2l6UIJF2db/d+0sdLRAuOEFQ+gHwm/K7aM/w25q9QRx6oNHccIrZUw9Y5h0oNXNhDlSIKG6QxNSLzPCov2ImI9HZfVMZ/Vt0d8MBhRNKfhXEoY9u93mERWpQ6rKlY9NsN165kMtpKHXIEOgS9sXpwH4brL7++AYBiEzD7aFfZMkR92ip35QTn/nrU6YSPlFHJ+UElYP1PRFzd8B+VtNZN1UX2+iNh7xMveKdpRwyHpNXRA6wg0rGqpu4NNOb0ce813KyAu0+A+BFGxG4cKnt37cQuiV0+VseAWfJKldc9DH2qnDojRnj4HUijkDXCZbRV6tAiosnlLGNkZtYnWuG8icNFJelYs3CcKCnsk94Zp2zRokFKu0Hx5quV9cQQKw8BN4cIcLh9odWvbDrdxKM144Fz1IW0OGDrBbnVo1+zVy2gO7l9uo8rWFBEqyRiTfFDI2x8ptLB/LYZiMMAVqwsf7q7mkUzerWVlsPAMT13XKC2Cxvqc/MCRlaxD0pfIcEmpGj/AjDOa5tc+TZH3b1rHSmuQOHm2YoaqosJZsWafiUHP9pm1rQ2kiYtgLvnbkkKV0HRRGohGX45///9aOXHgtxruxGwzVN4Eo2eTEiH6TwXs0G8vY4ET2SZhA/RoR+iZs6uCUrZ3WokMp6aYhjFu2bAEJQ8yRFsrxIWSYsfd7lnz389CYMU7jIyne6EEgXf1MjJxE1o13MT6H36rGTMRYkWCs+2WnCWbzuDYHKosIjNgd5hhxrNYUqxrbQyiOsJdCDJT7u6SnsUFeMUOi5gelir+1hFoyHdr64bZ9ZxQ+6pJv+E/FMZNMAlNulj159BLE6QmXoiWmJygN9Pnow6D/dZ+ZQa9InUXD21GgUJHEw2swPgAJ7lq7qE9RNacE6d1t+mb414zIUW2wQs59Z8s0nbncSQlVCGt6DeBONJOFspWBrNDn/fXQIYOTuB5y4P3FeTQ/H0acy/R1UQHl/KBSFObs4MkCoGwwphUxDj3ny4l6psqVrtGQU6DCz2Q+8TVa/j3tZH1tngQbheSsa506HgYbbOxHfRiUatvmRK6z6IMJIc5m4b17KfqUmPiwzY+TYJiLAzn/NsY7c4DbAYNIwczc5pe5MKJaCOl7Tpv6dHhSQ/W3xNcGYzTBS3LatY5XZK+23MP3PO/XiK5xhdoBPm+lJCGt8hLo2n2RyEEgIcSbpCp/C/r5h2Q5Yo1a1P9tVGV6yCZz96z7k88UT8+ioHRNItkGqG/S1Ylv2D1H8gH0ZELVoR1rskP1rmtHc3I1z8Fn6kbsa165n/KPMvXjnTE5UXevQPytjwoLaA6Gc8dl+DWCNBs/TUl5rDAAVqf4CYMCdK7XghAfwLiON07wsIqYotLBaivswE3+t88i5/LL5jxosCQYe+4oUx0pK/BgbHL7d6c0eub9/Qqey2FAnuoD58kWJLV3Q1/9rC/X7WDyWIOm3lBSSA3bdExcuhjh4u0eb0chXTBOuJVr9r9gdkpo6yVJi6RDgh4wwZl4d3Y2UBnTPHkXO5CpbWENsRWL0DIXMmCgLQKA5s6cINGWfQiRAX4ZA7eFQjwuzwNNs/AotiJyJSlBCVVZVS0L7Uh77iTEz565lRp+BSxGznrUh/1OjH5agGJG6pJYdNJOBvxlbQbBVspv3k2Z/nNBdDAP0cHh4lk/VPZ6DGxZ66s7s6mc4yN/NC1EuXghKz3cSe20Cwzx7g7JFxlnyScTOvLntk5mOe41xcMLECZVupdAH8lA/NDKfNsUenUx9AU2cWozZ4Q3ZEIXhfon0Zl47FwUV/XeAlFYkdTUbMM9bwOEXPa7jpyGrBNw2PV/uKREvnm7UJzihs3HYXRt2s2ZogCseRmUp+xEXJcZtlodcOkJHWZPp/NW4ONbCiamtkQFjk/eUgIlfVCIKVH6ICPeu5uK/dsJOmzqljOmqE7vd7ja9exwIzet3y1X3XHOEzCgoxW0hs3qQ/qHJOyv8T4b/u7YExzLK5/LbyTKfvG6XTRuKtJEcl+vVGw/nDARQYQhSza83IdIa63Svql1Pa35LFwpfmmP5QgzztgQ1OYy9K+D3SC0YYmKpgC2ps/anneRG7JF/MkTXYyiOUB9UAZvUk6tSb42inlbdxXIE0BYx0oR9DRNmu3H9ZB/wxWoUO4dHVfUqfyS5D84dkHxmTsPLi/BCOuzB1Gh4K8MAF5VWtQ+neuTD/hPWdMwPIBXqPQzajPJ7Adn+YxhVcdwsv6mEr5n7eBneExl6ZbRzvHHWc8PHLryJ3ugYazVVSF/0ciWCqjZKrqQsuYDFyuw4lh0CbpILgWoDdrA73r6q8v8p84cbeOkc6U3QMFpJTE+oR6QfdcnG/ahiSFxPnc1+CltX7K056IBfyb31xGZ0rDN3QM7DYhPs/FzeyW7kFxrUQdaEGIqr4LISIYqhrwZ8j+NvlurVZ1xvAOZl8Lc3Ssj9Hp6XzcURIzJmI+NEcbw7yjal4zeCqs0hcktcxoiuCybb40ijVLJfM1sd9l+vmXZ3W00Q7cKpoA4RJFZNrBxdl9cbnShEGYHkfDyQKWodA2fQt/Z9qD6XMp1xpovL5zcX+mwDDAiBtAayPlCInz1MD/i1UZ4bGLBTtIZ7wE/OI5ztD3oMgDFqghOXKnGwtcJmfGIm7mBGsj4S1f1VvGT6BqOdaA93nqYkReXXlkOblvcf6f5JKggscsIgZL0kubBWZ2eMwbm8NTHO/+z821nt60ea5T5Rhyx/D2LVI35CRDmwv/cMKSVz9qPYtXy1MW0eoYgCYHYDyEZP4fa5hFVWUNINeX35mXpFMAqqJ0O8krB5Kw6tKXRUXDOB48j9gYkFG7hheFrn5zI5Y4rNbVKIqjyX3q9ZdcxprfUos7TFEYddlvkO5CCtKLE/q9t46mpGF6jGBf/V40wVC/z1XkjrsnlWVM0KWwczyqbzdiYDJN3irFYsieWN6zOAY6Lggczd+94L4dwUrh6li/zAEai2dajAIcPaVbXQ0e/ABK61KUv8AHqPY8T+ZSMNTvdNZFNkAWySeftFoz1R8lGUtUfDGBSm3/EHDHKyljNWhzVgMqp4HEMD/g/SbWg0kn0mAk81t7R2Q9Iw1/v2HCRE3AoRg2n9Hh4BglfmBu1K20fIzC/p1QQP8pxjmL6lU5slJYd++gu5NtMCe0xcvc2rmHRE3AmgSYNNq5JwwKdo59hHfaPLm4s/bMPTPhkQ0pXuzoTvPe8LKQMALP4snF9zzaStwoJNes7pPkRyJ3HNvKz1K+jSWHl52nFqx0gYRl4OxnaS4Wb6UNnGlS9FMGPdCmu2ib4BlEjyymxgmjogSaiwH5YnJ1AfrtEW01nM3/DLNPByCoTHgjmjbjx6QU4X03rcBBpg8A4ig9uv0GgxXNK3Rnl9MnEQY9XFrrJCBLqEU9uQixupYGlBhBz+9xUEscGncWe3mmCZ4kFNqe3N9AaXxzWSeht9j6SuMNHEj+Wf7oCMMvUApcgzTKpXwzNXPrOcyBPnWsYlzeIie0aGAQDKlUqc+L76pNbRCmS+WkYX6XJRZvv8xsSn0wFaAuHDozkd83HNHVP/sKGl1KI0ilXZoMJInlRXdMaoGR2plRIEy57MFoz3/SVe4v2DMt/psHxXOZAzpDOQDL1zo8qMiWDmpklHc9G3MbKTtiQJzfdxEQ8mBN4cC/9UZgwaHMykg8Hqz/TekYWo5jCPvgeZIcozA9CEr1CBxMaHogLq47nseIzKOh05HV3sB2HGTZaDHq6CCQwZ7jGbtJqSmieXaaggdFgOVGVBqZAQQ+V6CAF0QSnB6syqnDtnf91f/jVCZWcovdGQk4pzoe5IIQMVhb4BUVn4CRi7jpvyERl9DzBgQK88fLiLoDipe6H7PDTgXIunMSyRvkqBu8Fxca2+26ig0ZZ4oo8kZlhVlx/+OiSVgm3DvVgZ4JYGPn8JPnuKl4owfcEHI7zGRJgyD7OaC2rRgQDJAfaP5qg3FmwTPa1//7DZnbIBM+sCWHi8RsRfuou3E8uQ/7fu7p51C+imJKsV5zt4/ipbOBIWmz7iS9d1KWhXYFkXewnT1qMaxPjyC+lcY/GQzh+gJFRgNUKtQKiqD/wFh2emPEIBgD1p8XQt39wWBiHZxPCmaTYJK5IyiCCKTeUE1NHUbL8ZMlLmxu5t315luQlqlelR1389PlQLPinBr+Ai0H3cY4qbs/EVjByLjVBRm2kEuPAKEUtIMXcdL94dFLpjkg5c7mJaI1SY/SjklOlMz5wyZURTeFxydrLKPt2k6aQF7TbP5+4b3CejSp9Y1xTVU3HyRB6sQRAzovGC85iRmN/vYnEH95NYu3uFCTCEBmFX9BLncpwThMfUdgvdFYKuDO4eOIDbuwTc7QXcugUkpcoouct7QKumDGxKwwea6nDOv8eiUbNILx489j1tRP7iRgjyc4PFazsJfYbB5tcrBmTeITwn6sTGdAtfLOmYN46mq1cJ30GJ2UZjFcY8S1W1YWX4Rfo829gGiQLa8fwxuklyHHlxX1ed6tmfPJFP4R+Y9zgSM1u/WeoF2KhdQDLGu3MFLnpxzkwA9XpceFPkTCkueIUzE8w4of9DDejmNVNpOgp3QkR1AqNSjMi0ljLRZPccwLSLQgDYojOy5bKOAtx/kcUy3ZytI5jfY5lfY85Bagtu1/U59+xQGc1LyDZShhnqI83JiAtXLAC6ApWbxjnCTHq8byfQ34pmfeVufNGifCvc0zj7oAMd2IY9zT3y7Smx9kfpw2xh6qe4ok4PBxbSfXCZxVuuXnxEWCh4a9b8vEuo5Bm9PTbhIclSLKsDZtauVHqIfDoDOy88Nfd65iZPET2xVQzAt+q1E64Q2W6RRyseV3prVk/PryAD4HE3407WX/gs/oO9PTGZER9Omw/GfyZmdgNaaLRsIUIsc6emWEvhBVEVKCzk2zGF3yzoTgWRUWKAXbStiWLur3ON4G/qbV8IUeD2otzo8ZtjMQvtT7f+R2eRpIbNLMr6SYuHAQFwvE8wcB2W8nHPWF6CuZJ1ONm3vgaxlNNNCZSTbiCMQROP8PFop47YMEzUHDtVHqfYH3t6rCLm38FdzfHAqS1KnWWQyy/t6Xda7Y9iNnTxkEUOkgXvRDf1e+lD1KUbq1VnfRzW5eHi2dmaUkcrtds39AW/23yUK6WtEvlAzZpu/y6CISsnNYgvt6QOdDgORVWKQhvKYVO7FeZ6S++sK46EeaeC6mh4JrTNH6c3hXg9dIg2gbjxTyyiCAhDFmxCyaNsZdXkEfVbspJMhHFjKkWOInVjS2jptApeJN+F2fJsAYqTSTp/Z24gFiLjnouHjjfheuaF1iCyM7663tfjqBlxwx4caCxRuLzQ3K1WXMsXAkEFyuRuYM22vUmwtYe0FvkY2hQL69Y81wA8P908mWMr4ou/JXFUi3fYghCfL1cw04+u61o+VKxFFuWUuu6s/piFWFeVcql1KrjGcfnogcl4Ua4QOMWsrg5zIB0TSL88xyr7X5QiU6QXG8pOLKAds31hONyfUO3aVzbWAHvJwSPmg6zGt1mmgigEh9AAgJw2hEfMrnUw5/myM9g1rCIsyxBgTmOgGW/tStyKGiGQjkaMYD3CMIAbUBAK+vN3Er2qf44xEsBH7VYDGAn+h1s8dnzYveKzNeHdC4PgRP5ckYu3LC05urqJmV6jtSyN1jF4iC1bclwZq5z6c2/FGpsZAYn6PIHircwjNR2cvBCzyQdLJU6jCkWzNLGue3+34N1VgSoR0ZFTURp45AK/HWRzldYmhJkjkJaRB6RAFUP6lf1+uUBy3+Nl2eZbBgFq+dQrJGyf9ojxEjN6rKA79rWHtCsx+h8IaI1auM5oRsLeNYBmgzxO+V/y+Y+4ASOKNtQJfPUVe+am2U+uw/SwCvu1NjPr2JXZxDecC8+W9h23RodszS0889XX3VL7t42pcjpHHNmPP3IVQ/+f2pN0HpTwpzkj3l2F6mlp0KhMr9F8HeDeMidkKdnTII6wVbZmle/6qcJnI41mSeXKvFSyj3/0XBhOaGCWAuTuoIbMnLl6gSBxgOS+jV4vmsysQcMUlRD2sGUfcT0A9aJndgSnBbO9dLo/9CP+up8hySxu6D69TE2BEmoC8AvckzVY3YXma6WPl4PllByR8wdyVilWvLQEXwDFRmPJBqBtm+bsfae2kWVDZM4mGSB8f8HZQOyizNg3UDgUE2TRbGXPdUKe20z3hZETNTWdTUS2q8cCIiK7HspvtPTw7kQBQB7QiPbXcIAncdimv40ksos7BEYy6mOS0+Q0TfedLBZsFMhPVG56TOyQI91+8K+82yhJ/s0ThlhOlzxWFHUV1BGUjukw5NswWej8Zco0bePMQp4tbxK9USALGKNH/hkKvkHUf2ru+GncSxefP8W/oeOCaXP6190S2JZRxO2nNCYNiqMbt83NTwDd/RODuJQABENdMvjzRNidW2ycqY7Z4K72VKdY4c4ZWrK9Q96V2336xwSFRysbbNgi94xJiWv45DPojJiPs8fCAbaaGjyBc9hV1qi8n49GBw/UP8Y9BqjqlG5jDU8raG/PJwYj14G7ziC9eH8NaguIRFlsCrgvRamJERtxeYeecz6q9Eaa+k1Hka4UQjKcJmm0Ofsqjym8TQHNxGstBw+UEm+qT6eXiK3zavYnI6Lugvlijk3+tnFuxsxFaHNas//tyGYEweyTl0ENlECMF4UYL3C+g/8F2FhxN1oElzL6PLduI/sjiK2UQKrYrupgPgO5uDv50wkz/uPVMb1PUxiladq4rWDo/lTlSSqSTaQe4b+0NjHyMVhkQGcLGd9uo8SEXADIOi+6jwL2orwMxVaNDv5utnZSSjOd202DMQF894HPuqLriqlHegqcF6ZNMe0mb7ywWDUuognwEpvhIUq71ysEYm71Al9Mgrr992yq1YqlSlCbrVtcYbqjQkVsd4bI4N3XGvDy6INr2kOnBv6P7u+UGWBOkacgnjl7WXcxWT9YD7dQJVGxARhXi8XqYB96cyLql0g3Fksip00x0ocjPh8O/9P8yAmZlGo9ZfDLWIn3kX/rySHvfhJ/xWIlYywpGtSY3DF8k8geEy25AhI5VXV2uDs1LZhQ2htfKDnwEDtXnJNd+F7OAiv29kxw3al6oqgkQFsZkgqc0A1Z9i2f6UtwOwWLRQK2Q+LraU8acAAE6/vxs4FssMt3SvN+hmoVzFOIb2v1CM5F+p7nRWuf4NgVFFfotluOTYCdhejrYY/pst9pxTdbXAYSVM9MEDhaSKqLz2kwlyuLzu4bSGLnQX9q90lJBq/Qvii/x+XBSY+5N2H2WCSjxvlZR01WndNy8V7Wspxy06TubpKwy/tHxdxxBoT0zkTBvPfAF4y5FflP83Bhl1EfE0+PACi2P7svx9Oq84jrT4qznuQPPtd3jivRad9koOFpPw/RjpNGSgltwyQAx/2Xa4O8Wvg1yWbFKc9Q+hBm8SSX3JDOUKd4qU8RdgsMOQr7mZbmU/Z74TA7Zi9NcOeMtowhxGmRKvXjIAjITNt+SYpzhCLZ8oy3C7Wm1BW5pm5mIoCXRO8cnvMfAHP8yEF0p/2QiK8U7ylT64BOwud80KwFGFmIeuxNNeuDUb3JeKOsWItaVDWYTDnFGM6dt2rxN0xUwYFnW6QzcM0bmXV3tPzBcfpApV6jh/0UGk4N4oNGJXXIcIXa/Dfs1I5SFq9PfrRRKjcIgY+JylsL7dMk06dnhH8eeVB64/LKR1gf/8w9/WmSMprSc9yXVPdbILO9IRCiFLjbYPpbDLV7svKP2BTHts1Ku4jLC9buomu12Ym8JEDmG3qW7Qp971T7jNpTi66T6cTnQufNE68q7PhXpMOMgFKgFXHhazlVTLPc3fp9hhds9n79vaZP9+np12yg8p4/2Q8nmZ9eDGT+rF3ZW2zUvqnKfM7IPKg6POBawgxhKx5c+sPJnTnmsR++37vxcnn7B8k78pof2I/M7F29o5zbuPA/yGxxzyXjVyJ+/VmnimguXI7jTBap1dCONd21cCf6z+2Y+Hq5BpHOkFU1z/a9qW/eaYEyVv3C58u502XAFrB/LT8Vx6OSkutGKHvnI4MG2b+EtezPKViK8N1RHQdzKZsNwP08qhMe2DTgcvw+6DZS7SJ+sqm6bxHRy5R8gBwit1IwslTgbgu5MhYtBl1h2DjR5kMHPtzZsT+/IJeF+0L+hWp4wOpFBgd5r5z/KOfYlP3EVLBFS7UOvJB85rqLOIpfBANPldqINBaSI++JzlYSEHtBtzWG4N0UAEVShugTO/z+f25lHkQh0LZQOFYFQV1M0KpsqJc+yckb+XNJ/oXVQ92CqBL6qug47TlrkSNm615Wz9FRdfpRCoS57mLump2i4qD30qHf1rS/u2U4anBv5SB1R14U2G9DJv+WWoWY5h+p8SRM2B+K+ltuy82PVJKIOaxTxeBD3zvC/8pvhxv5bmOmKsPjc5NsSSqZKfP5xpTiuPn0Zdpvak/E9BPiDzGT5pGl4RH7Qs0QRXRvpC/10uWriI33bVWFAz++QUGQlqsRS3L1GDmcEXVgM7mCVMw8pH8Ua4YTPJ0E2U7dwHpQd6HDYFVz6kYO2RcpVibUr5xG1+MLCKAnyfWu0fL+9qWmI0HB6IGt5hYSme6nLh+aRlpEtoXj0B30h37YDmlraLQ97oayEUP9pNeud5I+jpJesKHveoYCBNiwLxvd3+xvwMEFDUHC6dz6AD5RLNT2CMjd/JsO0LbUUi/XwnePirEXIZKMBxeWVhNQDf3vM0iTAASslObz1ezoM68ebGtIeVMEscG9OZww5cKIoaj/e9vxQ8r2WWxeAywoYLtb4PU6sVXoj89sXaQI2foVyPwG0ZKglqwTh5tJEqBidMFij+4JaPzELfRn7Jzly1hQUjCta0lT/jVRqsslTuLo9JTfr+YWurtLPqqI4ftt1TtyAkAHbo362DC8OAkCKlTL6RfVbpnzVhAwYERorWZT9sYc54IOtnxdS3dIhgdEmI7QB1OxLAvXO6i1fJJTKninlZp25hCyCxDf1n8s5A8UUEC4gSweI3r0vdo0WfWZgz7QOuM0lRwyM9/Eyzm1lsUxT0nGQWrFwWcaXYauKJwJVIs0U7m/sJ/hxWrJJyL42sQm8Qw8CY8tll+koLuQ/GKs1zGhHoit5gjWENJAzwvJs2iwAstB/5pokh3uk5SaBlIi25jReH0HKw3RnDDXBmPeP1BMPINrnOt643F8GvS+YshH8P+vvQ+JY8ajiUJK5uugJf+m7F28ztHtrNA3Y2FaPL/q1BxLN6E2B0vF9bWMIx2H1efqQEQLk0xvVPKbpEl61+jE+SLIkfDb4HOlbgNuyrAMf3m4Rt3VBc1qUDtvdCz2RSKB1D9mhEk0OY/dMOyZxmwNwrf4o6ck8Tuj6Y6U9TFAOAJSex4GUOfcTHiWflHrIGVxPMLtduuj3Kfis68l0PZibSLoUurIL6lqcgXdwQlH6woManfZdQr5BMbP3itvl3nfp9EIQTeOm7GR31Gu0HBBSikRt4PpbvKjCjuX0NE6UsCdLfCHlpx7EBwa+pWUNXAGIJH3rcp4+RhODPgLcFqBmm9ya620RLm7cpg9y9soIZkAYwTzrBuByVweruqP7VCB4IzXaCz7mz90dziRxDt8srDz1W+82WiF74J7v/ztHUWhibgwbh5RwapEXMkveRly5Pnrm+OcH+pQz0IfQ4jcCi5LvOOOi4GxuYXx3kU3ebt0ZAErKA5lkq2l09HgYd2uNeBaPGwfzRcWhKiqjm9FXFaOjKGiaOcIg5pOXOHC2LZG5bsBvbzGov04sARUXcu8ojkYnDxUzo5tEvmJlrHLkzPFBhNRz5R5Aoc0wLni3jJQ3R/DGyMcY6kFcJVLquXUXbL7JwGPydG3rODztEi0lHZuJ7CAOaTm8iHgJZYzToqAT8667WmeuirfWrNJC2mZuc5cKMRs9dR9W9xeqmAnM3t2whUldBH34L9kuXCUazfKoq4onFdjeHQJlSDnRMBdCmDtp9XGUk1S8AqriUQ0IU+2jXQfbw/C9G9/fN4KRdtKf/wtB7W8bIfoWZBvlHuFWaUZI7/lXk9kqG7CTqu0Kkcl2BVmBZ8UNIVhCupqjslJRTy1aWN31mVdDmY0IsbrQxJVfzWsMJfFSR5eQWn1aI67Uye1cGAJlFtUjAY7xNsw182Ku8guYOJOXoVZcZbgKj0OAEkySiX2DwBUmx1023nRllfcfxRRa0xrLLhjs005nddshCPcri91GN56RcqQVbbWvxLVkyEsvBjGgxbb0zT7RZm4u/ilZ5CHPgR/l0JSBJWlXiePmdtgqONjXwkNBVQn7gGxynTuOSQ/zmN/umjRHelbb8Brs3V6VesL/J81so6Jt5kaOAYoN1axvFHzSsHQ8q7B9O4we6AwJHR6Fb2E1vItfahG1VAwh2n/12ozkDzi4Fiwp2UfOxUckgN5VWQABbxzaBwvonozDUReQE+jzJ00ZwwL8U8M4xVxWvuzbtb+iVbdf15Y3os6fz4/hmO0cIGzX1sdRBulPhjo74NDqQLHAmHw7Dsh9vJhvQBtanWtGWiFutQD5pXshW08Dvh184w6UEpFYIViqsxDxY12s5wshZn+7//g03C3aJTYQbErYd6EFqsNWkHXPxSWriVOBjHe0DTHC5qhAyJgwbdyIs5MmeVQdLFz9v5E7n2MCCX/1Ci+F2k3tH/8qyFDddwDT9TmO5JQ4s+EPWvkh8AB4lKYGFJYnTVjDnMqyw/4syftAoX9qExT/rRDI8XU3F5U/MqEE65mcMUABF2NMVX3lXHqINLLKWGY5QC+VpI+zbaZIQnFbiipi9xz3qvnu+dw9iouc6kVlyJvn62iVOU1Nz7KF7mUxUbrmoSC6DINMO1RwJcl34j6pAm8N2z4aaO/T8NnFifuMEci7c+RVlREDa/3QUyMFHri011GUHHAm48e2wroAcTPkWWaxshxEKNMqCwgwjVrtSsP49EnjSXsMCYDn+avxFErCF6BIO0HZFGNexirRSWikD+aVM9ucmmEchbVLUF9qVGXpVIl9DJGJIfxDCl6yFd1M1nI6FxS00apy1Daggwqcm7TKlRgfafIRxbxMpurcNAJZpBA9Mfl9w+7vzf3EfOMGo/1XfjP579A3kbalWMwUrd7Ms8WCywkEb5ojNakE2uZKrlvnxUJWXVJncumCv+rD9McMDSpxI3tucUiQWwqOe6zBys0BwOXSOA8wTS3b7v4bIPez74narR4+U+4Zyd7mKulTU3t4ItCH4U5NDvx9kdW2DbzE1Xspfy76qKdUleJVlBxS2jzUeh3gNKe6O+EqhJMh37FCBJUBVdJivPTypjt9SwI/COHSyNZ1b3yhbGlX/x/+TdunhBHUK3oQlBjzSVI9dOxA7+ynweBwBWF/aWcEy1QvTOwvd7JHWg6zaVLHsDTbAD9786u/iBZiuqEENQ/xekeYG+1w6AdfS735JDBlVDXiUZBAX0wi2/3gCCS9us9GFXYG0wQggH2op8UvbVvyx4BZy35jwaLh8Fnzlajmh42eOkC8ItkgqPyix/20NYkWn9YYu0ubSw7CuzhFSLBeoTrrsaYHpiPPMwtP/fhpwnwcoX79XCEN3O0T/QiG/ORKj71FLJvzTBKfLa2o7jo6wPVtvc3UGXc1fWb59Sjge2DET23kOXX+E3HYZcinLBfUx3MbZzFYLEYma0QOXGwXYJK7n5Cw3Njm+u3QVbryXbET581cukO9BVy8yq2JtFRbcdoCemZyrewrohcek1ycE53HjsMyd8h/QpYf5cX+AeyIGi3FFqfSbtmVZmNIyJC5vAMVg0y9GwEmAC3+q5vNBGDN5XEWaDsxOZ9YyDD29fv7qU70KeBDp/m/0n1MdDnm4IXzDhblgXGftiezQUP3u5UhntQ8oGMtSdw0d6+QhLqbLrHxYeGU8xsAmkLGHjt7QjMdJENuq/IPj/qgkNvlZgnP0Q5SgwaUwu4m/K3XvpUMOQR3zrfQKUDabdkZag9CBP2xwmYIej/VwpH28TNWi8V2OVq6orjJCOTmM0Uxr9kg0+XE/wX5nJhpNASRs7HswIbIkm3jRX9L3bZLDYG4C+Uorf4DHmnVbuJG5XOhHatWLDiw/ksua4W+uKeQHL1fE/pMiRACyYwc8U1Dg1aVRT/Bn2S9gq9Vj8SOimOarWo51jaCXiaDupilui+6QTL/UTsA6zBNFu5zgpP4iKOZSfxcAdp8ucKslEQNXgyqNn73MNOwAAB1EEN5iGEjPsp1uv1eIFhfrb0j47HrsuLGOPQ+QrWrpmNvqnkzt3bFDXS3CUw5QADihnFu80vjjSg/Ozmj9fSC6pP2JcEMNoY5ZwsFpM6EtBHIim7+rqjEnWxhKc3bPsjDYQGRY39swXVvRuCW92VZfoF1+K3OOOasDcX14SwF1Ju8hdJIwDWuV7yT4Fjhf43GlkO74zhVfrFKGag5kDwHXu0YGjB6TVGG8/ukhCKYzcLzmOeidkynGEOkbEzRfJDSpK9urpVsNYC0PJ6k9Ulr/4u9YumMECgXjoSO8Z0MOtPNm+o/kM0Az5HfJBzB+WinvT6wF0HcBwTx7lnBQz3Okl+OPeuPSDD5VDvb2DJLn7ZB/droSXraTCvIHMpBRf96o81TyFbhwdsPpV6oN/ryNlugaU2aJitiQm1yJWZKblqdMswRGG3WFcn7BvG7wXz3CT+7YVgUpXV5P3QSuue/up5XDXP6cb2B48NzBBmKHPZ3Y/zgi2K8wZHL3tL+JX5t0Oq98zGc0HQu7RwGuEJilwO/l/qN//TJanw4A/m2f1Yp4TE6sQr7zda/Ujd/5pGvsVvV/cuHWXZZXGAJicmTle74CuOvf0SJ1Q2cnbCjHb5/KwzEF2J+6FOQxqQmP5LVzHo4CH3GImj7FIjNMc+z97kFzZoeeG1fx1QIcJtDNtFU/N9Uub1lJNFjf2N82BPReIozKkThhtcGouUj/LBz/6p7rrNHnKehv8T2r2z2yYbzO+vhg9ptzG2Vn7/dIeS8NQYCwFUBq3tleQa+ouhnPZjX2ktvEVtw6RDyQNLdbOAh6NEkPOip3jiVNJpHg3+xl6Frvh/jTDQ4+ICbp/AXGbp6YgBTz1UjuQNcIQvVpNtptakPpGqOVhLGrX+tDw3snaxs9/4XApVoaUulBO6djQQK6gvDrwiggDh5X3W7VTk7xpq2kXl6A8I1HR17XlSYZsOeimX+fwNB/M7M7zFPLgZbIgjQrNOpOaMUcubvt2AsmqmpaTt50P6ftXhYUu5FzBrP40SofIwfdUmHXZ8k+uKcf/Jq2Pf0N8AvwqFuxoqqclXslSpm9m/TEit5LrZ6sBQeO2CZdFZZ6FLq9CWFYz1Xyn7bt3h9lh4s1GaaDxzrc0Qjxo/NF3oYFNulmhznRfMKCxE/whBF2zlp6OD2BDEyHeA3IFwDTuxI0HMQ8b/2IpJNjMgaLoX+2BfrDjkVsu2jN6J6yHuobMy9oHgKTX103LOzDrM1RqKXuQeIlBiYfBGI0fc7SagzXGXGeDUXvcE2eW3DWD25Cpv1xWkYnXgzxpANoV3V+3t5QmGUmTDxMd/DyU1/vF60KjODpTv6qhFbe55AH4ZaXA3WPE0NqT0ZpuVq43SUUyE6pRt9VqdCj/ksx1PX16UirMw7WIkeZ4Dn/nyQb+/kn9mb8hs6ToqquXpHsOJUJaiz7Xx2OQqsBkCAERM+mRBy6mpX5TdK+/Cn12/bjQrF+eBGIvf3HK20m3SoK4hNaY0iwBnLi5Zd3Q2uzDH0xABOAgR6xRjO1TFGH6oruHPLCR+itWYACE7uCKPhgPL5vArvH9syDEdW8Pnqex7jevlIbzjwQJkfGjomgf/h+H0jR2jvOFwDguYYD453YOqmhjWKqVK7uZbOEPMG83Zv/Et6COTXiOGGRDKeq9xEUUsPMNAAAA" alt="正常の頭部CTの模式図。基底核の高さの水平断。灰白質と白質の境目、脳溝、脳室が見える。"><span class="pcar3-badge" style="left:34%;top:48%" aria-hidden="true">1</span><span class="pcar3-badge" style="left:43%;top:53%" aria-hidden="true">2</span></div>
@@ -10471,7 +10618,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </section></div>
 <p class="pcar3-band">偽陽性ゼロの GWR の閾値は研究で1.07〜1.23と幅がある。数値より、慣れた人の読影を使う。</p>
 <p class="pcar3-band">初回に所見がなければ撮り直す。</p>
-<figcaption>図23-3. 頭部CT：びまん性の浮腫では、灰白質と白質の境目と脳溝が消え、脳室が狭くなる（模式）。</figcaption>
+
 </figure>
 <p class="pcar3-note" style="font-size:.9em;color:var(--muted)">出典：ICM2021 をもとに作図。絵は模式で、実際の CT ではありません。略語：CT＝computed tomography（コンピューター断層撮影）、GWR＝grey-white matter ratio（灰白質と白質の濃度の比）。</p>
 <p class="figread"><strong>図の読み方</strong> — 正常とびまん性の浮腫の絵を見比べます。見る所は、灰白質と白質の境目、脳溝、脳室の広さです。</p><!--/pcar3:23-3-->
@@ -10510,16 +10657,18 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <figcaption>参考図C. a：70歳男性の正常な頭部CT。b：48歳男性、心停止後40時間。全体の浮腫で脳溝が消え、脳室が狭くなり、灰白質と白質の境目が分かりにくくなっています。略語：CT＝computed tomography。<br>出典：Sandroni C, Cronberg T, Sekhon M. Intensive Care Med 2021. Fig. 7。CC BY-NC 4.0。改変：日本語の説明を追加</figcaption>
 </figure>
 <h4>MRI</h4>
-<p>細胞性浮腫は拡散強調像で高信号、ADC（apparent diffusion coefficient：みかけの拡散係数）で低値になります。最初の3日は基底核で目立ち、その後に皮質と皮質下の白質へ広がります。ADCの閾値も研究で幅があります<span class="src vault">ICM2021</span>。</p>
+<p>細胞性浮腫は拡散強調像で高信号、ADC（apparent diffusion coefficient：みかけの拡散係数）で低値になります。最初の3日は基底核で目立ち、その後に皮質と皮質下の白質へ広がります。ADCの閾値も研究で幅があります。<span class="src vault src-m src-e">ICM2021</span></p>
 <figure class="fig rbpca-priv" data-private-omitted="1" data-license="CC BY-NC 4.0" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">参考図D</span><span class="fig-sep"><span hidden>. </span></span>2人の患者のMRI（ADCマップ）とCT。</figcaption>
 <p class="rd-note">この図は版権のため公開版では省略しています（出典の原図をご覧ください）。</p>
-<figcaption>参考図D. 2人の患者のMRI（ADCマップ）とCT。患者1は皮質全体に拡散制限があり（赤い矢印）、CTでも灰白質と白質の境目が消えています。患者2は拡散制限がなく、境目も保たれています。略語：MRI＝magnetic resonance imaging、ADC＝apparent diffusion coefficient（みかけの拡散係数）、CT＝computed tomography。<br>出典：Sandroni C, Cronberg T, Sekhon M. Intensive Care Med 2021. Fig. 8。CC BY-NC 4.0。改変：日本語の説明を追加</figcaption>
+<figcaption class="fig-note">患者1は皮質全体に拡散制限があり（赤い矢印）、CTでも灰白質と白質の境目が消えています。患者2は拡散制限がなく、境目も保たれています。略語：MRI＝magnetic resonance imaging、ADC＝apparent diffusion coefficient（みかけの拡散係数）、CT＝computed tomography。<br>出典：Sandroni C, Cronberg T, Sekhon M. Intensive Care Med 2021. Fig. 8。CC BY-NC 4.0。改変：日本語の説明を追加</figcaption>
 </figure>
 <h4>6項目に入っていない検査</h4>
-<p>ニューロフィラメント軽鎖（NfL：neurofilament light chain）はNSEより成績が良いという報告が続いていますが、測定の標準化が済んでおらず、指針の6項目には入っていません<span class="src vault">ICM2021</span>。</p>
+<p>ニューロフィラメント軽鎖（NfL：neurofilament light chain）はNSEより成績が良いという報告が続いていますが、測定の標準化が済んでおらず、指針の6項目には入っていません。<span class="src vault src-m src-e">ICM2021</span></p>
 
 <h3 id="rs-s7-3">7-3. 所見の精度と時点</h3>
-<p class="rd-lead">94研究30,200例の系統的レビューで、ROSC時の瞳孔対光反射の両側消失は偽陽性率が20.0〜31.2%でした。72時間でも最大6.4%残り、0%が安定するのはDay 5〜7でした。どの指標も偽陽性ゼロは達成しうる一方、感度は多くが20〜50%で、全指標でバイアスのリスクが高いと評価されています<span class="src vault">ICM2020a</span>。</p>
+<p class="rd-lead rd-one">94研究30,200例の系統的レビューで、ROSC時の瞳孔対光反射の両側消失は偽陽性率が20.0〜31.2%でした。</p>
+<p data-lead-rest="1">72時間でも最大6.4%残り、0%が安定するのはDay 5〜7でした。どの指標も偽陽性ゼロは達成しうる一方、感度は多くが20〜50%で、全指標でバイアスのリスクが高いと評価されています。<span class="src vault src-m src-e">ICM2020a</span></p>
 <div class="rbpca-viz rbpca-grow" id="rbpca-pupil" role="group" aria-label="瞳孔対光反射の両側消失の偽陽性率の時点ごとの幅">
 <p class="rbpca-viz-h">瞳孔対光反射の両側消失：偽陽性率は時間を置くほど縮む</p>
 <div class="rbpca-bar is-q"><span class="rbpca-bk">ROSC時か入院時</span><span class="rbpca-track"><i style="--a:.5;--b:.78"></i></span><b>20.0〜31.2%</b></div>
@@ -10529,7 +10678,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <details class="rd-ev" open><summary>根拠を見る（表7：時点別の偽陽性率）</summary>
 <div class="tablewrap">
-<table class="wide">
+<table style="--tb-n:4" class="wide tb tb-w">
 <caption>表7｜主な指標の時点別の偽陽性率と感度</caption>
 <thead><tr><th>指標</th><th>時点</th><th>偽陽性率</th><th>感度</th></tr></thead>
 <tbody>
@@ -10545,13 +10694,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <p>略語：ROSC＝自己心拍再開、NPi＝Neurological Pupil index（自動瞳孔計が出す対光反射の指数）、NSE＝neuron-specific enolase（神経特異エノラーゼ）、SSEP＝somatosensory evoked potential（体性感覚誘発電位。N20はその皮質の波）、EEG＝electroencephalogram（脳波）。出典：<span class="src vault">ICM2020a</span>。NSEは48時間では偽陽性率が0〜5.6%の研究があり、偽陽性ゼロがそろうのは72時間です。「反応性なし」は刺激の種類と強さが標準化されておらず、単独では使えません。NSEは溶血で偽高値になります。</p>
 </details>
-<p>精度が時点で変わるので、検査は「いつ測るか」まで決めて出します。NSEは24、48、72時間の3点で推移を見ます（24時間単独の値は頼りにならず、上昇は不良、下降は良好の側）。CTは早期には感度が低く、昏睡が続いて初回に所見がなければ72〜96時間で撮り直します。MRIの拡散強調像は2〜7日が適し、7日を過ぎると偽正常化します<span class="src vault">AnnIntensiveCare2026</span>。</p>
-<div class="rd lv-wrap" data-level="expert"><p>指針によって、どの検査をどこまで信頼するかは違います。NCSの指針（2023）が「信頼できる」としたのは、72時間以降の瞳孔対光反射の両側消失とN20の両側消失の2つだけでした。48時間以降のCTかMRIと、72時間以降の脳波は「中等度に信頼できる」とされ、ERC・ESICM 2025の6項目のうちNSEとミオクローヌス重積はこの2段階に入っていません。72時間待つ、交絡を除く、複数を組み合わせる、判定できない患者では観察を延ばす、という手続きは、どの指針も同じです<span class="src vault">NeurocritCare2023</span>。AHAの2025年の指針は、良好な転帰の予測と不良な転帰の予測を分けて勧告しています<span class="src ext">Circulation2025</span>。</p></div><!--/lv-wrap-->
+<p>精度が時点で変わるので、検査は「いつ測るか」まで決めて出します。NSEは24、48、72時間の3点で推移を見ます（24時間単独の値は頼りにならず、上昇は不良、下降は良好の側）。CTは早期には感度が低く、昏睡が続いて初回に所見がなければ72〜96時間で撮り直します。MRIの拡散強調像は2〜7日が適し、7日を過ぎると偽正常化します。<span class="src vault src-m src-e">AnnIntensiveCare2026</span></p>
+<div class="rd lv-wrap" data-level="expert"><p>指針によって、どの検査をどこまで信頼するかは違います。NCSの指針（2023）が「信頼できる」としたのは、72時間以降の瞳孔対光反射の両側消失とN20の両側消失の2つだけでした。48時間以降のCTかMRIと、72時間以降の脳波は「中等度に信頼できる」とされ、ERC・ESICM 2025の6項目のうちNSEとミオクローヌス重積はこの2段階に入っていません。72時間待つ、交絡を除く、複数を組み合わせる、判定できない患者では観察を延ばす、という手続きは、どの指針も同じです。<span class="src vault src-m src-e">NeurocritCare2023</span>AHAの2025年の指針は、良好な転帰の予測と不良な転帰の予測を分けて勧告しています。<span class="src ext src-m src-e">Circulation2025</span></p></div><!--/lv-wrap-->
 
 <h3 id="rs-s7-4" data-level="expert">7-4. 「偽陽性ゼロ」の読み方</h3>
-<p class="rd-lead">1件も観察されなかったとき（0/n）、真の発生率の95%信頼区間の上限はおよそ3/nです。良好転帰33例で偽陽性ゼロでも、真の偽陽性率は「10.6%以下」までしか言えません（表8）<span class="src vault">CritCare2026b</span>。</p>
+<p class="rd-lead rd-one">1件も観察されなかったとき（0/n）、真の発生率の95%信頼区間の上限はおよそ3/nです。</p>
+<p data-lead-rest="1">良好転帰33例で偽陽性ゼロでも、真の偽陽性率は「10.6%以下」までしか言えません（表8）。<span class="src vault src-m src-e">CritCare2026b</span></p>
 <div class="tablewrap">
-<table>
+<table class="tb">
 <caption>表8｜0件のときの分母と95%上限</caption>
 <thead><tr><th>良好転帰の例数</th><th>3/n</th><th>正確な95%上限</th></tr></thead>
 <tbody>
@@ -10561,7 +10711,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </tbody>
 </table>
 </div>
-<p>偽陽性率を1%未満と保証するには、良好転帰だけで368例が要ります。調整オッズ比が34.7のように大きくても、それは群がよく分かれていることを示すだけで、決定の誤りをどこまで抑えられるかとは別の量です<span class="src vault">CritCare2026b</span>。</p>
+<p>偽陽性率を1%未満と保証するには、良好転帰だけで368例が要ります。調整オッズ比が34.7のように大きくても、それは群がよく分かれていることを示すだけで、決定の誤りをどこまで抑えられるかとは別の量です。<span class="src vault src-m src-e">CritCare2026b</span></p>
 <div class="rbpca-calc" id="rbpca-zero">
 <p class="rbpca-calc-h">「偽陽性ゼロ」の分母から、真の偽陽性率の上限を出す</p>
 <div class="rbpca-howto"><b>使い方</b>論文で「偽陽性0件」と書かれた指標について、良好転帰だった人数（分母、例）をスライダーで合わせると、真の偽陽性率がどこまで高くありうるか（95%信頼区間の上限）が出ます。「3/n」は暗算用の近い値、「正確な上限」は表8と同じ二項分布の正確法の値です。この上限には研究の偏り（自己成就予言など）が入っていないので、実際の誤りはこれより大きくなりえます。</div>
@@ -10571,12 +10721,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rbpca-gauge-l">1%未満と言えるまで：<span id="rbpca-left">あと335例（368例で1%未満）</span></p>
 <span class="rbpca-gauge" aria-hidden="true"><i id="rbpca-g" style="--v:.09"></i></span>
 </div>
-<p class="rbpca-calc-n">例：16例なら20.6%、100例でも3.6%で、1%未満と言えるのは良好転帰が368例からです<span class="src vault">CritCare2026b</span>。下の帯は、368例を満杯としたときの今の分母の大きさです。</p>
+<p class="rbpca-calc-n">例：16例なら20.6%、100例でも3.6%で、1%未満と言えるのは良好転帰が368例からです。<span class="src vault src-m src-e">CritCare2026b</span>下の帯は、368例を満杯としたときの今の分母の大きさです。</p>
 </div>
 
 <h3 id="rs-s7-5">7-5. 自己成就予言</h3>
-<p class="rd-lead">最初の28日にWLSTを行わなかった101例のドイツ8施設のコホートでは、14日以内に不良所見が2つ以上そろうと良好転帰は0/16でした。初回の値を採用すると、偽陽性率は悪くなりました。対光反射と角膜反射で3.0%から18.2%、脳波で0%から10.0%です（図24）<span class="src vault">CritCare2026a</span>。</p>
+<p class="rd-lead rd-one">最初の28日にWLSTを行わなかった101例のドイツ8施設のコホートでは、14日以内に不良所見が2つ以上そろうと良好転帰は0/16でした。</p>
+<p data-lead-rest="1">初回の値を採用すると、偽陽性率は悪くなりました。対光反射と角膜反射で3.0%から18.2%、脳波で0%から10.0%です（図24）。<span class="src vault src-m src-e">CritCare2026a</span></p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図24</span><span class="fig-sep"><span hidden>. </span></span>不良所見→治療の中止→不良転帰の輪が、予測を当たったように見せる。</figcaption>
 <div class="rbpcaf5">
   <div class="rbpcaf5-loop">
     <svg class="rbpcaf5-connections" width="1000" height="600" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
@@ -10612,19 +10764,19 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       </div>
   </div>
 </div>
-<figcaption>図24. 不良所見→治療の中止→不良転帰の輪が、予測を当たったように見せる。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：CritCare2026a をもとに作図。</p>
 <p class="figread"><strong>図の読み方</strong> — この輪があると、予測は自分で自分を的中させます。単独の所見で決めない、時間を置いて繰り返す、という手続きは、この輪を断つためにあります。</p>
-<div class="rd lv-wrap" data-level="expert"><p>偽陽性はほぼすべて7日以内に集中し、14日時点の「2つ以上」では1例も出ませんでした。代わりに感度は低く（最良の組み合わせで0.19）、不良転帰の8割以上は拾えません。予後不良を「言い当てる」道具で、「拾い上げる」道具ではありません<span class="src vault">CritCare2026a</span>。行動の評価であるCRS-R（Coma Recovery Scale-Revised：昏睡からの回復を行動で測る尺度）の2週間で到達した最高点は、不良所見が0〜1個の判定保留の群でだけ予測を上乗せしました。</p>
-<p>WLSTが5.5%しかない韓国の院外心停止271例で2025年版の手順を当てはめても、不良所見2つ以上の特異度は97.1%（陽性的中率99.1%）で、欧州の数字は自己成就予言で水増しされていませんでした。唯一の偽陽性はVA-ECMO離脱直後のNSEが閾値ぎりぎりだった例で、ECMO、溶血、鎮静が絡むときは2つそろっても交絡を確かめます<span class="src vault">CritCare2026d</span>。</p></div><!--/lv-wrap-->
+<div class="rd lv-wrap" data-level="expert"><p>偽陽性はほぼすべて7日以内に集中し、14日時点の「2つ以上」では1例も出ませんでした。代わりに感度は低く（最良の組み合わせで0.19）、不良転帰の8割以上は拾えません。予後不良を「言い当てる」道具で、「拾い上げる」道具ではありません。<span class="src vault src-m src-e">CritCare2026a</span>行動の評価であるCRS-R（Coma Recovery Scale-Revised：昏睡からの回復を行動で測る尺度）の2週間で到達した最高点は、不良所見が0〜1個の判定保留の群でだけ予測を上乗せしました。</p>
+<p>WLSTが5.5%しかない韓国の院外心停止271例で2025年版の手順を当てはめても、不良所見2つ以上の特異度は97.1%（陽性的中率99.1%）で、欧州の数字は自己成就予言で水増しされていませんでした。唯一の偽陽性はVA-ECMO離脱直後のNSEが閾値ぎりぎりだった例で、ECMO、溶血、鎮静が絡むときは2つそろっても交絡を確かめます。<span class="src vault src-m src-e">CritCare2026d</span></p></div><!--/lv-wrap-->
 
 <h3 id="rs-s7-6">7-6. 良好を示す所見と覚めるまでの時間</h3>
-<p class="rd-lead">12〜24時間以内に連続した正常電位の脳波背景へ移ることは良好転帰を示す最も特異的な所見の1つで、不良所見がなく良好な指標が2つ以上あれば回復の見込みが高いと整理されています<span class="src vault">ICM2022a</span><span class="src vault">FrontMed2026</span>。</p>
-<p>ただしWLSTの少ない環境で検証すると、「良好の可能性」群で実際に良好だったのは50%（34/68）、判定保留（28.5%）の97.2%は不良転帰でした<span class="src vault">CritCare2026d</span>。「良好の可能性」は「まだ半々」、判定保留は「希望がある」ではなく、追加検査と観察延長の理由として伝えます。</p>
-<p>良好の側の所見も、時点つきで整理されています（表9）。良好の予測は外れたときの害が小さいので、不良の予測ほど高い精度は求められません<span class="src vault">ICM2022c</span>。</p>
+<p class="rd-lead rd-one">12〜24時間以内に連続した正常電位の脳波背景へ移ることは良好転帰を示す最も特異的な所見の1つで、不良所見がなく良好な指標が2つ以上あれば回復の見込みが高いと整理されています。<span class="src vault src-m">ICM2022a</span><span class="src vault src-m src-e">FrontMed2026</span></p>
+<p>ただしWLSTの少ない環境で検証すると、「良好の可能性」群で実際に良好だったのは50%（34/68）、判定保留（28.5%）の97.2%は不良転帰でした。<span class="src vault src-m src-e">CritCare2026d</span>「良好の可能性」は「まだ半々」、判定保留は「希望がある」ではなく、追加検査と観察延長の理由として伝えます。</p>
+<p>良好の側の所見も、時点つきで整理されています（表9）。良好の予測は外れたときの害が小さいので、不良の予測ほど高い精度は求められません。<span class="src vault src-m src-e">ICM2022c</span></p>
 <div class="tablewrap">
-<table>
+<table class="tb">
 <caption>表9｜良好な転帰を示す所見</caption>
 <thead><tr><th>所見</th><th>時点</th></tr></thead>
 <tbody>
@@ -10637,14 +10789,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 </div>
 <p class="rd-note">37研究の系統的レビュー。どの所見も、多くの研究で特異度80%超、感度40%超でした。略語：ROSC＝自己心拍再開、NSE＝neuron-specific enolase（神経特異エノラーゼ）、SSEP＝somatosensory evoked potential（体性感覚誘発電位。N20はその皮質の波）、MRI＝magnetic resonance imaging。出典：<span class="src vault">ICM2022c</span>。</p>
-<p>覚める時期には幅があります。良好な転帰になる患者の多くは、鎮静を止めて数時間で意識が戻り始めます。1つの研究では、意識が戻った生存者の71%（138/194）が鎮静中止から48時間以内で、別の2つの研究ではこの割合は50%でした。最も遅い覚醒は、ROSC後12日、22日、25日と報告されています<span class="src vault">ICM2021</span>。覚醒を遅らせるのは、ショック、腎不全、高齢、長く効く鎮静薬です。ROSC後4〜5日より後の遅い覚醒は、重い神経障害の割合が高いことと関連します。72時間で覚めていないことは、それだけでは不良の所見になりません<span class="src vault">ICM2021</span><span class="src vault">Resuscitation2025</span>。</p>
+<p>覚める時期には幅があります。良好な転帰になる患者の多くは、鎮静を止めて数時間で意識が戻り始めます。1つの研究では、意識が戻った生存者の71%（138/194）が鎮静中止から48時間以内で、別の2つの研究ではこの割合は50%でした。最も遅い覚醒は、ROSC後12日、22日、25日と報告されています。<span class="src vault src-m src-e">ICM2021</span>覚醒を遅らせるのは、ショック、腎不全、高齢、長く効く鎮静薬です。ROSC後4〜5日より後の遅い覚醒は、重い神経障害の割合が高いことと関連します。72時間で覚めていないことは、それだけでは不良の所見になりません。<span class="src vault src-m">ICM2021</span><span class="src vault src-m src-e">Resuscitation2025</span></p>
 
 <h3 id="rs-s7-7" data-level="basic">7-7. 家族への言葉</h3>
-<p class="rd-lead">急性脳損傷104例の研究では、行動で反応のない患者の15%に、脳波でだけ指示への反応（認知運動解離）が見つかりました。12か月で自立に至った割合は44%（なかった群14%）でした。その4人に1人で生命維持治療が中止されていました<span class="src ext">NEJM2019d</span>。家族には「意識はありません」ではなく「今の診察では反応が取れていません」と言います。</p>
+<p class="rd-lead rd-one">急性脳損傷104例の研究では、行動で反応のない患者の15%に、脳波でだけ指示への反応（認知運動解離）が見つかりました。</p>
+<p data-lead-rest="1">12か月で自立に至った割合は44%（なかった群14%）でした。その4人に1人で生命維持治療が中止されていました。<span class="src ext src-m src-e">NEJM2019d</span>家族には「意識はありません」ではなく「今の診察では反応が取れていません」と言います。</p>
 <div class="rbpca-step" id="rbpca-t7">
 <p class="rbpca-cue" hidden>「次へ」で場面を1つずつ出します。押す前に、自分ならどう伝えるかを考えてみてください。</p>
 <div class="tablewrap">
-<table class="wide">
+<table class="wide tb">
 <caption>表10｜家族への言葉</caption>
 <thead><tr><th>場面</th><th>言わない言葉</th><th>代わりの言葉</th></tr></thead>
 <tbody id="rbpca-t7-b">
@@ -10668,14 +10821,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>ここまでの試験の多くは、心臓が原因と推定される院外心停止が対象です。そのまま当てはまらない集団では、一般原則を機械的に当てはめず、その集団のデータを見ます。</p>
 
 <h3 id="rs-s8-1" data-level="expert">8-1. ECPR後</h3>
-<p class="rd-lead">日本の全国レジストリ（ECPR 890例）で32〜34℃と35〜36℃を比べると、30日の良好な神経学的転帰は15.9%対16.5%と変わりませんでした。IPW（inverse probability weighting：逆確率重み付け）で調整したORは1.01です。ECPRはカニュレーションの前からDIC（disseminated intravascular coagulation：播種性血管内凝固）に近い状態にあります。そのため抗凝固は心停止の病因で個別化します（図25）<span class="src vault">CritCare2022</span><span class="src vault">CritCare2026c</span>。</p>
+<p class="rd-lead rd-one">日本の全国レジストリ（ECPR 890例）で32〜34℃と35〜36℃を比べると、30日の良好な神経学的転帰は15.9%対16.5%と変わりませんでした。</p>
+<p data-lead-rest="1">IPW（inverse probability weighting：逆確率重み付け）で調整したORは1.01です。ECPRはカニュレーションの前からDIC（disseminated intravascular coagulation：播種性血管内凝固）に近い状態にあります。そのため抗凝固は心停止の病因で個別化します（図25）。<span class="src vault src-m">CritCare2022</span><span class="src vault src-m src-e">CritCare2026c</span></p>
 <ul>
 <li>穿刺時のヘパリンボーラスと、その後の持続投与を分けて考えます。持続投与は、出血のリスクが高ければ遅らせてかまいません</li>
 <li>早く強める病因は3つです（広範な肺塞栓、PCIを要する急性心筋梗塞、心内のうっ滞）。慎重にする状況も3つです（機械的胸骨圧迫による胸郭外傷、血管損傷、頭蓋内出血の疑い）</li>
 <li>遊離ヘモグロビンが高いと、抗Xa活性（anti-Xa：ヘパリンの効き具合の指標）は低く出ます。1つの検査だけで量を決めません</li>
 </ul>
-<p class="rd-note">日本集中治療医学会の神経集中治療ガイドライン2024は、ECPRを院外心停止で弱い推奨（GRADE〔推奨の強さと根拠の確実性の格付け〕2C）、院内心停止でも弱い推奨（2D）とし、いずれも習熟した施設が患者を選ぶことを条件にしました<span class="src vault">JJSICM2026</span>。ECPR後は低体温側で出血（12.4%対7.9%）と感染（4.7%対1.3%）の点推定が高い方向でした<span class="src vault">CritCare2022</span>。</p>
+<p class="rd-note">日本集中治療医学会の神経集中治療ガイドライン2024は、ECPRを院外心停止で弱い推奨（GRADE〔推奨の強さと根拠の確実性の格付け〕2C）、院内心停止でも弱い推奨（2D）とし、いずれも習熟した施設が患者を選ぶことを条件にしました。<span class="src vault src-m src-e">JJSICM2026</span>ECPR後は低体温側で出血（12.4%対7.9%）と感染（4.7%対1.3%）の点推定が高い方向でした。<span class="src vault src-m src-e">CritCare2022</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図25</span><span class="fig-sep"><span hidden>. </span></span>ECPR後の抗凝固は、ボーラスと持続を分け、心停止の病因で強さを変える。</figcaption>
 <style id="cx-rbpcaa9">.rbpcaa9 {
   display: grid;
   gap: 1rem;
@@ -10847,14 +11002,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="rbpcaa9-lab"><b>抗凝固の効きの検査：</b>遊離ヘモグロビンが高いと抗Xa活性は低く出る → <strong>単一の検査で決めない</strong></p>
 </div>
-<figcaption>図25. ECPR後の抗凝固は、ボーラスと持続を分け、心停止の病因で強さを変える。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：CritCare2022、CritCare2026c をもとに作図。略語：ECPR＝extracorporeal cardiopulmonary resuscitation（体外循環式心肺蘇生）、PCI＝percutaneous coronary intervention（経皮的冠動脈インターベンション）、anti-Xa＝抗Xa活性（ヘパリンの効き具合の指標）</p>
 <p class="figread"><strong>図の読み方</strong> — 上の流れのとおり、穿刺時のボーラスと、その後の持続投与は別に決めます。下の左は早く強める病因、右は慎重にする状況です。遊離ヘモグロビンが高いと抗Xa活性が低く出るので、1つの検査値だけで量を決めません。</p>
 
 
 <h3 id="rs-s8-2">8-2. フレイル</h3>
-<p class="rd-lead">TTM2の1,861例で、6か月死亡はClinical Frailty Scaleが上がるほど高くなりました。1〜3で40%、4で75%でした。5では84%、6〜9では92%です（調整OR 8.9）。Clinical Frailty Scaleは、入院2週間前の状態で付ける9段階のフレイル尺度です。7以上の生存者はいませんでした。それでも重度フレイル（6〜9）の8%（9/107）は6か月生存していたので、差し控えの根拠にはしません<span class="src vault">ICM2025</span>。</p>
+<p class="rd-lead rd-one">TTM2の1,861例で、6か月死亡はClinical Frailty Scaleが上がるほど高くなりました。</p>
+<p data-lead-rest="1">1〜3で40%、4で75%でした。5では84%、6〜9では92%です（調整OR 8.9）。Clinical Frailty Scaleは、入院2週間前の状態で付ける9段階のフレイル尺度です。7以上の生存者はいませんでした。それでも重度フレイル（6〜9）の8%（9/107）は6か月生存していたので、差し控えの根拠にはしません。<span class="src vault src-m src-e">ICM2025</span></p>
 <div class="rbpca-viz rbpca-grow" id="rbpca-cfs" role="group" aria-label="Clinical Frailty Scaleごとの6か月死亡">
 <p class="rbpca-viz-h">Clinical Frailty Scaleごとの6か月死亡（TTM2）</p>
 <div class="rbpca-bar"><span class="rbpca-bk">CFS 1〜3</span><span class="rbpca-track"><i style="--a:0;--b:.40"></i></span><b>40%</b></div>
@@ -10863,17 +11019,19 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="rbpca-bar is-q"><span class="rbpca-bk">CFS 6〜9</span><span class="rbpca-track"><i style="--a:0;--b:.92"></i></span><b>92%</b></div>
 <p class="rbpca-viz-n">目盛りは0〜100%。段階的に上がりますが、6〜9の棒の右に残る8%（9/107）は6か月生存した人です。出典：ICM 2025。略語：CFS＝Clinical Frailty Scale（9段階のフレイル尺度）、TTM2＝体温管理療法の第2試験（試験名）。</p>
 </div>
-<p>問題は運用の側にあります。重度フレイル群では、複数の検査を組み合わせた予後予測が29%にしか行われていませんでした（フィット群49%）。それでもWLSTは66%に行われ、時期は中央値74時間でした<span class="src vault">ICM2025</span>。心停止前（入院2週間前）の生活自立度をカルテに1行残し、フレイルが高いと分かったら「予後予測の手続きが省かれていないか」を多職種で確かめます。</p>
+<p>問題は運用の側にあります。重度フレイル群では、複数の検査を組み合わせた予後予測が29%にしか行われていませんでした（フィット群49%）。それでもWLSTは66%に行われ、時期は中央値74時間でした。<span class="src vault src-m src-e">ICM2025</span>心停止前（入院2週間前）の生活自立度をカルテに1行残し、フレイルが高いと分かったら「予後予測の手続きが省かれていないか」を多職種で確かめます。</p>
 <p>フレイルの付け方と、TTM2 の解析の細部は<a href="https://hiro-oka.github.io/icu-masterclass/resident-frailty/#rs-s5-1">フレイルと高齢重症患者 5-1</a>が正本です。</p>
 
 <h3 id="rs-s8-3">8-3. 院内心停止</h3>
-<p class="rd-lead">院内心停止でも、心停止後ケアの原則は同じです。違うのは患者で、8割が非ショック波形、原因の15〜40%が呼吸不全です<span class="src vault">JAMA2019</span>。院内心停止に限った試験でも、低体温は常温に勝りませんでした（180日死亡72.5%対71.2%）<span class="src vault">Circulation2022</span>。</p>
-<p>この資料の試験のほとんどは院外心停止が対象ですが、ERC・ESICM 2025は、心停止後ケアを場所を問わず同じ原則で始めるとしています<span class="src vault">Resuscitation2025</span>。米国のコホートでは、院内心停止の初期波形の81%が非ショック波形で、原因は心臓が50〜60%、呼吸不全が15〜40%でした<span class="src vault">JAMA2019</span>。院内心停止249例で32〜34℃と常温を比べた試験では、180日の良好な機能転帰も22.5%対23.7%で差がありませんでした<span class="src vault">Circulation2022</span>。</p>
-<p>蘇生中の重炭酸は、特別な適応がなければ定型では入れません。院内心停止779例の二重盲検RCT（BIHCA）では、アドレナリン後に50 mmolを最大2回入れても持続ROSCは39%対37%（RR 1.05）で増えず、蘇生後のアルカローシス（35%対20%）と高ナトリウム血症（42%対29%）が増えました。高K血症やナトリウムチャネル遮断薬中毒は試験の対象外で、特殊な状況のガイドラインに従います<span class="src vault">JAMA2026b</span>。</p>
+<p class="rd-lead rd-one">院内心停止でも、心停止後ケアの原則は同じです。</p>
+<p data-lead-rest="1">違うのは患者で、8割が非ショック波形、原因の15〜40%が呼吸不全です。<span class="src vault src-m src-e">JAMA2019</span>院内心停止に限った試験でも、低体温は常温に勝りませんでした（180日死亡72.5%対71.2%）。<span class="src vault src-m src-e">Circulation2022</span></p>
+<p>この資料の試験のほとんどは院外心停止が対象ですが、ERC・ESICM 2025は、心停止後ケアを場所を問わず同じ原則で始めるとしています。<span class="src vault src-m src-e">Resuscitation2025</span>米国のコホートでは、院内心停止の初期波形の81%が非ショック波形で、原因は心臓が50〜60%、呼吸不全が15〜40%でした。<span class="src vault src-m src-e">JAMA2019</span>院内心停止249例で32〜34℃と常温を比べた試験では、180日の良好な機能転帰も22.5%対23.7%で差がありませんでした。<span class="src vault src-m src-e">Circulation2022</span></p>
+<p>蘇生中の重炭酸は、特別な適応がなければ定型では入れません。院内心停止779例の二重盲検RCT（BIHCA）では、アドレナリン後に50 mmolを最大2回入れても持続ROSCは39%対37%（RR 1.05）で増えず、蘇生後のアルカローシス（35%対20%）と高ナトリウム血症（42%対29%）が増えました。高K血症やナトリウムチャネル遮断薬中毒は試験の対象外で、特殊な状況のガイドラインに従います。<span class="src vault src-m src-e">JAMA2026b</span></p>
 
 <h3 id="rs-s8-4">8-4. 外傷性心停止</h3>
-<p>外傷性心停止は、内因性と同じ順番で考えると誤ります。30日生存は3.4〜7.5%のまま改善していません。生存を左右するのは胸骨圧迫や薬ではなく、原因を取り除く3つの手です。出血制御と胸腔減圧、心タンポナーデの解除です（図26）。胸腔減圧では、針脱気は大量血胸の42%で失敗するので、指開胸が第一選択です。アドレナリンはROSCを増やしても生存退院の低下と関連します（調整RR〔risk ratio：リスク比〕0.33、鈍的外傷で0.20。いずれも観察研究）<span class="src vault">CritCare2025b</span>。ROSC後にICUで受けるときも、原因検索は出血、緊張性気胸、タンポナーデから始めます。</p>
+<p>外傷性心停止は、内因性と同じ順番で考えると誤ります。30日生存は3.4〜7.5%のまま改善していません。生存を左右するのは胸骨圧迫や薬ではなく、原因を取り除く3つの手です。出血制御と胸腔減圧、心タンポナーデの解除です（図26）。胸腔減圧では、針脱気は大量血胸の42%で失敗するので、指開胸が第一選択です。アドレナリンはROSCを増やしても生存退院の低下と関連します（調整RR〔risk ratio：リスク比〕0.33、鈍的外傷で0.20。いずれも観察研究）。<span class="src vault src-m src-e">CritCare2025b</span>ROSC後にICUで受けるときも、原因検索は出血、緊張性気胸、タンポナーデから始めます。</p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図26</span><span class="fig-sep"><span hidden>. </span></span>外傷性心停止で生存を左右するのは、胸骨圧迫や薬ではなく、原因の解除。</figcaption>
 <style id="cx-rbpcaa10">.rbpcaa10 {
   --rbpcaa10-gray: color-mix(in srgb, var(--ts-paper) 82%, var(--ts-line));
   display: grid;
@@ -11307,7 +11465,7 @@ window.__akfx={scan:scan};scan();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',scan);
 })();</script>
 <!--/pfx:pca26-->
-<figcaption>図26. 外傷性心停止で生存を左右するのは、胸骨圧迫や薬ではなく、原因の解除。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：CritCare2025b をもとに作図。アドレナリンの数値は観察研究。略語：ROSC＝return of spontaneous circulation（自己心拍再開）、RR＝risk ratio（リスク比）</p>
 <p class="figread"><strong>図の読み方</strong> — 左は内因性の心停止の順番で、外傷ではこれで生存は変わりません。右の3つが生存を左右する手で、胸腔減圧は針脱気より指開胸を先に考えます。ICUで受けたときも、下の帯のとおり出血、緊張性気胸、タンポナーデから探します。いちばん下の絵の番号は右の①〜③と同じで、どれも血液が外へ出るか、たまって肺や心臓を押す状態です。</p></div><!--/lv-wrap-->
@@ -11322,14 +11480,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p>予後の評価が終わると、治療を続けるか、やめるか、退院後に何を用意するかを決める段になります。</p>
 
 <h3 id="rs-s9-1" data-level="basic">9-1. 生命維持治療の中止を決めるとき</h3>
-<p class="rd-lead">予後予測とWLST（withdrawal of life-sustaining therapy：生命維持治療の中止）の判断は分けます。WLSTには、年齢と併存疾患、全身の臓器機能と本人の意向も考えます<span class="src vault">Resuscitation2025</span>。</p>
-<p>チームの中と家族との話し合いに十分な時間を取ります。中止を決めたら、あらかじめ定めた手順で終末期の緩和ケアへ移り、臓器提供を考えます<span class="src vault">Resuscitation2025</span>。家族や代理の意思決定者との話し合いは繰り返し行い、その場にいなかった医療者にも分かるように記録します<span class="src vault">Circulation2024</span>。DNAR（do not attempt resuscitation：心停止時に蘇生を行わない）指示が有効なのは心停止のときだけで、心停止でない場面の治療を控える意味ではありません<span class="src vault">JJAAM2025</span>。</p>
+<p class="rd-lead rd-one">予後予測とWLST（withdrawal of life-sustaining therapy：生命維持治療の中止）の判断は分けます。</p>
+<p data-lead-rest="1">WLSTには、年齢と併存疾患、全身の臓器機能と本人の意向も考えます。<span class="src vault src-m src-e">Resuscitation2025</span></p>
+<p>チームの中と家族との話し合いに十分な時間を取ります。中止を決めたら、あらかじめ定めた手順で終末期の緩和ケアへ移り、臓器提供を考えます。<span class="src vault src-m src-e">Resuscitation2025</span>家族や代理の意思決定者との話し合いは繰り返し行い、その場にいなかった医療者にも分かるように記録します。<span class="src vault src-m src-e">Circulation2024</span>DNAR（do not attempt resuscitation：心停止時に蘇生を行わない）指示が有効なのは心停止のときだけで、心停止でない場面の治療を控える意味ではありません。<span class="src vault src-m src-e">JJAAM2025</span></p>
 
 <h3 id="rs-s9-2">9-2. 脳死と臓器提供</h3>
-<p class="rd-lead">心停止後に亡くなる患者の1割あまりは脳死で、ECPRの後では3割近くになります。時期はROSC後3日前後です<span class="src vault">ICM2016</span>。</p>
-<p>26研究23,388例の系統的レビューで、退院前に亡くなった患者の12.6%が脳死でした。通常の心肺蘇生の後は8.3%、ECPRの後は27.9%で、脳死になった時期はROSC後平均3.2日です。脳死になった患者の41.8%が臓器を提供していました（研究によって0〜100%）<span class="src vault">ICM2016</span>。いったん部分的に回復した後に、遅れて脳浮腫が進み脳死に至った例も報告されています。意識が戻らない患者では、毎日の診察で脳幹反射を確かめます<span class="src vault">ICM2021</span>。</p>
-<p>ERC・ESICM 2025は、ROSC後に死亡に至る全患者を臓器提供の観点から評価することを推奨しています<span class="src vault">Resuscitation2025</span>。死の告知と臓器提供の依頼は同じ面談枠に入れません（<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/#rs-s11-3">ICUの終末期と意思決定の7-3</a>）。DCD（donation after circulatory death：心停止後臓器提供）になっても、終末期ケアの質は変えません。生命維持治療の中止の決定は、提供の検討より先に独立して行います。症状緩和の薬と用量は、提供の有無で変えません。違うのは手術室への移動などの段取りだけです（専門家の論説）（図27）<span class="src vault">CritCareExplor2026</span>。</p>
+<p class="rd-lead rd-one">心停止後に亡くなる患者の1割あまりは脳死で、ECPRの後では3割近くになります。</p>
+<p data-lead-rest="1">時期はROSC後3日前後です。<span class="src vault src-m src-e">ICM2016</span></p>
+<p>26研究23,388例の系統的レビューで、退院前に亡くなった患者の12.6%が脳死でした。通常の心肺蘇生の後は8.3%、ECPRの後は27.9%で、脳死になった時期はROSC後平均3.2日です。脳死になった患者の41.8%が臓器を提供していました（研究によって0〜100%）。<span class="src vault src-m src-e">ICM2016</span>いったん部分的に回復した後に、遅れて脳浮腫が進み脳死に至った例も報告されています。意識が戻らない患者では、毎日の診察で脳幹反射を確かめます。<span class="src vault src-m src-e">ICM2021</span></p>
+<p>ERC・ESICM 2025は、ROSC後に死亡に至る全患者を臓器提供の観点から評価することを推奨しています。<span class="src vault src-m src-e">Resuscitation2025</span>死の告知と臓器提供の依頼は同じ面談枠に入れません（<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/#rs-s11-3">ICUの終末期と意思決定の7-3</a>）。DCD（donation after circulatory death：心停止後臓器提供）になっても、終末期ケアの質は変えません。生命維持治療の中止の決定は、提供の検討より先に独立して行います。症状緩和の薬と用量は、提供の有無で変えません。違うのは手術室への移動などの段取りだけです（専門家の論説）（図27）。<span class="src vault src-m src-e">CritCareExplor2026</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図27</span><span class="fig-sep"><span hidden>. </span></span>予後予測、WLST、臓器提供は分けて、この順で決める。</figcaption>
 <style id="cx-rbpcaa11">.rbpcaa11,
 .rbpcaa11 *,
 .rbpcaa11 *::before,
@@ -11727,19 +11888,21 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="rbpcaa11-footnote">死の告知と臓器提供の依頼は同じ面談枠に入れない。</p>
 </div>
-<figcaption>図27. 予後予測、WLST、臓器提供は分けて、この順で決める。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Resuscitation2025、Circulation2024、ICM2016、CritCareExplor2026 をもとに作図。略語：WLST＝withdrawal of life-sustaining therapy（生命維持治療の中止）、ECPR＝extracorporeal cardiopulmonary resuscitation（体外循環式心肺蘇生）、ROSC＝return of spontaneous circulation（自己心拍再開）</p>
 <p class="figread"><strong>図の読み方</strong> — 左から順に決め、予後予測とWLSTの判断の間には区切りを置きます。中止の決定は提供の検討より先に独立して行い、症状緩和の薬は提供の有無で変えません。下の帯は脳死の割合で、ECPRの後に多くなります。</p>
 
 
 <h3 id="rs-s9-3">9-3. 生存者のその後</h3>
-<p class="rd-lead">生きて退院した人の約8割は自立していますが、記憶の低下と疲労は検査に出にくく、家族のほうがよく気づきます。退院前に身体と認知と気持ちの面を評価し、3か月以内の外来で同じ項目をもう一度見ます<span class="src vault">ICM2021</span>。</p>
-<p>ERC・ESICM 2025は、生存者には退院前に身体、認知、情動の機能を評価して、退院後3か月以内にフォローアップを組むことを推奨しています。同じ出来事を経験した家族（co-survivor）もフォローの対象です。入院中から、早期離床、せん妄への対応、ICU日記を行います<span class="src vault">Resuscitation2025</span>。</p>
-<p>生きて退院する患者の約80%は、神経学的に良好（CPC 1〜2）です。ただし治療の中止が行われない地域では50%まで下がり、退院時または1か月の時点で39%が遷延性意識障害だったという報告があります。機能は退院後も良くなるので、評価は退院時だけでなく、3か月、6か月、できれば1年でも行います<span class="src vault">ICM2021</span>。</p>
-<p>見えにくい障害が残ります（図28）。多いのは記憶で、次に注意と遂行機能です。TTM試験の939例では、簡単な認知の検査が正常でも、家族は31%で中等度以上の低下、30%で軽い低下を報告していました。疲労も多く、1つの研究では52%が一般の人より強い疲労を感じていました。心停止の前に働いていた人の復職は62〜75%で、前と同じ働き方に戻れたのは半数未満という報告があります。転帰の尺度は、CPCよりmRS（modified Rankin Scale）が勧められています<span class="src vault">ICM2021</span>。原因に応じた心臓リハビリテーションを行います<span class="src vault">Resuscitation2025</span>。</p>
-<p>原因がはっきりしない心停止は、トキシコロジーと遺伝学的検査の採血、デバイスからのデータ回収、心臓MRIなどを含む精査を組み、退院サマリーに「原因不明、要精査」と書き残します<span class="src vault">Resuscitation2025</span>。遺伝性の病気が確かめられたら、対象を絞った遺伝学的検査へ進みます。不整脈の再発が多いので、長くフォローします<span class="src vault">Resuscitation2025</span>。</p>
+<p class="rd-lead rd-one">生きて退院した人の約8割は自立していますが、記憶の低下と疲労は検査に出にくく、家族のほうがよく気づきます。</p>
+<p data-lead-rest="1">退院前に身体と認知と気持ちの面を評価し、3か月以内の外来で同じ項目をもう一度見ます。<span class="src vault src-m src-e">ICM2021</span></p>
+<p>ERC・ESICM 2025は、生存者には退院前に身体、認知、情動の機能を評価して、退院後3か月以内にフォローアップを組むことを推奨しています。同じ出来事を経験した家族（co-survivor）もフォローの対象です。入院中から、早期離床、せん妄への対応、ICU日記を行います。<span class="src vault src-m src-e">Resuscitation2025</span></p>
+<p>生きて退院する患者の約80%は、神経学的に良好（CPC 1〜2）です。ただし治療の中止が行われない地域では50%まで下がり、退院時または1か月の時点で39%が遷延性意識障害だったという報告があります。機能は退院後も良くなるので、評価は退院時だけでなく、3か月、6か月、できれば1年でも行います。<span class="src vault src-m src-e">ICM2021</span></p>
+<p>見えにくい障害が残ります（図28）。多いのは記憶で、次に注意と遂行機能です。TTM試験の939例では、簡単な認知の検査が正常でも、家族は31%で中等度以上の低下、30%で軽い低下を報告していました。疲労も多く、1つの研究では52%が一般の人より強い疲労を感じていました。心停止の前に働いていた人の復職は62〜75%で、前と同じ働き方に戻れたのは半数未満という報告があります。転帰の尺度は、CPCよりmRS（modified Rankin Scale）が勧められています。<span class="src vault src-m src-e">ICM2021</span>原因に応じた心臓リハビリテーションを行います。<span class="src vault src-m src-e">Resuscitation2025</span></p>
+<p>原因がはっきりしない心停止は、トキシコロジーと遺伝学的検査の採血、デバイスからのデータ回収、心臓MRIなどを含む精査を組み、退院サマリーに「原因不明、要精査」と書き残します。<span class="src vault src-m src-e">Resuscitation2025</span>遺伝性の病気が確かめられたら、対象を絞った遺伝学的検査へ進みます。不整脈の再発が多いので、長くフォローします。<span class="src vault src-m src-e">Resuscitation2025</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図28</span><span class="fig-sep"><span hidden>. </span></span>生存者の障害は見えにくい。</figcaption>
 <style id="cx-rbpcaa12">.rbpcaa12 {
   display: grid;
   gap: .75rem;
@@ -12094,7 +12257,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <p class="rbpcaa12-note">転帰の尺度は CPC より mRS が勧められる</p>
 </div>
-<figcaption>図28. 生存者の障害は見えにくい。退院後も時間をかけて、家族とともに見る。</figcaption>
+<figcaption class="fig-note">退院後も時間をかけて、家族とともに見る。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ICM2021、Resuscitation2025 をもとに作図。略語：CPC＝Cerebral Performance Category（脳機能カテゴリー）、mRS＝modified Rankin Scale（日常生活の自立度の尺度）</p>
 <p class="figread"><strong>図の読み方</strong> — 上の時間軸のとおり、退院前に評価し、3か月以内にもう一度会い、その後も評価を続けます。下の4枚は簡単な検査に出にくい障害で、家族の報告のほうがよく拾います。家族も同じ出来事を経験した人としてフォローします。</p></div><!--/lv-wrap-->
@@ -12109,8 +12272,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>当直で疲れているとき、家族が答えを急いでいるときに、同じ誤りが繰り返されます。</p>
 
 <h3 id="rs-s10-1" data-level="basic">10-1. よくある落とし穴</h3>
-<p class="rd-lead">カテーテルの要否と体温の目標は、ROSC後すぐに決められます。神経学的予後は72時間、必要なら14日を置かなければ分かりません。この時間差を焦って埋めないことが共通の防ぎ方です（図29）。</p>
+<p class="rd-lead rd-one">カテーテルの要否と体温の目標は、ROSC後すぐに決められます。</p>
+<p data-lead-rest="1">神経学的予後は72時間、必要なら14日を置かなければ分かりません。この時間差を焦って埋めないことが共通の防ぎ方です（図29）。</p>
 <figure class="fig ts-fig pca44" data-mo="none" data-pca44-motion>
+<figcaption class="fig-ttl"><span class="fig-no">図29</span><span class="fig-sep"><span hidden>. </span></span>治療の方針はROSC後すぐに選び、神経学的な予後は時間を置いて評価する（イメージ）。</figcaption>
 <div class="pca44-controls" hidden>
   <button type="button" data-pca44-pause>一時停止</button>
   <button type="button" data-pca44-replay>もう一度</button>
@@ -12129,7 +12294,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p>鎮静などの影響を除き、複数の所見を合わせる。判断を保留したときは7〜14日に評価し直す（§7）。</p>
   </li>
 </ol>
-<figcaption>図29. 治療の方針はROSC後すぐに選び、神経学的な予後は時間を置いて評価する（イメージ）。</figcaption>
+
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Resuscitation2025 をもとに作図。略語：ROSC＝return of spontaneous circulation（自己心拍再開）。</p>
 <script id="pca44-controls">
@@ -12170,7 +12335,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>抗てんかん薬や抗菌薬を予防で始める。筋弛緩薬の使用中に脳波を当てない（6-2、6-5）</li>
 <li>72時間で覚めないことだけを不良の所見とみなす（7-6）</li>
 </ol>
-<p class="rd-note">陰性の所見も良好転帰を保証しません。偽陽性ゼロの指標でも感度は20〜50%です<span class="src vault">ICM2020a</span>。</p>
+<p class="rd-note">陰性の所見も良好転帰を保証しません。偽陽性ゼロの指標でも感度は20〜50%です。<span class="src vault src-m src-e">ICM2020a</span></p>
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
 </section>
@@ -14211,6 +14376,62 @@ body:not(.eh) #rs-nav .lv3 .lv-syms:not(:has(.lv-sym + .lv-sym)){left:5px}
 })();
 </script>
 <!-- level:end -->
+<script id="look-js">
+(function(){
+  /* 表の補助。無くても読める：これが動かないと、横に送る表の見出しの帯が出ないだけ */
+  var D=document, R=D.documentElement, main=D.querySelector('main'); if(!main) return;
+  /* 画面の字の下限 12px（図の中は除く） */
+  function floor(){
+    [].forEach.call(D.querySelectorAll('.lk-min'),function(e){ e.classList.remove('lk-min'); });
+    var w=D.createTreeWalker(D.body,NodeFilter.SHOW_TEXT), n, e, last=null, small=[];
+    while((n=w.nextNode())){ e=n.parentElement; if(e===last||!n.nodeValue.trim()) continue; last=e; if(e instanceof SVGElement||e.closest('figure,script,style,noscript,template,.rv-root')) continue; if(parseFloat(getComputedStyle(e).fontSize)<11.95) small.push(e); }
+    small.forEach(function(e){ e.classList.add('lk-min'); });
+  }
+  var ft; function floorLater(){ clearTimeout(ft); ft=setTimeout(floor,150); }
+  floor(); addEventListener('load',floorLater); addEventListener('resize',floorLater); D.addEventListener('input',floorLater); D.addEventListener('click',floorLater);
+  var list=[].slice.call(main.querySelectorAll('.rs-tw > table.tb')).map(function(t){ return {t:t,s:t.parentElement}; });
+  if(!list.length) return;
+  /* 横に送る表の見出しの帯。文字は data-t に置いて CSS で描く */
+  function head(x){
+    var tr=x.t.tHead&&x.t.tHead.rows.length===1&&x.t.tHead.rows[0]; if(!tr) return;
+    var h=D.createElement('div'), a=D.createElement('div'), row=D.createElement('div');
+    h.className='tb-head'; h.hidden=true; h.setAttribute('aria-hidden','true'); a.className='tb-head-in'; row.className='tb-head-row';
+    x.c=[].map.call(tr.cells,function(c){ var s=D.createElement('span'); s.setAttribute('data-t',c.textContent.trim()); row.appendChild(s); return s; });
+    a.appendChild(row); h.appendChild(a); x.s.parentNode.insertBefore(h,x.s); x.h=h; x.a=a; x.tr=tr;
+  }
+  function slide(x){
+    var l=x.s.scrollLeft; x.s.classList.toggle('tb-moved',l>1);
+    if(x.h&&!x.h.hidden){ x.a.firstChild.style.transform='translateX('+(-l)+'px)'; x.c[0].style.transform='translateX('+l+'px)'; }
+  }
+  function show(){
+    list.forEach(function(x){
+      if(!x.h) return; var on=false;
+      if(x.s.classList.contains('tb-over')){ var r=x.tr.getBoundingClientRect(), b=x.t.getBoundingClientRect().bottom, top=x.top||0; on=r.height>0&&r.top<top&&b>top+r.height+24; }
+      if(x.h.hidden===on){ x.h.hidden=!on; if(on) size(x); }
+      if(on) slide(x);
+    });
+  }
+  function size(x){ [].forEach.call(x.tr.cells,function(c,i){ x.c[i].style.width=c.getBoundingClientRect().width+'px'; }); }
+  function fit(){
+    var bar=D.querySelector('.lv-bar'), top=bar&&getComputedStyle(bar).position==='sticky'?bar.getBoundingClientRect().height:0;
+    if(bar) R.style.setProperty('--tb-top',Math.floor(top)+'px');
+    list.forEach(function(x){
+      x.s.classList.remove('tb-over'); if(!x.s.clientWidth) return;
+      var over=x.t.getBoundingClientRect().width>x.s.getBoundingClientRect().width+2; x.s.classList.toggle('tb-over',over);
+      if(over&&!x.h) head(x); if(x.h&&!x.h.hidden) size(x); slide(x);
+    });
+    show();
+  }
+  list.forEach(function(x){
+    x.s.addEventListener('scroll',function(){ slide(x); },{passive:true});
+    ['touchstart','pointerdown'].forEach(function(k){ x.s.addEventListener(k,function(){ x.s.classList.add('tb-snap'); },{passive:true,once:true}); });
+  });
+  var tick=false; addEventListener('scroll',function(){ if(tick) return; tick=true; requestAnimationFrame(function(){ tick=false; show(); }); },{passive:true});
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(fit,120); }
+  fit(); addEventListener('load',fit); addEventListener('resize',later); D.addEventListener('toggle',later,true);
+  if(D.fonts&&D.fonts.ready) D.fonts.ready.then(fit);
+})();
+</script>
 <script id="fig-fit-js" data-ver="2026-12-15b">
 (function(){
 if(window.__figFit) return; window.__figFit=1;

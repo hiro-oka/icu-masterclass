@@ -5734,6 +5734,103 @@ figure.fig .v5r-illustration {
   .v5r-root + figcaption small { font-size: 8pt; }
 }
 </style>
+<style id="look-css" data-v="1">
+/* 表、結論の一文、図の題、字の下限 */
+/* ---------- ① 表 ---------- */
+@media screen{
+  body main table.tb{font-size:14px; line-height:1.65}
+  /* 見出し行を画面に張り付ける。枠の overflow を外さないと sticky は効かない。枠に収まらない表だけスクリプトが .tb-over を付けて横送りに戻す */
+  body main .tablewrap:has(table.tb), body main .rs-tw:has(> table.tb){overflow:visible}
+  body main .rs-tw.tb-over:has(> table.tb){overflow-x:auto}
+  body main .rs-tw > table.tb > thead th{position:sticky; top:var(--tb-top,0px); z-index:3}
+  body main .rs-tw.tb-over > table.tb > thead th{top:0}
+  body main .rs-tw > table.tb-h2 > thead th{position:static}
+  body main .rs-tw > table.tb > tbody > tr:last-child > :first-child{border-bottom-left-radius:9px}
+  body main .rs-tw > table.tb > tbody > tr:last-child > :last-child{border-bottom-right-radius:9px}
+}
+@media screen and (min-width:1001px){ html:has(.lv-bar){--tb-top:55px} }  /* 実際の高さはスクリプトが測って上書きする */
+@media screen and (max-width:1000px){
+  body main .rs-tw > table.tb:not(.tb-w){min-width:0; width:100%}
+}
+@media screen and (max-width:600px){
+  body main table.tb :is(th,td){padding:.55rem .6rem; white-space:normal; overflow-wrap:anywhere}
+  /* 3列まで：画面の幅に収めて折り返す */
+  body main table.tb:not(.tb-w) > * > tr > :first-child:not([colspan],.tb-nc){min-width:4.6em}
+  body main table.tb:not(.tb-w) > * > tr > :not(:first-child):not([colspan]){min-width:4.9em}   /* 「RCT」「2,384例」が途中で折れない幅 */
+  /* 4列以上：1列目を固定。残りの列は「画面に2列ずつ」の幅にそろえ、列の切れ目で止める（途中で切れた列が1列目の横に残らない） */
+  body main .rs-tw:has(> table.tb-w){container-type:inline-size; overflow-x:auto; --tb-c1:6.1rem; scroll-padding-left:var(--tb-c1); overscroll-behavior-x:contain}
+  body main .rs-tw.tb-snap:has(> table.tb-w){scroll-snap-type:x proximity}   /* 指で触れてから。最初から効かせると、読み込みの途中で右へ送られることがある */
+  body main .rs-tw > table.tb-w{border-collapse:separate; border-spacing:0; table-layout:fixed; min-width:0!important; width:calc(var(--tb-c1) + (var(--tb-n,4) - 1)*(100cqw - var(--tb-c1))/2 + var(--tb-s,0)*4.9rem)!important}   /* 教材ごとの「width:52rem!important」に負けると、列の幅が0になる */
+  body main table.tb-w > thead > tr > :first-child{width:var(--tb-c1)}
+  /* 文の長い列（tb-x2）は1画面に1列の幅。半分の幅に折ると、行が縦に伸びて空きだらけになる */
+  body main table.tb-w > thead > tr > .tb-x2{width:calc(100cqw - var(--tb-c1))}
+  body main table.tb-w > thead > tr > .tb-x0{width:4.9rem}
+  body main table.tb-w > * > tr > :not(:first-child){scroll-snap-align:start}
+  body main table.tb-w > * > tr > :first-child:not([colspan],.tb-nc){position:sticky; left:0; z-index:2; border-right:1px solid #c3d5de; background-color:var(--bg,#fff)}
+  body main table.tb-w > tbody > tr:nth-child(even) > td:first-child:not([colspan],.tb-nc){background-color:var(--bg,#fff); background-image:linear-gradient(var(--stripe),var(--stripe))}
+  body main .rs-tw > table.tb-w > thead > tr > :first-child{z-index:4; background-color:var(--th-bg)}
+  body main .rs-tw.tb-moved > table.tb-w > * > tr > :first-child:not([colspan],.tb-nc){box-shadow:6px 0 8px -6px rgba(13,43,62,.38)}
+  body main .rs-tw.tb-moved > table.tb-w > thead > tr > :first-child:not([colspan],.tb-nc){box-shadow:inset 0 -2px 0 var(--accent), 6px 0 8px -6px rgba(13,43,62,.38)}
+  body main table.tb-w > caption{position:sticky; left:0; width:100cqw; box-sizing:border-box}
+  body main table.tb-w > caption::after{content:"横に送れます ›"; display:inline-block; margin-left:.7em; padding:0 .6rem; border-radius:999px; background:var(--accent-soft,#e8f4fa); color:#0a6e96; font-size:12px; font-weight:500; line-height:1.75; white-space:nowrap; vertical-align:1px}
+  html[lang="en"] body main table.tb-w > caption::after{content:"Swipe ›"}
+  /* 横に送る表の見出し行：枠の中では sticky が効かないので、同じ見出しの帯を上に出す（文字は data-t から描く。検索やコメントの文字には混ざらない） */
+  body main .tb-head{position:sticky; top:0; height:0; z-index:5; overflow:visible; pointer-events:none}
+  body main .tb-head[hidden]{display:none}
+  .tb-head-in{overflow:hidden; border-inline:1px solid var(--rule,#d5e3ea); background:var(--th-bg); box-shadow:inset 0 -2px 0 var(--accent), 0 3px 6px -3px rgba(13,43,62,.25)}
+  .tb-head-row{display:flex; position:relative}
+  .tb-head-row > span{box-sizing:border-box; flex:none; padding:.55rem .6rem; font-size:14px; font-weight:700; line-height:1.65; color:var(--navy); overflow-wrap:anywhere; word-break:auto-phrase}
+  .tb-head-row > span::before{content:attr(data-t)}
+  .tb-head-row > span:first-child{position:relative; z-index:1; background:var(--th-bg); border-right:1px solid #c3d5de; box-shadow:inset 0 -2px 0 var(--accent)}
+}
+@media print{ .tb-head{display:none!important} }
+
+/* ---------- ② 節の頭の結論は最初の一文だけ ----------
+   続きは無印の段落なので、ふつうの本文の組みになる */
+@media screen{ body main .rd .rd-lead.rd-one{margin-bottom:.6em} }
+@media print{ body main .rd .rd-lead.rd-one{break-after:avoid; page-break-after:avoid} }
+
+/* ---------- ③ 図の題を上に（表の題と同じ字の大きさと色）。注は下に残す ---------- */
+body main figure > figcaption.fig-ttl{margin:0 0 .75rem; padding:0 0 .55rem; border-top:0; border-bottom:1px solid var(--line); font-size:.92rem; line-height:1.6; font-weight:700; color:var(--navy); text-align:left; break-after:avoid; page-break-after:avoid; break-inside:avoid}
+body main figure > figcaption.fig-ttl b{color:inherit; font-weight:700}
+/* 図の右上の「もう一度」ボタンの下に題の1行目が入らないよう、右をあける */
+@media screen{ figure:has(> :is(.mo-replay,.vf-zoom)) > figcaption.fig-ttl::before{content:""; float:right; width:6.6rem; height:1.1rem} }
+/* 図ごとの決まり（span を1行ずつ置くなど）が題の番号に効かないようにする */
+body main figcaption.fig-ttl > :is(.fig-no,.fig-sep){display:inline!important; position:static!important; float:none!important; margin:0!important; padding:0!important; border:0!important; background:none!important; font-size:inherit!important; width:auto!important}
+body main figcaption.fig-ttl .fig-sep > [hidden]{display:none!important}
+.fig-ttl .fig-no{color:var(--accent)}
+.fig-ttl .fig-sep::before{content:"｜"; color:var(--muted); font-weight:400}
+body main figure > figcaption.fig-note{font-size:13px; line-height:1.7}
+body main figure > figcaption.fig-note::before, body main figure > figcaption.fig-note::after{content:none!important}   /* 題に付く札を、注でくり返さない */
+body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padding-bottom:.9rem}
+
+/* ---------- ④ 小さい字の下限 12px（画面） ---------- */
+.src-m{margin-left:.1em!important}
+.src-m + .src-m{margin-left:.25em!important}
+.src-e{margin-right:.35em}
+@media screen{
+  body .src, body td .src{font-size:12px}
+  body .lk-min{font-size:12px!important}       /* 上の決まりに無い小さい字：スクリプトが測って付ける */
+  body main h2:not(#refs) + p::before, body main p.tb-memo::before, body main .gx-mk::before, body main .gx-mk::after, body main table td::before, body main table caption::after{font-size:12px}
+  body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
+  body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
+  body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
+  body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
+}
+@media screen and (max-width:600px){
+  body table .src{white-space:normal}
+  body main .src{white-space:normal; word-break:keep-all; overflow-wrap:anywhere}   /* 長い札は、空白で折る */
+  body .eh-chap-k, html body .lv-jump button{font-size:12px; padding:0 3px}
+  html body .lv-seg button, html[data-lv-view] body .lv-seg button{font-size:12px}
+  html body .lv-seg button.lv-basic[aria-checked="true"] small, html body .lv-seg button.lv-expert[aria-checked="true"] small{font-size:12px}
+}
+/* 幅380px以下の画面で、頁が横にはみ出さないように */
+@media screen and (max-width:380px){
+  body .enk .ak-key span{white-space:normal}
+  body .eh-kpis .eh-kpi{min-width:0; padding-left:12px; padding-right:12px}
+}
+</style>
 </head>
 <body data-refstyle="1">
 <div id="rs-progress"></div>
@@ -5767,7 +5864,7 @@ figure.fig .v5r-illustration {
 <h1 id="top">感染症の教科書 ① VAP（人工呼吸器関連肺炎）と予防</h1>
 <p class="sub">定義と疫学、病態（誤嚥とバイオフィルム）、危険因子、診断と治療と予防の原則</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-26</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -5779,17 +5876,17 @@ figure.fig .v5r-illustration {
 <a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-crbsi/" class="inf-b-next">② カテーテル関連血流感染（CRBSI） →</a>
 </nav>
 
-<p>VAP（ventilator-associated pneumonia：人工呼吸器関連肺炎）は、48時間以上の人工呼吸を受けている患者に起きる肺炎です<span class="src vault">ERJ2017</span>。ICU で最も多い院内感染の一つで、ICU で使う抗菌薬の約半分は VAP に向けられているとされます<span class="src vault">ICM2020-VAP</span><span class="src vault">NatCommun2024</span>。</p>
-<p>VAP の難しさは、確定する方法が無いことです。肺の組織を見なければ確定できませんが、生きている重症患者で肺生検はできません<span class="src vault">NatCommun2024</span>。覚えることは1つです。VAP は確定できないので、疑ったら検体を採って治療を始め、48〜72時間で見直します。この章は VAP の全体の地図です。病気の起き方（§2）と危険因子（§3）を詳しく説明し、診断（§4）、治療（§5）、予防（§6）は原則をまとめます。検体と抗菌薬の実際は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/">VAPの診断と抗菌薬の講義</a>に、予防の手とバンドルと VAE は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/">人工呼吸器関連合併症の講義</a>にあります。</p>
+<p>VAP（ventilator-associated pneumonia：人工呼吸器関連肺炎）は、48時間以上の人工呼吸を受けている患者に起きる肺炎です。<span class="src vault src-m src-e">ERJ2017</span>ICU で最も多い院内感染の一つで、ICU で使う抗菌薬の約半分は VAP に向けられているとされます。<span class="src vault src-m">ICM2020-VAP</span><span class="src vault src-m src-e">NatCommun2024</span></p>
+<p>VAP の難しさは、確定する方法が無いことです。肺の組織を見なければ確定できませんが、生きている重症患者で肺生検はできません。<span class="src vault src-m src-e">NatCommun2024</span>覚えることは1つです。VAP は確定できないので、疑ったら検体を採って治療を始め、48〜72時間で見直します。この章は VAP の全体の地図です。病気の起き方（§2）と危険因子（§3）を詳しく説明し、診断（§4）、治療（§5）、予防（§6）は原則をまとめます。検体と抗菌薬の実際は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/">VAPの診断と抗菌薬の講義</a>に、予防の手とバンドルと VAE は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/">人工呼吸器関連合併症の講義</a>にあります。</p>
 <div class="tablewrap">
-<table class="wide rs-cards st-one">
+<table class="wide rs-cards st-one tb">
 <caption>どの資料を読むか</caption>
 <thead><tr><th>知りたいこと</th><th>読む資料</th></tr></thead>
 <tbody>
-<tr><td>VAP とは何か、なぜ起きるか、誰に起きやすいか。診断と治療と予防の原則</td><td data-label="読む資料"><b>この章</b></td></tr>
-<tr><td>今夜の患者に何を採り、何を入れ、いつ狭め、いつ止めるか</td><td data-label="読む資料"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/">VAPの診断と抗菌薬</a></td></tr>
-<tr><td>予防の手の根拠、バンドル、VAE の数え方</td><td data-label="読む資料"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/">人工呼吸器関連合併症の予防と管理</a></td></tr>
-<tr><td>耐性菌ごとの薬</td><td data-label="読む資料"><a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-mdr/">⑥ 耐性菌</a></td></tr>
+<tr><td data-label="知りたいこと">VAP とは何か、なぜ起きるか、誰に起きやすいか。診断と治療と予防の原則</td><td data-label="読む資料"><b>この章</b></td></tr>
+<tr><td data-label="知りたいこと">今夜の患者に何を採り、何を入れ、いつ狭め、いつ止めるか</td><td data-label="読む資料"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/">VAPの診断と抗菌薬</a></td></tr>
+<tr><td data-label="知りたいこと">予防の手の根拠、バンドル、VAE の数え方</td><td data-label="読む資料"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/">人工呼吸器関連合併症の予防と管理</a></td></tr>
+<tr><td data-label="知りたいこと">耐性菌ごとの薬</td><td data-label="読む資料"><a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-mdr/">⑥ 耐性菌</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -5797,7 +5894,8 @@ figure.fig .v5r-illustration {
 
 <section class="rd">
 <h2 id="define"><span class="no">§1</span>定義と疫学</h2>
-<p class="rd-lead">VAP は「人工呼吸を始めて48時間以降に起きた肺炎」です。報告される頻度は5〜40%と大きく違い、その差の多くは病気の差ではなく、定義と検体の採り方の差です<span class="src vault">ICM2020-VAP</span>。</p>
+<p class="rd-lead rd-one">VAP は「人工呼吸を始めて48時間以降に起きた肺炎」です。</p>
+<p data-lead-rest="1">報告される頻度は5〜40%と大きく違い、その差の多くは病気の差ではなく、定義と検体の採り方の差です。<span class="src vault src-m src-e">ICM2020-VAP</span></p>
 <div class="box plain inf-terms" data-level="basic"><p><strong>この節の言葉</strong></p><dl>
 <dt>院内肺炎</dt><dd>入院して48時間を超えてから起きる肺炎。英語で HAP（hospital-acquired pneumonia）</dd>
 <dt>寄与死亡</dt><dd>その感染が無ければ起きなかった死亡の割合。全死亡の率とは違う</dd>
@@ -5806,7 +5904,7 @@ figure.fig .v5r-illustration {
 </dl></div>
 
 <h3 id="define-terms" data-level="basic">1-1. VAP と似た言葉</h3>
-<p>VAP は院内肺炎のうち、48時間以上人工呼吸を受けている ICU の患者に起きたものです。院内肺炎になってから挿管した患者は VAP に入らず、vHAP（ventilated HAP：人工呼吸を要した院内肺炎）と呼びます。挿管が先か、肺炎が先かで名前が変わります<span class="src vault">ERJ2017</span><span class="src vault">ICM2026-precision</span>。</p>
+<p>VAP は院内肺炎のうち、48時間以上人工呼吸を受けている ICU の患者に起きたものです。院内肺炎になってから挿管した患者は VAP に入らず、vHAP（ventilated HAP：人工呼吸を要した院内肺炎）と呼びます。挿管が先か、肺炎が先かで名前が変わります。<span class="src vault src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2026-precision</span></p>
 <p>浸潤影の無い気道の感染は VAT（ventilator-associated tracheobronchitis：人工呼吸器関連気管気管支炎）と呼びます。監視のために酸素化の悪化を数える定義は VAE（ventilator-associated event：人工呼吸器関連イベント）です。分ける軸は2つです。浸潤影があるかと、挿管と発症のどちらが先かです（表1）。時間の順に並べると、下の帯のようになります。</p>
 <div class="vt-line" role="group" aria-label="HAP、vHAP、VAP、VAT を、入院、挿管、発症の時間の順に並べた帯">
 <p class="vt-axis">時間の流れ →</p>
@@ -5816,28 +5914,29 @@ figure.fig .v5r-illustration {
 <div class="vt-row"><span class="vt-name">VAT</span><ol class="vt-steps"><li class="vt-tube">挿管</li><li class="vt-gap">48時間以上</li><li class="vt-pn vt-pn-weak">気道の感染<small>浸潤影なし</small></li></ol></div>
 </div>
 <div class="tablewrap">
-<table class="wide rs-cards st-one">
+<table class="wide rs-cards st-one tb">
 <caption>表1｜VAP のまわりの言葉</caption>
 <thead><tr><th>言葉</th><th>浸潤影</th><th>挿管と発症の順</th><th>意味と使う場面</th></tr></thead>
 <tbody>
-<tr><td class="rs-nw"><b>HAP</b></td><td data-label="浸潤影">あり</td><td data-label="挿管と発症の順">挿管していない（入院48時間を超えて発症）</td><td data-label="意味と使う場面">入院48時間を超えてから起きる肺炎<span class="src vault">ERJ2017</span>。診療</td></tr>
-<tr><td class="rs-nw"><b>vHAP</b></td><td data-label="浸潤影">あり</td><td data-label="挿管と発症の順">肺炎が先で、挿管があと</td><td data-label="意味と使う場面">人工呼吸が必要になった院内肺炎（肺炎が先で、挿管があと）<span class="src vault">ICM2026-precision</span>。診療、臨床試験</td></tr>
-<tr><td class="rs-nw"><b>VAP</b></td><td data-label="浸潤影">あり</td><td data-label="挿管と発症の順">挿管が先（48時間以上たって発症）</td><td data-label="意味と使う場面">48時間以上の人工呼吸中に起きた肺炎。肺炎のあとに挿管した例は含めない<span class="src vault">ERJ2017</span>。診療</td></tr>
-<tr><td class="rs-nw"><b>VAT</b></td><td data-label="浸潤影">なし</td><td data-label="挿管と発症の順">挿管が先（48時間以上たって発症）</td><td data-label="意味と使う場面">48時間以上の人工呼吸中に、新しい浸潤影の無いまま気道感染の徴候が出たもの<span class="src vault">ERJ2017</span>。診療（治療するかは定まっていない。IDSA/ATS 2016 は抗菌薬を使わないことを提案<span class="src vault">IDSA-ATS2016</span>）</td></tr>
-<tr><td class="rs-nw"><b>VAE</b></td><td data-label="浸潤影">問わない</td><td data-label="挿管と発症の順">人工呼吸中（酸素化の悪化で数える）</td><td data-label="意味と使う場面">人工呼吸中の酸素化の悪化を、PEEP と FiO₂ の上昇で機械的に拾う定義。肺炎に限らない。下位に VAC、IVAC、PVAP がある<span class="src vault">ICM2020-VAP</span><span class="src vault">VAE-ICM2025</span>。サーベイランス</td></tr>
+<tr><td class="rs-nw" data-label="言葉"><b>HAP</b></td><td data-label="浸潤影">あり</td><td data-label="挿管と発症の順">挿管していない（入院48時間を超えて発症）</td><td data-label="意味と使う場面">入院48時間を超えてから起きる肺炎。<span class="src vault src-m src-e">ERJ<wbr>2017</span>診療</td></tr>
+<tr><td class="rs-nw" data-label="言葉"><b>vHAP</b></td><td data-label="浸潤影">あり</td><td data-label="挿管と発症の順">肺炎が先で、挿管があと</td><td data-label="意味と使う場面">人工呼吸が必要になった院内肺炎（肺炎が先で、挿管があと）。<span class="src vault src-m src-e">ICM<wbr>2026-precision</span>診療、臨床試験</td></tr>
+<tr><td class="rs-nw" data-label="言葉"><b>VAP</b></td><td data-label="浸潤影">あり</td><td data-label="挿管と発症の順">挿管が先（48時間以上たって発症）</td><td data-label="意味と使う場面">48時間以上の人工呼吸中に起きた肺炎。肺炎のあとに挿管した例は含めない。<span class="src vault src-m src-e">ERJ<wbr>2017</span>診療</td></tr>
+<tr><td class="rs-nw" data-label="言葉"><b>VAT</b></td><td data-label="浸潤影">なし</td><td data-label="挿管と発症の順">挿管が先（48時間以上たって発症）</td><td data-label="意味と使う場面">48時間以上の人工呼吸中に、新しい浸潤影の無いまま気道感染の徴候が出たもの。<span class="src vault src-m src-e">ERJ<wbr>2017</span>診療（治療するかは定まっていない。IDSA/ATS 2016 は抗菌薬を使わないことを提案<span class="src vault">IDSA-ATS<wbr>2016</span>）</td></tr>
+<tr><td class="rs-nw" data-label="言葉"><b>VAE</b></td><td data-label="浸潤影">問わない</td><td data-label="挿管と発症の順">人工呼吸中（酸素化の悪化で数える）</td><td data-label="意味と使う場面">人工呼吸中の酸素化の悪化を、PEEP と FiO₂ の上昇で機械的に拾う定義。肺炎に限らない。下位に VAC、IVAC、PVAP がある。<span class="src vault src-m">ICM<wbr>2020-VAP</span><span class="src vault src-m src-e">VAE-ICM<wbr>2025</span>サーベイランス</td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">略語：HAP＝hospital-acquired pneumonia（院内肺炎）、VAP＝ventilator-associated pneumonia（人工呼吸器関連肺炎）、vHAP＝ventilated HAP（人工呼吸を要した院内肺炎）、VAT＝ventilator-associated tracheobronchitis（人工呼吸器関連気管気管支炎）、VAE＝ventilator-associated event（人工呼吸器関連イベント）、VAC＝ventilator-associated condition（人工呼吸器関連状態）、IVAC＝infection-related VAC（感染に関連した VAC）、PVAP＝possible VAP（VAP の可能性）、PEEP＝呼気終末陽圧、FiO₂＝吸入気酸素濃度、IDSA/ATS 2016＝米国感染症学会と米国胸部学会の院内肺炎のガイドライン（2016年）。</p>
-<div class="rd lv-wrap" data-level="expert"><p>VAE は、米国の CDC（Centers for Disease Control and Prevention：疾病予防管理センター）が作った監視の定義です。電子カルテのデータで自動的に数えられるように、客観的な数値だけで決めます<span class="src vault">ICM2020-VAP</span>。ただし、VAE が従来の VAP の定義より正確だというデータはありません<span class="src vault">ICM2020-VAP</span>。それでも VAE は軽い出来事ではありません。日本の18 ICU の1,094例では VAE が9.7%に起き、時間とともに変わる重症度を調整しても30日院内死亡と関連しました（HR 2.00、95% CI 1.23〜3.26）<span class="src vault">VAE-ICM2025</span>。VAE の定義の数値と数え方は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#s9">人工呼吸器関連合併症の §9</a>にあります。</p></div><!--/lv-wrap-->
+<div class="rd lv-wrap" data-level="expert"><p>VAE は、米国の CDC（Centers for Disease Control and Prevention：疾病予防管理センター）が作った監視の定義です。電子カルテのデータで自動的に数えられるように、客観的な数値だけで決めます。<span class="src vault src-m src-e">ICM2020-VAP</span>ただし、VAE が従来の VAP の定義より正確だというデータはありません。<span class="src vault src-m src-e">ICM2020-VAP</span>それでも VAE は軽い出来事ではありません。日本の18 ICU の1,094例では VAE が9.7%に起き、時間とともに変わる重症度を調整しても30日院内死亡と関連しました（HR 2.00、95% CI 1.23〜3.26）。<span class="src vault src-m src-e">VAE-ICM2025</span>VAE の定義の数値と数え方は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#s9">人工呼吸器関連合併症の §9</a>にあります。</p></div><!--/lv-wrap-->
 <p class="rd-note">略語：HR＝ハザード比、CI＝信頼区間。</p>
 
 <h3 id="define-epi">1-2. 頻度</h3>
-<p>2日を超えて人工呼吸を受けた患者の5〜40%に VAP が起きると報告されています<span class="src vault">ICM2020-VAP</span>。北米の病院は1000人工呼吸日あたり1〜2.5件、欧州の EU-VAP/CAP 研究は18.3件でした<span class="src vault">ICM2020-VAP</span>。同じ患者の集団でも、診断の基準を変えるだけで発生率が4%から42%まで動きます<span class="src vault">NatCommun2024</span>。頻度と影響の表は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s2-2">人工呼吸器関連合併症の 2-2</a>にあります。</p>
-<p>発症の時期にも偏りがあります。1日あたりの発症の危険は人工呼吸の5〜9日目に最も高く、累積の発生は人工呼吸の長さに強く比例します<span class="src vault">ICM2020-VAP</span>。ERJ2017 が引く推計では、最初の5日は1日3%、5〜10日は1日2%、それ以降は1日1%です<span class="src vault">ERJ2017</span>。どちらの推計でも、人工呼吸が長いほど VAP は増えます。</p>
-<p>臨床医の考えもそろっていません。72か国1,296人の ICU 医への調査では、30%が画像所見を肺炎の診断に必須と考えていませんでした<span class="src vault">D-PRISM</span>。施設の VAP 率を比べたり、前後で比べたりするときは、定義と分母を先にそろえる必要があります。</p>
+<p>2日を超えて人工呼吸を受けた患者の5〜40%に VAP が起きると報告されています。<span class="src vault src-m src-e">ICM2020-VAP</span>北米の病院は1000人工呼吸日あたり1〜2.5件、欧州の EU-VAP/CAP 研究は18.3件でした。<span class="src vault src-m src-e">ICM2020-VAP</span>同じ患者の集団でも、診断の基準を変えるだけで発生率が4%から42%まで動きます。<span class="src vault src-m src-e">NatCommun2024</span>頻度と影響の表は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s2-2">人工呼吸器関連合併症の 2-2</a>にあります。</p>
+<p>発症の時期にも偏りがあります。1日あたりの発症の危険は人工呼吸の5〜9日目に最も高く、累積の発生は人工呼吸の長さに強く比例します。<span class="src vault src-m src-e">ICM2020-VAP</span>ERJ2017 が引く推計では、最初の5日は1日3%、5〜10日は1日2%、それ以降は1日1%です。<span class="src vault src-m src-e">ERJ2017</span>どちらの推計でも、人工呼吸が長いほど VAP は増えます。</p>
+<p>臨床医の考えもそろっていません。72か国1,296人の ICU 医への調査では、30%が画像所見を肺炎の診断に必須と考えていませんでした。<span class="src vault src-m src-e">D-PRISM</span>施設の VAP 率を比べたり、前後で比べたりするときは、定義と分母を先にそろえる必要があります。</p>
 
 <figure class="fig vap72" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図1</span><span class="fig-sep"><span hidden>. </span></span><b>VAP の頻度を比べる前に、診断基準と分母をそろえる</b></figcaption>
 <p class="v72-title">同じ患者集団でも、診断基準で VAP の頻度が変わる</p>
 <div class="v72-plot">
 <p class="v72-axis-title">患者のうち VAP と数えられた割合（％）</p>
@@ -5857,24 +5956,24 @@ figure.fig .v5r-illustration {
 <span class="v72-range" style="--from:91.5%;--to:91.5%"></span></div>
 <div class="v72-axis" aria-hidden="true"><span style="--tick:0%">0</span><span style="--tick:20%">4</span><span style="--tick:40%">8</span><span style="--tick:60%">12</span><span style="--tick:80%">16</span><span style="--tick:100%">20</span></div>
 </div>
-<figcaption>図1. <b>VAP の頻度を比べる前に、診断基準と分母をそろえる</b><br><small>出典：本文 §1-2 の ICM2020-VAP、NatCommun2024。</small></figcaption>
+<figcaption class="fig-note"><br><small>出典：本文 §1-2 の ICM2020-VAP、NatCommun2024。</small></figcaption>
 </figure>
 <h3 id="define-death">1-3. 寄与死亡</h3>
-<p>VAP の患者の全死亡は最大50%と報告されますが、これは基礎疾患の重さを映した数字です<span class="src vault">ICM2020-VAP</span>。VAP そのものが上乗せする死亡（寄与死亡）は、多くの推定で約10%です。競合リスクを補正した研究では約1%で、推定の方法で大きく変わります（表2）。</p>
+<p>VAP の患者の全死亡は最大50%と報告されますが、これは基礎疾患の重さを映した数字です。<span class="src vault src-m src-e">ICM2020-VAP</span>VAP そのものが上乗せする死亡（寄与死亡）は、多くの推定で約10%です。競合リスクを補正した研究では約1%で、推定の方法で大きく変わります（表2）。</p>
 <div class="rd lv-wrap" data-level="expert"><div class="tablewrap">
-<table class="wide rs-cards st-one">
+<table class="wide rs-cards st-one tb">
 <caption>表2｜VAP の寄与死亡の推定</caption>
 <thead><tr><th>推定の方法</th><th>寄与死亡</th><th>出典</th></tr></thead>
 <tbody>
-<tr><td class="rs-nw"><b>競合リスク解析（フランス4,479例）</b></td><td data-label="寄与死亡">30日で約1%、60日で約1.5%</td><td data-label="出典"><span class="src vault">ICM2020-VAP</span></td></tr>
-<tr><td class="rs-nw"><b>VAP 予防の RCT 58本の集計</b></td><td data-label="寄与死亡">9%</td><td data-label="出典"><span class="src vault">ICM2020-VAP</span></td></tr>
-<tr><td class="rs-nw"><b>24試験6,284例の個別患者データのメタ解析</b></td><td data-label="寄与死亡">13%。外科系 ICU と中等度の重症度で高く、外傷、内科系、重症度が低い群と高い群ではほぼゼロ</td><td data-label="出典"><span class="src vault">ICM2020-VAP</span></td></tr>
-<tr><td class="rs-nw"><b>時間のずれを補正した近年の研究</b></td><td data-label="寄与死亡">約10%。術後と中等度の重症度で高い</td><td data-label="出典"><span class="src vault">ERJ2017</span></td></tr>
+<tr><td class="rs-nw" data-label="推定の方法"><b>競合リスク解析（フランス4,479例）</b></td><td data-label="寄与死亡">30日で約1%、60日で約1.5%</td><td data-label="出典"><span class="src vault">ICM<wbr>2020-VAP</span></td></tr>
+<tr><td class="rs-nw" data-label="推定の方法"><b>VAP 予防の RCT 58本の集計</b></td><td data-label="寄与死亡">9%</td><td data-label="出典"><span class="src vault">ICM<wbr>2020-VAP</span></td></tr>
+<tr><td class="rs-nw" data-label="推定の方法"><b>24試験6,284例の個別患者データのメタ解析</b></td><td data-label="寄与死亡">13%。外科系 ICU と中等度の重症度で高く、外傷、内科系、重症度が低い群と高い群ではほぼゼロ</td><td data-label="出典"><span class="src vault">ICM<wbr>2020-VAP</span></td></tr>
+<tr><td class="rs-nw" data-label="推定の方法"><b>時間のずれを補正した近年の研究</b></td><td data-label="寄与死亡">約10%。術後と中等度の重症度で高い</td><td data-label="出典"><span class="src vault">ERJ<wbr>2017</span></td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">略語：RCT＝ランダム化比較試験、ICU＝集中治療室。競合リスク解析＝ICU 退室と死亡が互いを打ち消す偏りを補正する方法。</p></div><!--/lv-wrap-->
-<p>寄与死亡が小さく見えても、VAP が人工呼吸と ICU 在室を延ばすことは一貫しています<span class="src vault">ICM2020-VAP</span>。予防策を評価するときに「VAP 率が下がった」だけを成果にしないのは、このためです（§6）。</p>
+<p>寄与死亡が小さく見えても、VAP が人工呼吸と ICU 在室を延ばすことは一貫しています。<span class="src vault src-m src-e">ICM2020-VAP</span>予防策を評価するときに「VAP 率が下がった」だけを成果にしないのは、このためです（§6）。</p>
 
 <div class="box plain"><div class="lv-wrap" data-level="basic"><p><strong>覚え方</strong>：VAP は挿管が先、vHAP は肺炎が先。浸潤影が無ければ VAT。VAE は数えるための定義。</p></div><!--/lv-wrap--></div>
 
@@ -5883,7 +5982,8 @@ figure.fig .v5r-illustration {
 
 <section class="rd">
 <h2 id="pathophys"><span class="no">§2</span>病態</h2>
-<p class="rd-lead">VAP は、口と喉に増えた菌が、カフの脇から少しずつ気管に落ち、チューブの表面に作った巣（バイオフィルム）から肺へ運ばれて起きます（図2）。予防の手は、この経路のどこかを断つものです。</p>
+<p class="rd-lead rd-one">VAP は、口と喉に増えた菌が、カフの脇から少しずつ気管に落ち、チューブの表面に作った巣（バイオフィルム）から肺へ運ばれて起きます（図2）。</p>
+<p data-lead-rest="1">予防の手は、この経路のどこかを断つものです。</p>
 <div class="box plain inf-terms" data-level="basic"><p><strong>この節の言葉</strong></p><dl>
 <dt>微量誤嚥</dt><dd>症状が出ない程度の少量の分泌物が、少しずつ気管へ落ちること</dd>
 <dt>バイオフィルム</dt><dd>菌が自分で作った膜に包まれて、物の表面に張り付いた集まり。抗菌薬と免疫が届きにくい</dd>
@@ -5891,6 +5991,7 @@ figure.fig .v5r-illustration {
 <dt>マイクロバイオーム</dt><dd>ある場所にすむ微生物の集まり全体。培養に頼らず遺伝子で調べる</dd>
 </dl></div>
 <figure class="fig vap72" data-mo="none" data-vap-motion data-level="basic">
+<figcaption class="fig-ttl"><span class="fig-no">図2</span><span class="fig-sep"><span hidden>. </span></span><b>菌が肺に入る2つの道：カフの脇とチューブの内面</b>（イメージ）</figcaption>
 <p class="v72-title">菌が肺に入る道は2つ。カフの脇から漏れる道と、チューブの内面からはがれる道</p><div class="v72-controls" hidden>
 <button type="button" data-v72-run>再生</button>
 <button type="button" data-v72-reset>もう一度</button>
@@ -5908,21 +6009,22 @@ figure.fig .v5r-illustration {
 <defs><marker id="vap72-arrow-inside" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z"/></marker></defs>
 <path class="v72-motion-path" d="M214 506 Q280 555 291 643 Q330 739 368 880 L377 917" marker-end="url(#vap72-arrow-inside)"/>
 <circle r="8" style="display:none"></circle><circle r="8" style="display:none"></circle><circle r="8" style="display:none"></circle></svg><span class="v72-tag" style="left:29%;top:30%">内面のバイオフィルム</span><span class="v72-tag" style="left:51%;top:64%">はがれた塊</span><span class="v72-tag" style="left:53%;bottom:8%">肺の方へ</span></div><p class="v1r-d">チューブの内面に菌の膜ができ（挿管して数時間でできはじめる）、はがれた塊が換気の流れで肺へ運ばれる</p><div class="v1r-fix"><p class="t">この道をふさぐ手（§6）</p><ul><li>銀コーティングチューブは VAP を減らすが、転帰を変えない（ルーチンにしない）</li></ul></div></div></div><p class="v1r-all"><b>どちらの道にも効く手</b>人工呼吸を短くする（漏れる時間も、膜が育つ時間も減る）<small>§6</small></p>
-<figcaption>図2. <b>菌が肺に入る2つの道：カフの脇とチューブの内面</b>（イメージ）<br><small>略語：VAP＝人工呼吸器関連肺炎。出典：NatCommun2024、ICM2020-VAP、SHEA2022-VAP。</small></figcaption>
+<figcaption class="fig-note"><br><small>略語：VAP＝人工呼吸器関連肺炎。出典：NatCommun2024、ICM2020-VAP、SHEA2022-VAP。</small></figcaption>
 </figure>
 
 <h3 id="pathophys-tube" data-level="basic">2-1. 気管チューブと微量誤嚥</h3>
-<p>気管チューブは声門が閉じるのを妨げ、口と喉から肺への近道を作ります<span class="src vault">NatCommun2024</span>。カフは大量の誤嚥は防ぎますが、少量の誤嚥は防げません。口、喉、副鼻腔、胃にたまった分泌物はカフの上に集まり、カフのひだを伝って気管へ流れ込みます<span class="src vault">NatCommun2024</span>。カフ圧が下がったときや、チューブが動いたときにも漏れます<span class="src vault">NatCommun2024</span>。</p>
-<p>ICU の治療もこの守りを弱めます。鎮静と筋弛緩は咳を止め、陽圧換気と乾いたガスは気道の線毛の動きを落とします<span class="src vault">NatCommun2024</span>。どれも必要な治療ですが、分泌物を外へ出す力を奪います。</p>
+<p>気管チューブは声門が閉じるのを妨げ、口と喉から肺への近道を作ります。<span class="src vault src-m src-e">NatCommun2024</span>カフは大量の誤嚥は防ぎますが、少量の誤嚥は防げません。口、喉、副鼻腔、胃にたまった分泌物はカフの上に集まり、カフのひだを伝って気管へ流れ込みます。<span class="src vault src-m src-e">NatCommun2024</span>カフ圧が下がったときや、チューブが動いたときにも漏れます。<span class="src vault src-m src-e">NatCommun2024</span></p>
+<p>ICU の治療もこの守りを弱めます。鎮静と筋弛緩は咳を止め、陽圧換気と乾いたガスは気道の線毛の動きを落とします。<span class="src vault src-m src-e">NatCommun2024</span>どれも必要な治療ですが、分泌物を外へ出す力を奪います。</p>
 
 <h3 id="pathophys-biofilm">2-2. バイオフィルム</h3>
-<p>人工呼吸を受けている患者の95%で、気管チューブの表面にバイオフィルムが見つかります<span class="src vault">NatCommun2024</span>。バイオフィルムは挿管して数時間でできはじめ、VAP に先立って現れます。はがれた菌の塊は、換気の流れに乗って末梢の気道へ運ばれます<span class="src vault">NatCommun2024</span>。人工呼吸が長いほど VAP が増えるのは、この巣が育つ時間が長くなるからです。</p>
-<p>肺に届いた菌が増えると、肺胞マクロファージと好中球が集まり、肺胞は滲出物で満たされます<span class="src vault">NatCommun2024</span>。組織で見ると VAP は両肺の下葉に多く、同じ肺の中に早い時期と遅い時期の病変が混ざっています<span class="src vault">NatCommun2024</span>。この不均一さが、どの検査でも VAP を言い当てにくい理由の一つです。</p>
+<p>人工呼吸を受けている患者の95%で、気管チューブの表面にバイオフィルムが見つかります。<span class="src vault src-m src-e">NatCommun2024</span>バイオフィルムは挿管して数時間でできはじめ、VAP に先立って現れます。はがれた菌の塊は、換気の流れに乗って末梢の気道へ運ばれます。<span class="src vault src-m src-e">NatCommun2024</span>人工呼吸が長いほど VAP が増えるのは、この巣が育つ時間が長くなるからです。</p>
+<p>肺に届いた菌が増えると、肺胞マクロファージと好中球が集まり、肺胞は滲出物で満たされます。<span class="src vault src-m src-e">NatCommun2024</span>組織で見ると VAP は両肺の下葉に多く、同じ肺の中に早い時期と遅い時期の病変が混ざっています。<span class="src vault src-m src-e">NatCommun2024</span>この不均一さが、どの検査でも VAP を言い当てにくい理由の一つです。</p>
 
 <h3 id="pathophys-micro" data-level="expert">2-3. 気道の菌の種類</h3>
-<p>健康な人の下気道にも、少ない量の多様な菌がすんでいます<span class="src vault">ICM2021-micro</span>。挿管すると菌の種類は急に減り、VAP では1種類の菌が優勢になる形が目立ちます<span class="src vault">ICM2021-micro</span>。ただし、これが VAP の原因か結果かは分かっておらず、診療を変える段階にはありません<span class="src vault">ICM2021-micro</span><span class="src vault">ICM2026-precision</span>。</p>
+<p>健康な人の下気道にも、少ない量の多様な菌がすんでいます。<span class="src vault src-m src-e">ICM2021-micro</span>挿管すると菌の種類は急に減り、VAP では1種類の菌が優勢になる形が目立ちます。<span class="src vault src-m src-e">ICM2021-micro</span>ただし、これが VAP の原因か結果かは分かっておらず、診療を変える段階にはありません。<span class="src vault src-m">ICM2021-micro</span><span class="src vault src-m src-e">ICM2026-precision</span></p>
 <figure class="vap-r2" id="vap-r2-micro" aria-labelledby="vap-r2-micro-title" data-sequence>
-<figcaption id="vap-r2-micro-title">図3. <b>気道の菌の種類は挿管後に減り、VAP では1種類が目立つ</b>（イメージ）</figcaption>
+<figcaption class="fig-ttl" id="vap-r2-micro-title"><span class="fig-no">図3</span><span class="fig-sep"><span hidden>. </span></span><b>気道の菌の種類は挿管後に減り、VAP では1種類が目立つ</b>（イメージ）</figcaption>
+
 <div class="vap-r2-ctrl" hidden><button type="button" data-play>順に見る</button><button type="button" data-restart>もう一度</button></div>
 <ol class="vap-r2-scenes">
 <li>
@@ -5941,28 +6043,28 @@ figure.fig .v5r-illustration {
 <p class="vap-r2-note">出典　<a href="https://pubmed.ncbi.nlm.nih.gov/33559707/">ICM2021-micro</a>、<a href="https://doi.org/10.1007/s00134-026-08548-6">ICM2026-precision</a>。</p>
 </figure>
 <details class="rd-ev"><summary>根拠を見る：気道のマイクロバイオーム</summary>
-<p>健康な人の下気道は無菌ではなく、少ない量の多様な菌がすんでいます。この多様さそのものが、呼吸器が健康であることの印です<span class="src vault">ICM2021-micro</span>。挿管すると、気道の菌の種類（α多様性）は急に減り、人工呼吸が長引くとさらに減ります<span class="src vault">ICM2021-micro</span>。VAP では、1種類の菌が他の菌を押しのけて優勢になる形が目立ちます<span class="src vault">ICM2021-micro</span>。</p>
-<p>ただし、菌の種類が減ることが VAP の原因なのか結果なのかは分かっていません<span class="src vault">ICM2021-micro</span>。HAP を区別する気道のマイクロバイオームの特徴は見つかってきましたが、診療を変える段階にはありません<span class="src vault">ICM2026-precision</span>。</p>
+<p>健康な人の下気道は無菌ではなく、少ない量の多様な菌がすんでいます。この多様さそのものが、呼吸器が健康であることの印です。<span class="src vault src-m src-e">ICM2021-micro</span>挿管すると、気道の菌の種類（α多様性）は急に減り、人工呼吸が長引くとさらに減ります。<span class="src vault src-m src-e">ICM2021-micro</span>VAP では、1種類の菌が他の菌を押しのけて優勢になる形が目立ちます。<span class="src vault src-m src-e">ICM2021-micro</span></p>
+<p>ただし、菌の種類が減ることが VAP の原因なのか結果なのかは分かっていません。<span class="src vault src-m src-e">ICM2021-micro</span>HAP を区別する気道のマイクロバイオームの特徴は見つかってきましたが、診療を変える段階にはありません。<span class="src vault src-m src-e">ICM2026-precision</span></p>
 </details>
 
 <h3 id="pathophys-bugs">2-4. 起因菌</h3>
-<p>起因菌の中心は、グラム陰性桿菌（緑膿菌、大腸菌、肺炎桿菌、<i>Acinetobacter</i> 属）と黄色ブドウ球菌です<span class="src vault">ICM2020-VAP</span>。入院4日以内の早い VAP は口と喉のふだんの菌が多く、5日以降の遅い VAP や耐性菌の危険因子がある患者では多剤耐性菌が増えます<span class="src vault">ICM2020-VAP</span>。日本の報告をまとめた集計では、検出菌は緑膿菌が29.2%、MRSA（メチシリン耐性黄色ブドウ球菌）が12.0%でした<span class="src vault">JRS2024</span>。</p>
+<p>起因菌の中心は、グラム陰性桿菌（緑膿菌、大腸菌、肺炎桿菌、<i>Acinetobacter</i> 属）と黄色ブドウ球菌です。<span class="src vault src-m src-e">ICM2020-VAP</span>入院4日以内の早い VAP は口と喉のふだんの菌が多く、5日以降の遅い VAP や耐性菌の危険因子がある患者では多剤耐性菌が増えます。<span class="src vault src-m src-e">ICM2020-VAP</span>日本の報告をまとめた集計では、検出菌は緑膿菌が29.2%、MRSA（メチシリン耐性黄色ブドウ球菌）が12.0%でした。<span class="src vault src-m src-e">JRS2024</span></p>
 <div class="rd lv-wrap" data-level="basic"><div class="tablewrap">
-<table class="wide rs-cards st-one">
+<table class="wide rs-cards st-one tb">
 <caption>早い VAP と遅い VAP</caption>
 <thead><tr><th></th><th>早い VAP<br><small>入院4日以内</small></th><th>遅い VAP<br><small>入院5日以降</small></th></tr></thead>
 <tbody>
-<tr><td class="rs-nw"><b>多い菌</b></td><td data-label="早い VAP入院4日以内">口と喉のふだんの菌。肺炎球菌、メチシリン感受性の黄色ブドウ球菌、感受性のある腸内のグラム陰性桿菌<span class="src vault">NatCommun2024</span></td><td data-label="遅い VAP入院5日以降">多剤耐性菌が増える。緑膿菌、<i>Acinetobacter baumannii</i>、MRSA<span class="src vault">NatCommun2024</span></td></tr>
-<tr><td class="rs-nw"><b>気をつけること</b></td><td data-label="早い VAP入院4日以内">90日以内に抗菌薬を使った患者では、早くても耐性菌が出る<span class="src vault">ICM2020-VAP</span></td><td data-label="遅い VAP入院5日以降">時期だけで広げない。§5 の危険因子と合わせて考える</td></tr>
+<tr><td class="rs-nw" data-label=""><b>多い菌</b></td><td data-label="早い VAP入院4日以内">口と喉のふだんの菌。肺炎球菌、メチシリン感受性の黄色ブドウ球菌、感受性のある腸内のグラム陰性桿菌<span class="src vault">NatCommun<wbr>2024</span></td><td data-label="遅い VAP入院5日以降">多剤耐性菌が増える。緑膿菌、<i>Acinetobacter baumannii</i>、MRSA<span class="src vault">NatCommun<wbr>2024</span></td></tr>
+<tr><td class="rs-nw" data-label=""><b>気をつけること</b></td><td data-label="早い VAP入院4日以内">90日以内に抗菌薬を使った患者では、早くても耐性菌が出る<span class="src vault">ICM<wbr>2020-VAP</span></td><td data-label="遅い VAP入院5日以降">時期だけで広げない。§5 の危険因子と合わせて考える</td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">略語：MRSA＝メチシリン耐性黄色ブドウ球菌。早い、遅いの線は文献で違う（入院からの日数で分けるものと、ICU 入室からの時間で分けるものがある）。</p></div><!--/lv-wrap-->
-<p>この区分は出発点にすぎません。早い VAP でも、90日以内に抗菌薬を使った患者では耐性菌が出ます。早い VAP と遅い VAP で耐性菌の頻度が同じだったという報告も複数あります<span class="src vault">ICM2020-VAP</span><span class="src vault">NatCommun2024</span>。時期だけで耐性菌の危険を決めず、§5 の危険因子と合わせて考えます。</p>
-<p>真菌が VAP を起こすことはまれです。<i>Candida</i> は人工呼吸患者の下気道の最大27%に定着しますが、起因菌として働く証拠はありません<span class="src vault">ICM2020-VAP</span>。培養で <i>Candida</i> が出ても、それだけで抗真菌薬を始めません。カンジダとウイルスが出たときの考え方は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s4-4">VAPの診断と抗菌薬の 4-4</a>にあります。</p>
+<p>この区分は出発点にすぎません。早い VAP でも、90日以内に抗菌薬を使った患者では耐性菌が出ます。早い VAP と遅い VAP で耐性菌の頻度が同じだったという報告も複数あります。<span class="src vault src-m">ICM2020-VAP</span><span class="src vault src-m src-e">NatCommun2024</span>時期だけで耐性菌の危険を決めず、§5 の危険因子と合わせて考えます。</p>
+<p>真菌が VAP を起こすことはまれです。<i>Candida</i> は人工呼吸患者の下気道の最大27%に定着しますが、起因菌として働く証拠はありません。<span class="src vault src-m src-e">ICM2020-VAP</span>培養で <i>Candida</i> が出ても、それだけで抗真菌薬を始めません。カンジダとウイルスが出たときの考え方は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s4-4">VAPの診断と抗菌薬の 4-4</a>にあります。</p>
 
 <h3 id="pathophys-tbi" data-level="expert">2-5. 頭部外傷</h3>
-<p>重症の頭部外傷では、受傷から24〜72時間の間に3つが重なります。意識障害で気道の守りが失われること、脳の損傷で免疫が抑えられること、胸部外傷やショックです<span class="src vault">TBI-ICM2026</span>。VAP の密度は1000人工呼吸日あたり16.6件で、ほかの脳の病気より高く報告されています<span class="src vault">TBI-ICM2026</span>。早い VAP は黄色ブドウ球菌、インフルエンザ菌、肺炎球菌が中心で、遅い VAP は緑膿菌と腸内細菌目が中心です<span class="src vault">TBI-ICM2026</span>。頭部外傷と多発外傷の抗菌薬は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s7-3">VAPの診断と抗菌薬の 7-3</a>、予防投与は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s7-4">7-4</a>にあります。</p>
+<p>重症の頭部外傷では、受傷から24〜72時間の間に3つが重なります。意識障害で気道の守りが失われること、脳の損傷で免疫が抑えられること、胸部外傷やショックです。<span class="src vault src-m src-e">TBI-ICM2026</span>VAP の密度は1000人工呼吸日あたり16.6件で、ほかの脳の病気より高く報告されています。<span class="src vault src-m src-e">TBI-ICM2026</span>早い VAP は黄色ブドウ球菌、インフルエンザ菌、肺炎球菌が中心で、遅い VAP は緑膿菌と腸内細菌目が中心です。<span class="src vault src-m src-e">TBI-ICM2026</span>頭部外傷と多発外傷の抗菌薬は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s7-3">VAPの診断と抗菌薬の 7-3</a>、予防投与は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s7-4">7-4</a>にあります。</p>
 
 <div class="box plain"><div class="lv-wrap" data-level="basic"><p><strong>覚え方</strong>：菌の道は2つ。カフの脇から漏れる道と、チューブの内面からはがれる道。</p></div><!--/lv-wrap--></div>
 
@@ -5971,30 +6073,31 @@ figure.fig .v5r-illustration {
 
 <section class="rd">
 <h2 id="risk"><span class="no">§3</span>危険因子</h2>
-<p class="rd-lead">最大の危険因子は、挿管していることと、人工呼吸が長いことです。そのほかは、変えにくい因子（患者の状態と病態）と、変えられる因子（ICU の処置）に分かれます（表3）。変えられる因子が予防の手になります。</p>
+<p class="rd-lead rd-one">最大の危険因子は、挿管していることと、人工呼吸が長いことです。</p>
+<p data-lead-rest="1">そのほかは、変えにくい因子（患者の状態と病態）と、変えられる因子（ICU の処置）に分かれます（表3）。変えられる因子が予防の手になります。</p>
 <div class="tablewrap">
-<table class="wide rs-cards st-one">
+<table class="wide rs-cards st-one tb">
 <caption>表3｜VAP の危険因子：変えにくいものと、変えられるもの</caption>
 <thead><tr><th>危険因子</th><th>中身</th><th>対応する予防の手（§6）</th><th>出典</th></tr></thead>
 <tbody>
 <tr class="grp"><th colspan="4">最大の因子</th></tr>
-<tr><td class="rs-nw"><b>人工呼吸そのもの</b></td><td data-label="中身">挿管は ICU の肺炎の95%超にかかわる。人工呼吸が長いほど累積の発生が増える</td><td data-label="対応する予防の手（§6）">挿管を避ける（HFNC と NIV）。毎日、離脱できるかを評価する</td><td data-label="出典"><span class="src vault">NatCommun2024</span><span class="src vault">ICM2020-VAP</span></td></tr>
+<tr><td class="rs-nw"><b>人工呼吸そのもの</b></td><td data-label="中身">挿管は ICU の肺炎の95%超にかかわる。人工呼吸が長いほど累積の発生が増える</td><td data-label="対応する予防の手（§6）">挿管を避ける（HFNC と NIV）。毎日、離脱できるかを評価する</td><td data-label="出典"><span class="src vault">NatCommun<wbr>2024</span><span class="src vault">ICM<wbr>2020-VAP</span></td></tr>
 <tr class="grp"><th colspan="4">変えにくい因子</th></tr>
-<tr><td class="rs-nw"><b>患者の状態</b></td><td data-label="中身">意識障害、外傷、重症度。男性。年齢は文献で分かれる（高齢を危険因子とする総説と、欧州のコホートで年齢と関連しなかった報告）</td><td data-label="対応する予防の手（§6）">—</td><td data-label="出典"><span class="src vault">NatCommun2024</span><span class="src vault">ICM2020-VAP</span></td></tr>
-<tr><td class="rs-nw"><b>病態</b></td><td data-label="中身">ARDS 29%、ECMO 中の ARDS 35%、外傷17.8%（511例の1つの系列）。がんは1000人工呼吸日あたり24.5件、頭部外傷は16.6件</td><td data-label="対応する予防の手（§6）">—</td><td data-label="出典"><span class="src vault">ICM2020-VAP</span><span class="src vault">TBI-ICM2026</span></td></tr>
+<tr><td class="rs-nw"><b>患者の状態</b></td><td data-label="中身">意識障害、外傷、重症度。男性。年齢は文献で分かれる（高齢を危険因子とする総説と、欧州のコホートで年齢と関連しなかった報告）</td><td data-label="対応する予防の手（§6）">—</td><td data-label="出典"><span class="src vault">NatCommun<wbr>2024</span><span class="src vault">ICM<wbr>2020-VAP</span></td></tr>
+<tr><td class="rs-nw"><b>病態</b></td><td data-label="中身">ARDS 29%、ECMO 中の ARDS 35%、外傷17.8%（511例の1つの系列）。がんは1000人工呼吸日あたり24.5件、頭部外傷は16.6件</td><td data-label="対応する予防の手（§6）">—</td><td data-label="出典"><span class="src vault">ICM<wbr>2020-VAP</span><span class="src vault">TBI-ICM<wbr>2026</span></td></tr>
 <tr class="grp"><th colspan="4">変えられる因子</th></tr>
-<tr><td class="rs-nw"><b>深い鎮静、筋弛緩</b></td><td data-label="中身">咳が止まり、人工呼吸が長くなる</td><td data-label="対応する予防の手（§6）">浅い鎮静</td><td data-label="出典"><span class="src vault">NatCommun2024</span><span class="src vault">SHEA2022-VAP</span></td></tr>
-<tr><td class="rs-nw"><b>頭位を上げないこと</b></td><td data-label="中身">—</td><td data-label="対応する予防の手（§6）">頭位挙上30〜45度</td><td data-label="出典"><span class="src vault">NatCommun2024</span><span class="src vault">SHEA2022-VAP</span></td></tr>
-<tr><td class="rs-nw"><b>再挿管</b></td><td data-label="中身">—</td><td data-label="対応する予防の手（§6）">抜管のあとの HFNC と NIV</td><td data-label="出典"><span class="src vault">NatCommun2024</span><span class="src vault">SHEA2022-VAP</span></td></tr>
-<tr><td class="rs-nw"><b>口の中の菌、カフの上の分泌物</b></td><td data-label="中身">カフの脇から漏れるもとになる（§2-1）</td><td data-label="対応する予防の手（§6）">歯磨き、声門下吸引、カフ圧の管理</td><td data-label="出典"><span class="src vault">NatCommun2024</span><span class="src vault">SHEA2022-VAP</span></td></tr>
+<tr><td class="rs-nw"><b>深い鎮静、筋弛緩</b></td><td data-label="中身">咳が止まり、人工呼吸が長くなる</td><td data-label="対応する予防の手（§6）">浅い鎮静</td><td data-label="出典"><span class="src vault">NatCommun<wbr>2024</span><span class="src vault">SHEA<wbr>2022-VAP</span></td></tr>
+<tr><td class="rs-nw"><b>頭位を上げないこと</b></td><td data-label="中身">—</td><td data-label="対応する予防の手（§6）">頭位挙上30〜45度</td><td data-label="出典"><span class="src vault">NatCommun<wbr>2024</span><span class="src vault">SHEA<wbr>2022-VAP</span></td></tr>
+<tr><td class="rs-nw"><b>再挿管</b></td><td data-label="中身">—</td><td data-label="対応する予防の手（§6）">抜管のあとの HFNC と NIV</td><td data-label="出典"><span class="src vault">NatCommun<wbr>2024</span><span class="src vault">SHEA<wbr>2022-VAP</span></td></tr>
+<tr><td class="rs-nw"><b>口の中の菌、カフの上の分泌物</b></td><td data-label="中身">カフの脇から漏れるもとになる（§2-1）</td><td data-label="対応する予防の手（§6）">歯磨き、声門下吸引、カフ圧の管理</td><td data-label="出典"><span class="src vault">NatCommun<wbr>2024</span><span class="src vault">SHEA<wbr>2022-VAP</span></td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">略語：VAP＝人工呼吸器関連肺炎、ICU＝集中治療室、OR＝オッズ比、CI＝信頼区間、ARDS＝急性呼吸窮迫症候群、ECMO＝体外式膜型人工肺、HFNC＝高流量鼻カニュラ酸素療法、NIV＝非侵襲的換気。</p>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る：ICU の外での挿管と、入室の遅れ</summary>
-<p>ICU の外で挿管し、ICU 入室が24時間を超えて遅れた患者で VAP が多いという報告があります（調整 OR 3.29、95% CI 1.27〜8.56。単施設の前向き100例）<span class="src vault">CRJ2018</span>。ICU の外での挿管と入室の遅れの研究では、遅れた群で多剤耐性の <i>Acinetobacter baumannii</i> による VAP が目立ちました<span class="src vault">CRJ2018</span>。ただし ICU 死亡に差は無く、単施設の100例で、重症例が先に入室する偏りもあります<span class="src vault">CRJ2018</span>。この研究だけで入室の遅れの害の大きさは言えませんが、一般病棟で挿管のまま過ごす時間に、予防の手が抜けやすいことは意識しておきます。</p>
+<p>ICU の外で挿管し、ICU 入室が24時間を超えて遅れた患者で VAP が多いという報告があります（調整 OR 3.29、95% CI 1.27〜8.56。単施設の前向き100例）。<span class="src vault src-m src-e">CRJ2018</span>ICU の外での挿管と入室の遅れの研究では、遅れた群で多剤耐性の <i>Acinetobacter baumannii</i> による VAP が目立ちました。<span class="src vault src-m src-e">CRJ2018</span>ただし ICU 死亡に差は無く、単施設の100例で、重症例が先に入室する偏りもあります。<span class="src vault src-m src-e">CRJ2018</span>この研究だけで入室の遅れの害の大きさは言えませんが、一般病棟で挿管のまま過ごす時間に、予防の手が抜けやすいことは意識しておきます。</p>
 </details>
-<p>ICM2020-VAP の著者は、最も大きい危険因子はおそらく基礎疾患と重症度そのものだとしています<span class="src vault">ICM2020-VAP</span>。これは変えられません。だから予防は、変えられる因子（人工呼吸の長さ、鎮静の深さ、体位、口の中の菌の量、カフの上の分泌物）に向けます。</p>
+<p>ICM2020-VAP の著者は、最も大きい危険因子はおそらく基礎疾患と重症度そのものだとしています。<span class="src vault src-m src-e">ICM2020-VAP</span>これは変えられません。だから予防は、変えられる因子（人工呼吸の長さ、鎮静の深さ、体位、口の中の菌の量、カフの上の分泌物）に向けます。</p>
 
 <div class="box plain"><div class="lv-wrap" data-level="basic"><p><strong>覚え方</strong>：いちばんの危険因子は人工呼吸の長さ。変えられる因子が予防の手になる。</p></div><!--/lv-wrap--></div>
 
@@ -6003,7 +6106,8 @@ figure.fig .v5r-illustration {
 
 <section class="rd">
 <h2 id="dx"><span class="no">§4</span>診断の原則</h2>
-<p class="rd-lead">VAP を1つで確定できる所見、画像、マーカー、スコアはありません<span class="src vault">ICM2020-VAP</span>。だから診断は「疑う → 抗菌薬の前に下気道の検体を取る → 48〜72時間で培養と経過から見直す」の3段で進めます。</p>
+<p class="rd-lead rd-one">VAP を1つで確定できる所見、画像、マーカー、スコアはありません。<span class="src vault src-m src-e">ICM2020-VAP</span></p>
+<p data-lead-rest="1">だから診断は「疑う → 抗菌薬の前に下気道の検体を取る → 48〜72時間で培養と経過から見直す」の3段で進めます。</p>
 <div class="box plain inf-terms" data-level="basic"><p><strong>この節の言葉</strong></p><dl>
 <dt>感度</dt><dd>本当に VAP の人のうち、検査が陽性になる割合。高いほど見逃しが少ない</dd>
 <dt>特異度</dt><dd>VAP でない人のうち、検査が陰性になる割合。高いほど過剰な診断が少ない</dd>
@@ -6012,20 +6116,21 @@ figure.fig .v5r-illustration {
 </dl></div>
 
 <div class="rd lv-wrap" data-level="basic"><div class="tablewrap">
-<table class="wide rs-cards st-one">
+<table class="wide rs-cards st-one tb">
 <caption>診断の原則：疑う、検体を採る、見直す</caption>
 <thead><tr><th>段</th><th>要点</th><th>詳しくは（VAPの診断と抗菌薬）</th></tr></thead>
 <tbody>
-<tr id="dx-suspect"><td class="rs-nw"><b>疑う</b></td><td data-label="要点">次の6つのうち2つ以上で疑う。新しい発熱、膿性の気管分泌物、白血球の増加か減少、分時換気量の増加、酸素化の悪化、昇圧薬の増加<span class="src vault">ICM2020-VAP</span>。どれも VAP に特有ではないので、肺炎以外の原因も同時に探す<span class="src vault">ICM2020-VAP</span></td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s3-1">3-1</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s3-2">3-2</a></td></tr>
-<tr id="dx-tests"><td class="rs-nw"><b>検査の精度を知る</b></td><td data-label="要点">単独で確定も除外もできる検査は無い<span class="src vault">NatCommun2024</span>。胸部X線は感度88.9%、特異度26.1%（図4）<span class="src vault">NatCommun2024</span>。CT、肺エコー、PCT（procalcitonin：プロカルシトニン）も決め手にならない<span class="src vault">ICM2020-VAP</span><span class="src vault">NatCommun2024</span></td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s3-3">3-3</a></td></tr>
-<tr id="dx-specimen"><td class="rs-nw"><b>検体を採る</b></td><td data-label="要点">抗菌薬を始める前か変える前に、下気道の検体を採る（ERJ2017 の強い推奨）<span class="src vault">ERJ2017</span>。「培養が陰性なら止める」と決めていた試験だけが、14日死亡の低下と関連した<span class="src vault">BAL-ICM2022</span>。検体は、止めるか狭めるために採る。日本呼吸器学会の2024年の指針は、気管支鏡で検体を採ることを勧めていない（弱い推奨）<span class="src vault">JRS2024</span></td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s3-4">3-4</a></td></tr>
-<tr id="dx-pcr"><td class="rs-nw"><b>迅速 PCR を使うなら</b></td><td data-label="要点">数時間で菌と一部の耐性遺伝子が分かる。培養に足しただけでは、標的を絞った治療は増えなかった（VAPERO、35.1% 対23.6%、p＝0.13）<span class="src vault">VAPERO</span>。狭める基準と止める基準を先に決める。PCR の陰性だけでは止めない<span class="src vault">VAPERO-letter</span></td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s3-5">3-5</a></td></tr>
-<tr><td class="rs-nw"><b>見直す</b></td><td data-label="要点">48〜72時間で、培養と経過から止めるか狭めるかを決める（<a href="#treat">§5</a>）<span class="src vault">ERJ2017</span></td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s5-1">5-1</a></td></tr>
+<tr id="dx-suspect"><td class="rs-nw" data-label="段"><b>疑う</b></td><td data-label="要点">次の6つのうち2つ以上で疑う。新しい発熱、膿性の気管分泌物、白血球の増加か減少、分時換気量の増加、酸素化の悪化、昇圧薬の増加。<span class="src vault src-m src-e">ICM<wbr>2020-VAP</span>どれも VAP に特有ではないので、肺炎以外の原因も同時に探す<span class="src vault">ICM<wbr>2020-VAP</span></td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s3-1">3-1</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s3-2">3-2</a></td></tr>
+<tr id="dx-tests"><td class="rs-nw" data-label="段"><b>検査の精度を知る</b></td><td data-label="要点">単独で確定も除外もできる検査は無い。<span class="src vault src-m src-e">NatCommun<wbr>2024</span>胸部X線は感度88.9%、特異度26.1%（図4）。<span class="src vault src-m src-e">NatCommun<wbr>2024</span>CT、肺エコー、PCT（procalcitonin：プロカルシトニン）も決め手にならない<span class="src vault">ICM<wbr>2020-VAP</span><span class="src vault">NatCommun<wbr>2024</span></td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s3-3">3-3</a></td></tr>
+<tr id="dx-specimen"><td class="rs-nw" data-label="段"><b>検体を採る</b></td><td data-label="要点">抗菌薬を始める前か変える前に、下気道の検体を採る（ERJ2017 の強い推奨）。<span class="src vault src-m src-e">ERJ<wbr>2017</span>「培養が陰性なら止める」と決めていた試験だけが、14日死亡の低下と関連した。<span class="src vault src-m src-e">BAL-ICM<wbr>2022</span>検体は、止めるか狭めるために採る。日本呼吸器学会の2024年の指針は、気管支鏡で検体を採ることを勧めていない（弱い推奨）<span class="src vault">JRS<wbr>2024</span></td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s3-4">3-4</a></td></tr>
+<tr id="dx-pcr"><td class="rs-nw" data-label="段"><b>迅速 PCR を使うなら</b></td><td data-label="要点">数時間で菌と一部の耐性遺伝子が分かる。培養に足しただけでは、標的を絞った治療は増えなかった（VAPERO、35.1% 対23.6%、p＝0.13）。<span class="src vault src-m src-e">VAPERO</span>狭める基準と止める基準を先に決める。PCR の陰性だけでは止めない<span class="src vault">VAPERO-letter</span></td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s3-5">3-5</a></td></tr>
+<tr><td class="rs-nw" data-label="段"><b>見直す</b></td><td data-label="要点">48〜72時間で、培養と経過から止めるか狭めるかを決める（<a href="#treat">§5</a>）<span class="src vault">ERJ<wbr>2017</span></td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s5-1">5-1</a></td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">略語：VAP＝人工呼吸器関連肺炎、PCT＝プロカルシトニン、PCR＝polymerase chain reaction（菌の遺伝子を増やして見つける検査）。「詳しくは」の列は VAPの診断と抗菌薬の節。</p></div><!--/lv-wrap-->
 <div class="rd lv-wrap" data-level="basic"><figure class="fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図4</span><span class="fig-sep"><span hidden>. </span></span><b>胸部X線は感度が高く、特異度が低い</b>（下の表はほかの検査の感度と特異度）</figcaption>
 
 <div class="v2r-figure" id="vap-2">
   <p class="v2r-conclusion">胸部X線の影だけでは VAP と言えない</p>
@@ -6062,34 +6167,34 @@ figure.fig .v5r-illustration {
   </div>
 </div>
 
-<figcaption>図4. <b>胸部X線は感度が高く、特異度が低い</b>（下の表はほかの検査の感度と特異度）<br><small>略語：ETA＝endotracheal aspirate（気管吸引痰）、BAL＝bronchoalveolar lavage（気管支肺胞洗浄）、PSB＝protected specimen brush（保護付き検体ブラシ）、CPIS＝Clinical Pulmonary Infection Score（臨床肺感染スコア）。出典：NatCommun2024（Fernando らのメタ解析）、BAL-ICM2022。</small></figcaption>
+<figcaption class="fig-note"><br><small>略語：ETA＝endotracheal aspirate（気管吸引痰）、BAL＝bronchoalveolar lavage（気管支肺胞洗浄）、PSB＝protected specimen brush（保護付き検体ブラシ）、CPIS＝Clinical Pulmonary Infection Score（臨床肺感染スコア）。出典：NatCommun2024（Fernando らのメタ解析）、BAL-ICM2022。</small></figcaption>
 </figure>
-<p class="figread">胸部X線は感度88.9%でも特異度26.1%で、VAP でない患者の4人に3人近くにも浸潤影が出ます<span class="src vault">NatCommun2024</span>。</p></div><!--/lv-wrap-->
+<p class="figread">胸部X線は感度88.9%でも特異度26.1%で、VAP でない患者の4人に3人近くにも浸潤影が出ます。<span class="src vault src-m src-e">NatCommun2024</span></p></div><!--/lv-wrap-->
 <details class="rd-ev" id="dx-cpis"><summary>根拠を見る：CPIS は診断に使わず、止める判断の助けにする</summary>
-<p>CPIS は、VAP の診断には勧められていません。抗菌薬を止める判断の助けにはなります。CPIS は、6つの項目を0〜12点で数えるスコアです。項目は体温、白血球、気管分泌物、酸素化、胸部X線、気管吸引痰の培養です。6点を超えると VAP の可能性が高いとされます<span class="src vault">NatCommun2024</span>。最初の小さな報告（28例）では感度も特異度も9割を超えましたが、メタ解析では感度73.8%、特異度66.4%に下がりました<span class="src vault">NatCommun2024</span>。項目の多くが主観で、評価する人で点が変わります<span class="src vault">NatCommun2024</span>。</p>
-<p>抗菌薬を始めるかの判断に CPIS を使うと、特異度が低いので不要な抗菌薬が増えます。最近のガイドラインは VAP の診断に CPIS を勧めていません<span class="src vault">ICM2020-VAP</span>。一方、抗菌薬を止める判断に CPIS を使った RCT（randomized controlled trial：ランダム化比較試験）では、抗菌薬の使用が減りました<span class="src vault">ICM2020-VAP</span>。ERJ2017 も、CPIS が低く（例えば6点以下）、72時間たっても肺炎らしくならない患者では、3日を超えて抗菌薬を続けないことを提案しています<span class="src vault">ERJ2017</span>。</p>
+<p>CPIS は、VAP の診断には勧められていません。抗菌薬を止める判断の助けにはなります。CPIS は、6つの項目を0〜12点で数えるスコアです。項目は体温、白血球、気管分泌物、酸素化、胸部X線、気管吸引痰の培養です。6点を超えると VAP の可能性が高いとされます。<span class="src vault src-m src-e">NatCommun2024</span>最初の小さな報告（28例）では感度も特異度も9割を超えましたが、メタ解析では感度73.8%、特異度66.4%に下がりました。<span class="src vault src-m src-e">NatCommun2024</span>項目の多くが主観で、評価する人で点が変わります。<span class="src vault src-m src-e">NatCommun2024</span></p>
+<p>抗菌薬を始めるかの判断に CPIS を使うと、特異度が低いので不要な抗菌薬が増えます。最近のガイドラインは VAP の診断に CPIS を勧めていません。<span class="src vault src-m src-e">ICM2020-VAP</span>一方、抗菌薬を止める判断に CPIS を使った RCT（randomized controlled trial：ランダム化比較試験）では、抗菌薬の使用が減りました。<span class="src vault src-m src-e">ICM2020-VAP</span>ERJ2017 も、CPIS が低く（例えば6点以下）、72時間たっても肺炎らしくならない患者では、3日を超えて抗菌薬を続けないことを提案しています。<span class="src vault src-m src-e">ERJ2017</span></p>
 </details>
 <details class="rd-ev"><summary>根拠を見る：検体の採り方の比較（表4）と、定量培養の線</summary>
-<p>抗菌薬を始める前か変える前に、下気道の検体を採ります。ERJ2017 はこれを強く推奨しています<span class="src vault">ERJ2017</span>。採り方は4つあります（表4）。ETA（endotracheal aspirate：気管吸引痰）、BAL（bronchoalveolar lavage：気管支肺胞洗浄）、PSB（protected specimen brush：保護付き検体ブラシ）、NBL（non-directed bronchial lavage：気管支鏡を使わない気管支洗浄）です。</p>
+<p>抗菌薬を始める前か変える前に、下気道の検体を採ります。ERJ2017 はこれを強く推奨しています。<span class="src vault src-m src-e">ERJ2017</span>採り方は4つあります（表4）。ETA（endotracheal aspirate：気管吸引痰）、BAL（bronchoalveolar lavage：気管支肺胞洗浄）、PSB（protected specimen brush：保護付き検体ブラシ）、NBL（non-directed bronchial lavage：気管支鏡を使わない気管支洗浄）です。</p>
 <div class="tablewrap">
-<table class="wide rs-cards st-one">
+<table class="wide rs-cards st-one tb">
 <caption>表4｜下気道の検体の採り方</caption>
 <thead><tr><th>採り方</th><th>何を採っているか</th><th>強み</th><th>弱み</th></tr></thead>
 <tbody>
-<tr><td class="rs-nw"><b>ETA</b></td><td data-label="何を採っているか">気管と太い気道の分泌物</td><td data-label="強み">簡単で安全。誰でも採れる</td><td data-label="弱み">チューブや気道に定着した菌も拾い、偽陽性が多い<span class="src vault">NatCommun2024</span></td></tr>
-<tr><td class="rs-nw"><b>BAL</b></td><td data-label="何を採っているか">気管支鏡を区域の気管支にはめ込み、生理食塩水で肺胞を洗った液。120 mL で約100万個の肺胞にあたる範囲<span class="src vault">BAL-ICM2022</span></td><td data-label="強み">肺胞のレベルで感染を確かめられる。好中球が50%未満でグラム染色が陰性なら、細菌性肺炎の陰性的中率は100%に近い<span class="src vault">BAL-ICM2022</span></td><td data-label="弱み">手技と人手が要り、24時間いつでもはできない。低酸素や PEEP の喪失の危険<span class="src vault">NatCommun2024</span>。古いレジストリでは、気管支鏡の死亡率は0.01〜0.04%、合併症は0.3%未満<span class="src vault">BAL-ICM2022</span></td></tr>
-<tr><td class="rs-nw"><b>PSB</b></td><td data-label="何を採っているか">気管支鏡の先から出したブラシで、汚れないように採った末梢の分泌物</td><td data-label="強み">上気道の汚染を避けられる</td><td data-label="弱み">感度が低め。ルーチンには勧められない<span class="src vault">NatCommun2024</span></td></tr>
-<tr><td class="rs-nw"><b>NBL</b></td><td data-label="何を採っているか">気管支鏡を使わずに、カテーテルを末梢へ進めて洗った液</td><td data-label="強み">安全で安く、医師以外の職種も採れる。精度は BAL や PSB と同じ程度<span class="src vault">NatCommun2024</span></td><td data-label="弱み">どの区域を洗ったか分からない</td></tr>
+<tr><td class="rs-nw" data-label="採り方"><b>ETA</b></td><td data-label="何を採っているか">気管と太い気道の分泌物</td><td data-label="強み">簡単で安全。誰でも採れる</td><td data-label="弱み">チューブや気道に定着した菌も拾い、偽陽性が多い<span class="src vault">NatCommun<wbr>2024</span></td></tr>
+<tr><td class="rs-nw" data-label="採り方"><b>BAL</b></td><td data-label="何を採っているか">気管支鏡を区域の気管支にはめ込み、生理食塩水で肺胞を洗った液。120 mL で約100万個の肺胞にあたる範囲<span class="src vault">BAL-ICM<wbr>2022</span></td><td data-label="強み">肺胞のレベルで感染を確かめられる。好中球が50%未満でグラム染色が陰性なら、細菌性肺炎の陰性的中率は100%に近い<span class="src vault">BAL-ICM<wbr>2022</span></td><td data-label="弱み">手技と人手が要り、24時間いつでもはできない。低酸素や PEEP の喪失の危険。<span class="src vault src-m src-e">NatCommun<wbr>2024</span>古いレジストリでは、気管支鏡の死亡率は0.01〜0.04%、合併症は0.3%未満<span class="src vault">BAL-ICM<wbr>2022</span></td></tr>
+<tr><td class="rs-nw" data-label="採り方"><b>PSB</b></td><td data-label="何を採っているか">気管支鏡の先から出したブラシで、汚れないように採った末梢の分泌物</td><td data-label="強み">上気道の汚染を避けられる</td><td data-label="弱み">感度が低め。ルーチンには勧められない<span class="src vault">NatCommun<wbr>2024</span></td></tr>
+<tr><td class="rs-nw" data-label="採り方"><b>NBL</b></td><td data-label="何を採っているか">気管支鏡を使わずに、カテーテルを末梢へ進めて洗った液</td><td data-label="強み">安全で安く、医師以外の職種も採れる。精度は BAL や PSB と同じ程度<span class="src vault">NatCommun<wbr>2024</span></td><td data-label="弱み">どの区域を洗ったか分からない</td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">略語：ETA＝気管吸引痰、BAL＝気管支肺胞洗浄、PSB＝保護付き検体ブラシ、NBL＝non-directed bronchial lavage（気管支鏡を使わない気管支洗浄）、PEEP＝呼気終末陽圧。</p>
-<p>定量培養の線は、研究では BAL で10⁴、PSB で10³、ETA で10⁵ CFU/mL が使われてきました<span class="src vault">IDSA-ATS2016</span>。IDSA/ATS 2016 は、気管支鏡で採った検体がこの線に届かなければ、抗菌薬を止めることを提案しています（弱い推奨）<span class="src vault">IDSA-ATS2016</span>。ERJ2017 は線の数字を決めていません<span class="src vault">ERJ2017</span>。</p>
-<p>日本呼吸器学会の2024年の指針の表は、BAL で10⁴ CFU/mL 以上、気管吸引痰で10⁶ CFU/mL 以上を陽性としています<span class="src vault">JRS2024</span>。半定量の培養では、BAL で2+以上、気管吸引痰で3+以上です<span class="src vault">JRS2024</span>。気管吸引痰の線は文献で10⁵と10⁶に分かれるので、自分の施設の検査室の報告の形を確かめます。</p>
+<p>定量培養の線は、研究では BAL で10⁴、PSB で10³、ETA で10⁵ CFU/mL が使われてきました。<span class="src vault src-m src-e">IDSA-ATS2016</span>IDSA/ATS 2016 は、気管支鏡で採った検体がこの線に届かなければ、抗菌薬を止めることを提案しています（弱い推奨）。<span class="src vault src-m src-e">IDSA-ATS2016</span>ERJ2017 は線の数字を決めていません。<span class="src vault src-m src-e">ERJ2017</span></p>
+<p>日本呼吸器学会の2024年の指針の表は、BAL で10⁴ CFU/mL 以上、気管吸引痰で10⁶ CFU/mL 以上を陽性としています。<span class="src vault src-m src-e">JRS2024</span>半定量の培養では、BAL で2+以上、気管吸引痰で3+以上です。<span class="src vault src-m src-e">JRS2024</span>気管吸引痰の線は文献で10⁵と10⁶に分かれるので、自分の施設の検査室の報告の形を確かめます。</p>
 </details>
 <details class="rd-ev"><summary>根拠を見る：所見と胸部X線の読み方の補足</summary>
-<p>古くから使われてきた3つの所見（発熱、膿性の分泌物、白血球の増加）も、剖検と比べた研究で感度69%、特異度75%でした<span class="src vault">NatCommun2024</span>。</p>
-<p>逆に、心陰影に隠れた左下葉の肺炎は、胸部X線で見えず CT でだけ見えることがあります<span class="src vault">ICM2020-VAP</span>。すでに真っ白な ARDS（acute respiratory distress syndrome：急性呼吸窮迫症候群）の肺では「新しい浸潤影」という基準そのものが使えません<span class="src vault">ICM2020-VAP</span>。</p>
+<p>古くから使われてきた3つの所見（発熱、膿性の分泌物、白血球の増加）も、剖検と比べた研究で感度69%、特異度75%でした。<span class="src vault src-m src-e">NatCommun2024</span></p>
+<p>逆に、心陰影に隠れた左下葉の肺炎は、胸部X線で見えず CT でだけ見えることがあります。<span class="src vault src-m src-e">ICM2020-VAP</span>すでに真っ白な ARDS（acute respiratory distress syndrome：急性呼吸窮迫症候群）の肺では「新しい浸潤影」という基準そのものが使えません。<span class="src vault src-m src-e">ICM2020-VAP</span></p>
 </details>
 
 <div class="box plain"><div class="lv-wrap" data-level="basic"><p><strong>覚え方</strong>：疑う、抗菌薬の前に検体を採る、48〜72時間で見直す。胸部X線の影だけで VAP と決めない。</p></div><!--/lv-wrap--></div>
@@ -6099,24 +6204,26 @@ figure.fig .v5r-illustration {
 
 <section class="rd">
 <h2 id="treat"><span class="no">§5</span>治療の原則</h2>
-<p class="rd-lead">VAP の治療は2段です。最初は、重症度と耐性菌の危険因子で広さを決めて始めます。48〜72時間で培養と経過を見て、止めるか、狭めるか、探し直すかを決めます（図5）。反応がよければ7〜8日で終えます<span class="src vault">ICM2020-VAP</span><span class="src vault">ERJ2017</span>。</p>
+<p class="rd-lead rd-one">VAP の治療は2段です。</p>
+<p data-lead-rest="1">最初は、重症度と耐性菌の危険因子で広さを決めて始めます。48〜72時間で培養と経過を見て、止めるか、狭めるか、探し直すかを決めます（図5）。反応がよければ7〜8日で終えます。<span class="src vault src-m">ICM2020-VAP</span><span class="src vault src-m src-e">ERJ2017</span></p>
 
 <div class="tablewrap">
-<table class="wide rs-cards st-one">
+<table class="wide rs-cards st-one tb">
 <caption>治療の原則：始める、見直す、終える</caption>
 <thead><tr><th>段</th><th>要点</th><th>詳しくは（VAPの診断と抗菌薬）</th></tr></thead>
 <tbody>
-<tr id="treat-empiric"><td class="rs-nw"><b>始める</b></td><td data-label="要点">最初の広さは、重症度、基礎疾患、耐性菌の危険因子、その ICU の感受性の傾向で決める<span class="src vault">ICM2020-VAP</span>。敗血症性ショックなら、検体を採ったらすぐに始める<span class="src vault">ICM2020-VAP</span>。危険因子も免疫不全も無い早い VAP は狭い薬の単剤で、それ以外は緑膿菌に効く薬で始める<span class="src vault">ICM2020-VAP</span><span class="src vault">ERJ2017</span>。MRSA（メチシリン耐性黄色ブドウ球菌）を覆うかは、保菌とその ICU の VAP での割合で考える<span class="src vault">ICM2020-VAP</span>。日本呼吸器学会の2024年の指針は、最初から一律に2剤を併用することも、最初からカルバペネムを使うことも勧めていない（どちらも弱い推奨）<span class="src vault">JRS2024</span></td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s2-3">2-3</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s4-1">4-1</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s4-2">4-2</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s4-3">4-3</a>。耐性菌ごとの薬は <a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-mdr/#risk">⑥ 耐性菌</a></td></tr>
-<tr id="treat-deesc"><td class="rs-nw"><b>48〜72時間で見直す</b></td><td data-label="要点">病原体が出なければ、止めることを考える。MRSA が出なければ抗 MRSA 薬を止める。感受性が分かったら単剤にする。カルバペネムは、それにしか感受性の無い菌に限る（図5）<span class="src vault">ICM2020-VAP</span></td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s5-1">5-1</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s5-2">5-2</a>。緑膿菌は <a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-mdr/#pseudomonas">⑥ 耐性菌</a></td></tr>
-<tr id="treat-duration"><td class="rs-nw"><b>終える</b></td><td data-label="要点">反応がよければ7〜8日で終える。緑膿菌でも既定は同じで、止めたあとの再発を見張る<span class="src vault">ERJ2017</span><span class="src vault">IDSA-ATS2016</span>。PneumA では、ブドウ糖非発酵菌の再発が8日の群で多かった（40.6% 対25.4%）<span class="src vault">PneumA</span>。期間を個別に決める患者は表5</td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s5-3">5-3</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s5-4">5-4</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s5-5">5-5</a></td></tr>
-<tr id="treat-response"><td class="rs-nw"><b>72時間で反応しないとき</b></td><td data-label="要点">HAP と VAP の20〜40%に起きる<span class="src vault">ICM2025-nonresp</span>。最も当てになる印は、最初の3日で P/F 比（PaO₂/FiO₂）が良くならないこと<span class="src vault">ICM2025-nonresp</span>。足す前に3方向で探す。回復が遅いだけか、薬か感染源の処置が合っていないか、感染ではないか<span class="src vault">ICM2025-nonresp</span>。緑膿菌は良くなっても培養が残るので、培養の陰性化を治った印にしない<span class="src vault">ICM2025-nonresp</span></td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s6-1">6-1</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s6-2">6-2</a></td></tr>
-<tr><td class="rs-nw"><b>再発したとき</b></td><td data-label="要点">菌が前と同じか違うかと、抗菌薬を終えて48〜72時間より前か後かで、4つに分ける<span class="src vault">Delphi2025</span>。違う菌なら検体を取り直し、薬を選び直す</td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s6-3">6-3</a></td></tr>
-<tr id="treat-inhaled"><td class="rs-nw"><b>吸入抗菌薬</b></td><td data-label="要点">指針は、静注の代わりにも、効いている静注への上乗せにも勧めていない<span class="src vault">ICM2020-VAP</span>。考えるのは、コリスチンかアミノグリコシドにしか感受性の無い XDR（extensively drug-resistant：超多剤耐性）のグラム陰性菌の VAP だけ<span class="src vault">ICM2020-VAP</span>。2026年のメタ解析の読み方は 7-1</td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s7-1">7-1</a></td></tr>
+<tr id="treat-empiric"><td class="rs-nw" data-label="段"><b>始める</b></td><td data-label="要点">最初の広さは、重症度、基礎疾患、耐性菌の危険因子、その ICU の感受性の傾向で決める。<span class="src vault src-m src-e">ICM<wbr>2020-VAP</span>敗血症性ショックなら、検体を採ったらすぐに始める。<span class="src vault src-m src-e">ICM<wbr>2020-VAP</span>危険因子も免疫不全も無い早い VAP は狭い薬の単剤で、それ以外は緑膿菌に効く薬で始める。<span class="src vault src-m">ICM<wbr>2020-VAP</span><span class="src vault src-m src-e">ERJ<wbr>2017</span>MRSA（メチシリン耐性黄色ブドウ球菌）を覆うかは、保菌とその ICU の VAP での割合で考える。<span class="src vault src-m src-e">ICM<wbr>2020-VAP</span>日本呼吸器学会の2024年の指針は、最初から一律に2剤を併用することも、最初からカルバペネムを使うことも勧めていない（どちらも弱い推奨）<span class="src vault">JRS<wbr>2024</span></td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s2-3">2-3</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s4-1">4-1</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s4-2">4-2</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s4-3">4-3</a>。耐性菌ごとの薬は <a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-mdr/#risk">⑥ 耐性菌</a></td></tr>
+<tr id="treat-deesc"><td class="rs-nw" data-label="段"><b>48〜72時間で見直す</b></td><td data-label="要点">病原体が出なければ、止めることを考える。MRSA が出なければ抗 MRSA 薬を止める。感受性が分かったら単剤にする。カルバペネムは、それにしか感受性の無い菌に限る（図5）<span class="src vault">ICM<wbr>2020-VAP</span></td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s5-1">5-1</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s5-2">5-2</a>。緑膿菌は <a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-mdr/#pseudomonas">⑥ 耐性菌</a></td></tr>
+<tr id="treat-duration"><td class="rs-nw" data-label="段"><b>終える</b></td><td data-label="要点">反応がよければ7〜8日で終える。緑膿菌でも既定は同じで、止めたあとの再発を見張る。<span class="src vault src-m">ERJ<wbr>2017</span><span class="src vault src-m src-e">IDSA-ATS<wbr>2016</span>PneumA では、ブドウ糖非発酵菌の再発が8日の群で多かった（40.6% 対25.4%）。<span class="src vault src-m src-e">PneumA</span>期間を個別に決める患者は表5</td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s5-3">5-3</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s5-4">5-4</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s5-5">5-5</a></td></tr>
+<tr id="treat-response"><td class="rs-nw" data-label="段"><b>72時間で反応しないとき</b></td><td data-label="要点">HAP と VAP の20〜40%に起きる。<span class="src vault src-m src-e">ICM<wbr>2025-nonresp</span>最も当てになる印は、最初の3日で P/F 比（PaO₂/FiO₂）が良くならないこと<span class="src vault">ICM<wbr>2025-nonresp</span>。足す前に3方向で探す。回復が遅いだけか、薬か感染源の処置が合っていないか、感染ではないか。<span class="src vault src-m src-e">ICM<wbr>2025-nonresp</span>緑膿菌は良くなっても培養が残るので、培養の陰性化を治った印にしない<span class="src vault">ICM<wbr>2025-nonresp</span></td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s6-1">6-1</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s6-2">6-2</a></td></tr>
+<tr><td class="rs-nw" data-label="段"><b>再発したとき</b></td><td data-label="要点">菌が前と同じか違うかと、抗菌薬を終えて48〜72時間より前か後かで、4つに分ける。<span class="src vault src-m src-e">Delphi<wbr>2025</span>違う菌なら検体を取り直し、薬を選び直す</td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s6-3">6-3</a></td></tr>
+<tr id="treat-inhaled"><td class="rs-nw" data-label="段"><b>吸入抗菌薬</b></td><td data-label="要点">指針は、静注の代わりにも、効いている静注への上乗せにも勧めていない。<span class="src vault src-m src-e">ICM<wbr>2020-VAP</span>考えるのは、コリスチンかアミノグリコシドにしか感受性の無い XDR（extensively drug-resistant：超多剤耐性）のグラム陰性菌の VAP だけ。<span class="src vault src-m src-e">ICM<wbr>2020-VAP</span>2026年のメタ解析の読み方は 7-1</td><td data-label="詳しくは（VAPの診断と抗菌薬）"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s7-1">7-1</a></td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">略語：VAP＝人工呼吸器関連肺炎、HAP＝院内肺炎、ICU＝集中治療室、MRSA＝メチシリン耐性黄色ブドウ球菌、XDR＝超多剤耐性。「詳しくは」の列は VAPの診断と抗菌薬の節。</p>
 <figure class="fig vap-treatment" id="vap-treatment" data-mo="none" data-level="basic">
+<figcaption class="fig-ttl"><span class="fig-no">図5</span><span class="fig-sep"><span hidden>. </span></span><b>VAP の治療は、始める、48〜72時間で見直す、7〜8日で終える</b>（イメージ）</figcaption>
   <div class="vap-treatment-controls" hidden>
     <button type="button" data-play>再生</button>
     <button type="button" data-replay>もう一度</button>
@@ -6154,38 +6261,39 @@ figure.fig .v5r-illustration {
       <p>抗菌薬を止めずに治療する場合、反応がよければ全体で7〜8日で終える（個別に決める患者は表5）。</p>
     </div>
   </div>
-  <figcaption>図5. <b>VAP の治療は、始める、48〜72時間で見直す、7〜8日で終える</b>（イメージ）<br><small>略語：VAP＝人工呼吸器関連肺炎、MRSA＝メチシリン耐性黄色ブドウ球菌。出典：ICM2020-VAP、ERJ2017、ICM2025-nonresp。</small></figcaption>
+  <figcaption class="fig-note"><br><small>略語：VAP＝人工呼吸器関連肺炎、MRSA＝メチシリン耐性黄色ブドウ球菌。出典：ICM2020-VAP、ERJ2017、ICM2025-nonresp。</small></figcaption>
 </figure>
 <details class="rd-ev"><summary>根拠を見る：期間を個別に決める患者（表5）と、指針の書き方が分かれる点</summary>
 <p>短期にしない患者を表5にまとめました。</p>
 <div class="tablewrap">
-<table class="wide rs-cards st-one">
+<table class="wide rs-cards st-one tb">
 <caption>表5｜7〜8日で一律に終えず、期間を個別に決める患者</caption>
 <thead><tr><th>区分</th><th>内容</th><th>出典</th></tr></thead>
 <tbody>
-<tr><td class="rs-nw"><b>最初の治療が合っていなかった</b></td><td data-label="内容">初期の抗菌薬が起因菌に効いていなかった</td><td data-label="出典"><span class="src vault">ERJ2017</span></td></tr>
-<tr><td class="rs-nw"><b>重い免疫不全</b></td><td data-label="内容">好中球減少、造血幹細胞移植など</td><td data-label="出典"><span class="src vault">ERJ2017</span><span class="src vault">ICM2020-VAP</span></td></tr>
-<tr><td class="rs-nw"><b>肺の構造が壊れている</b></td><td data-label="内容">膿胸、肺膿瘍、空洞、壊死性肺炎</td><td data-label="出典"><span class="src vault">ERJ2017</span><span class="src vault">ICM2020-VAP</span></td></tr>
-<tr><td class="rs-nw"><b>菌と合併症</b></td><td data-label="内容">MRSA 肺炎、二次性の菌血症、心内膜炎</td><td data-label="出典"><span class="src vault">ERJ2017</span></td></tr>
-<tr><td class="rs-nw"><b>高度の耐性菌と二番手の薬</b></td><td data-label="内容">緑膿菌、カルバペネム耐性 <i>Acinetobacter</i>、カルバペネム耐性腸内細菌目。コリスチンやチゲサイクリンなど二番手の薬で治療している（ERJ2017 の表の書き方。感受性のある緑膿菌の扱いは、下の段落）</td><td data-label="出典"><span class="src vault">ERJ2017</span></td></tr>
+<tr><td class="rs-nw" data-label="区分"><b>最初の治療が合っていなかった</b></td><td data-label="内容">初期の抗菌薬が起因菌に効いていなかった</td><td data-label="出典"><span class="src vault">ERJ<wbr>2017</span></td></tr>
+<tr><td class="rs-nw" data-label="区分"><b>重い免疫不全</b></td><td data-label="内容">好中球減少、造血幹細胞移植など</td><td data-label="出典"><span class="src vault">ERJ<wbr>2017</span><span class="src vault">ICM<wbr>2020-VAP</span></td></tr>
+<tr><td class="rs-nw" data-label="区分"><b>肺の構造が壊れている</b></td><td data-label="内容">膿胸、肺膿瘍、空洞、壊死性肺炎</td><td data-label="出典"><span class="src vault">ERJ<wbr>2017</span><span class="src vault">ICM<wbr>2020-VAP</span></td></tr>
+<tr><td class="rs-nw" data-label="区分"><b>菌と合併症</b></td><td data-label="内容">MRSA 肺炎、二次性の菌血症、心内膜炎</td><td data-label="出典"><span class="src vault">ERJ<wbr>2017</span></td></tr>
+<tr><td class="rs-nw" data-label="区分"><b>高度の耐性菌と二番手の薬</b></td><td data-label="内容">緑膿菌、カルバペネム耐性 <i>Acinetobacter</i>、カルバペネム耐性腸内細菌目。コリスチンやチゲサイクリンなど二番手の薬で治療している（ERJ2017 の表の書き方。感受性のある緑膿菌の扱いは、下の段落）</td><td data-label="出典"><span class="src vault">ERJ<wbr>2017</span></td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">略語：MRSA＝メチシリン耐性黄色ブドウ球菌、VAP＝人工呼吸器関連肺炎。免疫不全の患者の感染は <a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-immunocompromised/">⑤ 免疫不全の感染症</a>で扱う。</p>
-<div class="lv-wrap" data-level="expert"><p>ガイドラインの扱いが分かれるのはこの点です。ERJ2017 は本文で非発酵菌も7〜8日に含めながら、緑膿菌、カルバペネム耐性の <i>Acinetobacter</i>、カルバペネム耐性の腸内細菌目を「期間を個別に決める患者」にも挙げています<span class="src vault">ERJ2017</span>。MRSA 肺炎も同じで、ERJ2017 の中に短期に含める記載と、短期から外すべきとする記載が並んでいます<span class="src vault">ERJ2017</span>。IDSA/ATS 2016 は非発酵菌に別の推奨を作りませんでした。パネル自身のメタ解析では、非発酵菌でも再発（OR 1.42、95% CI 0.66〜3.04）と死亡に差が無く、再発の差は、短い群ほど再発を見る期間が長いことや、定着菌を再発と数えたことで大きく出うる、と判断しています<span class="src vault">IDSA-ATS2016</span>。</p>
-<p>PneumA では、再発した例のうち耐性菌が出たのは8日の群で少なくなりました（42.1% 対62.0%）<span class="src vault">PneumA</span>。</p>
-<p>REGARD-VAP では、分離菌の53%がブドウ糖非発酵菌、34%がカルバペネム耐性菌でした<span class="src vault">REGARD-VAP</span>。</p></div><!--/lv-wrap-->
+<div class="lv-wrap" data-level="expert"><p>ガイドラインの扱いが分かれるのはこの点です。ERJ2017 は本文で非発酵菌も7〜8日に含めながら、緑膿菌、カルバペネム耐性の <i>Acinetobacter</i>、カルバペネム耐性の腸内細菌目を「期間を個別に決める患者」にも挙げています。<span class="src vault src-m src-e">ERJ2017</span>MRSA 肺炎も同じで、ERJ2017 の中に短期に含める記載と、短期から外すべきとする記載が並んでいます。<span class="src vault src-m src-e">ERJ2017</span>IDSA/ATS 2016 は非発酵菌に別の推奨を作りませんでした。パネル自身のメタ解析では、非発酵菌でも再発（OR 1.42、95% CI 0.66〜3.04）と死亡に差が無く、再発の差は、短い群ほど再発を見る期間が長いことや、定着菌を再発と数えたことで大きく出うる、と判断しています。<span class="src vault src-m src-e">IDSA-ATS2016</span></p>
+<p>PneumA では、再発した例のうち耐性菌が出たのは8日の群で少なくなりました（42.1% 対62.0%）。<span class="src vault src-m src-e">PneumA</span></p>
+<p>REGARD-VAP では、分離菌の53%がブドウ糖非発酵菌、34%がカルバペネム耐性菌でした。<span class="src vault src-m src-e">REGARD-VAP</span></p></div><!--/lv-wrap-->
 </details>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る：研究で「治療の失敗」を数える日次の基準</summary>
-<p>オランダとフランスの2つのコホート（1,941エピソード）で、日常のデータだけで治療の成否を毎日判定する枠組みが作られました。再挿管の無い抜管、または酸素化の改善と炎症の3項目のうち2つを、5日続けて満たせば成功とします。10日目の失敗は混合 ICU で22.2%、外傷 ICU で43%で、失敗した例は90日死亡が33.5% 対21.6%と高く、10日目以降も抗菌薬が続いていました<span class="src vault">CritCare2026-fail</span>。著者は研究で失敗を同じように数えるための道具だとしており、基準を満たさないから抗菌薬を変える、と読むものではありません<span class="src vault">CritCare2026-fail</span>。</p>
+<p>オランダとフランスの2つのコホート（1,941エピソード）で、日常のデータだけで治療の成否を毎日判定する枠組みが作られました。再挿管の無い抜管、または酸素化の改善と炎症の3項目のうち2つを、5日続けて満たせば成功とします。10日目の失敗は混合 ICU で22.2%、外傷 ICU で43%で、失敗した例は90日死亡が33.5% 対21.6%と高く、10日目以降も抗菌薬が続いていました。<span class="src vault src-m src-e">CritCare2026-fail</span>著者は研究で失敗を同じように数えるための道具だとしており、基準を満たさないから抗菌薬を変える、と読むものではありません。<span class="src vault src-m src-e">CritCare2026-fail</span></p>
 </details>
 <details class="rd-ev" id="dx-recur" data-level="expert"><summary>根拠を見る：持続する VAP の手がかりと、「同じ菌」の決め方</summary>
-<p>持続する VAP では、良くならないことに加えて、プロカルシトニンが下がらないことが診断の助けになるとされました（72%が同意、閾値は決めていない）。白血球と CRP（C-reactive protein：C 反応性蛋白）が変わらないことは助けにならないとされました。菌量が増えるか変わらないことは参考になるが、それだけでは足りない、という扱いです<span class="src vault">Delphi2025</span>。</p>
-<p>「同じ菌」の決め方では、同じ菌種で耐性の型も同じなら同じ菌とすることに全員が同意しました。菌種が同じで耐性の型が違う場合は意見が半々に割れ、臨床医の判断に任せるとしています<span class="src vault">Delphi2025</span>。</p>
-<p>抗菌薬を終えた後に違う菌で起きたものを「重複感染」と呼び続けることには合意がなく、新しく new-pathogen VAP の名前が置かれました。胸部X線の基準は、ARDS の患者では要らず、ARDS でない患者では合意に至りませんでした。専門家の合意で、臨床の転帰では検証されていません<span class="src vault">Delphi2025</span>。</p>
+<p>持続する VAP では、良くならないことに加えて、プロカルシトニンが下がらないことが診断の助けになるとされました（72%が同意、閾値は決めていない）。白血球と CRP（C-reactive protein：C 反応性蛋白）が変わらないことは助けにならないとされました。菌量が増えるか変わらないことは参考になるが、それだけでは足りない、という扱いです。<span class="src vault src-m src-e">Delphi2025</span></p>
+<p>「同じ菌」の決め方では、同じ菌種で耐性の型も同じなら同じ菌とすることに全員が同意しました。菌種が同じで耐性の型が違う場合は意見が半々に割れ、臨床医の判断に任せるとしています。<span class="src vault src-m src-e">Delphi2025</span></p>
+<p>抗菌薬を終えた後に違う菌で起きたものを「重複感染」と呼び続けることには合意がなく、新しく new-pathogen VAP の名前が置かれました。胸部X線の基準は、ARDS の患者では要らず、ARDS でない患者では合意に至りませんでした。専門家の合意で、臨床の転帰では検証されていません。<span class="src vault src-m src-e">Delphi2025</span></p>
 </details>
 <details class="rd-ev"><summary>根拠を見る：最初の広さを決める流れ（図6）</summary>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図6</span><span class="fig-sep"><span hidden>. </span></span><b>最初の抗菌薬の広さは、2つの害の間で決める</b></figcaption>
 <style id="cx-inf1a1">.inf1a1 {
   --inf1a1-muted: color-mix(in srgb, var(--ts-line) 26%, var(--ts-paper));
   --inf1a1-wire: var(--ts-sub);
@@ -6742,24 +6850,24 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <p class="inf1a1-screening">鼻腔の MRSA スクリーニングが陰性 → 抗 MRSA 薬を足さない、または止める後押し（VAP での陰性的中率 94.8%）</p>
   </section>
 </div>
-<figcaption>図6. <b>最初の抗菌薬の広さは、2つの害の間で決める</b><br><small>略語：VAP＝人工呼吸器関連肺炎、ICU＝集中治療室、ARDS＝急性呼吸窮迫症候群、MRSA＝メチシリン耐性黄色ブドウ球菌。出典：ICM2020-VAP、ERJ2017、IDSA-ATS2016、CID2018 をもとに作図。</small></figcaption>
+<figcaption class="fig-note"><br><small>略語：VAP＝人工呼吸器関連肺炎、ICU＝集中治療室、ARDS＝急性呼吸窮迫症候群、MRSA＝メチシリン耐性黄色ブドウ球菌。出典：ICM2020-VAP、ERJ2017、IDSA-ATS2016、CID2018 をもとに作図。</small></figcaption>
 </figure>
 <p class="figread">上から順に読みます。ショックなら検体を採ってすぐに始めます。耐性菌の危険因子も免疫不全も無い早い VAP は狭い薬の単剤で、それ以外は緑膿菌に効く薬で始めます。MRSA を覆うかは別の問いで、保菌とその ICU の VAP での割合で考えます。</p>
-<p>日本呼吸器学会の2024年の指針は、耐性のグラム陰性桿菌を考える条件を3つ挙げています<span class="src vault">JRS2024</span>。90日以内の抗菌薬、耐性菌の定着、4日を超える人工呼吸です。図6 の7つと項目の立て方は違いますが、向きは同じです。</p>
+<p>日本呼吸器学会の2024年の指針は、耐性のグラム陰性桿菌を考える条件を3つ挙げています。<span class="src vault src-m src-e">JRS2024</span>90日以内の抗菌薬、耐性菌の定着、4日を超える人工呼吸です。図6 の7つと項目の立て方は違いますが、向きは同じです。</p>
 </details>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る：日本呼吸器学会の指針（2024年）と海外の指針</summary>
-<p>日本呼吸器学会の2024年の指針は、VAP の推奨を4つ出しています<span class="src vault">JRS2024</span>。どれも弱い推奨で、根拠の確実性は4段階の下から2番目（C）です。海外の指針と並べると、次のようになります。</p>
+<p>日本呼吸器学会の2024年の指針は、VAP の推奨を4つ出しています。<span class="src vault src-m src-e">JRS2024</span>どれも弱い推奨で、根拠の確実性は4段階の下から2番目（C）です。海外の指針と並べると、次のようになります。</p>
 <div class="tablewrap">
-<table class="wide rs-cards st-one">
+<table class="wide rs-cards st-one tb">
 <caption>日本呼吸器学会 2024 と海外の指針</caption>
 <thead><tr><th>問い</th><th>日本呼吸器学会 2024</th><th>海外の指針（この章の本文）</th></tr></thead>
 <tbody>
-<tr><td class="rs-nw"><b>検体の採り方</b></td><td data-label="日本呼吸器学会 2024">気管支鏡による検体採取を行わない（弱い推奨）<span class="src vault">JRS2024</span></td><td data-label="海外の指針（この章の本文）">ERJ2017 は、抗菌薬の前に下気道の検体を採ることを強く推奨（採り方は §4 の表4）<span class="src vault">ERJ2017</span></td></tr>
-<tr><td class="rs-nw"><b>最初の併用</b></td><td data-label="日本呼吸器学会 2024">経験的な併用を行わない（弱い推奨）<span class="src vault">JRS2024</span></td><td data-label="海外の指針（この章の本文）">併用で始める意味は、最初の薬が当たる確率を上げること。感受性が分かれば単剤にする<span class="src vault">ICM2020-VAP</span></td></tr>
-<tr><td class="rs-nw"><b>最初のカルバペネム</b></td><td data-label="日本呼吸器学会 2024">経験的治療に使わない（弱い推奨）<span class="src vault">JRS2024</span></td><td data-label="海外の指針（この章の本文）">カルバペネムは、それにしか感受性の無い菌に限る<span class="src vault">ICM2020-VAP</span></td></tr>
-<tr><td class="rs-nw"><b>治療期間</b></td><td data-label="日本呼吸器学会 2024">短い期間（7〜8日）（弱い推奨）<span class="src vault">JRS2024</span></td><td data-label="海外の指針（この章の本文）">反応がよければ7〜8日<span class="src vault">ERJ2017</span><span class="src vault">IDSA-ATS2016</span></td></tr>
-<tr><td class="rs-nw"><b>口腔ケア</b></td><td data-label="日本呼吸器学会 2024">行う（弱い推奨）。日本では高濃度のクロルヘキシジンを粘膜に使うことは禁忌<span class="src vault">JRS2024</span></td><td data-label="海外の指針（この章の本文）">歯磨きは基本。クロルヘキシジンはルーチンにしない<span class="src vault">SHEA2022-VAP</span></td></tr>
-<tr><td class="rs-nw"><b>カフ圧の自動制御</b></td><td data-label="日本呼吸器学会 2024">組み合わせて使う予防の手の1つに、自動カフ圧計を挙げる<span class="src vault">JRS2024</span></td><td data-label="海外の指針（この章の本文）">ルーチンにしない<span class="src vault">SHEA2022-VAP</span></td></tr>
+<tr><td class="rs-nw" data-label="問い"><b>検体の採り方</b></td><td data-label="日本呼吸器学会 2024">気管支鏡による検体採取を行わない（弱い推奨）<span class="src vault">JRS<wbr>2024</span></td><td data-label="海外の指針（この章の本文）">ERJ2017 は、抗菌薬の前に下気道の検体を採ることを強く推奨（採り方は §4 の表4）<span class="src vault">ERJ<wbr>2017</span></td></tr>
+<tr><td class="rs-nw" data-label="問い"><b>最初の併用</b></td><td data-label="日本呼吸器学会 2024">経験的な併用を行わない（弱い推奨）<span class="src vault">JRS<wbr>2024</span></td><td data-label="海外の指針（この章の本文）">併用で始める意味は、最初の薬が当たる確率を上げること。感受性が分かれば単剤にする<span class="src vault">ICM<wbr>2020-VAP</span></td></tr>
+<tr><td class="rs-nw" data-label="問い"><b>最初のカルバペネム</b></td><td data-label="日本呼吸器学会 2024">経験的治療に使わない（弱い推奨）<span class="src vault">JRS<wbr>2024</span></td><td data-label="海外の指針（この章の本文）">カルバペネムは、それにしか感受性の無い菌に限る<span class="src vault">ICM<wbr>2020-VAP</span></td></tr>
+<tr><td class="rs-nw" data-label="問い"><b>治療期間</b></td><td data-label="日本呼吸器学会 2024">短い期間（7〜8日）（弱い推奨）<span class="src vault">JRS<wbr>2024</span></td><td data-label="海外の指針（この章の本文）">反応がよければ7〜8日<span class="src vault">ERJ<wbr>2017</span><span class="src vault">IDSA-ATS<wbr>2016</span></td></tr>
+<tr><td class="rs-nw" data-label="問い"><b>口腔ケア</b></td><td data-label="日本呼吸器学会 2024">行う（弱い推奨）。日本では高濃度のクロルヘキシジンを粘膜に使うことは禁忌<span class="src vault">JRS<wbr>2024</span></td><td data-label="海外の指針（この章の本文）">歯磨きは基本。クロルヘキシジンはルーチンにしない<span class="src vault">SHEA<wbr>2022-VAP</span></td></tr>
+<tr><td class="rs-nw" data-label="問い"><b>カフ圧の自動制御</b></td><td data-label="日本呼吸器学会 2024">組み合わせて使う予防の手の1つに、自動カフ圧計を挙げる<span class="src vault">JRS<wbr>2024</span></td><td data-label="海外の指針（この章の本文）">ルーチンにしない<span class="src vault">SHEA<wbr>2022-VAP</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -6774,7 +6882,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <section class="rd">
 <h2 id="prevent"><span class="no">§6</span>予防の原則</h2>
-<p class="rd-lead">予防の手は、§2 で見た2つの道のどこかを断つものです（図2）。覚えることは1つです。患者の転帰を最もよく変えてきたのは、人工呼吸そのものを避けて短くする手です<span class="src vault">ICM2020-VAP</span><span class="src vault">SHEA2022-VAP</span>。</p>
+<p class="rd-lead rd-one">予防の手は、§2 で見た2つの道のどこかを断つものです（図2）。</p>
+<p data-lead-rest="1">覚えることは1つです。患者の転帰を最もよく変えてきたのは、人工呼吸そのものを避けて短くする手です。<span class="src vault src-m">ICM2020-VAP</span><span class="src vault src-m src-e">SHEA2022-VAP</span></p>
 <div class="box plain inf-terms" data-level="basic"><p><strong>この節の言葉</strong></p><dl>
 <dt>バンドル</dt><dd>いくつかの予防の手を束にして、全部を毎日漏れなく行う方法</dd>
 <dt>声門下吸引</dt><dd>カフの上にたまった分泌物を、チューブの専用の穴から吸い出すこと。専用のチューブが要る</dd>
@@ -6783,9 +6892,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </dl></div>
 
 <h3 id="prevent-map">6-1. 予防の手の全体</h3>
-<p>VAP の診断が不確かなので、予防策の効果は VAP 率だけでは評価できません<span class="src vault">ICM2020-VAP</span>。VAP 率を下げても死亡を増やす傾向の出た手もあります。</p>
-<p>図7は、主な予防の手を2つの軸で並べたものです。1つは VAP 率が下がったか、もう1つは人工呼吸の期間と死亡が良くなったかです。両方が動いたのは歯磨きとバンドルで、VAP 率を下げた手の多くは、期間と死亡を変えていません。人工呼吸を避けて短くする手は、VAP 率ではなく人工呼吸の期間などの転帰で選ばれた手で、図7 では「転帰で選ばれた手」の枠に入ります<span class="src vault">SHEA2022-VAP</span>。手ごとの数値と出典は、下の表6 とそのリンク先にあります。</p>
+<p>VAP の診断が不確かなので、予防策の効果は VAP 率だけでは評価できません。<span class="src vault src-m src-e">ICM2020-VAP</span>VAP 率を下げても死亡を増やす傾向の出た手もあります。</p>
+<p>図7は、主な予防の手を2つの軸で並べたものです。1つは VAP 率が下がったか、もう1つは人工呼吸の期間と死亡が良くなったかです。両方が動いたのは歯磨きとバンドルで、VAP 率を下げた手の多くは、期間と死亡を変えていません。人工呼吸を避けて短くする手は、VAP 率ではなく人工呼吸の期間などの転帰で選ばれた手で、図7 では「転帰で選ばれた手」の枠に入ります。<span class="src vault src-m src-e">SHEA2022-VAP</span>手ごとの数値と出典は、下の表6 とそのリンク先にあります。</p>
 <figure class="fig" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図7</span><span class="fig-sep"><span hidden>. </span></span><b>VAP 率を下げた手の多くは、人工呼吸の期間と死亡の改善を示していない</b></figcaption>
 <div class="v5r-root" role="group" aria-label="VAP 率と患者転帰による予防の手の比較">
 <p class="v5r-conclusion">VAP 率が下がっても、患者が良くなるとは限らない</p>
 <p class="v5r-key">転帰＝人工呼吸の期間、死亡。転帰の改善はどちらか一方、または両方の改善。</p>
@@ -6840,55 +6950,55 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <p class="v5r-footnote">「害の信号」は死亡を増やす傾向などを示す。<br>数値と出典：本文 §6 の表6 と、そのリンク先。</p>
 </div>
-<figcaption>図7. <b>VAP 率を下げた手の多くは、人工呼吸の期間と死亡の改善を示していない</b><br><small>略語：VAP＝人工呼吸器関連肺炎、ICU＝集中治療室。出典：Toothbrush-SR2024、ICM2024-prev、PneumoniaZero、SHEA2022-VAP、MICROINHALO、ANTHARTIC、AMIKINHAL、ICM2026-precision、ICM2020-VAP、Gravity-VAP、PROSPECT、ACT-SR2026、CHX-2026。</small></figcaption>
-</figure><p>米国の SHEA（Society for Healthcare Epidemiology of America：米国医療疫学学会）の予防の指針（SHEA2022-VAP）は、予防の手を2段に分けています。人工呼吸の期間、在室日数、死亡、抗菌薬の使用、費用の改善と関連し、害の少ない手が「基本」です。「追加」には2種類あります。一部の集団でだけ転帰を良くし、ほかの集団では害もありうる手（耐性菌の少ない ICU での SDD）と、VAP 率は下げるが客観的な転帰への影響が分からない手（声門下吸引、早期の気管切開、幽門後の栄養チューブ）です<span class="src vault">SHEA2022-VAP</span>。表6 は、図2 と同じ道の順に手を並べました。SHEA 2022 の段は色の札で示します。緑が基本、黄が追加、灰色がルーチンにしない手です。</p>
+<figcaption class="fig-note"><br><small>略語：VAP＝人工呼吸器関連肺炎、ICU＝集中治療室。出典：Toothbrush-SR2024、ICM2024-prev、PneumoniaZero、SHEA2022-VAP、MICROINHALO、ANTHARTIC、AMIKINHAL、ICM2026-precision、ICM2020-VAP、Gravity-VAP、PROSPECT、ACT-SR2026、CHX-2026。</small></figcaption>
+</figure><p>米国の SHEA（Society for Healthcare Epidemiology of America：米国医療疫学学会）の予防の指針（SHEA2022-VAP）は、予防の手を2段に分けています。人工呼吸の期間、在室日数、死亡、抗菌薬の使用、費用の改善と関連し、害の少ない手が「基本」です。「追加」には2種類あります。一部の集団でだけ転帰を良くし、ほかの集団では害もありうる手（耐性菌の少ない ICU での SDD）と、VAP 率は下げるが客観的な転帰への影響が分からない手（声門下吸引、早期の気管切開、幽門後の栄養チューブ）です。<span class="src vault src-m src-e">SHEA2022-VAP</span>表6 は、図2 と同じ道の順に手を並べました。SHEA 2022 の段は色の札で示します。緑が基本、黄が追加、灰色がルーチンにしない手です。</p>
 <div class="tablewrap">
-<table class="wide rs-cards st-one">
+<table class="wide rs-cards st-one tb">
 <caption>表6｜VAP の予防の手と、SHEA 2022 の位置づけ</caption>
 <thead><tr><th>手</th><th>SHEA 2022 の位置づけ</th><th>要点</th><th>詳しくは</th></tr></thead>
 <tbody>
 <tr class="grp"><th colspan="4">① 人工呼吸を避けて短くする（どちらの道にも効く）</th></tr>
-<tr><td><b>人工呼吸を避けて短くする</b><br><small>HFNC と NIV、浅い鎮静、毎日の離脱の評価、早期離床</small></td><td data-label="SHEA 2022 の位置づけ"><span class="shea e">基本</span></td><td data-label="要点">転帰を最もよく変えてきた手。離脱の手順を使うと抜管が平均1日早くなる<span class="src vault">SHEA2022-VAP</span><span class="src vault">ICM2020-VAP</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s1-1">1-1</a></td></tr>
+<tr><td><b>人工呼吸を避けて短くする</b><br><small>HFNC と NIV、浅い鎮静、毎日の離脱の評価、早期離床</small></td><td data-label="SHEA 2022 の位置づけ"><span class="shea e">基本</span></td><td data-label="要点">転帰を最もよく変えてきた手。離脱の手順を使うと抜管が平均1日早くなる<span class="src vault">SHEA<wbr>2022-VAP</span><span class="src vault">ICM<wbr>2020-VAP</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s1-1">1-1</a></td></tr>
 <tr class="grp"><th colspan="4">② 外側の道をふさぐ（口と喉の菌、カフの上のたまり、カフの脇の漏れ）</th></tr>
-<tr><td><b>歯磨き</b></td><td data-label="SHEA 2022 の位置づけ"><span class="shea e">基本</span></td><td data-label="要点">VAP が RR 0.68、ICU の死亡が RR 0.81、人工呼吸の期間が −1.24日<span class="src vault">Toothbrush-SR2024</span>。クロルヘキシジンは足さない（足しても VAP は減らず、調整 IRR 1.08）<span class="src vault">CHX-2026</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-5">3-5</a></td></tr>
-<tr><td><b>頭位挙上30〜45度</b></td><td data-label="SHEA 2022 の位置づけ"><span class="shea e">基本</span>（エビデンスの質は低）</td><td data-label="要点">臨床的に疑った VAP だけが減る（2026年のコクランレビューで RR 0.42）<span class="src ext">Cochrane2026</span>。30〜45度は30度未満より褥瘡が多かった（RR 2.79）ので、仙骨と踵の皮膚を毎日見る<span class="src ext">Cochrane2026</span>。SHEA 2022 は簡単で費用が小さい手として基本に置く<span class="src vault">SHEA2022-VAP</span>。側臥位トレンデレンブルグは重い有害事象（6例 対0例）で早期に中止された<span class="src vault">Gravity-VAP</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-2">3-2</a></td></tr>
-<tr><td><b>声門下吸引つきチューブ</b></td><td data-label="SHEA 2022 の位置づけ"><span class="shea a">追加</span>（48〜72時間を超える人工呼吸が見込まれる患者）</td><td data-label="要点">VAP は44%減る。人工呼吸の期間と在室日数は変わらない<span class="src vault">SHEA2022-VAP</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-3">3-3</a></td></tr>
-<tr><td><b>カフ圧20〜30 cmH₂O</b></td><td data-label="SHEA 2022 の位置づけ">自動制御と頻回の測定は<span class="shea n">ルーチンにしない</span></td><td data-label="要点">手での管理では測った値の24.5%が安全域を外れ、その7割は低すぎる側<span class="src vault">MICROINHALO</span>。自動制御は2本の大きな RCT で VAP も転帰も変えなかった。測る回数を増やした試験でも利点は無かった<span class="src vault">SHEA2022-VAP</span>。カフ圧と声門下吸引の両方を自動にした MICROINHALO（250例）は、主要評価項目が陰性で、副次の VAP は減った<span class="src vault">MICROINHALO</span>。日本呼吸器学会の2024年の指針は、自動カフ圧計を予防の手の1つに挙げる<span class="src vault">JRS2024</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-4">3-4</a></td></tr>
+<tr><td><b>歯磨き</b></td><td data-label="SHEA 2022 の位置づけ"><span class="shea e">基本</span></td><td data-label="要点">VAP が RR 0.68、ICU の死亡が RR 0.81、人工呼吸の期間が −1.24日。<span class="src vault src-m src-e">Toothbrush-SR<wbr>2024</span>クロルヘキシジンは足さない（足しても VAP は減らず、調整 IRR 1.08）<span class="src vault">CHX-2026</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-5">3-5</a></td></tr>
+<tr><td><b>頭位挙上30〜45度</b></td><td data-label="SHEA 2022 の位置づけ"><span class="shea e">基本</span>（エビデンスの質は低）</td><td data-label="要点">臨床的に疑った VAP だけが減る（2026年のコクランレビューで RR 0.42）。<span class="src ext src-m src-e">Cochrane<wbr>2026</span>30〜45度は30度未満より褥瘡が多かった（RR 2.79）ので、仙骨と踵の皮膚を毎日見る。<span class="src ext src-m src-e">Cochrane<wbr>2026</span>SHEA 2022 は簡単で費用が小さい手として基本に置く。<span class="src vault src-m src-e">SHEA<wbr>2022-VAP</span>側臥位トレンデレンブルグは重い有害事象（6例 対0例）で早期に中止された<span class="src vault">Gravity-VAP</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-2">3-2</a></td></tr>
+<tr><td><b>声門下吸引つきチューブ</b></td><td data-label="SHEA 2022 の位置づけ"><span class="shea a">追加</span>（48〜72時間を超える人工呼吸が見込まれる患者）</td><td data-label="要点">VAP は44%減る。人工呼吸の期間と在室日数は変わらない<span class="src vault">SHEA<wbr>2022-VAP</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-3">3-3</a></td></tr>
+<tr><td><b>カフ圧20〜30 cmH₂O</b></td><td data-label="SHEA 2022 の位置づけ">自動制御と頻回の測定は<span class="shea n">ルーチンにしない</span></td><td data-label="要点">手での管理では測った値の24.5%が安全域を外れ、その7割は低すぎる側。<span class="src vault src-m src-e">MICROINHALO</span>自動制御は2本の大きな RCT で VAP も転帰も変えなかった。測る回数を増やした試験でも利点は無かった。<span class="src vault src-m src-e">SHEA<wbr>2022-VAP</span>カフ圧と声門下吸引の両方を自動にした MICROINHALO（250例）は、主要評価項目が陰性で、副次の VAP は減った。<span class="src vault src-m src-e">MICROINHALO</span>日本呼吸器学会の2024年の指針は、自動カフ圧計を予防の手の1つに挙げる<span class="src vault">JRS<wbr>2024</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-4">3-4</a></td></tr>
 <tr><td><b>SDD、SOD</b></td><td data-label="SHEA 2022 の位置づけ"><span class="shea a">追加</span>（耐性菌の少ない ICU だけ）</td><td data-label="要点">SuDDICU（9,289例）で、90日院内死亡は27.9% 対29.5%で差なし<span class="src vault">SuDDICU</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-8">3-8</a></td></tr>
 <tr class="grp"><th colspan="4">③ そのほかの手</th></tr>
-<tr><td><b>早期の経腸栄養、回路は汚れたときだけ替える</b></td><td data-label="SHEA 2022 の位置づけ"><span class="shea e">基本</span></td><td data-label="要点">早期の経腸栄養は、早期の静脈栄養より院内肺炎が少なく在院が短い。回路を定期に替えても VAP は減らない<span class="src vault">SHEA2022-VAP</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-7">3-7</a>（経腸栄養）、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-6">3-6</a>（回路）</td></tr>
-<tr><td><b>予防的抗菌薬、吸入アミカシン</b></td><td data-label="SHEA 2022 の位置づけ">成人の予防策に入っていない（試験は2019〜2024年）</td><td data-label="要点">早期の VAP は減る。院外心停止後で19% 対34%（28日死亡は41% 対37%）<span class="src vault">ANTHARTIC</span>。急性脳損傷へのセフトリアキソン1回で14% 対32%。副次の結果で、28日死亡は15% 対25%と低かったが、60日では有意でない（20% 対30%）<span class="src ext">PROPHY-VAP</span>。吸入アミカシンで15% 対22%（ICU 死亡は24% 対26%）<span class="src vault">AMIKINHAL</span>。誰にでも使う手ではない</td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-8">3-8</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s7-4">VAPの診断と抗菌薬の 7-4</a></td></tr>
+<tr><td><b>早期の経腸栄養、回路は汚れたときだけ替える</b></td><td data-label="SHEA 2022 の位置づけ"><span class="shea e">基本</span></td><td data-label="要点">早期の経腸栄養は、早期の静脈栄養より院内肺炎が少なく在院が短い。回路を定期に替えても VAP は減らない<span class="src vault">SHEA<wbr>2022-VAP</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-7">3-7</a>（経腸栄養）、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-6">3-6</a>（回路）</td></tr>
+<tr><td><b>予防的抗菌薬、吸入アミカシン</b></td><td data-label="SHEA 2022 の位置づけ">成人の予防策に入っていない（試験は2019〜2024年）</td><td data-label="要点">早期の VAP は減る。院外心停止後で19% 対34%（28日死亡は41% 対37%）。<span class="src vault src-m src-e">ANTHARTIC</span>急性脳損傷へのセフトリアキソン1回で14% 対32%。副次の結果で、28日死亡は15% 対25%と低かったが、60日では有意でない（20% 対30%）。<span class="src ext src-m src-e">PROPHY-VAP</span>吸入アミカシンで15% 対22%（ICU 死亡は24% 対26%）。<span class="src vault src-m src-e">AMIKINHAL</span>誰にでも使う手ではない</td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-8">3-8</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s7-4">VAPの診断と抗菌薬の 7-4</a></td></tr>
 <tr class="grp"><th colspan="4">④ ルーチンにしない手、害がありうる手</th></tr>
-<tr><td><b>ルーチンにしない手</b><br><small>クロルヘキシジンの口腔ケア、プロバイオティクス、銀コーティングチューブ、テーパー型とポリウレタンのカフ</small></td><td data-label="SHEA 2022 の位置づけ"><span class="shea n">ルーチンにしない</span></td><td data-label="要点">VAP を減らさないか、減らしても転帰を変えない。プロバイオティクスは VAP 21.9% 対21.3%<span class="src vault">PROSPECT</span><span class="src vault">SHEA2022-VAP</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-5">3-5</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-6">3-6</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-8">3-8</a></td></tr>
-<tr><td><b>気管内への生理食塩水の注入、VAP 予防のためだけの気道クリアランス手技</b></td><td data-label="SHEA 2022 の位置づけ">（SHEA 2022 の表に無い。総説とシステマティックレビュー）</td><td data-label="要点">生理食塩水は VAP 率が下がっても死亡が増える傾向<span class="src vault">ICM2024-prev</span>。気道クリアランス手技は VAP、人工呼吸の期間、死亡を変えない<span class="src vault">ACT-SR2026</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-6">3-6</a></td></tr>
+<tr><td><b>ルーチンにしない手</b><br><small>クロルヘキシジンの口腔ケア、プロバイオティクス、銀コーティングチューブ、テーパー型とポリウレタンのカフ</small></td><td data-label="SHEA 2022 の位置づけ"><span class="shea n">ルーチンにしない</span></td><td data-label="要点">VAP を減らさないか、減らしても転帰を変えない。プロバイオティクスは VAP 21.9% 対21.3%<span class="src vault">PROSPECT</span><span class="src vault">SHEA<wbr>2022-VAP</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-5">3-5</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-6">3-6</a>、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-8">3-8</a></td></tr>
+<tr><td><b>気管内への生理食塩水の注入、VAP 予防のためだけの気道クリアランス手技</b></td><td data-label="SHEA 2022 の位置づけ">（SHEA 2022 の表に無い。総説とシステマティックレビュー）</td><td data-label="要点">生理食塩水は VAP 率が下がっても死亡が増える傾向。<span class="src vault src-m src-e">ICM<wbr>2024-prev</span>気道クリアランス手技は VAP、人工呼吸の期間、死亡を変えない<span class="src vault">ACT-SR<wbr>2026</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-6">3-6</a></td></tr>
 <tr class="grp"><th colspan="4">⑤ 束ねて行う</th></tr>
-<tr><td><b>バンドルを測って返す</b></td><td data-label="SHEA 2022 の位置づけ">（束ねて行う運用）</td><td data-label="要点">スペインの Pneumonia Zero で、VAP が1000人工呼吸日あたり9.83件から4.34件に減った<span class="src vault">PneumoniaZero</span>。効果の中心は実施率を測って保つこと。バンドルで死亡が約10%減るとされる<span class="src vault">ICM2024-prev</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#s4">§4</a></td></tr>
+<tr><td><b>バンドルを測って返す</b></td><td data-label="SHEA 2022 の位置づけ">（束ねて行う運用）</td><td data-label="要点">スペインの Pneumonia Zero で、VAP が1000人工呼吸日あたり9.83件から4.34件に減った。<span class="src vault src-m src-e">PneumoniaZero</span>効果の中心は実施率を測って保つこと。バンドルで死亡が約10%減るとされる<span class="src vault">ICM<wbr>2024-prev</span></td><td data-label="詳しくは"><a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#s4">§4</a></td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">略語：SHEA＝Society for Healthcare Epidemiology of America（米国医療疫学学会）、HFNC＝高流量鼻カニュラ酸素療法、NIV＝非侵襲的換気、VAP＝人工呼吸器関連肺炎、ICU＝集中治療室、RR＝相対リスク、IRR＝発生率比、RCT＝ランダム化比較試験、SDD＝選択的消化管除菌、SOD＝selective oropharyngeal decontamination（選択的口腔除菌）。「詳しくは」の列は、人工呼吸器関連合併症の講義の節。位置づけの全体は同じ講義の <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-1">表4</a>。札の色：緑＝基本、黄＝追加、灰色＝ルーチンにしない。</p>
-<p>ストレス潰瘍予防は VAP 予防の手ではありません。大きな RCT で肺炎も死亡も変えませんでした。消化管出血の予防という別の理由で使います<span class="src vault">SHEA2022-VAP</span>。考え方は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-gi-bleeding/">消化管出血・ストレス潰瘍予防の講義</a>にあります。</p>
+<p>ストレス潰瘍予防は VAP 予防の手ではありません。大きな RCT で肺炎も死亡も変えませんでした。消化管出血の予防という別の理由で使います。<span class="src vault src-m src-e">SHEA2022-VAP</span>考え方は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-gi-bleeding/">消化管出血・ストレス潰瘍予防の講義</a>にあります。</p>
 
 
 <details class="rd-ev" data-level="expert"><summary>根拠を見る：試験の補足</summary>
-<p>PROSPECT では、20の副次の転帰もどれも変わらず、投与した <i>Lactobacillus</i> が無菌の部位などから出た例が15例 対1例ありました（調べた12株はすべて投与した菌）<span class="src vault">PROSPECT</span>。</p>
-<p>銀コーティングチューブでは、VAP は36%減りましたが、人工呼吸の期間、在院日数、死亡は変わりませんでした<span class="src vault">SHEA2022-VAP</span>。死亡が増える傾向を伴うので避けるとする総説もあります<span class="src vault">ICM2024-prev</span>。</p>
-<p>AMIKINHAL では、試験に関連した重い有害事象は1.7% 対0.9%でした（呼気側フィルタの抵抗の上昇、気管支攣縮など）。耐性菌は28日までしか見ていません<span class="src vault">AMIKINHAL</span>。</p>
-<p>単施設の前後比較では、9項目のバンドルを、教育と実施率の測定と結果の返しをセットにして入れた研究があります。VAP は導入期に56%、その後の期間に85%減りました<span class="src vault">ICM2018-bundle</span>。効果は導入期より後で大きく、定着に時間がかかります<span class="src vault">ICM2018-bundle</span>。</p>
+<p>PROSPECT では、20の副次の転帰もどれも変わらず、投与した <i>Lactobacillus</i> が無菌の部位などから出た例が15例 対1例ありました（調べた12株はすべて投与した菌）。<span class="src vault src-m src-e">PROSPECT</span></p>
+<p>銀コーティングチューブでは、VAP は36%減りましたが、人工呼吸の期間、在院日数、死亡は変わりませんでした。<span class="src vault src-m src-e">SHEA2022-VAP</span>死亡が増える傾向を伴うので避けるとする総説もあります。<span class="src vault src-m src-e">ICM2024-prev</span></p>
+<p>AMIKINHAL では、試験に関連した重い有害事象は1.7% 対0.9%でした（呼気側フィルタの抵抗の上昇、気管支攣縮など）。耐性菌は28日までしか見ていません。<span class="src vault src-m src-e">AMIKINHAL</span></p>
+<p>単施設の前後比較では、9項目のバンドルを、教育と実施率の測定と結果の返しをセットにして入れた研究があります。VAP は導入期に56%、その後の期間に85%減りました。<span class="src vault src-m src-e">ICM2018-bundle</span>効果は導入期より後で大きく、定着に時間がかかります。<span class="src vault src-m src-e">ICM2018-bundle</span></p>
 </details>
 
 <h3 id="prevent-label">6-2. 日本の添付文書との違い</h3>
 <p>予防の試験で使われた抗菌薬の使い方は、日本の添付文書の範囲に入りません（表7）。試験の結果は、<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vap/#rs-s7-4">VAPの診断と抗菌薬の 7-4</a>と<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-8">人工呼吸器関連合併症の 3-8</a>にあります。</p>
-<div class="rd lv-wrap" data-level="basic"><p>口腔ケアにも日本の事情があります。日本では、医療用のクロルヘキシジン製剤は口腔などの粘膜面への使用が添付文書で禁忌です。海外のバンドルをそのまま持ち込めません。日本呼吸器学会の2024年の指針は口腔ケアを弱く推奨したうえで、VAP の根拠の多くがクロルヘキシジンを使った海外の研究であることを断っています<span class="src vault">JRS2024</span>。詳しくは<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-5">人工呼吸器関連合併症の 3-5</a>にあります。</p></div><!--/lv-wrap-->
+<div class="rd lv-wrap" data-level="basic"><p>口腔ケアにも日本の事情があります。日本では、医療用のクロルヘキシジン製剤は口腔などの粘膜面への使用が添付文書で禁忌です。海外のバンドルをそのまま持ち込めません。日本呼吸器学会の2024年の指針は口腔ケアを弱く推奨したうえで、VAP の根拠の多くがクロルヘキシジンを使った海外の研究であることを断っています。<span class="src vault src-m src-e">JRS2024</span>詳しくは<a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-vent-complications/#rs-s3-5">人工呼吸器関連合併症の 3-5</a>にあります。</p></div><!--/lv-wrap-->
 <details class="rd-ev" data-level="expert"><summary>表7 を開く：予防の試験で使われた薬と日本の添付文書</summary>
 <div class="tablewrap">
-<table class="wide rs-cards st-one">
+<table class="wide rs-cards st-one tb">
 <caption>表7｜VAP の予防の試験で使われた薬と日本の添付文書</caption>
 <thead><tr><th>一般名</th><th>試験での使い方</th><th>国内の製剤と添付文書</th><th>違い</th></tr></thead>
 <tbody>
-<tr><td class="rs-nw"><b>アモキシシリン・クラブラン酸</b></td><td data-label="試験での使い方">1 g と200 mg を1日3回、2日間の静注（ANTHARTIC）<span class="src vault">ANTHARTIC</span></td><td data-label="国内の製剤と添付文書">経口の錠（オーグメンチン配合錠）だけ。効能に肺炎は無く、予防の記載も無い</td><td data-label="違い">静注の製剤は国内に無い</td></tr>
-<tr><td class="rs-nw"><b>セフトリアキソン</b></td><td data-label="試験での使い方">2 g を挿管後12時間以内に1回の静注（PROPHY-VAP、急性脳損傷）<span class="src ext">PROPHY-VAP</span>。歴史的対照の研究では挿管後4時間以内（Chest 2013）<span class="src vault">Chest2013</span></td><td data-label="国内の製剤と添付文書">静注用（セフトリアキソンNa 静注用ほか）。効能は肺炎などの治療で、成人は1日1〜2 g、重症は4 g まで</td><td data-label="違い">予防の効能は無い</td></tr>
-<tr><td class="rs-nw"><b>アミカシン硫酸塩（吸入）</b></td><td data-label="試験での使い方">20 mg/kg（理想体重）を1日1回3日間吸入（AMIKINHAL）<span class="src vault">AMIKINHAL</span></td><td data-label="国内の製剤と添付文書">注射液は筋注と点滴静注だけ。吸入製剤のアリケイス吸入液は、前治療で効果が不十分な肺 MAC 症に限られる</td><td data-label="違い">VAP の予防や治療で吸入する用法は無い</td></tr>
+<tr><td class="rs-nw" data-label="一般名"><b>アモキシシリン・クラブラン酸</b></td><td data-label="試験での使い方">1 g と200 mg を1日3回、2日間の静注（ANTHARTIC）<span class="src vault">ANTHARTIC</span></td><td data-label="国内の製剤と添付文書">経口の錠（オーグメンチン配合錠）だけ。効能に肺炎は無く、予防の記載も無い</td><td data-label="違い">静注の製剤は国内に無い</td></tr>
+<tr><td class="rs-nw" data-label="一般名"><b>セフトリアキソン</b></td><td data-label="試験での使い方">2 g を挿管後12時間以内に1回の静注（PROPHY-VAP、急性脳損傷）。<span class="src ext src-m src-e">PROPHY-VAP</span>歴史的対照の研究では挿管後4時間以内（Chest 2013）<span class="src vault">Chest<wbr>2013</span></td><td data-label="国内の製剤と添付文書">静注用（セフトリアキソンNa 静注用ほか）。効能は肺炎などの治療で、成人は1日1〜2 g、重症は4 g まで</td><td data-label="違い">予防の効能は無い</td></tr>
+<tr><td class="rs-nw" data-label="一般名"><b>アミカシン硫酸塩（吸入）</b></td><td data-label="試験での使い方">20 mg/kg（理想体重）を1日1回3日間吸入（AMIKINHAL）<span class="src vault">AMIKINHAL</span></td><td data-label="国内の製剤と添付文書">注射液は筋注と点滴静注だけ。吸入製剤のアリケイス吸入液は、前治療で効果が不十分な肺 MAC 症に限られる</td><td data-label="違い">VAP の予防や治療で吸入する用法は無い</td></tr>
 </tbody>
 </table>
 </div>
@@ -6902,25 +7012,26 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <section class="rd">
 <h2 id="icu-traps" data-level="basic"><span class="no">§7</span>落とし穴</h2>
-<p class="rd-lead">ICU の VAP で起きやすい判断の誤りをまとめました（表8）。どれも上の節に根拠があります。</p>
+<p class="rd-lead rd-one">ICU の VAP で起きやすい判断の誤りをまとめました（表8）。</p>
+<p data-lead-rest="1">どれも上の節に根拠があります。</p>
 <div class="tablewrap">
-<table class="wide rs-cards st-one">
+<table class="wide rs-cards st-one tb">
 <caption>表8｜ICU での落とし穴と避け方</caption>
 <thead><tr><th>落とし穴</th><th>なぜ起きるか</th><th>どう避けるか</th></tr></thead>
 <tbody>
-<tr><td><b>胸部X線の浸潤影だけで VAP とする</b></td><td data-label="なぜ起きるか">胸部X線の特異度は26.1%<span class="src vault">NatCommun2024</span></td><td data-label="どう避けるか">肺水腫、無気肺、肺胞出血などを並べて考え、下気道の検体を取る（§4）</td></tr>
-<tr><td><b>検体を取る前に抗菌薬を変える</b></td><td data-label="なぜ起きるか">急いで広げたくなる</td><td data-label="どう避けるか">変える前に ETA か BAL を採る。結果で止めるか狭めるために採る（§4）</td></tr>
-<tr><td><b>ショックなのに、培養の結果を待つ</b></td><td data-label="なぜ起きるか">「検体を先に」を広く当てはめる</td><td data-label="どう避けるか">ショックなら検体を採ってすぐ始める。待てるのは循環が安定した患者だけ（§5）</td></tr>
-<tr><td><b>ETA に出た菌をすべて治療する</b></td><td data-label="なぜ起きるか">定着菌と起因菌を区別しない</td><td data-label="どう避けるか">臨床像と合わせて読む。<i>Candida</i> は起因菌になることがまれ（§2-4）</td></tr>
-<tr><td><b>病院全体の MRSA の割合で抗 MRSA 薬を足す</b></td><td data-label="なぜ起きるか">手近な数字を使う</td><td data-label="どう避けるか">その ICU の VAP での割合と保菌で決める。鼻のスクリーニングが陰性なら、止める後押しになる（§5）</td></tr>
-<tr><td><b>どの VAP にもカルバペネムと2剤で始める</b></td><td data-label="なぜ起きるか">広いほど安全と考える</td><td data-label="どう避けるか">危険因子も免疫不全も無い早い VAP は狭い薬の単剤で始める。カルバペネムは、それにしか感受性の無い菌に使う（§5）</td></tr>
-<tr><td><b>培養が出ても併用を続ける</b></td><td data-label="なぜ起きるか">緑膿菌が心配</td><td data-label="どう避けるか">感受性が分かれば単剤にする（§5）</td></tr>
-<tr><td><b>14日続ける</b></td><td data-label="なぜ起きるか">「念のため」</td><td data-label="どう避けるか">反応がよければ7〜8日で終える。例外は表5（§5）</td></tr>
-<tr><td><b>3日で良くならないので抗菌薬を足す</b></td><td data-label="なぜ起きるか">効いていないと考える</td><td data-label="どう避けるか">回復が遅いだけか、薬か感染源か、感染でないかを先に探す（§5）</td></tr>
-<tr><td><b>緑膿菌の培養が陰性になるまで続ける</b></td><td data-label="なぜ起きるか">培養の陰性化を治った印と考える</td><td data-label="どう避けるか">緑膿菌は良くなっても培養が残る。臨床で判断する（§5）</td></tr>
-<tr><td><b>口腔ケアに CHX を足す</b></td><td data-label="なぜ起きるか">消毒すれば減ると考える</td><td data-label="どう避けるか">歯磨きで行い、CHX は足さない（§6-1）</td></tr>
-<tr><td><b>カフ圧の入れすぎだけを気にする</b></td><td data-label="なぜ起きるか">高い圧の害を教わる</td><td data-label="どう避けるか">実際に多いのは低すぎる側。20〜30 cmH₂O に保つ。測る回数を増やすことと自動制御は、ルーチンには勧められていない（§6-1）</td></tr>
-<tr><td><b>VAP 率が下がったことを成果にする</b></td><td data-label="なぜ起きるか">VAP 率は動かしやすい</td><td data-label="どう避けるか">人工呼吸の期間、在室、死亡を並べて見る（§1-3、§6）</td></tr>
+<tr><td data-label="落とし穴"><b>胸部X線の浸潤影だけで VAP とする</b></td><td data-label="なぜ起きるか">胸部X線の特異度は26.1%<span class="src vault">NatCommun<wbr>2024</span></td><td data-label="どう避けるか">肺水腫、無気肺、肺胞出血などを並べて考え、下気道の検体を取る（§4）</td></tr>
+<tr><td data-label="落とし穴"><b>検体を取る前に抗菌薬を変える</b></td><td data-label="なぜ起きるか">急いで広げたくなる</td><td data-label="どう避けるか">変える前に ETA か BAL を採る。結果で止めるか狭めるために採る（§4）</td></tr>
+<tr><td data-label="落とし穴"><b>ショックなのに、培養の結果を待つ</b></td><td data-label="なぜ起きるか">「検体を先に」を広く当てはめる</td><td data-label="どう避けるか">ショックなら検体を採ってすぐ始める。待てるのは循環が安定した患者だけ（§5）</td></tr>
+<tr><td data-label="落とし穴"><b>ETA に出た菌をすべて治療する</b></td><td data-label="なぜ起きるか">定着菌と起因菌を区別しない</td><td data-label="どう避けるか">臨床像と合わせて読む。<i>Candida</i> は起因菌になることがまれ（§2-4）</td></tr>
+<tr><td data-label="落とし穴"><b>病院全体の MRSA の割合で抗 MRSA 薬を足す</b></td><td data-label="なぜ起きるか">手近な数字を使う</td><td data-label="どう避けるか">その ICU の VAP での割合と保菌で決める。鼻のスクリーニングが陰性なら、止める後押しになる（§5）</td></tr>
+<tr><td data-label="落とし穴"><b>どの VAP にもカルバペネムと2剤で始める</b></td><td data-label="なぜ起きるか">広いほど安全と考える</td><td data-label="どう避けるか">危険因子も免疫不全も無い早い VAP は狭い薬の単剤で始める。カルバペネムは、それにしか感受性の無い菌に使う（§5）</td></tr>
+<tr><td data-label="落とし穴"><b>培養が出ても併用を続ける</b></td><td data-label="なぜ起きるか">緑膿菌が心配</td><td data-label="どう避けるか">感受性が分かれば単剤にする（§5）</td></tr>
+<tr><td data-label="落とし穴"><b>14日続ける</b></td><td data-label="なぜ起きるか">「念のため」</td><td data-label="どう避けるか">反応がよければ7〜8日で終える。例外は表5（§5）</td></tr>
+<tr><td data-label="落とし穴"><b>3日で良くならないので抗菌薬を足す</b></td><td data-label="なぜ起きるか">効いていないと考える</td><td data-label="どう避けるか">回復が遅いだけか、薬か感染源か、感染でないかを先に探す（§5）</td></tr>
+<tr><td data-label="落とし穴"><b>緑膿菌の培養が陰性になるまで続ける</b></td><td data-label="なぜ起きるか">培養の陰性化を治った印と考える</td><td data-label="どう避けるか">緑膿菌は良くなっても培養が残る。臨床で判断する（§5）</td></tr>
+<tr><td data-label="落とし穴"><b>口腔ケアに CHX を足す</b></td><td data-label="なぜ起きるか">消毒すれば減ると考える</td><td data-label="どう避けるか">歯磨きで行い、CHX は足さない（§6-1）</td></tr>
+<tr><td data-label="落とし穴"><b>カフ圧の入れすぎだけを気にする</b></td><td data-label="なぜ起きるか">高い圧の害を教わる</td><td data-label="どう避けるか">実際に多いのは低すぎる側。20〜30 cmH₂O に保つ。測る回数を増やすことと自動制御は、ルーチンには勧められていない（§6-1）</td></tr>
+<tr><td data-label="落とし穴"><b>VAP 率が下がったことを成果にする</b></td><td data-label="なぜ起きるか">VAP 率は動かしやすい</td><td data-label="どう避けるか">人工呼吸の期間、在室、死亡を並べて見る（§1-3、§6）</td></tr>
 </tbody>
 </table>
 </div>
@@ -6931,16 +7042,17 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <section class="rd">
 <h2 id="quiz"><span class="no">§8</span>練習問題</h2>
-<p class="rd-lead">①の要点（言葉の使い分け、検体の採り方、48〜72時間の見直し、期間、反応しないとき、予防）を6問で確かめます。答えを開く前に、自分の答えと理由を決めてから読んでください。症例は一般的な作りです。</p>
+<p class="rd-lead rd-one">①の要点（言葉の使い分け、検体の採り方、48〜72時間の見直し、期間、反応しないとき、予防）を6問で確かめます。</p>
+<p data-lead-rest="1">答えを開く前に、自分の答えと理由を決めてから読んでください。症例は一般的な作りです。</p>
 <div class="box plain cv-q">
 <p><b>問1　この肺炎を何と呼ぶか</b></p>
 <p>入院6日目に一般病棟で肺炎を起こした患者が、翌日に呼吸不全で挿管され ICU に入った。挿管して12時間たっている。胸部X線に浸潤影がある。この肺炎の呼び方はどれか。</p>
 <ol type="a"><li>VAP</li><li>vHAP</li><li>VAT</li><li>VAE</li></ol>
 <details class="rd-ev"><summary>答えと解説</summary>
-<p><b>答え：b</b>。肺炎が先で、挿管があとです。院内肺炎になってから挿管した患者は VAP に入らず、vHAP と呼びます<span class="src vault">ERJ2017</span><span class="src vault">ICM2026-precision</span>。</p>
+<p><b>答え：b</b>。肺炎が先で、挿管があとです。院内肺炎になってから挿管した患者は VAP に入らず、vHAP と呼びます。<span class="src vault src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2026-precision</span></p>
 <p><b>ほかの選択肢が違う理由</b></p>
 <ul><li>a：VAP は、48時間以上の人工呼吸中に起きた肺炎です。この患者は挿管の前に肺炎を起こしています。</li><li>c：VAT は、新しい浸潤影の無い気道の感染です。この患者には浸潤影があります。</li><li>d：VAE は、酸素化の悪化を PEEP と FiO₂ の上昇で拾うサーベイランスの定義です。目の前の患者の診断には使いません。</li></ul>
-<p><b>数値の基準</b>：線は48時間です。入院して48時間を超えてから起きる肺炎が HAP、48時間以上の人工呼吸中に起きた肺炎が VAP です<span class="src vault">ERJ2017</span>。</p>
+<p><b>数値の基準</b>：線は48時間です。入院して48時間を超えてから起きる肺炎が HAP、48時間以上の人工呼吸中に起きた肺炎が VAP です。<span class="src vault src-m src-e">ERJ2017</span></p>
 <p><b>ICU での次の一手</b>：施設の VAP 率を数えるときは、この患者を VAP に入れません。比べる前に、定義と分母を先にそろえます（<a href="#define-terms">§1-1</a>、<a href="#define-epi">§1-2</a>）。</p>
 </details>
 </div>
@@ -6949,10 +7061,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>人工呼吸5日目に38.6℃の発熱、膿性の気管分泌物、酸素化の悪化が出た。胸部X線で右下肺に新しい浸潤影がある。循環は安定している。最初にすることはどれか。</p>
 <ol type="a"><li>胸部X線の浸潤影で VAP と診断し、すぐに広域の抗菌薬を始める</li><li>抗菌薬を始める前に下気道の検体（ETA か BAL）を採り、肺炎以外の原因も同時に探す</li><li>CPIS が6点を超えるまで待ってから抗菌薬を考える</li><li>PCT が上がっていなければ VAP を否定する</li></ol></div><!--/lv-wrap-->
 <details class="rd-ev"><summary>答えと解説</summary>
-<div class="lv-wrap" data-level="basic"><p><b>答え：b</b>。疑う所見が2つ以上あるので VAP を疑います。ただし、どの所見も VAP に特有ではありません。検体は、結果を見て抗菌薬を止めるか狭めるために、抗菌薬の前に採ります<span class="src vault">ERJ2017</span><span class="src vault">ICM2020-VAP</span>。</p>
+<div class="lv-wrap" data-level="basic"><p><b>答え：b</b>。疑う所見が2つ以上あるので VAP を疑います。ただし、どの所見も VAP に特有ではありません。検体は、結果を見て抗菌薬を止めるか狭めるために、抗菌薬の前に採ります。<span class="src vault src-m">ERJ2017</span><span class="src vault src-m src-e">ICM2020-VAP</span></p>
 <p><b>ほかの選択肢が違う理由</b></p>
-<ul><li>a：胸部X線は特異度が低く、VAP でない患者にも浸潤影が出ます。肺水腫、無気肺、肺胞出血などを並べて考えます。</li><li>c：CPIS を含め、どの検査も単独では確定にも除外にも足りません<span class="src vault">NatCommun2024</span>。</li><li>d：PCT などのマーカーも、単独では決め手になりません<span class="src vault">ICM2020-VAP</span>。</li></ul>
-<p><b>数値の基準</b>：胸部X線の感度は88.9%、特異度は26.1%です<span class="src vault">NatCommun2024</span>。BAL で好中球が50%未満かつグラム染色が陰性なら、細菌性肺炎の陰性的中率は100%に近くなります<span class="src vault">BAL-ICM2022</span>。</p>
+<ul><li>a：胸部X線は特異度が低く、VAP でない患者にも浸潤影が出ます。肺水腫、無気肺、肺胞出血などを並べて考えます。</li><li>c：CPIS を含め、どの検査も単独では確定にも除外にも足りません。<span class="src vault src-m src-e">NatCommun2024</span></li><li>d：PCT などのマーカーも、単独では決め手になりません。<span class="src vault src-m src-e">ICM2020-VAP</span></li></ul>
+<p><b>数値の基準</b>：胸部X線の感度は88.9%、特異度は26.1%です。<span class="src vault src-m src-e">NatCommun2024</span>BAL で好中球が50%未満かつグラム染色が陰性なら、細菌性肺炎の陰性的中率は100%に近くなります。<span class="src vault src-m src-e">BAL-ICM2022</span></p>
 <p><b>ICU での次の一手</b>：「培養が陰性なら止める」と決めておくと、検体が生きます。そう決めていた試験だけが14日死亡の低下と関連しました<span class="src vault">BAL-ICM2022</span>（<a href="#dx-specimen">§4 検体を採る</a>、<a href="#dx-tests">§4 検査の精度を知る</a>）。</p></div><!--/lv-wrap-->
 </details>
 </div>
@@ -6961,10 +7073,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>VAP を疑い、メロペネムとバンコマイシンで始めた。3日目、気管吸引の培養から緑膿菌が出て、セフェピムに感性だった。MRSA は出ていない。経過は良くなっている。どうするか。</p>
 <ol type="a"><li>今の2剤をそのまま続ける</li><li>バンコマイシンを止め、セフェピムの単剤に狭める</li><li>アミノグリコシドを足して3剤にする</li><li>カルバペネムのほうが強いので、メロペネムの単剤にする</li></ol>
 <details class="rd-ev"><summary>答えと解説</summary>
-<p><b>答え：b</b>。MRSA が出なければ抗 MRSA 薬を止め、感受性が分かれば単剤にします。カルバペネムは、カルバペネムにしか感受性の無い菌に限ります<span class="src vault">ICM2020-VAP</span>。緑膿菌のようなブドウ糖非発酵菌でも同じです。</p>
+<p><b>答え：b</b>。MRSA が出なければ抗 MRSA 薬を止め、感受性が分かれば単剤にします。カルバペネムは、カルバペネムにしか感受性の無い菌に限ります。<span class="src vault src-m src-e">ICM2020-VAP</span>緑膿菌のようなブドウ糖非発酵菌でも同じです。</p>
 <p><b>ほかの選択肢が違う理由</b></p>
-<ul><li>a：併用で始める意味は、最初の薬が当たる確率を上げることです。予後を良くするためではないので、感受性が分かれば続ける理由はありません<span class="src vault">ICM2020-VAP</span>。</li><li>c：効く βラクタムが決まったあとに足しても、得るものはありません。</li><li>d：カルバペネムは、カルバペネムにしか感受性の無い菌に限ります<span class="src vault">ICM2020-VAP</span>。セフェピムに感性なら、セフェピムに狭めます。日本呼吸器学会の2024年の指針は、最初の薬にカルバペネムを使うことも勧めていません（弱い推奨）<span class="src vault">JRS2024</span>。</li></ul>
-<p><b>数値の基準</b>：見直しの時期は3日目ごろ（48〜72時間）です<span class="src vault">ERJ2017</span>。</p>
+<ul><li>a：併用で始める意味は、最初の薬が当たる確率を上げることです。予後を良くするためではないので、感受性が分かれば続ける理由はありません。<span class="src vault src-m src-e">ICM2020-VAP</span></li><li>c：効く βラクタムが決まったあとに足しても、得るものはありません。</li><li>d：カルバペネムは、カルバペネムにしか感受性の無い菌に限ります。<span class="src vault src-m src-e">ICM2020-VAP</span>セフェピムに感性なら、セフェピムに狭めます。日本呼吸器学会の2024年の指針は、最初の薬にカルバペネムを使うことも勧めていません（弱い推奨）。<span class="src vault src-m src-e">JRS2024</span></li></ul>
+<p><b>数値の基準</b>：見直しの時期は3日目ごろ（48〜72時間）です。<span class="src vault src-m src-e">ERJ2017</span></p>
 <p><b>ICU での次の一手</b>：MRSA を覆うかは、その ICU の VAP での割合と保菌で決めます。病院全体の割合は使いません（<a href="#treat-deesc">§5 48〜72時間で見直す</a>、<a href="#treat-empiric">§5 始める</a>）。</p>
 </details>
 </div>
@@ -6973,10 +7085,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>問3の患者は、セフェピムの単剤で熱が下がり、酸素化も戻った。免疫不全、膿胸、肺膿瘍は無い。治療期間はどれか。</p>
 <ol type="a"><li>7〜8日で終え、止めたあとの再発を見張る</li><li>緑膿菌なので14日</li><li>21日</li><li>培養が陰性になるまで</li></ol>
 <details class="rd-ev"><summary>答えと解説</summary>
-<p><b>答え：a</b>。反応のよい VAP は7〜8日で終えます。IDSA/ATS 2016 は非発酵菌にも別の期間を設けていません<span class="src vault">IDSA-ATS2016</span><span class="src vault">ERJ2017</span>。ERJ2017 は表5 で緑膿菌を「個別に決める」側にも挙げていて、指針の中で扱いが分かれます。止めたあとの再発を見張るのはこのためです。</p>
+<p><b>答え：a</b>。反応のよい VAP は7〜8日で終えます。IDSA/ATS 2016 は非発酵菌にも別の期間を設けていません。<span class="src vault src-m">IDSA-ATS2016</span><span class="src vault src-m src-e">ERJ2017</span>ERJ2017 は表5 で緑膿菌を「個別に決める」側にも挙げていて、指針の中で扱いが分かれます。止めたあとの再発を見張るのはこのためです。</p>
 <p><b>ほかの選択肢が違う理由</b></p>
-<ul><li>b：PneumA では8日は15日に劣りませんでした。非発酵菌で再発は多かったものの、死亡は増えていません<span class="src vault">PneumA</span>。</li><li>c：15日の治療でも死亡と再発は減らず、再発したときの耐性菌は多くなりました（62.0% 対42.1%）<span class="src vault">PneumA</span>。21日を支える試験はありません。</li><li>d：培養の陰性化は治った印になりません（<a href="#treat-response">§5 72時間で反応しないとき</a>）。</li></ul>
-<p><b>数値の基準</b>：PneumA（401例）の28日死亡は8日18.8%、15日17.2%で、非発酵菌の再発は40.6% 対25.4%でした<span class="src vault">PneumA</span>。緑膿菌だけの iDIAPASON（186例）は8日の非劣性を示せず、死亡か再発は35.2% 対25.5%でした<span class="src ext">iDIAPASON</span>。</p>
+<ul><li>b：PneumA では8日は15日に劣りませんでした。非発酵菌で再発は多かったものの、死亡は増えていません。<span class="src vault src-m src-e">PneumA</span></li><li>c：15日の治療でも死亡と再発は減らず、再発したときの耐性菌は多くなりました（62.0% 対42.1%）。<span class="src vault src-m src-e">PneumA</span>21日を支える試験はありません。</li><li>d：培養の陰性化は治った印になりません（<a href="#treat-response">§5 72時間で反応しないとき</a>）。</li></ul>
+<p><b>数値の基準</b>：PneumA（401例）の28日死亡は8日18.8%、15日17.2%で、非発酵菌の再発は40.6% 対25.4%でした。<span class="src vault src-m src-e">PneumA</span>緑膿菌だけの iDIAPASON（186例）は8日の非劣性を示せず、死亡か再発は35.2% 対25.5%でした。<span class="src ext src-m src-e">iDIAPASON</span></p>
 <p><b>ICU での次の一手</b>：7〜8日を既定にしつつ、止めたあとの再発を見張ります。期間を個別に決めるのは、最初の治療が合っていなかった、重い免疫不全、肺の構造の破壊などの患者です（<a href="#treat-duration">§5 終える、表5</a>）。</p>
 </details>
 </div>
@@ -6985,11 +7097,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>適切と考えた抗菌薬で VAP を治療して72時間たった。熱は続き、P/F 比も良くならない。次にすることはどれか。</p>
 <ol type="a"><li>抗菌薬をもう1剤足す</li><li>回復が遅いだけか、薬か感染源の処置が合っていないか、感染ではないかの3方向で探す</li><li>抗菌薬を別の広域薬に替える</li><li>吸入抗菌薬を足す</li></ol>
 <details class="rd-ev"><summary>答えと解説</summary>
-<p><b>答え：b</b>。反応しない肺炎は珍しくありません。抗菌薬を足す前に、3つの方向で原因を探します<span class="src vault">ICM2025-nonresp</span>。</p>
+<p><b>答え：b</b>。反応しない肺炎は珍しくありません。抗菌薬を足す前に、3つの方向で原因を探します。<span class="src vault src-m src-e">ICM2025-nonresp</span></p>
 <p><b>ほかの選択肢が違う理由</b></p>
 <ul><li>a、c：原因を探さずに薬を足したり替えたりすると、感染でない病気や処置の要る膿瘍を見逃します。</li><li>d：吸入抗菌薬は、効いている静注への上乗せに勧められていません。考えるのは、ほかに効く薬の無い XDR のグラム陰性菌だけです<span class="src vault">ICM2020-VAP</span>（<a href="#treat-inhaled">§5 吸入抗菌薬</a>）。</li></ul>
-<p><b>数値の基準</b>：反応しない肺炎は HAP と VAP の20〜40%に起きます。VAP で最も当てになる印は、最初の3日で P/F 比が良くならないことです<span class="src vault">ICM2025-nonresp</span>。</p>
-<p><b>ICU での次の一手</b>：画像（膿胸、膿瘍）、感受性と量、肺炎以外の原因（肺水腫、肺塞栓など）を同時に確かめます（<a href="#treat-response">§5 72時間で反応しないとき</a>）。緑膿菌は良くなっても培養が残るので、培養の陰性化は待ちません<span class="src vault">ICM2025-nonresp</span>。</p>
+<p><b>数値の基準</b>：反応しない肺炎は HAP と VAP の20〜40%に起きます。VAP で最も当てになる印は、最初の3日で P/F 比が良くならないことです。<span class="src vault src-m src-e">ICM2025-nonresp</span></p>
+<p><b>ICU での次の一手</b>：画像（膿胸、膿瘍）、感受性と量、肺炎以外の原因（肺水腫、肺塞栓など）を同時に確かめます（<a href="#treat-response">§5 72時間で反応しないとき</a>）。緑膿菌は良くなっても培養が残るので、培養の陰性化は待ちません。<span class="src vault src-m src-e">ICM2025-nonresp</span></p>
 </details>
 </div>
 <div class="box plain cv-q">
@@ -6997,10 +7109,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>人工呼吸3日目の患者の VAP 予防を見直している。SHEA 2022 が「基本」としていないものはどれか。</p>
 <ol type="a"><li>毎日、鎮静を浅くできるか、離脱できるかを評価する</li><li>頭位を30〜45度に上げる</li><li>歯磨きをする</li><li>クロルヘキシジンで口腔ケアをする</li></ol></div><!--/lv-wrap-->
 <details class="rd-ev"><summary>答えと解説</summary>
-<div class="lv-wrap" data-level="basic"><p><b>答え：d</b>。クロルヘキシジンの口腔ケアは「ルーチンにしない」手です<span class="src vault">SHEA2022-VAP</span>。歯磨きで行い、クロルヘキシジンは足しません。</p>
+<div class="lv-wrap" data-level="basic"><p><b>答え：d</b>。クロルヘキシジンの口腔ケアは「ルーチンにしない」手です。<span class="src vault src-m src-e">SHEA2022-VAP</span>歯磨きで行い、クロルヘキシジンは足しません。</p>
 <p><b>ほかの選択肢が違う理由</b></p>
-<ul><li>a：人工呼吸を避けて短くする手は「基本」で、転帰を最もよく変えてきた手です<span class="src vault">SHEA2022-VAP</span><span class="src vault">ICM2020-VAP</span>。</li><li>b：頭位挙上は「基本」です。エビデンスの質は低いものの、簡単で費用が小さい手です<span class="src vault">SHEA2022-VAP</span>。</li><li>c：歯磨きは「基本」です<span class="src vault">SHEA2022-VAP</span>。</li></ul>
-<p><b>数値の基準</b>：歯磨きで VAP は RR 0.68、ICU の死亡は RR 0.81、人工呼吸の期間は −1.24日でした<span class="src vault">Toothbrush-SR2024</span>。クロルヘキシジンを足しても VAP は減りませんでした（調整 IRR 1.08）<span class="src vault">CHX-2026</span>。離脱の手順を使うと、抜管が平均1日早くなります<span class="src vault">SHEA2022-VAP</span>。</p>
+<ul><li>a：人工呼吸を避けて短くする手は「基本」で、転帰を最もよく変えてきた手です。<span class="src vault src-m">SHEA2022-VAP</span><span class="src vault src-m src-e">ICM2020-VAP</span></li><li>b：頭位挙上は「基本」です。エビデンスの質は低いものの、簡単で費用が小さい手です。<span class="src vault src-m src-e">SHEA2022-VAP</span></li><li>c：歯磨きは「基本」です。<span class="src vault src-m src-e">SHEA2022-VAP</span></li></ul>
+<p><b>数値の基準</b>：歯磨きで VAP は RR 0.68、ICU の死亡は RR 0.81、人工呼吸の期間は −1.24日でした。<span class="src vault src-m src-e">Toothbrush-SR2024</span>クロルヘキシジンを足しても VAP は減りませんでした（調整 IRR 1.08）。<span class="src vault src-m src-e">CHX-2026</span>離脱の手順を使うと、抜管が平均1日早くなります。<span class="src vault src-m src-e">SHEA2022-VAP</span></p>
 <p><b>ICU での次の一手</b>：予防の成果は VAP 率だけで言いません。人工呼吸の期間、在室、死亡を並べて見ます（<a href="#prevent-map">§6-1</a>）。</p></div><!--/lv-wrap-->
 </details>
 </div>
@@ -9220,6 +9332,62 @@ body:not(.eh) #rs-nav .lv3 .lv-syms:not(:has(.lv-sym + .lv-sym)){left:5px}
 })();
 </script>
 <!-- level:end -->
+<script id="look-js">
+(function(){
+  /* 表の補助。無くても読める：これが動かないと、横に送る表の見出しの帯が出ないだけ */
+  var D=document, R=D.documentElement, main=D.querySelector('main'); if(!main) return;
+  /* 画面の字の下限 12px（図の中は除く） */
+  function floor(){
+    [].forEach.call(D.querySelectorAll('.lk-min'),function(e){ e.classList.remove('lk-min'); });
+    var w=D.createTreeWalker(D.body,NodeFilter.SHOW_TEXT), n, e, last=null, small=[];
+    while((n=w.nextNode())){ e=n.parentElement; if(e===last||!n.nodeValue.trim()) continue; last=e; if(e instanceof SVGElement||e.closest('figure,script,style,noscript,template,.rv-root')) continue; if(parseFloat(getComputedStyle(e).fontSize)<11.95) small.push(e); }
+    small.forEach(function(e){ e.classList.add('lk-min'); });
+  }
+  var ft; function floorLater(){ clearTimeout(ft); ft=setTimeout(floor,150); }
+  floor(); addEventListener('load',floorLater); addEventListener('resize',floorLater); D.addEventListener('input',floorLater); D.addEventListener('click',floorLater);
+  var list=[].slice.call(main.querySelectorAll('.rs-tw > table.tb')).map(function(t){ return {t:t,s:t.parentElement}; });
+  if(!list.length) return;
+  /* 横に送る表の見出しの帯。文字は data-t に置いて CSS で描く */
+  function head(x){
+    var tr=x.t.tHead&&x.t.tHead.rows.length===1&&x.t.tHead.rows[0]; if(!tr) return;
+    var h=D.createElement('div'), a=D.createElement('div'), row=D.createElement('div');
+    h.className='tb-head'; h.hidden=true; h.setAttribute('aria-hidden','true'); a.className='tb-head-in'; row.className='tb-head-row';
+    x.c=[].map.call(tr.cells,function(c){ var s=D.createElement('span'); s.setAttribute('data-t',c.textContent.trim()); row.appendChild(s); return s; });
+    a.appendChild(row); h.appendChild(a); x.s.parentNode.insertBefore(h,x.s); x.h=h; x.a=a; x.tr=tr;
+  }
+  function slide(x){
+    var l=x.s.scrollLeft; x.s.classList.toggle('tb-moved',l>1);
+    if(x.h&&!x.h.hidden){ x.a.firstChild.style.transform='translateX('+(-l)+'px)'; x.c[0].style.transform='translateX('+l+'px)'; }
+  }
+  function show(){
+    list.forEach(function(x){
+      if(!x.h) return; var on=false;
+      if(x.s.classList.contains('tb-over')){ var r=x.tr.getBoundingClientRect(), b=x.t.getBoundingClientRect().bottom, top=x.top||0; on=r.height>0&&r.top<top&&b>top+r.height+24; }
+      if(x.h.hidden===on){ x.h.hidden=!on; if(on) size(x); }
+      if(on) slide(x);
+    });
+  }
+  function size(x){ [].forEach.call(x.tr.cells,function(c,i){ x.c[i].style.width=c.getBoundingClientRect().width+'px'; }); }
+  function fit(){
+    var bar=D.querySelector('.lv-bar'), top=bar&&getComputedStyle(bar).position==='sticky'?bar.getBoundingClientRect().height:0;
+    if(bar) R.style.setProperty('--tb-top',Math.floor(top)+'px');
+    list.forEach(function(x){
+      x.s.classList.remove('tb-over'); if(!x.s.clientWidth) return;
+      var over=x.t.getBoundingClientRect().width>x.s.getBoundingClientRect().width+2; x.s.classList.toggle('tb-over',over);
+      if(over&&!x.h) head(x); if(x.h&&!x.h.hidden) size(x); slide(x);
+    });
+    show();
+  }
+  list.forEach(function(x){
+    x.s.addEventListener('scroll',function(){ slide(x); },{passive:true});
+    ['touchstart','pointerdown'].forEach(function(k){ x.s.addEventListener(k,function(){ x.s.classList.add('tb-snap'); },{passive:true,once:true}); });
+  });
+  var tick=false; addEventListener('scroll',function(){ if(tick) return; tick=true; requestAnimationFrame(function(){ tick=false; show(); }); },{passive:true});
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(fit,120); }
+  fit(); addEventListener('load',fit); addEventListener('resize',later); D.addEventListener('toggle',later,true);
+  if(D.fonts&&D.fonts.ready) D.fonts.ready.then(fit);
+})();
+</script>
 <script id="fig-fit-js" data-ver="2026-12-15b">
 (function(){
 if(window.__figFit) return; window.__figFit=1;
@@ -9375,7 +9543,7 @@ html.rv-dark-page ::highlight(rv-mark){background-color:rgba(242,183,5,.28);colo
   .rv-b{min-height:44px}
 }
 @media print{.rv-root,.rv-pin{display:none!important}::highlight(rv-mark){background-color:transparent}}</style>
-<script id="edu-review-js" data-src="">
+<script id="edu-review-js" data-src="06 🦠 感染｜感染症の教科書 ① VAP.html">
 /* 教材へのコメント（見直し用）。URL の末尾に ?review を付けて開いた端末だけで動く。?review=off で切る。
    文を選ぶか、図や表を押すとコメントを書ける。コメントは端末に保存し、Mac では手元のサーバー（127.0.0.1:8765）へ送る。
    届かないとき（スマホなど）は「まとめて送る」で Markdown をコピーし、共有メニューを出す。 */

@@ -4138,6 +4138,103 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
   .rrp img.rrp-img.rs-plate{box-shadow:none !important;filter:brightness(.95) !important}
 }
 </style>
+<style id="look-css" data-v="1">
+/* 表、結論の一文、図の題、字の下限 */
+/* ---------- ① 表 ---------- */
+@media screen{
+  body main table.tb{font-size:14px; line-height:1.65}
+  /* 見出し行を画面に張り付ける。枠の overflow を外さないと sticky は効かない。枠に収まらない表だけスクリプトが .tb-over を付けて横送りに戻す */
+  body main .tablewrap:has(table.tb), body main .rs-tw:has(> table.tb){overflow:visible}
+  body main .rs-tw.tb-over:has(> table.tb){overflow-x:auto}
+  body main .rs-tw > table.tb > thead th{position:sticky; top:var(--tb-top,0px); z-index:3}
+  body main .rs-tw.tb-over > table.tb > thead th{top:0}
+  body main .rs-tw > table.tb-h2 > thead th{position:static}
+  body main .rs-tw > table.tb > tbody > tr:last-child > :first-child{border-bottom-left-radius:9px}
+  body main .rs-tw > table.tb > tbody > tr:last-child > :last-child{border-bottom-right-radius:9px}
+}
+@media screen and (min-width:1001px){ html:has(.lv-bar){--tb-top:55px} }  /* 実際の高さはスクリプトが測って上書きする */
+@media screen and (max-width:1000px){
+  body main .rs-tw > table.tb:not(.tb-w){min-width:0; width:100%}
+}
+@media screen and (max-width:600px){
+  body main table.tb :is(th,td){padding:.55rem .6rem; white-space:normal; overflow-wrap:anywhere}
+  /* 3列まで：画面の幅に収めて折り返す */
+  body main table.tb:not(.tb-w) > * > tr > :first-child:not([colspan],.tb-nc){min-width:4.6em}
+  body main table.tb:not(.tb-w) > * > tr > :not(:first-child):not([colspan]){min-width:4.9em}   /* 「RCT」「2,384例」が途中で折れない幅 */
+  /* 4列以上：1列目を固定。残りの列は「画面に2列ずつ」の幅にそろえ、列の切れ目で止める（途中で切れた列が1列目の横に残らない） */
+  body main .rs-tw:has(> table.tb-w){container-type:inline-size; overflow-x:auto; --tb-c1:6.1rem; scroll-padding-left:var(--tb-c1); overscroll-behavior-x:contain}
+  body main .rs-tw.tb-snap:has(> table.tb-w){scroll-snap-type:x proximity}   /* 指で触れてから。最初から効かせると、読み込みの途中で右へ送られることがある */
+  body main .rs-tw > table.tb-w{border-collapse:separate; border-spacing:0; table-layout:fixed; min-width:0!important; width:calc(var(--tb-c1) + (var(--tb-n,4) - 1)*(100cqw - var(--tb-c1))/2 + var(--tb-s,0)*4.9rem)!important}   /* 教材ごとの「width:52rem!important」に負けると、列の幅が0になる */
+  body main table.tb-w > thead > tr > :first-child{width:var(--tb-c1)}
+  /* 文の長い列（tb-x2）は1画面に1列の幅。半分の幅に折ると、行が縦に伸びて空きだらけになる */
+  body main table.tb-w > thead > tr > .tb-x2{width:calc(100cqw - var(--tb-c1))}
+  body main table.tb-w > thead > tr > .tb-x0{width:4.9rem}
+  body main table.tb-w > * > tr > :not(:first-child){scroll-snap-align:start}
+  body main table.tb-w > * > tr > :first-child:not([colspan],.tb-nc){position:sticky; left:0; z-index:2; border-right:1px solid #c3d5de; background-color:var(--bg,#fff)}
+  body main table.tb-w > tbody > tr:nth-child(even) > td:first-child:not([colspan],.tb-nc){background-color:var(--bg,#fff); background-image:linear-gradient(var(--stripe),var(--stripe))}
+  body main .rs-tw > table.tb-w > thead > tr > :first-child{z-index:4; background-color:var(--th-bg)}
+  body main .rs-tw.tb-moved > table.tb-w > * > tr > :first-child:not([colspan],.tb-nc){box-shadow:6px 0 8px -6px rgba(13,43,62,.38)}
+  body main .rs-tw.tb-moved > table.tb-w > thead > tr > :first-child:not([colspan],.tb-nc){box-shadow:inset 0 -2px 0 var(--accent), 6px 0 8px -6px rgba(13,43,62,.38)}
+  body main table.tb-w > caption{position:sticky; left:0; width:100cqw; box-sizing:border-box}
+  body main table.tb-w > caption::after{content:"横に送れます ›"; display:inline-block; margin-left:.7em; padding:0 .6rem; border-radius:999px; background:var(--accent-soft,#e8f4fa); color:#0a6e96; font-size:12px; font-weight:500; line-height:1.75; white-space:nowrap; vertical-align:1px}
+  html[lang="en"] body main table.tb-w > caption::after{content:"Swipe ›"}
+  /* 横に送る表の見出し行：枠の中では sticky が効かないので、同じ見出しの帯を上に出す（文字は data-t から描く。検索やコメントの文字には混ざらない） */
+  body main .tb-head{position:sticky; top:0; height:0; z-index:5; overflow:visible; pointer-events:none}
+  body main .tb-head[hidden]{display:none}
+  .tb-head-in{overflow:hidden; border-inline:1px solid var(--rule,#d5e3ea); background:var(--th-bg); box-shadow:inset 0 -2px 0 var(--accent), 0 3px 6px -3px rgba(13,43,62,.25)}
+  .tb-head-row{display:flex; position:relative}
+  .tb-head-row > span{box-sizing:border-box; flex:none; padding:.55rem .6rem; font-size:14px; font-weight:700; line-height:1.65; color:var(--navy); overflow-wrap:anywhere; word-break:auto-phrase}
+  .tb-head-row > span::before{content:attr(data-t)}
+  .tb-head-row > span:first-child{position:relative; z-index:1; background:var(--th-bg); border-right:1px solid #c3d5de; box-shadow:inset 0 -2px 0 var(--accent)}
+}
+@media print{ .tb-head{display:none!important} }
+
+/* ---------- ② 節の頭の結論は最初の一文だけ ----------
+   続きは無印の段落なので、ふつうの本文の組みになる */
+@media screen{ body main .rd .rd-lead.rd-one{margin-bottom:.6em} }
+@media print{ body main .rd .rd-lead.rd-one{break-after:avoid; page-break-after:avoid} }
+
+/* ---------- ③ 図の題を上に（表の題と同じ字の大きさと色）。注は下に残す ---------- */
+body main figure > figcaption.fig-ttl{margin:0 0 .75rem; padding:0 0 .55rem; border-top:0; border-bottom:1px solid var(--line); font-size:.92rem; line-height:1.6; font-weight:700; color:var(--navy); text-align:left; break-after:avoid; page-break-after:avoid; break-inside:avoid}
+body main figure > figcaption.fig-ttl b{color:inherit; font-weight:700}
+/* 図の右上の「もう一度」ボタンの下に題の1行目が入らないよう、右をあける */
+@media screen{ figure:has(> :is(.mo-replay,.vf-zoom)) > figcaption.fig-ttl::before{content:""; float:right; width:6.6rem; height:1.1rem} }
+/* 図ごとの決まり（span を1行ずつ置くなど）が題の番号に効かないようにする */
+body main figcaption.fig-ttl > :is(.fig-no,.fig-sep){display:inline!important; position:static!important; float:none!important; margin:0!important; padding:0!important; border:0!important; background:none!important; font-size:inherit!important; width:auto!important}
+body main figcaption.fig-ttl .fig-sep > [hidden]{display:none!important}
+.fig-ttl .fig-no{color:var(--accent)}
+.fig-ttl .fig-sep::before{content:"｜"; color:var(--muted); font-weight:400}
+body main figure > figcaption.fig-note{font-size:13px; line-height:1.7}
+body main figure > figcaption.fig-note::before, body main figure > figcaption.fig-note::after{content:none!important}   /* 題に付く札を、注でくり返さない */
+body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padding-bottom:.9rem}
+
+/* ---------- ④ 小さい字の下限 12px（画面） ---------- */
+.src-m{margin-left:.1em!important}
+.src-m + .src-m{margin-left:.25em!important}
+.src-e{margin-right:.35em}
+@media screen{
+  body .src, body td .src{font-size:12px}
+  body .lk-min{font-size:12px!important}       /* 上の決まりに無い小さい字：スクリプトが測って付ける */
+  body main h2:not(#refs) + p::before, body main p.tb-memo::before, body main .gx-mk::before, body main .gx-mk::after, body main table td::before, body main table caption::after{font-size:12px}
+  body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
+  body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
+  body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
+  body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
+}
+@media screen and (max-width:600px){
+  body table .src{white-space:normal}
+  body main .src{white-space:normal; word-break:keep-all; overflow-wrap:anywhere}   /* 長い札は、空白で折る */
+  body .eh-chap-k, html body .lv-jump button{font-size:12px; padding:0 3px}
+  html body .lv-seg button, html[data-lv-view] body .lv-seg button{font-size:12px}
+  html body .lv-seg button.lv-basic[aria-checked="true"] small, html body .lv-seg button.lv-expert[aria-checked="true"] small{font-size:12px}
+}
+/* 幅380px以下の画面で、頁が横にはみ出さないように */
+@media screen and (max-width:380px){
+  body .enk .ak-key span{white-space:normal}
+  body .eh-kpis .eh-kpi{min-width:0; padding-left:12px; padding-right:12px}
+}
+</style>
 </head>
 <body data-refstyle="1">
 <div id="rs-progress"></div>
@@ -4160,7 +4257,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h1 id="top">血液腫瘍の教科書 Home</h1>
 <p class="sub">各論の案内、場面から引く、血液腫瘍の地図、疾患の早見表、略語と用語</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-23</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -4171,7 +4268,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <a data-hem="basics" class="hm-b-next">① 総論と検査 →</a>
 </nav>
 
-<p>血液腫瘍は、血液をつくる細胞が腫瘍になって増える病気です。代表は白血病とリンパ腫と骨髄腫です。どの系統のどの成熟の段階の細胞が増えたかで、名前が付きます<span class="src ext">Khoury Leukemia2022</span><span class="src ext">Alaggio Leukemia2022</span>。分類は、WHO 第5版と国際コンセンサス分類（ICC）の2つが並んで使われています。2026年12月に、2つを1つに戻すための勧告（CAM）が公表されました<span class="src ext">Arber Blood2026</span><span class="src ext">Cook Blood2026</span>（<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-basics/#rs-classification-2">各論① 3-2</a>）。</p>
+<p>血液腫瘍は、血液をつくる細胞が腫瘍になって増える病気です。代表は白血病とリンパ腫と骨髄腫です。どの系統のどの成熟の段階の細胞が増えたかで、名前が付きます。<span class="src ext src-m">Khoury Leukemia2022</span><span class="src ext src-m src-e">Alaggio Leukemia2022</span>分類は、WHO 第5版と国際コンセンサス分類（ICC）の2つが並んで使われています。2026年12月に、2つを1つに戻すための勧告（CAM）が公表されました<span class="src ext">Arber Blood2026</span><span class="src ext">Cook Blood2026</span>（<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-basics/#rs-classification-2">各論① 3-2</a>）。</p>
 <p>集中治療医も、この病気の言葉を知っておく必要があります。急性骨髄性白血病では、診断から1年以内に22.5% の患者が ICU に入ります<span class="src ext">Ferreyro ICM2021</span>（<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#rs-outcome-1">各論⑦ 2-1</a>）。日本の ICU に入った血液悪性腫瘍の患者1,700人の院内死亡は46.2%でした<span class="src vault">Aiga ACCPM2026</span>（<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#rs-outcome-2">各論⑦ 2-2</a>）。ICU に来る患者では、腫瘍と治療の毒性と感染が重なっています。この教科書は、血液内科の説明を理解し、病状と検査の結果を正しく伝えられるようになることを目指します。</p>
 <div class="box good"><p><strong>初めて読む人へ</strong>：この教科書は、この Home と8本の各論でできています。すべて読めます。まず <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-basics/">各論① 総論と検査</a>で、共通の言葉と検査を押さえます。そのあと疾患、薬と移植、合併症の順に進みます。⑧は腫瘍の無い患者でも出会う血小板減少の見分け方なので、どこからでも読めます。⑦は、各論の「ICU との接点」を ICU の側からつなぐ章です。いまの患者から探すときは、<a href="#scene">場面から引く</a>を使います。</p></div>
 <p>文献だけをもとに書き、施設ごとの運用と薬の用量は載せていません。</p>
@@ -4197,33 +4294,33 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <h2 id="scene">場面から引く</h2>
 <p class="rd-open1">いまの患者に合う行を選び、節へ直接進みます。病気の名前から探すときは、下の<a href="#diseases">疾患の早見表</a>を使います。</p>
 <div class="tablewrap">
-<table class="wide rs-cards st-one">
+<table class="wide rs-cards st-one tb">
 <caption>場面から開く節</caption>
 <thead><tr><th>ICU の場面</th><th>まず開く節</th><th>続けて読む</th></tr></thead>
 <tbody>
-<tr><td><b>好中球が少ない患者が熱を出した</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#fn">⑥ §2 発熱性好中球減少症</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#infection">⑥ §3 免疫不全の型と感染</a>。血液腫瘍に限らない免疫不全は <a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-immunocompromised/">感染症の教科書 ⑤</a></td></tr>
-<tr><td><b>白血球が著しく多く、呼吸か意識が悪い</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#leukostasis">⑥ §5 白血球うっ滞</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#rs-arf-3">⑦ 4-3 急性白血病の肺</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-basics/#rs-smear-3">① 4-3 見かけの異常値</a></td></tr>
-<tr><td><b>治療を始めた後に、カリウム、リン、尿酸が上がった</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#tls">⑥ §4 腫瘍崩壊症候群</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#toxicity-timeline">⑤ §2 毒性の早見表</a></td></tr>
-<tr><td><b>急性白血病で出血が強い。APL かもしれない</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#rs-apl-3">② 3-3 疑ったら最初にすること</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#dic-apl">⑥ §6 DIC と出血</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#ds">⑥ §7 分化症候群</a></td></tr>
-<tr><td><b>CAR-T か二重特異性抗体の後に、発熱、低血圧、意識の変化が出た</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#crs-icans">⑥ §8 CRS と ICANS</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#car-t">⑤ §9 CAR-T 細胞療法</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#hlh">⑥ §9 HLH</a></td></tr>
-<tr><td><b>抗菌薬が効かない高熱が続き、血球が減ってフェリチンが高い</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#hlh">⑥ §9 血球貪食症候群</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#ebv">③ §13 EBV 関連 T・NK リンパ増殖症</a></td></tr>
-<tr><td><b>血圧と酸素化は保たれているのに、乳酸が高い</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#rs-icu-2">③ 15-3 ショックが無いのに乳酸が高いとき</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#rs-map-2">⑥ 1-2 敗血症に似た病態</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#burkitt">③ §9 バーキットリンパ腫</a></td></tr>
-<tr><td><b>同種移植を受けた患者が ICU に来た</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#hsct">⑦ §5 同種移植後の ICU</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#rs-hsct-4">⑤ 10-4 移植のあとの時期と合併症</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#engraftment">⑥ §11 肺合併症</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#gvhd">⑥ §12 GVHD</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#sos">⑥ §10 SOS</a></td></tr>
-<tr><td><b>タクロリムスかシクロスポリンを使っている患者に薬を足す</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#rs-immunosuppression-4">⑤ 11-4 相互作用</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#rs-immunosuppression-5">⑤ 11-5 毒性</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#tma-pres">⑥ §13 移植関連 TMA と PRES</a></td></tr>
-<tr><td><b>血液腫瘍の患者の呼吸が悪くなった</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#arf">⑦ §4 呼吸不全</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#rs-arf-5">⑦ 4-5 NIV と HFNC と挿管の時期</a></td></tr>
-<tr><td><b>ICU に入れるか、どこまで治療するかを決める</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#outcome">⑦ §2 入室の判断と転帰</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#tlt">⑦ §3 期限を決めた集中治療の試み</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#goals">⑦ §6 治療の上限と話し合い</a></td></tr>
-<tr><td><b>入室したが、悪くなった原因の見当が付かない</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#checklist">⑦ 2-4 入室したら最初に確かめること</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#map">⑥ §1 合併症の地図</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#rs-map-2">⑥ 1-2 敗血症に似た病態</a></td></tr>
-<tr><td><b>診断は付いていないが、血液腫瘍を疑う</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#rs-outcome-6">⑦ 2-6 血液腫瘍を疑う手がかり</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-basics/#rs-smear-4">① 4-4 初日にそろえる検査</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-basics/#rs-marrow-1">① 5-1 骨髄検査の実際</a></td></tr>
-<tr><td><b>カルシウムが高い</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#hypercalcemia">⑥ §14 高カルシウム血症</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-myeloma/#crab">④ §3 SLiM-CRAB</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#atl">③ §14 ATL</a></td></tr>
-<tr><td><b>縦隔の大きな腫瘤がある。麻酔か鎮静が要る</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#rs-icu-mass">③ 15-1 前縦隔の大きな腫瘤</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#compression">⑥ §15 脊髄圧迫と上大静脈症候群</a></td></tr>
-<tr><td><b>背中が痛く、足に力が入らない。尿が出にくい</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#compression">⑥ §15 脊髄圧迫と上大静脈症候群</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-myeloma/#icu">④ §11 ICU との接点</a></td></tr>
-<tr><td><b>M蛋白が多く、視力、意識、出血に異常が出た</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#hyperviscosity">⑥ §16 過粘稠度症候群</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-myeloma/#wm">④ §9 マクログロブリン血症</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-plasma-exchange/">血漿交換（TPE）</a></td></tr>
-<tr><td><b>骨髄腫の患者の腎臓が悪くなった</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-myeloma/#rs-crab-2">④ 3-2 円柱腎症と遊離軽鎖</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-myeloma/#icu">④ §11 ICU との接点</a></td></tr>
-<tr><td><b>血小板が減った</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#map">⑧ §1 見分け方の地図</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#course">⑧ 2-4 時間経過で絞る</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#hit">⑧ §3 HIT</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#dic">⑧ §4 DIC</a></td></tr>
-<tr><td><b>血小板が減り、溶血もある</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#tma">⑧ §5 TMA の共通の見方</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#ttp">⑧ §6 TTP</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#ta-tma">⑧ §8 移植関連 TMA</a>、網状赤血球が増えていなければ <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#hemolysis">⑧ 5-2 溶血の確かめ方</a></td></tr>
-<tr><td><b>抗がん剤の後に臓器の障害が出た</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#drug-organ">⑥ §17 薬による臓器障害</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#toxicity-timeline">⑤ §2 毒性の早見表</a></td></tr>
-<tr><td><b>ICU で化学療法を始めるかを相談された</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#chemo">⑦ §7 ICU で化学療法を始めるとき</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#icu-drugs">⑤ §13 ICU で薬を続けるとき</a></td></tr>
-<tr><td><b>血液腫瘍の患者に輸血する</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#transfusion">⑦ §8 輸血</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#transfusion">⑧ 2-6 血小板輸血</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-transfusion/#rs-s4-3">ICU の輸血戦略 4-3</a>、同種移植の後は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#abo-mismatch">⑤ 10-1 ABO 血液型が違う移植と輸血</a></td></tr>
+<tr><td data-label="ICU の場面"><b>好中球が少ない患者が熱を出した</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#fn">⑥ §2 発熱性好中球減少症</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#infection">⑥ §3 免疫不全の型と感染</a>。血液腫瘍に限らない免疫不全は <a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-immunocompromised/">感染症の教科書 ⑤</a></td></tr>
+<tr><td data-label="ICU の場面"><b>白血球が著しく多く、呼吸か意識が悪い</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#leukostasis">⑥ §5 白血球うっ滞</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#rs-arf-3">⑦ 4-3 急性白血病の肺</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-basics/#rs-smear-3">① 4-3 見かけの異常値</a></td></tr>
+<tr><td data-label="ICU の場面"><b>治療を始めた後に、カリウム、リン、尿酸が上がった</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#tls">⑥ §4 腫瘍崩壊症候群</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#toxicity-timeline">⑤ §2 毒性の早見表</a></td></tr>
+<tr><td data-label="ICU の場面"><b>急性白血病で出血が強い。APL かもしれない</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#rs-apl-3">② 3-3 疑ったら最初にすること</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#dic-apl">⑥ §6 DIC と出血</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#ds">⑥ §7 分化症候群</a></td></tr>
+<tr><td data-label="ICU の場面"><b>CAR-T か二重特異性抗体の後に、発熱、低血圧、意識の変化が出た</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#crs-icans">⑥ §8 CRS と ICANS</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#car-t">⑤ §9 CAR-T 細胞療法</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#hlh">⑥ §9 HLH</a></td></tr>
+<tr><td data-label="ICU の場面"><b>抗菌薬が効かない高熱が続き、血球が減ってフェリチンが高い</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#hlh">⑥ §9 血球貪食症候群</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#ebv">③ §13 EBV 関連 T・NK リンパ増殖症</a></td></tr>
+<tr><td data-label="ICU の場面"><b>血圧と酸素化は保たれているのに、乳酸が高い</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#rs-icu-2">③ 15-3 ショックが無いのに乳酸が高いとき</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#rs-map-2">⑥ 1-2 敗血症に似た病態</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#burkitt">③ §9 バーキットリンパ腫</a></td></tr>
+<tr><td data-label="ICU の場面"><b>同種移植を受けた患者が ICU に来た</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#hsct">⑦ §5 同種移植後の ICU</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#rs-hsct-4">⑤ 10-4 移植のあとの時期と合併症</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#engraftment">⑥ §11 肺合併症</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#gvhd">⑥ §12 GVHD</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#sos">⑥ §10 SOS</a></td></tr>
+<tr><td data-label="ICU の場面"><b>タクロリムスかシクロスポリンを使っている患者に薬を足す</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#rs-immunosuppression-4">⑤ 11-4 相互作用</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#rs-immunosuppression-5">⑤ 11-5 毒性</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#tma-pres">⑥ §13 移植関連 TMA と PRES</a></td></tr>
+<tr><td data-label="ICU の場面"><b>血液腫瘍の患者の呼吸が悪くなった</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#arf">⑦ §4 呼吸不全</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#rs-arf-5">⑦ 4-5 NIV と HFNC と挿管の時期</a></td></tr>
+<tr><td data-label="ICU の場面"><b>ICU に入れるか、どこまで治療するかを決める</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#outcome">⑦ §2 入室の判断と転帰</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#tlt">⑦ §3 期限を決めた集中治療の試み</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#goals">⑦ §6 治療の上限と話し合い</a></td></tr>
+<tr><td data-label="ICU の場面"><b>入室したが、悪くなった原因の見当が付かない</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#checklist">⑦ 2-4 入室したら最初に確かめること</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#map">⑥ §1 合併症の地図</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#rs-map-2">⑥ 1-2 敗血症に似た病態</a></td></tr>
+<tr><td data-label="ICU の場面"><b>診断は付いていないが、血液腫瘍を疑う</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#rs-outcome-6">⑦ 2-6 血液腫瘍を疑う手がかり</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-basics/#rs-smear-4">① 4-4 初日にそろえる検査</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-basics/#rs-marrow-1">① 5-1 骨髄検査の実際</a></td></tr>
+<tr><td data-label="ICU の場面"><b>カルシウムが高い</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#hypercalcemia">⑥ §14 高カルシウム血症</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-myeloma/#crab">④ §3 SLiM-CRAB</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#atl">③ §14 ATL</a></td></tr>
+<tr><td data-label="ICU の場面"><b>縦隔の大きな腫瘤がある。麻酔か鎮静が要る</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#rs-icu-mass">③ 15-1 前縦隔の大きな腫瘤</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#compression">⑥ §15 脊髄圧迫と上大静脈症候群</a></td></tr>
+<tr><td data-label="ICU の場面"><b>背中が痛く、足に力が入らない。尿が出にくい</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#compression">⑥ §15 脊髄圧迫と上大静脈症候群</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-myeloma/#icu">④ §11 ICU との接点</a></td></tr>
+<tr><td data-label="ICU の場面"><b>M蛋白が多く、視力、意識、出血に異常が出た</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#hyperviscosity">⑥ §16 過粘稠度症候群</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-myeloma/#wm">④ §9 マクログロブリン血症</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-plasma-exchange/">血漿交換（TPE）</a></td></tr>
+<tr><td data-label="ICU の場面"><b>骨髄腫の患者の腎臓が悪くなった</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-myeloma/#rs-crab-2">④ 3-2 円柱腎症と遊離軽鎖</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-myeloma/#icu">④ §11 ICU との接点</a></td></tr>
+<tr><td data-label="ICU の場面"><b>血小板が減った</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#map">⑧ §1 見分け方の地図</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#course">⑧ 2-4 時間経過で絞る</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#hit">⑧ §3 HIT</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#dic">⑧ §4 DIC</a></td></tr>
+<tr><td data-label="ICU の場面"><b>血小板が減り、溶血もある</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#tma">⑧ §5 TMA の共通の見方</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#ttp">⑧ §6 TTP</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#ta-tma">⑧ §8 移植関連 TMA</a>、網状赤血球が増えていなければ <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#hemolysis">⑧ 5-2 溶血の確かめ方</a></td></tr>
+<tr><td data-label="ICU の場面"><b>抗がん剤の後に臓器の障害が出た</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#drug-organ">⑥ §17 薬による臓器障害</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#toxicity-timeline">⑤ §2 毒性の早見表</a></td></tr>
+<tr><td data-label="ICU の場面"><b>ICU で化学療法を始めるかを相談された</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#chemo">⑦ §7 ICU で化学療法を始めるとき</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#icu-drugs">⑤ §13 ICU で薬を続けるとき</a></td></tr>
+<tr><td data-label="ICU の場面"><b>血液腫瘍の患者に輸血する</b></td><td data-label="まず開く節"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#transfusion">⑦ §8 輸血</a></td><td data-label="続けて読む"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#transfusion">⑧ 2-6 血小板輸血</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-transfusion/#rs-s4-3">ICU の輸血戦略 4-3</a>、同種移植の後は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#abo-mismatch">⑤ 10-1 ABO 血液型が違う移植と輸血</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -4235,6 +4332,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
 <p class="rd-open1">どの血液腫瘍にも、もとになる細胞の位置があります。位置は、骨髄系かリンパ系かと、未熟か成熟かの2つで表せます。札を選んで、病気と細胞の位置を結びつけてください（図1）。</p>
 
 <figure class="fig cx-hemap" data-mo="none">
+<figcaption class="fig-ttl"><span class="fig-no">図1</span><span class="fig-sep"><span hidden>. </span></span><b>血液腫瘍の地図：腫瘍細胞が似ている系統と成熟段階の目安</b>（イメージ）</figcaption>
 <style>
 figure.cx-hemap {
   background:var(--bg); color:var(--fg); font:inherit;
@@ -4380,7 +4478,7 @@ figure.cx-hemap {
 </div>
 <p class="cx-hm-role">B細胞とT細胞には共通のリンパ球像を使っています。幹細胞と前駆細胞にも共通の未熟な細胞像を使っています。細胞どうしの大きさは比較できません。リンパ形質細胞は、リンパ球と形質細胞の中間の形のイメージです。</p>
 <p class="hm-tree-read"><b>読み方</b>：未熟な段階（芽球）で成熟が止まって増えるのが急性白血病です。成熟に近い細胞が増えるのが、慢性白血病とリンパ腫と骨髄腫です。ただし、リンパ腫には急速に進む型もあります。</p>
-<figcaption>図1. <b>血液腫瘍の地図：腫瘍細胞が似ている系統と成熟段階の目安</b>（イメージ）<br>細胞の絵は、塗抹標本での見え方をもとに描いたイラストです。<br><small>略語：AML＝急性骨髄性白血病、APL＝急性前骨髄球性白血病、MDS＝骨髄異形成症候群、CML＝慢性骨髄性白血病、MPN＝骨髄増殖性腫瘍、ALL/LBL＝急性リンパ芽球性白血病／リンパ芽球性リンパ腫、CLL/SLL＝慢性リンパ性白血病／小リンパ球性リンパ腫、FL＝濾胞性リンパ腫、DLBCL＝びまん性大細胞型B細胞リンパ腫、BL＝バーキットリンパ腫、HL＝ホジキンリンパ腫、PTCL＝末梢性T細胞リンパ腫、ATL＝成人T細胞白血病・リンパ腫、MM＝多発性骨髄腫、AL＝AL アミロイドーシス、WM＝ワルデンストレームマクログロブリン血症、NK＝ナチュラルキラー。出典：Khoury Leukemia 2022、Alaggio Leukemia 2022、日本血液学会 造血器腫瘍診療ガイドライン 2024。</small></figcaption>
+<figcaption class="fig-note"><br>細胞の絵は、塗抹標本での見え方をもとに描いたイラストです。<br><small>略語：AML＝急性骨髄性白血病、APL＝急性前骨髄球性白血病、MDS＝骨髄異形成症候群、CML＝慢性骨髄性白血病、MPN＝骨髄増殖性腫瘍、ALL/LBL＝急性リンパ芽球性白血病／リンパ芽球性リンパ腫、CLL/SLL＝慢性リンパ性白血病／小リンパ球性リンパ腫、FL＝濾胞性リンパ腫、DLBCL＝びまん性大細胞型B細胞リンパ腫、BL＝バーキットリンパ腫、HL＝ホジキンリンパ腫、PTCL＝末梢性T細胞リンパ腫、ATL＝成人T細胞白血病・リンパ腫、MM＝多発性骨髄腫、AL＝AL アミロイドーシス、WM＝ワルデンストレームマクログロブリン血症、NK＝ナチュラルキラー。出典：Khoury Leukemia 2022、Alaggio Leukemia 2022、日本血液学会 造血器腫瘍診療ガイドライン 2024。</small></figcaption>
 <script>
 (() => {
   const figure = document.currentScript.closest('.cx-hemap');
@@ -4530,7 +4628,7 @@ figure.cx-hemap {
 })();
 </script>
 </figure>
-<p class="figread">急性白血病は、前駆細胞や芽球の段階から起こります。慢性リンパ性白血病とリンパ腫と骨髄腫は、成熟した細胞の段階から起こります。CML と MPN と MDS は、造血幹細胞の段階の異常です。ただし CML と MPN では成熟に近い細胞が増え、MDS では血球が減ります<span class="src ext">JSH GL2024</span>。図1 では、この3つの札を骨髄系の前駆細胞の所に置いています。異常が表に出るのが骨髄系の血球だからです。同じ場所に並んだ札は、似ている細胞の段階が同じというだけです。病気の性質や経過は別々です。たとえば MDS は血球が減り、一部が AML に進みます。CML はチロシンキナーゼ阻害薬（TKI）で長く生きられます。骨髄腫と AL アミロイドーシスは、同じ形質細胞でも臓器障害の出方が違います。</p>
+<p class="figread">急性白血病は、前駆細胞や芽球の段階から起こります。慢性リンパ性白血病とリンパ腫と骨髄腫は、成熟した細胞の段階から起こります。CML と MPN と MDS は、造血幹細胞の段階の異常です。ただし CML と MPN では成熟に近い細胞が増え、MDS では血球が減ります。<span class="src ext src-m src-e">JSH GL2024</span>図1 では、この3つの札を骨髄系の前駆細胞の所に置いています。異常が表に出るのが骨髄系の血球だからです。同じ場所に並んだ札は、似ている細胞の段階が同じというだけです。病気の性質や経過は別々です。たとえば MDS は血球が減り、一部が AML に進みます。CML はチロシンキナーゼ阻害薬（TKI）で長く生きられます。骨髄腫と AL アミロイドーシスは、同じ形質細胞でも臓器障害の出方が違います。</p>
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
 </section>
@@ -4538,26 +4636,26 @@ figure.cx-hemap {
 <h2 id="diseases">疾患の早見表</h2>
 <p class="rd-open1">主な血液腫瘍を1行ずつ並べました（表1）。数値の出典は各行に付けています。白血病の行は各論②、リンパ腫の行は各論③、骨髄腫と類縁疾患の行は各論④の節で詳しく説明します。治療の成績などの数字は各論に置いています。</p>
 <div class="tablewrap">
-<table class="wide hm-dt rs-cards st-one">
+<table class="wide hm-dt rs-cards st-one tb">
 <caption>表1｜疾患の早見表</caption>
 <thead><tr><th>病気</th><th>増える細胞</th><th>手がかりの検査</th><th>代表的な治療</th><th>注意する点</th><th>各論</th></tr></thead>
 <tbody>
-<tr><td class="rs-nw"><b>AML</b></td><td data-label="増える細胞">骨髄系の芽球</td><td data-label="手がかりの検査">骨髄の芽球の割合、染色体、遺伝子（FLT3、NPM1、TP53 など）</td><td data-label="代表的な治療">強い化学療法（シタラビンとアントラサイクリンの「7+3」）。強い治療に向かない患者は低メチル化薬とベネトクラクス。リスク群により同種移植</td><td data-label="注意する点">好中球減少による感染、腫瘍崩壊症候群、白血球うっ滞、新しい薬の分化症候群<span class="src ext">MSD 2026</span><span class="src ext">JSH GL2024</span><span class="src vault">Bociek NEJM2025</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#aml">②</a></td></tr>
-<tr><td class="rs-nw"><b>APL</b></td><td data-label="増える細胞">前骨髄球（APL 細胞）</td><td data-label="手がかりの検査">PML::RARA（t(15;17)）</td><td data-label="代表的な治療">ATRA とアントラサイクリン系の化学療法（日本の標準）。海外では ATRA と亜ヒ酸の併用も標準</td><td data-label="注意する点">疑ったら遺伝子の結果を待たずに ATRA を始める。出血（DIC）、分化症候群<span class="src ext">JSH GL2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#apl">②</a></td></tr>
-<tr><td class="rs-nw"><b>MDS</b></td><td data-label="増える細胞">異常な造血細胞（血球は減る）</td><td data-label="手がかりの検査">骨髄の異形成と芽球の割合、染色体、遺伝子（予後は IPSS-R、IPSS-M）</td><td data-label="代表的な治療">低リスク：支持療法と経過観察。高リスク：同種移植、移植ができなければアザシチジン</td><td data-label="注意する点">血球減少による感染と出血、AML への移行<span class="src ext">JSH GL2024</span><span class="src ext">Bernard NEJMEvid2022</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#mds">②</a></td></tr>
-<tr><td class="rs-nw"><b>CML</b></td><td data-label="増える細胞">成熟途中から成熟した骨髄系の細胞</td><td data-label="手がかりの検査">BCR::ABL1（フィラデルフィア染色体）</td><td data-label="代表的な治療">チロシンキナーゼ阻害薬（イマチニブ、ニロチニブ、ダサチニブ、ボスチニブ）</td><td data-label="注意する点">急性転化（急性白血病と同じ状態になる）、白血球うっ滞、TKI の毒性<span class="src ext">JSH GL2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#cml-mpn">②</a></td></tr>
-<tr><td class="rs-nw"><b>MPN</b></td><td data-label="増える細胞">成熟した骨髄系の血球</td><td data-label="手がかりの検査">JAK2（真性多血症の95%以上）、CALR、MPL</td><td data-label="代表的な治療">血栓症の予防が治療の主眼（真性多血症、本態性血小板血症）</td><td data-label="注意する点">血栓症（真性多血症と本態性血小板血症の主な死因）、出血<span class="src ext">JSH GL2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#cml-mpn">②</a></td></tr>
-<tr><td class="rs-nw"><b>ALL/LBL</b></td><td data-label="増える細胞">リンパ芽球（B細胞性とT細胞性）</td><td data-label="手がかりの検査">フローサイトメトリー（B：CD19、CD20、CD22／T：CD3）、フィラデルフィア染色体（成人の約25%）</td><td data-label="代表的な治療">寛解導入、地固め、維持と中枢神経の予防。Ph 陽性はチロシンキナーゼ阻害薬を併用。再発にブリナツモマブ、イノツズマブ オゾガマイシン、CAR-T</td><td data-label="注意する点">腫瘍崩壊症候群、L-アスパラギナーゼの膵炎と血栓、縦隔の腫瘤（T細胞性）、CAR-T と二重特異性抗体の毒性<span class="src ext">JSH GL2024</span><span class="src ext">MSD 2026</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#all">②</a></td></tr>
-<tr><td class="rs-nw"><b>CLL/SLL</b></td><td data-label="増える細胞">成熟した小型のB細胞（CD5、CD23 が陽性）</td><td data-label="手がかりの検査">フローサイトメトリー（CD5、CD19、CD20、CD23）</td><td data-label="代表的な治療">早期で症状と活動性の病態（進む血球減少など）が無ければ経過観察。治療は BTK 阻害薬、ベネトクラクスなど</td><td data-label="注意する点">低ガンマグロブリン血症と感染、自己免疫性溶血、リヒター症候群（急に進む型への転化）、BTK 阻害薬の心房細動と出血<span class="src ext">JSH GL2024</span><span class="src ext">MSD 2026</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#cll">②</a></td></tr>
-<tr><td class="rs-nw"><b>FL</b></td><td data-label="増える細胞">成熟B細胞</td><td data-label="手がかりの検査">リンパ節の生検</td><td data-label="代表的な治療">腫瘍量が少なく症状が無ければ経過観察。腫瘍量が多ければ抗 CD20 抗体と化学療法</td><td data-label="注意する点">進みの速い型への形質転換<span class="src ext">JSH GL2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#indolent">③</a></td></tr>
-<tr><td class="rs-nw"><b>DLBCL</b></td><td data-label="増える細胞">成熟B細胞</td><td data-label="手がかりの検査">生検、FDG-PET/CT による病期</td><td data-label="代表的な治療">R-CHOP、Pola-R-CHP。再発に CAR-T、救援化学療法と自家移植、二重特異性抗体</td><td data-label="注意する点">縦隔や腹部の腫瘤による圧迫、中枢神経への再発、CAR-T と二重特異性抗体の CRS と ICANS<span class="src ext">JSH GL2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#dlbcl">③</a></td></tr>
-<tr><td class="rs-nw"><b>BL</b></td><td data-label="増える細胞">成熟B細胞（胚中心B細胞）</td><td data-label="手がかりの検査">生検（Ki-67 陽性95%以上、MYC の転座）</td><td data-label="代表的な治療">強い多剤化学療法（DA-EPOCH-R など）と中枢神経の予防</td><td data-label="注意する点">腫瘍崩壊症候群（高リスク）<span class="src ext">JSH GL2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#burkitt">③</a></td></tr>
-<tr><td class="rs-nw"><b>HL</b></td><td data-label="増える細胞">リード・シュテルンベルク細胞（B細胞の系統）</td><td data-label="手がかりの検査">生検（CD30、CD15）</td><td data-label="代表的な治療">ABVD、BV-AVD、N-AVD、放射線</td><td data-label="注意する点">ブレオマイシンの肺毒性。晩期の心血管障害と二次がん<span class="src ext">JSH GL2024</span><span class="src ext">MSD 2026</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#hodgkin">③</a></td></tr>
-<tr><td class="rs-nw"><b>PTCL</b></td><td data-label="増える細胞">成熟T細胞</td><td data-label="手がかりの検査">生検</td><td data-label="代表的な治療">CHOP 系の化学療法。CD30 陽性ならブレンツキシマブ ベドチン併用 CHP</td><td data-label="注意する点">HLH のきっかけ、感染<span class="src ext">JSH GL2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#t-nk">③</a></td></tr>
-<tr><td class="rs-nw"><b>ATL</b></td><td data-label="増える細胞">成熟T細胞（花細胞）</td><td data-label="手がかりの検査">花細胞、HTLV-1 抗体</td><td data-label="代表的な治療">急性型、リンパ腫型と予後不良因子のある慢性型は多剤化学療法、モガムリズマブ、同種移植。くすぶり型と予後不良因子の無い慢性型は、進行するまで経過観察</td><td data-label="注意する点">高カルシウム血症、日和見感染<span class="src ext">JSH GL2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#atl">③</a></td></tr>
-<tr><td class="rs-nw"><b>MM</b></td><td data-label="増える細胞">形質細胞</td><td data-label="手がかりの検査">蛋白電気泳動と免疫固定法、遊離軽鎖、骨髄（クローン性形質細胞10%以上に CRAB か SLiM を合わせて診断）</td><td data-label="代表的な治療">抗 CD38 抗体を入れた4剤（D-VRd など）。移植ができる患者は自家移植と維持療法。再発に BCMA を狙う CAR-T と二重特異性抗体</td><td data-label="注意する点">高カルシウム血症、円柱腎症の急性腎障害、感染、脊髄圧迫、二重特異性抗体の CRS<span class="src ext">JSH GL2024</span><span class="src ext">MSD 2026</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-myeloma/#what">④</a></td></tr>
-<tr><td class="rs-nw"><b>AL</b></td><td data-label="増える細胞">形質細胞（量は少ないことが多い）</td><td data-label="手がかりの検査">組織のコンゴーレッド染色と型の決定、遊離軽鎖、NT-proBNP とトロポニン（病期）</td><td data-label="代表的な治療">ダラツムマブとボルテゾミブ、シクロホスファミド、デキサメタゾン。選んだ患者で自家移植</td><td data-label="注意する点">心不全、不整脈と伝導障害、低血圧、出血（後天性の第 X 因子欠乏）<span class="src ext">JSH GL2024</span><span class="src ext">Kastritis NEJM2021</span><span class="src ext">Sanchorawala NEJM2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-myeloma/#al">④</a></td></tr>
-<tr><td class="rs-nw"><b>WM</b></td><td data-label="増える細胞">リンパ形質細胞（B細胞から形質細胞の手前）</td><td data-label="手がかりの検査">IgM の M蛋白、MYD88 の変異（約90%）</td><td data-label="代表的な治療">症状が出てから治療。リツキシマブとベンダムスチン、BTK 阻害薬など</td><td data-label="注意する点">過粘稠度症候群（血漿交換）<span class="src ext">JSH GL2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-myeloma/#wm">④</a></td></tr>
+<tr><td class="rs-nw" data-label="病気"><b>AML</b></td><td data-label="増える細胞">骨髄系の芽球</td><td data-label="手がかりの検査">骨髄の芽球の割合、染色体、遺伝子（FLT3、NPM1、TP53 など）</td><td data-label="代表的な治療">強い化学療法（シタラビンとアントラサイクリンの「7+3」）。強い治療に向かない患者は低メチル化薬とベネトクラクス。リスク群により同種移植</td><td data-label="注意する点">好中球減少による感染、腫瘍崩壊症候群、白血球うっ滞、新しい薬の分化症候群<span class="src ext">MSD 2026</span><span class="src ext">JSH GL<wbr>2024</span><span class="src vault">Bociek NEJM<wbr>2025</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#aml">②</a></td></tr>
+<tr><td class="rs-nw" data-label="病気"><b>APL</b></td><td data-label="増える細胞">前骨髄球（APL 細胞）</td><td data-label="手がかりの検査">PML::RARA（t(15;17)）</td><td data-label="代表的な治療">ATRA とアントラサイクリン系の化学療法（日本の標準）。海外では ATRA と亜ヒ酸の併用も標準</td><td data-label="注意する点">疑ったら遺伝子の結果を待たずに ATRA を始める。出血（DIC）、分化症候群<span class="src ext">JSH GL<wbr>2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#apl">②</a></td></tr>
+<tr><td class="rs-nw" data-label="病気"><b>MDS</b></td><td data-label="増える細胞">異常な造血細胞（血球は減る）</td><td data-label="手がかりの検査">骨髄の異形成と芽球の割合、染色体、遺伝子（予後は IPSS-R、IPSS-M）</td><td data-label="代表的な治療">低リスク：支持療法と経過観察。高リスク：同種移植、移植ができなければアザシチジン</td><td data-label="注意する点">血球減少による感染と出血、AML への移行<span class="src ext">JSH GL<wbr>2024</span><span class="src ext">Bernard NEJMEvid<wbr>2022</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#mds">②</a></td></tr>
+<tr><td class="rs-nw" data-label="病気"><b>CML</b></td><td data-label="増える細胞">成熟途中から成熟した骨髄系の細胞</td><td data-label="手がかりの検査">BCR::ABL1（フィラデルフィア染色体）</td><td data-label="代表的な治療">チロシンキナーゼ阻害薬（イマチニブ、ニロチニブ、ダサチニブ、ボスチニブ）</td><td data-label="注意する点">急性転化（急性白血病と同じ状態になる）、白血球うっ滞、TKI の毒性<span class="src ext">JSH GL<wbr>2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#cml-mpn">②</a></td></tr>
+<tr><td class="rs-nw" data-label="病気"><b>MPN</b></td><td data-label="増える細胞">成熟した骨髄系の血球</td><td data-label="手がかりの検査">JAK2（真性多血症の95%以上）、CALR、MPL</td><td data-label="代表的な治療">血栓症の予防が治療の主眼（真性多血症、本態性血小板血症）</td><td data-label="注意する点">血栓症（真性多血症と本態性血小板血症の主な死因）、出血<span class="src ext">JSH GL<wbr>2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#cml-mpn">②</a></td></tr>
+<tr><td class="rs-nw" data-label="病気"><b>ALL/LBL</b></td><td data-label="増える細胞">リンパ芽球（B細胞性とT細胞性）</td><td data-label="手がかりの検査">フローサイトメトリー（B：CD19、CD20、CD22／T：CD3）、フィラデルフィア染色体（成人の約25%）</td><td data-label="代表的な治療">寛解導入、地固め、維持と中枢神経の予防。Ph 陽性はチロシンキナーゼ阻害薬を併用。再発にブリナツモマブ、イノツズマブ オゾガマイシン、CAR-T</td><td data-label="注意する点">腫瘍崩壊症候群、L-アスパラギナーゼの膵炎と血栓、縦隔の腫瘤（T細胞性）、CAR-T と二重特異性抗体の毒性<span class="src ext">JSH GL<wbr>2024</span><span class="src ext">MSD 2026</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#all">②</a></td></tr>
+<tr><td class="rs-nw" data-label="病気"><b>CLL/SLL</b></td><td data-label="増える細胞">成熟した小型のB細胞（CD5、CD23 が陽性）</td><td data-label="手がかりの検査">フローサイトメトリー（CD5、CD19、CD20、CD23）</td><td data-label="代表的な治療">早期で症状と活動性の病態（進む血球減少など）が無ければ経過観察。治療は BTK 阻害薬、ベネトクラクスなど</td><td data-label="注意する点">低ガンマグロブリン血症と感染、自己免疫性溶血、リヒター症候群（急に進む型への転化）、BTK 阻害薬の心房細動と出血<span class="src ext">JSH GL<wbr>2024</span><span class="src ext">MSD 2026</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#cll">②</a></td></tr>
+<tr><td class="rs-nw" data-label="病気"><b>FL</b></td><td data-label="増える細胞">成熟B細胞</td><td data-label="手がかりの検査">リンパ節の生検</td><td data-label="代表的な治療">腫瘍量が少なく症状が無ければ経過観察。腫瘍量が多ければ抗 CD20 抗体と化学療法</td><td data-label="注意する点">進みの速い型への形質転換<span class="src ext">JSH GL<wbr>2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#indolent">③</a></td></tr>
+<tr><td class="rs-nw" data-label="病気"><b>DLBCL</b></td><td data-label="増える細胞">成熟B細胞</td><td data-label="手がかりの検査">生検、FDG-PET/CT による病期</td><td data-label="代表的な治療">R-CHOP、Pola-R-CHP。再発に CAR-T、救援化学療法と自家移植、二重特異性抗体</td><td data-label="注意する点">縦隔や腹部の腫瘤による圧迫、中枢神経への再発、CAR-T と二重特異性抗体の CRS と ICANS<span class="src ext">JSH GL<wbr>2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#dlbcl">③</a></td></tr>
+<tr><td class="rs-nw" data-label="病気"><b>BL</b></td><td data-label="増える細胞">成熟B細胞（胚中心B細胞）</td><td data-label="手がかりの検査">生検（Ki-67 陽性95%以上、MYC の転座）</td><td data-label="代表的な治療">強い多剤化学療法（DA-EPOCH-R など）と中枢神経の予防</td><td data-label="注意する点">腫瘍崩壊症候群（高リスク）<span class="src ext">JSH GL<wbr>2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#burkitt">③</a></td></tr>
+<tr><td class="rs-nw" data-label="病気"><b>HL</b></td><td data-label="増える細胞">リード・シュテルンベルク細胞（B細胞の系統）</td><td data-label="手がかりの検査">生検（CD30、CD15）</td><td data-label="代表的な治療">ABVD、BV-AVD、N-AVD、放射線</td><td data-label="注意する点">ブレオマイシンの肺毒性。晩期の心血管障害と二次がん<span class="src ext">JSH GL<wbr>2024</span><span class="src ext">MSD 2026</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#hodgkin">③</a></td></tr>
+<tr><td class="rs-nw" data-label="病気"><b>PTCL</b></td><td data-label="増える細胞">成熟T細胞</td><td data-label="手がかりの検査">生検</td><td data-label="代表的な治療">CHOP 系の化学療法。CD30 陽性ならブレンツキシマブ ベドチン併用 CHP</td><td data-label="注意する点">HLH のきっかけ、感染<span class="src ext">JSH GL<wbr>2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#t-nk">③</a></td></tr>
+<tr><td class="rs-nw" data-label="病気"><b>ATL</b></td><td data-label="増える細胞">成熟T細胞（花細胞）</td><td data-label="手がかりの検査">花細胞、HTLV-1 抗体</td><td data-label="代表的な治療">急性型、リンパ腫型と予後不良因子のある慢性型は多剤化学療法、モガムリズマブ、同種移植。くすぶり型と予後不良因子の無い慢性型は、進行するまで経過観察</td><td data-label="注意する点">高カルシウム血症、日和見感染<span class="src ext">JSH GL<wbr>2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-lymphoma/#atl">③</a></td></tr>
+<tr><td class="rs-nw" data-label="病気"><b>MM</b></td><td data-label="増える細胞">形質細胞</td><td data-label="手がかりの検査">蛋白電気泳動と免疫固定法、遊離軽鎖、骨髄（クローン性形質細胞10%以上に CRAB か SLiM を合わせて診断）</td><td data-label="代表的な治療">抗 CD38 抗体を入れた4剤（D-VRd など）。移植ができる患者は自家移植と維持療法。再発に BCMA を狙う CAR-T と二重特異性抗体</td><td data-label="注意する点">高カルシウム血症、円柱腎症の急性腎障害、感染、脊髄圧迫、二重特異性抗体の CRS<span class="src ext">JSH GL<wbr>2024</span><span class="src ext">MSD 2026</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-myeloma/#what">④</a></td></tr>
+<tr><td class="rs-nw" data-label="病気"><b>AL</b></td><td data-label="増える細胞">形質細胞（量は少ないことが多い）</td><td data-label="手がかりの検査">組織のコンゴーレッド染色と型の決定、遊離軽鎖、NT-proBNP とトロポニン（病期）</td><td data-label="代表的な治療">ダラツムマブとボルテゾミブ、シクロホスファミド、デキサメタゾン。選んだ患者で自家移植</td><td data-label="注意する点">心不全、不整脈と伝導障害、低血圧、出血（後天性の第 X 因子欠乏）<span class="src ext">JSH GL<wbr>2024</span><span class="src ext">Kastritis NEJM<wbr>2021</span><span class="src ext">Sanchorawala NEJM<wbr>2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-myeloma/#al">④</a></td></tr>
+<tr><td class="rs-nw" data-label="病気"><b>WM</b></td><td data-label="増える細胞">リンパ形質細胞（B細胞から形質細胞の手前）</td><td data-label="手がかりの検査">IgM の M蛋白、MYD88 の変異（約90%）</td><td data-label="代表的な治療">症状が出てから治療。リツキシマブとベンダムスチン、BTK 阻害薬など</td><td data-label="注意する点">過粘稠度症候群（血漿交換）<span class="src ext">JSH GL<wbr>2024</span></td><td data-label="各論" class="rs-nw"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-myeloma/#wm">④</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -4578,27 +4676,28 @@ figure.cx-hemap {
 <p>薬の作用と毒性は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#map">各論⑤</a>で、表の右の列にある合併症の対応は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#map">各論⑥</a>で学べます。</p>
 
 <h3 id="regimens">レジメンの早見表</h3>
-<p class="rd-lead">代表的なレジメン（薬の組み合わせ）を1行ずつ並べました（表2）。ICU で問題になる毒性と、標準に入った根拠は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#regimens">各論⑤の表4</a>にあります。</p>
+<p class="rd-lead rd-one">代表的なレジメン（薬の組み合わせ）を1行ずつ並べました（表2）。</p>
+<p data-lead-rest="1">ICU で問題になる毒性と、標準に入った根拠は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#regimens">各論⑤の表4</a>にあります。</p>
 <div class="tablewrap">
-<table class="wide dg-reg rs-cards st-one">
+<table class="wide dg-reg rs-cards st-one tb">
 <caption>表2｜レジメンの早見表（毒性と根拠は各論⑤の表4）</caption>
 <thead><tr><th>レジメン</th><th>中身</th><th>対象</th><th>周期</th></tr></thead>
 <tbody>
-<tr><td class="rs-nw"><b>7+3</b></td><td data-label="中身">シタラビン（7日）とアントラサイクリン（ダウノルビシンかイダルビシン、3日）</td><td data-label="対象">AML の寛解導入</td><td data-label="周期">1コース（必要なら2回目）</td></tr>
-<tr><td class="rs-nw"><b>大量シタラビン</b></td><td data-label="中身">シタラビンを大量に</td><td data-label="対象">AML の地固め（良好群）</td><td data-label="周期">3〜4コース</td></tr>
-<tr><td class="rs-nw"><b>アザシチジンとベネトクラクス</b></td><td data-label="中身">低メチル化薬と BCL-2 阻害薬</td><td data-label="対象">強い治療に向かない AML</td><td data-label="周期">28日ごと</td></tr>
-<tr><td class="rs-nw"><b>ATRA と亜ヒ酸、ATRA と化学療法</b></td><td data-label="中身">成熟を進める薬（とアントラサイクリン）</td><td data-label="対象">APL</td><td data-label="周期">寛解導入、地固め</td></tr>
-<tr><td class="rs-nw"><b>hyper-CVAD など</b></td><td data-label="中身">シクロホスファミド、ビンクリスチン、ドキソルビシン、デキサメタゾンを使う多剤</td><td data-label="対象">ALL</td><td data-label="周期">寛解導入から維持まで年の単位</td></tr>
-<tr><td class="rs-nw"><b>R-CHOP</b></td><td data-label="中身">リツキシマブ、シクロホスファミド、ドキソルビシン、ビンクリスチン、プレドニゾロン</td><td data-label="対象">DLBCL</td><td data-label="周期">21日ごとに6コース</td></tr>
-<tr><td class="rs-nw"><b>Pola-R-CHP</b></td><td data-label="中身">R-CHOP のビンクリスチンをポラツズマブ ベドチンに替える</td><td data-label="対象">DLBCL（中間から高リスク）</td><td data-label="周期">21日ごとに6コースと、リツキシマブだけを2コース</td></tr>
-<tr><td class="rs-nw"><b>BR</b></td><td data-label="中身">ベンダムスチンとリツキシマブ</td><td data-label="対象">低悪性度のリンパ腫など</td><td data-label="周期">21〜28日ごと</td></tr>
-<tr><td class="rs-nw"><b>ABVD</b></td><td data-label="中身">ドキソルビシン、ブレオマイシン、ビンブラスチン、ダカルバジン</td><td data-label="対象">ホジキンリンパ腫</td><td data-label="周期">28日ごと（1日目と15日目）</td></tr>
-<tr><td class="rs-nw"><b>BV-AVD</b></td><td data-label="中身">ブレオマイシンをブレンツキシマブ ベドチンに替える</td><td data-label="対象">進行期のホジキンリンパ腫</td><td data-label="周期">28日ごとに6コースまで</td></tr>
-<tr><td class="rs-nw"><b>N-AVD</b></td><td data-label="中身">ニボルマブと AVD</td><td data-label="対象">進行期のホジキンリンパ腫</td><td data-label="周期">28日ごと</td></tr>
-<tr><td class="rs-nw"><b>VRd</b></td><td data-label="中身">ボルテゾミブ、レナリドミド、デキサメタゾン</td><td data-label="対象">多発性骨髄腫</td><td data-label="周期">21日ごと</td></tr>
-<tr><td class="rs-nw"><b>D-VRd</b></td><td data-label="中身">ダラツムマブと VRd</td><td data-label="対象">多発性骨髄腫（移植ができる患者、移植をしない患者）</td><td data-label="周期">28日ごと</td></tr>
-<tr><td class="rs-nw"><b>大量メルファランと自家移植</b></td><td data-label="中身">メルファランを大量に使い、自分の幹細胞で骨髄を戻す</td><td data-label="対象">多発性骨髄腫、（リンパ腫は BEAM など）</td><td data-label="周期">1回</td></tr>
-<tr><td class="rs-nw"><b>フルダラビンとシクロホスファミド</b></td><td data-label="中身">リンパ球を減らす前処置</td><td data-label="対象">CAR-T の前</td><td data-label="周期">投与の5〜3日前</td></tr>
+<tr><td class="rs-nw" data-label="レジメン"><b>7+3</b></td><td data-label="中身">シタラビン（7日）とアントラサイクリン（ダウノルビシンかイダルビシン、3日）</td><td data-label="対象">AML の寛解導入</td><td data-label="周期">1コース（必要なら2回目）</td></tr>
+<tr><td class="rs-nw" data-label="レジメン"><b>大量シタラビン</b></td><td data-label="中身">シタラビンを大量に</td><td data-label="対象">AML の地固め（良好群）</td><td data-label="周期">3〜4コース</td></tr>
+<tr><td class="rs-nw" data-label="レジメン"><b>アザシチジンとベネトクラクス</b></td><td data-label="中身">低メチル化薬と BCL-2 阻害薬</td><td data-label="対象">強い治療に向かない AML</td><td data-label="周期">28日ごと</td></tr>
+<tr><td class="rs-nw" data-label="レジメン"><b>ATRA と亜ヒ酸、ATRA と化学療法</b></td><td data-label="中身">成熟を進める薬（とアントラサイクリン）</td><td data-label="対象">APL</td><td data-label="周期">寛解導入、地固め</td></tr>
+<tr><td class="rs-nw" data-label="レジメン"><b>hyper-CVAD など</b></td><td data-label="中身">シクロホスファミド、ビンクリスチン、ドキソルビシン、デキサメタゾンを使う多剤</td><td data-label="対象">ALL</td><td data-label="周期">寛解導入から維持まで年の単位</td></tr>
+<tr><td class="rs-nw" data-label="レジメン"><b>R-CHOP</b></td><td data-label="中身">リツキシマブ、シクロホスファミド、ドキソルビシン、ビンクリスチン、プレドニゾロン</td><td data-label="対象">DLBCL</td><td data-label="周期">21日ごとに6コース</td></tr>
+<tr><td class="rs-nw" data-label="レジメン"><b>Pola-R-CHP</b></td><td data-label="中身">R-CHOP のビンクリスチンをポラツズマブ ベドチンに替える</td><td data-label="対象">DLBCL（中間から高リスク）</td><td data-label="周期">21日ごとに6コースと、リツキシマブだけを2コース</td></tr>
+<tr><td class="rs-nw" data-label="レジメン"><b>BR</b></td><td data-label="中身">ベンダムスチンとリツキシマブ</td><td data-label="対象">低悪性度のリンパ腫など</td><td data-label="周期">21〜28日ごと</td></tr>
+<tr><td class="rs-nw" data-label="レジメン"><b>ABVD</b></td><td data-label="中身">ドキソルビシン、ブレオマイシン、ビンブラスチン、ダカルバジン</td><td data-label="対象">ホジキンリンパ腫</td><td data-label="周期">28日ごと（1日目と15日目）</td></tr>
+<tr><td class="rs-nw" data-label="レジメン"><b>BV-AVD</b></td><td data-label="中身">ブレオマイシンをブレンツキシマブ ベドチンに替える</td><td data-label="対象">進行期のホジキンリンパ腫</td><td data-label="周期">28日ごとに6コースまで</td></tr>
+<tr><td class="rs-nw" data-label="レジメン"><b>N-AVD</b></td><td data-label="中身">ニボルマブと AVD</td><td data-label="対象">進行期のホジキンリンパ腫</td><td data-label="周期">28日ごと</td></tr>
+<tr><td class="rs-nw" data-label="レジメン"><b>VRd</b></td><td data-label="中身">ボルテゾミブ、レナリドミド、デキサメタゾン</td><td data-label="対象">多発性骨髄腫</td><td data-label="周期">21日ごと</td></tr>
+<tr><td class="rs-nw" data-label="レジメン"><b>D-VRd</b></td><td data-label="中身">ダラツムマブと VRd</td><td data-label="対象">多発性骨髄腫（移植ができる患者、移植をしない患者）</td><td data-label="周期">28日ごと</td></tr>
+<tr><td class="rs-nw" data-label="レジメン"><b>大量メルファランと自家移植</b></td><td data-label="中身">メルファランを大量に使い、自分の幹細胞で骨髄を戻す</td><td data-label="対象">多発性骨髄腫、（リンパ腫は BEAM など）</td><td data-label="周期">1回</td></tr>
+<tr><td class="rs-nw" data-label="レジメン"><b>フルダラビンとシクロホスファミド</b></td><td data-label="中身">リンパ球を減らす前処置</td><td data-label="対象">CAR-T の前</td><td data-label="周期">投与の5〜3日前</td></tr>
 </tbody>
 </table>
 </div>
@@ -4610,16 +4709,16 @@ figure.cx-hemap {
 <h2 id="related">ほかの資料との分担</h2>
 <p class="rd-open1">この教科書に書いていないことが3つあります。輸血の閾値と抗凝固薬の量と血漿交換の手順で、次の資料にあります。</p>
 <div class="tablewrap">
-<table class="wide rs-cards st-one">
+<table class="wide rs-cards st-one tb">
 <caption>ほかの資料に書いてあること</caption>
 <thead><tr><th>資料</th><th>書いてあること</th><th>この教科書との分け方</th></tr></thead>
 <tbody>
-<tr><td><b><a href="https://hiro-oka.github.io/icu-masterclass/resident-transfusion/">ICU の輸血戦略</a></b></td><td data-label="書いてあること">赤血球、血小板、血漿の閾値と製剤の基本、輸血反応、大量輸血</td><td data-label="この教科書との分け方">閾値の比較表はこちら。血液腫瘍の患者の目安は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#transfusion">⑦ §8</a>、血小板減少の原因ごとの考え方は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#transfusion">⑧ 2-6</a></td></tr>
-<tr><td><b><a href="https://hiro-oka.github.io/icu-masterclass/resident-anticoagulation/">抗凝固・VTE予防・HIT</a></b></td><td data-label="書いてあること">HIT の治療（薬の量、病期、期間）、VTE の予防</td><td data-label="この教科書との分け方"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#hit">⑧ §3</a> は HIT の見分け方と最初の対応</td></tr>
-<tr><td><b><a href="https://hiro-oka.github.io/icu-masterclass/resident-plasma-exchange/">血漿交換（TPE）</a></b></td><td data-label="書いてあること">血漿交換の手順、置換液、合併症、適応の一覧</td><td data-label="この教科書との分け方">TTP の診断と治療の全体は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#ttp">⑧ §6</a>、過粘稠度症候群は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#hyperviscosity">⑥ §16</a></td></tr>
-<tr><td><b><a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-immunocompromised/">感染症の教科書 ⑤ 免疫不全の感染症</a></b></td><td data-label="書いてあること">血液腫瘍に限らない免疫不全の感染、真菌の検査の読み方</td><td data-label="この教科書との分け方">発熱性好中球減少症の初期対応は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#fn">⑥ §2</a>、予防は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#supportive">⑤ §12</a></td></tr>
-<tr><td><b><a href="https://hiro-oka.github.io/icu-masterclass/resident-frailty/">フレイルと高齢重症患者</a></b></td><td data-label="書いてあること">フレイルの尺度の付け方</td><td data-label="この教科書との分け方">血液腫瘍の患者のフレイルと転帰は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#outcome">⑦ §2</a></td></tr>
-<tr><td><b><a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/">ICU の臨床倫理と終末期の意思決定</a></b></td><td data-label="書いてあること">話し合いの進め方、治療の差し控えと中止</td><td data-label="この教科書との分け方">血液腫瘍の患者での治療の上限は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#goals">⑦ §6</a></td></tr>
+<tr><td data-label="資料"><b><a href="https://hiro-oka.github.io/icu-masterclass/resident-transfusion/">ICU の輸血戦略</a></b></td><td data-label="書いてあること">赤血球、血小板、血漿の閾値と製剤の基本、輸血反応、大量輸血</td><td data-label="この教科書との分け方">閾値の比較表はこちら。血液腫瘍の患者の目安は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#transfusion">⑦ §8</a>、血小板減少の原因ごとの考え方は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#transfusion">⑧ 2-6</a></td></tr>
+<tr><td data-label="資料"><b><a href="https://hiro-oka.github.io/icu-masterclass/resident-anticoagulation/">抗凝固・VTE予防・HIT</a></b></td><td data-label="書いてあること">HIT の治療（薬の量、病期、期間）、VTE の予防</td><td data-label="この教科書との分け方"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#hit">⑧ §3</a> は HIT の見分け方と最初の対応</td></tr>
+<tr><td data-label="資料"><b><a href="https://hiro-oka.github.io/icu-masterclass/resident-plasma-exchange/">血漿交換（TPE）</a></b></td><td data-label="書いてあること">血漿交換の手順、置換液、合併症、適応の一覧</td><td data-label="この教科書との分け方">TTP の診断と治療の全体は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#ttp">⑧ §6</a>、過粘稠度症候群は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#hyperviscosity">⑥ §16</a></td></tr>
+<tr><td data-label="資料"><b><a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-immunocompromised/">感染症の教科書 ⑤ 免疫不全の感染症</a></b></td><td data-label="書いてあること">血液腫瘍に限らない免疫不全の感染、真菌の検査の読み方</td><td data-label="この教科書との分け方">発熱性好中球減少症の初期対応は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#fn">⑥ §2</a>、予防は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#supportive">⑤ §12</a></td></tr>
+<tr><td data-label="資料"><b><a href="https://hiro-oka.github.io/icu-masterclass/resident-frailty/">フレイルと高齢重症患者</a></b></td><td data-label="書いてあること">フレイルの尺度の付け方</td><td data-label="この教科書との分け方">血液腫瘍の患者のフレイルと転帰は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#outcome">⑦ §2</a></td></tr>
+<tr><td data-label="資料"><b><a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics/">ICU の臨床倫理と終末期の意思決定</a></b></td><td data-label="書いてあること">話し合いの進め方、治療の差し控えと中止</td><td data-label="この教科書との分け方">血液腫瘍の患者での治療の上限は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#goals">⑦ §6</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -4631,152 +4730,152 @@ figure.cx-hemap {
 <p class="rd-open1">教科書全体で使う略語をまとめました（表3）。各論では本文の初出でも説明します。</p>
 <details class="hm-abd"><summary>略語と用語の一覧を開く（142語。印刷では開いた状態で出ます）</summary>
 <div class="tablewrap">
-<table class="wide hm-ab rs-cards st-one">
+<table class="wide hm-ab rs-cards st-one tb">
 <caption>表3｜略語と用語</caption>
 <thead><tr><th>略語</th><th>英語</th><th>意味</th></tr></thead>
 <tbody>
-<tr><td class="rs-nw"><b>ABVD</b></td><td data-label="英語" lang="en">doxorubicin（Adriamycin）, bleomycin, vinblastine, dacarbazine</td><td data-label="意味">ホジキンリンパ腫の代表的な4剤の組み合わせ</td></tr>
-<tr><td class="rs-nw"><b>ADAMTS13</b></td><td data-label="英語" lang="en">a disintegrin and metalloproteinase with thrombospondin type 1 motifs, member 13</td><td data-label="意味">von Willebrand 因子を切って小さくする酵素。10% 未満なら TTP</td></tr>
-<tr><td class="rs-nw"><b>ADC</b></td><td data-label="英語" lang="en">antibody-drug conjugate</td><td data-label="意味">抗体薬物複合体。抗体に抗がん剤を付けた薬</td></tr>
-<tr><td class="rs-nw"><b>AITL</b></td><td data-label="英語" lang="en">angioimmunoblastic T-cell lymphoma</td><td data-label="意味">血管免疫芽球性T細胞リンパ腫</td></tr>
-<tr><td class="rs-nw"><b>AL アミロイドーシス</b></td><td data-label="英語" lang="en">amyloid light-chain amyloidosis</td><td data-label="意味">免疫グロブリンの軽鎖がアミロイドになって臓器にたまる病気</td></tr>
-<tr><td class="rs-nw"><b>ALCL</b></td><td data-label="英語" lang="en">anaplastic large cell lymphoma</td><td data-label="意味">未分化大細胞型リンパ腫。ALK 陽性と陰性がある</td></tr>
-<tr><td class="rs-nw"><b>ALK</b></td><td data-label="英語" lang="en">anaplastic lymphoma kinase</td><td data-label="意味">未分化リンパ腫キナーゼ。ALCL の一部で陽性になる遺伝子と蛋白</td></tr>
-<tr><td class="rs-nw"><b>ALL</b></td><td data-label="英語" lang="en">acute lymphoblastic leukemia</td><td data-label="意味">急性リンパ芽球性白血病</td></tr>
-<tr><td class="rs-nw"><b>AML</b></td><td data-label="英語" lang="en">acute myeloid leukemia</td><td data-label="意味">急性骨髄性白血病</td></tr>
-<tr><td class="rs-nw"><b>APL</b></td><td data-label="英語" lang="en">acute promyelocytic leukemia</td><td data-label="意味">急性前骨髄球性白血病</td></tr>
-<tr><td class="rs-nw"><b>ASTCT</b></td><td data-label="英語" lang="en">American Society for Transplantation and Cellular Therapy</td><td data-label="意味">米国移植細胞治療学会。CRS と ICANS の重症度の基準</td></tr>
-<tr><td class="rs-nw"><b>ATG</b></td><td data-label="英語" lang="en">anti-thymocyte globulin</td><td data-label="意味">抗胸腺細胞グロブリン</td></tr>
-<tr><td class="rs-nw"><b>ATL</b></td><td data-label="英語" lang="en">adult T-cell leukemia-lymphoma</td><td data-label="意味">成人T細胞白血病・リンパ腫。HTLV-1 による</td></tr>
-<tr><td class="rs-nw"><b>ATO</b></td><td data-label="英語" lang="en">arsenic trioxide</td><td data-label="意味">亜ヒ酸（三酸化ヒ素）。APL の細胞を成熟させ、細胞死に導く薬</td></tr>
-<tr><td class="rs-nw"><b>ATRA</b></td><td data-label="英語" lang="en">all-trans retinoic acid</td><td data-label="意味">全トランス型レチノイン酸。APL の細胞を成熟させる薬</td></tr>
-<tr><td class="rs-nw"><b>AVD</b></td><td data-label="英語" lang="en">doxorubicin（Adriamycin）, vinblastine, dacarbazine</td><td data-label="意味">ABVD からブレオマイシンを除いた3剤</td></tr>
-<tr><td class="rs-nw"><b>BCL-2</b></td><td data-label="英語" lang="en">B-cell lymphoma 2</td><td data-label="意味">細胞死を止める蛋白。ベネトクラクスの標的</td></tr>
-<tr><td class="rs-nw"><b>BCMA</b></td><td data-label="英語" lang="en">B-cell maturation antigen</td><td data-label="意味">骨髄腫の細胞の表面の目印。CAR-T と二重特異性抗体の標的</td></tr>
-<tr><td class="rs-nw"><b>BL</b></td><td data-label="英語" lang="en">Burkitt lymphoma</td><td data-label="意味">バーキットリンパ腫</td></tr>
-<tr><td class="rs-nw"><b>BOS</b></td><td data-label="英語" lang="en">bronchiolitis obliterans syndrome</td><td data-label="意味">閉塞性細気管支炎症候群</td></tr>
-<tr><td class="rs-nw"><b>BR</b></td><td data-label="英語" lang="en">bendamustine, rituximab</td><td data-label="意味">ベンダムスチンとリツキシマブの組み合わせ</td></tr>
-<tr><td class="rs-nw"><b>BTK</b></td><td data-label="英語" lang="en">Bruton&#x27;s tyrosine kinase</td><td data-label="意味">B細胞の増殖の信号を伝える酵素。CLL などの薬の標的</td></tr>
-<tr><td class="rs-nw"><b>BV</b></td><td data-label="英語" lang="en">brentuximab vedotin</td><td data-label="意味">ブレンツキシマブ ベドチン。CD30 を標的にする抗体薬物複合体</td></tr>
-<tr><td class="rs-nw"><b>BV-AVD／N-AVD</b></td><td data-label="英語" lang="en">brentuximab vedotin／nivolumab plus AVD</td><td data-label="意味">AVD にブレンツキシマブ ベドチンかニボルマブを足した、進行期ホジキンリンパ腫の組み合わせ</td></tr>
-<tr><td class="rs-nw"><b>CAEBV</b></td><td data-label="英語" lang="en">chronic active Epstein-Barr virus infection</td><td data-label="意味">慢性活動性 EB ウイルス感染症。EBV 関連 T・NK リンパ増殖症の一部</td></tr>
-<tr><td class="rs-nw"><b>CAM</b></td><td data-label="英語" lang="en">Classification Advancement Meeting</td><td data-label="意味">WHO 第5版と ICC を1つの分類に戻すための会合。2026年に勧告を出した</td></tr>
-<tr><td class="rs-nw"><b>CAR-T</b></td><td data-label="英語" lang="en">chimeric antigen receptor T cell</td><td data-label="意味">キメラ抗原受容体T細胞療法。患者のT細胞に腫瘍の目印を認識させて戻す</td></tr>
-<tr><td class="rs-nw"><b>CCI</b></td><td data-label="英語" lang="en">corrected count increment</td><td data-label="意味">補正した血小板の増加数。血小板輸血が効いたかを見る</td></tr>
-<tr><td class="rs-nw"><b>CCUS</b></td><td data-label="英語" lang="en">clonal cytopenia of undetermined significance</td><td data-label="意味">意義不明のクローン性血球減少症</td></tr>
-<tr><td class="rs-nw"><b>CD</b></td><td data-label="英語" lang="en">cluster of differentiation</td><td data-label="意味">細胞の表面の目印に付けた番号</td></tr>
-<tr><td class="rs-nw"><b>CFS</b></td><td data-label="英語" lang="en">Clinical Frailty Scale</td><td data-label="意味">臨床フレイル尺度（1〜9）</td></tr>
-<tr><td class="rs-nw"><b>CHIP</b></td><td data-label="英語" lang="en">clonal hematopoiesis of indeterminate potential</td><td data-label="意味">病気のない人に見つかる、遺伝子の変異をもつ血球の集団</td></tr>
-<tr><td class="rs-nw"><b>CHOP／CHP</b></td><td data-label="英語" lang="en">cyclophosphamide, doxorubicin（hydroxydaunorubicin）, vincristine（Oncovin）, prednisolone</td><td data-label="意味">リンパ腫の代表的な4剤の組み合わせ。CHP はビンクリスチンを除いたもの</td></tr>
-<tr><td class="rs-nw"><b>CLL</b></td><td data-label="英語" lang="en">chronic lymphocytic leukemia</td><td data-label="意味">慢性リンパ性白血病</td></tr>
-<tr><td class="rs-nw"><b>CML</b></td><td data-label="英語" lang="en">chronic myeloid leukemia</td><td data-label="意味">慢性骨髄性白血病</td></tr>
-<tr><td class="rs-nw"><b>CMML</b></td><td data-label="英語" lang="en">chronic myelomonocytic leukemia</td><td data-label="意味">慢性骨髄単球性白血病。MDS と骨髄増殖性腫瘍の両方の性質をもつ</td></tr>
-<tr><td class="rs-nw"><b>CMR</b></td><td data-label="英語" lang="en">complete metabolic response</td><td data-label="意味">代謝的完全奏効。PET の5段階で1〜3</td></tr>
-<tr><td class="rs-nw"><b>CPX-351</b></td><td data-label="英語" lang="en">liposomal daunorubicin and cytarabine</td><td data-label="意味">ダウノルビシンとシタラビンを一定の比で包んだリポソーム製剤</td></tr>
-<tr><td class="rs-nw"><b>CR</b></td><td data-label="英語" lang="en">complete remission</td><td data-label="意味">完全寛解。病気ごとの基準を満たし、形の検査で腫瘍が見えなくなった状態。治癒とは違う</td></tr>
-<tr><td class="rs-nw"><b>CRh／CRi</b></td><td data-label="英語" lang="en">CR with partial／incomplete hematologic recovery</td><td data-label="意味">血球の回復が部分的／不十分な完全寛解</td></tr>
-<tr><td class="rs-nw"><b>CRS</b></td><td data-label="英語" lang="en">cytokine release syndrome</td><td data-label="意味">サイトカイン放出症候群。CAR-T や二重特異性抗体のあとの発熱、低血圧、低酸素</td></tr>
-<tr><td class="rs-nw"><b>D-VRd</b></td><td data-label="英語" lang="en">daratumumab, bortezomib, lenalidomide, dexamethasone</td><td data-label="意味">骨髄腫の4剤の寛解導入</td></tr>
-<tr><td class="rs-nw"><b>DA-EPOCH-R</b></td><td data-label="英語" lang="en">dose-adjusted etoposide, prednisolone, vincristine, cyclophosphamide, doxorubicin, rituximab</td><td data-label="意味">用量を調節する6剤の組み合わせ</td></tr>
-<tr><td class="rs-nw"><b>DAH</b></td><td data-label="英語" lang="en">diffuse alveolar hemorrhage</td><td data-label="意味">びまん性肺胞出血</td></tr>
-<tr><td class="rs-nw"><b>Deauville</b></td><td data-label="英語" lang="en">Deauville 5-point scale</td><td data-label="意味">PET の取り込みを縦隔と肝臓を物差しに5段階で判定する方法</td></tr>
-<tr><td class="rs-nw"><b>DIC</b></td><td data-label="英語" lang="en">disseminated intravascular coagulation</td><td data-label="意味">播種性血管内凝固</td></tr>
-<tr><td class="rs-nw"><b>DLBCL</b></td><td data-label="英語" lang="en">diffuse large B-cell lymphoma</td><td data-label="意味">びまん性大細胞型B細胞リンパ腫</td></tr>
-<tr><td class="rs-nw"><b>EBMT</b></td><td data-label="英語" lang="en">European Society for Blood and Marrow Transplantation</td><td data-label="意味">欧州血液骨髄移植学会</td></tr>
-<tr><td class="rs-nw"><b>EBV</b></td><td data-label="英語" lang="en">Epstein-Barr virus</td><td data-label="意味">エプスタイン・バーウイルス</td></tr>
-<tr><td class="rs-nw"><b>ECOG PS</b></td><td data-label="英語" lang="en">Eastern Cooperative Oncology Group performance status</td><td data-label="意味">日常生活がどれだけ自分でできるかの尺度</td></tr>
-<tr><td class="rs-nw"><b>ELN</b></td><td data-label="英語" lang="en">European LeukemiaNet</td><td data-label="意味">欧州の白血病の専門家の集まり。AML のリスク群と効果判定の基準を出している</td></tr>
-<tr><td class="rs-nw"><b>ENKL</b></td><td data-label="英語" lang="en">extranodal NK/T-cell lymphoma, nasal type</td><td data-label="意味">節外性 NK/T 細胞リンパ腫・鼻型。EBV が関わる。WHO 第5版（2022）は名前から「鼻型」を外した</td></tr>
-<tr><td class="rs-nw"><b>FAB</b></td><td data-label="英語" lang="en">French-American-British</td><td data-label="意味">形で分けた古い白血病の分類</td></tr>
-<tr><td class="rs-nw"><b>FDG-PET/CT</b></td><td data-label="英語" lang="en">fluorodeoxyglucose positron emission tomography / computed tomography</td><td data-label="意味">ブドウ糖に似た薬で腫瘍の代謝を写す検査と CT を合わせたもの</td></tr>
-<tr><td class="rs-nw"><b>FISH</b></td><td data-label="英語" lang="en">fluorescence in situ hybridization</td><td data-label="意味">特定の染色体の異常を蛍光の目印で見る検査</td></tr>
-<tr><td class="rs-nw"><b>FL</b></td><td data-label="英語" lang="en">follicular lymphoma</td><td data-label="意味">濾胞性リンパ腫</td></tr>
-<tr><td class="rs-nw"><b>FLC</b></td><td data-label="英語" lang="en">free light chain</td><td data-label="意味">遊離軽鎖。重鎖とつながらずに血液に出た免疫グロブリンの軽鎖（κ か λ）</td></tr>
-<tr><td class="rs-nw"><b>FLT3</b></td><td data-label="英語" lang="en">FMS-like tyrosine kinase 3</td><td data-label="意味">FMS 様チロシンキナーゼ3。AML で変異が多く、阻害薬の標的</td></tr>
-<tr><td class="rs-nw"><b>FN</b></td><td data-label="英語" lang="en">febrile neutropenia</td><td data-label="意味">発熱性好中球減少症。好中球が少ない患者の発熱</td></tr>
-<tr><td class="rs-nw"><b>G-CSF</b></td><td data-label="英語" lang="en">granulocyte colony-stimulating factor</td><td data-label="意味">顆粒球コロニー刺激因子。好中球の回復を早める</td></tr>
-<tr><td class="rs-nw"><b>GPRC5D</b></td><td data-label="英語" lang="en">G protein-coupled receptor class C group 5 member D</td><td data-label="意味">骨髄腫の細胞に多い目印。タルクエタマブの標的</td></tr>
-<tr><td class="rs-nw"><b>GVHD</b></td><td data-label="英語" lang="en">graft-versus-host disease</td><td data-label="意味">移植片対宿主病。同種移植のドナーの免疫が患者の体を攻撃する</td></tr>
-<tr><td class="rs-nw"><b>GVL</b></td><td data-label="英語" lang="en">graft-versus-leukemia</td><td data-label="意味">移植片対白血病。ドナーの免疫が腫瘍を攻撃する効果</td></tr>
-<tr><td class="rs-nw"><b>HCT-CI</b></td><td data-label="英語" lang="en">Hematopoietic Cell Transplantation-specific Comorbidity Index</td><td data-label="意味">移植前の併存疾患の物差し</td></tr>
-<tr><td class="rs-nw"><b>HGBL</b></td><td data-label="英語" lang="en">high-grade B-cell lymphoma</td><td data-label="意味">高悪性度B細胞リンパ腫。DLBCL とバーキットの中間</td></tr>
-<tr><td class="rs-nw"><b>HIT</b></td><td data-label="英語" lang="en">heparin-induced thrombocytopenia</td><td data-label="意味">ヘパリン起因性血小板減少症。ヘパリンと PF4 の複合体への抗体が血小板を活性化し、血栓を起こす</td></tr>
-<tr><td class="rs-nw"><b>HL</b></td><td data-label="英語" lang="en">Hodgkin lymphoma</td><td data-label="意味">ホジキンリンパ腫</td></tr>
-<tr><td class="rs-nw"><b>HLH</b></td><td data-label="英語" lang="en">hemophagocytic lymphohistiocytosis</td><td data-label="意味">血球貪食症候群。免疫の暴走で高熱、血球減少、臓器障害が起こる</td></tr>
-<tr><td class="rs-nw"><b>HSCT</b></td><td data-label="英語" lang="en">hematopoietic stem cell transplantation</td><td data-label="意味">造血幹細胞移植</td></tr>
-<tr><td class="rs-nw"><b>HTLV-1</b></td><td data-label="英語" lang="en">human T-cell leukemia virus type 1</td><td data-label="意味">ヒトT細胞白血病ウイルス1型</td></tr>
-<tr><td class="rs-nw"><b>HUS／aHUS</b></td><td data-label="英語" lang="en">hemolytic uremic syndrome／atypical HUS</td><td data-label="意味">溶血性尿毒症症候群。多くは腸管出血性大腸菌（STEC）による。補体の異常によるものを非典型（aHUS）、補体介在性 HUS と呼ぶ</td></tr>
-<tr><td class="rs-nw"><b>ICAHT</b></td><td data-label="英語" lang="en">immune effector cell-associated hematotoxicity</td><td data-label="意味">免疫エフェクター細胞関連の血液毒性。CAR-T のあとの血球減少</td></tr>
-<tr><td class="rs-nw"><b>ICANS</b></td><td data-label="英語" lang="en">immune effector cell-associated neurotoxicity syndrome</td><td data-label="意味">免疫エフェクター細胞関連神経毒性症候群</td></tr>
-<tr><td class="rs-nw"><b>ICC</b></td><td data-label="英語" lang="en">International Consensus Classification</td><td data-label="意味">2022年の国際コンセンサス分類</td></tr>
-<tr><td class="rs-nw"><b>ICI</b></td><td data-label="英語" lang="en">immune checkpoint inhibitor</td><td data-label="意味">免疫チェックポイント阻害薬</td></tr>
-<tr><td class="rs-nw"><b>IDH1／IDH2</b></td><td data-label="英語" lang="en">isocitrate dehydrogenase 1／2</td><td data-label="意味">イソクエン酸脱水素酵素。AML の変異と阻害薬の標的</td></tr>
-<tr><td class="rs-nw"><b>IEC-HS</b></td><td data-label="英語" lang="en">immune effector cell-associated hemophagocytic lymphohistiocytosis-like syndrome</td><td data-label="意味">免疫エフェクター細胞関連の HLH 様症候群。CAR-T などのあとに起こる</td></tr>
-<tr><td class="rs-nw"><b>IMWG</b></td><td data-label="英語" lang="en">International Myeloma Working Group</td><td data-label="意味">国際骨髄腫ワーキンググループ</td></tr>
-<tr><td class="rs-nw"><b>IPI</b></td><td data-label="英語" lang="en">International Prognostic Index</td><td data-label="意味">国際予後指標（リンパ腫）</td></tr>
-<tr><td class="rs-nw"><b>IPS</b></td><td data-label="英語" lang="en">idiopathic pneumonia syndrome</td><td data-label="意味">特発性肺炎症候群。移植後の、感染によらない肺障害</td></tr>
-<tr><td class="rs-nw"><b>IPSS-R／IPSS-M</b></td><td data-label="英語" lang="en">Revised／Molecular International Prognostic Scoring System</td><td data-label="意味">MDS の予後の物差し。M は遺伝子の変異を加えたもの</td></tr>
-<tr><td class="rs-nw"><b>ISS／R-ISS／R2-ISS</b></td><td data-label="英語" lang="en">(Revised／Second Revision) International Staging System</td><td data-label="意味">骨髄腫の病期。R2-ISS は点数で4群</td></tr>
-<tr><td class="rs-nw"><b>ISTH</b></td><td data-label="英語" lang="en">International Society on Thrombosis and Haemostasis</td><td data-label="意味">国際血栓止血学会。DIC の診断基準</td></tr>
-<tr><td class="rs-nw"><b>ITP</b></td><td data-label="英語" lang="en">immune thrombocytopenia</td><td data-label="意味">免疫性血小板減少症。自己抗体で血小板が壊される。ほかの原因を除いて診断する</td></tr>
-<tr><td class="rs-nw"><b>IVLBCL</b></td><td data-label="英語" lang="en">intravascular large B-cell lymphoma</td><td data-label="意味">血管内大細胞型B細胞リンパ腫。血管の中だけで増える</td></tr>
-<tr><td class="rs-nw"><b>iwCLL</b></td><td data-label="英語" lang="en">International Workshop on Chronic Lymphocytic Leukemia</td><td data-label="意味">国際 CLL ワークショップ。治療を始める基準と効果の判定</td></tr>
-<tr><td class="rs-nw"><b>JAAM</b></td><td data-label="英語" lang="en">Japanese Association for Acute Medicine</td><td data-label="意味">日本救急医学会。急性期 DIC の診断基準</td></tr>
-<tr><td class="rs-nw"><b>JAK2</b></td><td data-label="英語" lang="en">Janus kinase 2</td><td data-label="意味">ヤヌスキナーゼ2。骨髄増殖性腫瘍で変異が多い</td></tr>
-<tr><td class="rs-nw"><b>JIPAD</b></td><td data-label="英語" lang="en">Japanese Intensive care PAtient Database</td><td data-label="意味">日本の ICU 患者のデータベース</td></tr>
-<tr><td class="rs-nw"><b>JSTH</b></td><td data-label="英語" lang="en">Japanese Society on Thrombosis and Hemostasis</td><td data-label="意味">日本血栓止血学会。2017年版の DIC の診断基準</td></tr>
-<tr><td class="rs-nw"><b>KMT2A</b></td><td data-label="英語" lang="en">lysine methyltransferase 2A</td><td data-label="意味">白血病で再構成が起きる遺伝子。メニン阻害薬の標的</td></tr>
-<tr><td class="rs-nw"><b>LBL</b></td><td data-label="英語" lang="en">lymphoblastic lymphoma</td><td data-label="意味">リンパ芽球性リンパ腫</td></tr>
-<tr><td class="rs-nw"><b>MAHA</b></td><td data-label="英語" lang="en">microangiopathic hemolytic anemia</td><td data-label="意味">微小血管症性溶血性貧血。細い血管の血栓で赤血球がちぎれ、破砕赤血球が出る</td></tr>
-<tr><td class="rs-nw"><b>MALT リンパ腫</b></td><td data-label="英語" lang="en">mucosa-associated lymphoid tissue lymphoma</td><td data-label="意味">粘膜関連リンパ組織の節外性辺縁帯リンパ腫</td></tr>
-<tr><td class="rs-nw"><b>MBL</b></td><td data-label="英語" lang="en">monoclonal B-cell lymphocytosis</td><td data-label="意味">単クローン性B細胞リンパ球増加症。CLL の前段階になりうる</td></tr>
-<tr><td class="rs-nw"><b>MCL</b></td><td data-label="英語" lang="en">mantle cell lymphoma</td><td data-label="意味">マントル細胞リンパ腫</td></tr>
-<tr><td class="rs-nw"><b>MDS</b></td><td data-label="英語" lang="en">myelodysplastic syndromes／neoplasms</td><td data-label="意味">骨髄異形成症候群（WHO 第5版では骨髄異形成腫瘍）</td></tr>
-<tr><td class="rs-nw"><b>MFC</b></td><td data-label="英語" lang="en">multiparameter flow cytometry</td><td data-label="意味">多くの目印を同時に見るフローサイトメトリー</td></tr>
-<tr><td class="rs-nw"><b>MGRS</b></td><td data-label="英語" lang="en">monoclonal gammopathy of renal significance</td><td data-label="意味">腎臓に意義のある単クローン性ガンマグロブリン血症</td></tr>
-<tr><td class="rs-nw"><b>MGUS</b></td><td data-label="英語" lang="en">monoclonal gammopathy of undetermined significance</td><td data-label="意味">意義不明の単クローン性ガンマグロブリン血症。骨髄腫の前段階になりうる</td></tr>
-<tr><td class="rs-nw"><b>MM</b></td><td data-label="英語" lang="en">multiple myeloma</td><td data-label="意味">多発性骨髄腫</td></tr>
-<tr><td class="rs-nw"><b>MPN</b></td><td data-label="英語" lang="en">myeloproliferative neoplasms</td><td data-label="意味">骨髄増殖性腫瘍</td></tr>
-<tr><td class="rs-nw"><b>MRD</b></td><td data-label="英語" lang="en">measurable residual disease</td><td data-label="意味">測定可能残存病変。寛解の後に残る、形では見えない腫瘍</td></tr>
-<tr><td class="rs-nw"><b>MZL</b></td><td data-label="英語" lang="en">marginal zone lymphoma</td><td data-label="意味">辺縁帯リンパ腫</td></tr>
-<tr><td class="rs-nw"><b>NGS</b></td><td data-label="英語" lang="en">next-generation sequencing</td><td data-label="意味">次世代シーケンシング。多くの遺伝子を一度に調べる</td></tr>
-<tr><td class="rs-nw"><b>NK 細胞</b></td><td data-label="英語" lang="en">natural killer cell</td><td data-label="意味">ナチュラルキラー細胞。感染した細胞や腫瘍の細胞を攻撃するリンパ球</td></tr>
-<tr><td class="rs-nw"><b>NPM1</b></td><td data-label="英語" lang="en">nucleophosmin 1</td><td data-label="意味">ヌクレオフォスミン1。AML の変異で、FLT3-ITD が無ければ予後良好群</td></tr>
-<tr><td class="rs-nw"><b>OS／PFS</b></td><td data-label="英語" lang="en">overall survival／progression-free survival</td><td data-label="意味">全生存／無増悪生存</td></tr>
-<tr><td class="rs-nw"><b>PCNSL</b></td><td data-label="英語" lang="en">primary central nervous system lymphoma</td><td data-label="意味">中枢神経原発リンパ腫</td></tr>
-<tr><td class="rs-nw"><b>PCR</b></td><td data-label="英語" lang="en">polymerase chain reaction</td><td data-label="意味">特定の遺伝子を増やして検出し、量を測る検査</td></tr>
-<tr><td class="rs-nw"><b>PD-1</b></td><td data-label="英語" lang="en">programmed cell death 1</td><td data-label="意味">T細胞のブレーキになる分子。免疫チェックポイント阻害薬の標的</td></tr>
-<tr><td class="rs-nw"><b>PF4</b></td><td data-label="英語" lang="en">platelet factor 4</td><td data-label="意味">血小板第4因子。HIT と VITT の抗体の標的</td></tr>
-<tr><td class="rs-nw"><b>Ph</b></td><td data-label="英語" lang="en">Philadelphia chromosome</td><td data-label="意味">フィラデルフィア染色体。t(9;22) で BCR::ABL1 ができる</td></tr>
-<tr><td class="rs-nw"><b>PLASMIC</b></td><td data-label="英語" lang="en">PLASMIC score</td><td data-label="意味">TTP の見込みを見積もる7項目の点数</td></tr>
-<tr><td class="rs-nw"><b>PMBCL</b></td><td data-label="英語" lang="en">primary mediastinal large B-cell lymphoma</td><td data-label="意味">原発性縦隔大細胞型B細胞リンパ腫</td></tr>
-<tr><td class="rs-nw"><b>POEMS 症候群</b></td><td data-label="英語" lang="en">polyneuropathy, organomegaly, endocrinopathy, M-protein, skin changes</td><td data-label="意味">形質細胞の腫瘍に多発神経炎と VEGF の上昇などが重なる症候群</td></tr>
-<tr><td class="rs-nw"><b>Pola-R-CHP</b></td><td data-label="英語" lang="en">polatuzumab vedotin, rituximab, cyclophosphamide, doxorubicin, prednisolone</td><td data-label="意味">R-CHOP のビンクリスチンをポラツズマブ ベドチンに替えたもの</td></tr>
-<tr><td class="rs-nw"><b>PRES</b></td><td data-label="英語" lang="en">posterior reversible encephalopathy syndrome</td><td data-label="意味">可逆性後頭葉白質脳症</td></tr>
-<tr><td class="rs-nw"><b>PTCL</b></td><td data-label="英語" lang="en">peripheral T-cell lymphoma</td><td data-label="意味">末梢性T細胞リンパ腫</td></tr>
-<tr><td class="rs-nw"><b>PTCL-NOS</b></td><td data-label="英語" lang="en">peripheral T-cell lymphoma, not otherwise specified</td><td data-label="意味">末梢性T細胞リンパ腫、非特定型</td></tr>
-<tr><td class="rs-nw"><b>PTCy</b></td><td data-label="英語" lang="en">post-transplant cyclophosphamide</td><td data-label="意味">移植後シクロホスファミド。GVHD の予防</td></tr>
-<tr><td class="rs-nw"><b>PTLD</b></td><td data-label="英語" lang="en">post-transplant lymphoproliferative disorder</td><td data-label="意味">移植後リンパ増殖性疾患</td></tr>
-<tr><td class="rs-nw"><b>PV／ET／PMF</b></td><td data-label="英語" lang="en">polycythemia vera／essential thrombocythemia／primary myelofibrosis</td><td data-label="意味">真性多血症／本態性血小板血症／原発性骨髄線維症</td></tr>
-<tr><td class="rs-nw"><b>R-CHOP</b></td><td data-label="英語" lang="en">rituximab, cyclophosphamide, doxorubicin, vincristine, prednisolone</td><td data-label="意味">DLBCL の標準の5剤の組み合わせ</td></tr>
-<tr><td class="rs-nw"><b>SIC</b></td><td data-label="英語" lang="en">sepsis-induced coagulopathy</td><td data-label="意味">敗血症性凝固障害。血小板、PT-INR、SOFA で点数を付ける、DIC の手前の段階</td></tr>
-<tr><td class="rs-nw"><b>SLiM-CRAB</b></td><td data-label="英語" lang="en">sixty percent, light chain ratio, MRI／calcium, renal, anemia, bone</td><td data-label="意味">骨髄腫の診断の目印。CRAB は臓器障害、SLiM はすぐに臓器障害が起こる目印</td></tr>
-<tr><td class="rs-nw"><b>SLL</b></td><td data-label="英語" lang="en">small lymphocytic lymphoma</td><td data-label="意味">小リンパ球性リンパ腫</td></tr>
-<tr><td class="rs-nw"><b>SOS</b></td><td data-label="英語" lang="en">sinusoidal obstruction syndrome</td><td data-label="意味">類洞閉塞症候群（肝中心静脈閉塞症）。移植の前処置などで肝の類洞が傷む</td></tr>
-<tr><td class="rs-nw"><b>STEC</b></td><td data-label="英語" lang="en">Shiga toxin-producing Escherichia coli</td><td data-label="意味">志賀毒素産生大腸菌（腸管出血性大腸菌。O157 など）</td></tr>
-<tr><td class="rs-nw"><b>TA-TMA</b></td><td data-label="英語" lang="en">transplant-associated thrombotic microangiopathy</td><td data-label="意味">移植関連の血栓性微小血管症</td></tr>
-<tr><td class="rs-nw"><b>TdT</b></td><td data-label="英語" lang="en">terminal deoxynucleotidyl transferase</td><td data-label="意味">末端デオキシヌクレオチド転移酵素。リンパ芽球のしるし</td></tr>
-<tr><td class="rs-nw"><b>TKI</b></td><td data-label="英語" lang="en">tyrosine kinase inhibitor</td><td data-label="意味">チロシンキナーゼ阻害薬</td></tr>
-<tr><td class="rs-nw"><b>TLS</b></td><td data-label="英語" lang="en">tumor lysis syndrome</td><td data-label="意味">腫瘍崩壊症候群。腫瘍の細胞が一度に壊れ、カリウム、リン、尿酸が上がる</td></tr>
-<tr><td class="rs-nw"><b>TLT</b></td><td data-label="英語" lang="en">time-limited trial</td><td data-label="意味">期限を決めた集中治療の試み</td></tr>
-<tr><td class="rs-nw"><b>TMA</b></td><td data-label="英語" lang="en">thrombotic microangiopathy</td><td data-label="意味">血栓性微小血管症。細い血管の血小板血栓、溶血、臓器障害の3つ</td></tr>
-<tr><td class="rs-nw"><b>TTP</b></td><td data-label="英語" lang="en">thrombotic thrombocytopenic purpura</td><td data-label="意味">血栓性血小板減少性紫斑病。ADAMTS13 が著しく減る</td></tr>
-<tr><td class="rs-nw"><b>VAF</b></td><td data-label="英語" lang="en">variant allele frequency</td><td data-label="意味">変異アレル頻度。調べた遺伝子（アレル）のうち、変異をもつものの割合</td></tr>
-<tr><td class="rs-nw"><b>VITT</b></td><td data-label="英語" lang="en">vaccine-induced immune thrombotic thrombocytopenia</td><td data-label="意味">ワクチン誘発性免疫性血栓性血小板減少症。ヘパリンが無くても PF4 への抗体が血小板を活性化する</td></tr>
-<tr><td class="rs-nw"><b>VRd</b></td><td data-label="英語" lang="en">bortezomib, lenalidomide, dexamethasone</td><td data-label="意味">骨髄腫の3剤の組み合わせ。ダラツムマブを足すと D-VRd</td></tr>
-<tr><td class="rs-nw"><b>WHO</b></td><td data-label="英語" lang="en">World Health Organization</td><td data-label="意味">世界保健機関。2022年に第5版の分類</td></tr>
-<tr><td class="rs-nw"><b>WM</b></td><td data-label="英語" lang="en">Waldenström macroglobulinemia</td><td data-label="意味">ワルデンストレームマクログロブリン血症。IgM の M蛋白を作るリンパ腫</td></tr>
-<tr><td class="rs-nw"><b>形質細胞白血病</b></td><td data-label="英語" lang="en">plasma cell leukemia</td><td data-label="意味">末梢血の塗抹で形質細胞が5%以上ある骨髄腫</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ABVD</b></td><td data-label="英語" lang="en">doxorubicin（Adriamycin）, bleomycin, vinblastine, dacarbazine</td><td data-label="意味">ホジキンリンパ腫の代表的な4剤の組み合わせ</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ADAMTS13</b></td><td data-label="英語" lang="en">a disintegrin and metalloproteinase with thrombospondin type 1 motifs, member 13</td><td data-label="意味">von Willebrand 因子を切って小さくする酵素。10% 未満なら TTP</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ADC</b></td><td data-label="英語" lang="en">antibody-drug conjugate</td><td data-label="意味">抗体薬物複合体。抗体に抗がん剤を付けた薬</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>AITL</b></td><td data-label="英語" lang="en">angioimmunoblastic T-cell lymphoma</td><td data-label="意味">血管免疫芽球性T細胞リンパ腫</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>AL アミロイドーシス</b></td><td data-label="英語" lang="en">amyloid light-chain amyloidosis</td><td data-label="意味">免疫グロブリンの軽鎖がアミロイドになって臓器にたまる病気</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ALCL</b></td><td data-label="英語" lang="en">anaplastic large cell lymphoma</td><td data-label="意味">未分化大細胞型リンパ腫。ALK 陽性と陰性がある</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ALK</b></td><td data-label="英語" lang="en">anaplastic lymphoma kinase</td><td data-label="意味">未分化リンパ腫キナーゼ。ALCL の一部で陽性になる遺伝子と蛋白</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ALL</b></td><td data-label="英語" lang="en">acute lymphoblastic leukemia</td><td data-label="意味">急性リンパ芽球性白血病</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>AML</b></td><td data-label="英語" lang="en">acute myeloid leukemia</td><td data-label="意味">急性骨髄性白血病</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>APL</b></td><td data-label="英語" lang="en">acute promyelocytic leukemia</td><td data-label="意味">急性前骨髄球性白血病</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ASTCT</b></td><td data-label="英語" lang="en">American Society for Transplantation and Cellular Therapy</td><td data-label="意味">米国移植細胞治療学会。CRS と ICANS の重症度の基準</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ATG</b></td><td data-label="英語" lang="en">anti-thymocyte globulin</td><td data-label="意味">抗胸腺細胞グロブリン</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ATL</b></td><td data-label="英語" lang="en">adult T-cell leukemia-lymphoma</td><td data-label="意味">成人T細胞白血病・リンパ腫。HTLV-1 による</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ATO</b></td><td data-label="英語" lang="en">arsenic trioxide</td><td data-label="意味">亜ヒ酸（三酸化ヒ素）。APL の細胞を成熟させ、細胞死に導く薬</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ATRA</b></td><td data-label="英語" lang="en">all-trans retinoic acid</td><td data-label="意味">全トランス型レチノイン酸。APL の細胞を成熟させる薬</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>AVD</b></td><td data-label="英語" lang="en">doxorubicin（Adriamycin）, vinblastine, dacarbazine</td><td data-label="意味">ABVD からブレオマイシンを除いた3剤</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>BCL-2</b></td><td data-label="英語" lang="en">B-cell lymphoma 2</td><td data-label="意味">細胞死を止める蛋白。ベネトクラクスの標的</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>BCMA</b></td><td data-label="英語" lang="en">B-cell maturation antigen</td><td data-label="意味">骨髄腫の細胞の表面の目印。CAR-T と二重特異性抗体の標的</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>BL</b></td><td data-label="英語" lang="en">Burkitt lymphoma</td><td data-label="意味">バーキットリンパ腫</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>BOS</b></td><td data-label="英語" lang="en">bronchiolitis obliterans syndrome</td><td data-label="意味">閉塞性細気管支炎症候群</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>BR</b></td><td data-label="英語" lang="en">bendamustine, rituximab</td><td data-label="意味">ベンダムスチンとリツキシマブの組み合わせ</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>BTK</b></td><td data-label="英語" lang="en">Bruton&#x27;s tyrosine kinase</td><td data-label="意味">B細胞の増殖の信号を伝える酵素。CLL などの薬の標的</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>BV</b></td><td data-label="英語" lang="en">brentuximab vedotin</td><td data-label="意味">ブレンツキシマブ ベドチン。CD30 を標的にする抗体薬物複合体</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>BV-AVD／N-AVD</b></td><td data-label="英語" lang="en">brentuximab vedotin／nivolumab plus AVD</td><td data-label="意味">AVD にブレンツキシマブ ベドチンかニボルマブを足した、進行期ホジキンリンパ腫の組み合わせ</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CAEBV</b></td><td data-label="英語" lang="en">chronic active Epstein-Barr virus infection</td><td data-label="意味">慢性活動性 EB ウイルス感染症。EBV 関連 T・NK リンパ増殖症の一部</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CAM</b></td><td data-label="英語" lang="en">Classification Advancement Meeting</td><td data-label="意味">WHO 第5版と ICC を1つの分類に戻すための会合。2026年に勧告を出した</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CAR-T</b></td><td data-label="英語" lang="en">chimeric antigen receptor T cell</td><td data-label="意味">キメラ抗原受容体T細胞療法。患者のT細胞に腫瘍の目印を認識させて戻す</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CCI</b></td><td data-label="英語" lang="en">corrected count increment</td><td data-label="意味">補正した血小板の増加数。血小板輸血が効いたかを見る</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CCUS</b></td><td data-label="英語" lang="en">clonal cytopenia of undetermined significance</td><td data-label="意味">意義不明のクローン性血球減少症</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CD</b></td><td data-label="英語" lang="en">cluster of differentiation</td><td data-label="意味">細胞の表面の目印に付けた番号</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CFS</b></td><td data-label="英語" lang="en">Clinical Frailty Scale</td><td data-label="意味">臨床フレイル尺度（1〜9）</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CHIP</b></td><td data-label="英語" lang="en">clonal hematopoiesis of indeterminate potential</td><td data-label="意味">病気のない人に見つかる、遺伝子の変異をもつ血球の集団</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CHOP／CHP</b></td><td data-label="英語" lang="en">cyclophosphamide, doxorubicin（hydroxydaunorubicin）, vincristine（Oncovin）, prednisolone</td><td data-label="意味">リンパ腫の代表的な4剤の組み合わせ。CHP はビンクリスチンを除いたもの</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CLL</b></td><td data-label="英語" lang="en">chronic lymphocytic leukemia</td><td data-label="意味">慢性リンパ性白血病</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CML</b></td><td data-label="英語" lang="en">chronic myeloid leukemia</td><td data-label="意味">慢性骨髄性白血病</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CMML</b></td><td data-label="英語" lang="en">chronic myelomonocytic leukemia</td><td data-label="意味">慢性骨髄単球性白血病。MDS と骨髄増殖性腫瘍の両方の性質をもつ</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CMR</b></td><td data-label="英語" lang="en">complete metabolic response</td><td data-label="意味">代謝的完全奏効。PET の5段階で1〜3</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CPX-351</b></td><td data-label="英語" lang="en">liposomal daunorubicin and cytarabine</td><td data-label="意味">ダウノルビシンとシタラビンを一定の比で包んだリポソーム製剤</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CR</b></td><td data-label="英語" lang="en">complete remission</td><td data-label="意味">完全寛解。病気ごとの基準を満たし、形の検査で腫瘍が見えなくなった状態。治癒とは違う</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CRh／CRi</b></td><td data-label="英語" lang="en">CR with partial／incomplete hematologic recovery</td><td data-label="意味">血球の回復が部分的／不十分な完全寛解</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>CRS</b></td><td data-label="英語" lang="en">cytokine release syndrome</td><td data-label="意味">サイトカイン放出症候群。CAR-T や二重特異性抗体のあとの発熱、低血圧、低酸素</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>D-VRd</b></td><td data-label="英語" lang="en">daratumumab, bortezomib, lenalidomide, dexamethasone</td><td data-label="意味">骨髄腫の4剤の寛解導入</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>DA-EPOCH-R</b></td><td data-label="英語" lang="en">dose-adjusted etoposide, prednisolone, vincristine, cyclophosphamide, doxorubicin, rituximab</td><td data-label="意味">用量を調節する6剤の組み合わせ</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>DAH</b></td><td data-label="英語" lang="en">diffuse alveolar hemorrhage</td><td data-label="意味">びまん性肺胞出血</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>Deauville</b></td><td data-label="英語" lang="en">Deauville 5-point scale</td><td data-label="意味">PET の取り込みを縦隔と肝臓を物差しに5段階で判定する方法</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>DIC</b></td><td data-label="英語" lang="en">disseminated intravascular coagulation</td><td data-label="意味">播種性血管内凝固</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>DLBCL</b></td><td data-label="英語" lang="en">diffuse large B-cell lymphoma</td><td data-label="意味">びまん性大細胞型B細胞リンパ腫</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>EBMT</b></td><td data-label="英語" lang="en">European Society for Blood and Marrow Transplantation</td><td data-label="意味">欧州血液骨髄移植学会</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>EBV</b></td><td data-label="英語" lang="en">Epstein-Barr virus</td><td data-label="意味">エプスタイン・バーウイルス</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ECOG PS</b></td><td data-label="英語" lang="en">Eastern Cooperative Oncology Group performance status</td><td data-label="意味">日常生活がどれだけ自分でできるかの尺度</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ELN</b></td><td data-label="英語" lang="en">European LeukemiaNet</td><td data-label="意味">欧州の白血病の専門家の集まり。AML のリスク群と効果判定の基準を出している</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ENKL</b></td><td data-label="英語" lang="en">extranodal NK/T-cell lymphoma, nasal type</td><td data-label="意味">節外性 NK/T 細胞リンパ腫・鼻型。EBV が関わる。WHO 第5版（2022）は名前から「鼻型」を外した</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>FAB</b></td><td data-label="英語" lang="en">French-American-British</td><td data-label="意味">形で分けた古い白血病の分類</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>FDG-PET/CT</b></td><td data-label="英語" lang="en">fluorodeoxyglucose positron emission tomography / computed tomography</td><td data-label="意味">ブドウ糖に似た薬で腫瘍の代謝を写す検査と CT を合わせたもの</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>FISH</b></td><td data-label="英語" lang="en">fluorescence in situ hybridization</td><td data-label="意味">特定の染色体の異常を蛍光の目印で見る検査</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>FL</b></td><td data-label="英語" lang="en">follicular lymphoma</td><td data-label="意味">濾胞性リンパ腫</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>FLC</b></td><td data-label="英語" lang="en">free light chain</td><td data-label="意味">遊離軽鎖。重鎖とつながらずに血液に出た免疫グロブリンの軽鎖（κ か λ）</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>FLT3</b></td><td data-label="英語" lang="en">FMS-like tyrosine kinase 3</td><td data-label="意味">FMS 様チロシンキナーゼ3。AML で変異が多く、阻害薬の標的</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>FN</b></td><td data-label="英語" lang="en">febrile neutropenia</td><td data-label="意味">発熱性好中球減少症。好中球が少ない患者の発熱</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>G-CSF</b></td><td data-label="英語" lang="en">granulocyte colony-stimulating factor</td><td data-label="意味">顆粒球コロニー刺激因子。好中球の回復を早める</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>GPRC5D</b></td><td data-label="英語" lang="en">G protein-coupled receptor class C group 5 member D</td><td data-label="意味">骨髄腫の細胞に多い目印。タルクエタマブの標的</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>GVHD</b></td><td data-label="英語" lang="en">graft-versus-host disease</td><td data-label="意味">移植片対宿主病。同種移植のドナーの免疫が患者の体を攻撃する</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>GVL</b></td><td data-label="英語" lang="en">graft-versus-leukemia</td><td data-label="意味">移植片対白血病。ドナーの免疫が腫瘍を攻撃する効果</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>HCT-CI</b></td><td data-label="英語" lang="en">Hematopoietic Cell Transplantation-specific Comorbidity Index</td><td data-label="意味">移植前の併存疾患の物差し</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>HGBL</b></td><td data-label="英語" lang="en">high-grade B-cell lymphoma</td><td data-label="意味">高悪性度B細胞リンパ腫。DLBCL とバーキットの中間</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>HIT</b></td><td data-label="英語" lang="en">heparin-induced thrombocytopenia</td><td data-label="意味">ヘパリン起因性血小板減少症。ヘパリンと PF4 の複合体への抗体が血小板を活性化し、血栓を起こす</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>HL</b></td><td data-label="英語" lang="en">Hodgkin lymphoma</td><td data-label="意味">ホジキンリンパ腫</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>HLH</b></td><td data-label="英語" lang="en">hemophagocytic lymphohistiocytosis</td><td data-label="意味">血球貪食症候群。免疫の暴走で高熱、血球減少、臓器障害が起こる</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>HSCT</b></td><td data-label="英語" lang="en">hematopoietic stem cell transplantation</td><td data-label="意味">造血幹細胞移植</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>HTLV-1</b></td><td data-label="英語" lang="en">human T-cell leukemia virus type 1</td><td data-label="意味">ヒトT細胞白血病ウイルス1型</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>HUS／aHUS</b></td><td data-label="英語" lang="en">hemolytic uremic syndrome／atypical HUS</td><td data-label="意味">溶血性尿毒症症候群。多くは腸管出血性大腸菌（STEC）による。補体の異常によるものを非典型（aHUS）、補体介在性 HUS と呼ぶ</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ICAHT</b></td><td data-label="英語" lang="en">immune effector cell-associated hematotoxicity</td><td data-label="意味">免疫エフェクター細胞関連の血液毒性。CAR-T のあとの血球減少</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ICANS</b></td><td data-label="英語" lang="en">immune effector cell-associated neurotoxicity syndrome</td><td data-label="意味">免疫エフェクター細胞関連神経毒性症候群</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ICC</b></td><td data-label="英語" lang="en">International Consensus Classification</td><td data-label="意味">2022年の国際コンセンサス分類</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ICI</b></td><td data-label="英語" lang="en">immune checkpoint inhibitor</td><td data-label="意味">免疫チェックポイント阻害薬</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>IDH1／IDH2</b></td><td data-label="英語" lang="en">isocitrate dehydrogenase 1／2</td><td data-label="意味">イソクエン酸脱水素酵素。AML の変異と阻害薬の標的</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>IEC-HS</b></td><td data-label="英語" lang="en">immune effector cell-associated hemophagocytic lymphohistiocytosis-like syndrome</td><td data-label="意味">免疫エフェクター細胞関連の HLH 様症候群。CAR-T などのあとに起こる</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>IMWG</b></td><td data-label="英語" lang="en">International Myeloma Working Group</td><td data-label="意味">国際骨髄腫ワーキンググループ</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>IPI</b></td><td data-label="英語" lang="en">International Prognostic Index</td><td data-label="意味">国際予後指標（リンパ腫）</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>IPS</b></td><td data-label="英語" lang="en">idiopathic pneumonia syndrome</td><td data-label="意味">特発性肺炎症候群。移植後の、感染によらない肺障害</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>IPSS-R／IPSS-M</b></td><td data-label="英語" lang="en">Revised／Molecular International Prognostic Scoring System</td><td data-label="意味">MDS の予後の物差し。M は遺伝子の変異を加えたもの</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ISS／R-ISS／R2-ISS</b></td><td data-label="英語" lang="en">(Revised／Second Revision) International Staging System</td><td data-label="意味">骨髄腫の病期。R2-ISS は点数で4群</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ISTH</b></td><td data-label="英語" lang="en">International Society on Thrombosis and Haemostasis</td><td data-label="意味">国際血栓止血学会。DIC の診断基準</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>ITP</b></td><td data-label="英語" lang="en">immune thrombocytopenia</td><td data-label="意味">免疫性血小板減少症。自己抗体で血小板が壊される。ほかの原因を除いて診断する</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>IVLBCL</b></td><td data-label="英語" lang="en">intravascular large B-cell lymphoma</td><td data-label="意味">血管内大細胞型B細胞リンパ腫。血管の中だけで増える</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>iwCLL</b></td><td data-label="英語" lang="en">International Workshop on Chronic Lymphocytic Leukemia</td><td data-label="意味">国際 CLL ワークショップ。治療を始める基準と効果の判定</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>JAAM</b></td><td data-label="英語" lang="en">Japanese Association for Acute Medicine</td><td data-label="意味">日本救急医学会。急性期 DIC の診断基準</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>JAK2</b></td><td data-label="英語" lang="en">Janus kinase 2</td><td data-label="意味">ヤヌスキナーゼ2。骨髄増殖性腫瘍で変異が多い</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>JIPAD</b></td><td data-label="英語" lang="en">Japanese Intensive care PAtient Database</td><td data-label="意味">日本の ICU 患者のデータベース</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>JSTH</b></td><td data-label="英語" lang="en">Japanese Society on Thrombosis and Hemostasis</td><td data-label="意味">日本血栓止血学会。2017年版の DIC の診断基準</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>KMT2A</b></td><td data-label="英語" lang="en">lysine methyltransferase 2A</td><td data-label="意味">白血病で再構成が起きる遺伝子。メニン阻害薬の標的</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>LBL</b></td><td data-label="英語" lang="en">lymphoblastic lymphoma</td><td data-label="意味">リンパ芽球性リンパ腫</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>MAHA</b></td><td data-label="英語" lang="en">microangiopathic hemolytic anemia</td><td data-label="意味">微小血管症性溶血性貧血。細い血管の血栓で赤血球がちぎれ、破砕赤血球が出る</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>MALT リンパ腫</b></td><td data-label="英語" lang="en">mucosa-associated lymphoid tissue lymphoma</td><td data-label="意味">粘膜関連リンパ組織の節外性辺縁帯リンパ腫</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>MBL</b></td><td data-label="英語" lang="en">monoclonal B-cell lymphocytosis</td><td data-label="意味">単クローン性B細胞リンパ球増加症。CLL の前段階になりうる</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>MCL</b></td><td data-label="英語" lang="en">mantle cell lymphoma</td><td data-label="意味">マントル細胞リンパ腫</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>MDS</b></td><td data-label="英語" lang="en">myelodysplastic syndromes／neoplasms</td><td data-label="意味">骨髄異形成症候群（WHO 第5版では骨髄異形成腫瘍）</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>MFC</b></td><td data-label="英語" lang="en">multiparameter flow cytometry</td><td data-label="意味">多くの目印を同時に見るフローサイトメトリー</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>MGRS</b></td><td data-label="英語" lang="en">monoclonal gammopathy of renal significance</td><td data-label="意味">腎臓に意義のある単クローン性ガンマグロブリン血症</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>MGUS</b></td><td data-label="英語" lang="en">monoclonal gammopathy of undetermined significance</td><td data-label="意味">意義不明の単クローン性ガンマグロブリン血症。骨髄腫の前段階になりうる</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>MM</b></td><td data-label="英語" lang="en">multiple myeloma</td><td data-label="意味">多発性骨髄腫</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>MPN</b></td><td data-label="英語" lang="en">myeloproliferative neoplasms</td><td data-label="意味">骨髄増殖性腫瘍</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>MRD</b></td><td data-label="英語" lang="en">measurable residual disease</td><td data-label="意味">測定可能残存病変。寛解の後に残る、形では見えない腫瘍</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>MZL</b></td><td data-label="英語" lang="en">marginal zone lymphoma</td><td data-label="意味">辺縁帯リンパ腫</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>NGS</b></td><td data-label="英語" lang="en">next-generation sequencing</td><td data-label="意味">次世代シーケンシング。多くの遺伝子を一度に調べる</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>NK 細胞</b></td><td data-label="英語" lang="en">natural killer cell</td><td data-label="意味">ナチュラルキラー細胞。感染した細胞や腫瘍の細胞を攻撃するリンパ球</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>NPM1</b></td><td data-label="英語" lang="en">nucleophosmin 1</td><td data-label="意味">ヌクレオフォスミン1。AML の変異で、FLT3-ITD が無ければ予後良好群</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>OS／PFS</b></td><td data-label="英語" lang="en">overall survival／progression-free survival</td><td data-label="意味">全生存／無増悪生存</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>PCNSL</b></td><td data-label="英語" lang="en">primary central nervous system lymphoma</td><td data-label="意味">中枢神経原発リンパ腫</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>PCR</b></td><td data-label="英語" lang="en">polymerase chain reaction</td><td data-label="意味">特定の遺伝子を増やして検出し、量を測る検査</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>PD-1</b></td><td data-label="英語" lang="en">programmed cell death 1</td><td data-label="意味">T細胞のブレーキになる分子。免疫チェックポイント阻害薬の標的</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>PF4</b></td><td data-label="英語" lang="en">platelet factor 4</td><td data-label="意味">血小板第4因子。HIT と VITT の抗体の標的</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>Ph</b></td><td data-label="英語" lang="en">Philadelphia chromosome</td><td data-label="意味">フィラデルフィア染色体。t(9;22) で BCR::ABL1 ができる</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>PLASMIC</b></td><td data-label="英語" lang="en">PLASMIC score</td><td data-label="意味">TTP の見込みを見積もる7項目の点数</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>PMBCL</b></td><td data-label="英語" lang="en">primary mediastinal large B-cell lymphoma</td><td data-label="意味">原発性縦隔大細胞型B細胞リンパ腫</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>POEMS 症候群</b></td><td data-label="英語" lang="en">polyneuropathy, organomegaly, endocrinopathy, M-protein, skin changes</td><td data-label="意味">形質細胞の腫瘍に多発神経炎と VEGF の上昇などが重なる症候群</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>Pola-R-CHP</b></td><td data-label="英語" lang="en">polatuzumab vedotin, rituximab, cyclophosphamide, doxorubicin, prednisolone</td><td data-label="意味">R-CHOP のビンクリスチンをポラツズマブ ベドチンに替えたもの</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>PRES</b></td><td data-label="英語" lang="en">posterior reversible encephalopathy syndrome</td><td data-label="意味">可逆性後頭葉白質脳症</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>PTCL</b></td><td data-label="英語" lang="en">peripheral T-cell lymphoma</td><td data-label="意味">末梢性T細胞リンパ腫</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>PTCL-NOS</b></td><td data-label="英語" lang="en">peripheral T-cell lymphoma, not otherwise specified</td><td data-label="意味">末梢性T細胞リンパ腫、非特定型</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>PTCy</b></td><td data-label="英語" lang="en">post-transplant cyclophosphamide</td><td data-label="意味">移植後シクロホスファミド。GVHD の予防</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>PTLD</b></td><td data-label="英語" lang="en">post-transplant lymphoproliferative disorder</td><td data-label="意味">移植後リンパ増殖性疾患</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>PV／ET／PMF</b></td><td data-label="英語" lang="en">polycythemia vera／essential thrombocythemia／primary myelofibrosis</td><td data-label="意味">真性多血症／本態性血小板血症／原発性骨髄線維症</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>R-CHOP</b></td><td data-label="英語" lang="en">rituximab, cyclophosphamide, doxorubicin, vincristine, prednisolone</td><td data-label="意味">DLBCL の標準の5剤の組み合わせ</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>SIC</b></td><td data-label="英語" lang="en">sepsis-induced coagulopathy</td><td data-label="意味">敗血症性凝固障害。血小板、PT-INR、SOFA で点数を付ける、DIC の手前の段階</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>SLiM-CRAB</b></td><td data-label="英語" lang="en">sixty percent, light chain ratio, MRI／calcium, renal, anemia, bone</td><td data-label="意味">骨髄腫の診断の目印。CRAB は臓器障害、SLiM はすぐに臓器障害が起こる目印</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>SLL</b></td><td data-label="英語" lang="en">small lymphocytic lymphoma</td><td data-label="意味">小リンパ球性リンパ腫</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>SOS</b></td><td data-label="英語" lang="en">sinusoidal obstruction syndrome</td><td data-label="意味">類洞閉塞症候群（肝中心静脈閉塞症）。移植の前処置などで肝の類洞が傷む</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>STEC</b></td><td data-label="英語" lang="en">Shiga toxin-producing Escherichia coli</td><td data-label="意味">志賀毒素産生大腸菌（腸管出血性大腸菌。O157 など）</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>TA-TMA</b></td><td data-label="英語" lang="en">transplant-associated thrombotic microangiopathy</td><td data-label="意味">移植関連の血栓性微小血管症</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>TdT</b></td><td data-label="英語" lang="en">terminal deoxynucleotidyl transferase</td><td data-label="意味">末端デオキシヌクレオチド転移酵素。リンパ芽球のしるし</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>TKI</b></td><td data-label="英語" lang="en">tyrosine kinase inhibitor</td><td data-label="意味">チロシンキナーゼ阻害薬</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>TLS</b></td><td data-label="英語" lang="en">tumor lysis syndrome</td><td data-label="意味">腫瘍崩壊症候群。腫瘍の細胞が一度に壊れ、カリウム、リン、尿酸が上がる</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>TLT</b></td><td data-label="英語" lang="en">time-limited trial</td><td data-label="意味">期限を決めた集中治療の試み</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>TMA</b></td><td data-label="英語" lang="en">thrombotic microangiopathy</td><td data-label="意味">血栓性微小血管症。細い血管の血小板血栓、溶血、臓器障害の3つ</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>TTP</b></td><td data-label="英語" lang="en">thrombotic thrombocytopenic purpura</td><td data-label="意味">血栓性血小板減少性紫斑病。ADAMTS13 が著しく減る</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>VAF</b></td><td data-label="英語" lang="en">variant allele frequency</td><td data-label="意味">変異アレル頻度。調べた遺伝子（アレル）のうち、変異をもつものの割合</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>VITT</b></td><td data-label="英語" lang="en">vaccine-induced immune thrombotic thrombocytopenia</td><td data-label="意味">ワクチン誘発性免疫性血栓性血小板減少症。ヘパリンが無くても PF4 への抗体が血小板を活性化する</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>VRd</b></td><td data-label="英語" lang="en">bortezomib, lenalidomide, dexamethasone</td><td data-label="意味">骨髄腫の3剤の組み合わせ。ダラツムマブを足すと D-VRd</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>WHO</b></td><td data-label="英語" lang="en">World Health Organization</td><td data-label="意味">世界保健機関。2022年に第5版の分類</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>WM</b></td><td data-label="英語" lang="en">Waldenström macroglobulinemia</td><td data-label="意味">ワルデンストレームマクログロブリン血症。IgM の M蛋白を作るリンパ腫</td></tr>
+<tr><td class="rs-nw" data-label="略語"><b>形質細胞白血病</b></td><td data-label="英語" lang="en">plasma cell leukemia</td><td data-label="意味">末梢血の塗抹で形質細胞が5%以上ある骨髄腫</td></tr>
 </tbody>
 </table>
 </div>
@@ -6207,6 +6306,62 @@ window.addEventListener('beforeprint',function(){ figs.forEach(function(f){ if(f
 })();
 </script>
 <!-- mobile-fit:end -->
+<script id="look-js">
+(function(){
+  /* 表の補助。無くても読める：これが動かないと、横に送る表の見出しの帯が出ないだけ */
+  var D=document, R=D.documentElement, main=D.querySelector('main'); if(!main) return;
+  /* 画面の字の下限 12px（図の中は除く） */
+  function floor(){
+    [].forEach.call(D.querySelectorAll('.lk-min'),function(e){ e.classList.remove('lk-min'); });
+    var w=D.createTreeWalker(D.body,NodeFilter.SHOW_TEXT), n, e, last=null, small=[];
+    while((n=w.nextNode())){ e=n.parentElement; if(e===last||!n.nodeValue.trim()) continue; last=e; if(e instanceof SVGElement||e.closest('figure,script,style,noscript,template,.rv-root')) continue; if(parseFloat(getComputedStyle(e).fontSize)<11.95) small.push(e); }
+    small.forEach(function(e){ e.classList.add('lk-min'); });
+  }
+  var ft; function floorLater(){ clearTimeout(ft); ft=setTimeout(floor,150); }
+  floor(); addEventListener('load',floorLater); addEventListener('resize',floorLater); D.addEventListener('input',floorLater); D.addEventListener('click',floorLater);
+  var list=[].slice.call(main.querySelectorAll('.rs-tw > table.tb')).map(function(t){ return {t:t,s:t.parentElement}; });
+  if(!list.length) return;
+  /* 横に送る表の見出しの帯。文字は data-t に置いて CSS で描く */
+  function head(x){
+    var tr=x.t.tHead&&x.t.tHead.rows.length===1&&x.t.tHead.rows[0]; if(!tr) return;
+    var h=D.createElement('div'), a=D.createElement('div'), row=D.createElement('div');
+    h.className='tb-head'; h.hidden=true; h.setAttribute('aria-hidden','true'); a.className='tb-head-in'; row.className='tb-head-row';
+    x.c=[].map.call(tr.cells,function(c){ var s=D.createElement('span'); s.setAttribute('data-t',c.textContent.trim()); row.appendChild(s); return s; });
+    a.appendChild(row); h.appendChild(a); x.s.parentNode.insertBefore(h,x.s); x.h=h; x.a=a; x.tr=tr;
+  }
+  function slide(x){
+    var l=x.s.scrollLeft; x.s.classList.toggle('tb-moved',l>1);
+    if(x.h&&!x.h.hidden){ x.a.firstChild.style.transform='translateX('+(-l)+'px)'; x.c[0].style.transform='translateX('+l+'px)'; }
+  }
+  function show(){
+    list.forEach(function(x){
+      if(!x.h) return; var on=false;
+      if(x.s.classList.contains('tb-over')){ var r=x.tr.getBoundingClientRect(), b=x.t.getBoundingClientRect().bottom, top=x.top||0; on=r.height>0&&r.top<top&&b>top+r.height+24; }
+      if(x.h.hidden===on){ x.h.hidden=!on; if(on) size(x); }
+      if(on) slide(x);
+    });
+  }
+  function size(x){ [].forEach.call(x.tr.cells,function(c,i){ x.c[i].style.width=c.getBoundingClientRect().width+'px'; }); }
+  function fit(){
+    var bar=D.querySelector('.lv-bar'), top=bar&&getComputedStyle(bar).position==='sticky'?bar.getBoundingClientRect().height:0;
+    if(bar) R.style.setProperty('--tb-top',Math.floor(top)+'px');
+    list.forEach(function(x){
+      x.s.classList.remove('tb-over'); if(!x.s.clientWidth) return;
+      var over=x.t.getBoundingClientRect().width>x.s.getBoundingClientRect().width+2; x.s.classList.toggle('tb-over',over);
+      if(over&&!x.h) head(x); if(x.h&&!x.h.hidden) size(x); slide(x);
+    });
+    show();
+  }
+  list.forEach(function(x){
+    x.s.addEventListener('scroll',function(){ slide(x); },{passive:true});
+    ['touchstart','pointerdown'].forEach(function(k){ x.s.addEventListener(k,function(){ x.s.classList.add('tb-snap'); },{passive:true,once:true}); });
+  });
+  var tick=false; addEventListener('scroll',function(){ if(tick) return; tick=true; requestAnimationFrame(function(){ tick=false; show(); }); },{passive:true});
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(fit,120); }
+  fit(); addEventListener('load',fit); addEventListener('resize',later); D.addEventListener('toggle',later,true);
+  if(D.fonts&&D.fonts.ready) D.fonts.ready.then(fit);
+})();
+</script>
 <script id="fig-fit-js" data-ver="2026-12-15b">
 (function(){
 if(window.__figFit) return; window.__figFit=1;
@@ -6362,7 +6517,7 @@ html.rv-dark-page ::highlight(rv-mark){background-color:rgba(242,183,5,.28);colo
   .rv-b{min-height:44px}
 }
 @media print{.rv-root,.rv-pin{display:none!important}::highlight(rv-mark){background-color:transparent}}</style>
-<script id="edu-review-js" data-src="">
+<script id="edu-review-js" data-src="08 🩸 血液・予防｜血液腫瘍の教科書 Home.html">
 /* 教材へのコメント（見直し用）。URL の末尾に ?review を付けて開いた端末だけで動く。?review=off で切る。
    文を選ぶか、図や表を押すとコメントを書ける。コメントは端末に保存し、Mac では手元のサーバー（127.0.0.1:8765）へ送る。
    届かないとき（スマホなど）は「まとめて送る」で Markdown をコピーし、共有メニューを出す。 */

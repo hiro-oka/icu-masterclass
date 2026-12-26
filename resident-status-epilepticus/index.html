@@ -21787,13 +21787,20 @@ main .lv-blk > :last-child{margin-bottom:0!important}
 main .lv-blk.lv-plain{background:var(--kt);margin-right:-14px!important;padding-right:14px;padding-bottom:10px}
 main .lv-blk.lv-plain > .lv-tab + *{margin-top:.75rem!important}
 /* 箇条書きの項目の印：帯をリストの左端に置き、項目の字下げは変えない（札は点に重ねない） */
-main .lv-blk.lv-lis{margin:.6rem 0 .6rem calc(-1*var(--ul,0px))!important;padding-left:calc(var(--ul,0px) - var(--lv-band));padding-right:8px}
-main .lv-lis > .lv-tab{margin-left:calc(var(--lv-band) - var(--ul,0px));margin-bottom:.3rem}
+main .lv-blk.lv-lis{--li:calc(var(--ul,0px) + 10px);margin:.6rem 0 .6rem calc(-1*var(--li))!important;padding-left:calc(var(--li) - var(--lv-band));padding-right:8px}
+main .lv-lis > .lv-tab{margin-left:calc(var(--lv-band) - var(--li));margin-bottom:.3rem}
 main .lv-lis > .lv-tab + li{margin-top:.3rem!important}
 .lv-lis > .lv-tab.lv-short{width:auto;padding:.1em .5em;margin-bottom:.1rem}
+/* 短い札のすぐ右に小見出しや文が来るときは、少し離す */
+main .lv-blk:not(.lv-plain) > .lv-short + .lv-wrap > :is(h4,h5,h6,p):first-child{padding-left:8px}
 /* 図の中の印は、図の枠からはみ出させない */
 main figure .lv-blk{margin-left:0!important}
 .lv-chap{border-left:var(--lv-band) solid var(--kb)}
+
+/* 囲みや折りたたみの中の印は、右へはみ出させない */
+main :is(.box,.rd-check,details) .lv-blk.lv-plain{margin-right:0!important;padding-right:10px}
+/* 教科書の章ごとの印：帯を本文の左の余白へ出す */
+body:not(.eh) .lv-chap{box-sizing:border-box;max-width:none!important;margin-left:calc(-1*var(--lv-out))!important;padding-left:calc(var(--lv-out) - var(--lv-band))!important}
 
 /* ---- 札 */
 .lv-tab{width:fit-content;margin-left:calc(var(--lv-band) - var(--lv-out));padding:.1em .9em .14em .7em;border-radius:0 8px 0 0;background:var(--k);color:var(--lv-on);
@@ -21833,6 +21840,8 @@ main .lv-basic table.key caption::before{background:var(--lv-b);color:var(--lv-o
   body.eh:has(.lv-bar) #rs-side{top:64px!important;max-height:calc(100vh - 76px)!important}
 }
 @media screen and (min-width:1001px) and (max-width:1599px){.lv-bar-in{padding-left:16px;padding-right:28px}}
+/* 右上に言語のボタンがあるページは、その分を空ける */
+@media screen and (min-width:1001px){body:has(.lang-sw) .lv-bar-in{padding-right:112px}}
 @media screen and (min-width:1600px){.lv-bar-in{max-width:1520px}}
 
 .lv-mini-b{display:none}
@@ -21863,6 +21872,8 @@ main .lv-basic table.key caption::before{background:var(--lv-b);color:var(--lv-o
 main > .lv-foldrow{margin:0 0 28px!important}
 main > .lv-foldrow .lv-fold{padding:2px 29px}
 
+body:not(.eh) main > .lv-foldrow .lv-fold{padding-left:0}
+
 /* 見出しだけが残った節は灰色にする */
 .lv-parent{border-left-color:var(--lv-rule)!important}
 .lv-parent::before,.lv-parent::after{background:var(--lv-rule)!important}
@@ -21873,6 +21884,10 @@ main > .lv-foldrow .lv-fold{padding:2px 29px}
 #rs-nav .lv-syms{position:absolute;left:3px;top:0;height:100%;display:flex;align-items:center;gap:1px;font-size:10px;line-height:1;pointer-events:none;opacity:.85}
 #rs-nav .lv3 .lv-syms:has(.lv-sym + .lv-sym){font-size:9.5px;left:1px;gap:0}
 #rs-nav .lv2 .lv-syms{left:auto;right:3px}
+body:not(.eh) #rs-nav .lv3 .lv-syms:has(.lv-sym + .lv-sym){left:-5px}
+#rs-nav .lv2 .lv-syms:has(.lv-sym + .lv-sym){font-size:9px;right:1px;gap:0}
+body:not(.eh) #rs-nav .lv2 .lv-syms:has(.lv-sym + .lv-sym){right:-2px}
+body:not(.eh) #rs-nav .lv3 .lv-syms:not(:has(.lv-sym + .lv-sym)){left:5px}
 #rs-nav .lv-sym{color:var(--k)}
 #rs-nav .lv-sym.lv-basic{color:#b87900}
 #rs-nav a.lv-dim{opacity:.42}
@@ -21917,6 +21932,11 @@ main > .lv-foldrow .lv-fold{padding:2px 29px}
   /* 図は画面の端まで広がるので、帯を図の上に描く（図の左の余白12pxの中に収まる） */
   .lv-sec::before,.lv-blk::before{content:"";position:absolute;z-index:2;left:calc(-1*var(--lv-band));top:0;bottom:0;width:var(--lv-band);background:var(--kb);pointer-events:none}
   .lv-word{margin-left:.35em;font-size:13.6px}
+  /* 番号の札が左に並ぶ章の題：印の札は題の下の段に置く */
+  h2.lv-flex.lv-hd{display:grid!important;grid-template-columns:auto minmax(0,1fr);row-gap:0}
+  h2.lv-flex.lv-hd > .no{grid-row:1/3}
+  h2.lv-flex.lv-hd > .lv-word{grid-column:2;justify-self:start;margin:0 0 .6rem}
+  h2.lv-flex.lv-hd:not(:has(> .no)) > .lv-word{grid-column:1/-1;margin-top:.35rem}
   .lv-tab{font-size:14px}
   .lv-bar-in{padding:0 4px;gap:2px}
   .lv-seg{flex:1;gap:0;padding:0;min-width:0}
@@ -21963,7 +21983,7 @@ main > .lv-foldrow .lv-fold{padding:2px 29px}
   var LG=EN?'en':'ja', MK=SET.marks, SYM={}, NAME={}, AUD={};
   ['basic','std','expert'].forEach(function(l){ SYM[l]=MK[l].sym; NAME[l]=MK[l][LG].name; AUD[l]=MK[l][LG].aud; });
   var W=EN?{bar:'View',seg:'Choose what to show',pl:function(n){return n+(n===1?' item':' items');},min:function(m){return 'reading time about '+m+' min';},
-      prev:function(j){return 'Previous '+j;},next:function(j){return 'Next '+j;},ps:function(j){return '← '+j;},ns:function(j){return j+' →';},and:' and ',one:'This section: ',open:function(k,n){return 'open '+n+' '+k+(n===1?' item':' items');},close:function(k,n){return 'close '+n+' '+k+(n===1?' item':' items');},
+      prev:function(j){return 'Previous '+j;},next:function(j){return 'Next '+j;},ps:function(j){return '← '+j;},ns:function(j){return j+' →';},and:' and ',one:'',open:function(k,n){return 'open '+n+' '+k+(n===1?' item':' items');},close:function(k,n){return 'close '+n+' '+k+(n===1?' item':' items');},
       cut:function(k,n){return '('+n+' '+k+' items omitted)';},rail:'Where the marks are',now:function(v){return 'Showing: '+v;}}
     :{bar:'読み方',seg:'表示する範囲を選ぶ',pl:function(n){return n+'か所';},min:function(m){return '読む目安 約'+m+'分';},
       prev:function(j){return '前の'+j+'へ';},next:function(j){return '次の'+j+'へ';},ps:function(j){return '前の'+j;},ns:function(j){return '次の'+j;},and:'と',one:'この節の',open:function(k,n){return k+'の内容 '+n+' 項目を開く';},close:function(k,n){return k+'の内容 '+n+' 項目をたたむ';},
@@ -22017,6 +22037,7 @@ main > .lv-foldrow .lv-fold{padding:2px 29px}
     each(node.children,function(k){
       var t=k.tagName;
       if(k===title&&t==='P') return;
+      if(t==='BUTTON'&&k.nextElementSibling&&k.nextElementSibling.querySelector('[data-level]')) return;   /* 自作の折りたたみの題 */
       if(k.lvIn) return levels(k.lvIn,leaf(k,inh));
       if(/^(SCRIPT|STYLE|TEMPLATE|SUMMARY)$/.test(t)||(t==='SPAN'&&k.classList.contains('label'))) return;
       if(t==='H2'||t==='H3') return head(k,k,inh);
@@ -22051,19 +22072,23 @@ main > .lv-foldrow .lv-fold{padding:2px 29px}
     var n=NAME[o.own], a=!short&&first(said,o.ch,o.own)?AUD[o.own]:'', b=sign(tag,cls+(short?' lv-short':''),o.own,SYM[o.own]+(short?'':' '+n),n+(a?(EN?', ':'、')+a:''));
     if(a) b.setAttribute('data-a',a); return b;
   }
-  var FRAME='figure,table,.tablewrap,.rs-tw,.box,details,.eh-take,.rbpca-viz,.rd-dodont,.de-sc';
+  var FRAME='figure,table,.tablewrap,.rs-tw,.box,details,.eh-take,.rbpca-viz,.rd-dodont,.de-sc,.rd-check';
   owns.forEach(function(o){
     var r=o.rec;
     if(!r){
-      var at=o.el.closest('.tablewrap,.rs-tw')||o.el; o.box=at;
+      var at=o.el, q; while((q=at.parentElement.closest('.tablewrap,.rs-tw'))) at=q;       /* 横に動く枠は重なっていることがある：いちばん外 */
+      /* 囲みの中身が丸ごと印のときは、囲みの中でなく囲みに付ける */
+      q=at.parentElement; if(q.matches('.box,.rd-check')&&!o.els&&[].every.call(q.children,function(x){ return x===at||x.matches('.label'); })) at=q;
+      o.box=at;
       if(o.sec&&o.sec.eff===o.own) return;       /* 同じ印の節の中では、くり返さない */
       var b=mk('div',(at.parentNode.classList.contains('rd')?'rd ':'')+'lv-blk lv-'+o.own+(o.els?' lv-plain lv-lis':at.matches(FRAME)||at.querySelector(FRAME)?'':' lv-plain'));
       if(o.els) b.style.setProperty('--ul',(parseFloat(getComputedStyle(at.parentNode).paddingLeft)||0)+'px');
       at.parentNode.insertBefore(b,at); b.appendChild(label('div','lv-tab',o,!first(done,o.sec,o.own))); (o.els||[at]).forEach(function(x){ b.appendChild(x); }); o.box=b;
       /* 札が元の枠の上辺に乗るように、枠までの上の余白を取る */
-      for(var e=at;e&&!b.classList.contains('lv-plain');e=[].slice.call(e.children).filter(function(x){return !/^(STYLE|SCRIPT)$/.test(x.tagName);})[0]){ e.classList.add('lv-top0'); if(e.matches('figure,table,.box,details,.eh-take,.rbpca-viz,.rd-dodont,.de-sc')) break; }
+      for(var e=at;e&&!b.classList.contains('lv-plain');e=[].slice.call(e.children).filter(function(x){return !/^(STYLE|SCRIPT)$/.test(x.tagName);})[0]){ e.classList.add('lv-top0'); if(e.matches('figure,table,.box,details,.eh-take,.rbpca-viz,.rd-dodont,.de-sc,.rd-check')) break; }
       return;
     }
+    if(getComputedStyle(r.h).display==='flex') r.h.classList.add('lv-flex');
     r.h.classList.add('lv-hd','lv-'+o.own); r.h.appendChild(label('span','lv-word',o,false));
     var ch=r.two&&r.h.closest('section');
     if(ch){ ch.classList.add('lv-chap','lv-'+o.own); o.box=ch; return; }
@@ -22263,7 +22288,9 @@ main > .lv-foldrow .lv-fold{padding:2px 29px}
     if(a&&mem&&Math.abs(window.scrollY-mem.at)<4){ a=mem.a; y=mem.y; }
     still(); var x=V[v]; mini.className='lv-mini-b'+(x.color?' lv-'+x.color:''); mini.textContent=x.t.mini; jump.style.display=N[x.jump]?'':'none'; hops.forEach(function(f){ f(SYM[x.jump]); }); mini.setAttribute('aria-label',W.seg+(EN?' (':'（')+x.t.label+(EN?')':'）'));
     view=v; html.setAttribute('data-lv-view',whole(v)?'all':v); build(); paint();
-    if(!whole(v)) owns.forEach(function(o){ if(V[v].show.indexOf(o.own)<0) return; var d=o.el.closest('details'); while(d){ d.open=true; d=d.parentElement&&d.parentElement.closest('details'); } });
+    if(!whole(v)) owns.forEach(function(o){ if(V[v].show.indexOf(o.own)<0) return; var d=o.el.closest('details'), h=o.el.closest('[hidden]'), hb=h&&h.previousElementSibling;
+      if(hb&&hb.matches('button[aria-expanded="false"]')) hb.click();
+      while(d){ if(!/答え|解答|正解|Answer/.test((d.querySelector('summary')||d).textContent)&&!d.matches('.ecg-q')) d.open=true; d=d.parentElement&&d.parentElement.closest('details'); } });
     VIEWS.forEach(function(k){ var on=k===v; segs[k].setAttribute('aria-checked',on?'true':'false'); segs[k].tabIndex=on?0:-1; whos[k].setAttribute('aria-pressed',on?'true':'false'); });
     navs.forEach(function(x){ x.a.classList.toggle('lv-dim',!has(x.r.show,v)); });
     ver.textContent=x.t.ver; ver.className='lv-ver'+(x.color?' lv-'+x.color:'');

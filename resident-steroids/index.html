@@ -2993,7 +2993,7 @@ figure.cxst { background:var(--cxst-paper) !important; }
   .cxst-plot,.cxst-stage { break-inside:avoid; }
 }
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -3074,6 +3074,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -6664,6 +6669,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>甲状腺クリーゼ</td><td><a href="https://hiro-oka.github.io/icu-masterclass/resident-thyroid-storm/#rs-s5-6">甲状腺と下垂体の緊急症の4-6</a></td></tr>
 <tr><td>重症薬疹（DRESS は重症なら月単位で漸減、AGEP は重症例だけ5〜7日）</td><td><a href="https://hiro-oka.github.io/icu-masterclass/resident-severe-drug-eruption/#rs-s7-2">重症薬疹の7-2</a>（SJS と TEN）、<a href="https://hiro-oka.github.io/icu-masterclass/resident-severe-drug-eruption/#rs-s8-7">8-7</a>（DIHS）、<a href="https://hiro-oka.github.io/icu-masterclass/resident-severe-drug-eruption/#rs-s9-4">9-4</a>（AGEP）</td></tr>
 <tr><td>免疫性 TTP（ADAMTS13 の結果を待たずに血漿交換とステロイド）</td><td><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#rs-ttp-2">血液腫瘍の教科書 ⑧ の6-2</a></td></tr>
+<tr><td>AML の分化症候群（疑った時点でデキサメタゾン 10 mg を12時間ごと）</td><td><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#ds">血液腫瘍の教科書 ⑥ の§7</a></td></tr>
 <tr><td>免疫チェックポイント阻害薬の下垂体炎</td><td><a href="https://hiro-oka.github.io/icu-masterclass/resident-thyroid-storm/#ge-rs-s4-5">甲状腺と下垂体の緊急症の9-5</a></td></tr>
 <tr><td>抜管後の喘鳴</td><td><a href="https://hiro-oka.github.io/icu-masterclass/resident-weaning/#rs-post1h">人工呼吸からの離脱・抜管の5-1</a></td></tr>
 <tr><td>ARDS のミミッカー（好酸球性肺炎、器質化肺炎）</td><td><a href="https://hiro-oka.github.io/icu-masterclass/resident-ards/#rs-s3-2">ARDSの3-4</a></td></tr>
@@ -6671,7 +6677,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </tbody>
 </table>
 </div>
-<p class="rd-note">略語：ARDS＝acute respiratory distress syndrome（急性呼吸窮迫症候群）、DRESS＝drug reaction with eosinophilia and systemic symptoms（DIHS：薬剤性過敏症症候群）、AGEP＝acute generalized exanthematous pustulosis（急性汎発性発疹性膿疱症）、SJS＝Stevens-Johnson 症候群、TEN＝toxic epidermal necrolysis（中毒性表皮壊死症）、TTP＝thrombotic thrombocytopenic purpura（血栓性血小板減少性紫斑病）</p>
+<p class="rd-note">略語：ARDS＝acute respiratory distress syndrome（急性呼吸窮迫症候群）、DRESS＝drug reaction with eosinophilia and systemic symptoms（DIHS：薬剤性過敏症症候群）、AGEP＝acute generalized exanthematous pustulosis（急性汎発性発疹性膿疱症）、SJS＝Stevens-Johnson 症候群、TEN＝toxic epidermal necrolysis（中毒性表皮壊死症）、TTP＝thrombotic thrombocytopenic purpura（血栓性血小板減少性紫斑病）、AML＝acute myeloid leukemia（急性骨髄性白血病）、IDH＝isocitrate dehydrogenase（イソクエン酸脱水素酵素）、APL＝acute promyelocytic leukemia（急性前骨髄球性白血病）、ELN＝European LeukemiaNet（欧州白血病ネット）</p>
+<p>分化症候群も、検査の結果を待たずに始める場面です。IDH 阻害薬やメニン阻害薬を飲んでいる AML の患者に発熱、低酸素、浮腫が出たら疑い、デキサメタゾンを少なくとも3日、症状が消えるまで続けます（ELN 2027 の推奨）。量は APL の分化症候群からの外挿で、新しい薬で比べたデータはありません。<span class="src vault src-m src-e">Blood2026</span></p>
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
 </section>
@@ -7982,6 +7989,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>KEGG MEDICUS 医療用医薬品の添付文書：ヒドロコルチゾンコハク酸エステルナトリウム（ソル・コーテフ注射用100 mg、静注用250 mg・500 mg）、デキサメタゾンリン酸エステルナトリウム（デカドロン注射液）、フルドロコルチゾン酢酸エステル（フロリネフ錠0.1 mg）。2026年11月27日に確認。</li>
 <li>Kasugai D, Higashi M, Satoh K, et al. Sepsis Mimics in the ICU: A Qualitative Study of Physicians' Diagnostic Experiences in Japan. <em>Acute Med Surg.</em> 2026. doi:10.1002/ams2.70171</li>
 <li>Schneider BJ, Naidoo J, Santomasso BD, et al. Management of Immune-Related Adverse Events in Patients Treated With Immune Checkpoint Inhibitor Therapy: ASCO Guideline Update. <em>J Clin Oncol.</em> 2021. doi:10.1200/JCO.21.01440</li>
+<li>Döhner H, Wei AH, DiNardo CD, et al. 2027 ELN recommendations for the diagnosis and management of acute myeloid leukemia in adults. <em>Blood.</em> 2026. doi:10.1182/blood.2026036780（Blood2026）</li>
 </ol>
 
 <style id="rbster-css">

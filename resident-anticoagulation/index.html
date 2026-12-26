@@ -4239,7 +4239,7 @@ figure.fig .acx-image-note{margin:.35rem 0 .25rem;color:var(--muted);font-size:.
   .rbacvte7 .rbacvte7-xa .rbacvte7-danaparoid{grid-row:auto}
 }
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -4320,6 +4320,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -8038,7 +8043,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-s3-8">3-8. 回路の抗凝固（要点）</h3>
 <p class="rd-lead rd-one">回路の抗凝固は回路ごとの資料に任せ、ここでは4つだけ押さえます。</p>
 <ul>
-<li>CRRTの回路の抗凝固は<a href="https://hiro-oka.github.io/icu-masterclass/resident-aki-rrt/#s6">腎代替療法（透析）の§6</a>にあります。国内ではヘパリンかナファモスタットが中心です。</li>
+<li>CRRTの回路の抗凝固は<a href="https://hiro-oka.github.io/icu-masterclass/resident-aki-rrt/#s6">腎代替療法（透析）の§6</a>にあります。国内ではヘパリンかナファモスタットが中心です。2026年のドイツとオーストリアの指針は、クエン酸とヘパリンを同等とし、出血の危険が高いときはクエン酸を優先します（どちらも弱い推奨）。<span class="src vault src-m src-e">Meersch-Dini CritCare2026</span></li>
 <li>ECMOの抗凝固と、出血したときの手順は<a href="https://hiro-oka.github.io/icu-masterclass/vv-ecmo/#anticoag">VV-ECMO</a>にあります。</li>
 <li>別の理由で全身の抗凝固が要る患者には、回路のためにもう1剤を足しません。</li>
 <li>HITのときの回路の抗凝固は<a href="#rs-s4-9">4-9</a>にまとめました。</li>
@@ -8588,7 +8593,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s3-13">3-13. 血小板が少ないときの抗凝固</h3>
 <p class="rd-lead rd-one">予防は2-2と同じで、血小板5万未満や出血の危険が高いときは薬を使わず、IPCを考えます（2C）。<span class="src vault src-m src-e">ICM2023b</span></p>
-<p>治療用量の抗凝固が要る血栓と血小板減少が同じ患者に重なったら、血小板5万未満では量を減らすか休むかを血液内科と決めます。がんの患者について、欧州血液学会（EHA）の2022年の指針は血小板の数で扱いを分けています（表12-1）。<span class="src ext src-m src-e">EHA2022</span>5万以上なら治療用量を続けます。2.5万から5万の急性 VTE では、低分子ヘパリンを予防用量か治療用量の半量に減らします。2.5万未満では抗凝固薬を休みます。血小板が戻ったら、すぐに元の量へ戻します。<span class="src ext src-m src-e">EHA2022</span>この指針の薬は低分子ヘパリンです。国内では低分子ヘパリンに VTE の治療の保険適用が無いので、ICU では UFH の持続静注の量を血液内科と決めます（3-10）。ISTH も2018年に同じ主題の手引きを出しています。<span class="src ext src-m src-e">JTH2018</span>血小板減少の原因の見分け方と輸血の閾値は<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#icu">血液腫瘍の教科書 ⑧</a>と<a href="https://hiro-oka.github.io/icu-masterclass/resident-transfusion/#rs-s4-2">ICUの輸血戦略</a>にあります。ヘパリン中に下がったら、まずHITを考えます（§4）。</p>
+<p>治療用量の抗凝固が要る血栓と血小板減少が同じ患者に重なったら、血小板5万未満では量を減らすか休むかを血液内科と決めます。がんの患者について、欧州血液学会（EHA）の2022年の指針は血小板の数で扱いを分けています（表12-1）。<span class="src ext src-m src-e">EHA2022</span>5万以上なら治療用量を続けます。2.5万から5万の急性 VTE では、低分子ヘパリンを予防用量か治療用量の半量に減らします。2.5万未満では抗凝固薬を休みます。血小板が戻ったら、すぐに元の量へ戻します。<span class="src ext src-m src-e">EHA2022</span>この指針の薬は低分子ヘパリンです。国内では低分子ヘパリンに VTE の治療の保険適用が無いので、ICU では UFH の持続静注の量を血液内科と決めます（3-10）。ISTH（国際血栓止血学会）の2018年の手引きは、血栓の進みやすさでも分けます。発症から30日以内で進みやすい血栓（症状のある区域枝以上の PE、中枢型 DVT、再発や進行の既往）なら、5万未満でも血小板を4〜5万以上に保つ輸血をしながら治療用量を続けます。進みにくい血栓（遠位 DVT、偶発的な亜区域枝 PE、カテーテル関連血栓）では、2.5万から5万で半量か予防用量に減らし、2.5万未満で休みます。根拠は後ろ向き研究だけです。<span class="src ext src-m src-e">JTH2018</span>血小板減少の原因の見分け方と輸血の閾値は<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#icu">血液腫瘍の教科書 ⑧</a>と<a href="https://hiro-oka.github.io/icu-masterclass/resident-transfusion/#rs-s4-2">ICUの輸血戦略</a>にあります。ヘパリン中に下がったら、まずHITを考えます（§4）。</p>
 <div class="tablewrap">
 <table class="wide tb">
 <caption>表12-1｜がんの患者の急性 VTE：血小板の数と治療用量の抗凝固（EHA 2022）</caption>
@@ -12209,6 +12214,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Johnston AJ, Simpson MJ, McCormack V, et al. Association of Anaesthetists guidelines: safe vascular access 2025. <em>Anaesthesia</em>. 2025;80:1381-1396. doi:10.1111/anae.16727（AoA2025）</li>
 <li>Durr KM, Rochwerg B, McIntyre L, et al. Risk factors associated with the development of a catheter-related thrombosis in patients with critical illness: a systematic review and meta-analysis. <em>Can J Anaesth</em>. 2026. doi:10.1007/s12630-026-03214-3（CJA2026）</li>
 <li>Samuelson Bannow BT, Lee A, Khorana AA, et al. Management of cancer-associated thrombosis in patients with thrombocytopenia: guidance from the SSC of the ISTH. <em>J Thromb Haemost</em>. 2018;16:1246-1249. doi:10.1111/jth.14015（JTH2018）</li>
+<li>Meersch-Dini M, Abu-Tair M, Bayer M, et al. Multidisciplinary guidelines on renal replacement therapy in intensive care medicine. <em>Crit Care</em>. 2026;30:46. doi:10.1186/s13054-025-05817-6（Meersch-Dini CritCare2026）</li>
 <li>Chatterjee S, Girardi NI, Crow J, et al. 2026 American Association for Thoracic Surgery Expert Consensus Document: Diagnosis and management of heparin-induced thrombocytopenia in patients who undergo cardiac surgery. <em>J Thorac Cardiovasc Surg</em>. 2026;172:487-509.e3. doi:10.1016/j.jtcvs.2026.03.619（AATS2026）</li>
 <li>Pishko AM, Frere C, Maier CL, et al. Management of anticoagulation in patients with heparin-induced thrombocytopenia requiring cardiac surgery with cardiopulmonary bypass: guidance from the ISTH SSC on Perioperative and Critical Care Haemostasis and Thrombosis. <em>J Thromb Haemost</em>. 2026;24:3369-3391. doi:10.1016/j.jtha.2026.05.029（ISTH2026）</li>
 <li>Rocca B, ten Cate H. Antidotes for Anticoagulation Reversal. <em>N Engl J Med</em>. 2026;394:2235-2254. doi:10.1056/NEJMra2506021（Rocca NEJM2026）</li>

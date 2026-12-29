@@ -2733,7 +2733,7 @@ body.eh .eh-refs{border-top:0}
 }
 /* ===== /教育用HTMLの共通の殻 ===== */
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -2814,6 +2814,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -2872,7 +2877,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ CARDIOVASCULAR</p>
     <h1 id="top">輸液の判断<small>反応性の評価と製剤の選択 — 生理、入れるかの判断、反応性の測り方、輸液チャレンジ、晶質液、アルブミン、溜まった水の害、維持輸液、除水、落とし穴</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-29</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <a class="eh-btn" href="https://hiro-oka.github.io/icu-masterclass/resident-fluids-lecture/">🎞 スライド</a>
@@ -3761,7 +3766,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>PLR（受動的下肢挙上）</td><td>半座位45°→上半身水平＋下肢挙上45°。1分以内に最大</td><td class="num">CO/CI 10%以上増</td><td>自発呼吸や不整脈でも可。リアルタイムのCO測定が必要。脚は手で持たずベッドで動かす。腹腔内圧12以上で崩れる（<a href="#rs-s3-1">§4-1</a>）</td></tr>
 <tr><td>輸液チャレンジ</td><td>晶質液500 mLを15〜20分（約25 mL/分）</td><td class="num">CO/CI 15%以上増</td><td>最終確認法だが「入れてしまう」。反復すると蓄積する（<a href="#rs-s7-1">§9-1</a>）</td></tr>
 <tr><td>ミニ輸液チャレンジ</td><td>100 mLを1分</td><td class="num">ΔCI 5%以上</td><td>精密なCO測定が前提。エコーのVTIでは10%超でないと検出しにくい</td></tr>
-<tr><td>PPV／SVV</td><td>動脈ライン波形から連続表示</td><td class="num">12%以上（9〜13%は灰色域）</td><td>エビデンスは最も厚い。調節換気、Vt 8以上、洞調律と閉胸が前提</td></tr>
+<tr><td>PPV／SVV</td><td>動脈ライン波形から連続表示</td><td class="num">13%超（9〜13%は判定を保留。12%は研究上のカットオフ）</td><td>エビデンスは最も厚い。調節換気、Vt 8以上、洞調律と閉胸が前提</td></tr>
 <tr><td>Vtチャレンジ</td><td>Vtを6→8 mL/kgへ1分だけ上げる</td><td class="num">PPVが絶対値で3.5%以上上昇<span class="src ext">Myatra CCM<wbr>2017</span></td><td>血圧モニタだけで足りる。低Vt下の第一選択の1つ</td></tr>
 <tr><td>EEO（呼気終末閉塞）</td><td>呼気終末で15秒換気を止める</td><td class="num">CO 5%以上増</td><td>低Vt、ARDS、腹腔内圧上昇でも精度を保つ</td></tr>
 <tr><td>PEEPテスト</td><td>PEEP 10以上→5 cmH₂Oへ1分下げる</td><td class="num">ΔCI 8.6%超</td><td>感度96.8%、特異度84.9%、AUROC 0.94（単一研究64例）<span class="src vault">Lai CritCare<wbr>2023</span></td></tr>
@@ -4159,11 +4164,11 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
     <span class="fl3-title">最小の脈圧<br>40 mmHg</span></div>
     <p class="fl3-note">横軸は共通の時間。脈圧は各拍の収縮期圧と拡張期圧の差。波形は模式。</p>
     <p class="fl3-cause">PPV（%）＝（最大 − 最小）÷ 最大と最小の平均 × 100<br>
-    <b>例　<span class="fl3-no-break">(48 − 40) ÷ 44 ＝ 18%</span></b></p><p>18% は、条件がそろった患者なら反応ありの側（12%以上。図7）</p><div class="fl3-controls"><button type="button" data-fl3-pause>一時停止</button>
+    <b>例　<span class="fl3-no-break">(48 − 40) ÷ 44 ＝ 18%</span></b></p><p>18% は、条件がそろった患者なら反応ありの側（13%超。図7）</p><div class="fl3-controls"><button type="button" data-fl3-pause>一時停止</button>
 <button type="button" data-fl3-play>もう一度</button></div>
     <p class="fl3-note">PPV＝脈圧変動。出典　Michard AJRCCM2000をもとに作図。</p></figure>
 
-<p>条件は、調節換気で自発呼吸が無い、洞調律、一回換気量（Vt：tidal volume）が8 mL/kg以上、閉胸、の4つです。12%以上で反応あり、9〜13%は判定を保留する灰色域です（図7）。<span class="src vault src-m src-e">Michard CritCare2023</span></p>
+<p>条件は、調節換気で自発呼吸が無い、洞調律、一回換気量（Vt：tidal volume）が8 mL/kg以上、閉胸、の4つです。13%を超えれば反応あり、9〜13%は判定を保留する灰色域です（図7）。12%は研究で使われてきたカットオフで、灰色域の中にあります。12%を超えていても13%までは判定を保留し、別のテストで確かめます。<span class="src vault src-m src-e">Michard CritCare2023</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図7</span><span class="fig-sep"><span hidden>. </span></span>PPV と SVV を一点の値で使えるのは4条件がそろったときだけ。</figcaption>
 <style id="cx-flb4">.flb4 {
@@ -4338,7 +4343,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 }
 
 .flb4 .flb4-response-band {
-  inset-inline: var(--flb4-threshold) 0;
+  inset-inline: var(--flb4-gray-end) 0;
   background: var(--ts-teal);
 }
 
@@ -4440,16 +4445,12 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
   }
 }
 figure.fig.cx-fig svg{filter:none !important}
-.flb4 .flb4-scale {--flb4-response-center:var(--flb4-threshold);}
 .flb4 .flb4-gray-label {left:0;margin-bottom:.65rem;}
 .flb4 .flb4-gray-label::after {display:none;}
 .flb4 .flb4-axis::before {position:absolute;bottom:calc(100% + 2px);height:.55rem;
   left:var(--flb4-gray-start);right:calc(100% - var(--flb4-gray-end));
   border:1.5px solid var(--ts-sub);border-bottom:0;content:"";}
-.flb4 .flb4-axis::after {top:0;height:calc(100% + var(--flb4-response-gap) + 2px);width:2px;background:var(--ts-ink);}
-.flb4 .flb4-response-label {margin-inline:auto;}
 .flb4 .flb4-tick-12 span {background:var(--ts-paper);padding-inline:1px;}
-.flb4 .flb4-scale::after {left:50%;}
 </style>
 <div class="flb4">
   <div class="flb4-conditions">
@@ -4472,7 +4473,7 @@ figure.fig.cx-fig svg{filter:none !important}
         <span class="flb4-tick flb4-tick-12"><span>12</span></span>
         <span class="flb4-tick flb4-tick-13"><span>13</span></span>
       </div>
-      <div class="flb4-response-label">12%以上で反応あり</div>
+      <div class="flb4-response-label">13%超で反応あり<span style="display:inline-block">（12%は研究上のカットオフ）</span></div>
     </div>
   </div>
   <p class="flb4-summary">
@@ -4483,7 +4484,7 @@ figure.fig.cx-fig svg{filter:none !important}
 
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Yang CritCare2014、Michard CritCare2023 をもとに作図。略語：PPV＝pulse pressure variation（脈圧変動）、SVV＝stroke volume variation（1回拍出量変動）</p>
-<p class="figread"><strong>図の読み方</strong> — 上の4つがすべてそろったときだけ、下の目盛りで読みます。9〜13%の灰色域では判定を保留します。</p></div><!--/lv-wrap-->
+<p class="figread"><strong>図の読み方</strong> — 上の4つがすべてそろったときだけ、下の目盛りで読みます。9〜13%の灰色域では、12%を超えていても判定を保留します。</p></div><!--/lv-wrap-->
 
 <p>この条件を満たした患者に限ると、22研究807例のメタ解析で感度0.88、特異度0.89、ROC曲線下面積0.94でした。条件を問わずに集めた69研究では、PPVの閾値は平均11.5%、ROC曲線下面積は0.87です。メタ解析の成績が研究の集め方で変わるのは、使えない条件の研究が混ざるからです。<span class="src ext src-m">Yang CritCare2014</span><span class="src ext src-m">Chaves CritCare2024</span><span class="src vault src-m src-e">Michard CritCare2023</span></p>
 <p>PPVが揺れる理由まで遡ると、陽圧の送気が両心室の負荷を4方向に同時に動かしていることに行き着きます。右室前負荷↓と右室後負荷↑、左室前負荷↑と左室後負荷↓の4つです。PPVだけでなく、離脱時の肺水腫やARDSでのPEEP（positive end-expiratory pressure：呼気終末陽圧）の害まで、同じ生理で説明できます（図7-3、表8、表9）。<span class="src vault src-m src-e">Jozwiak ICM2026</span></p>

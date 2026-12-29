@@ -4670,7 +4670,7 @@ figure.ece [hidden]{display:none!important}
   figure.ece .ece-item[aria-current="step"]{border-color:var(--line);background:var(--bg)}
 }
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -4751,6 +4751,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -4778,7 +4783,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ ETHICS</p>
     <h1 id="top"><span style="display:inline-block">ICUの</span><span style="display:inline-block">臨床倫理と</span><span style="display:inline-block">終末期の</span><span style="display:inline-block">意思決定</span><small>価値観を聴き、医師が提案し、手順で決める — なぜ大事か・言葉と原則・枠組みと意思決定能力・誰がどう決めるか・ACP・どう話すか・DNARと蘇生・差し控えと終了・緩和的抜管・看取りと死の判定・チームと公正・落とし穴・カルテの文例</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-29</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <a class="eh-btn" href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-ethics-lecture/">🎞 スライド</a>
@@ -5388,7 +5393,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <h3 id="rs-s5-3">5-3. 予測と決定を分ける</h3>
 <p class="rd-lead rd-one">予後モデルに基づいて治療の縮小や終了を決めることは、医療者の倫理的責任が禁じると明言されています（図4）。<span class="src ext src-m src-e">Bein ICM2023</span></p>
 <p>重症度スコアを治療制限の理由としてカルテに書きません。予測は家族と共有する情報として使い、決定は価値観と合意で行います。</p>
-<p>医師の予測がどれくらい当たり、確信とどれくらいずれるかは、<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-judgment/#rs-s1-4">ICUの判断はなぜ外れるか</a>（別資料）の§1-4にあります。「偽陽性ゼロ」という報告も、分母を見て伝えます。心停止後の神経予後予測で「不良マーカー2つ以上なら偽陽性ゼロ」とされた研究は良好転帰が33例しかありません。0/33から言える偽陽性率の上限は、rule of three（0/nの95%上限はおよそ3/n）の近似で約9.1%、両側正確法では10.6%です。真の偽陽性率は、95%の確からしさで10.6%以下としか言えません。<span class="src ext src-m src-e">Xu CritCare2026</span>家族には「外れたことがない」ではなく「10人に1人まで外れうる不確実さが残る」と伝え、時点を固定して再評価します。</p>
+<p>医師の予測がどれくらい当たり、確信とどれくらいずれるかは、<a href="https://hiro-oka.github.io/icu-masterclass/resident-clinical-judgment/#rs-s1-4">ICUの判断はなぜ外れるか</a>（別資料）の§1-4にあります。「偽陽性ゼロ」という報告も、分母を見て伝えます。心停止後の神経予後予測で「不良マーカー2つ以上なら偽陽性ゼロ」とされた研究は良好転帰が33例しかありません。0/33から言える偽陽性率の上限は、rule of three（0/nの95%上限はおよそ3/n）の近似で約9.1%、両側正確法では10.6%です。真の偽陽性率は、95%の確からしさで10.6%以下としか言えません。<span class="src ext src-m src-e">Xu CritCare2026</span>10.6%は、回復した人が誤って不良と判定される割合の上限です。不良と判定された人の予測が外れる確率ではありません。家族には「外れたことがない」ではなく「回復した33人に誤判定はなかったが、人数が少なく、誤判定の可能性は否定できない」と伝え、時点を固定して再評価します。</p>
 <div class="rbethics-calc" id="rbethics-r3" role="group" aria-label="0件だったときの上限">
 <div class="lv-wrap" data-level="expert"><p class="rbethics-h">「0件」だったときの上限</p>
 <div class="rbethics-how"><p><b>使い方</b>：「良くなった人のうち、予測が外れた人は0人」という報告で、良くなった人が全部で何人いたか（n、人）をスライダーで選びます。真の偽陽性率がどこまで高くありうるか（95%の上限）が2つの方法で出ます。</p><p>0人という結果でも、nが小さいと上限は大きく残ります。家族への説明の目安で、目の前の患者の予後を示す数字ではありません。</p></div>
@@ -5648,7 +5653,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
         <div class="ethk1-phrasing">
           <p class="ethk1-phrase ethk1-phrase-muted">×『外れたことがない』</p>
           <span class="ethk1-arrow" aria-hidden="true"></span>
-          <p class="ethk1-phrase ethk1-phrase-emphasis">○『10人に1人まで外れうる不確実さが残る』</p>
+          <p class="ethk1-phrase ethk1-phrase-emphasis">○『回復した33人に誤判定はなかったが、人数が少なく、誤判定の可能性は否定できない』</p>
         </div>
         <p class="ethk1-note">偽陽性 0/33（良好転帰が33例しかない）→ 真の偽陽性率は 95% の確からしさで 10.6% 以下としか言えない</p>
       </div>
@@ -10060,7 +10065,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>③ 「すべてやりますか」と聞き、スローコードに逃げる</td><td>二択が家族にとって苦しく、形だけの蘇生がその逃げ道になる</td><td>心停止の前に処置ごとに話す。形だけの蘇生は選択肢から外す（§8-6）<span class="src ext">Fontenot CCM2026</span></td></tr>
 <tr><td>④ 悪い知らせの直後に「どうされますか」と決定を求める</td><td>沈黙や怒りは理解の悪さではなく生理的な過負荷。その場の答えは本人の価値観を反映しない</td><td>その場で決めさせず、翌日もう一度話す（§7-1）<span class="src ext">Rusinova ICM2026</span></td></tr>
 <tr><td>⑤ 「決めたのはご家族です」と言う</td><td>「死のタイミングに自分が関わった」という決定の重荷が家族に残る</td><td>「医学的に到達した結論をご家族と確認した」と言い、記録もそう残す（§7-3）<span class="src ext">Kentish-Barnes ICM2026</span></td></tr>
-<tr><td>⑥ 「偽陽性ゼロ」や重症度スコアを、治療制限の根拠にする</td><td>分母の小さい「ゼロ」は不確実さを隠す。予測を決定にすり替えている</td><td>予測は情報、決定は価値観。「10人に1人まで外れうる」（良好転帰0/33例の95%上限10.6%）と伝える（§5-3）<span class="src ext">Xu CritCare2026</span><span class="src ext">Bein ICM2023</span></td></tr>
+<tr><td>⑥ 「偽陽性ゼロ」や重症度スコアを、治療制限の根拠にする</td><td>分母の小さい「ゼロ」は不確実さを隠す。予測を決定にすり替えている</td><td>予測は情報、決定は価値観。「回復した33人に誤判定はなかったが、人数が少なく否定はできない」と伝える（偽陽性率0/33の95%上限は10.6%。§5-3）<span class="src ext">Xu CritCare2026</span><span class="src ext">Bein ICM2023</span></td></tr>
 <tr><td>⑦ 「この人はどうせQOLが低い」を前提に置く</td><td>障害、高齢、認知症を、能力の欠如や治療の無益に短絡させる</td><td>本人に聞き、補助具を試し、障害のない人と同じ基準を当てる（§5-5と§13）<span class="src ext">Taccone ICM2023</span></td></tr>
 <tr><td>⑧ 筋弛緩薬を残したまま、薬の準備なしに抜管する</td><td>苦しんでいても外から分からず、鎮痛を調整できない</td><td>筋弛緩薬は2時間前（多臓器不全では18時間前）までに止め、苦痛に先回りし、落ち着くまでそばにいる（§10-2と§10-4）<span class="src ext">4学会GL2026 別編</span></td></tr>
 <tr><td>⑨ 「BSCで」「ここからは緩和で」と言って手を引く</td><td>中身が見えず、「見放された」と受け取られる</td><td>何を続け、何をやめ、どう苦痛を取るかを具体的に伝える（§2-2）<span class="src ext">4学会GL2026 説明文</span></td></tr>
@@ -10399,7 +10404,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     var g=function(){
       var n=+nn.value,a=3/n,b=1-Math.pow(0.025,1/n),t=[];nv.textContent=n;ro.classList.remove('is-warn');
       t.push('良くなった人が'+n+'人で外れた人が0人なら、真の偽陽性率の上限は rule of three で<b>約'+p1(a)+'%</b>、両側正確法で<b>'+p1(b)+'%</b>です。');
-      if(b>=0.1){t.push('上限が10%を超えるので、「10人に1人以上外れる」可能性を否定できません。');ro.classList.add('is-warn');}
+      if(b>=0.1){t.push('上限が10%を超えるので、「回復する人の10人に1人以上を、誤って不良と判定する」可能性を否定できません。');ro.classList.add('is-warn');}
       else t.push('上限は10%を下回りますが、ゼロではありません。「外れたことがない」とは言わず、観察された人数とあわせて伝えます。');
       ro.innerHTML='<p>'+t.join('</p><p>')+'</p>';
     };

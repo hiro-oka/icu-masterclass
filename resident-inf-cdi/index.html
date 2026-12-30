@@ -4749,7 +4749,7 @@ figure.cdi-cx {
   .cdi-cx .cdi-map {break-inside: avoid}
 }
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -4830,6 +4830,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -4867,7 +4872,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <a class="lv2" href="#severity" title="§5 重症度：検査値で「重症」、循環と腸で「劇症」">§5 重症度</a>
 <a class="lv2" href="#treat" title="§6 治療：初発、再発、劇症で薬と強さを変える">§6 治療</a>
 <a class="lv3" href="#treat-first" title="6-1. 初発：フィダキソマイシンか経口バンコマイシンを10日">6-1. 初発</a>
-<a class="lv3" href="#recur" title="6-2. 再発：1回目は前回と別の薬、2回目以降は FMT">6-2. 再発</a>
+<a class="lv3" href="#recur" title="6-2. 再発：1回目は前回と別の薬か飲み方、2回目以降は FMT">6-2. 再発</a>
 <a class="lv3" href="#fulminant" title="6-3. 劇症：経口と静注を併せ、48時間で見直す">6-3. 劇症</a>
 <a class="lv3" href="#surgery" title="6-4. 外科：乳酸と時間で窓が閉じる">6-4. 外科</a>
 <a class="lv3" href="#fmt" title="6-5. FMT：再発予防では確立、劇症では観察研究まで">6-5. FMT</a>
@@ -4887,7 +4892,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <h1 id="top">感染症の教科書 ④ CD腸炎（C. difficile 感染）</h1>
 <p class="sub">芽胞から毒素まで、危険因子と PPI、2段階検査、重症度、初発と再発の治療、劇症と外科、FMT、感染対策</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-30</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -4907,7 +4912,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <section class="rd">
 <h2 id="define"><span class="no">§1</span>定義と疫学：入院患者にも市中にもある</h2>
 <p class="rd-lead rd-one">CD腸炎は「下痢があり、便に毒素を作る CD か毒素が見つかる」ことで診断します。</p>
-<p data-lead-rest="1">菌がいても下痢が無ければ保菌で、病気ではありません。<span class="src vault src-m">AGA2026</span><span class="src vault src-m src-e">ICM2020-CDI</span></p>
+<p data-lead-rest="1">菌がいても症状が無ければ保菌で、病気ではありません。ただし腸が動かない劇症では、便が出ないことがあります（§4-3）。<span class="src vault src-m">AGA2026</span><span class="src vault src-m src-e">ICM2020-CDI</span></p>
 <p>主な症状は下痢で、腹痛と発熱を伴うことがあります。頻度は低いものの、穿孔、中毒性巨大結腸、麻痺性イレウスも起きます。<span class="src vault src-m src-e">JP-CDI2022</span></p>
 <div class="box plain inf-terms" data-level="basic"><p><strong>この節の言葉</strong></p><dl>
 <dt>芽胞</dt><dd>CD が作る硬い殻をもつ休眠の形。乾燥、熱、アルコールに強く、環境で長く生き残る</dd>
@@ -4930,7 +4935,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 </tbody>
 </table>
 </div>
-<div class="box plain"><div class="lv-wrap" data-level="basic"><p><strong>覚え方</strong>：下痢があって、毒素か毒素を作る CD が見つかれば CD腸炎。下痢が無ければ保菌で、治療しない。</p></div><!--/lv-wrap--></div>
+<div class="box plain"><div class="lv-wrap" data-level="basic"><p><strong>覚え方</strong>：下痢があって、毒素か毒素を作る CD が見つかれば CD腸炎。症状の無い保菌は治療しない。ただし、腸が動かないと便が出ないことがある。腹が張って便が出ないときは、劇症を疑う（§4-3）。</p></div><!--/lv-wrap--></div>
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
 </section>
@@ -4949,7 +4954,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <p>CD は芽胞を作る偏性嫌気性のグラム陽性桿菌です。<span class="src vault src-m src-e">ICM2020-CDI</span>うつり方は糞口感染で、飲み込んだ芽胞は胃酸を生き延び、小腸で胆汁酸に触れて栄養型（増える形）に発芽します。<span class="src vault src-m src-e">ICM2020-CDI</span>健康な人では、腸内細菌、胆汁酸の代謝、免疫が発芽と増殖を抑えています。<span class="src vault src-m src-e">JAMA2025-rCDI</span></p>
 
 <h3 id="pathophys-2">2-2. 抗菌薬で腸内細菌が減ると、CD が増える</h3>
-<p>抗菌薬で腸内細菌の種類が減ると、CD の定着を防いでいた常在菌がいなくなります。この腸内細菌の乱れをディスバイオーシス（dysbiosis）と呼びます。<span class="src vault src-m src-e">ICM2020-CDI</span>CD は大腸の粘膜に付いて増え、毒素 A と毒素 B を出します。毒素 B は毒素 A の10倍強く、どちらも腸の細胞の蛋白を壊して、粘膜に強い炎症と壊死を起こします。<span class="src vault src-m src-e">ICM2020-CDI</span>便の中の毒素が多いほど重症で、再発と死亡が多いとされます。<span class="src vault src-m src-e">JAMA2025-rCDI</span></p>
+<p>抗菌薬で腸内細菌の種類が減ると、CD の定着を防いでいた常在菌がいなくなります。この腸内細菌の乱れをディスバイオーシス（dysbiosis）と呼びます。<span class="src vault src-m src-e">ICM2020-CDI</span>CD は大腸の粘膜に付いて増え、毒素 A と毒素 B を出します。毒素 B は毒素 A の10倍強く、どちらも腸の細胞の形と働きを保つ蛋白を働かなくして、粘膜に強い炎症と壊死を起こします。<span class="src vault src-m src-e">ICM2020-CDI</span>便の中の毒素が多いほど重症で、再発と死亡が多いとされます。<span class="src vault src-m src-e">JAMA2025-rCDI</span></p>
 
 <h3 id="pathophys-3">2-3. 再発には再燃と再感染の2つの道がある</h3>
 <p>治療で症状が消えても、大腸には芽胞が残ります。追加の抗菌薬などで腸内細菌がまた乱れると、残った芽胞が発芽して再び大腸炎を起こします（再燃）。もう1つは、新しい株の芽胞を外から取り込む再感染で、再発の最大50%を占めます。<span class="src vault src-m src-e">JAMA2025-rCDI</span>再発を防ぐ手が「腸内細菌を戻す（FMT）」と「芽胞を環境から減らす（感染対策）」の2本立てになっているのは、この2つの道があるからです。</p>
@@ -5090,7 +5095,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <i class="cr-dot" style="left:28.445%"></i></div>
 <div class="cr-value"><b>1.34</b>（0.55〜3.25）<br>有意差なし</div></div><div class="cr-row"><div class="cr-name" aria-hidden="true"></div><div class="cr-ticks"><span style="left:0.000%">0.5</span><span style="left:20.000%">1.0</span><span style="left:40.000%">2</span><span style="left:60.000%">4</span><span style="left:80.000%">8</span><span style="left:100.000%">16</span></div><span aria-hidden="true"></span></div></div><p><b>CD腸炎の相対リスク（95% CI、対数目盛）</b>。破線の1.0は差なし。1より右は前に書いた系統で多い。</p><p>表1の順位は主に観察研究で見られた関連です。ランダム化比較試験でも報告が少なく、対象や感染症が異なるため順位は目安です。</p><figcaption class="fig-note"><span>RR＝相対リスク、CI＝信頼区間。</span> <span>出典：§3「根拠を見る」（Vardakas 2016、文献17）。</span></figcaption>
 </figure>
-<p>再発の危険因子のうち、あとから見直せるのは、治療後も続く抗菌薬と、適応の無い PPI です（§3-1）。日本の CDI 診療ガイドライン 2022 が引いた系統的レビューでは、CD腸炎の治療後の抗菌薬で再発が RR 1.76、PPI で RR 1.58 でした。<span class="src vault src-m src-e">JP-CDI2022</span></p>
+<p>再発の危険因子のうち、あとから見直せるのは、治療後も続く抗菌薬と、適応の無い PPI です（§3-1）。日本の CDI 診療ガイドライン 2022 が引いた系統的レビューでは、CD腸炎の治療後の抗菌薬で再発が RR 1.76、PPI で RR 1.58 でした。RR（相対リスク）1.76 は、治療後に抗菌薬を使った人の再発が、使わなかった人の1.76倍だったという意味です。やめればそのぶん減るとまでは言えません。<span class="src vault src-m src-e">JP-CDI2022</span></p>
 <details class="rd-ev"><summary>根拠を見る：再発の危険因子の大きさ（日本のガイドラインが引いた系統的レビュー）</summary>
 <p>日本の CDI 診療ガイドライン 2022 は、再発の危険因子に、65歳以上、CD腸炎と診断されたあとの抗菌薬、重い併存疾患（腎不全など）、CD腸炎の既往、PPI を挙げています。効果の大きさは、33研究の系統的レビュー（Deshpande）から引いています。<span class="src vault src-m src-e">JP-CDI2022</span></p>
 <ul>
@@ -5727,6 +5732,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="dx-entry" data-level="basic">4-1. 入口は症状：ICU の下痢の多くは CD ではない</h3>
 <p>検査を出すのは、新たに始まった原因不明の下痢で、24時間に3回以上の形の無い便（泥状便か水様便）があるときです。<span class="src vault src-m src-e">AGA2026</span>ICM2020-CDI は、これに「他に説明がつかないこと」と「危険因子があること」を加えた3つがそろってから検査へ進む流れを示しています。<span class="src vault src-m src-e">ICM2020-CDI</span></p>
+<p>危険因子は、疑いの強さを見る手がかりです。危険因子が無いだけでは検査を見送りません（図5）。</p>
 <p>ICU の下痢の原因は、経腸栄養、下剤、ソルビトールを含む薬（シロップなど）、腸管虚血など、CD 以外にたくさんあります。<span class="src vault src-m src-e">ICM2020-CDI</span>毒素を作る CD を持つが症状の無い人は、市中の成人で4〜15%、入院患者で3〜21%、長期療養施設で最大50%います。<span class="src vault src-m src-e">AGA2026</span>下痢の原因を確かめずに検査を出すと、保菌の人を CD腸炎と診断してしまいます。有形便は検査しません。<span class="src vault src-m src-e">JAMA2025-rCDI</span>経腸栄養中の下痢の扱いは <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-nutrition/">栄養の講義</a>と <span class="src vault">Intensivist2026</span> を参照してください。</p>
 <p>IDSA/SHEA（米国感染症学会と米国医療疫学学会）の2017年改訂のガイドライン（2018年発表。以下 IDSA/SHEA 2017）も、検査の対象を「原因の分からない、新たに始まった24時間に3回以上の形の無い便」としています。<span class="src vault src-m src-e">IDSA2017-CDI</span>同じガイドラインは、48時間以内に下剤を使った患者には原則として検査を出さないとしています。<span class="src vault src-m src-e">IDSA2017-CDI</span>日本のガイドラインは、便の形を Bristol 便形状スケールで見て、5以上の便を検査に出すよう勧めています。<span class="src vault src-m src-e">JP-CDI2022</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
@@ -6036,7 +6042,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 
 <h3 id="dx-test">4-2. 2段階検査：ふるい分けてから毒素で確かめる</h3>
-<p>1段目に感度の高い検査（GDH 抗原か NAAT）を出し、陽性なら2段目に特異度の高い検査（便の中の毒素を見るトキシン EIA）で確かめます（表2、図6）。<span class="src vault src-m">ICM2020-CDI</span><span class="src vault src-m src-e">AGA2026</span>3つの検査は見ているものが違うので、結果の意味も違います。</p>
+<p>出し方は2通りあります。GDH とトキシンを一緒に調べる方法と、NAAT から始める方法です。一緒に調べる方法では、両方陽性なら治療し、両方陰性ならほかの原因を探します。GDH だけが陽性なら NAAT を足します。どちらで出すかは、自分の施設の手順を先に確かめます。</p>
+<p>考え方はどちらも同じです。1段目に感度の高い検査（GDH 抗原か NAAT）を出し、陽性なら2段目に特異度の高い検査（便の中の毒素を見るトキシン EIA）で確かめます（表2、図6）。<span class="src vault src-m">ICM2020-CDI</span><span class="src vault src-m src-e">AGA2026</span>3つの検査は見ているものが違うので、結果の意味も違います。</p>
 <div class="rd lv-wrap" data-level="basic"><div class="tablewrap">
 <table class="wide rs-cards st-one tb">
 <caption>表2｜CD腸炎の検査が見ているもの</caption>
@@ -6319,10 +6326,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <figcaption class="fig-note"><span>NAAT＝遺伝子を増やして見る検査。出典：§4-2 の本文（AGA2026）。</span></figcaption>
 </figure>
+<p>GDH が陽性でトキシンが陰性のときは、NAAT で毒素の遺伝子があるかを調べます。陰性なら、CD腸炎の可能性は低くなります。陽性でも、保菌はありえます。ほかの原因と症状を見直し、CD腸炎を強く疑うなら治療を考えます。</p>
 <p>この「不一致」のときの扱いは、文献で少しずつ違います。ICM2020-CDI の図では治療に進むのはトキシン陽性の1本だけです。<span class="src vault src-m src-e">ICM2020-CDI</span>AGA2026 は、臨床的に強く疑うなら毒素陰性だけを理由に治療を控えず、下痢の改善を細かく見ながら経験的治療を考えるとしています。<span class="src vault src-m src-e">AGA2026</span>ICU では、まず経腸栄養や薬など他の原因を除いたかを確かめ、それでも説明がつかないときに治療を考えるのが安全です。</p>
 <p>GDH とトキシンで割れたら NAAT を足す手順は、日本のガイドラインと IDSA/SHEA 2017 にあります（図6 の補足）。<span class="src vault src-m">JP-CDI2022</span><span class="src vault src-m src-e">IDSA2017-CDI</span></p>
-<details class="rd-ev"><summary>根拠を見る：NAAT で決着させる手順と、IDSA/SHEA 2017 の組み合わせ</summary>
-<p>初発の診断で GDH 陽性、トキシン陰性と割れたときに NAAT を出して決着させる手順もあります。日本の CDI 診療ガイドライン 2022 は、GDH とトキシンを同時に調べ、GDH 陽性でトキシン陰性なら NAAT で確かめる流れです。<span class="src vault src-m src-e">JP-CDI2022</span>IDSA/SHEA 2017 は、検査を出す患者を絞る取り決めが院内に無いときは、NAAT 単独ではなく、GDH とトキシン、GDH とトキシンで割れたら NAAT で裁定、NAAT とトキシン、のどれかの組み合わせを勧めています。取り決めがあれば、NAAT 単独でもよいとしています。<span class="src vault src-m src-e">IDSA2017-CDI</span>取り決めの無いまま最初から NAAT だけを出すと、保菌の人まで陽性に拾います。</p>
+<details class="rd-ev"><summary>根拠を見る：NAAT を足す手順と、IDSA/SHEA 2017 の組み合わせ</summary>
+<p>初発の診断で GDH 陽性、トキシン陰性と割れたときに NAAT を足す手順もあります。日本の CDI 診療ガイドライン 2022 は、GDH とトキシンを同時に調べ、GDH 陽性でトキシン陰性なら NAAT で確かめる流れです。<span class="src vault src-m src-e">JP-CDI2022</span>IDSA/SHEA 2017 は、検査を出す患者を絞る取り決めが院内に無いときは、NAAT 単独ではなく、GDH とトキシン、GDH とトキシンで割れたら NAAT で裁定、NAAT とトキシン、のどれかの組み合わせを勧めています。取り決めがあれば、NAAT 単独でもよいとしています。<span class="src vault src-m src-e">IDSA2017-CDI</span>取り決めの無いまま最初から NAAT だけを出すと、保菌の人まで陽性に拾います。</p>
 </details>
 
 
@@ -6554,10 +6562,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 
 <h3 id="recur-dx">4-5. 再発の診断：出し直すのは「いったん治まって、また悪くなった」とき</h3>
-<p>覚えるのは1つです。検査を出し直すのは、下痢がいったん治まってまた悪くなったときだけで、決め手はトキシンです。</p>
+<p>覚えるのは1つです。検査を出し直すのは、下痢がいったん治まってまた悪くなったときだけで、いちばん重く見るのはトキシンです。ただし、トキシンが陰性でも再発を否定しきれません。急ぐときは表4 だけで足ります。そのあとの①から⑤は理由の説明です。</p>
 <p>再発は「治療を終えて8週以内に、24時間に3回以上の泥状便か水様便がぶり返すこと」です。<span class="src vault src-m">JAMA2025-rCDI</span><span class="src vault src-m src-e">AGA2026</span>治療がうまくいっても、1週後に50%超の患者の便から毒素を作る CD が培養されます。<span class="src vault src-m src-e">JAMA2025-rCDI</span>症状の無い時期の検査陽性は保菌を見ているだけです（図9）。</p>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る：再発の定義の比べ方（5つの文献）</summary>
-<p>「8週」の数え始めは、文献で少しずつ違います。AGA2026 は治療の終了から<span class="src vault">AGA2026</span>、日本のガイドラインは前回の発症から数えます。<span class="src vault src-m src-e">JP-CDI2022</span>IDSA/SHEA 2017 は「前のエピソードの陽性から2〜8週」とし、字のとおり読むと、治療を終えて2週に満たないぶり返しは再発に入りません。ただし、その扱いは明記されていません。<span class="src vault src-m src-e">IDSA2017-CDI</span>どの定義でも、下痢が無く検査だけ陽性のものは再発と数えません。<span class="src vault src-m">JP-CDI2022</span><span class="src vault src-m src-e">AGA2026</span></p>
+<p>「8週」の数え始めは、文献で少しずつ違います。AGA2026 は治療の終了から<span class="src vault">AGA2026</span>、日本のガイドラインは前回の発症から数えます。<span class="src vault src-m src-e">JP-CDI2022</span>IDSA/SHEA 2017 は「前のエピソードの陽性から2〜8週」とし、字のとおり読むと、前の陽性から2週に満たないぶり返しは再発に入りません。数え始めは、治療の終了ではなく前の陽性です。ただし、その扱いは明記されていません。<span class="src vault src-m src-e">IDSA2017-CDI</span>どの定義でも、下痢が無く検査だけ陽性のものは再発と数えません。<span class="src vault src-m">JP-CDI2022</span><span class="src vault src-m src-e">AGA2026</span></p>
 <div class="tablewrap">
 <table class="wide rs-cards st-one tb">
 <caption>表3｜再発の定義の違い</caption>
@@ -6665,7 +6673,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <p><b>③ NAAT（PCR）は、治療後の追跡に使いません。</b>治療中や治療後に PCR が陰性になっても、治癒が続く保証にはなりません。陽性でも、保菌と再発を区別できません。<span class="src vault src-m">AGA2026</span><span class="src vault src-m src-e">JAMA2025-rCDI</span>治療を終えるときに「治ったか」を確かめる検査は出しません。<span class="src vault src-m src-e">AGA2026</span>同じ下痢のエピソードの中で、7日以内に検査を繰り返すことも勧められていません。7日以内の再検査で新たに陽性が出るのは約2%です。<span class="src vault src-m src-e">IDSA2017-CDI</span></p>
 
-<p><b>④ 判定保留（GDH 陽性、トキシン陰性）は、時期で読み方が変わります。</b>初発の診断では、NAAT を出して決着させる手順があります（§4-2）。治療後8週以内は保菌が残りやすく、NAAT が陽性でも再発の証拠になりにくい時期です。NAAT の結果だけで決めず、前回の治療に反応したかと、ほかの原因を除いたかを合わせて判断します。<span class="src vault src-m">JAMA2025-rCDI</span><span class="src vault src-m">AGA2026</span><span class="src vault src-m">IDSA2017-CDI</span><span class="src vault src-m src-e">JP-CDI2022</span>検査が陰性か割れたままなら、感染後の過敏性腸症候群も考えます（21.1%、最長2年）。<span class="src vault src-m">JAMA2025-rCDI</span><span class="src vault src-m src-e">AGA2026</span></p>
+<p><b>④ 判定保留（GDH 陽性、トキシン陰性）は、時期で読み方が変わります。</b>初発の診断では、NAAT を足して毒素の遺伝子があるかを調べる手順があります（§4-2）。治療後8週以内は保菌が残りやすく、NAAT が陽性でも再発の証拠になりにくい時期です。NAAT の結果だけで決めず、前回の治療に反応したかと、ほかの原因を除いたかを合わせて判断します。<span class="src vault src-m">JAMA2025-rCDI</span><span class="src vault src-m">AGA2026</span><span class="src vault src-m">IDSA2017-CDI</span><span class="src vault src-m src-e">JP-CDI2022</span>検査が陰性か割れたままなら、感染後の過敏性腸症候群も考えます（21.1%、最長2年）。<span class="src vault src-m">JAMA2025-rCDI</span><span class="src vault src-m src-e">AGA2026</span></p>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る：再発の場面の判定保留（日本と米国の違い）</summary>
 <p>日本のガイドラインは再発のための別の検査手順を定めておらず、再発を疑ったときも初発と同じ流れになります。<span class="src vault src-m src-e">JP-CDI2022</span>IDSA/SHEA 2017 が再発の検査に毒素の検出を含めるよう勧めるのは、治療後8週以内に NAAT が保菌を拾いうるからです。<span class="src vault src-m src-e">IDSA2017-CDI</span></p>
 </details>
@@ -7026,29 +7034,45 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h2 id="treat"><span class="no">§6</span>治療：初発、再発、劇症で薬と強さを変える</h2>
 <p class="rd-lead rd-one">治療はまず原因の抗菌薬を止めるか狭いものに替え、そのうえで CD に効く薬を選びます。<span class="src vault src-m src-e">ICM2020-CDI</span></p>
 <p data-lead-rest="1">あわせて、脱水と電解質の乱れを補い、腸の動きを止める薬を避け、PPI が要るかを見直します。<span class="src ext src-m src-e">Guery SwissMedWkly2026</span>10年で最も変わったのは、メトロニダゾールが第一選択から外れ、フィダキソマイシンが前に出たことです。<span class="src vault src-m src-e">AGA2026</span>米国のガイドラインは、2021年の追補でフィダキソマイシンを初発の第一選択に上げました。<span class="src ext src-m src-e">Johnson CID2021</span></p>
+<p>薬の表に入る前に、1人の患者で最初の1日の順番を見ます。</p>
+<div class="rd lv-wrap" data-level="basic"><p>例：60代の男性。人工呼吸器関連肺炎をセフェピムで治療して8日目で、肺炎は良くなっています。昨日から水様便が1日5回出ています。下剤は使っておらず、ほかに説明がつきません。GDH とトキシンはどちらも陽性でした。</p>
+<div class="tablewrap">
+<table class="wide rs-cards st-one tb">
+<caption>1人の患者で、最初の1日にすることを並べる</caption>
+<thead><tr><th>確かめる順</th><th>この患者では</th><th>だから</th></tr></thead>
+<tbody>
+<tr><td class="rs-nw" data-label="確かめる順"><b>1 急ぐか</b></td><td data-label="この患者では">血圧は保たれ、腹は軟らかく、結腸の拡張も無い</td><td data-label="だから">劇症ではない。低血圧かショック、イレウス、巨大結腸のどれかがあれば、すぐに劇症の治療を始めて外科を呼ぶ（§6-3）</td></tr>
+<tr><td class="rs-nw" data-label="確かめる順"><b>2 原因の抗菌薬</b></td><td data-label="この患者では">肺炎は良くなり、セフェピムは8日目</td><td data-label="だから">セフェピムを終える。続ける理由があるときは、狭い薬に替えられるかを見る</td></tr>
+<tr><td class="rs-nw" data-label="確かめる順"><b>3 CD に効く薬</b></td><td data-label="この患者では">初発で、口か管から薬が入る</td><td data-label="だから">フィダキソマイシン 200 mg を1日2回、10日。または経口バンコマイシン 125 mg を1日4回、10日。バンコマイシンの点滴は腸の中に届かないので使わない</td></tr>
+<tr><td class="rs-nw" data-label="確かめる順"><b>4 あわせてすること</b></td><td data-label="この患者では">水様便で水分と電解質を失っている</td><td data-label="だから">脱水と電解質を補う。止痢薬と胆汁酸結合薬は使わない。PPI が要るかを見直す。接触予防策を始める（§7）</td></tr>
+<tr><td class="rs-nw" data-label="確かめる順"><b>5 見直す日</b></td><td data-label="この患者では">今日を1日目とする</td><td data-label="だから">3日（遅くとも5日）で便の回数が半分に減ったかを見る。便が減っても腹が張ってきたら、劇症を疑う（§5）</td></tr>
+</tbody>
+</table>
+</div>
+<p class="rd-note">患者は仮の例。薬と量は AGA2026 に沿う。<span class="src vault src-m">AGA2026</span>薬の選び方は指針で違い、日本のガイドラインは、非重症の初発にメトロニダゾール、重症の初発に経口バンコマイシンを勧める（§6-1）。<span class="src vault src-m src-e">JP-CDI2022</span>自分の施設の採用薬と手順を先に確かめる。</p></div><!--/lv-wrap-->
 <div class="rd lv-wrap" data-level="basic"><div class="tablewrap">
 <table class="wide rs-cards st-one tb">
 <caption>場面ごとの治療の早見</caption>
 <thead><tr><th>場面</th><th>薬と量</th><th>期間</th><th>詳しくは</th></tr></thead>
 <tbody>
 <tr><td class="rs-nw" data-label="場面"><b>初発（劇症でない）</b></td><td data-label="薬と量">フィダキソマイシン 200 mg 1日2回。または経口バンコマイシン 125 mg 1日4回</td><td data-label="期間">10日</td><td data-label="詳しくは"><a href="#treat-first">§6-1</a></td></tr>
-<tr><td class="rs-nw" data-label="場面"><b>1回目の再発</b></td><td data-label="薬と量">前回と別の薬。前回がバンコマイシンなら、フィダキソマイシン（10日か延長投与）。前回がフィダキソマイシンなら、バンコマイシンの漸減パルス法か延長フィダキソマイシン</td><td data-label="期間">10日。漸減パルス法と延長投与は数週</td><td data-label="詳しくは"><a href="#recur">§6-2</a></td></tr>
+<tr><td class="rs-nw" data-label="場面"><b>1回目の再発</b></td><td data-label="薬と量">前回と別の薬か、別の飲み方。前回がバンコマイシンなら、フィダキソマイシン（10日か延長投与）。前回がフィダキソマイシンなら、バンコマイシンの漸減パルス法か延長フィダキソマイシン</td><td data-label="期間">10日。漸減パルス法と延長投与は数週</td><td data-label="詳しくは"><a href="#recur">§6-2</a></td></tr>
 <tr><td class="rs-nw" data-label="場面"><b>2回目以降の再発</b></td><td data-label="薬と量">フィダキソマイシンかバンコマイシンのあとに FMT。できなければ経口バンコマイシン 125 mg 1日1回の抑制投与</td><td data-label="期間">抗菌薬10日のあと</td><td data-label="詳しくは"><a href="#recur">§6-2</a>、<a href="#fmt">§6-5</a></td></tr>
-<tr><td class="rs-nw" data-label="場面"><b>劇症</b></td><td data-label="薬と量">経口か経管のバンコマイシン 500 mg 6時間ごと。メトロニダゾール 500 mg 8時間ごとの静注を併せる。イレウスなら、バンコマイシン 500 mg 6時間ごとの注腸を足す</td><td data-label="期間">反応したら 125 mg 1日4回に戻し、最低10日</td><td data-label="詳しくは"><a href="#fulminant">§6-3</a>、<a href="#surgery">§6-4</a></td></tr>
-<tr><td class="rs-nw" data-label="場面"><b>どの場面でも</b></td><td data-label="薬と量">原因の抗菌薬を止めるか狭める。脱水と電解質を補う。止痢薬と胆汁酸結合薬は使わない。3日（遅くとも5日）で便の回数が半分に減るかを見る</td><td data-label="期間">—</td><td data-label="詳しくは"><a href="#treat-first">§6-1</a></td></tr>
+<tr><td class="rs-nw" data-label="場面"><b>劇症</b></td><td data-label="薬と量">経口か経管のバンコマイシン 500 mg 6時間ごと。メトロニダゾール 500 mg 8時間ごとの静注を併せる。イレウスなら、バンコマイシン 500 mg 6時間ごとの注腸を足す</td><td data-label="期間">反応したら 125 mg 1日4回に戻す。治療を始めた日から通算で最低10日</td><td data-label="詳しくは"><a href="#fulminant">§6-3</a>、<a href="#surgery">§6-4</a></td></tr>
+<tr><td class="rs-nw" data-label="場面"><b>どの場面でも</b></td><td data-label="薬と量">原因の抗菌薬を止めるか狭める。脱水と電解質を補う。止痢薬と胆汁酸結合薬は使わない。劇症でなければ、3日（遅くとも5日）で便の回数が半分に減るかを見る。劇症は48時間で見直す</td><td data-label="期間">—</td><td data-label="詳しくは"><a href="#treat-first">§6-1</a></td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">出典：<span class="src vault">AGA2026</span><span class="src vault">JAMA2025-rCDI</span>。日本のガイドラインは、非重症の初発にメトロニダゾールを勧める（§6-1）。略語：FMT＝糞便微生物叢移植。</p></div><!--/lv-wrap-->
 
 <h3 id="treat-first">6-1. 初発：フィダキソマイシンか経口バンコマイシンを10日</h3>
-<p>非劇症の初発には、フィダキソマイシン 200 mg 1日2回10日を優先し、経口バンコマイシン 125 mg 1日4回10日も妥当とされます。<span class="src vault src-m">AGA2026</span><span class="src vault src-m src-e">JAMA2025-rCDI</span>2つは治る割合が同じで、フィダキソマイシンは再発が少ない点でまさります（表6）。</p>
+<p>非劇症の初発には、フィダキソマイシン 200 mg 1日2回10日を優先し、経口バンコマイシン 125 mg 1日4回10日も妥当とされます。<span class="src vault src-m">AGA2026</span><span class="src vault src-m src-e">JAMA2025-rCDI</span>治る割合はバンコマイシンに劣らず、フィダキソマイシンは再発が少ない点でまさります（表6）。</p>
 <div class="tablewrap">
 <table class="wide rs-cards st-one tb">
 <caption>表6｜フィダキソマイシンとバンコマイシンの比較</caption>
 <thead><tr><th>根拠</th><th>結果</th><th>読み方</th></tr></thead>
 <tbody>
-<tr><td class="rs-nw" data-label="根拠"><b>Louie 2011（RCT）</b></td><td data-label="結果">臨床的治癒は非劣性（修正 ITT 88.2% 対85.8%）</td><td data-label="読み方">治る割合は同じ<span class="src vault">AGA<wbr>2026</span></td></tr>
+<tr><td class="rs-nw" data-label="根拠"><b>Louie 2011（RCT）</b></td><td data-label="結果">臨床的治癒は非劣性（修正 ITT 88.2% 対85.8%）</td><td data-label="読み方">治る割合は劣らない<span class="src vault">AGA<wbr>2026</span></td></tr>
 <tr><td class="rs-nw" data-label="根拠"><b>コクランレビュー（2017）</b></td><td data-label="結果">1か月の再発なし治癒 71% 対61%、RR 1.17（95% CI 1.07〜1.27）</td><td data-label="読み方">差は再発の少なさ<span class="src vault">AGA<wbr>2026</span></td></tr>
 <tr><td class="rs-nw" data-label="根拠"><b>ガイドラインの根拠</b></td><td data-label="結果">バンコマイシンより再発が6〜11%少ない</td><td data-label="読み方">第一選択にした理由<span class="src vault">AGA<wbr>2026</span></td></tr>
 </tbody>
@@ -7056,7 +7080,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <p class="rd-note">略語：RCT＝ランダム化比較試験、ITT＝割り付けどおりの解析、RR＝相対リスク、CI＝信頼区間。</p>
 <p>フィダキソマイシンは大腸で働く狭域の薬で、芽胞の形成を抑え、有益な嫌気性菌を残します。<span class="src vault src-m src-e">AGA2026</span>経口できない重症患者では、粉砕して経鼻胃管から入れても同様の効果だったという報告があります。<span class="src vault src-m src-e">ICM2020-CDI</span></p>
-<p>メトロニダゾールが外れた理由は2つあります。経口バンコマイシンは腸の内腔に濃く集まること<span class="src vault">ICM2020-CDI</span>と、メトロニダゾールは高齢者、入院患者、併存症の多い患者で効果が劣り、再発も多いことです。<span class="src vault src-m src-e">AGA2026</span>今は劇症でバンコマイシンと併せるとき以外には勧められていません。<span class="src vault src-m src-e">AGA2026</span></p>
+<p>メトロニダゾールが外れた理由は2つあります。経口バンコマイシンは腸の内腔に濃く集まること<span class="src vault">ICM2020-CDI</span>と、メトロニダゾールは高齢者、入院患者、併存症の多い患者で効果が劣り、再発も多いことです。<span class="src vault src-m src-e">AGA2026</span>AGA2026 は、劇症でバンコマイシンと併せるとき以外には勧めていません。日本のガイドラインは違い、非重症の初発に勧めています（下の「指針ごとの違い」）。<span class="src vault src-m src-e">AGA2026</span></p>
 <div class="rd lv-wrap" data-level="basic"><p>治療の効き目は3日で見ます。治療を始めて3日（遅くとも5日）で1日の軟便の回数が半分以上減ることを期待し、減らなければ他の感染や感染以外の原因を考えます。<span class="src vault src-m src-e">AGA2026</span></p>
 <p><b>一緒に使わない薬</b></p>
 <ul>
@@ -7308,7 +7332,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <div class="inf4a6-flow">
       <div class="inf4a6-step">
         <p class="inf4a6-step-heading"><span class="inf4a6-number">1</span> <span>原因の抗菌薬を止めるか、狭いものに替える</span></p>
-        <p class="inf4a6-scope">非重症の初発</p>
+        <p class="inf4a6-scope">初発（劇症でない）</p>
       </div>
       <div class="inf4a6-arrow" aria-hidden="true"></div>
       <div class="inf4a6-step">
@@ -7362,7 +7386,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 </div>
 <p class="rd-note">略語：AGA＝米国消化器病学会、IDSA/SHEA＝米国感染症学会と米国医療疫学学会、GL＝ガイドライン、ESCMID＝欧州臨床微生物感染症学会。IDSA/SHEA 2021 追補は、フィダキソマイシンとベズロトクスマブの使い方だけを見直したもの。</p>
-<p>違いは、非重症の初発でどこまで差を気にするかと、薬を選べる環境かです。ICU の患者はほとんどが重症に入るので、メトロニダゾールを単独で選ぶ場面はほぼありません（§5）。</p>
+<p>違いは、非重症の初発でどこまで差を気にするかと、薬を選べる環境かです。白血球とクレアチニンの基準を当てはめると、ICU の患者は多くが重症に入ります。そのため、メトロニダゾールを単独で選ぶ場面はほぼありません（§5）。</p>
 <p>日本のガイドラインがメトロニダゾールを残す理由は3つです。メタ解析で非重症では差がはっきりしないこと、薬価が安いこと、バンコマイシンの使用で VRE が増えうることです。<span class="src vault src-m src-e">JP-CDI2022</span></p>
 <p class="rd-note">略語：VRE＝vancomycin-resistant enterococci（バンコマイシン耐性腸球菌）。</p>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る：メトロニダゾールを残す根拠と、AGA2026 との違い</summary>
@@ -7373,7 +7397,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>CD腸炎にバンコマイシンを多く使うと、VRE（vancomycin-resistant enterococci：バンコマイシン耐性腸球菌）が増えうるという報告がある</li>
 </ul>
 <p>略語：RR＝相対リスク（ここではバンコマイシンの臨床効果をメトロニダゾールと比べたもの。1を超えるとバンコマイシンがまさる）、CI＝信頼区間、VRE＝バンコマイシン耐性腸球菌。</p>
-<p>この数値は、日本のグループがまとめた RCT 5本のメタ解析（Igarashi 2018）のものです。<span class="src ext src-m src-e">Igarashi JIC2018</span>非重症の RR 1.09 は95% CI の下限が 1.00 ちょうどで、「差が無い」とも「わずかにバンコマイシンがまさる」とも読める境目です。ガイドラインは前者を取りました。IDSA/SHEA 2017 は、バンコマイシンやフィダキソマイシンが手に入りにくい場に限って、非重症の初発にメトロニダゾールを使ってよいとしています。<span class="src vault src-m src-e">IDSA2017-CDI</span>重症と劇症では使い分けの余地はなく、ICU の患者はほとんどが重症に入ります（§5）。</p>
+<p>この数値は、日本のグループがまとめた RCT 5本のメタ解析（Igarashi 2018）のものです。<span class="src ext src-m src-e">Igarashi JIC2018</span>非重症の RR 1.09 は95% CI の下限が 1.00 ちょうどで、「差が無い」とも「わずかにバンコマイシンがまさる」とも読める境目です。ガイドラインは前者を取りました。IDSA/SHEA 2017 は、バンコマイシンやフィダキソマイシンが手に入りにくい場に限って、非重症の初発にメトロニダゾールを使ってよいとしています。<span class="src vault src-m src-e">IDSA2017-CDI</span>重症と劇症では使い分けの余地はなく、白血球とクレアチニンの基準では、ICU の患者は多くが重症に入ります（§5）。</p>
 <figure class="fig cdi-r3" id="cdi-fig-13" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図13</span><span class="fig-sep"><span hidden>. </span></span><b>バンコマイシンとメトロニダゾール：差は重症で出て、非重症では境目</b></figcaption>
 <div class="cr-forest"><div class="cr-row">
@@ -7442,7 +7466,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 
 
-<h3 id="recur">6-2. 再発：1回目は前回と別の薬、2回目以降は FMT</h3>
+<h3 id="recur">6-2. 再発：1回目は前回と別の薬か飲み方、2回目以降は FMT</h3>
 <p>再発の治療は、何回目の再発かで選びます（図15）。<span class="src vault src-m">JAMA2025-rCDI</span><span class="src vault src-m src-e">AGA2026</span></p>
 <figure class="fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図15</span><span class="fig-sep"><span hidden>. </span></span><b>再発の回数で選ぶ治療</b></figcaption>
@@ -7527,8 +7551,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <figcaption class="fig-note"><br><small>略語：FMT＝糞便微生物叢移植。出典：JAMA2025-rCDI、AGA2026。</small></figcaption>
 </figure>
 <ul>
-<li><b>1回目の再発</b>：前回と別の薬を使います。前回がフィダキソマイシンならバンコマイシンの漸減パルス法か延長フィダキソマイシン、前回がバンコマイシンならフィダキソマイシン10日か延長フィダキソマイシンです。<span class="src vault src-m src-e">AGA2026</span>日本のガイドラインは、再発にバンコマイシン内服 125 mg 1日4回10〜14日を弱く勧め、漸減パルス法は再発を繰り返すときに考えるとしています。<span class="src vault src-m src-e">JP-CDI2022</span></li>
-<li><b>2回目以降の再発</b>：フィダキソマイシンかバンコマイシンを10日使った直後に、FMT（fecal microbiota transplantation：糞便微生物叢移植）で腸内細菌を戻します。<span class="src vault src-m">JAMA2025-rCDI</span><span class="src vault src-m src-e">AGA2026</span>FMT は1回で72%（95% CI 60〜82%）の再発を防ぎます（10 RCT、523例）。<span class="src vault src-m src-e">JAMA2025-rCDI</span></li>
+<li><b>1回目の再発</b>：前回と別の薬か、別の飲み方にします。前回がフィダキソマイシンならバンコマイシンの漸減パルス法か延長フィダキソマイシン、前回がバンコマイシンならフィダキソマイシン10日か延長フィダキソマイシンです。<span class="src vault src-m src-e">AGA2026</span>日本のガイドラインは、再発にバンコマイシン内服 125 mg 1日4回10〜14日を弱く勧め、治療の図ではフィダキソマイシンも第一選択に並べています。漸減パルス法は再発を繰り返すときに考えるとしています。<span class="src vault src-m src-e">JP-CDI2022</span></li>
+<li><b>2回目以降の再発</b>：フィダキソマイシンかバンコマイシンを10日使った直後に、FMT（fecal microbiota transplantation：糞便微生物叢移植）で腸内細菌を戻します。<span class="src vault src-m">JAMA2025-rCDI</span><span class="src vault src-m src-e">AGA2026</span>FMT を1回受けた人の72%（95% CI 60〜82%）が再発せずに治りました（10 RCT、523例）。<span class="src vault src-m src-e">JAMA2025-rCDI</span></li>
 <li><b>FMT ができないとき</b>：経口バンコマイシン 125 mg 1日1回の長期の抑制投与を続けます。<span class="src vault src-m src-e">AGA2026</span></li>
 </ul>
 <p>再発を防ぐ薬に、毒素 B に対する抗体のベズロトクスマブがありました。2本の RCT（MODIFY I と II）で、標準治療に足すと再発が17%対28%、16%対26%に減り<span class="src ext">Wilcox NEJM2017</span>、日本のガイドラインは再発の危険が高い患者に弱く勧めています。<span class="src vault src-m src-e">JP-CDI2022</span>ただし、米国ではすでに販売が終わっており<span class="src vault">AGA2026</span>、欧州の血液腫瘍の指針も製造が止まっていると書いています。<span class="src ext src-m src-e">Mikulska EClinMed2025</span>スイスの2026年の指針は、2025年1月から入手できないとしています。<span class="src ext src-m src-e">Guery SwissMedWkly2026</span>日本でも、KEGG MEDICUS の医療用医薬品の検索に該当がありません（2026-12-01 確認）。</p>
@@ -7887,15 +7911,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="fulminant" data-level="basic">6-3. 劇症：経口と静注を併せ、48時間で見直す</h3>
 <p>劇症の CD腸炎は、ICU でこの病気が命にかかわる場面です。AGA2026 の流れは次のとおりです。<span class="src vault src-m src-e">AGA2026</span></p>
 <ol>
-<li>消化器、感染症、集中治療、外科の多職種で診る。</li>
+<li>消化器、感染症、集中治療、外科の多職種で診る。外科には、治療を始めると同時に相談する。</li>
 <li>経口バンコマイシン 500 mg 6時間ごと（経口か経管）を、少なくとも最初の48時間使う。</li>
 <li>メトロニダゾール 500 mg 8時間ごとの静注を併せる。静注しても大腸に分泌される。</li>
 <li>イレウスがあれば、経口では大腸に届きにくいので、バンコマイシン 500 mg 6時間ごとの注腸を足す。500 mg を生理食塩水約100 mL に溶かして入れる。<span class="src vault src-m src-e">IDSA2017-CDI</span></li>
-<li>反応したら（通常3〜5日後）、バンコマイシン 125 mg 1日4回の単剤に戻し、最低10日続ける。著者は14日を好むとしています。<span class="src vault src-m src-e">AGA2026</span></li>
+<li>反応したら（通常3〜5日後）、バンコマイシン 125 mg 1日4回の単剤に戻し、治療を始めた日から通算で最低10日続ける。著者は14日を好むとしています。<span class="src vault src-m src-e">AGA2026</span></li>
 </ol>
-<p>劇症の患者は、肺炎や菌血症などほかの感染を併せ持つことがあります。CD腸炎以外の抗菌薬を続ける間は、経口バンコマイシン 125 mg 1日1〜2回を続けることを AGA2026 は提案しています。<span class="src vault src-m src-e">AGA2026</span>CD腸炎の無い患者への予防の投与（§7）とは別の話です。</p>
+<p>劇症の患者は、肺炎や菌血症などほかの感染を併せ持つことがあります。CD腸炎以外の抗菌薬を続ける間は、経口バンコマイシン 125 mg 1日1〜2回を続けることを AGA2026 は提案しています。これは再発を抑えるための投与で、劇症の治療の量（500 mg 6時間ごと、反応したあとは 125 mg 1日4回）の代わりではありません。<span class="src vault src-m src-e">AGA2026</span>CD腸炎の無い患者への予防の投与（§7）とは別の話です。</p>
 <p>ICM2020-CDI は、全身毒性の徴候があれば「重症」の段階で同じ組み合わせを使うとし、ICU の後ろ向き研究（Rokas 2015）でこの併用が死亡の低下と関連したと紹介しています。<span class="src vault src-m src-e">ICM2020-CDI</span>この研究は1施設の ICU の88例で、院内死亡は経口バンコマイシン単独36.4%、静注メトロニダゾールとの併用15.9%でした（P＝0.03）。<span class="src ext src-m src-e">Rokas CID2015</span></p>
-<p>積極的な内科治療を48時間続けても反応しないか悪化したら、FMT か結腸切除を考えます。<span class="src vault src-m src-e">AGA2026</span>日本では糞便微生物製剤が承認されておらず、FMT を行える施設も限られるので、48時間の時点の選択肢は、外科への相談と、FMT のできる施設への転院の相談になります。<span class="src vault src-m src-e">AGA2026</span></p>
+<p>48時間は、効き目を見直す時点です。外科を呼ぶのを待つ時間ではありません。積極的な内科治療を48時間続けても反応しないか悪化したら、FMT か結腸切除を考えます。<span class="src vault src-m src-e">AGA2026</span>日本では糞便微生物製剤が承認されておらず、FMT を行える施設も限られるので、48時間の時点の選択肢は、結腸切除と、FMT のできる施設への転院の相談になります。<span class="src vault src-m src-e">AGA2026</span></p>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る：内科治療に反応しないときに足されてきた薬（チゲサイクリン、免疫グロブリン）</summary>
 <ul>
 <li>IDSA/SHEA 2017：反応しないときに、チゲサイクリンの静注（初回 100 mg、その後 50 mg 1日2回）や免疫グロブリンの静注（150〜400 mg/kg）が使われてきた。比較試験は無い<span class="src vault">IDSA2017-CDI</span></li>
@@ -8093,7 +8117,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <div class="inf4a7-start">
       <p class="inf4a7-stage">0時間：始める</p>
       <ul class="inf4a7-actions">
-        <li class="inf4a7-action">多職種で診る：消化器、感染症、集中治療、外科</li>
+        <li class="inf4a7-action">多職種で診る：消化器、感染症、集中治療、外科（外科はこの時点で相談）</li>
         <li class="inf4a7-action">経口か経管のバンコマイシン 500 mg 6時間ごと（少なくとも最初の48時間）</li>
         <li class="inf4a7-action">メトロニダゾール 500 mg 8時間ごとの静注を併せる（静注しても大腸に分泌される）</li>
         <li class="inf4a7-action inf4a7-action-ileus">イレウスなら：バンコマイシン 500 mg 6時間ごとの注腸を足す（500 mg を生理食塩水約100 mL に溶かす）</li>
@@ -8103,16 +8127,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <p class="inf4a7-stage">48時間：見直す</p>
       <p class="inf4a7-outcome-copy">反応を見ながら続ける。</p>
       <div class="inf4a7-outcome inf4a7-outcome-escalation">
-        <p class="inf4a7-outcome-copy"><strong class="inf4a7-outcome-label">反応しないか悪化</strong> FMT か結腸切除を考える。日本では、外科への相談と、FMT のできる施設への転院の相談</p>
+        <p class="inf4a7-outcome-copy"><strong class="inf4a7-outcome-label">反応しないか悪化</strong> FMT か結腸切除を考える。日本では、結腸切除と、FMT のできる施設への転院の相談</p>
       </div>
     </div>
     <div class="inf4a7-response">
       <div class="inf4a7-outcome inf4a7-outcome-response">
         <p class="inf4a7-stage">反応したら（通常3〜5日後）</p>
-        <p class="inf4a7-outcome-copy">バンコマイシン 125 mg 1日4回の単剤に戻し、最低10日続ける（著者は14日を好む）</p>
+        <p class="inf4a7-outcome-copy">バンコマイシン 125 mg 1日4回の単剤に戻し、治療の開始から通算で最低10日続ける（著者は14日を好む）</p>
       </div>
       <div class="inf4a7-follow-up">
-        <p class="inf4a7-note">CD腸炎以外の抗菌薬を続ける間は、経口バンコマイシン 125 mg 1日1〜2回を続ける（AGA2026 の提案）</p>
+        <p class="inf4a7-note">劇症の治療とは別に、CD腸炎以外の抗菌薬を続ける間の再発を抑える投与：経口バンコマイシン 125 mg 1日1〜2回（AGA2026 の提案）</p>
       </div>
     </div>
   </div>
@@ -8685,7 +8709,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </div>
     <div class="inf4a9-cell">
       <dt>根拠</dt>
-      <dd>10本の RCT（523例）：1回で72%（95% CI 60〜82%）の再発を防ぐ</dd>
+      <dd>10本の RCT（523例）：1回で72%（95% CI 60〜82%）の人が再発せずに治った</dd>
     </div>
     <div class="inf4a9-cell">
       <dt>位置づけ</dt>
@@ -8751,7 +8775,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 </div>
 <p class="rd-note">出典：KEGG MEDICUS の添付文書（2026-11-20 確認。ダフクリア japic 00067626、バンコマイシン塩酸塩散「NIG」00070692、フラジール内服錠 00054871、アネメトロ 00063136）。静注用のバンコマイシンは CD腸炎には使わない（経口か経管で使う）。論文での使い方は AGA2026、JAMA2025-rCDI、日本 GL 2022、IDSA/SHEA 2017。GL＝ガイドライン。糞便微生物製剤は AGA2026 ノートの記載。</p>
-<div class="box plain"><div class="lv-wrap" data-level="basic"><p><strong>覚え方</strong>：初発は10日。再発は前回と別の薬。劇症は高用量の経口バンコマイシンに静注のメトロニダゾールを併せ、外科を早く呼ぶ。</p></div><!--/lv-wrap--></div>
+<div class="box plain"><div class="lv-wrap" data-level="basic"><p><strong>覚え方</strong>：初発は10日。1回目の再発は前回と別の薬か飲み方。劇症は高用量の経口バンコマイシンに静注のメトロニダゾールを併せ、外科を早く呼ぶ。</p></div><!--/lv-wrap--></div>
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
 </section>
@@ -8812,7 +8836,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <thead><tr><th>伝える相手</th><th>伝えること</th><th>出典</th></tr></thead>
 <tbody>
 <tr><td class="rs-nw" data-label="伝える相手"><b>病棟の担当医と看護師</b></td><td data-label="伝えること">治療薬、開始日、終了の予定日。接触予防策は下痢が止まってから少なくとも48時間続ける。症状が無ければ便の再検査は出さない</td><td data-label="出典"><span class="src vault">IDSA<wbr>2017-CDI</span><span class="src vault">JP-CDI<wbr>2022</span><span class="src vault">AGA<wbr>2026</span></td></tr>
-<tr><td class="rs-nw" data-label="伝える相手"><b>病棟の担当医</b></td><td data-label="伝えること">再発は治療を終えて8週以内に多い。1日3回以上の水様便がぶり返したら、そのときに2段階検査を出す（§4-5）</td><td data-label="出典"><span class="src vault">AGA<wbr>2026</span><span class="src vault">JAMA<wbr>2025-rCDI</span></td></tr>
+<tr><td class="rs-nw" data-label="伝える相手"><b>病棟の担当医</b></td><td data-label="伝えること">再発は治療を終えて8週以内に多い。1日3回以上の水様便がぶり返し、2日以上続くか悪化したら、そのときに2段階検査を出す（§4-5）</td><td data-label="出典"><span class="src vault">AGA<wbr>2026</span><span class="src vault">JAMA<wbr>2025-rCDI</span></td></tr>
 <tr><td class="rs-nw" data-label="伝える相手"><b>次に抗菌薬を使う医師</b></td><td data-label="伝えること">要らない抗菌薬を避ける。抗菌薬や細胞傷害性化学療法が続くなど再発の危険が残る患者では、10日の治療のあとにバンコマイシン 125 mg 1日1回を続け、それらが終わってから漸減するか FMT に移る</td><td data-label="出典"><span class="src vault">AGA<wbr>2026</span></td></tr>
 <tr><td class="rs-nw" data-label="伝える相手"><b>一度再発した患者</b></td><td data-label="伝えること">次の再発が増えることを話す。この時点で FMT の話を始め、再発の症状が出たときの段取りを決めておく</td><td data-label="出典"><span class="src vault">AGA<wbr>2026</span></td></tr>
 <tr><td class="rs-nw" data-label="伝える相手"><b>退院する患者と家族</b></td><td data-label="伝えること">石けんと流水で手を洗う（トイレの後と食事の前）。漂白剤を水で1対9に薄め、トイレ、蛇口、ドアノブに10分以上触れさせる。家族にうつる危険は5%未満で、浴室を分ける必要はない</td><td data-label="出典"><span class="src vault">AGA<wbr>2026</span></td></tr>
@@ -8820,7 +8844,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 </div>
 <p class="rd-note">略語：FMT＝糞便微生物叢移植。</p>
-<div class="box plain"><p><strong>覚え方</strong>：手袋とガウンが先。便に触れたら石けんと流水。部屋は次亜塩素酸で拭く。ICU を出るときは、治療の終了日と8週の再発を申し送る。</p></div>
+<div class="box plain"><p><strong>覚え方</strong>：手袋とガウンが先。便に触れたら石けんと流水。部屋は次亜塩素酸ナトリウムで拭く。ICU を出るときは、治療の終了日と8週の再発を申し送る。</p></div>
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
 </section>
@@ -8835,7 +8859,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <thead><tr><th>落とし穴</th><th>なぜ起きるか</th><th>どう避けるか</th></tr></thead>
 <tbody>
 <tr><td data-label="落とし穴"><b>PPI を一律に止める</b></td><td data-label="なぜ起きるか">観察研究の関連を因果と読む</td><td data-label="どう避けるか">RCT では差が無い。適応の無い PPI だけ止める（§3-1）</td></tr>
-<tr><td data-label="落とし穴"><b>経腸栄養や下剤の下痢に検査を出す</b></td><td data-label="なぜ起きるか">ICU の下痢は感染以外の原因が多い</td><td data-label="どう避けるか">他に説明がつかない下痢かを先に確かめる。下剤を使って48時間以内なら出さない（§4-1）</td></tr>
+<tr><td data-label="落とし穴"><b>経腸栄養や下剤の下痢に検査を出す</b></td><td data-label="なぜ起きるか">ICU の下痢は感染以外の原因が多い</td><td data-label="どう避けるか">他に説明がつかない下痢かを先に確かめる。下剤を使って48時間以内なら、原則として出さない（§4-1）</td></tr>
 <tr><td data-label="落とし穴"><b>NAAT 陽性だけで治療を始める</b></td><td data-label="なぜ起きるか">NAAT は毒素の遺伝子を見ているだけ</td><td data-label="どう避けるか">トキシン EIA を見る。陰性なら他の原因を除いてから判断する（§4-2）</td></tr>
 <tr><td data-label="落とし穴"><b>治療後に「念のため」再検査する</b></td><td data-label="なぜ起きるか">治療後も保菌が数週間続く</td><td data-label="どう避けるか">症状が無ければ出さない。治ったかを確かめる検査もしない（§4-5）</td></tr>
 <tr><td data-label="落とし穴"><b>治療中も下痢が続くので再検査する</b></td><td data-label="なぜ起きるか">再発と、治療が効いていないことを混同する</td><td data-label="どう避けるか">出し直すのは、いったん治まって再び悪くなったとき。3日で反応を見て、続けば他の原因を探す（§4-5）</td></tr>
@@ -8897,13 +8921,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <div class="box plain cv-q">
 <p><b>問4　経口バンコマイシンの治療後の1回目の再発</b></p>
-<p>初発の CD腸炎を経口バンコマイシン10日で治療し、症状は消えた。治療を終えて3週後に、1日5回の水様便がぶり返し、トキシン EIA が陽性だった。劇症の徴候は無い。どの治療を選ぶか。</p>
+<p>初発の CD腸炎を経口バンコマイシン10日で治療し、症状は消えた。治療を終えて3週後に、1日5回の水様便がぶり返して2日続き、トキシン EIA が陽性だった。劇症の徴候は無い。AGA2026 に沿うと、どの治療を選ぶか。</p>
 <ol type="a"><li>同じ経口バンコマイシン10日をもう一度</li><li>フィダキソマイシン10日（か延長フィダキソマイシン）</li><li>メトロニダゾール10日</li><li>すぐに FMT</li></ol>
 <details class="rd-ev"><summary>答えと解説</summary>
 <p><b>答え：b</b>。1回目の再発では、前回と別の薬を使います。前回がバンコマイシンなら、フィダキソマイシン10日か延長フィダキソマイシンです。<span class="src vault src-m src-e">AGA2026</span></p>
 <p><b>ほかの選択肢が違う理由</b></p>
 <ul><li>a：AGA2026 は1回目の再発に前回と別の薬を勧めます。なお日本のガイドラインは、再発にバンコマイシン内服10〜14日を弱く勧めています。<span class="src vault src-m src-e">JP-CDI2022</span>再発を対象にした OpTION 試験では、フィダキソマイシン10日とバンコマイシン10日の成績は同じでした（どちらも44.1%）。前回と別の薬を選ぶ根拠は専門家の意見です。<span class="src vault src-m src-e">OpTION</span></li><li>c：メトロニダゾールは劇症の併用のほかでは勧められていません。<span class="src vault src-m src-e">AGA2026</span></li><li>d：FMT は2回目以降の再発で考えます。<span class="src vault src-m src-e">JAMA2025-rCDI</span></li></ul>
-<p><b>数値の基準</b>：再発は、治療を終えて8週以内のぶり返しです。<span class="src vault src-m src-e">AGA2026</span>FMT は1回で72%の再発を防ぎます（10 RCT、523例）。<span class="src vault src-m src-e">JAMA2025-rCDI</span></p>
+<p><b>数値の基準</b>：再発は、治療を終えて8週以内のぶり返しです。<span class="src vault src-m src-e">AGA2026</span>FMT を1回受けた人の72%が再発せずに治りました（10 RCT、523例）。<span class="src vault src-m src-e">JAMA2025-rCDI</span></p>
 <p><b>ICU での次の一手</b>：症状が無ければ再検査は出しません。治療後も保菌が数週間続くからです。原因になった抗菌薬は、要らなければ止めます（<a href="#recur">§6-2</a>、<a href="#recur-dx">§4-5</a>）。</p>
 </details>
 </div>
@@ -8916,7 +8940,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p><b>ほかの選択肢が違う理由</b></p>
 <ul><li>a：陽性が出ても保菌で、治療も要りません。有形便はそもそも検査の対象ではありません。<span class="src vault src-m src-e">AGA2026</span></li><li>b：NAAT は治療後の追跡に使いません。陰性でも治癒が続く保証にならず、陽性でも保菌と再発を区別できません。<span class="src vault src-m">AGA2026</span><span class="src vault src-m src-e">JAMA2025-rCDI</span></li><li>d：症状の無い保菌は治療しません。<span class="src vault src-m src-e">ICM2020-CDI</span></li></ul>
 <p><b>数値の基準</b>：接触予防策は、下痢が止まってから少なくとも48時間続けます。<span class="src vault src-m">IDSA2017-CDI</span><span class="src vault src-m src-e">JP-CDI2022</span>日本のガイドラインは、解除の時期を決めるために便検査を繰り返すことを勧めていません。<span class="src vault src-m src-e">JP-CDI2022</span>治療後1〜4週には、56%が症状の無い保菌者でした。<span class="src ext src-m src-e">Sethi ICHE2010</span></p>
-<p><b>ICU での次の一手</b>：退室後の部屋は殺芽胞性の消毒薬で清掃します。そのあと8週以内に1日3回以上の水様便がぶり返したら、そのときに2段階検査を出します（<a href="#prevent">§7</a>、<a href="#recur-dx">§4-5</a>）。</p>
+<p><b>ICU での次の一手</b>：退室後の部屋は殺芽胞性の消毒薬で清掃します。そのあと8週以内に1日3回以上の水様便がぶり返し、2日以上続くか悪化したら、そのときに2段階検査を出します（<a href="#prevent">§7</a>、<a href="#recur-dx">§4-5</a>）。</p>
 </details>
 </div>
 <div class="box plain cv-q">
@@ -8933,13 +8957,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <div class="box plain cv-q">
 <p><b>問7　便が出ず、腹が張ってきた</b></p>
-<p>肺炎をピペラシリン・タゾバクタムで治療して8日目の患者。鎮静下で人工呼吸中で、2日前から便が出ていない。腹部が張り、白血球が 12,000 から 28,000/µL に上がった。腹部の X 線で結腸のガスが多い。次にすることはどれか。</p>
+<p>肺炎をピペラシリン・タゾバクタムで治療して8日目の患者。鎮静下で人工呼吸中で、2日前から便が出ていない。腹部が張り、白血球が 12,000 から 28,000/µL に上がった。腹部の X 線で結腸のガスが多い。CD の検査の結果は、当日には出ない。次にすることはどれか。</p>
 <ol type="a"><li>便が出るまで待ち、下痢になったら便検査を出す</li><li>下痢が無いので CD腸炎は考えず、ほかの感染源だけを探す</li><li>直腸スワブで CD の検査を出し、CT で結腸を見る。重症なので結果を待たずに治療を始め、外科に声をかける</li><li>腸を動かす薬を足し、数日様子を見る</li></ol>
 <details class="rd-ev"><summary>答えと解説</summary>
 <p><b>答え：c</b>。下痢より先に、腹部の張りやイレウスで始まる CD腸炎があります。便が出ないときは直腸スワブで検査でき、結果が数時間で出ないなら、重症例は結果を待たずに治療を始めます。<span class="src vault src-m src-e">ICM2020-CDI</span></p>
 <p><b>ほかの選択肢が違う理由</b></p>
 <ul><li>a：下痢を待つと治療が遅れます。非典型の発症では、治療の開始が中央値で4日対2日と遅れていました。<span class="src ext src-m src-e">Bishop CID2026</span></li><li>b：抗菌薬を使っている患者の説明のつかないイレウスでは、CD腸炎を考えます（<a href="#dx-urgent">§4-3</a>）。</li><li>d：イレウスや中毒性巨大結腸では、下痢はむしろ止まります。様子を見る間に外科の窓が閉じます（<a href="#severity">§5</a>、<a href="#surgery">§6-4</a>）。</li></ul>
-<p><b>数値の基準</b>：非典型の発症は入院患者の19.5%で、90日の死亡は24.2%対9.6%でした。<span class="src ext src-m src-e">Bishop CID2026</span>白血球が 25,000 以上に上がっていくことは、死亡の多さと関連します。<span class="src vault src-m src-e">IDSA2017-CDI</span>中毒性巨大結腸は、結腸の横径 6 cm を超える拡張と全身毒性です。<span class="src vault src-m src-e">ICM2020-CDI</span></p>
+<p><b>数値の基準</b>：非典型の発症は、入院患者の CD腸炎467エピソードの19.5%で、90日の死亡は24.2%対9.6%でした。<span class="src ext src-m src-e">Bishop CID2026</span>白血球が 25,000 以上に上がっていくことは、死亡の多さと関連します。<span class="src vault src-m src-e">IDSA2017-CDI</span>中毒性巨大結腸は、結腸の横径 6 cm を超える拡張と全身毒性です。<span class="src vault src-m src-e">ICM2020-CDI</span></p>
 <p><b>ICU での次の一手</b>：イレウスがあれば、経口か経管のバンコマイシンに注腸と静注のメトロニダゾールを併せます。全身毒性が出た時点で外科に相談します（<a href="#fulminant">§6-3</a>、<a href="#surgery">§6-4</a>）。</p>
 </details>
 </div>

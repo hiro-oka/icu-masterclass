@@ -6289,7 +6289,7 @@ figure.tb-r2 {color:var(--fg);font-family:"Noto Sans JP",sans-serif;line-height:
 }
 </style>
 
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -6370,6 +6370,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -6397,7 +6402,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ CIRCULATION</p>
     <h1 id="top"><span style="display:inline-block">頻脈・徐脈の</span><span style="display:inline-block">初期対応</span><small>ICU のベッドサイドで、不安定かを見て、電気か薬かを選び、原因を直すまで。心房細動を中心に</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-30</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <button class="eh-btn" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -7118,7 +7123,7 @@ figure.fig.tb-device figcaption {margin:.6em 0;font-size:.95em;color:var(--fg)}
 <thead><tr><th>場面</th><th>選ぶ薬</th><th class="tb-x2">始め方（国内の添付文書）</th><th class="tb-x2">先に確かめること</th></tr></thead>
 <tbody>
 <tr><td>心機能も血圧も保たれている</td><td>ランジオロール。Ca 拮抗薬（ジルチアゼムかベラパミル）も選べる</td><td>ランジオロールはボーラスなしで 1 µg/kg/分から。ジルチアゼムは 10 mg を約3分、ベラパミルは 5 mg を5分以上</td><td>Ca 拮抗薬は低血圧が多い。静注のβ遮断薬の投与中にベラパミルは禁忌。2度以上の房室ブロックと洞不全では、どれも使わない</td></tr>
-<tr><td>心機能が低い（左室駆出率40%以下）か、血圧が低い</td><td>アミオダロンか、ランジオロールを少量から。Ca 拮抗薬は使わない</td><td>アミオダロンは 125 mg を10分 → 750 mg を6時間（33 mL/時）→ 維持は 17 mL/時（心房細動は適応外。可能なら中心静脈から）。ランジオロールは 1 µg/kg/分から、心機能低下例は 10 µg/kg/分まで、敗血症は 20 µg/kg/分まで</td><td>ランジオロールは心原性ショックで禁忌。収縮期血圧90 mmHg か心拍数60/分を目安に、下がりすぎたら減らすか止める。アミオダロンは添付文書で重篤な低血圧と重篤な呼吸不全が禁忌。QTc と K と Mg を確かめる</td></tr>
+<tr><td>心機能が低い（左室駆出率40%以下）か、血圧が低い</td><td>アミオダロンか、ランジオロールを少量から。Ca 拮抗薬は使わない</td><td>アミオダロンは 125 mg を10分 → 750 mg を5%ブドウ糖液500 mL に溶いた液を 33 mL/時で6時間（入るのは約200 mL で、全量ではない）→ 維持は、残りの液から 17 mL/時（心房細動は適応外。可能なら中心静脈から）。ランジオロールは 1 µg/kg/分から、心機能低下例は 10 µg/kg/分まで、敗血症は 20 µg/kg/分まで</td><td>ランジオロールは心原性ショックで禁忌。収縮期血圧90 mmHg か心拍数60/分を目安に、下がりすぎたら減らすか止める。アミオダロンは添付文書で重篤な低血圧と重篤な呼吸不全が禁忌。QTc と K と Mg を確かめる</td></tr>
 <tr><td>1剤で足りないときの補助</td><td>ジゴキシン、Mg</td><td>ジゴキシンは 0.25〜0.5 mg を2〜4時間ごと（飽和量 1.0〜2.0 mg）。Mg に不整脈の効能はない（適応外）</td><td>ジゴキシンは効き始めが遅く、単独では頼らない。腎障害と低K で中毒になりやすい</td></tr>
 <tr><td>WPW の心房細動（速く、幅が広く、不規則）</td><td>上の薬はどれも使わない</td><td>同期電気ショックかプロカインアミド（<a href="#rs-s3-8">3-8</a>）</td><td>房室結節を抑える薬で心室細動に進むことがある</td></tr>
 </tbody>
@@ -7670,7 +7675,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <thead><tr><th class="rs-nw">薬</th><th>分かっていること</th><th>国内の用量（添付文書）と注意</th></tr></thead>
 <tbody>
 <tr><td class="rs-nw">プロカインアミド（アミサリン注）</td><td>62例の試験（PROCAMIO）で40分以内の停止67%（アミオダロン38%）、重い有害事象9%対41%</td><td>0.2〜1 g を毎分50〜100 mg で静注。止まるか、中毒の症状か、総量1,000 mg で止める。刺激伝導障害（房室ブロック、洞房ブロック、脚ブロック）、重篤なうっ血性心不全、重症筋無力症には禁忌。アミオダロン注と併用しない。重い腎障害では血中濃度が続くので、減らすか間隔をあける</td></tr>
-<tr><td class="rs-nw">アミオダロン（アンカロン注）</td><td>心機能の低い人で選ばれる。再発の予防にも使う</td><td>125 mg を10分 → 750 mg を6時間 → 17 mL/時（表8）</td></tr>
+<tr><td class="rs-nw">アミオダロン（アンカロン注）</td><td>心機能の低い人で選ばれる。再発の予防にも使う</td><td>125 mg を10分 → 750 mg を500 mL に溶いた液を 33 mL/時で6時間 → 17 mL/時（表8）</td></tr>
 <tr><td class="rs-nw">ニフェカラント（シンビット）</td><td>国内の指針で第一の選択の1つ</td><td>0.3 mg/kg を5分、続けて 0.4 mg/kg/時。QT が0.6秒を超えたら減らすか止める。アミオダロン注と併用しない</td></tr>
 <tr><td class="rs-nw">ベラパミル、ジルチアゼム</td><td>心室頻拍で血圧が崩れる</td><td>正体の分からない幅の広い頻拍には使わない</td></tr>
 </tbody>

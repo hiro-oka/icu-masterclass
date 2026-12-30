@@ -7525,7 +7525,7 @@ body.eh .eh-refs{border-top:0}
   .lpv-r3-psili .lpv-r3-highlight { visibility: visible !important; }
 }
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -7606,6 +7606,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -7633,7 +7638,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ RESPIRATORY</p>
     <h1 id="top">肺保護換気<small>挿管中の患者全員に。1人の症例で、一回換気量と圧と PEEP と呼吸数を順に決める</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-30</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <button class="eh-btn" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -7847,7 +7852,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <h3 id="rs-baby" data-level="basic">2-2. baby lung</h3>
 <p class="rd-lead rd-one">ARDS の肺は全体が硬いのではありません。</p>
 <p data-lead-rest="1">空気の入る部分が小さくなっているのです（baby lung）。<span class="src vault src-m src-e">Juffermans ICM2022</span></p>
-<p>仰向けでは、空気の入る部分は腹側に残ります。背側は水とつぶれた肺胞で、換気に加わりません。その間に、送気で開いて呼気で閉じる部分があります。<span class="src vault src-m">Plens VILI ICM2026</span><span class="src vault src-m src-e">Morris ICM2026</span>腹側に残った肺の硬さはほぼ正常で、Crs（呼吸系コンプライアンス）はこの部分の大きさにおおむね比例します。<span class="src vault src-m src-e">Morris ICM2026</span></p>
+<p>仰向けでは、空気の入る部分は腹側に残ります。背側は水とつぶれた肺胞で、換気に加わりません。その間に、送気で開いて呼気で閉じる部分があります。<span class="src vault src-m">Plens VILI ICM2026</span><span class="src vault src-m src-e">Morris ICM2026</span>腹側に残った肺の硬さはほぼ正常で、Crs（呼吸系コンプライアンス。圧を 1 cmH₂O 上げたときに何 mL 入るか）はこの部分の大きさにおおむね比例します。<span class="src vault src-m src-e">Morris ICM2026</span></p>
 <p>ストレインは、入れた量を元の肺の大きさで割った値です。元の肺の大きさには、呼気終末の肺の容量（機能的残気量、FRC）を使います。正常の呼吸では約 0.25 ですが、急性の肺傷害では簡単に 1.0 を超えます（図2）。<span class="src vault src-m">Juffermans ICM2022</span><span class="src vault src-m src-e">Telias ICM2022</span></p>
 <figure class="fig ts-fig cx-fig lpvc lpv-r3-text lpv-r3-axial-figure" data-lpvc="breath">
 <figcaption class="fig-ttl"><span class="fig-no">図2</span><span class="fig-sep"><span hidden>. </span></span><b>同じ量でも、小さい肺は大きく伸びる</b></figcaption>
@@ -8268,7 +8273,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <h3 id="rs-ultra">3-4. 6 mL/kg より下げるか</h3>
 <p class="rd-lead rd-one">4 mL/kg まで下げる利益は示されていません。</p>
-<p data-lead-rest="1">6 mL/kg より下げるのは、6 でもプラトー圧が 30 cmH₂O を超える硬い肺に限ります。</p>
+<p data-lead-rest="1">6 mL/kg より下げるのは、6 でもプラトー圧（送気を止めて読む圧。測り方は<a href="#s3">§4</a>）が 30 cmH₂O を超える硬い肺に限ります。</p>
+<p>これは ARMA 試験の手順です。プラトー圧が 30 以下でも駆動圧が 15 以上のときは、先に測り方と原因を確かめ、それでも高ければさらに下げるという総説の提案があります（<a href="#rs-dp-high">§4-4</a>）。</p>
 <p>ARMA 試験の手順書は、プラトー圧が 30 を超えたら 1 mL/kg ずつ最低 4 まで下げ、25 未満で一回換気量が 6 より小さければ 6 まで戻すとしています（図6）。<span class="src vault src-m src-e">ARDSNet手順書</span>低い一回換気量の利益は硬い肺ほど大きい、という解析があります（<a href="https://hiro-oka.github.io/icu-masterclass/resident-ards/#rs-pheno-ers">ARDS §4-4</a>）。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図6</span><span class="fig-sep"><span hidden>. </span></span><b>一回換気量は 6 から始め、プラトー圧と息の重なりで上下させる</b></figcaption>
@@ -8644,10 +8650,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る（REST 試験と VT4COVID）</summary><p>ECCO₂R で一回換気量を下げた REST 試験（412例）は、無益と実施の難しさから早く中止されました。90日死亡は 41.5% 対 39.5%（リスク比〔RR〕1.05、95%CI 0.83〜1.33）でした。人工呼吸器のいらない日数は 7.1 日対 9.2 日で介入群が少なく、頭蓋内出血は 4.5% 対 0% でした。<span class="src vault src-m src-e">REST JAMA2021</span></p><p>COVID-19 の ARDS 215例で 4 mL/kg と 6 mL/kg を比べた試験の1年後の追跡では、死亡は 46% 対 42%（HR 1.19、95%CI 0.79〜1.80）で差がありませんでした。認知機能の点数（MoCA 5-minute）は、4 mL/kg の群で中央値2点低くなりました。低下と関連したのは最高 PaCO₂（66 対 50 mmHg）で、区切りは 62 mmHg と推定されました。<span class="src vault src-m src-e">VT4COVID CritCare2026</span>生存者の71%しか評価できておらず、事後の解析です。</p></details>
 
 <h3 id="rs-delivered">3-5. 息の重なり</h3>
-<p class="rd-lead rd-one">息の重なり（breath stacking）は、吐き終わる前に次の送気が入り、2回分が肺にたまることです。</p>
+<div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">息の重なり（breath stacking）は、吐き終わる前に次の送気が入り、2回分が肺にたまることです。</p>
 <p data-lead-rest="1">設定の一回換気量が小さくても、実際には大きな量が入ります。</p>
-<p>VCV では設定した量が入ります。圧規定換気（PCV）と圧支持換気（PSV）では、一回換気量は圧と患者の吸う力の結果なので、吸う力が強いと予想より大きくなります。<span class="src vault src-m src-e">Wongtirawit ICM2026</span>設定ではなく、画面の呼気一回換気量を mL/kg PBW に直して見ます。</p>
+<p>VCV では設定した量が入ります。圧規定換気（PCV）と圧支持換気（PSV）では、一回換気量は圧と患者の吸う力の結果なので、吸う力が強いと予想より大きくなります。<span class="src vault src-m src-e">Wongtirawit ICM2026</span>設定ではなく、画面の呼気一回換気量を mL/kg PBW に直して見ます。</p></div><!--/lv-wrap-->
 <p>VCV でも、息が重なると2回分が入ります（図7）。低い一回換気量で換気中の20例では、入った量は中央値 10.1 mL/kg PBW で、設定の1.62倍でした。<span class="src vault src-m src-e">Pohlman CCM2008</span></p>
+<p>図7の例では、2回分は約 550 mL です。290 mL の2倍より少ないのは、次の送気が入る前に少し吐けたからです。</p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig vffig" data-mo="none" id="vf-vf_stack">
 <figcaption class="fig-ttl"><span class="fig-no">図7</span><span class="fig-sep"><span hidden>. </span></span><b>息の重なり</b></figcaption>
 <div class="nf"><div class="vf" data-mode="steps" data-final="1" data-sweep="80 624 12 470 8.60" data-steps="&#91;&#91;&quot;普通の息&quot;, &quot;VCV、一回換気量 290 mL、呼吸数 20、PEEP 8。1回ごとに吐き終えてから次の送気が始まり、量は毎回 290 mL まで上がって0に戻ります。&quot;, &quot;&quot;&#93;, &#91;&quot;息が重なる&quot;, &quot;3回目は、送気が終わってすぐ（吐き終わる前）に次の送気が入りました。量は0に戻らず、2回分の約550 mL が肺に入ります。設定の一回換気量は 290 mL のままなので、画面の設定だけでは気づけません。量と流量の波形で見つけます。&quot;, &quot;&quot;&#93;&#93;">
@@ -8674,6 +8681,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>プラトー圧（Pplat）は、吸気の終わりに送気を止めて（吸気ホールド）流れが止まったときの圧です。肺胞の圧の代わりに使います。</p>
 <p>総PEEP は、呼気の終わりに回路を閉じて（呼気ホールド）読む圧です。設定した PEEP に、吐ききれずに残った圧（auto-PEEP）が足されます。</p>
 <p>駆動圧（ΔP）は、Pplat から総PEEP を引いた値です。</p>
+<p>症例で計算します。Pplat 27 から総PEEP 5 を引くと、ΔP は 22 cmH₂O です。Pplat は 30 以下の目安に入っていますが、ΔP は 15 未満の目安を超えています。450 mL は、この患者の使える肺には多すぎるようです。</p>
 <figure class="fig vffig" data-mo="none" id="vf-vf_hold">
 <figcaption class="fig-ttl"><span class="fig-no">図8</span><span class="fig-sep"><span hidden>. </span></span><b>2つのホールドで読む圧</b></figcaption>
 <div class="nf"><div class="vf" data-mode="steps" data-final="0" data-sweep="80 624 12 386 5.60" data-steps="&#91;&#91;&quot;救急外来の設定&quot;, &quot;VT 450 mL、PEEP 5、流量 40 L/分の矩形。ピーク圧 34、吸気ホールドで読むプラトー圧 27、呼気ホールドで読む総PEEP 5 です。駆動圧（ΔP）は 27 − 5 ＝ 22 cmH₂O で、15未満の目安を超えています。ピーク圧とプラトー圧の差 7 は気道抵抗の分です。&quot;, &quot;&quot;&#93;, &#91;&quot;変更後&quot;, &quot;VT 290 mL、PEEP 8 に変えると、ピーク圧 29、プラトー圧 22、総PEEP 8 で、ΔP は 22 − 8 ＝ 14 cmH₂O に下がりました。流量は同じなので、気道抵抗の分（7）は変わりません。灰の点線は救急外来の設定です。&quot;, &quot;&quot;&#93;&#93;">
@@ -8686,7 +8694,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </figure>
 <p class="rd-note">略語：PEEP＝呼気終末陽圧、ΔP＝駆動圧、VT＝一回換気量</p>
 <p class="figread">症例では、ΔP ＝ 27 − 5 ＝ 22 cmH₂O でした。ピーク圧 34 と Pplat 27 の差 7 は、気道を空気が流れるための圧（気道抵抗の分）で、肺の伸びではありません。流量 40 L/分（0.667 L/秒）で割ると、気道抵抗は約 10.5 cmH₂O/L/秒です。</p>
-<p>ピーク圧が急に上がり血圧も落ちていれば、先に呼吸器を外してバッグで換気します。循環が保たれていれば、吸気ホールドで Pplat を読んで2つに分けます。ピーク圧だけが高く Pplat との差が開いていれば気道の抵抗が増えているので、チューブの屈曲やかみ込み、痰の詰まり、気管支れん縮を探します。Pplat も一緒に上がっていれば、肺か胸壁が硬くなっています。急に起きたときは、気胸と auto-PEEP を先に確かめます。<span class="src ext src-m">Walter SouthMedJ2018</span><span class="src vault src-m src-e">Giosa JClinMed2024</span></p>
+<p>ピーク圧が急に上がり血圧も落ちていれば、先に呼吸器を外してバッグで換気します。循環が保たれていれば、吸気ホールドで Pplat を読んで2つに分けます。ピーク圧だけが高く Pplat との差が開いていれば気道の抵抗が増えているので、チューブの屈曲やかみ込み、痰の詰まり、気管支れん縮を探します。Pplat も一緒に上がっていれば、総PEEP も読みます。ΔP も上がっていれば、肺か胸壁が硬くなっています。急に起きたときは、気胸と auto-PEEP を先に確かめます。<span class="src ext src-m">Walter SouthMedJ2018</span><span class="src vault src-m src-e">Giosa JClinMed2024</span></p>
 <p>読むのは、患者に吸う力がないときです（吸う力があるときは<a href="#rs-s6-2">§8-2</a>）。ポーズの長さで値が少し変わるので、毎回同じ長さで読みます。ARMA 試験の手順書は 0.5 秒、ARDS の総説は閉じてから 0.2〜0.3 秒の値としています。<span class="src vault src-m">ARDSNet手順書</span><span class="src vault src-m src-e">Wongtirawit ICM2026</span>挿管直後で受け身の患者では、VCV がこの2つの圧を読みやすいモードです。<span class="src vault src-m src-e">Wongtirawit ICM2026</span></p>
 <p>総PEEP を読まずに設定 PEEP で引くと、ΔP を高く見誤ります。<span class="src vault src-m src-e">Chatburn RespirCare2019</span>auto-PEEP の仕組みと見つけ方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-mechanical-ventilation/">人工呼吸の基礎</a>で扱います。</p>
 <div class="lp-calc" id="lp-calc-dp" data-calc="dp">
@@ -8704,12 +8712,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p><span>一回換気量</span><b data-o="vtk">9.4 mL/kg PBW</b></p>
 <p><span>ERS</span><b data-o="ers">2.3 cmH₂O/(mL/kg)</b></p>
 </div>
-<p class="lp-calc-n">初期値は症例の救急外来の設定です。受け身の換気で、総PEEP は呼気ホールドの値を入れます。気道開放圧（AOP、<a href="#rs-cause">§4-5</a>）があれば、総PEEP と AOP のうち高い値を入れます。Crs は呼吸系コンプライアンス（一回換気量 ÷ ΔP）です。ERS は呼吸系エラスタンス（Crs の逆数）を PBW で直した値で、ΔP ÷（一回換気量／PBW）で出します。</p>
+<p class="lp-calc-n">ベッドサイドでまず使うのは、ΔP と一回換気量（mL/kg PBW）の2つです。初期値は症例の救急外来の設定です。受け身の換気で、総PEEP は呼気ホールドの値を入れます。気道開放圧（AOP。閉じた気道が開き始める圧、<a href="#rs-cause">§4-5</a>）がある患者では、総PEEP と AOP のうち高い値を入れます。Crs は呼吸系コンプライアンス（一回換気量 ÷ ΔP）です。ERS は呼吸系エラスタンス（Crs の逆数）を PBW で直した値で、ΔP ÷（一回換気量／PBW）で出します。</p>
 </div>
 
 <h3 id="rs-dp">4-2. 駆動圧の意味</h3>
-<p class="rd-lead rd-one">ΔP は一回換気量（VT）を Crs で割った値です。</p>
+<div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">ΔP は一回換気量（VT）を Crs で割った値です。</p>
 <p data-lead-rest="1">肺の使える部分に対して、量が多すぎないかを見ています。<span class="src vault src-m src-e">Amato NEJM2015</span></p>
+<p>Crs は、圧を 1 cmH₂O 上げたときに何 mL 入るかです。症例では約 20 mL でした。1 cmH₂O で 20 mL しか入らない肺に 450 mL を入れるには、約 22 cmH₂O の圧が要ります。290 mL なら約 14 cmH₂O で足ります。肺は変わらなくても、入れる量を減らせば ΔP は下がります。</p></div><!--/lv-wrap-->
 <p>Crs は、使える肺の大きさを映します。baby lung（<a href="#rs-baby">§2-2</a>）が小さいほど Crs は小さく、同じ VT でも ΔP が高くなります。症例では 450 ÷ 20.5 ＝ 22 でした。ICU で VT を 290 mL（6.1 mL/kg PBW）に下げて PEEP を 8 に上げると、Pplat は 22 に、ΔP は 14 に下がりました（図9）。Crs は 290 ÷ 14 ＝ 20.7 で、肺の硬さは変わっていません。下がったのは量です。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図9</span><span class="fig-sep"><span hidden>. </span></span><b>ΔP＝VT÷Crs</b></figcaption>
@@ -8785,11 +8794,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-dp-trials">4-3. 根拠</h3>
 <p class="rd-lead rd-one">ARDS の9試験の解析では、ΔP が高いほど死亡が多くなりました。</p>
 <p data-lead-rest="1">一回換気量とプラトー圧が保護的な範囲の患者でも同じでした。<span class="src vault src-m src-e">Amato NEJM2015</span>数字は<a href="https://hiro-oka.github.io/icu-masterclass/resident-ards/#rs-s5-2">ARDS §8-3</a>にまとめています。</p>
-<p>ドイツなどの S3 ガイドライン 2025 の「ΔP 14 以下」（弱い推奨）は、整数では 15 未満と同じ線です。<span class="src vault src-m src-e">S3 2025</span>ΔP は PEEP を決める根拠ではなく、一回換気量の上限として使います。<span class="src vault src-m src-e">Morris ICM2026</span>ΔP を全員で下へ押し込む目標にはせず、6 mL/kg PBW でも 15 以上になる硬い肺を見つける目安にします（<a href="#rs-dp-high">§4-4</a>）。</p>
+<p>ドイツなどの S3 ガイドライン 2025 の「ΔP 14 以下」（弱い推奨）は、整数では 15 未満と同じ線です。<span class="src vault src-m src-e">S3 2025</span>ΔP の数字だけで PEEP を決めることはせず、主に一回換気量の上限として使います。<span class="src vault src-m src-e">Morris ICM2026</span>ΔP を全員で下へ押し込む目標にはせず、6 mL/kg PBW でも 15 以上になる硬い肺を見つける目安にします（<a href="#rs-dp-high">§4-4</a>）。</p>
 <p>ΔP を下げることを目標にした ARDS の試験では、死亡はまだ減っていません。Pplat 30 cmH₂O も安全を約束する線ではありません（<a href="https://hiro-oka.github.io/icu-masterclass/resident-ards/#rs-s5-2">ARDS §8-3</a>）。補助換気中（<a href="#rs-s6-2">§8-2</a>）と手術中（<a href="#s8">§9-5</a>）と急性脳損傷（<a href="#rs-s7-2">§9-3</a>）でも、ΔP と転帰の関連が報告されています。ARDS のない ICU の患者では一貫していません（<a href="#rs-nonards">§9-1</a>）。</p>
 
 <h3 id="rs-dp-high">4-4. 駆動圧が高いとき</h3>
-<p class="rd-lead rd-one">6 mL/kg PBW でも ΔP が 15 cmH₂O 以上なら、一回換気量を下げる前に、測り方と原因を図10の順に確かめます。<span class="src vault src-m src-e">Wongtirawit ICM2026</span></p>
+<div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">6 mL/kg PBW でも ΔP が 15 cmH₂O 以上なら、一回換気量を下げる前に、測り方と原因を図10の順に確かめます。<span class="src vault src-m src-e">Wongtirawit ICM2026</span></p>
+<p>最初に見るのは測り方です。患者が自分で吸っていないか、設定 PEEP ではなく総PEEP を引いたかを確かめます。測り方が正しければ、まず次の2つを調べます。1つは気道が閉じている場合で、PEEP を上げると改善します。もう1つは肺を伸ばしすぎている場合で、PEEP を下げます。PEEP を動かす向きが逆なので、先に見分けます（<a href="#rs-cause">§4-5</a>）。どちらでもなければ、図10の④と⑤に進みます。見分けに迷ったら、PEEP を動かす前に上の医師と一緒に波形を見ます。</p></div><!--/lv-wrap-->
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図10</span><span class="fig-sep"><span hidden>. </span></span><b>駆動圧が高いとき</b></figcaption>
 <div class="lpvf10">
@@ -8857,7 +8867,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-cause">4-5. 原因の見つけ方</h3>
 <p class="rd-lead rd-one">ΔP が高い原因は、肺の伸びすぎと、気道の閉塞の2つを分けて探します。</p>
 <p data-lead-rest="1">手がかりは3つあります（図11）。<span class="src vault src-m src-e">Wongtirawit ICM2026</span></p>
-<p>1つ目はストレスインデックスです。VCV で流量が一定のとき、送気の終わりに向かって圧の波形が上に反る（ストレスインデックスが1を超える）なら、伸ばしすぎを疑います。2つ目は胸を押すことです。胸か腹を手でそっと押すと、肺の容量が少し減って伸びすぎがゆるみ、Pplat と ΔP が下がります。下がるなら PEEP を、場合によっては一回換気量も下げます。<span class="src vault src-m src-e">Wongtirawit ICM2026</span></p>
+<p>1つ目はストレスインデックスです。VCV で流量が一定のとき、送気の終わりに向かって圧の波形が上に反る（ストレスインデックスが1を超える）なら、伸ばしすぎを疑います。2つ目は胸を押すことです。押せば圧は上がりそうに思えますが、伸びすぎた肺では逆になります。胸か腹を手でそっと押すと、肺の容量が少し減って伸びすぎがゆるみ、Pplat と ΔP が下がります。下がるなら PEEP を、場合によっては一回換気量も下げます。<span class="src vault src-m src-e">Wongtirawit ICM2026</span></p>
 <p>3つ目は気道開放圧です。気道開放圧（AOP）は、閉じた気道が開き始める圧です。AOP より低い PEEP は肺胞に伝わりません。ΔP は、Pplat から設定 PEEP と総PEEP と AOP のうち最も高い値を引いて計算します。AOP は ARDS の25〜33%、全身麻酔中の肥満の患者の約20〜25%にあります。<span class="src vault src-m src-e">Giosa JClinMed2024</span>見つけ方と頻度の幅は<a href="https://hiro-oka.github.io/icu-masterclass/resident-recruitability/#rs-s4-4">ARDSのリクルータビリティ評価 §3-5</a>で扱います。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図11</span><span class="fig-sep"><span hidden>. </span></span><b>原因の見つけ方3つ</b></figcaption>
@@ -9118,6 +9128,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-peep-sel" data-level="basic">5-3. 選び方</h3>
 <p class="rd-lead rd-one">PEEP を変えたら ΔP を測り直し、ΔP が下がる方を選びます。</p>
+<p>比べるときは、一回換気量を同じにします。一回換気量も一緒に変えると、どちらの効果か分からなくなります。ΔP だけで決めず、酸素化と血圧も合わせて見ます（<a href="#rs-dp-trials">§4-3</a>）。</p>
 <p>PEEP を上げて ΔP が増えたら、開いている肺を伸ばしていると考えて戻します。<span class="src vault src-m src-e">Ball CritCare2019</span>中等症以上の ARDS で PEEP と FiO₂ の組み合わせの表を使う方法は<a href="https://hiro-oka.github.io/icu-masterclass/resident-ards/#s6">ARDS §9</a>、測って決める手順は<a href="https://hiro-oka.github.io/icu-masterclass/resident-recruitability/">ARDSのリクルータビリティ評価</a>で扱います。</p>
 
 <h3 id="rs-peep-ev">5-4. 根拠</h3>
@@ -9133,6 +9144,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s5-1" data-level="basic">6-1. なぜ上がるか</h3>
 <p class="rd-lead rd-one">肺胞換気量は、一回換気量から死腔を引いて呼吸数を掛けた値です。</p>
+<p>死腔は、気管支や気管チューブのように、空気が通るだけでガス交換をしない部分です。毎回の息のうち死腔に残る分は、PaCO₂ を下げる役に立ちません。</p>
 <p data-lead-rest="1">一回換気量を減らすと、毎回同じだけ失う死腔の割合が増えます。</p>
 <p>症例で死腔を 100 mL と置くと、救急外来では（450 − 100）× 14 ＝ 4.9 L/分、変更後は（290 − 100）× 20 ＝ 3.8 L/分です。肺胞換気量が約8割になったので、PaCO₂ は 40 から約 52 mmHg に上がり、pH は 7.40 から約 7.30 に下がりました（図13）。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
@@ -9230,7 +9242,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 </figure>
 <p class="rd-note" data-lint-ignore="ARMA">略語：pH＝水素イオン指数</p>
-<p>手順書は、pH が 7.30 を下回れば呼吸数を上げ、7.15 を下回っても戻らないときに限って、一回換気量を上げるか重炭酸を使うことを認めていました。<span class="src vault src-m src-e">ARDSNet手順書</span>呼吸補助の目標は血液ガスの正常化ではなく、生存できるガス交換（PaO₂ 60〜90 mmHg、PaCO₂ 60 mmHg 未満）を最小の害で保つことです。<span class="src vault src-m src-e">Telias ICM2022</span>症例の pH 7.30 は許容する範囲です。</p>
+<p>手順書は、pH が 7.30 を下回れば呼吸数を上げ、7.15 を下回ったまま戻らないときは、一回換気量を上げるか重炭酸を使ってよいとしていました。<span class="src vault src-m src-e">ARDSNet手順書</span>呼吸補助の目標は血液ガスの正常化ではなく、生存できるガス交換（PaO₂ 60〜90 mmHg、PaCO₂ 60 mmHg 未満）を最小の害で保つことです。<span class="src vault src-m src-e">Telias ICM2022</span>症例の pH 7.30 は許容する範囲です。</p>
+<p>pH が 7.25〜7.30 で落ち着いていれば、一回換気量は下げたままにします。戻すときは、一回換気量ではなく呼吸数を先に上げます。</p>
 <p>高い CO₂ そのものが肺を守るわけではありません。効いているのは低い一回換気量で、高い CO₂ はその代償です。<span class="src vault src-m src-e">Gendreau ICM2022</span>循環が不安定な患者や、右室の機能障害か頭蓋内圧の高い患者は急な高二酸化炭素に耐えにくいので注意します。<span class="src vault src-m src-e">Morris ICM2026</span></p>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る（高い CO₂ の許容の由来と大規模データ）</summary><p>この考え方は、最高気道内圧を抑えて PaCO₂ の上昇を許した重症 ARDS 50例の報告から始まりました。院内死亡は16%で、APACHE II の予測 39.6% を下回りました。<span class="src vault src-m src-e">Hickling ICM1990</span>対照のない後ろ向きの報告で、低い一回換気量の利益はのちに ARMA 試験が確かめました。</p><p>ARDS の1,899例では、最初の48時間の最高 PaCO₂ が 50 mmHg 以上だと、ICU 死亡のオッズが1.93倍（95%CI 1.32〜2.81）でした。<span class="src vault src-m src-e">Nin ICM2017</span></p><p>29研究 10,101例のメタ解析では、肺保護換気の結果として高い CO₂ になった患者は、保護的でない換気で CO₂ が正常だった患者より死亡が少なくなりました（オッズ比〔OR〕0.26、0.07〜0.89）。同じ肺保護換気の中で比べると、高い CO₂ の患者のほうが死亡が多くなりました（OR 1.54、1.15〜2.07）。<span class="src vault src-m src-e">Gendreau ICM2022</span></p><p>人工呼吸を受けた252,812例では、最初の24時間に高い CO₂ とアシドーシスがあった患者の院内死亡のオッズは1.74倍（1.62〜1.88）、pH が保たれた高い CO₂ では1.18倍（1.10〜1.26）でした。<span class="src vault src-m src-e">Tiruvoipati CCM2017</span></p><p>ARDS の7つの試験のデータを使って、試験を模した解析が行われました。呼吸数を上げて PaCO₂ を 35〜45 mmHg に保つ群と、50〜55 mmHg を許す群を292例ずつ比べています。90日までの院内死亡は、どちらも 28.8% でした。<span class="src vault src-m src-e">Giannakoulis CCM2026</span>呼吸数の中央値は 33 回/分と 28 回/分で、pH の中央値は両群とも 7.33 以上でした。観察データの解析で、RCT ではありません。</p><p>高い CO₂ は肺の血管を縮め、右室の負担を増やします。中等症から重症の ARDS 752例を経食道心エコーで調べると、急性肺性心は22%にありました。PaCO₂ 48 mmHg 以上は危険因子の1つで、ほかは肺炎と ΔP 18 cmH₂O 以上と P/F 150 mmHg 未満でした。<span class="src vault src-m src-e">Mekontso Dessap ICM2016</span>右室の見方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-ards/#rs-s9-2">ARDS §12-2</a>で扱います。長く続く高い CO₂ と1年後の認知機能の関連も報告されています（<a href="#rs-ultra">§3-4</a>）。</p></details>
 
@@ -9375,6 +9388,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <figcaption class="fig-note">横軸は気道の圧、縦軸は量。黄＝PEEP に当たる弾性の分、緑＝駆動圧に当たる弾性の分、桃＝気道抵抗の分で、3つの面積の合計が1回の送気のエネルギーになる。左の量規定換気と右の圧規定換気で、黄と緑は同じ大きさ。略語：PEEP＝呼気終末陽圧、P<sub>plat</sub>＝プラトー圧、P<sub>peak</sub>＝ピーク圧、ΔP＝駆動圧。出典：Giosa L, et al. J Clin Med 2024；doi:<a href="https://doi.org/10.3390/jcm13237456">10.3390/jcm13237456</a>（Figure 3）をもとに作図。<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</figcaption>
 </figure>
 <p class="figread">黄、緑、桃の順に、PEEP の分、駆動圧の分、抵抗の分です。3つの面積の合計が1回の送気のエネルギーで、これに呼吸数を掛けるとメカニカルパワーになります。圧規定換気では始めの流量が大きいので、桃の部分が大きくなります。</p>
+<p>駆動圧の分に ½ が付くのは、送気の間に圧が 0 から駆動圧まで少しずつ上がるからです。平均すると、駆動圧の半分で押し続けたのと同じになります。</p>
 <p>VCV（流量が一定）では、0.098 × 呼吸数 × 一回換気量（L）×〔ピーク圧 − ½（Pplat − PEEP）〕で計算します。0.098 は、cmH₂O × L/分 を J/分 に直す係数です。<span class="src vault src-m">Gattinoni ICM2016</span><span class="src vault src-m src-e">Chiumello CritCare2020</span>症例では、救急外来の 0.098 × 14 × 0.45 ×（34 − 11）＝ 14.2 J/分が、変更後は 0.098 × 20 × 0.29 ×（29 − 7）＝ 12.5 J/分になりました。</p>
 <div class="lp-calc" id="lp-calc-mp" data-calc="mp">
 <p class="lp-calc-h">計算：メカニカルパワー（量規定換気）</p>
@@ -9398,9 +9412,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p>筋弛緩中の40例で、この簡略な式は、圧と容量の曲線の面積から求めた値とよく一致しました。<span class="src vault src-m src-e">Chiumello CritCare2020</span>式は受け身の換気のためのもので、自発呼吸があると患者自身の仕事が入らず、小さく出ます。<span class="src vault src-m src-e">Pasledni EurRespirRev2026</span></p>
 
 <h3 id="rs-mp-knob">7-2. どのつまみが増やすか</h3>
-<p class="rd-lead rd-one">メカニカルパワーは、一回換気量と駆動圧と流量の2乗に比例して増えます。</p>
-<p data-lead-rest="1">呼吸数では1.4乗、PEEP では1乗です。<span class="src vault src-m src-e">Gattinoni ICM2016</span></p>
-<p>1つずつ 20% 増やすと、一回換気量と駆動圧と流量では37%増えます。呼吸数では27%、PEEP では5.7%です（図17）。<span class="src vault src-m src-e">Gattinoni ICM2016</span>一回換気量を下げても、呼吸数と流量を大きく上げれば負荷は減りません。</p>
+<p class="rd-lead rd-one">一回換気量を下げるとメカニカルパワーは減りますが、呼吸数と流量を大きく上げると打ち消されます。</p>
+<p data-lead-rest="1">症例では、一回換気量を 450 から 290 mL に下げ、呼吸数を 14 から 20 に上げました。差し引きでは 14.2 から 12.5 J/分に減っています（<a href="#rs-s1-3">§7-1</a>）。</p>
+<p>どのつまみが強く効くかは、何乗で効くかで比べます。メカニカルパワーは、一回換気量と駆動圧と流量では、おおよそ2乗で増えます。呼吸数では1.4乗、PEEP では1乗です。<span class="src vault src-m src-e">Gattinoni ICM2016</span></p>
+<p>1つずつ 20% 増やすと、一回換気量と駆動圧と流量では37%増えます。呼吸数では27%、PEEP では5.7%です（図17）。2乗をそのまま計算した44%より小さいのは、式の中に、2乗では増えない部分（PEEP の分など）も入っているからです。<span class="src vault src-m src-e">Gattinoni ICM2016</span>一回換気量を下げても、呼吸数と流量を大きく上げれば負荷は減りません。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図17</span><span class="fig-sep"><span hidden>. </span></span><b>どのつまみがメカニカルパワーを増やすか</b></figcaption>
 <div class="lpvf18" role="group" aria-labelledby="lpvf18-title">
@@ -9453,7 +9468,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <h3 id="rs-mp-ev">7-3. 使い方</h3>
 <p class="rd-lead rd-one">目標値で管理する根拠はまだ弱く、ΔP と呼吸数を下げる方向が合っているかの確認に使います。<span class="src vault src-m">Pasledni EurRespirRev2026</span><span class="src vault src-m src-e">Sato CCM2026</span></p>
-<p>ARDS の4,549例では、ΔP が死亡に与える影響は呼吸数の4倍でした。<span class="src vault src-m src-e">Costa AJRCCM2021</span>そこで「4 × ΔP ＋ 呼吸数」が小さいほうの設定を選ぶ考え方があります。<span class="src vault src-m src-e">Morris ICM2026</span>症例では 4 × 22 ＋ 14 ＝ 102 が、変更後は 4 × 14 ＋ 20 ＝ 76 に下がりました（図18）。呼吸数は 14 から 20 に増えましたが、ΔP の低下のほうが大きく効いています。予後との関連から出た指標で、設定の方法として確かめられたものではありません。</p>
+<p>ARDS の4,549例では、ΔP が死亡に与える影響は呼吸数の4倍でした。<span class="src vault src-m src-e">Costa AJRCCM2021</span>そこで「4 × ΔP ＋ 呼吸数」が小さいほうの設定を選ぶ考え方があります。<span class="src vault src-m src-e">Morris ICM2026</span>症例では 4 × 22 ＋ 14 ＝ 102 が、変更後は 4 × 14 ＋ 20 ＝ 76 に下がりました（図18）。これは設定どうしを比べるための点数で、J/分の値ではありません。呼吸数は 14 から 20 に増えましたが、ΔP の低下のほうが大きく効いています。予後との関連から出た指標で、設定の方法として確かめられたものではありません。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図18</span><span class="fig-sep"><span hidden>. </span></span><b>「4 × ΔP ＋ 呼吸数」：この症例では、ΔP の低下が呼吸数の増加より大きく効いた</b></figcaption>
 <style id="cx-lpva2">.lpva2 {
@@ -9783,8 +9798,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>呼吸数と PaCO₂ は、呼吸の駆動（呼吸中枢の「吸え」という指令）の指標になりません。呼吸数は駆動が3〜4倍になるまで上がりにくく、PaCO₂ が正常でも駆動が強いことがあります。<span class="src vault src-m src-e">Giosa JClinMed2024</span>鎮静スケールも駆動の代わりにはなりません。<span class="src vault src-m src-e">van den Berg CurrOpinCritCare2025</span>圧支持換気（PSV）では一回換気量も患者の努力で変わるので、入った量を mL/kg PBW で見ます（<a href="#rs-delivered">§3-5</a>）。</p>
 
 <h3 id="rs-s6-2">8-2. 測り方</h3>
-<p class="rd-lead rd-one">ΔPocc は、呼気終末で気道を1呼吸だけふさいだときに下がる気道の圧です。</p>
+<div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">ΔPocc は、呼気終末で気道を1呼吸だけふさいだときに下がる気道の圧です。</p>
 <p data-lead-rest="1">補助換気中は、吸気ホールドで Pplat と ΔP を、呼気ホールドで ΔPocc を読みます（図20、図21）。<span class="src vault src-m">Bellani ICM2019</span><span class="src vault src-m src-e">Bertoni CritCare2019</span></p>
+<p>§4 では、患者が自分で吸っていないときに呼気ホールドをかけ、総PEEP を読みました。今度は、同じ呼気ホールドの間に患者が吸おうとします。気道がふさがっていて空気は入らないので、気道の圧が PEEP から下がります。強く吸うほど大きく下がります。この下がり幅が ΔPocc で、正の数で書きます。</p></div><!--/lv-wrap-->
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図20</span><span class="fig-sep"><span hidden>. </span></span><b>ΔPocc の実波形</b></figcaption>
 <div class="enk w21f" data-ms="1800" data-hold="2">
@@ -9820,6 +9836,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </figure>
 <p class="figread">気道をふさいだ1呼吸（緑の帯）で、気道の圧が PEEP の高さ（青の破線）から下がります。この下がり幅が ΔPocc です。食道の圧も同じ形で下がるので、下がったのは患者の吸う力のためだと分かります。</p>
 <p>ΔPocc から2つの値を見積もります。呼吸筋の力（予測 Pmus）は 3/4 × ΔPocc、肺にかかる圧の振れ（予測 ΔPL,dyn）は（ピーク圧 − PEEP）＋ 2/3 × ΔPocc です。<span class="src vault src-m src-e">Bertoni CritCare2019</span>目安は ΔPocc 7〜15 cmH₂O、予測 ΔPL,dyn 22 cmH₂O 未満です。<span class="src vault src-m">van den Berg CurrOpinCritCare2025</span><span class="src vault src-m src-e">Giosa JClinMed2024</span>専門家の提案で、前向きには検証されていません。</p>
+<div class="rd lv-wrap" data-level="basic"><p>ΔPocc は、患者がどれだけ強く吸っているかを見る値です。予測 ΔPL,dyn は、呼吸器が押す圧と患者が吸う力を合わせて、肺にどれだけの圧がかかるかを見積もる値です。ΔPocc が高ければ、吸う力が強い原因を探します（§8-3 の症例）。予測 ΔPL,dyn だけが高ければ、呼吸器の補助が大きすぎないかも見直します。</p>
+<p>ふだんの送気中に肺にかかる圧を見たいので、式にはふさいでいない息のピーク圧を入れます。予測 ΔPL,dyn はこのピーク圧を使う見積もりなので、吸気ホールドで読む ΔP とは別の値です。15 未満の目安は当てはめません。吸気ホールドの圧が平らにならないときは、その値を使いません。平らに見えても、息を吐く筋肉が働いて ΔP が高めに出ることがあります（<a href="https://doi.org/10.1186/s13054-020-03169-x">Soundoulounaki ら、Crit Care 2020</a>）。</p></div><!--/lv-wrap-->
 <p>当院の HAMILTON-C6 では、吸気ホールドと呼気ホールドで Pplat と ΔPocc を読みます。P0.1 は画面に表示されます。</p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cx-fig lpvc lpvc-wave" data-lpvc="wave">
 <figcaption class="fig-ttl"><span class="fig-no">図21</span><span class="fig-sep"><span hidden>. </span></span><b>補助換気中の測り方</b></figcaption>
@@ -9946,7 +9964,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <h3 id="rs-s6-case" data-level="basic">8-3. 症例の3日目</h3>
 <p class="rd-lead rd-one">3日目に PSV（PEEP 8、圧支持 8、ピーク圧 16）に移ると、ΔPocc は 18 cmH₂O でした。</p>
-<p>予測 Pmus は 0.75 × 18 ＝ 13.5、予測 ΔPL,dyn は（16 − 8）＋ 2/3 × 18 ＝ 20 cmH₂O です。肺の圧の振れは目安の内側ですが、ΔPocc 18 は目安の上限 15 を超えています。熱と痛みを治して1時間後に測り直すと、ΔPocc は 12（Pmus 9、ΔPL,dyn 16）に下がりました。</p>
+<p>予測 Pmus は 0.75 × 18 ＝ 13.5、予測 ΔPL,dyn は（16 − 8）＋ 2/3 × 18 ＝ 20 cmH₂O です。肺の圧の振れは目安の内側ですが、ΔPocc 18 は目安の上限 15 を超えています。患者が強く吸っているので、原因を探しました。熱と痛みを治して1時間後に測り直すと、ΔPocc は 12（Pmus 9、ΔPL,dyn 16）に下がりました。</p>
 
 <h3 id="rs-s6-3">8-4. 対処の順</h3>
 <p class="rd-lead rd-one">吸う力が強すぎるときは、原因を治す → 設定を見直す → 鎮静 → 筋弛緩の順に進みます（図22）。<span class="src vault src-m">Plens ICM2026</span><span class="src vault src-m src-e">van den Berg CurrOpinCritCare2025</span></p>
@@ -10408,7 +10426,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 </figure>
 <p class="rd-note" data-lint-ignore="PReVENT,RM">略語：ARDS＝急性呼吸窮迫症候群、PBW＝予測体重</p>
-<div class="rd lv-wrap" data-level="basic"><p>6〜8 mL/kg PBW で始め、10 に近い量を避けます。6 より下げる必要はありません。高い PEEP を足す利益も示されていません（下の根拠）。</p></div><!--/lv-wrap-->
+<div class="rd lv-wrap" data-level="basic"><p>6〜8 mL/kg PBW で始め、10 に近い量を避けます。ARDS のない患者では、6 より下げる必要はありません。高い PEEP を足す利益も示されていません（下の根拠）。</p></div><!--/lv-wrap-->
 <details class="rd-ev"><summary>根拠を見る（ARDS でない患者の試験、表3）</summary>
 <div class="tablewrap">
 <table style="--tb-n:4" class="wide tb tb-w">
@@ -10897,6 +10915,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-s9-1" data-level="basic">10-1. 設定の順のまとめ</h3>
 <p class="rd-lead rd-one">挿管した直後は、図26の6段の順に設定します。<span class="src vault src-m">Wongtirawit ICM2026</span><span class="src vault src-m src-e">S3 2025</span></p>
 <p data-lead-rest="1">右に症例の値を並べました。</p>
+<p>症例を指示の形で書くと、次のようになります。VCV、一回換気量 290 mL、呼吸数 20 回/分、PEEP 8 cmH₂O、FiO₂ は SpO₂ 93%前後になるように調整。変更後に2つのホールドと血液ガスを確かめる。</p>
+<p>確かめた結果は、次のように書きます。一回換気量 6.1 mL/kg PBW、Pplat 22、総PEEP 8、ΔP 14 cmH₂O、pH 7.30。圧と pH は目安の範囲。SpO₂ と血圧も確かめ、問題がなければこの設定を続ける。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図26</span><span class="fig-sep"><span hidden>. </span></span><b>設定の順のまとめ</b></figcaption>
 <div class="lpvf23" lang="ja">
@@ -10968,9 +10988,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <thead><tr><th class="rs-nw">場面</th><th>見るもの</th></tr></thead>
 <tbody>
 <tr><td class="rs-nw">ICU に着いたとき</td><td>救急外来や手術室で決めた一回換気量を mL/kg PBW で見直す<span class="src vault">Yadav ICM<wbr>2026</span></td></tr>
-<tr><td class="rs-nw">PEEP を変えたとき</td><td>ΔP を測り直し、下がる方を選ぶ（<a href="#rs-peep-sel">§5-3</a>）</td></tr>
+<tr><td class="rs-nw">PEEP を変えたとき</td><td>一回換気量は同じにして ΔP を測り直し、下がる方を選ぶ。酸素化と血圧も見る（<a href="#rs-peep-sel">§5-3</a>）</td></tr>
 <tr><td class="rs-nw">体位や設定を変えたとき</td><td>血液ガスと Pplat<span class="src vault">S3 2025</span></td></tr>
-<tr><td class="rs-nw">自発呼吸が戻ったとき</td><td>吸気ホールドの ΔP と ΔPocc（<a href="#rs-s6-2">§8-2</a>）</td></tr>
+<tr><td class="rs-nw">自発呼吸が戻ったとき</td><td>吸気ホールドで読む ΔP と、呼気ホールドで読む ΔPocc（<a href="#rs-s6-2">§8-2</a>）</td></tr>
 <tr><td class="rs-nw">補助や鎮静を変えたとき</td><td>1時間後に ΔPocc と予測 ΔPL,dyn<span class="src vault">van den Berg CurrOpinCritCare<wbr>2025</span></td></tr>
 <tr><td class="rs-nw">ΔP が高いとき</td><td>気道閉塞、過膨張、器械の死腔を確かめる（<a href="#rs-dp-high">§4-4</a>）</td></tr>
 <tr><td class="rs-nw">pH が保てないとき</td><td>代謝の原因、器械の死腔、呼吸数、auto-PEEP の順（<a href="#rs-co2-high">§6-3</a>）</td></tr>
@@ -11022,9 +11042,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="rs-q"><p class="rs-q-t"><b>問1</b>　身長 150 cm の女性です。一回換気量 6 mL/kg PBW は何 mL ですか。</p>
 <details class="vf-acc rs-q-a"><summary><span class="vf-acc-h">答えと解説</span></summary><div class="vf-acc-b"><p>PBW は 45.5 ＋ 0.91 ×（150 − 152.4）＝ 43.3 kg です。6 mL/kg で約 260 mL、8 mL/kg でも約 350 mL です。</p><p>実際の体重で計算すると多すぎます。身長は推測せず測ります（<a href="#rs-s2-1">§3-1</a>）。</p></div></details></div>
 <div class="rs-q"><p class="rs-q-t"><b>問2</b>　VCV でピーク圧 38、Pplat 24、総PEEP 10 cmH₂O です。ΔP はいくつで、何をしますか。</p>
-<details class="vf-acc rs-q-a"><summary><span class="vf-acc-h">答えと解説</span></summary><div class="vf-acc-b"><p>ΔP は 24 − 10 ＝ 14 cmH₂O で、15 未満の目安の内側です。一回換気量を下げる理由にはなりません。</p><p>ピーク圧と Pplat の差が 14 と大きいので、気道の抵抗を疑います。痰の吸引、気管支れん縮の治療、チューブの屈曲やかみ込みの確認をします（<a href="#rs-s3-1">§4-1</a>）。</p></div></details></div>
+<details class="vf-acc rs-q-a"><summary><span class="vf-acc-h">答えと解説</span></summary><div class="vf-acc-b"><p>ΔP は 24 − 10 ＝ 14 cmH₂O で、15 未満の目安の内側です。一回換気量を下げる理由にはなりません。</p><p>ピーク圧と Pplat の差が 14 と大きいので、気道の抵抗を疑います。流量を上げた直後でも差は開くので、流量の設定も見ます。痰の吸引、気管支れん縮の治療、チューブの屈曲やかみ込みの確認をします（<a href="#rs-s3-1">§4-1</a>）。</p></div></details></div>
 <div class="rs-q"><p class="rs-q-t"><b>問3</b>　変更後の設定（290 mL、呼吸数 20）で pH が 7.22 になりました。次の一手は何ですか。</p>
-<details class="vf-acc rs-q-a"><summary><span class="vf-acc-h">答えと解説</span></summary><div class="vf-acc-b"><p>7.25 を下回ったので対処します。代謝性アシドーシスがないかを見て、人工鼻を加温加湿器に替え、呼吸数を上げます（<a href="#rs-co2-high">§6-3</a>）。</p><p>死腔を 100 mL と置くと、呼吸数 26 で肺胞換気量は（290 − 100）× 26 ＝ 約 4.9 L/分になり、救急外来の値に戻ります。上げた後は呼気ホールドで auto-PEEP を確かめ、血液ガスで効果を見ます。</p></div></details></div>
+<details class="vf-acc rs-q-a"><summary><span class="vf-acc-h">答えと解説</span></summary><div class="vf-acc-b"><p>7.25 を下回ったので対処します。代謝性アシドーシスがないかを見て、人工鼻を加温加湿器に替え、呼吸数を上げます（<a href="#rs-co2-high">§6-3</a>）。</p><p>死腔を 100 mL と置くと、呼吸数 26 で肺胞換気量は（290 − 100）× 26 ＝ 約 4.9 L/分になり、救急外来の値に戻ります（死腔は変わらないとした計算です）。上げた後は呼気ホールドで auto-PEEP を確かめ、血液ガスで効果を見ます。</p></div></details></div>
 <div class="rs-q"><p class="rs-q-t"><b>問4</b>　PSV（PEEP 8、圧支持 8、ピーク圧 16）で ΔPocc が 20 cmH₂O でした。どう読みますか。</p>
 <details class="vf-acc rs-q-a"><summary><span class="vf-acc-h">答えと解説</span></summary><div class="vf-acc-b"><p>予測 Pmus は 0.75 × 20 ＝ 15、予測 ΔPL,dyn は（16 − 8）＋ 2/3 × 20 ＝ 約 21 cmH₂O です。ΔPocc 20 は目安の 15 を超えており、吸う力が強すぎます。ΔPL,dyn も 22 の目安に近づいています。</p><p>発熱、痛み、アシドーシス、非同調を探して治し、1時間後に測り直します（<a href="#rs-s6-3">§8-4</a>）。</p></div></details></div>
 

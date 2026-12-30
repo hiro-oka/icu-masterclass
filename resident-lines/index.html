@@ -3933,7 +3933,7 @@ body.eh .lc3-level-anatomy p strong { color:inherit!important; }
   .lc3, .lc3-level-anatomy { print-color-adjust:exact; }
 }
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -4014,6 +4014,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -4041,7 +4046,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ PROCEDURES</p>
     <h1 id="top">ライン・カテーテル<small>入れる前に何に使うかを1文で言い、入れたら毎日今日も要るかを問い、発熱しても反射的に替えず、動脈ラインとカフは平均せずに順番に潰す — 入れない、早く抜く、入れるとき、入れた後、動脈ライン、経鼻胃管、合併症と抜去、落とし穴</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-30</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <button class="eh-btn" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -4139,7 +4144,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <thead><tr><th>種類</th><th>先端の位置</th><th>想定留置期間</th><th>典型的な用途</th></tr></thead>
 <tbody>
 <tr><td>末梢静脈路（PIV）</td><td>末梢静脈</td><td>臨床的適応が続く限り（定期交換不要）</td><td>輸液、多くの薬剤</td></tr>
-<tr><td>ミッドライン</td><td>腋窩静脈か鎖骨下静脈（長さ8〜20 cm）</td><td>30日未満</td><td>末梢では投与しにくい薬剤の中期投与</td></tr>
+<tr><td>ミッドライン</td><td>腋窩静脈か鎖骨下静脈（長さ8〜20 cm）</td><td>30日未満</td><td>末梢から入れてよい薬剤の中期投与（中心静脈が要る刺激の強い薬の代わりにはしない）</td></tr>
 <tr><td>CVC（非トンネル型）</td><td>中枢静脈</td><td>数日〜数週間（不要になれば即抜去）</td><td>昇圧薬、頻回採血、RRT</td></tr>
 <tr><td>PICC</td><td>上大静脈遠位〜右房接合部</td><td>最長で約1年</td><td>長期抗菌薬、化学療法、在宅静注</td></tr>
 </tbody>
@@ -4152,7 +4157,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <table class="tb" style="min-width:0;overflow-wrap:anywhere">
 <thead><tr><th>語</th><th>意味</th></tr></thead>
 <tbody>
-<tr><td>CRBSI</td><td>catheter-related bloodstream infection：カテーテル関連血流感染。診断にはカテーテルと末梢静脈のペア血液培養が要る</td></tr>
+<tr><td>CRBSI</td><td>catheter-related bloodstream infection：カテーテル関連血流感染。診断にはカテーテルと末梢静脈のペア血液培養を採る。抜いたときは、カテ先の培養と末梢の血液培養が一致するかで診断する（3-2）</td></tr>
 <tr><td>コロニゼーション</td><td>カテーテルへの菌の定着（CRBSIの手前の代理指標でCRBSIそのものではない）</td></tr>
 <tr><td>CHG</td><td>chlorhexidine gluconate：クロルヘキシジングルコン酸塩</td></tr>
 <tr><td>PVI</td><td>povidone-iodine：ポビドンヨード</td></tr>
@@ -4472,7 +4477,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="figread"><strong>図の読み方</strong> — 上から下へ読みます。用途を1文で言えなければ、左へ進んで入れません。言えても静脈路確保困難なら、CVCの前にエコーガイドの末梢路を試します。どの道を通っても、入れたら回診のたびに要るかを問い直します。</p></div><!--/lv-wrap-->
 
 <p>米国では年間およそ500万本のCVCが挿入され、ICUだけで1500万カテーテル日を超えます。リアルタイムエコーガイドが推奨されてから20年以上たっても、内頸静脈CVCの推定20〜55%がエコーなしで行われていたことが、SHMのポジションステートメント（2019）の出発点でした。<span class="src ext src-m src-e">SHM2019</span>2025年のEVERDAC試験（フランス9病院、ショックで入室24時間以内の1,010例）は、動脈カテーテルをすぐ入れる群と、上腕のカフで測って必要になるまで入れない群を比べました。28日死亡は入れない群34.3%、すぐ入れる群36.9%で非劣性でした（調整後の差−3.2ポイント、95%CI −8.9〜2.5、非劣性の幅5ポイント）。入れない群で実際に動脈カテーテルが入ったのは14.7%で、カテーテルに関連する血腫か出血は1.0%対8.2%でした。<span class="src ext src-m src-e">EVERDAC NEJM2025</span>同じ号の論説は、動脈ラインの有益性を示したRCTはこれまで無かったと述べています。<span class="src ext src-m src-e">NEJM2025</span></p>
-<p>この結果を当てはめられない患者もいます。ECMO（extracorporeal membrane oxygenation：体外式膜型人工肺）中の患者と、ノルアドレナリンとアドレナリンの合計が非常に多い患者は、試験に入っていません。重症頭部外傷、BMI 40超、妊娠中の患者も入っていません。入れない群でも、次の条件があれば入れてよいとされていました。条件は5つです（モニターに血圧かSpO₂が出ない、動脈血ガスが要るのに穿刺に5回続けて失敗した、ECMOが要る、昇圧薬が上限を超えた、危険の高い手術が要る）。カフの圧迫による痛みや不快は、入れない群で多く出ています（13.1%対9.0%）。<span class="src ext src-m src-e">EVERDAC NEJM2025</span></p>
+<p>動脈ラインを入れるときは、カフの測定では何が足りないかを1文で言ってみます。例えば「血圧が短い間に変わり、昇圧薬の調節に連続した血圧が要る」です。</p>
+<p>この結果を当てはめられない患者もいます。ECMO（extracorporeal membrane oxygenation：体外式膜型人工肺）中の患者と、ノルアドレナリンとアドレナリンの合計が非常に多い患者は、試験に入っていません。重症頭部外傷、BMI 40超、妊娠中の患者も入っていません。入れない群でも、次の条件があれば入れてよいとされていました。試験の中の決まりで、ふだんの適応の一覧ではありません。条件は5つです（モニターに血圧かSpO₂が出ない、動脈血ガスが要るのに穿刺に5回続けて失敗した、ECMOが要る、昇圧薬が上限を超えた、危険の高い手術が要る）。血圧を測る器具による痛みや不快は、入れない群で多く出ています（13.1%対9.0%）。<span class="src ext src-m src-e">EVERDAC NEJM2025</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図2</span><span class="fig-sep"><span hidden>. </span></span>EVERDAC — 動脈ラインをすぐ入れなくても28日死亡は劣らず、血腫と出血は減った。</figcaption>
 <style id="cx-lnad2">.lnad2 {
@@ -4682,7 +4688,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <span class="lnad2-legend-item"><span class="lnad2-swatch lnad2-swatch-deferred" aria-hidden="true"></span>必要になるまで入れない</span>
       <span class="lnad2-legend-item"><span class="lnad2-swatch lnad2-swatch-immediate" aria-hidden="true"></span>すぐ入れる</span>
     </p>
-    <div class="lnad2-chart" role="img" aria-label="必要になるまで入れない、すぐ入れる。28日死亡 34.3%、36.9%、非劣性。カテーテルに関連する血腫か出血 1.0%、8.2%。カフの圧迫による痛みや不快 13.1%、9.0%。">
+    <div class="lnad2-chart" role="img" aria-label="必要になるまで入れない、すぐ入れる。28日死亡 34.3%、36.9%、非劣性。カテーテルに関連する血腫か出血 1.0%、8.2%。測定器具による痛みや不快 13.1%、9.0%。">
       <svg class="lnad2-plot" width="360" height="228" viewBox="0 0 360 228" aria-hidden="true">
         <path class="lnad2-gridlines" d="M36 36H354 M36 81H354 M36 126H354 M36 171H354" />
         <path class="lnad2-axis" d="M36 36V216H354" />
@@ -4716,7 +4722,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <div class="lnad2-categories">
         <div class="lnad2-category">28日死亡<br><span class="lnad2-badge">非劣性</span></div>
         <div class="lnad2-category">カテーテルに関連する血腫か出血</div>
-        <div class="lnad2-category">カフの圧迫による痛みや不快</div>
+        <div class="lnad2-category">測定器具による痛みや不快</div>
       </div>
     </div>
     <p class="lnad2-note">入れない群で実際に動脈カテーテルが入ったのは <strong>14.7%</strong></p>
@@ -4805,7 +4811,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>刺激の少ない輸液と薬、数日</td><td>末梢静脈路</td><td>定期交換はしない（3-1）</td></tr>
 <tr><td>末梢が取れない、エコーが要る</td><td>エコーガイドの末梢路。長めのカテーテルかミッドラインも候補</td><td>短いカテーテルは血管内に入る長さが足りず抜けやすい<span class="src ext">AoA<wbr>2025</span></td></tr>
 <tr><td>昇圧薬を今すぐ始めたい</td><td>末梢から短い時間だけ始め、続くならCVC</td><td>決まりは昇圧薬と難治性ショックの 2-3</td></tr>
-<tr><td>昇圧薬が続く、刺激の強い薬、複数の薬を同時に</td><td>CVC（ルーメンは要る数だけ）</td><td>ルーメンが多いほど感染が増える<span class="src ext">AoA<wbr>2025</span></td></tr>
+<tr><td>昇圧薬が続く、刺激の強い薬、複数の薬を同時に</td><td>CVC（ルーメンは要る数だけ）</td><td>ルーメンが多いほど感染が増える。<span class="src ext src-m src-e">AoA<wbr>2025</span>部位の選び方は 2-5</td></tr>
 <tr><td>ICUを出た後も静注が続く</td><td>PICCかミッドライン</td><td>PICCは深部静脈血栓が多い。<span class="src ext src-m src-e">Lancet<wbr>2013-PICC</span>腎臓病の患者では避ける<span class="src ext">AoA<wbr>2025</span></td></tr>
 </tbody>
 </table>
@@ -4813,7 +4819,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <p>PICCは「末梢から入れるので安全」とは言えません。64研究（29,503例）をまとめた解析では、重症患者のPICCの深部静脈血栓は13.91%（95%CI 7.68〜20.14）でした。ほかのCVCと比べた11研究では、PICCのほうが深部静脈血栓が多くなりました（OR 2.55、95%CI 1.54〜4.23）。<span class="src ext src-m src-e">Lancet2013-PICC</span>CLABSIを減らす目的でPICCに替えることも勧められていないので<span class="src vault">SHEA2022</span>、ICUでCVCの代わりにPICCを選ぶ理由は弱いと言えます。ミッドラインとPICCを比べた7つのRCT（910例）のメタ解析では、ミッドラインのほうが合併症が多くなりました（RR 2.57、95%CI 1.54〜4.31）。予定より早い抜去（RR 3.91、95%CI 1.85〜8.27）と閉塞（RR 3.61、95%CI 2.13〜6.11）もミッドラインで多くなりました。血流感染と血栓には差が見えませんでしたが、起きた数が少なく、同じとは言えません。<span class="src ext src-m src-e">Ali JIntensiveCareMed2026</span>ミッドラインはPICCの代わりに一律に使うものではなく、投与の日数と薬の性質で選びます。</p>
 <p>慢性腎臓病で将来透析が要りそうな患者では、シャントに使う静脈（橈側皮静脈と尺側皮静脈）を残します。PICCを尺側皮静脈から入れることは避け、採血と短い末梢路は手背の静脈を使います。<span class="src ext src-m src-e">AoA2025</span>太さは、カテーテルが血管の断面の3分の1までに収まるものを選びます。<span class="src ext src-m src-e">AoA2025</span></p>
-<p>末梢からのノルアドレナリンは、短い時間なら決まりを守って使えるとされています。<span class="src ext src-m src-e">AoA2025</span>始める静脈と時間と量の決まり、漏れたときの対応は<a href="https://hiro-oka.github.io/icu-masterclass/resident-vasopressors/#rs-s2-3">昇圧薬と難治性ショックの 2-3</a>にあります。</p>
+<p>末梢からのノルアドレナリンは、短い時間なら決まりを守って使えるとされています。<span class="src ext src-m src-e">AoA2025</span>CVCが入るのを待って、昇圧薬を遅らせることはしません。肘窩かそれより中枢の太い静脈から低い量で始めます。始める静脈と時間と量の決まり、漏れたときの対応は<a href="https://hiro-oka.github.io/icu-masterclass/resident-vasopressors/#rs-s2-3">昇圧薬と難治性ショックの 2-3</a>にあります。</p>
 </section>
 
 <section class="rd eh-chap" data-part="2">
@@ -4823,6 +4829,26 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <p>挿入時の対策はどれも費用がほぼかからず、抜けを作らない仕組みとして積み重ねるものです。穿刺の手技そのもの（短軸と長軸、部位ごとのコツ）は<a href="https://hiro-oka.github.io/icu-masterclass/resident-pocus/#s8">POCUS・重症エコー</a>の資料が正本です。</p>
 
+<div class="rd lv-wrap" data-level="basic"><p>初めて入れる人は、先に全体の順番をつかみます（表4-2）。針で静脈に入り、針の中にワイヤを通します。次に、ワイヤに沿わせたダイレーター（先の細い硬い筒）で通り道を広げ、最後に同じワイヤに沿わせてカテーテルを入れます。太いものを進める前に、いつもエコーで静脈の中を確かめます。</p></div><!--/lv-wrap-->
+<div class="tablewrap">
+<table class="wide tb" data-level="basic">
+<caption>表4-2｜CVCを入れる順番と、手を止める所</caption>
+<thead>
+<tr><th>すること</th><th>手を止める所</th><th>詳しく</th></tr></thead>
+<tbody>
+<tr><td>①部位を選ぶ</td><td>凝固障害、酸素化の悪い患者、透析が要る患者、進んだ腎臓病では鎖骨下を避ける</td><td><a href="#rs-s2-5">2-5</a></td></tr>
+<tr><td>②血小板を見る</td><td>5万/µL以下なら、輸血するかを決めてから進む</td><td><a href="#rs-s2-6">2-6</a></td></tr>
+<tr><td>③エコーで血管を見る</td><td>押してもつぶれなければ血栓を疑い、別の血管にする</td><td><a href="#rs-s2-1">2-1</a></td></tr>
+<tr><td>④無菌の準備と消毒</td><td>消毒薬が乾くまで刺さない</td><td><a href="#rs-s2-2">2-2</a>、<a href="#rs-s2-3">2-3</a></td></tr>
+<tr><td>⑤針で刺し、ワイヤを入れる</td><td>動脈かもしれないと思ったら、圧か血液ガスで確かめる</td><td><a href="#rs-s2-9">2-9</a></td></tr>
+<tr><td>⑥ワイヤをエコーで見る</td><td><strong>静脈の中に見えなければ、ダイレーターを進めない</strong></td><td><a href="#rs-s2-4">2-4</a></td></tr>
+<tr><td>⑦広げて、カテーテルを入れる</td><td>抵抗があれば押し込まない</td><td><a href="#rs-s2-4">2-4</a></td></tr>
+<tr><td>⑧ワイヤを抜く</td><td>抜いたことを声に出し、介助者が確かめる</td><td><a href="#rs-s2-9">2-9</a></td></tr>
+<tr><td>⑨使う前に確かめる</td><td>逆血、左右の肺のスライディング、X線での先端。急ぐ昇圧薬は、待たずに末梢から始めておく（1-4）</td><td><a href="#rs-s2-8">2-8</a></td></tr>
+</tbody>
+</table>
+<p class="rbline-abbr">略語：CVC＝中心静脈カテーテル。スライディング＝エコーで、肺の表面が呼吸に合わせて滑って見える動き。逆血＝シリンジで引いて血液が戻ること。⑨はICUで使い続けるCVCの場合。</p>
+</div>
 <h3 id="rs-s2-1">2-1. 刺す前の4点</h3>
 <p class="rd-lead rd-one">刺す前に確かめることは4つあります（表5）。</p>
 <p data-lead-rest="1">装置に慣れているか。滅菌シースと滅菌ゲルがあるか。破格や血栓がないか。血管の径と深さはどうか。SHMは穿刺の推奨より先にこの4つを置いています。<span class="src ext src-m src-e">SHM2019</span>タイムアウトの項目にすると、感染対策と機械的合併症の対策が同じ動作で済みます。</p>
@@ -5261,7 +5287,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 左は、プローブを当てたままガイドワイヤが静脈内にあることを見てからダイレーターを進めた場合。右は確認を省いた場合で、ダイレーターが血管の奥の壁を貫き、先端が胸腔内へ抜けています。推定された機序は強引なダイレーションによる腕頭静脈壁の穿破で、費用ゼロで数秒の確認が最後のブレーキになります。<span class="src vault src-m src-e">ICM2018</span></p>
-<p>抵抗があっても、ダイレーターを力で押し込みません。使い始める前に、逆血の質と拍動性と左右の肺のスライディングを確かめます。9 Fr級の太いカテーテルは、リスクが違うものとして扱います。内頸か鎖骨下に入れた後の気胸は、ベッドサイドでスライディングを見れば外せます。ただしスライディングは先端の位置の確認にはならないので、留置後のX線は省きません。<span class="src ext src-m src-e">SHM2019</span></p>
+<p>抵抗があっても、ダイレーターを力で押し込みません。使い始める前に、逆血の質と拍動性と左右の肺のスライディングを確かめます。9 Fr級の太いカテーテルは、リスクが違うものとして扱います。内頸か鎖骨下に入れた後は、ベッドサイドでスライディングを見ます。見えていれば、プローブを当てたその場所には気胸がないと言えるので、左右とも場所を変えて見ます。ただしスライディングは先端の位置の確認にはならないので、留置後のX線は省きません。<span class="src ext src-m src-e">SHM2019</span></p>
 <details class="rd-ev" open data-level="expert"><summary>根拠を見る（表7：留置後の気胸と先端位置の確認）</summary>
 <div class="tablewrap">
 <table class="wide tb">
@@ -5823,7 +5849,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>推奨7（短軸／長軸の節）</td><td>超音波群のほうが試行回数が少ないはずなのに、文中の数字は「2.5 対 1.2」と逆転して記載されている</td></tr>
 <tr><td>推奨12（Hindメタ解析）</td><td>「初回穿刺での成功の増加」をRR 0.59（1未満）で表現しており、成功の増加を1未満のRRで示す矛盾がある</td></tr>
 <tr><td>推奨19（大腿動脈メタ解析）</td><td>「49%の合併症減少（RR 0.51、95%CI 0.28〜0.91）」なのにP&gt;.05と記載。信頼区間が1をまたいでいないのにP&gt;.05はありえない</td></tr>
-<tr><td>推奨22（RASS）</td><td>「中央値1分対20分」なのに「両手法の中央値差は24分」。20−1=19であって24ではない</td></tr>
+<tr><td>推奨22（RASS）</td><td>「中央値1分対20分」と「両手法の中央値差は24分」が並び、20−1=19と合わない。症例ごとの差の中央値なら24分でもありうるので、誤りとは言い切れない</td></tr>
 </tbody>
 </table>
 <p class="rbline-abbr">略語：SHM＝米国病院医学会、RR＝相対リスク、CI＝信頼区間、RASS＝rapid atrial swirl sign（右房うず徴候）。</p>
@@ -5883,9 +5909,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <figcaption class="fig-note">帯は右主気管支の下の縁から右房の上部までで、先端がこの中にあればよい。上大静脈と右房の境は、気管分岐部から椎体2つ分か約4 cm下にある。略語：CVC＝中心静脈カテーテル。出典：AoA2025 の記載をもとに作図。</figcaption>
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 図の左が患者の右です。右内頸から入れたカテーテル（ティール）はおよそ13〜15 cm、左内頸から入れたカテーテル（オレンジ）はおよそ17〜20 cmで境に届きます。先端が帯より上にあれば浅すぎるので、長さと画像を見直します。<span class="src ext src-m src-e">AoA2025</span></p></div><!--/lv-wrap-->
-<p>胸部X線では、気管分岐部を目印にします。上大静脈と右房の境は、気管分岐部から椎体2つ分か約4 cm下にあります。先端は、右主気管支の下の縁から右房の上部までに見えていればよい位置です。<span class="src ext src-m src-e">AoA2025</span>左から入れたカテーテルは、先端が上大静脈の壁に斜めに当たりやすいので、深さが足りているかをとくに見ます。</p>
+<p>胸部X線では、気管分岐部を目印にします。上大静脈と右房の境は、気管分岐部から椎体2つ分か約4 cm下にあります。先端は、右主気管支の下の縁から右房の上部までに見えていればよい位置です。目標は右房の入口までで、X線でよいとされる範囲はそれより少し広く取ってあります。<span class="src ext src-m src-e">AoA2025</span>左から入れたカテーテルは、先端が上大静脈の壁に斜めに当たりやすいので、深さが足りているかをとくに見ます。</p>
 <p>大腿から入れるCVCの先端は下大静脈に置くのが望ましく、20 cm以上のカテーテルを使います。25 cmのほうが下大静脈に届きやすいとされています。<span class="src ext src-m src-e">AoA2025</span></p>
-<p>確かめることは2つに分けます。気胸は肺エコーのスライディングで見て、先端は胸部X線か、撹拌した生理食塩液を使う心エコー（RASS）で見ます（2-4、表7）。手術室のような短い時間の使用では、先端を確かめるまで待たなくてよい場合があります。エコーガイドで問題なく入り、血液が楽に引けて生理食塩液も抵抗なく入り、圧の波形が静脈のものである場合です。<span class="src ext src-m src-e">AoA2025</span>ICUで昇圧薬を何日も流すカテーテルでは、X線での確認を省きません。</p>
+<p>使い始める前に、4つを別々に確かめます。①ワイヤを抜いた。②カテーテルが静脈の中にある（逆血、迷えば圧か血液ガス）。③内頸か鎖骨下から入れたときは、気胸がない（肺エコーのスライディング）。④先端の位置がよい（胸部X線か、撹拌した生理食塩液を使う心エコー〔RASS〕）。1つが済んでも、ほかの代わりにはなりません（2-4、2-9、表7）。手術室のような短い時間の使用では、先端を確かめるまで待たなくてよい場合があります。エコーガイドで問題なく入り、血液が楽に引けて生理食塩液も抵抗なく入り、圧の波形が静脈のものである場合です。<span class="src ext src-m src-e">AoA2025</span>ICUで昇圧薬を何日も流すカテーテルでは、X線での確認を省きません。</p>
 
 <h3 id="rs-s2-9">2-9. 機械的合併症と動脈への誤留置</h3>
 <p class="rd-lead rd-one">CVCを入れると、およそ3%で重い合併症が起きます。<span class="src ext src-m src-e">JAMAIntMed2024</span></p>
@@ -6254,7 +6280,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s3-1">3-1. 毎日の5項目</h3>
 <p class="rd-lead rd-one">入れた後は、毎日5つのことを確かめます（表14）。</p>
-<p data-lead-rest="1">回診のたびに「このラインは今日も要るか」を声に出し、刺入部を毎日見ます。ドレッシングは、透明なら少なくとも7日ごと、ガーゼなら2日ごとに替えます。<span class="src vault src-m src-e">SHEA2022</span>汚れ、はがれ、湿りがあればすぐ替えます。末梢静脈路は臨床的な適応で替え、定期交換はしません。<span class="src vault src-m src-e">末梢カテーテル交換</span></p>
+<p data-lead-rest="1">回診のたびに「このラインは今日も要るか」を声に出し、刺入部を毎日見ます。ドレッシングは、透明なら少なくとも7日ごと、ガーゼなら2日ごとに替えます。<span class="src vault src-m src-e">SHEA2022</span>汚れ、はがれ、湿りがあればすぐ替えます。薬を入れる前には、接続部をアルコール綿などで5秒以上こすります。末梢静脈路は臨床的な適応で替え、定期交換はしません。<span class="src vault src-m src-e">末梢カテーテル交換</span></p>
 <div class="tablewrap">
 <table class="wide tb" data-level="basic">
 <caption>表14｜維持管理バンドル — 毎日の5項目</caption>
@@ -6274,7 +6300,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s3-2">3-2. 発熱したときの培養</h3>
 <p class="rd-lead rd-one">ICUで新しく熱が出たら、抗菌薬の前に血液培養を採ります。</p>
-<p data-lead-rest="1">CVCがある患者では、カテーテルと末梢静脈から同じ量を同時に採り、どこから採ったかをボトルに書きます。<span class="src ext src-m src-e">IDSA2009</span>両方から同じ菌が出て、カテーテル側が2時間以上早く陽性になれば、抜かずにCRBSIと診断できます（DTP：differential time to positivity、陽性になるまでの時間の差）。<span class="src ext src-m src-e">IDSA2009</span>ただし黄色ブドウ球菌では、差が2時間未満でもカテーテルを感染源の候補から外しません。23研究のメタ解析で、黄色ブドウ球菌のDTPは特異度が高いものの感度が低かったからです。<span class="src ext src-m src-e">DTP-meta CID2023</span>カテ先の培養は、CRBSIを疑って抜いたときだけ出します。<span class="src ext src-m src-e">IDSA2009</span></p>
+<p data-lead-rest="1">CVCがある患者では、カテーテルと末梢静脈から同じ量を同時に採り、どこから採ったかをボトルに書きます。<span class="src ext src-m src-e">IDSA2009</span>両方から同じ菌が出て、カテーテル側が2時間以上早く陽性になれば、抜かずにCRBSIと診断できます（DTP：differential time to positivity、陽性になるまでの時間の差）。<span class="src ext src-m src-e">IDSA2009</span>カテーテルを抜いた場合は、カテ先と末梢血から同じ菌が出れば診断できます。<span class="src ext src-m src-e">IDSA2009</span>ただし黄色ブドウ球菌では、差が2時間未満でもカテーテルを感染源の候補から外しません。23研究のメタ解析で、黄色ブドウ球菌のDTPは特異度が高いものの感度が低かったからです。<span class="src ext src-m src-e">DTP-meta CID2023</span>カテ先の培養は、CRBSIを疑って抜いたときだけ出します。<span class="src ext src-m src-e">IDSA2009</span></p>
 
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図10</span><span class="fig-sep"><span hidden>. </span></span>発熱したときの血液培養 — カテーテルと末梢から同じ量を同時に採り、陽性になるまでの時間の差で読む。</figcaption>
@@ -6628,7 +6654,7 @@ figure.fig.cx-fig svg{filter:none !important}.lnad4 .line36-cultures{display:blo
 
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：IDSA2009、DTP-meta CID2023 をもとに作図。略語：CVC＝中心静脈カテーテル、CRBSI＝カテーテル関連血流感染、DTP＝陽性になるまでの時間の差。</p>
-<p class="figread"><strong>図の読み方</strong> — 上の段は採り方です。下の段で、カテーテル側の培養が2時間以上早く陽性になれば、抜かずに CRBSI と診断できます。ただし黄色ブドウ球菌では、差が2時間未満でもカテーテルを外しません。</p></div><!--/lv-wrap-->
+<p class="figread"><strong>図の読み方</strong> — 上の段は採り方です。下の段で、カテーテル側の培養が2時間以上早く陽性になれば、抜かずに CRBSI と診断できます。ただし黄色ブドウ球菌では、差が2時間未満でもカテーテルを感染源の候補に残します。カテーテルを抜くかどうかは、それとは別に決めます。</p></div><!--/lv-wrap-->
 
 <p>診断の基準とDTPの性能、菌ごとの抜くか残すかは<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-crbsi/#dx">感染症の教科書 ② の §4 と §5</a>にあります。ICUで新しく出た発熱の評価の全体は<a href="https://hiro-oka.github.io/icu-masterclass/resident-icu-fever/">ICUの発熱</a>にあります。</p>
 <p>動脈ラインがある患者では、動脈カテーテルから血液培養を採っても汚染は増えませんでした。国内の5施設の590ペアで、汚染は動脈カテーテル0.3%（2/590）、静脈穿刺0.7%（4/590）でした（差−0.3%、片側95%CIの上限+0.3%、非劣性の幅+2.0%、非劣性P&lt;0.001）。<span class="src vault src-m src-e">Chest2023</span>6研究（8,533本の血液培養）のメタ解析でも、同じ向きの結果でした。静脈穿刺と比べた研究では、汚染は動脈カテーテル2.1%、静脈穿刺2.3%で差がありませんでした（リスク差0.01、95%CI −0.01〜0.02）。静脈カテーテルと比べた研究では、動脈カテーテル3.1%、静脈カテーテル8.0%でした（リスク差−0.05、95%CI −0.11〜0.01）。どちらも根拠の確かさは低いとされています。<span class="src ext src-m src-e">Koroki CID2026</span>IDSAは可能な施設では採血チームが採血することをA-IIで推奨しています。<span class="src ext src-m src-e">IDSA2009</span>敗血症の感染源としての扱いは<a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/">敗血症の診断・抗菌薬・感染源管理</a>の資料にあります。</p>
@@ -6666,7 +6692,7 @@ figure.fig.cx-fig svg{filter:none !important}.lnad4 .line36-cultures{display:blo
 <h3 id="rs-s3-4">3-4. PICCの閉塞と逸脱</h3>
 <p class="rd-lead rd-one">PICCを入れた患者の閉塞リスクは約7%で、留置日数とともに上がります。</p>
 <p data-lead-rest="1">13試験のメタ解析では、デバイスの種類は閉塞と関連しませんでした（RR 0.60、P=.12）。明確に関連したのは看護師への教育です（RR 0.31、P&lt;.00001）。<span class="src vault src-m src-e">CancerNurs2019</span></p>
-<p>このメタ解析が紹介する手順では、閉塞したらウロキナーゼ液1 mL（5,000単位）をカテーテル内に入れ、30分待って再開通を図ります。初回が失敗すれば再投与し、2回失敗したら抜去します。アルテプラーゼを使う場合は2 mg/mLです。<span class="src vault src-m src-e">CancerNurs2019</span>薬と量は、施設の手順と添付文書で確かめてから使います。エコーガイドで入れたPICCは逸脱が多い（32%対2.1%）ので、手技の直後に先端を確かめることを習慣にします。留置後に浮腫や疼痛が出たら、静脈血栓と逸脱を疑ってエコーで先端を見直します。<span class="src ext src-m src-e">SHM2019</span>上肢の表在静脈血栓の扱いは<a href="https://hiro-oka.github.io/icu-masterclass/resident-anticoagulation/#rs-s3-9">抗凝固・VTE予防・HIT</a>の資料にあります。</p>
+<p>このメタ解析が紹介する手順では、閉塞したらウロキナーゼ液1 mL（5,000単位）をカテーテル内に入れ、30分待って再開通を図ります。初回が失敗すれば再投与し、2回失敗したら抜去します。アルテプラーゼを使う場合は2 mg/mLと紹介しています。<span class="src vault src-m src-e">CancerNurs2019</span>ただし透析用以外の中心静脈カテーテル1,064例をまとめた試験で使ったのは2 mg/2 mL、つまり1 mg/mLで、濃度が違います。<span class="src ext src-m src-e">Semba JVIR2002</span>薬と量は、施設の手順と添付文書で確かめてから使います。エコーガイドで入れたPICCは逸脱が多い（32%対2.1%）ので、手技の直後に先端を確かめることを習慣にします。留置後に浮腫や疼痛が出たら、静脈血栓と逸脱を疑ってエコーで先端を見直します。<span class="src ext src-m src-e">SHM2019</span>上肢の表在静脈血栓の扱いは<a href="https://hiro-oka.github.io/icu-masterclass/resident-anticoagulation/#rs-s3-9">抗凝固・VTE予防・HIT</a>の資料にあります。</p>
 
 <h3 id="rs-s3-5">3-5. 昇圧薬のライン</h3>
 <p class="rd-lead rd-one">ノルアドレナリン投与中の重大な血行動態イベントは、少なくとも25%がシリンジ交換の前後に起きます。</p>
@@ -6721,8 +6747,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     });
     </script></figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：EurJAnaesthesiol2023 をもとに作図。絵は模式図。</p>
-<p class="figread"><strong>図の読み方</strong> — 効くのは3つです。繋ぐ前に早送りで回路を満たし（繋いだ後には押さない）、交換時にポンプの高さを動かさず、昇圧薬は患者に最も近い活栓に繋ぎます。方式を変えるより、立ち上がり時間と死腔と圧差という物理を潰すほうが効きます。高流量薬と低流量薬を同じルーメンに同居させず、0.5 mL/時を下回らない濃度にします。<span class="src vault src-m src-e">EurJAnaesthesiol2023</span></p></div><!--/lv-wrap-->
-<p>シリンジ交換と閉塞アラームの手順は<a href="https://hiro-oka.github.io/icu-masterclass/resident-vasopressors/#rs-s6-2">昇圧薬と難治性ショック</a>の資料が正本です。閉塞アラームが鳴ったら、ラインを開ける前に圧を抜きます（ボーラス回収モードかシリンジを外して大気開放）。</p>
+<p class="figread"><strong>図の読み方</strong> — 効くのは3つです。繋ぐ前に早送りで回路を満たし（繋いだ後には押さない）、交換時にポンプの高さを動かさず、昇圧薬は患者に最も近い活栓に繋ぎます。方式を変えるより、立ち上がり時間と死腔と圧差という物理を潰すほうが効きます。ルーメンはカテーテルの中の独立した通り道です。別の活栓から入れても、途中で合流すれば、その先は同じ通り道になります。高流量薬と低流量薬を同じルーメンに同居させず、0.5 mL/時を下回らない濃度にします。<span class="src vault src-m src-e">EurJAnaesthesiol2023</span></p></div><!--/lv-wrap-->
+<p>シリンジ交換と閉塞アラームの手順は<a href="https://hiro-oka.github.io/icu-masterclass/resident-vasopressors/#rs-s6-2">昇圧薬と難治性ショック</a>の資料が正本です。閉塞アラームが鳴ったときに、つまりだけを先に解くと、回路にたまった昇圧薬が一度に患者へ入ります。先に患者側の活栓を閉じます。次に、ポンプのボーラス回収機能を使うか、患者につながっていない側へたまった圧を逃がします。ラインを開けるのはそのあとです。<span class="src vault src-m src-e">EurJAnaesthesiol2023</span></p>
 <details class="rd-ev" open data-level="expert"><summary>根拠を見る（ポンプの物理）</summary>
 <p>系のコンプライアンス（部品のたわみやすさ）と抵抗は、積として応答時間（時定数）を決めます。抵抗が高いほど、送液に要る圧が上がります。圧が上がるほどコンプライアンスの大きい部品が薬液をため込むので、モーターの動きが患者への流量になるまでの遅れが増えます。静水圧は液柱の高さに比例します（10 cmの水柱≒7.5 mmHg）。ポンプを上げると、押し子とドライバの隙間やシリンジのコンプライアンスの分だけ余分な薬液が押し出されます。この量は流量と無関係の絶対量です。0.1 mLの押し出しは、10 mL/時なら36秒ぶん、0.5 mL/時なら12分ぶんに当たります。閉塞が起きても、ポンプは回り続けます。閉塞アラームまで75分を超えた例と、解除時のボーラスが1 mLを超えた例が報告されています。共有された死腔では、ある薬剤の流量を上げると滞留していた他剤も押し出されます。ノルアドレナリンと間欠投与の抗菌薬が同じルーメンにあると、抗菌薬のたびに昇圧薬のボーラスが入りえます。<span class="src vault src-m src-e">EurJAnaesthesiol2023</span></p>
 </details>
@@ -6762,11 +6788,29 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <!--eh+--><div class="eh-chap-open"><div class="eh-chap-h"><span class="eh-chap-n" aria-hidden="true">04</span><div><div class="eh-chap-k">PART 3 ｜ MAINTAIN</div><!--/eh+--><h2 id="s4"><span class="no">§4</span>動脈ライン</h2><!--eh+--></div></div><div class="eh-take eh-nophoto"><div class="eh-take-b"><div class="eh-take-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>この章の3つ</div><ol><li><div><b>ダンピングで脈圧がずれる</b><span>オーバーダンプは過小に、アンダーダンプは過大に見せる</span></div></li><li><div><b>高さのずれで値が動く</b><span>10 cmずれると約7.5 mmHg動く</span></div></li><li><div><b>カフとは平均せずに順に潰す</b><span>MAPの差が10 mmHgを超えたら原因を順に確かめる</span></div></li></ol></div></div></div><!--/eh+-->
 
-<p>動脈ラインは血圧を数字で出すだけの道具ではなく、波形に輸液反応性や血管抵抗の手がかりが乗っています。入れるかどうかの考え方は1-2に書きました。この章は、入れた後の読み方と入れ方、合併症を扱います。</p>
+<p>動脈ラインは血圧を数字で出すだけの道具ではなく、波形に輸液反応性や血管抵抗の手がかりが乗っています。入れるかどうかの考え方は1-2に書きました。この章は、測れる状態にする手順から始め、波形の読み方、入れ方、合併症の順に扱います。</p>
+<div class="rd lv-wrap" data-level="basic"><p>動脈ラインは、つないだだけでは正しい血圧を示しません。数字を読む前に、患者からモニターまでを順にたどります（表16-2）。</p></div><!--/lv-wrap-->
+<div class="tablewrap">
+<table class="wide tb" data-level="basic">
+<caption>表16-2｜動脈ラインを測れる状態にする5つの手順</caption>
+<thead>
+<tr><th>すること</th><th>これでよいと言える所見</th><th>違ったら</th></tr></thead>
+<tbody>
+<tr><td>①回路を見る</td><td>気泡、血液の塊、屈曲、ゆるみがない。活栓が開いている</td><td>気泡を抜き、つなぎ直す</td></tr>
+<tr><td>②加圧バッグを見る</td><td>約300 mmHg。持続フラッシュは2〜4 mL/時</td><td>圧をかけ直す</td></tr>
+<tr><td>③高さを合わせる</td><td>トランスデューサが第4肋間と中腋窩線の交わる所（右心房の高さ）にある</td><td>10 cmのずれで約7.5 mmHg動く（<a href="#rs-s4-2">4-2</a>）</td></tr>
+<tr><td>④ゼロを取る</td><td>活栓で患者側を閉じ、トランスデューサ側を大気に開いてゼロのボタンを押す。線が0 mmHgにそろったら大気側を閉じ、患者とトランスデューサをつなぎ直して、拍動する波形が戻るのを見る</td><td>取り直す</td></tr>
+<tr><td>⑤波形を見る</td><td>短くフラッシュして放すと、少し揺れてすぐ元の波形に戻る</td><td><a href="#rs-s4-1">4-1</a> の鈍い波形か尖った波形を疑う</td></tr>
+</tbody>
+</table>
+<p class="rbline-abbr">トランスデューサ＝圧を電気の信号に変える部品。⑤をファストフラッシュテストと呼ぶ。出典：<span class="src ext">Saugel CritCare2020</span>、②の数字は<span class="src vault">動脈波形解析2014</span>。</p>
+</div>
+<div class="rd lv-wrap" data-level="basic"><p>5つがそろったら、カフの血圧と並べて書きます。指示には、血圧の目標、動脈ラインから薬を入れないこと、手指の色と冷たさと痛みの観察を書きます。明日も要るかも毎日確かめます（<a href="#rs-s4-6">4-6</a>）。</p></div><!--/lv-wrap-->
+
 
 <h3 id="rs-s4-1">4-1. 正常波形とダンピング</h3>
 <p class="rd-lead rd-one">正常な動脈波形は4つの部分でできています（図12）。</p>
-<p data-lead-rest="1">収縮期の立ち上がりと下降、ディクロティックノッチ、拡張期のランオフです。オーバーダンプでは波形が鈍り、脈圧が小さく見えます。アンダーダンプでは鋭く振動し、脈圧が大きく見えます。どちらでもMAP（mean arterial pressure：平均動脈圧）は波形の面積なので、ほぼ変わりません（表17）。<span class="src vault src-m">動脈波形解析2014</span><span class="src vault src-m src-e">動脈カフ乖離2025</span></p>
+<p data-lead-rest="1">収縮期の立ち上がりと下降、ディクロティックノッチ、拡張期のランオフです。オーバーダンプでは波形が鈍り、脈圧が小さく見えます。アンダーダンプでは鋭く振動し、脈圧が大きく見えます。どちらでもMAP（mean arterial pressure：平均動脈圧）は、波形の下の面積を時間で割った値なので、収縮期血圧ほどは動きません（表17）。形の崩れた波形では、収縮期血圧ではなくMAPを読み、原因を探します。<span class="src vault src-m">動脈波形解析2014</span><span class="src vault src-m src-e">動脈カフ乖離2025</span></p>
 
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図12</span><span class="fig-sep"><span hidden>. </span></span>動脈ラインの波形：A 正常、B オーバーダンプ、C アンダーダンプ — A は収縮期の立ち上がり、収縮期の下降、ディクロティックノッチ、拡張期のランオフでできている。</figcaption>
@@ -6804,19 +6848,20 @@ function init(){[].forEach.call(document.querySelectorAll('.enk'),function(f){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();</script>
 <figcaption class="fig-note">B はノッチが消え、収縮期血圧が偽って低く出る。C は下降脚に余分な棘が乗り、収縮期血圧が偽って高く出る。どちらも MAP はほぼ変わらない（表17）。上は脈が通る系、下は系全体の応答を落とすもの（本文 4-1）。略語：MAP＝mean arterial pressure（平均動脈圧）、SBP＝systolic blood pressure（収縮期血圧）。出典：Zamith J Clin Med 2025；doi:<a href="https://doi.org/10.3390/jcm14248616">10.3390/jcm14248616</a>（3つの波形の図）をもとに作図。CC BY 4.0（<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>）。</figcaption>
 </figure>
-<p class="figread"><strong>図の読み方</strong> — A の4つの部分が見えていれば、系の応答は足りています。B は山が低く丸くなってノッチが消え、C は山が尖って下り坂に細かい棘が乗ります。赤の点線が正常の山の高さです。B は下に、C は上に外れるので、収縮期血圧は偽って動きます。灰色の点線の MAP は3つとも同じ高さで、MAP は波形の面積なのでほぼ変わりません（表17）。形が崩れたら、下の4つ（延長チューブ、微小気泡、先端の血栓、半開のストップコック）を探します。</p></div><!--/lv-wrap-->
+<p class="figread"><strong>図の読み方</strong> — A の4つの部分が見えていれば、系の応答は足りています。B は山が低く丸くなってノッチが消え、C は山が尖って下り坂に細かい棘が乗ります。赤の点線が正常の山の高さです。B は下に、C は上に外れるので、収縮期血圧は偽って動きます。灰色の点線の MAP は3つとも同じ高さで、MAP は波形の下の面積を時間で割った値なので、ほとんど動きません（表17）。形が崩れたら、下の4つ（延長チューブ、微小気泡、先端の血栓、半開のストップコック）を探します。</p></div><!--/lv-wrap-->
 <div class="tablewrap">
 <table style="--tb-n:4" class="wide tb tb-w">
 <caption>表17｜周波数応答の異常が波形と数値に与える影響</caption>
 <thead><tr><th>状態</th><th>波形の見え方</th><th>脈圧への影響</th><th>MAPへの影響</th></tr></thead>
 <tbody>
-<tr><td>オーバーダンプ（応答が低すぎる）</td><td>鈍った、押しつぶされた波形。ノッチが消える</td><td class="num">過小評価（SBPが偽って低い）</td><td class="num">影響なし</td></tr>
-<tr><td>アンダーダンプ（応答が高すぎる）</td><td>鋭く振動的な波形。下降脚に棘が続く</td><td class="num">過大評価（SBPが偽って高い）</td><td class="num">影響なし</td></tr>
+<tr><td>オーバーダンプ（応答が低すぎる）</td><td>鈍った、押しつぶされた波形。ノッチが消える</td><td class="num">過小評価（SBPが偽って低い）</td><td class="num">影響は小さい</td></tr>
+<tr><td>アンダーダンプ（応答が高すぎる）</td><td>鋭く振動的な波形。下降脚に棘が続く</td><td class="num">過大評価（SBPが偽って高い）</td><td class="num">影響は小さい</td></tr>
 </tbody>
 </table>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0" class="src vault">動脈波形解析2014</p>
 <p class="rbline-abbr">略語：SBP＝systolic blood pressure（収縮期血圧）、MAP＝mean arterial pressure（平均動脈圧）。</p>
 </div>
+<div class="rd lv-wrap" data-level="basic"><p>鈍いか尖っているかは、ファストフラッシュテストで見分けます。フラッシュを短く流して放し、直後の線を見ます。少し揺れてすぐ元の波形に戻れば正常です。揺れずにだらりと戻ればオーバーダンプで、バッグの圧の低下、気泡、血液の塊、屈曲を探します。大きな揺れが続けばアンダーダンプで、硬すぎる延長チューブやトランスデューサの故障を考えます。<span class="src ext src-m src-e">Saugel CritCare2020</span></p></div><!--/lv-wrap-->
 <p>正しく測るには、系の周波数応答が動脈脈波の固有周波数（1〜2.5 Hz）を上回る必要があります。トランスデューサ単体は数百Hzの応答を持っていても、延長チューブや微小気泡や先端の血栓、半開のストップコックが系全体の応答を落とします。加圧バッグは約300 mmHg（200 mmHg超）で2〜4 mL/時の持続フラッシュを流し、この流量は圧の読みに影響しません。フラッシュの液にヘパリンを入れるかどうかは、根拠が弱いままです。16のRCT（6,385例）のメタ解析では、ヘパリン入りの生理食塩液で閉塞が少なくなりました（RR 0.64、95%CI 0.50〜0.84）。ただし根拠の確かさは低く、新しい試験ほど差は小さくなっていました。<span class="src ext src-m src-e">Imbriaco AustCritCare2026</span>ゼロ較正の後にトランスデューサの高さが変わると全ての測定圧に系統誤差が出るので（10 cmずれると約7.5 mmHg、§4-2）、患者が動くたびにトランスデューサを追随させます。<span class="src vault src-m">動脈波形解析2014</span><span class="src vault src-m src-e">動脈カフ乖離2025</span></p>
 <div class="rbline-calc" id="rbline-ht">
 <p class="rbline-calc-h">トランスデューサの高さで表示がどれだけずれるか</p>
@@ -6829,7 +6874,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <h3 id="rs-s4-2">4-2. カフと合わないとき</h3>
 <p class="rd-lead rd-one">トランスデューサもカフも、フレボスタティック軸より下にあれば偽って高く、上にあれば偽って低く出ます（図12-2）。</p>
-<p data-lead-rest="1">10 cmずれると約7.5 mmHg動くので、MAPで比べて差が10 mmHgを超えたら表18の順に潰します。<span class="src vault src-m src-e">動脈カフ乖離2025</span></p>
+<p data-lead-rest="1">10 cmずれると約7.5 mmHg動くので、MAPで比べて差が10 mmHgを超えたら表18の順に潰します。差が10 mmHg以下でも、片方だけが目標を割っていれば同じように確かめます。<span class="src vault src-m src-e">動脈カフ乖離2025</span></p>
 <p>正常なら橈骨のMAPは中心動脈と約3 mmHg以内で一致し、実務的な「大きな乖離」はMAPで約10 mmHg超、SBP（収縮期血圧）で約20 mmHg超です。ずれの向きは一定しません。ショック患者ではカフのMAPが平均13 mmHg高く、MAP 60未満の64%をカフが見逃しました。一方、大規模ICUデータベースではカフが平均6 mmHg低く出ていました。硬い動脈では、オシロメトリック法がSBPを10.9 mmHg、DBP（拡張期血圧）を4.8 mmHg過大に読みます。人工心肺後は約半数で、橈骨が中心より10 mmHg以上低くなります。高用量ノルアドレナリン下では、橈骨が中心を平均5〜6 mmHg（時に15 mmHg超）低く読みます。<span class="src vault src-m src-e">動脈カフ乖離2025</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cx-fig" id="cx-line-level">
 <figcaption class="fig-ttl"><span class="fig-no">図12-2</span><span class="fig-sep"><span hidden>. </span></span>軸より10 cm下なら約7.5 mmHg高く、軸と同じ高さなら高さによるずれは0、10 cm上なら約7.5 mmHg低く表示される。</figcaption>
@@ -6886,7 +6931,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <tr><td>2</td><td>高さ：トランスデューサはフレボスタティック軸か。体位変換後に追随させたか</td><td>10 cmずれ＝約7.5 mmHg。合わせ直して再評価</td></tr>
 <tr><td>3</td><td>カフサイズ：上腕の直径より約20%大きい幅か</td><td>小さすぎるカフは過大に、大きすぎるカフは過小に読む</td></tr>
 <tr><td>4</td><td>ゼロ較正：大気開放してゼロを取り直す</td><td>取り直しで値が動くならそれが原因</td></tr>
-<tr><td>5</td><td>波形：ファストフラッシュテスト。気泡、血栓、屈曲、半開のストップコック</td><td>脈圧の異常。MAPは残せることが多い</td></tr>
+<tr><td>5</td><td>波形：ファストフラッシュテスト（やり方は4-1）。気泡、血栓、屈曲、半開のストップコック</td><td>脈圧の異常。MAPは残せることが多い</td></tr>
 <tr><td>6</td><td>回路の閉塞：加圧バッグ（約300 mmHg）と2〜4 mL/時の持続フラッシュが効いているか</td><td>先端の血栓を疑う</td></tr>
 </tbody>
 </table>
@@ -6915,8 +6960,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </details>
 
 <h3 id="rs-s4-3">4-3. どちらの値を信じるか</h3>
-<p class="rd-lead rd-one">技術的な要因を潰しても差が残ることがあります。</p>
-<p data-lead-rest="1">低いほうの値が生理学的にもっともらしく、低灌流の徴候（意識変化、尿量低下、頻脈と頻呼吸、毛細血管再充満時間の延長、乳酸上昇）を伴うなら、真の循環不全として治療します。徴候がなければ、頻回の再評価を条件に暫定で高いほうに依拠します。<span class="src vault src-m src-e">動脈カフ乖離2025</span></p>
+<p class="rd-lead rd-one">表18を終えても差が残れば、2つのMAPと灌流の所見を並べて上級医に伝え、昇圧薬の目安にする値を1つにします。</p>
+<p data-lead-rest="1">選び方は、低灌流の徴候があるかで変わります。低いほうの値が生理学的にもっともらしく、低灌流の徴候（意識変化、尿量低下、頻脈と頻呼吸、毛細血管再充満時間の延長、乳酸上昇）を伴うなら、真の循環不全として治療します。徴候がなければ、頻回の再評価を条件に暫定で高いほうに依拠する、というのがこのレビューの提案です。ただし信頼できる動脈ラインが低いときは、所見が乏しくても低い値を退けません。どちらの値で薬を調節し、いつ見直すかは指導医と決めます。<span class="src vault src-m src-e">動脈カフ乖離2025</span></p>
 <p>動脈ラインのMAPが58でカフのMAPが72のとき、乏尿があり乳酸が上がっているなら、臨床像は動脈ラインと合っています。低い侵襲的MAPを真の灌流圧として扱います。同じ差でも低灌流の徴候がなければ、カフを暫定で採ります。同じ乖離幅でも、身体所見しだいで判断が逆になります。「低いほうを優先」はMAP 65を一律の目標にする意味ではなく、血管麻痺の患者は65以上でも低灌流がありえ、慢性高血圧ではより高い目標が要ることがあります。<span class="src vault src-m src-e">動脈カフ乖離2025</span></p>
 <div class="box warn"><span class="label">注意 — 「所見がないから高いほう」には見逃しが残る</span><p>同じレビューが「オシロメトリック機器は低血圧患者で実質的に高く読む」とも述べており、低灌流の身体所見は感度が高いとは限りません。動脈ラインが信頼でき低値を示すのにカフが高いなら、カフを「真」とすることにはとくに慎重になります。高用量昇圧薬で橈骨だけが低く、低灌流の証拠もあるなら、偽って低い橈骨圧と真の中心性低血圧を分けるために大腿動脈ラインへの移行を考えます。低い値を信じ続けると昇圧薬が過剰になり、切り替えると減量できることが少なくありません。<span class="src vault src-m src-e">動脈カフ乖離2025</span></p></div>
 
@@ -7592,6 +7637,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s5-1">5-1. 意識障害の患者の挿入</h3>
 <p class="rd-lead rd-one">意識障害の患者の経鼻胃管は、側臥位で入れます（図16）。</p>
+<p>入れる前に2つ確かめます。1つは目的で、栄養か、薬か、減圧かを言えるようにします。もう1つは鼻から入れてよいかです。頭蓋底骨折や顔の外傷が疑われる患者では、手探りで鼻から入れず上級医に相談します。管が頭蓋内へ入ることがあるからです。<span class="src vault src-m src-e">SignaVitae2025</span></p>
 <p data-lead-rest="1">意識障害の110例のRCTで、側臥位は初回成功率を66.7%から89.3%に上げました（p=.004）。粘膜出血も25.9%から5.4%に減ったので、抗凝固薬や抗血小板薬を使っている患者ではとくに勧められます。<span class="src vault src-m src-e">JClinNurs2018</span></p>
 
 <figure class="fig ts-fig cx-fig" data-mo="none">
@@ -8030,9 +8076,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 
 <h3 id="rs-s5-2">5-2. 位置の確認</h3>
-<p class="rd-lead rd-one">確認法ごとに言えることが違います。</p>
-<p data-lead-rest="1">香港の21病院の508例では、挿入直後のカプノグラフィは気道への誤挿入を1例も見逃しませんでした（陰性尤度比0）。ただし気道に入っていたのは1例だけで、感度100%の95%CIは2.5〜100%です。<span class="src vault src-m src-e">CritCare2026</span>同じ研究のX線では、10.8%が正しい位置にありませんでした。食道や胃の入口や小腸にあるか、とぐろを巻いていました。<span class="src vault src-m src-e">CritCare2026</span>ベッドサイドの腹部エコーで判定不能だった40例のうち、11例（27.5%）は誤留置でした。<span class="src vault src-m src-e">CHEST2021</span>そこでカプノグラフィで気道の波形が無いことを見て、エコーの判定不能を陽性扱いにせず、X線で胃を確かめます。</p>
-<p>カプノグラフィは数値ではなく波形で読みます。呼吸に同期した角ばった波が1分続けば気道、1回立ち上がって減衰するだけなら消化管のガスです。508例のX線の内訳は次のとおりです（胃452例〔89.0%〕、食道17例〔3.3%〕、横隔膜より上の消化管12例〔2.4%〕、横隔膜の高さ6例〔1.2%〕、とぐろ巻き15例〔2.9%〕、小腸2例、食道胃接合部2例、正中1例、気道1例）。pHを測ろうとしても、47.4%（241/508）では吸引液が得られませんでした。得られた267例の22.8%（61例）はpH 5.5を超え、X線の確認まで平均148.6±150.2分かかっていました。<span class="src vault src-m src-e">CritCare2026</span>費用を理由にX線を省く運用は採りません。</p>
+<p class="rd-lead rd-one">胃管は、X線で胃の中にあると確かめるまで、栄養も薬も水も入れません。</p>
+<div class="rd lv-wrap" data-level="basic"><p>X線では、管を上から下へたどって4つを見ます。①食道に沿って正中を下り、気管支のほうへ曲がっていない。②気管分岐部では左右の気管支の間を通り、どちらの気管支にも沿わずに下へ進んでいる。③横隔膜を正中で越えている。④先端が左の横隔膜より下にはっきり見える。1つでも欠けるか見えなければ使わず、撮り直すか上級医に相談します。<span class="src ext src-m">NPSA2011</span><span class="src ext src-m src-e">Eldigair BJRCaseRep2021</span></p></div><!--/lv-wrap-->
+<p>X線の前に行うカプノグラフィとエコーは、それぞれ言えることが違います。</p>
+<p data-lead-rest="1">香港の21病院の508例では、挿入直後のカプノグラフィは気道への誤挿入を1例も見逃しませんでした（陰性尤度比0）。ただし気道に入っていたのは1例だけで、感度100%の95%CIは2.5〜100%です。<span class="src vault src-m src-e">CritCare2026</span>同じ研究のX線では、気道の1例のほかに10.8%が正しい位置にありませんでした。食道や胃の入口や小腸にあるか、とぐろを巻いていました。<span class="src vault src-m src-e">CritCare2026</span>ベッドサイドの腹部エコーで判定不能だった40例のうち、11例（27.5%）は誤留置でした。<span class="src vault src-m src-e">CHEST2021</span>そこでカプノグラフィで気道の波形が無いことを見て、エコーの判定不能を陽性扱いにせず、X線で胃を確かめます。</p>
+<p>カプノグラフィは数値ではなく波形で読みます。呼吸に同期した角ばった波が1分続けば気道、1回立ち上がって減衰するだけなら消化管のガスを考えます。気道に入った例が1例だけの研究なので、カプノグラフィだけで気道を除外しません。508例のX線の内訳は次のとおりです（胃452例〔89.0%〕、食道17例〔3.3%〕、横隔膜より上の消化管12例〔2.4%〕、横隔膜の高さ6例〔1.2%〕、とぐろ巻き15例〔2.9%〕、小腸2例、食道胃接合部2例、正中1例、気道1例）。pHを測ろうとしても、47.4%（241/508）では吸引液が得られませんでした。得られた267例の22.8%（61例）はpH 5.5を超え、X線の確認まで平均148.6±150.2分かかっていました。<span class="src vault src-m src-e">CritCare2026</span>費用を理由にX線を省く運用は採りません。</p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図18</span><span class="fig-sep"><span hidden>. </span></span>経鼻胃管の位置は3つの手順で確かめる — カプノの波形で気道を外し、判定不能を陽性扱いにせず、X線で胃を確かめる。</figcaption>
 <style id="cx-lnad5">.lnad5 {
@@ -8331,7 +8379,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s6-1">6-1. カテーテル関連血栓とフィブリン鞘</h3>
 <p class="rd-lead rd-one">毎日のPOCUS（point-of-care ultrasound：ベッドサイドの超音波検査）で重症患者のCVCを前向きに追った研究では、CRT（catheter-related thrombosis：カテーテル関連血栓）が16.9%（213/1,262）に見つかりました。</p>
-<p data-lead-rest="1">ただしエコー所見だけでは、FS（fibroblastic sleeve：フィブリン鞘）と分けられません。分けるには経時的に増大するかを見て、無症候性の所見に反射的な抗凝固はしません（表25）。<span class="src vault src-m">Wu ICM2023</span><span class="src vault src-m src-e">ICM2023返信</span></p>
+<p data-lead-rest="1">ただしエコー所見だけでは、FS（fibroblastic sleeve：フィブリン鞘）と分けられません。分けるには経時的に増大するかを見て、無症候性の所見に反射的な抗凝固はしません（表25）。見つけた日は、場所と大きさ、腕や首の腫れの有無、カテーテルがまだ要るかを上級医に伝え、次に見る日を決めます。<span class="src vault src-m">Wu ICM2023</span><span class="src vault src-m src-e">ICM2023返信</span></p>
 <div class="tablewrap">
 <table class="wide tb">
 <caption>表25｜CRTとフィブリン鞘（FS） — 病態とエコー所見の違い</caption>
@@ -8342,7 +8390,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>血管壁との接着</td><td>あり</td><td>時折の「ブリッジ」を除き一貫した接着はない</td></tr>
 <tr><td>エコー所見</td><td>当初は無エコー〜低エコー</td><td>高エコー</td></tr>
 <tr><td>症状</td><td>通常は症候性</td><td>無症候性</td></tr>
-<tr><td>治療</td><td>抗凝固療法を要する</td><td>治療不要</td></tr>
+<tr><td>治療</td><td>抗凝固療法を要するとされる。初日の像だけでは始めない（下の注意）</td><td>治療不要</td></tr>
 </tbody>
 </table>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0" class="src vault">ICM2023往信</p>
@@ -8370,7 +8418,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0" class="src vault">CathCardiovascInterv2010</p>
 </div>
-<p>経カテーテル的塞栓（金属コイルなど）は、外科的肺切除より死亡率と罹病率が低くなります。主肺動脈分枝の順行性血流を保てる被覆ステントも、データは乏しいものの選択肢になりえます。肺動脈カテーテルの合併症の幅は広く、稀なものほど初動が遅れます。頻度は高いが生命を脅かすことは稀なもの（穿刺部血腫や空気塞栓など）から、極めて稀だが致死的なもの（不整脈、感染、弁損傷、血栓塞栓、肺梗塞、肺動脈穿孔）まであります。<span class="src vault src-m src-e">CathCardiovascInterv2010</span>肺動脈カテーテルの感染を疑ったときに培養するのは、本体の先端ではなくイントロデューサーの先端です。<span class="src ext src-m src-e">IDSA2009（A-II）</span></p>
+<p>経カテーテル的塞栓（金属コイルなど）は、外科的肺切除より死亡率と罹病率が低くなります。主肺動脈分枝の順行性血流を保てる被覆ステントも、データは乏しいものの選択肢になりえます。肺動脈カテーテルの合併症の幅は広く、稀なものほど初動が遅れます。この報告の著者は、合併症を次のように分けています。頻度は高いが生命を脅かすことは稀なもの（穿刺部血腫や空気塞栓など）から、極めて稀だが致死的なもの（不整脈、感染、弁損傷、血栓塞栓、肺梗塞、肺動脈穿孔）まであります。<span class="src vault src-m src-e">CathCardiovascInterv2010</span>肺動脈カテーテルの感染を疑ったときに培養するのは、本体の先端ではなくイントロデューサーの先端です。<span class="src ext src-m src-e">IDSA2009（A-II）</span></p>
 </details>
 
 <h3 id="rs-s6-3">6-3. 抜去の基準</h3>
@@ -8381,12 +8429,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <caption>表27｜デバイス別の抜去基準</caption>
 <thead><tr><th>デバイス</th><th>抜くタイミング</th><th>抜かない場面</th></tr></thead>
 <tbody>
-<tr><td>CVC全般</td><td>毎回診で必要性を問い、不要なら即抜去。抜くときは仰臥位で、抜いた後は空気を通さないドレッシング</td><td>感染を「疑っている」だけの段階。まず培養と他の感染源の検索</td></tr>
+<tr><td>CVC全般</td><td>毎回診で必要性を問い、不要なら即抜去。抜くときは仰臥位で、抜いた後は空気を通さないドレッシング</td><td>循環が安定していて、感染を「疑っている」だけの段階。まず培養と他の感染源の検索。ショックや刺入部の膿があれば、待たずに抜くことを上級医と相談する</td></tr>
 <tr><td>腎代替療法アクセス</td><td>RRT終了と同時に抜去。使用期間の中央値は5日。証明された感染は入れ替え理由の4.4%にすぎない</td><td>「感染疑い」だけでの入れ替え（32.2%がこれに該当していた）</td></tr>
 <tr><td>末梢静脈カテーテル（PIV）</td><td>臨床的適応（腫脹、疼痛、閉塞、静脈炎）が出たら交換</td><td>定期的（ルーチン）な交換は不要</td></tr>
 <tr><td>PICC</td><td>治療終了時。閉塞は再開通を2回試みて失敗すれば抜去（3-4）</td><td>閉塞の初回トラブルだけで即抜去しない</td></tr>
-<tr><td>動脈ライン</td><td>機能喪失、逆血なし、波形の質低下、自己抜去が続くとき。頻回の血液ガスが要らなくなったとき</td><td>アレンテスト異常だけを理由に抜去や非留置を決めない</td></tr>
-<tr><td>経鼻胃管</td><td>経口摂取確立時、または誤挿入や気道内留置が疑われたとき</td><td>カプノ陰性やエコー陽性だけでX線を省いて継続を判断する</td></tr>
+<tr><td>動脈ライン</td><td>機能喪失、逆血なし、波形の質低下、自己抜去が続くとき。連続した血圧も頻回の採血も要らなくなったとき</td><td>アレンテスト異常だけを理由に抜去や非留置を決めない</td></tr>
+<tr><td>経鼻胃管</td><td>経口摂取確立時、または誤挿入や気道内留置が疑われたとき</td><td>X線で胃にあると確かめられ、まだ使う目的があるとき。カプノ陰性やエコー陽性だけで「胃にある」とは決めない</td></tr>
 </tbody>
 </table>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">腎代替療法アクセスの数字は<span class="src vault">AKIKI副次解析</span>、末梢静脈カテーテルは<span class="src vault">末梢カテーテル交換</span>、PICCは<span class="src vault">CancerNurs2019</span>による。</p>
@@ -8920,7 +8968,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <div class="box danger" data-level="basic"><span class="label">危険 — 座ったままCVCを抜く</span><p>抜いた直後に次の症状が出たら、空気塞栓を疑います（急な呼吸困難、咳、胸痛、意識の変化、片麻痺）。刺入部をふさいで100%酸素を始め、静脈の空気塞栓なら左側臥位で頭を下げます。意識障害や麻痺があれば高気圧酸素を相談します。<span class="src ext src-m src-e">JClinMed2016</span></p></div>
 <p>抜く前の検査と補正は、多くの場合要りません。英国の指針は、PICCと太さ8.5 Fr以下の非トンネル型CVCなら、凝固検査が延びていても補正しないとしています。血小板は1万/µL以上あればよいとされます。8.5 Frを超えるカテーテルで凝固検査が延びていれば補正を考え、血小板は3万/µL以上を目安にします。<span class="src ext src-m src-e">AoA2025</span>抗血小板薬と予防量の抗凝固薬は、ふだんは止めなくてよいとされています。<span class="src ext src-m src-e">AoA2025</span></p>
-<p>抜くときにすることは次のとおりです。カテ先培養は、CRBSIを疑って抜いた場合だけ出します（ルーチンには出さない）。抜去の理由（機能不全、感染疑い、目的の終了）をカルテに書きます。刺入部の出血と血腫を確かめ、抗凝固中の患者では圧迫止血の時間を省きません。真菌血症や持続菌血症を除外するために、抜去後の血液培養が要るかを考えます。カテーテル先端5 cmの半定量（ロールプレート）培養で15コロニー以上、または定量（ソニケーション）培養で10²コロニー以上が定着の基準です。<span class="src ext src-m src-e">IDSA2009（A-II）</span></p>
+<p>抜くときにすることは次のとおりです。カテ先培養は、CRBSIを疑って抜いた場合だけ出します（ルーチンには出さない）。抜去の理由（機能不全、感染疑い、目的の終了）をカルテに書きます。刺入部の出血と血腫を確かめ、抗凝固中の患者では圧迫止血の時間を省きません。真菌血症や持続菌血症を除外するために、抜去後の血液培養が要るかを考えます。カテーテル先端5 cmの半定量（ロールプレート）培養で15コロニーを超えるか、定量（ソニケーション）培養で10²コロニーを超えると、定着とみなします。<span class="src ext src-m src-e">IDSA2009（A-II）</span></p>
 </section>
 
 <section class="rd eh-chap" data-part="4">
@@ -9458,8 +9506,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-s7-3" data-level="basic">7-3. 測るとき</h3>
 <p class="rd-lead rd-one">動脈ラインとカフのMAPを平均すると、真の低血圧も回路の故障も隠れます。</p>
 <p data-lead-rest="1">カプノグラフィで波形が無いことは「気道らしくない」までの答えで、「胃にある」の答えではありません（§4、§5）。<span class="src vault src-m">動脈カフ乖離2025</span><span class="src vault src-m src-e">CritCare2026</span></p>
-<div class="box danger"><span class="label">危険 — 「AラインとカフのMAP、間をとって記録」</span><p>両方を並べて書き、差が10 mmHgを超えたら表18の順に潰し、「片方だけが65をまたぐか」を見ます。<span class="src vault src-m src-e">動脈カフ乖離2025</span></p></div>
-<div class="box warn"><span class="label">注意 — 「カプノ陰性だから胃に入っている」</span><p>508例の10.8%は、食道や横隔膜より上の消化管にあるか、とぐろを巻いていました。X線を省きません。<span class="src vault src-m src-e">CritCare2026</span></p></div>
+<div class="box danger"><span class="label">危険 — 「AラインとカフのMAP、間をとって記録」</span><p>両方を並べて書き、差が10 mmHgを超えるか、片方だけが65を割っていたら、表18の順に潰します。<span class="src vault src-m src-e">動脈カフ乖離2025</span></p></div>
+<div class="box warn"><span class="label">注意 — 「カプノ陰性だから胃に入っている」</span><p>508例の10.8%は、食道や横隔膜より上の消化管や小腸にあるか、とぐろを巻いていました（気道の1例は別）。X線を省きません。<span class="src vault src-m src-e">CritCare2026</span></p></div>
 </section><!--eh+--><section class="eh-chap eh-plain"><!--/eh+-->
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
@@ -9537,6 +9585,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Imbriaco G, Gamberini L, Amato S, et al. <em>Aust Crit Care</em>. 2026;39(3):101571. doi:<a href="https://doi.org/10.1016/j.aucc.2026.101571">10.1016/j.aucc.2026.101571</a>（動脈カテーテルのフラッシュ、ヘパリン入りと生理食塩液、16のRCTのメタ解析）</li>
 <li>Ali KM, Ahmed H, Zaidi SFM, et al. <em>J Intensive Care Med</em>. 2026;41(12):1245-57. doi:<a href="https://doi.org/10.1177/08850666261475585">10.1177/08850666261475585</a>（ミッドラインとPICC、7つのRCTのメタ解析）</li>
 <li>Ornowska M, Wittmann J, Blitz S, et al. <em>JAMA</em>. 2026;335(24):2126-34. doi:<a href="https://doi.org/10.1001/jama.2026.6025">10.1001/jama.2026.6025</a>（ICUの中心静脈カテーテルのロック液、4%エデト酸四ナトリウム、1,468例）</li>
+<li>Saugel B, Kouz K, Meidert AS, et al. <em>Crit Care</em>. 2020;24:172. doi:<a href="https://doi.org/10.1186/s13054-020-02859-w">10.1186/s13054-020-02859-w</a>（動脈カテーテルで血圧を測る5つの手順）</li>
+<li>Semba CP, Deitcher SR, Li X, et al. <em>J Vasc Interv Radiol</em>. 2002;13(12):1199-205. doi:<a href="https://doi.org/10.1016/S1051-0443(07)61965-4">10.1016/S1051-0443(07)61965-4</a>（閉塞した中心静脈カテーテルへのアルテプラーゼ、1,064例）</li>
+<li>Morselli F, Losiggio R, Caldei C, et al. <em>Signa Vitae</em>. 2025;21(2):1-8. doi:<a href="https://doi.org/10.22514/sv.2025.015">10.22514/sv.2025.015</a>（胃管の誤留置による重い合併症の系統的レビュー）</li>
+<li>National Patient Safety Agency. Patient Safety Alert NPSA/2011/PSA002. 2011.（胃管の誤留置による害を減らす指針）</li>
+<li>Eldigair H, Khurram R, Bennell J, et al. <em>BJR Case Rep</em>. 2021;7(5):20210049. doi:<a href="https://doi.org/10.1259/bjrcr.20210049">10.1259/bjrcr.20210049</a>（胃管のX線での確認）</li>
 <li>Hao T, Sha Y, Niu W, et al. <em>J Clin Monit Comput</em>. 2026;40(5):1045-56. doi:<a href="https://doi.org/10.1007/s10877-026-01451-x">10.1007/s10877-026-01451-x</a>（遠位橈骨動脈といつもの橈骨動脈、12のRCTのメタ解析）</li>
 </ul>
 

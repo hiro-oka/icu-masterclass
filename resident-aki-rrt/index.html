@@ -2603,6 +2603,7 @@ tr.ak-grp td{background:var(--ts-teal-s);font-weight:800;color:var(--ts-ink);pad
 .ak-st{margin:1.6rem 0 .45rem;display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.04rem;color:var(--ts-ink);line-height:1.45}
 .ak-st b{flex:none;display:inline-flex;align-items:center;justify-content:center;width:1.75em;height:1.75em;border-radius:50%;background:var(--ts-teal);color:#fff;font-size:.86rem}
 .ak-eq{margin:.4rem 0 .7rem;padding:.55rem .8rem;border-radius:8px;background:var(--ts-teal-s);font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:var(--ts-ink)}
+.ak-eq + .nf-foot{margin:.2em 0 1.15em;font-size:.84em;text-align:left}
 .ak-up,.ak-dn{font-weight:800}.ak-up{color:#A3360B}.ak-dn{color:#4A3BA0}.ak-no{color:var(--ts-sub)}
 .ak-al{display:inline-block;margin-left:.25em;padding:0 .35em;border-radius:4px;background:#C2262D;color:#fff;font-size:.72rem;font-weight:800;white-space:nowrap;vertical-align:.05em}
 @media (prefers-color-scheme: eh-light-only){:root:not([data-theme="light"]) .ak-up{color:#FF9A6B}:root:not([data-theme="light"]) .ak-dn{color:#B3A6FF}}
@@ -5232,7 +5233,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </table>
 </div>
 <p class="nf-foot">例は 5-5 の処方の例と同じ。機械の画面の名前は機種で違うので、自分の施設の機械で確かめる。略語：QB＝血液流量、QD＝透析液流量、QS＝補充液流量、CKRT＝持続的腎代替療法</p>
-<p>老廃物は透析液と補充液で、水は除水で、別々に考えます。QB は回路を回すための数字です。</p>
+<p>老廃物は透析液と補充液で、水は除水で、別々に考えます。QB は回路を回すための数字です。決める順は、透析液と補充液（<a href="#rs-s5-2">5-3</a>）、除水（<a href="#rs-s5-3">5-4</a>）、QB（<a href="#rs-s5-4">5-5</a>）です。</p>
 <p>単位に注意します。QB は mL/分で、CKRT の透析液と補充液、除水は mL/時です（IHD の透析液は mL/分）。</p>
 <p>回診で出る QF（濾過流量。濾液流量とも呼ぶ）は、膜を通して血液から抜く水の量で、補充液＋除水です。この例では 750＋100＝850 mL/時です。排液は QD＋QF で、750＋850＝1,600 mL/時になります（<a href="#rs-s4-4">4-4</a> の式）。</p>
 
@@ -5331,6 +5332,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 <div class="rd lv-wrap" data-level="basic"><p><a href="#rs-s5-1">5-2</a> のクリアランス（25 mL/分）と数字が同じなのは、体重が 60 kg だからです。1,500 mL/時を60分で割るか、60 kg で割るかの違いで、別の物差しです。</p>
 <p>指示を書くときは、まず自分の施設のふだんの量を確かめます。海外の目標（20〜25）と日本で多い量（10〜15）が違うからです（下の「量の根拠と日本の事情」）。</p></div><!--/lv-wrap-->
+<div class="rd lv-wrap" data-level="basic"><div class="tablewrap">
+<table class="wide tb">
+<caption>透析量の2通りの目安（mL/kg/時）</caption>
+<thead><tr><th></th><th>処方</th><th>実際に入る量（実効量）</th></tr></thead>
+<tbody>
+<tr><td><b>海外の目標</b></td><td>25〜30</td><td>20〜25</td></tr>
+<tr><td><b>日本で多かった量（2014年の報告）</b></td><td>—</td><td>10〜15</td></tr>
+</tbody>
+</table>
+</div>
+<p class="nf-foot">日本の量は、保険で使える液の量（1日 15〜24 L）の中で回した報告。出典：KDIGO 2012、Yasuda Crit Care 2014。どちらで回すかは施設の手順に合わせる</p></div><!--/lv-wrap-->
 <p>処方どおりには入りません。回路の交換や検査、凝固で止まる時間（中断）があるからです。実際に入る量を実効量と呼び、処方より約2割少なくなります。実効量を 20〜25 にするために、処方は 25〜30 にします。<span class="src ext src-m">KDIGO2012</span><span class="src vault src-m src-e">Passi JICS2026</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig" data-mo="none" data-story="d">
 <figcaption class="fig-ttl"><span class="fig-no">図13</span><span class="fig-sep"><span hidden>. </span></span>処方どおりには入らない：止まる時間の3つ（イメージ）</figcaption>
@@ -5456,6 +5468,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p class="figread">液が血液と同じ濃さになるのは、血液が液より十分に速いときです。透析液を流す方式（CHD と CHDF）では、同じ単位（mL/分）にそろえて、血液流量を透析液流量の2.5倍以上にします。<span class="src vault src-m src-e">Teixeira CJASN2023</span></p></div><!--/lv-wrap-->
 <div class="box plain"><p><strong>確かめる② フィルターは詰まりにくいか（濾過率）</strong></p>
 <p>濾過率は、除く量ではなく、フィルターが詰まりにくいかを見る数字です。濾過を使う方式（CHF と CHDF）で見ます。濾過で抜く量（QF＝補充液＋除水）を、フィルターに入る血漿の流量で割った値です。高いほどフィルターの中で血液が濃くなり、固まりやすくなるので、25〜30% 未満にします。<span class="src vault src-m src-e">Passi JICS2026</span>前希釈では、前希釈の補充液もフィルターに入る血漿に加わるので、分母に足します（血漿の流量＋前希釈の補充液）。<span class="src vault src-m">Passi JICS2026</span><span class="src ext src-m src-e">Neri CritCare2016</span></p>
+<p class="ak-eq">血漿の流量 ＝ <span class="rx-nw">QB ×（1 − ヘマトクリット）</span><br>濾過率 ＝ <span class="rx-nw">濾過で抜く量（QF）÷ 血漿の流量</span></p>
+<p class="nf-foot">前希釈では、分母に前希釈の補充液を足す。QB は mL/時に直す（mL/分 × 60）</p>
 <p>例：QB 100 mL/分、ヘマトクリット 30% なら、血漿は 70 mL/分（4,200 mL/時）です。補充液 750 mL/時（後希釈）と除水 100 mL/時で、濾過で抜く量は 850 mL/時です。濾過率は 850 ÷ 4,200 ≒ 20% になります。同じ補充液を前希釈で入れると、850 ÷（4,200＋750）≒ 17% に下がります。濾過率が高いときは、QB を上げるか、濾過を減らして透析の割合を増やすか、補充液を前希釈にします。<span class="src vault src-m src-e">Passi JICS2026</span></p></div>
 <p><strong>確かめる③ 循環は耐えられるか</strong></p>
 <p>除水の速さは循環が耐える範囲にし、血圧が下がったら <a href="#rs-s7-2">7-2</a> の順に確かめます（<a href="#rs-s5-3">5-4</a>）。</p>
@@ -5475,7 +5489,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </tbody>
 </table>
 </div>
-<p class="nf-foot">数値は計算の例で、当院の設定ではない。実効量は、5-3 と同じく除水を省いて透析液と補充液で数えた。保険で使える液の量（1日 15〜24 L）と 10 mL/kg/時の線は Yasuda Crit Care 2014（5-3）</p>
+<p class="nf-foot">数値は計算の例で、当院の設定ではない。実効量は、5-3 と同じく除水を省いて透析液と補充液で数えた。保険で使える液の量（1日 15〜24 L）と 10 mL/kg/時の目安は Yasuda Crit Care 2014（5-3）</p>
 <p>どちらの量で回すかは、施設の手順に合わせます。指示を書く前に、自分の施設のふだんの設定（透析液と補充液がそれぞれ何 mL/時か）を確かめます。</p>
 <p>透析液と補充液は、重炭酸を含むものを使います。K 2.0 mEq/L の液では、血清Kを見てKを補います（<a href="#rs-s7-3">7-3</a>）。<span class="src ext src-m src-e">サブラッドBSG 添付文書</span></p>
 <p>残る指示は抗凝固です。次の §6 で決めます。</p>
@@ -6322,7 +6336,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p class="nf-foot">出典：KDIGO 2012、Gaudry NEJM 2026（ICRAKI）、Gaudry Crit Care 2022、Monai CCM 2026、Douvris ICM 2019、Beige NDT 2026、Bircher Ann Intensive Care 2026、Clark Crit Care 2023、Wald ICM 2022。略語：KDIGO＝Kidney Disease: Improving Global Outcomes、PLR＝受動的下肢挙上、PPV＝脈圧変動、SVV＝1回拍出量変動、ScvO₂＝中心静脈血酸素飽和度、PIRRT＝延長間欠的腎代替療法、SLED＝持続低効率透析、IHD＝間欠的血液透析、CKRT＝持続的腎代替療法</p>
 
 <p class="ak-st"><b>5</b>推奨が分かれるところ</p>
-<p>総説どうしで勧めが食い違う点は6つあります。1つ目（下がったら除水を止めるか）が、7-2 の頭の箱の「迷ったら上級医と決めます」の根拠です。</p>
+<p>総説どうしで勧めが食い違う点は6つあります。1つ目（下がったら除水を止めるか）が、7-2 の冒頭の枠の「迷ったら上級医と決めます」の根拠です。</p>
 <details class="rd-ev" data-level="expert"><summary>推奨が分かれるところを見る（除水を止めるか、血液流量の上げ方、ほか4つ）</summary>
 <div class="box plain"><ul>
 <li><b>下がったら除水を止めるか</b>：維持透析の総説は、まず除水を止めるか減らすとしています。<span class="src vault src-m">Beige NDT2026</span><span class="src vault src-m src-e">Mussnig CKJ2026</span>ICU の総説は、輸液反応性があるときだけ除水の目標を下げるとしています。除水のしすぎでなければ、昇圧薬を始めるか増やすほうが適することもあります。<span class="src ext src-m src-e">Douvris ICM2019</span>体液が多すぎる患者で除水を止め続けると、体液はさらにたまります。</li>

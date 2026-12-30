@@ -4556,7 +4556,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
   .rrp img.rrp-img.rs-plate{box-shadow:none !important;filter:brightness(.95) !important}
 }
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -4637,6 +4637,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -4698,7 +4703,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <h1 id="top">感染症の教科書 ② カテーテル関連血流感染（CRBSI）</h1>
 <p class="sub">CRBSI と CLABSI の定義、入り口（外側と内腔）、危険因子、血液培養の採り方と DTP、抜くか残すか、菌ごとの治療、予防</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-30</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -4737,7 +4742,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <div class="box plain inf-terms" data-level="basic"><p><strong>この節の言葉</strong></p><dl>
 <dt>CVC</dt><dd>central venous catheter（中心静脈カテーテル）。先端が太い静脈にあるカテーテル</dd>
 <dt>短期型と長期型</dt><dd>IDSA2009 は留置14日未満を短期型と呼ぶ。長期型は皮下にトンネルを作るカテーテルや埋め込み型ポートなど</dd>
-<dt>コロニゼーション</dt><dd>カテーテルに菌が付いて増えている状態（定着）。血液に菌が出ていなければ感染とは言わない</dd>
+<dt>コロニゼーション</dt><dd>カテーテルに菌が付いて増えている状態（定着）。定着だけでは感染とは言わない</dd>
 <dt>CFU</dt><dd>colony-forming unit（コロニー形成単位）。培養で数えた菌の量</dd>
 </dl></div>
 
@@ -4762,7 +4767,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <p>CRBSI を疑ったカテーテルのうち、実際に敗血症の原因だったのは半分に満たないとされます。<span class="src vault src-m src-e">ICM2020-BSI</span>言葉を分けておくと、「CLABSI に数えられた」ことと「カテーテルが原因だった」ことを混同せずに済みます。</p>
 
 <h3 id="define-epi">1-2. 頻度と原因菌</h3>
-<p>予防のバンドル（いくつかの予防策をまとめて全部守るやり方。§6-2）を守っている ICU でも、CVC の血流感染は1000カテーテル日あたり0.5〜2.5件起きます。<span class="src vault src-m src-e">ICM2020-BSI</span>見落としやすいのは動脈ラインで、発生密度は CVC と同じくらいです（表2）。<span class="src vault src-m">ICM2020-BSI</span><span class="src vault src-m src-e">CritCare2026-AC</span></p>
+<p>予防のバンドル（いくつかの予防策をまとめて全部守るやり方。§6-2）を守っている ICU でも、CVC の血流感染は1000カテーテル日あたり0.5〜2.5件起きます。<span class="src vault src-m src-e">ICM2020-BSI</span>見落としやすいのは動脈ラインです。古い研究では CVC と同じくらい、最近の研究では1000カテーテル日あたり0.1〜0.2件でした（表2）。<span class="src vault src-m">ICM2020-BSI</span><span class="src vault src-m src-e">CritCare2026-AC</span>CVC より少なくても、感染源の候補から外せません。</p>
 <div class="tablewrap">
 <table class="wide rs-cards st-one tb">
 <caption>表2｜カテーテルの種類ごとの血流感染の頻度</caption>
@@ -4930,7 +4935,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <p class="rd-note">略語：CLABSI＝中心ライン関連血流感染、BMI＝体格指数、ICU＝集中治療室。小児だけの因子（早産、輸血）は除いた。出典：<span class="src vault">SHEA2022-CLABSI</span></p>
 
 <h3 id="risk-site">3-1. 挿入部位</h3>
-<p>部位を比べた最も大きい RCT（randomized controlled trial：ランダム化比較試験）が 3SITES（フランスの ICU、3,471本）です。主要評価は CRBSI と症状のある深部静脈血栓を合わせたもので、鎖骨下、内頸、大腿の順に少なくなりました（表4）。<span class="src vault src-m src-e">3SITES NEJM2015</span>代わりに鎖骨下では、胸腔ドレーンを要する気胸が多く出ました。</p>
+<p>部位を比べた最も大きい RCT（randomized controlled trial：ランダム化比較試験）が 3SITES（フランスの ICU、3,471本）です。主要評価は CRBSI と症状のある深部静脈血栓を合わせたもので、最も少ないのは鎖骨下で、内頸、大腿の順に多くなりました（表4）。<span class="src vault src-m src-e">3SITES NEJM2015</span>代わりに鎖骨下では、胸腔ドレーンを要する気胸が多く出ました。</p>
 <div class="rd lv-wrap" data-level="expert"><div class="tablewrap">
 <table class="wide rs-cards st-one tb">
 <caption>表4｜CVC の部位と合併症（3SITES）</caption>
@@ -5819,10 +5824,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>血液培養は抗菌薬を始める前に採る（A-I）。</li>
 <li>CRBSI を疑ったら、カテーテルからと末梢静脈から1セットずつ採り、どこから採ったかをボトルに書く（A-II）。</li>
 <li>DTP や定量培養で比べるには、2本に同じ量の血液を入れる（A-II）。量が違うと、菌の多さではなく血液の量で陽性の早さが変わる。</li>
-<li>皮膚とハブは、ポビドンヨードではなく、アルコール、ヨードチンキ、アルコール入りクロルヘキシジン（0.5%超）で消毒し、乾くまで待つ（A-I）。</li>
-<li>末梢から採れないときは、別々のルーメンから2本以上採る（B-III）。</li>
+<li>皮膚とハブは、ポビドンヨードではなく、アルコール、ヨードチンキ、アルコール入りクロルヘキシジン（0.5%超）で消毒し、乾くまで待つ（A-I）。クロルヘキシジンの過敏症がある患者には使わない（国内の添付文書の禁忌）。</li>
+<li>末梢から採れないときは、別々のルーメンから、合わせて2検体以上採る（B-III）。末梢血が無いので、ふつうの DTP の読み方は使えない。</li>
 </ul>
 <p class="rd-note">（ ）内は IDSA2009 の格付け。A〜C は推奨の強さ（A が強い）、I〜III はエビデンスの質（I＝RCT、II＝ランダム化の無い試験や観察研究、III＝専門家の意見）。</p>
+<p>ここまでは、DTP を比べるための1組の話です。1セットは、ふつう好気用と嫌気用のボトル各1本です。基本の1組は、カテーテルから1セットと末梢から1セットで、合わせて2セットです。ダブルルーメンの CVC なら、1つのルーメンと末梢で1組になります。次の指針は ICU の発熱全体での採り方で、その場合はもう1つのルーメンからも採り足します。</p>
 <p>2023年の SCCM（Society of Critical Care Medicine：米国集中治療医学会）と IDSA の ICU の発熱の指針も同じ向きです。感染源のはっきりしない発熱で CVC がある患者では、CVC と末梢から同時に採り、DTP を出せるようにします。CVC から培養を採るときは、2つ以上のルーメンから採ります。血液培養は2セット以上を、別々の場所から間をあけずに採ります。量は合わせて60 mL が理想です。<span class="src vault src-m src-e">SCCM2023-fever</span>どれも best practice statement（根拠の格付けをしない、よい診療としての勧め）です。</p>
 <div class="rd lv-wrap" data-level="expert"><p>新しく CVC を入れる場面で血液培養も要るときは、採る場所で汚染が変わります。1つの大学病院の外科系 ICU の後ろ向き研究（228例）では、カテーテルを入れる前の最初の穿刺から採ると汚染は3.5%でした。入れた直後のハブから採ると14.1%です（相対リスク0.25、95% CI 0.12〜0.53）。原因菌の検出は同程度でした。<span class="src ext src-m src-e">Hellenthal CCM2026</span></p></div><!--/lv-wrap-->
 <p class="rd-note">略語：SCCM＝米国集中治療医学会、IDSA＝米国感染症学会、CVC＝中心静脈カテーテル、DTP＝陽性になるまでの時間の差、CI＝信頼区間。</p>
@@ -6074,7 +6080,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
   <div class="inf2x2-notes">
     <p class="inf2x2-note inf2x2-disinfection"><strong>皮膚とハブの消毒<span class="inf2x2-separator">：</span></strong>ポビドンヨードではなく、アルコール、ヨードチンキ、アルコール入りクロルヘキシジン（0.5%超）。<span class="inf2x2-followup">乾くまで待つ（A-I）</span></p>
-    <p class="inf2x2-note inf2x2-lumens"><strong>末梢から採れないとき<span class="inf2x2-separator">：</span></strong>別々のルーメンから2本以上（B-III）</p>
+    <p class="inf2x2-note inf2x2-lumens"><strong>末梢から採れないとき<span class="inf2x2-separator">：</span></strong>別々のルーメンから合わせて2検体以上（B-III）</p>
   </div>
 
   <p class="inf2x2-icu"><strong>ICU の発熱全般の指針<wbr><span class="inf2x2-reference">（SCCM、IDSA 2023）</span><span class="inf2x2-separator">：</span></strong>血液培養全体で2セット以上、合わせて60 mL が理想。<span class="inf2x2-followup">CVC から採るときは2つ以上のルーメンから</span></p>
@@ -6519,9 +6525,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="dx-tip">4-4. カテ先培養</h3>
 <p>カテ先の培養は、CRBSI を疑って抜いたときにだけ出し、抜くたびのルーチンには出しません（A-II）。<span class="src vault src-m">IDSA2009-CRBSI</span><span class="src vault src-m src-e">SRLF2020</span>CVC では皮下の部分ではなく先端を出し、肺動脈カテーテルではイントロデューサーの先端を出します。<span class="src vault src-m src-e">IDSA2009-CRBSI</span>定性のブロス培養（液体培地で生えたかどうかだけを見る方法）は特異度が低く勧められていません（A-II）。<span class="src vault src-m src-e">IDSA2009-CRBSI</span></p>
-<p>カテ先から菌が出ても、それだけでは治療しません（図8）。カテーテルの定着があった患者のうち、のちに菌血症を起こすのは17%とされます。<span class="src vault src-m src-e">SRLF2020</span>例外は黄色ブドウ球菌です。カテ先から黄色ブドウ球菌が出たら、すぐに末梢の血液培養を採ります（GRADE 2+）。<span class="src vault src-m src-e">SRLF2020</span>最初の末梢血が陰性でも、5〜7日の抗菌薬と注意深い観察が勧められています（B-II）。<span class="src vault src-m src-e">IDSA2009-CRBSI</span></p>
+<p>カテ先から菌が出ても、それだけでは治療しません（図8）。カテーテルの定着があった患者のうち、のちに菌血症を起こすのは17%とされます。<span class="src vault src-m src-e">SRLF2020</span>菌が黄色ブドウ球菌なら、扱いを変えます。カテ先から黄色ブドウ球菌が出たら、すぐに末梢の血液培養を採ります（GRADE 2+）。<span class="src vault src-m src-e">SRLF2020</span>最初の末梢血が陰性でも、5〜7日の抗菌薬と注意深い観察が勧められています（B-II）。<span class="src vault src-m src-e">IDSA2009-CRBSI</span>原因の分からない敗血症で抜いたときは、カンジダと緑膿菌などの非発酵グラム陰性桿菌にも注意します。SRLF2020 は、血液培養が陰性でも、この2つと黄色ブドウ球菌の定着を3〜5日治療するとしています（専門家の意見）。<span class="src vault src-m src-e">SRLF2020</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
-<figcaption class="fig-ttl"><span class="fig-no">図8</span><span class="fig-sep"><span hidden>. </span></span><b>カテ先培養は疑って抜いたときだけ出し、生えても黄色ブドウ球菌でなければそれだけでは治療しない</b></figcaption>
+<figcaption class="fig-ttl"><span class="fig-no">図8</span><span class="fig-sep"><span hidden>. </span></span><b>カテ先培養は疑って抜いたときだけ出し、生えても黄色ブドウ球菌でなければ、ふつうはそれだけでは治療しない</b></figcaption>
 <style id="cx-inf2x3">.inf2x3 {
   --inf2x3-neutral: color-mix(in srgb, var(--ts-sub) 8%, var(--ts-paper));
   --inf2x3-gutter: .5rem;
@@ -6844,7 +6850,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
           <div class="inf2x3-route inf2x3-route-no">
             <p class="inf2x3-label">いいえ</p>
             <div class="inf2x3-card">
-              <p class="inf2x3-title">それだけでは治療しない</p>
+              <p class="inf2x3-title">ふつうは、それだけでは治療しない</p>
+              <p class="inf2x3-note">例外：原因不明の敗血症で抜き、カンジダか非発酵グラム陰性桿菌が出たとき（4-4 の本文）</p>
               <p class="inf2x3-note">定着のうち、のちに菌血症を<span class="inf2x3-keep">起こすのは<strong>17%</strong></span></p>
             </div>
           </div>
@@ -6867,7 +6874,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <figcaption class="fig-note"><br><small>略語：CRBSI＝カテーテル関連血流感染、CVC＝中心静脈カテーテル。出典：IDSA2009-CRBSI、SRLF2020。</small></figcaption>
 </figure>
 
-<p class="figread"><strong>図の読み方</strong> — 分かれ道は2つです。1つめで、ルーチンのカテ先培養をやめます。<span class="src vault src-m src-e">IDSA2009-CRBSI</span>2つめで、黄色ブドウ球菌だけを別の道に分けます。最初の末梢血が陰性でも、黄色ブドウ球菌なら抗菌薬を使います。<span class="src vault src-m src-e">SRLF2020</span></p></div><!--/lv-wrap-->
+<p class="figread"><strong>図の読み方</strong> — 分かれ道は2つです。1つめで、ルーチンのカテ先培養をやめます。<span class="src vault src-m src-e">IDSA2009-CRBSI</span>2つめで、黄色ブドウ球菌を別の道に分けます。最初の末梢血が陰性でも、黄色ブドウ球菌なら抗菌薬を使います。<span class="src vault src-m src-e">SRLF2020</span></p></div><!--/lv-wrap-->
 
 
 <h3 id="dx-arterial">4-5. 動脈ラインからの血液培養</h3>
@@ -7268,7 +7275,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 陽性になるまでの約12時間は、どちらの道でも同じです。迅速検査が縮めるのは、陽性から菌の名前が分かるまでの区間です。<span class="src vault src-m src-e">CCE2026-rapid</span>下の箱のとおり、結果を薬の変更に結びつける仕組みが無ければ、転帰は変わりません。<span class="src vault src-m src-e">IJGM2026-rapid</span></p>
 
-<div class="box plain"><div class="lv-wrap" data-level="basic"><p><strong>覚え方</strong>：抗菌薬の前に、カテーテルと末梢から同時に。カテーテル側が2時間以上早ければ CRBSI。黄色ブドウ球菌は例外。</p></div><!--/lv-wrap--></div>
+<div class="box plain"><div class="lv-wrap" data-level="basic"><p><strong>覚え方</strong>：抗菌薬の前に、カテーテルと末梢から同時に。カテーテル側が2時間以上早ければ CRBSI。黄色ブドウ球菌では、2時間未満でも否定しない。</p></div><!--/lv-wrap--></div>
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
 </section>
@@ -7277,6 +7284,26 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h2 id="treat"><span class="no">§5</span>治療</h2>
 <p class="rd-lead rd-one">CRBSI の治療は、抗菌薬とカテーテルの抜去の2本立てです。</p>
 <p data-lead-rest="1">重症の患者と、黄色ブドウ球菌やカンジダの CRBSI ではカテーテルを抜きます。治療期間は、血液培養が陰性になった日から数えます。<span class="src vault src-m">IDSA2009-CRBSI</span><span class="src vault src-m src-e">ICM2020-BSI</span></p>
+<div class="box plain inf-terms" data-level="basic"><p><strong>この節の言葉</strong></p><dl>
+<dt>ロック療法</dt><dd>カテーテルの内腔に濃い抗菌薬を満たして置いておく方法。長期型のカテーテルを残したいときに、全身の抗菌薬と一緒に使う。ICU の短期型ではほとんど使わない</dd>
+<dt>転移巣</dt><dd>血液に乗った菌が、離れた場所に作った感染。骨髄炎、膿瘍、敗血症性の肺塞栓など</dd>
+<dt>TTE と TEE</dt><dd>胸の上から見る心エコー（経胸壁）と、食道から見る心エコー（経食道）。心内膜炎を探す</dd>
+</dl></div>
+<div class="rd lv-wrap" data-level="basic"><p>まず1人の患者で、疑ってから治療を終えるまでを通して見ます。ICU に入って8日目、内頸静脈に短期型の CVC が入っている患者です。</p>
+<div class="tablewrap">
+<table class="wide rs-cards st-one tb">
+<caption>1人の患者で通す：疑ってから終えるまで</caption>
+<thead><tr><th>場面</th><th>この患者で起きたこと</th><th>すること</th></tr></thead>
+<tbody>
+<tr><td class="rs-nw" data-label="場面"><b>疑う</b></td><td data-label="この患者で起きたこと">38.8℃の熱と悪寒。刺入部はきれいで、ほかに感染源が見つからない。血圧が下がり始めた</td><td data-label="すること">重症の徴候がある。カテーテルと末梢から血液培養を採る</td></tr>
+<tr><td class="rs-nw" data-label="場面"><b>始める、抜く</b></td><td data-label="この患者で起きたこと">CVC は入れ替えられる</td><td data-label="すること">培養を採ったら、すぐに抗菌薬を始める（5-1）。並行して別の場所に新しいルートを取り、CVC を抜く。カテ先も培養に出す</td></tr>
+<tr><td class="rs-nw" data-label="場面"><b>確定する</b></td><td data-label="この患者で起きたこと">両方から黄色ブドウ球菌。カテーテル側が3時間早い。MSSA（メチシリン感受性黄色ブドウ球菌）と分かった</td><td data-label="すること">セファゾリンに替える。血液培養を採り直し、心エコーを頼み、感染症科に相談する（5-3）</td></tr>
+<tr><td class="rs-nw" data-label="場面"><b>期間を考える</b></td><td data-label="この患者で起きたこと">2日で熱が下がり、血液培養も陰性になった。糖尿病がある</td><td data-label="すること">陰性になった日を1日目と数える。糖尿病があるので、IDSA2009 の14日の条件を満たさない。4〜6週を基本に、感染症科と相談する</td></tr>
+</tbody>
+</table>
+</div>
+<p class="rd-note">説明のために作った例。略語：CVC＝中心静脈カテーテル、MSSA＝メチシリン感受性黄色ブドウ球菌。</p></div><!--/lv-wrap-->
+
 
 <h3 id="treat-empiric" data-level="basic">5-1. 最初の抗菌薬</h3>
 <p>CRBSI を疑ったら、まず MRSA を含むグラム陽性球菌を覆います。グラム陰性桿菌とカンジダは、患者の条件で足します。</p>
@@ -7286,7 +7313,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <thead><tr><th>覆う菌</th><th>誰に</th><th>薬と注意</th></tr></thead>
 <tbody>
 <tr><td class="rs-nw" data-label="覆う菌"><b>グラム陽性球菌<br>（MRSA を含む）</b></td><td data-label="誰に">MRSA の多い施設で CRBSI を疑う患者</td><td data-label="薬と注意">バンコマイシン（A-II）。<span class="src vault src-m src-e">IDSA<wbr>2009-CRBSI</span>敗血症性ショック、急性腎障害、最近のバンコマイシン使用があればダプトマイシンを考える（GRADE 2+）。<span class="src vault src-m src-e">SRLF<wbr>2020</span>リネゾリドは疑いの段階では使わない（A-I）<span class="src vault">IDSA<wbr>2009-CRBSI</span></td></tr>
-<tr><td class="rs-nw" data-label="覆う菌"><b>グラム陰性桿菌</b></td><td data-label="誰に">重症、敗血症、好中球減少、大腿のカテーテル、グラム陰性桿菌の感染巣がある患者（A-II）。<span class="src vault src-m src-e">IDSA<wbr>2009-CRBSI</span>ICU の重症患者では緑膿菌まで覆う<span class="src vault">SRLF<wbr>2020</span></td><td data-label="薬と注意">耐性菌の保菌や感染の既往があれば、系統の違う2剤で始め、結果が出たら1剤に絞る（A-II）<span class="src vault">IDSA<wbr>2009-CRBSI</span></td></tr>
+<tr><td class="rs-nw" data-label="覆う菌"><b>グラム陰性桿菌</b></td><td data-label="誰に">重症、敗血症、好中球減少、大腿のカテーテル、グラム陰性桿菌の感染巣がある患者（A-II）。<span class="src vault src-m src-e">IDSA<wbr>2009-CRBSI</span>ICU の重症患者では緑膿菌まで覆う<span class="src vault">SRLF<wbr>2020</span></td><td data-label="薬と注意">重症の患者で、最近、多剤耐性のグラム陰性桿菌の保菌か感染があれば、系統の違う2剤で始め、結果が出たら1剤に絞る（A-II）<span class="src vault">IDSA<wbr>2009-CRBSI</span></td></tr>
 <tr><td class="rs-nw" data-label="覆う菌"><b>カンジダ</b></td><td data-label="誰に">全員には足さない。<span class="src vault src-m src-e">SRLF<wbr>2020</span>中心静脈栄養、長い広域抗菌薬、血液腫瘍、骨髄移植や臓器移植、大腿のカテーテル、複数部位のカンジダ保菌のある敗血症の患者で考える（B-II）<span class="src vault">IDSA<wbr>2009-CRBSI</span></td><td data-label="薬と注意">エキノキャンディン系（<a href="#treat-candida">§5-3 のカンジダ</a>）</td></tr>
 </tbody>
 </table>
@@ -7295,12 +7322,26 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-note">略語：MRSA＝メチシリン耐性黄色ブドウ球菌、MSSA＝メチシリン感受性黄色ブドウ球菌、CRBSI＝カテーテル関連血流感染、ESBL＝基質特異性拡張型βラクタマーゼ。薬の用量と血中濃度の管理は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-antibiotic-pkpd/">抗菌薬 PK／PD の講義</a>、MRSA と ESBL 産生菌の薬の選び方は <a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-mdr/#mrsa">⑥ 耐性菌の MRSA</a>と<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-mdr/#esbl">⑥ 耐性菌の ESBL</a>、敗血症の抗菌薬全体は <a class="inf-lec" href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/">敗血症の診断・抗菌薬・感染源管理の講義</a>にある。</p>
 
 <h3 id="treat-remove">5-2. カテーテルを抜くか残すか</h3>
-<p>カテーテルは感染源そのものです。重症の患者、毒性の強い菌、合併症のある患者では抜くのが原則です。残すことを考えてよいのは、限られた場面だけです（図10。出典と格付けは下の表6）。</p>
+<div class="rd lv-wrap" data-level="basic"><p>カテーテルは感染源そのものです。重症の患者、毒性の強い菌、合併症のある患者では抜くのが原則です。残すことを考えてよいのは、限られた場面だけです（図10。出典と格付けは下の表6）。</p>
+<p>迷うのは、疑っているだけの段階と、確定した段階の話が混ざるときです。先に、いまどちらの段階かを決めます。どの場合も、血液培養を先に採ります。疑いの段階は図11、確定した段階は図10 を見ます。</p>
+<div class="tablewrap">
+<table class="wide rs-cards st-one tb">
+<caption>抜くか待つか：疑いの段階と、確定した段階を分ける</caption>
+<thead><tr><th>段階</th><th>患者</th><th>カテーテル</th></tr></thead>
+<tbody>
+<tr><td class="rs-nw" data-label="段階"><b>疑い</b></td><td data-label="患者">重症の徴候があり、ほかに感染源が無い</td><td data-label="カテーテル">カテーテルと末梢から血液培養を採ったら、抜く<span class="src vault">SRLF<wbr>2020</span></td></tr>
+<tr><td class="rs-nw" data-label="段階"><b>疑い</b></td><td data-label="患者">重症の徴候が無い</td><td data-label="カテーテル">入れ替えの危険が大きければ、残して培養を待つ。<span class="src vault src-m src-e">SRLF<wbr>2020</span>安全に入れ替えられるときは指針で分かれる。IDSA2009 はすぐには抜かずに待ち、SRLF2020 は抜く。まだ要るカテーテルかも確かめ、上級医と決める<span class="src vault">IDSA<wbr>2009-CRBSI</span><span class="src vault">SRLF<wbr>2020</span></td></tr>
+<tr><td class="rs-nw" data-label="段階"><b>確定</b></td><td data-label="患者">ICU の短期型 CVC</td><td data-label="カテーテル">原則として抜く<span class="src vault">SRLF<wbr>2020</span></td></tr>
+<tr><td class="rs-nw" data-label="段階"><b>確定</b></td><td data-label="患者">長期型のカテーテル</td><td data-label="カテーテル">図10 の抜く条件が1つも無いときだけ、残す候補になる<span class="src vault">IDSA<wbr>2009-CRBSI</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="rd-note">重症の徴候は、循環が不安定、免疫抑制、血管内の人工物、刺入部の膿や強い発赤（図11）。略語：CVC＝中心静脈カテーテル。</p></div><!--/lv-wrap-->
 <div class="rd lv-wrap" data-level="basic"><figure class="fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図10</span><span class="fig-sep"><span hidden>. </span></span><b>カテーテルを抜くか、残す候補にするかの判断</b></figcaption>
 
     <div class="cr2-figure cr2-remove" role="group" aria-label="カテーテルの抜去と温存候補の判断">
-      <p class="cr2-entry">カテーテルが感染源と考える（<span class="cr2-nw">CRBSI</span> を疑う、または確定）</p>
+      <p class="cr2-entry">CRBSI と確定した（疑いの段階は図11）</p>
       <div class="cr2-reason-group">
         <p class="cr2-question">次の条件が1つでも当てはまるか</p>
         <div class="cr2-reasons"><div class="cr2-reason"><p class="cr2-reason-title">患者の状態と合併症</p><ul class="cr2-list"><li><span class="cr2-nw">敗血症性ショック</span>か重い<span class="cr2-nw">敗血症</span></li><li>刺入部の膿、<span class="cr2-nw">トンネル感染</span>、<span class="cr2-nw">ポケット感染</span></li><li><span class="cr2-nw">免疫不全</span>（<span class="cr2-nw">好中球</span> <span class="cr2-nw">500/mm³ 未満</span>、<span class="cr2-nw">臓器移植</span>）</li><li><span class="cr2-nw">化膿性血栓性静脈炎</span>か<span class="cr2-nw">心内膜炎</span></li></ul></div><div class="cr2-reason"><p class="cr2-reason-title">菌</p><ul class="cr2-list"><li><span class="cr2-nw">黄色ブドウ球菌</span>、<span class="cr2-nw">緑膿菌</span>、真菌（<span class="cr2-nw">カンジダ</span>など）、抗酸菌（長期型でも抜く）</li><li>短期型ならさらに、ほかの<span class="cr2-nw">グラム陰性桿菌</span>と<span class="cr2-nw">腸球菌</span>も抜く</li></ul></div><div class="cr2-reason"><p class="cr2-reason-title">経過</p><ul class="cr2-list"><li>適切な抗菌薬を始めて<span class="cr2-nw">72時間</span>たっても血液培養が陽性</li></ul></div></div>
@@ -7765,7 +7806,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   <div class="crbb4-routes">
     <div class="crbb4-route crbb4-route-exit">
       <p class="crbb4-route-label"><span>ある</span></p>
-      <p class="crbb4-exit">この二通りの対象ではない。表6の抜く場面を見る</p>
+      <p class="crbb4-exit">この二通りの対象ではない。培養を採ったら抜く</p>
     </div>
     <div class="crbb4-route crbb4-route-main">
       <p class="crbb4-route-label"><span>無い</span></p>
@@ -7824,11 +7865,11 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <caption>表7｜菌ごとの早見：抜くか、何日か、何を確かめるか</caption>
 <thead><tr><th>菌</th><th>カテーテル</th><th>期間（抜いて、合併症が無いとき）</th><th>必ず確かめること</th></tr></thead>
 <tbody>
-<tr><td class="rs-nw" data-label="菌"><b>CoNS</b></td><td data-label="カテーテル">短期型は抜く。長期型は残す候補（図10）</td><td data-label="期間（抜いて、合併症が無いとき）"><b>5〜7日</b>。残すなら10〜14日とロック療法<span class="src vault">IDSA<wbr>2009-CRBSI</span></td><td data-label="必ず確かめること">1本だけの陽性は、採り直して本物か確かめる（A-II）。<i>S. lugdunensis</i> は黄色ブドウ球菌として扱う（B-II）<span class="src vault">IDSA<wbr>2009-CRBSI</span></td></tr>
+<tr><td class="rs-nw" data-label="菌"><b>CoNS</b></td><td data-label="カテーテル">短期型は抜く。長期型は残す候補（図10）</td><td data-label="期間（抜いて、合併症が無いとき）"><b>5〜7日</b>。残すなら10〜14日とロック療法（内腔に濃い抗菌薬を満たす方法）<span class="src vault">IDSA<wbr>2009-CRBSI</span></td><td data-label="必ず確かめること">1本だけの陽性は、採り直して本物か確かめる（A-II）。<i>S. lugdunensis</i> は黄色ブドウ球菌として扱う（B-II）<span class="src vault">IDSA<wbr>2009-CRBSI</span></td></tr>
 <tr><td class="rs-nw" data-label="菌"><b>黄色ブドウ球菌</b></td><td data-label="カテーテル">抜く（A-II）<span class="src vault">IDSA<wbr>2009-CRBSI</span></td><td data-label="期間（抜いて、合併症が無いとき）"><b>条件をすべて満たせば14日以上。1つでも欠ければ4〜6週</b>（図12）<span class="src vault">IDSA<wbr>2009-CRBSI</span></td><td data-label="必ず確かめること">陰性になるまで24〜48時間ごとに血液培養。全例に心エコー。感染症科に相談<span class="src vault">JAMA<wbr>2025-SAB</span></td></tr>
 <tr><td class="rs-nw" data-label="菌"><b>腸球菌</b></td><td data-label="カテーテル">短期型は抜く（A-II）<span class="src vault">IDSA<wbr>2009-CRBSI</span></td><td data-label="期間（抜いて、合併症が無いとき）"><b>7〜14日</b>（C-III）<span class="src vault">IDSA<wbr>2009-CRBSI</span></td><td data-label="必ず確かめること">新しい心雑音、塞栓、72時間を超える菌血症、人工弁があれば TEE（B-III）<span class="src vault">IDSA<wbr>2009-CRBSI</span></td></tr>
 <tr><td class="rs-nw" data-label="菌"><b>グラム陰性桿菌</b></td><td data-label="カテーテル">短期型は抜く（A-II）<span class="src vault">IDSA<wbr>2009-CRBSI</span></td><td data-label="期間（抜いて、合併症が無いとき）"><b>7日</b><span class="src vault">SRLF<wbr>2020</span></td><td data-label="必ず確かめること">続くなら、血管内の感染と転移巣を探す（C-III）<span class="src vault">IDSA<wbr>2009-CRBSI</span></td></tr>
-<tr><td class="rs-nw" data-label="菌"><b>カンジダ</b></td><td data-label="カテーテル">抜く（A-II）<span class="src vault">IDSA<wbr>2009-CRBSI</span></td><td data-label="期間（抜いて、合併症が無いとき）"><b>血液培養の陰性化から14日</b><span class="src vault">IDSA<wbr>2016-Candida</span></td><td data-label="必ず確かめること">陰性になるまで毎日血液培養。眼底検査（対象は下の「カンジダ」）<span class="src vault">IDSA<wbr>2016-Candida</span></td></tr>
+<tr><td class="rs-nw" data-label="菌"><b>カンジダ</b></td><td data-label="カテーテル">抜く（A-II）<span class="src vault">IDSA<wbr>2009-CRBSI</span></td><td data-label="期間（抜いて、合併症が無いとき）"><b>血液培養の陰性化と症状の消失から14日</b><span class="src vault">IDSA<wbr>2016-Candida</span></td><td data-label="必ず確かめること">陰性になるまで毎日血液培養。眼底検査（対象は下の「カンジダ」）<span class="src vault">IDSA<wbr>2016-Candida</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -7845,8 +7886,23 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h4 id="treat-sa">黄色ブドウ球菌</h4>
 <p>黄色ブドウ球菌は、ほかの菌と扱いが違います。黄色ブドウ球菌の菌血症では、3分の1以上に転移性の感染が起きます。カテーテルを残すと血行性の合併症が増え、RR（relative risk：相対リスク）は2.28でした。<span class="src vault src-m src-e">JAMA2025-SAB</span>黄色ブドウ球菌の CRBSI でカテーテルを抜くのは、この危険を減らすためです。</p>
-<p>IDSA2009 が14日を認めるのは、7つの条件をすべて満たすときだけです（A-II）。<span class="src vault src-m src-e">IDSA2009-CRBSI</span>図12は、この7つの条件を確かめる順に並べたチェックリストです。上から1つずつ確かめ、1つでも満たさなければ14日では止めず、4〜6週に進みます。</p>
-<figure class="fig" data-mo="none">
+<div class="rd lv-wrap" data-level="basic"><p>期間は、最初の日には決めません。次の順に確かめて、そろった時点で判断します。検査を待っている間は、14日で終えるとは言いません。</p>
+<div class="tablewrap">
+<table class="wide rs-cards st-one tb">
+<caption>黄色ブドウ球菌が出たら：いつ、何を確かめるか</caption>
+<thead><tr><th>いつ</th><th>すること</th><th>何が分かるか</th></tr></thead>
+<tbody>
+<tr><td class="rs-nw" data-label="いつ"><b>分かった日</b></td><td data-label="すること">カテーテルを抜く。心エコーと感染症科への相談を頼む</td><td data-label="何が分かるか">糖尿病、免疫抑制、血管内の人工物が無いか</td></tr>
+<tr><td class="rs-nw" data-label="いつ"><b>24〜48時間ごと</b></td><td data-label="すること">陰性になるまで血液培養を採る<span class="src vault">JAMA<wbr>2025-SAB</span></td><td data-label="何が分かるか">1日目（初めて陰性になった日）</td></tr>
+<tr><td class="rs-nw" data-label="いつ"><b>抗菌薬の開始から72時間</b></td><td data-label="すること">熱と血液培養を見る</td><td data-label="何が分かるか">解熱し、陰性になったか。まだ陽性なら 5-4 へ</td></tr>
+<tr><td class="rs-nw" data-label="いつ"><b>菌血症の始まりから5〜7日以降</b></td><td data-label="すること">TEE を行う。<span class="src vault src-m src-e">IDSA<wbr>2009-CRBSI</span>菌血症が続くときは待たずに行う<span class="src vault">SRLF<wbr>2020</span></td><td data-label="何が分かるか">心内膜炎が無いか</td></tr>
+<tr><td class="rs-nw" data-label="いつ"><b>そろったら</b></td><td data-label="すること">図12 の7つの条件と照らす</td><td data-label="何が分かるか">全部満たせば最低14日。欠けるか、確かめていなければ4〜6週<span class="src vault">IDSA<wbr>2009-CRBSI</span></td></tr>
+</tbody>
+</table>
+</div>
+<p class="rd-note">略語：TEE＝経食道心エコー。TEE を省ける患者がいるかは文献で分かれる（図13）。</p>
+<p>IDSA2009 が14日を認めるのは、7つの条件をすべて満たすときだけです（A-II）。<span class="src vault src-m src-e">IDSA2009-CRBSI</span>図12は、この7つの条件を確かめる順に並べたチェックリストです。上から1つずつ確かめ、1つでも満たさなければ14日では止めず、4〜6週に進みます。</p></div><!--/lv-wrap-->
+<figure class="fig" data-mo="none" data-level="basic">
 <figcaption class="fig-ttl"><span class="fig-no">図12</span><span class="fig-sep"><span hidden>. </span></span><b>黄色ブドウ球菌の CRBSI で最低14日の短期治療を考えられるのは、7つの条件をすべて満たすときだけ</b></figcaption>
 <div class="cr4-root">
 <p class="cr4-question"><span class="cr4-nw">黄色ブドウ球菌</span>の CRBSI：7つすべてを確かめて満たしたときだけ、最低<span class="cr4-nw">14日</span>の短期治療を考えられる</p>
@@ -7935,7 +7991,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 </div>
 <p class="cr4-day">治療期間の<span class="cr4-nw">1日目</span>＝血液培養が初めて陰性になった日</p>
-<p class="cr4-common">③〜⑦は、IDSA2011-MRSA と2025年の総説の単純型の定義とも共通。</p>
+<p class="cr4-common">③と⑤の心内膜炎、⑥、⑦は、IDSA2011-MRSA と2025年の総説の単純型の定義にもほぼ同じ形で入っている。</p>
 <p class="cr4-source">出典：IDSA2009-CRBSI</p>
 </div>
 <figcaption class="fig-note"><br><small>略語：CRBSI＝カテーテル関連血流感染、TEE＝経食道心エコー、IDSA＝米国感染症学会、MRSA＝メチシリン耐性黄色ブドウ球菌。期間の1日目は血液培養が初めて陰性になった日。出典：IDSA2009-CRBSI、IDSA2011-MRSA、JAMA2025-SAB。</small></figcaption>
@@ -8154,7 +8210,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td class="rs-nw" data-label="項目"><b>血液培養の追跡</b></td><td data-label="IDSA 2016 IDSA2016-Candida">陰性になるまで毎日か1日おき</td><td data-label="2025年の国際指針 Global-Candida LancetID2025">3日続けて陰性になるまで毎日。5日目も陽性なら、血管の中やほかの巣を探し直す<span class="src ext">Global-Candida LancetID<wbr>2025</span></td></tr>
 <tr><td class="rs-nw" data-label="項目"><b>期間</b></td><td data-label="IDSA 2016 IDSA2016-Candida">陰性化と症状の消失から2週間</td><td data-label="2025年の国際指針 Global-Candida LancetID2025">陰性が続いた最初の日から14日</td></tr>
 <tr><td class="rs-nw" data-label="項目"><b>内服のアゾール系への切り替え</b></td><td data-label="IDSA 2016 IDSA2016-Candida">安定し、フルコナゾールに感性で、追跡の血液培養が陰性なら、通常5〜7日で</td><td data-label="2025年の国際指針 Global-Candida LancetID2025">エキノキャンディン系を5日以上使い、6つの条件を満たすとき</td></tr>
-<tr><td class="rs-nw" data-label="項目"><b>眼底検査</b></td><td data-label="IDSA 2016 IDSA2016-Candida">全員に、診断から1週以内</td><td data-label="2025年の国際指針 Global-Candida LancetID2025">眼の症状、続くカンジダ血症、免疫抑制、症状を訴えられない患者<span class="src ext">Global-Candida LancetID<wbr>2025</span></td></tr>
+<tr><td class="rs-nw" data-label="項目"><b>眼底検査</b></td><td data-label="IDSA 2016 IDSA2016-Candida">全員に、診断から1週以内（好中球減少の患者は、好中球が回復してから1週以内）</td><td data-label="2025年の国際指針 Global-Candida LancetID2025">眼の症状、続くカンジダ血症、免疫抑制、症状を訴えられない患者<span class="src ext">Global-Candida LancetID<wbr>2025</span></td></tr>
 <tr><td class="rs-nw" data-label="項目"><b>心エコー</b></td><td data-label="IDSA 2016 IDSA2016-Candida">—</td><td data-label="2025年の国際指針 Global-Candida LancetID2025">心内膜炎を疑う所見、続くカンジダ血症、弁膜症、心臓の植込み型の器具</td></tr>
 </tbody>
 </table>
@@ -9064,10 +9120,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <caption>表8｜CRBSI で使う薬の日本の添付文書</caption>
 <thead><tr><th>一般名</th><th>商品名</th><th>添付文書の効能と用量（関係する部分）</th><th>論文での使い方との違い</th></tr></thead>
 <tbody>
-<tr><td class="rs-nw" data-label="一般名"><b>セファゾリン</b></td><td data-label="商品名">セファメジンα注射用 ほか</td><td data-label="添付文書の効能と用量（関係する部分）">適応菌種はセファゾリンに感性のブドウ球菌属など。適応症に敗血症と感染性心内膜炎がある。成人は通常1日1 g を2回に分ける。効果が足りなければ1日1.5〜3 g を3回に分け、特に重い場合は1日5 g まで</td><td data-label="論文での使い方との違い">CloCeBa は最初の7日に、1回25〜50 mg/kg を8時間ごとに使った。体重60 kg なら1日4.5〜9 g にあたり、添付文書の上限（1日5 g）を超えることがある。比べた相手のクロキサシリンは、国内ではアンピシリンとの配合剤（ビクシリンS）しか見つからない</td></tr>
+<tr><td class="rs-nw" data-label="一般名"><b>セファゾリン</b></td><td data-label="商品名">セファメジンα注射用 ほか</td><td data-label="添付文書の効能と用量（関係する部分）">適応菌種はセファゾリンに感性のブドウ球菌属など。適応症に敗血症と感染性心内膜炎がある。成人は通常1日1 g を2回に分ける。効果が足りなければ1日1.5〜3 g を3回に分け、特に重い場合は1日5 g まで</td><td data-label="論文での使い方との違い">CloCeBa は最初の7日に、1回25〜50 mg/kg を8時間ごとに使った。試験の上限は1日6 g。体重60 kg なら1日4.5〜6 g にあたり、添付文書の上限（1日5 g）を超えることがある。比べた相手のクロキサシリンは、国内ではアンピシリンとの配合剤（ビクシリンS）しか見つからない</td></tr>
 <tr><td class="rs-nw" data-label="一般名"><b>ダプトマイシン</b></td><td data-label="商品名">キュビシン静注用350mg ほか</td><td data-label="添付文書の効能と用量（関係する部分）">適応菌種は感性の MRSA だけ。敗血症と感染性心内膜炎は成人に1日1回6 mg/kg。CLcr 30 mL/min 未満は48時間ごと。肺炎には使わない（肺サーファクタントで不活化される）。感染性心内膜炎は成人の右心系だけ</td><td data-label="論文での使い方との違い">SRLF2020 は、ショック、急性腎障害、最近のバンコマイシン使用のある CRBSI で、MRSA を想定した経験的治療として挙げる。添付文書は MRSA だけを適応菌種とし、原則として感受性の確認を求めている。IDSA2009 が挙げる VRE の CRBSI での使用は、適応菌種（MRSA）の外</td></tr>
 <tr><td class="rs-nw" data-label="一般名"><b>ミカファンギン</b></td><td data-label="商品名">ファンガード点滴用</td><td data-label="添付文書の効能と用量（関係する部分）">カンジダ属の真菌血症に成人1日1回50 mg。重症または難治性は1日300 mg まで増量できる</td><td data-label="論文での使い方との違い">IDSA2016-Candida のカンジダ血症の初期量は1日100 mg で、添付文書の通常量（50 mg）より多い。重症または難治性としての増量の範囲に入る</td></tr>
-<tr><td class="rs-nw" data-label="一般名"><b>カスポファンギン</b></td><td data-label="商品名">カンサイダス点滴静注用</td><td data-label="添付文書の効能と用量（関係する部分）">侵襲性カンジダ症に初日70 mg、2日目から50 mg を1日1回</td><td data-label="論文での使い方との違い">IDSA2016-Candida の量と同じ</td></tr>
+<tr><td class="rs-nw" data-label="一般名"><b>カスポファンギン</b></td><td data-label="商品名">カンサイダス点滴静注用</td><td data-label="添付文書の効能と用量（関係する部分）">侵襲性カンジダ症に初日70 mg、2日目から50 mg を1日1回</td><td data-label="論文での使い方との違い">IDSA2016-Candida の量と同じ。中等度の肝機能障害（Child-Pugh 7〜9）では、2日目から35 mg に減らす</td></tr>
 </tbody>
 </table>
 </div>
@@ -9512,10 +9568,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：SHEA2022-CLABSI、SRLF2020、CDC2011、Yasuda2017 をもとに作図。略語：SHEA＝米国医療疫学学会、SRLF＝フランス語圏集中治療医学会、CDC＝米国疾病予防管理センター、RCT＝ランダム化比較試験、CRBSI＝カテーテル関連血流感染。</p>
-<p class="figread"><strong>図の読み方</strong> — 目盛りの上が指針の求める濃度、下が日本の RCT で使われた製剤です。1%は CDC2011 の「0.5%超」を満たしますが、SHEA2022 と SRLF2020 の2%には届きません。この RCT は CRBSI の差を示せていない点も確かめます。</p></div><!--/lv-wrap-->
+<p class="figread"><strong>図の読み方</strong> — 目盛りの上が指針の求める濃度、下が日本の RCT で使われた製剤です。1%は CDC2011 の「0.5%超」を満たしますが、SHEA2022 と SRLF2020 の2%には届きません。この RCT は CRBSI の差を示せていない点も確かめます。</p>
 
 
-<p class="rd-note">添付文書：イワコールエタノール消毒液0.5%の効能は「手術部位（手術野）の皮膚の消毒、医療機器の消毒」で、カテーテルの刺入部とは書かれていない（KEGG MEDICUS の添付文書、2026-11-20 確認、japic 00057465）。</p>
+<p class="rd-note">添付文書：イワコールエタノール消毒液0.5%の効能は「手術部位（手術野）の皮膚の消毒、医療機器の消毒」で、カテーテルの刺入部とは書かれていない（KEGG MEDICUS の添付文書、2026-11-20 確認、japic 00057465）。</p></div><!--/lv-wrap-->
 <p>クロルヘキシジンを含むドレッシングは CRBSI を減らし、汚れていないドレッシングの交換は7日ごとでよいと分かりました。<span class="src vault src-m src-e">Timsit JAMA2009</span></p>
 <p>毎日のクロルヘキシジン清拭（表9の「入れる前」）は、院内の血流感染と CLABSI を減らしました。<span class="src vault src-m src-e">Climo2013-CHG</span>ただし ICU の成人の RCT 28本を集めたメタ解析では、CRBSI に絞ると清拭の効果は有意ではありませんでした（OR 0.74、95% CI 0.38〜1.41）。ドレッシングの工夫は CRBSI を減らしています（OR 0.52、95% CI 0.28〜0.95）。<span class="src ext src-m src-e">Kim BMCID2026</span>国内では、全身の清拭を効能にした製剤も2%の含浸クロスも、添付文書の照会では確認できていません。<span class="src vault src-m src-e">Climo2013-CHG</span></p>
 <p class="rd-note">略語：HR＝ハザード比、CI＝信頼区間、OR＝オッズ比、RCT＝ランダム化比較試験、CRBSI＝カテーテル関連血流感染、CLABSI＝中心ライン関連血流感染、CVC＝中心静脈カテーテル、ICU＝集中治療室。</p>
@@ -9635,7 +9691,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>必要なときだけ入れ、要らなくなったらすぐ抜く</li>
 </ol>
 </details>
-<p>短い末梢静脈カテーテルの定期交換を、症状に応じて替える方法と比べた Cochrane レビューがあります（9試験、7,412人）。静脈炎に差はありませんでした（RR 1.07、95% CI 0.93〜1.25）（図20）。CRBSI（RR 0.61、95% CI 0.08〜4.68）は7,323人で3件しか起きておらず、差があるかは判断できません。定期交換では閉塞と漏れが少し減りました。<span class="src vault src-m src-e">Cochrane2019</span>CDC2011 は「成人の末梢カテーテルを72〜96時間より頻繁に替える必要はない」とし、症状に応じた交換については結論を出していませんでした。<span class="src vault src-m src-e">CDC2011</span>新しい Cochrane レビューは、症状に応じた交換へ切り替えることを考えてよいとしています。<span class="src vault src-m src-e">Cochrane2019</span></p>
+<p>短い末梢静脈カテーテルの定期交換を、症状に応じて替える方法と比べた Cochrane レビューがあります（9試験、7,412人）。静脈炎に差はありませんでした（定期交換に対する症状に応じた交換の RR 1.07、95% CI 0.93〜1.25）（図20）。CRBSI（RR 0.61、95% CI 0.08〜4.68）は7,323人で3件しか起きておらず、差があるかは判断できません。定期交換では閉塞と漏れが少し減りました。<span class="src vault src-m src-e">Cochrane2019</span>CDC2011 は「成人の末梢カテーテルを72〜96時間より頻繁に替える必要はない」とし、症状に応じた交換については結論を出していませんでした。<span class="src vault src-m src-e">CDC2011</span>新しい Cochrane レビューは、症状に応じた交換へ切り替えることを考えてよいとしています。<span class="src vault src-m src-e">Cochrane2019</span></p>
 <p>末梢から昇圧薬を入れると CVC を入れずに済むことがあります。49研究のメタ解析では、約6割で CVC を避けられ、短い末梢カテーテルの重い合併症は29,596本で1件でした。<span class="src vault src-m src-e">PIV-vaso</span>ただし感染の予防効果を調べた研究ではありません。</p>
 <p class="rd-note">略語：CLABSI＝中心ライン関連血流感染、CRBSI＝カテーテル関連血流感染、RR＝相対リスク、CI＝信頼区間、CVC＝中心静脈カテーテル。</p>
 <div class="rd lv-wrap" data-level="expert"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
@@ -9840,7 +9896,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="crbb9">
   <section class="crbb9-panel" aria-labelledby="crbb9-exchange">
-    <p class="crbb9-heading" id="crbb9-exchange">定期交換 対 症状に応じた交換（Cochrane：9試験、7,412人）</p>
+    <p class="crbb9-heading" id="crbb9-exchange">症状に応じた交換 対 定期交換（Cochrane：9試験、7,412人）</p>
 
     <div class="crbb9-results">
       <div class="crbb9-column-headings" aria-hidden="true">
@@ -9897,7 +9953,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <figcaption class="fig-note">末梢からの昇圧薬で CVC を避けられることがある</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：Cochrane2019、CDC2011、PIV-vaso をもとに作図。略語：RR＝相対リスク、CI＝信頼区間、CRBSI＝カテーテル関連血流感染、CVC＝中心静脈カテーテル。</p>
-<p class="figread"><strong>図の読み方</strong> — 上の段は定期交換と症状に応じた交換の比較です。静脈炎は差が無く、CRBSI は件数が少なすぎて判断できません。下の段の末梢からの昇圧薬は CVC を避ける手段で、感染を減らすかは調べられていません。</p></div><!--/lv-wrap-->
+<p class="figread"><strong>図の読み方</strong> — 上の段は、定期交換を1としたときの、症状に応じた交換の RR です。静脈炎は差が無く、CRBSI は件数が少なすぎて判断できません。下の段の末梢からの昇圧薬は CVC を避ける手段で、感染を減らすかは調べられていません。</p></div><!--/lv-wrap-->
 
 
 <h3 id="prevent-diff" data-level="expert">6-5. 指針どうしで違うところ</h3>
@@ -10174,9 +10230,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td data-label="落とし穴"><b>CoNS の1本だけの陽性を治療する</b></td><td data-label="なぜ起きるか">皮膚の常在菌の汚染と区別しない</td><td data-label="どう避けるか">カテーテルと末梢から採り直して確かめる（§5-3）</td></tr>
 <tr><td data-label="落とし穴"><b><i>S. lugdunensis</i> を CoNS として短く治療する</b></td><td data-label="なぜ起きるか">検査室の報告が CoNS でまとめられている</td><td data-label="どう避けるか">黄色ブドウ球菌と同じに扱う（§5-3）</td></tr>
 <tr><td data-label="落とし穴"><b>黄色ブドウ球菌の菌血症を短く切る</b></td><td data-label="なぜ起きるか">カテーテルを抜いたので治ったと考える</td><td data-label="どう避けるか">追跡の血液培養と心エコーを行い、14日の条件を満たすか確かめる（§5-3）</td></tr>
-<tr><td data-label="落とし穴"><b>カンジダでカテーテルを残す</b></td><td data-label="なぜ起きるか">抗真菌薬で治ると考える</td><td data-label="どう避けるか">抜いて、抗真菌薬を2週間。眼底検査をする（§5-3）</td></tr>
+<tr><td data-label="落とし穴"><b>カンジダでカテーテルを残す</b></td><td data-label="なぜ起きるか">抗真菌薬で治ると考える</td><td data-label="どう避けるか">抜いて、抗真菌薬を血液培養の陰性化と症状の消失から2週間続ける。眼底検査をする（§5-3）</td></tr>
 <tr><td data-label="落とし穴"><b>72時間たっても陽性なのに抗菌薬だけ替える</b></td><td data-label="なぜ起きるか">薬が合っていないと考える</td><td data-label="どう避けるか">カテーテル、化膿性血栓性静脈炎、心内膜炎、転移巣を探す（§5-4）</td></tr>
-<tr><td data-label="落とし穴"><b>動脈ラインを感染源の候補から外す</b></td><td data-label="なぜ起きるか">CLABSI の数えに入らず、短期の器具と考える</td><td data-label="どう避けるか">CVC と同じくらい感染すると考え、予防と培養の対象に入れる（§1-2、§6-4）</td></tr>
+<tr><td data-label="落とし穴"><b>動脈ラインを感染源の候補から外す</b></td><td data-label="なぜ起きるか">CLABSI の数えに入らず、短期の器具と考える</td><td data-label="どう避けるか">感染源になると考え、予防と培養の対象に入れる（§1-2、§6-4）</td></tr>
 <tr><td data-label="落とし穴"><b>CVC や動脈ラインを日数で入れ替える</b></td><td data-label="なぜ起きるか">古いラインほど危ないと考える</td><td data-label="どう避けるか">定期交換はしない。毎日要否を確かめて、要らなければ抜く（§6-1）</td></tr>
 </tbody>
 </table>
@@ -10216,13 +10272,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <div class="box plain cv-q">
 <p><b>問3　黄色ブドウ球菌の CRBSI は14日で止められるか</b></p>
-<p>CVC を抜いた。適切な抗菌薬を始めて48時間で解熱した。人工物は無く、TTE で疣贅は見えない。治療を始めて3日目に採った血液培養が、まだ陽性だった。治療期間はどれか。</p>
+<p>CVC を抜いた。適切な抗菌薬を始めて48時間で解熱した。人工物は無く、TTE で疣贅は見えない。治療を始めて72時間たって採った血液培養が、まだ陽性だった。治療期間はどれか。</p>
 <ol type="a"><li>14日</li><li>7日</li><li>4〜6週</li><li>カテーテルを抜いたので3日</li></ol>
 <details class="rd-ev"><summary>答えと解説</summary>
 <p><b>答え：c</b>。72時間たっても血液培養が陽性なので、単純型ではありません。IDSA2009 の7条件でも、IDSA2011-MRSA と2025年の総説の単純型の定義でも、短い治療の条件から外れます。<span class="src vault src-m">IDSA2009-CRBSI</span><span class="src vault src-m">IDSA2011-MRSA</span><span class="src vault src-m src-e">JAMA2025-SAB</span></p>
 <p><b>ほかの選択肢が違う理由</b></p>
 <ul><li>a：1つでも条件を満たさなければ14日では止めません。菌血症が続くこと自体が、血管の中やほかの巣に感染がある合図です。</li><li>b、d：黄色ブドウ球菌の菌血症を短く切ると、転移性の感染を見逃します。3分の1以上に転移性の感染が起きます。<span class="src vault src-m src-e">JAMA2025-SAB</span></li></ul>
-<p><b>数値の基準</b>：7つの条件：糖尿病が無い、免疫抑制が無い、カテーテルを抜いた、血管内の人工物が無い、TEE で心内膜炎が無く化膿性血栓性静脈炎も無い、72時間以内の解熱と菌血症の消失、転移巣が無い。<span class="src vault src-m src-e">IDSA2009-CRBSI</span>期間の1日目は血液培養が初めて陰性になった日です。7つのうち、糖尿病と免疫抑制の2つは IDSA2009 だけの条件です。残りの5つは、新しい定義とも共通です。</p>
+<p><b>数値の基準</b>：7つの条件：糖尿病が無い、免疫抑制が無い、カテーテルを抜いた、血管内の人工物が無い、TEE で心内膜炎が無く化膿性血栓性静脈炎も無い、72時間以内の解熱と菌血症の消失、転移巣が無い。<span class="src vault src-m src-e">IDSA2009-CRBSI</span>期間の1日目は血液培養が初めて陰性になった日です。7つのうち、糖尿病と免疫抑制の2つは IDSA2009 だけの条件です。残りの多くは、新しい定義にもほぼ同じ形で入っています（§5-3）。</p>
 <p><b>ICU での次の一手</b>：TEE を行い、化膿性血栓性静脈炎と転移巣を探します（<a href="#treat-persist">§5-4</a>）。血液培養は陰性になるまで24〜48時間ごとに採ります。<span class="src vault src-m src-e">JAMA2025-SAB</span>感染症科への相談は、死亡か再発の低下と関連しています（調整ハザード比0.71）<span class="src vault">JAMA2025-SAB</span>（<a href="#treat-organism">§5-3、図12</a>）。</p>
 </details>
 </div>

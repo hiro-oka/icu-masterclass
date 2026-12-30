@@ -3111,7 +3111,7 @@ figure.cx-arrhy figcaption { font-size:.86em }
   .cx-arrhy .cx-ar-plot { height:4.6em }
 }
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -3192,6 +3192,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -3250,7 +3255,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ CARDIOVASCULAR</p>
     <h1 id="top"><span style="display:inline-block"><span style="display:inline-block">ICUの</span><span style="display:inline-block">不整脈と</span></span><span style="display:inline-block"><span style="display:inline-block">一時的</span><span style="display:inline-block">ペーシング</span></span><small>頻脈は誘因を消してから薬を選び、徐脈は低灌流で緊急性を決める — AFの土壌と誘因、最初の30分、LVEFで選ぶ薬、待つことと抗凝固、徐脈の2つの問い、TCPとTVP、一時的ペーシングの要点、落とし穴</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-30</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <button class="eh-btn" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3952,7 +3957,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 </div>
 <p class="rd-note">略語：ST＝心電図のST部分</p>
-<p>破綻していて頻脈なら同期電気ショック（やり方は3-3）、徐脈なら薬とペーシング（§8）に進みます。脈が無ければ心停止として蘇生します（<a href="https://hiro-oka.github.io/icu-masterclass/resident-post-arrest/">心停止後ケア</a>）。</p>
+<p>破綻していて頻脈なら同期電気ショック（やり方は3-3）、徐脈なら薬とペーシング（§8）に進みます。例外は、QRSの形が1拍ごとに変わる多形性心室頻拍が続くときです。同期を待たず、ただちに非同期で除細動します（6-4）。<span class="src ext src-m src-e">AHA2025</span>脈が無ければ心停止として蘇生します（<a href="https://hiro-oka.github.io/icu-masterclass/resident-post-arrest/">心停止後ケア</a>）。</p>
 <p>破綻していなければ12誘導を1枚取り、QRS（心室の興奮を表す心電図の波）の幅（0.12秒）とR-R間隔の規則性で4つに分けます（図3）。<span class="src vault src-m src-e">EHJ2022</span>幅が狭く不規則なら心房細動が多く（§2〜§5）、幅が狭く規則的なら洞性頻脈、発作性上室頻拍、2:1伝導の心房粗動のどれかです（6-1）。幅が広く規則的なら心室頻拍として扱います（6-2）。幅が広く不規則なら、多形性心室頻拍とTdP（torsade de pointes：トルサード・ド・ポアント）（6-4）、脚ブロックや早期興奮を伴う心房細動（10-3）を考えます。</p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図3</span><span class="fig-sep"><span hidden>. </span></span>不整脈を見たときの地図 — 循環、幅、規則性の順に分ける。</figcaption>
@@ -3967,7 +3972,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
         <dl class="rbarrhym1-urgent-list">
           <div class="rbarrhym1-urgent-card">
             <dt>頻脈</dt>
-            <dd>同期電気ショック（3-3）</dd>
+            <dd>同期電気ショック（3-3）。多形性心室頻拍は非同期で除細動（6-4）</dd>
           </div>
           <div class="rbarrhym1-urgent-card">
             <dt>徐脈</dt>
@@ -4053,8 +4058,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-note">米国の4学会（ACC/AHA/ACCP/HRS）による2023年のガイドラインはAFを、危険因子だけの段階（Stage 1）、心房に病変があるがAFはまだない段階（Stage 2）、AFが出る段階（Stage 3）、永続化した段階（Stage 4）の4段階で捉えます。<span class="src vault src-m src-e">JAMA2024</span>ICUのNOAFの多くは、Stage 1〜2にいた心房に重症疾患が乗って、初めてStage 3が表に出た状態です。</p>
 
 <h3 id="rs-s2-2">2-2. 頻度と発症の時期</h3>
-<p class="rd-lead rd-one">心臓手術を除くICU患者ではAFが15.6%（約6人に1人）に起こり、うち13.3%が新規発症です。</p>
-<p data-lead-rest="1">発症は入室から中央値40時間（ICU 2日目）で、診断の59%は持続心電図モニタによるものです。<span class="src vault src-m">CCM2023</span><span class="src vault src-m src-e">HTA2021</span></p>
+<p class="rd-lead rd-one">心臓手術を除くICU患者では、15.6%（約6人に1人）にAFがあり、13.3%は新規発症のAFでした。</p>
+<p data-lead-rest="1">2つの割合は、どちらも全患者を分母にしています。発症は入室から中央値40時間（ICU 2日目）で、診断の59%は持続心電図モニタによるものです。<span class="src vault src-m">CCM2023</span><span class="src vault src-m src-e">HTA2021</span></p>
 <div class="tablewrap">
 <table class="wide tb">
 <caption>表3｜ICUのAFの頻度 — <span class="ok">定義が研究ごとに違うので幅がある</span></caption>
@@ -5198,6 +5203,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s4-1">4-1. 薬を比べた研究</h3>
 <p class="rd-lead rd-one">英国のCAFE（治療を受けた1,200例）では、β遮断薬とアミオダロンはレートとリズムのコントロールとも院内死亡とも差がなく、ジゴキシンはレートコントロールで、Ca拮抗薬はリズムコントロールで劣りました（表6）。<span class="src vault src-m src-e">HTA2021</span></p>
+<p>表6のハザード比は、心拍数や洞調律の目標に届く速さを比べた数字です。1より小さければ、比べた相手の薬より届くのが遅いことを示します。「差がない」は、有意な差が見つからなかったという意味です。</p>
 <div class="tablewrap">
 <table style="--tb-n:4" class="wide tb tb-w">
 <caption>表6｜CAFEの薬剤比較 — <span class="ok">β遮断薬とアミオダロンに差はない</span></caption>
@@ -5266,22 +5272,48 @@ figure.tb-cx .tb-cx-data-axis {border:0}
 </details>
 
 <h3 id="rs-s4-2">4-2. 指針の並び</h3>
-<p class="rd-lead rd-one">心房細動のレートコントロールの薬は、4つの指針で並びが少しずつ違います（表7）。</p>
+<p class="rd-lead rd-one">薬を選ぶ前に、心原性ショックがあるかと、心機能が低いかを別々に確かめます。</p>
+<div class="rd lv-wrap" data-level="basic"><p>この2つで、使える薬の列が変わるからです。上から順に当てはめます（図11）。</p>
+<ol>
+<li>AFのせいで循環が破綻している：薬を待たず、同期電気ショックに進みます（3-3）</li>
+<li>WPW症候群を疑う：レートコントロールの薬は使いません（10-3）</li>
+<li>心原性ショックは無く、LVEFが40%を超える：β遮断薬が第一です。国内の静注ではランジオロールがよく使われます。敗血症性ショックのAFもここで考えます（4-4）</li>
+<li>心原性ショックは無く、LVEFが40%以下：ジルチアゼムとベラパミルは使いません。ランジオロールを少ない量から始めるか、ジゴキシンを使います。集中治療の指針はアミオダロンを上に置きますが、国内ではAFに適応外です</li>
+<li>心原性ショックがある：ランジオロールは禁忌です。集中治療の指針はアミオダロンを上に置きますが、国内ではAFに適応外で、循環虚脱か重篤な低血圧の患者には禁忌です（4-3）。一人で始めず、上級医と相談します</li>
+</ol>
+<p>例えば、肺炎で入室し、血圧118/70 mmHg、昇圧薬なし、LVEF 30%、心拍数145/分のAFの患者です。循環は保たれ、デルタ波もありません。LVEFが40%以下なので、ジルチアゼムとベラパミルは候補から外れます。体重60 kgなら、ランジオロールを60 µg/分（1 µg/kg/分）から始めます。始める前に、表10の禁忌に当たらないかを確かめます。<span class="src vault src-m">EHJ2024</span><span class="src vault src-m">AnnIntensiveCare2026</span><span class="src vault src-m src-e">JCS2020</span></p></div><!--/lv-wrap-->
+<div class="rd lv-wrap" data-level="basic"><figure class="fig">
+<figcaption class="fig-ttl"><span class="fig-no">図11</span><span class="fig-sep"><span hidden>. </span></span>新規発症AFの判断 — 破綻の判定、LVEFでの薬の選択、使えない場面の順に見る。</figcaption>
+<div class="nf"><div class="nf-map">
+<div class="nf-sec">まず — 破綻しているか</div>
+<div class="nf-key is-danger">AFが原因のショック、虚血、肺水腫</div><div class="nf-arr is-danger">→</div><div class="nf-val is-danger">即時の電気的除細動（I C）。誘因の是正と薬をセットで</div>
+<div class="nf-key">安定しているが150/分前後</div><div class="nf-arr">→</div><div class="nf-val">誘因の是正を先に、または並行で。落ち着かなければレートコントロール</div>
+<div class="nf-sec">薬を選ぶ — LVEFで列が変わる</div>
+<div class="nf-key">LVEF &gt;40%</div><div class="nf-arr">→</div><div class="nf-val">β遮断薬（ランジオロール）。アミオダロンと差はないが、アミオダロンは国内ではAFに適応外。心原性ショックがあれば別の列（本文の5番）</div>
+<div class="nf-key">LVEF ≤40%</div><div class="nf-arr">→</div><div class="nf-val">β遮断薬および／またはジゴキシン。ジルチアゼムとベラパミルは使わない。心原性ショックがあれば別の列（本文の5番）</div>
+<div class="nf-key">ランジオロールが効かない</div><div class="nf-arr">→</div><div class="nf-val">まず誘因に戻る。それからアミオダロンかジゴキシン。難治なら循環器へ</div>
+<div class="nf-sec">使えない場面</div>
+<div class="nf-key is-danger">WPW症候群（デルタ波）</div><div class="nf-arr is-danger">→</div><div class="nf-val is-danger">レートコントロール薬はすべて禁忌（静注アミオダロンも）。除細動へ</div>
+<div class="nf-key">発症から24時間超</div><div class="nf-arr">→</div><div class="nf-val">待てる除細動なら、3週間の抗凝固か経食道心エコーなしには行わない（III C）。破綻していれば通電が先</div>
+</div><p class="nf-foot">ESC 2024、欧州Delphiコンセンサス（Crit Care 2026）、Chest 2018総説から作図</p></div>
+<figcaption class="fig-note">略語：AF＝atrial fibrillation（心房細動）、ESC＝European Society of Cardiology（欧州心臓病学会）、LVEF＝left ventricular ejection fraction（左室駆出率）、WPW＝Wolff-Parkinson-White症候群、I、III＝推奨のクラス、C＝エビデンスレベル</figcaption>
+</figure>
+<p class="figread"><strong>図の読み方</strong> — 上から順に読みます。β遮断薬とアミオダロンのどちらが優れるかは決着していませんが、LVEF≤40%でCa拮抗薬を避ける原則は生理学的にも臨床的にも揺らぎません。赤い段は、迷ったら手を止めるべき場面です。</p></div><!--/lv-wrap-->
 <div class="rd lv-wrap" data-level="expert"><div class="tablewrap">
 <table style="--tb-n:5" class="wide tb tb-w">
 <caption>表7｜レートコントロールの薬 — <span class="ok">4つの指針の並び</span></caption>
 <thead><tr><th>場面</th><th>ESC 2024</th><th>ACC/AHA 2023</th><th>SRLF 2026（ICU）</th><th>日本循環器学会 2020</th></tr></thead>
 <tbody>
-<tr><td>心機能が保たれている</td><td>β遮断薬、ジルチアゼム、ベラパミル、ジゴキシン（LVEF&gt;40%、I B）</td><td>β遮断薬か非ジヒドロピリジン系Ca拮抗薬（EF&gt;40%、1）</td><td>ショックも心室収縮不全も無ければβ遮断薬</td><td>静注のβ遮断薬ではランジオロールがよく使われる</td></tr>
-<tr><td>心機能が低い</td><td>β遮断薬および／またはジゴキシン（LVEF≤40%、I B）</td><td>中等度以上の左室収縮不全に静注のCa拮抗薬は使わない（3：害）</td><td>ショックか心室収縮不全があればアミオダロン</td><td>LVEF 25%以上40%未満にランジオロールの静注（IIa）。少量から</td></tr>
+<tr><td>心機能が保たれている</td><td>β遮断薬、ジルチアゼム、ベラパミル、ジゴキシン（LVEF&gt;40%、I B）</td><td>β遮断薬か非ジヒドロピリジン系Ca拮抗薬（EF&gt;40%、1）</td><td>心原性ショックも心室収縮不全も無ければβ遮断薬</td><td>静注のβ遮断薬ではランジオロールがよく使われる</td></tr>
+<tr><td>心機能が低い</td><td>β遮断薬および／またはジゴキシン（LVEF≤40%、I B）</td><td>中等度以上の左室収縮不全に静注のCa拮抗薬は使わない（3：害）</td><td>心原性ショックか心室収縮不全があればアミオダロン</td><td>LVEF 25%以上40%未満にランジオロールの静注（IIa）。少量から</td></tr>
 <tr><td>重症で他が使えない</td><td>—</td><td>β遮断薬とCa拮抗薬が無効か使えない重症患者に静注アミオダロンを考慮してよい（2b）</td><td>（上の行）</td><td>静注アミオダロンは保険適用外</td></tr>
-<tr><td>ジゴキシン</td><td>第一選択の1つ</td><td>他が無効か使えないとき（2a）</td><td>第一には挙げない（安定ならβ遮断薬、ショックか収縮不全ならアミオダロンが上）</td><td>追加で使う</td></tr>
+<tr><td>ジゴキシン</td><td>第一選択の1つ</td><td>他が無効か使えないとき（2a）</td><td>第一には挙げない（どちらも無ければβ遮断薬、心原性ショックか収縮不全ならアミオダロンが上）</td><td>追加で使う</td></tr>
 <tr><td>Mg</td><td>—</td><td>標準の薬に静注Mgを足すのは妥当（2a）</td><td>系統的な投与は推奨なし</td><td>—</td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">略語：ACC/AHA＝American College of Cardiology／American Heart Association（米国心臓病学会／米国心臓協会）、EF＝ejection fraction（駆出率）、ESC＝European Society of Cardiology（欧州心臓病学会）、LVEF＝left ventricular ejection fraction（左室駆出率）、Mg＝マグネシウム、SRLF＝Société de Réanimation de Langue Française（フランス集中治療学会）、I、IIa、1、2a、2b、3＝推奨のクラス、B＝エビデンスレベル。<span class="src vault src-m">EHJ2024</span><span class="src vault src-m">JACC2023</span><span class="src vault src-m">AnnIntensiveCare2026</span><span class="src vault src-m src-e">JCS2020</span></p></div><!--/lv-wrap-->
-<p>どの指針もICUのRCTに基づく並びではありません。心機能が低いときの薬が、循環器の指針（β遮断薬かジゴキシン）と集中治療の指針（アミオダロン）で分かれることだけ覚えておけば足ります。</p>
+<p>4つの指針は、並びが少しずつ違います（表7）。どの指針もICUのRCTに基づく並びではありません。心機能が低いときの薬が、循環器の指針（β遮断薬かジゴキシン）と集中治療の指針（アミオダロン）で分かれることだけ覚えておけば足ります。</p>
 <p>ESC 2024は、LVEF&gt;40%ならβ遮断薬、ジルチアゼム、ベラパミル、ジゴキシン、LVEF≤40%ならβ遮断薬および／またはジゴキシンを第一選択としました（I B）。初期目標は安静時110/分未満（IIa B）です（表8、図11）。<span class="src vault src-m src-e">EHJ2024</span></p>
 <div class="tablewrap">
 <table class="wide tb">
@@ -5299,38 +5331,22 @@ figure.tb-cx .tb-cx-data-axis {border:0}
 </table>
 </div>
 <p class="rd-note">略語：AF＝atrial fibrillation（心房細動）、CHA₂DS₂-VA＝脳卒中リスクのスコア（心不全、高血圧、年齢、糖尿病、脳卒中の既往、血管疾患）、ESC＝European Society of Cardiology（欧州心臓病学会）、LVEF＝left ventricular ejection fraction（左室駆出率）、I、IIa、III＝推奨のクラス、B、C＝エビデンスレベル</p>
-<div class="rd lv-wrap" data-level="basic"><figure class="fig">
-<figcaption class="fig-ttl"><span class="fig-no">図11</span><span class="fig-sep"><span hidden>. </span></span>新規発症AFの判断 — 破綻の判定、LVEFでの薬の選択、使えない場面の順に見る。</figcaption>
-<div class="nf"><div class="nf-map">
-<div class="nf-sec">まず — 破綻しているか</div>
-<div class="nf-key is-danger">AFが原因のショック、虚血、肺水腫</div><div class="nf-arr is-danger">→</div><div class="nf-val is-danger">即時の電気的除細動（I C）。誘因の是正と薬をセットで</div>
-<div class="nf-key">安定しているが150/分前後</div><div class="nf-arr">→</div><div class="nf-val">誘因の是正を先に、または並行で。落ち着かなければレートコントロール</div>
-<div class="nf-sec">薬を選ぶ — LVEFで列が変わる</div>
-<div class="nf-key">LVEF &gt;40%</div><div class="nf-arr">→</div><div class="nf-val">β遮断薬（ランジオロール）かアミオダロン。差はない</div>
-<div class="nf-key">LVEF ≤40%</div><div class="nf-arr">→</div><div class="nf-val">β遮断薬および／またはジゴキシン。ジルチアゼムとベラパミルは使わない</div>
-<div class="nf-key">ランジオロールが効かない</div><div class="nf-arr">→</div><div class="nf-val">まず誘因に戻る。それからアミオダロンかジゴキシン。難治なら循環器へ</div>
-<div class="nf-sec">使えない場面</div>
-<div class="nf-key is-danger">WPW症候群（デルタ波）</div><div class="nf-arr is-danger">→</div><div class="nf-val is-danger">レートコントロール薬はすべて禁忌（静注アミオダロンも）。除細動へ</div>
-<div class="nf-key">発症から24時間超</div><div class="nf-arr">→</div><div class="nf-val">抗凝固なしでは除細動しない（III C）</div>
-</div><p class="nf-foot">ESC 2024、欧州Delphiコンセンサス（Crit Care 2026）、Chest 2018総説から作図</p></div>
-<figcaption class="fig-note">略語：AF＝atrial fibrillation（心房細動）、ESC＝European Society of Cardiology（欧州心臓病学会）、LVEF＝left ventricular ejection fraction（左室駆出率）、WPW＝Wolff-Parkinson-White症候群、I、III＝推奨のクラス、C＝エビデンスレベル</figcaption>
-</figure>
-<p class="figread"><strong>図の読み方</strong> — 上から順に読みます。β遮断薬とアミオダロンのどちらが優れるかは決着していませんが、LVEF≤40%でCa拮抗薬を避ける原則は生理学的にも臨床的にも揺らぎません。赤い段は、迷ったら手を止めるべき場面です。</p></div><!--/lv-wrap-->
 
-<p>集中治療の指針は列が違います。SRLF 2026は、レートコントロールの薬をショックも心室収縮不全もなければβ遮断薬、どちらかがあればアミオダロンとし、緊急に洞調律へ戻すなら挿管中は電気的、挿管していなければ薬理学的除細動を提案しました。ただし18推奨のうちGRADE（根拠の確実性を評価する方法）の根拠があるのは2つだけで、残る16は専門家意見です（表9）。<span class="src vault src-m src-e">AnnIntensiveCare2026</span></p>
+
+<p>集中治療の指針は列が違います。SRLF 2026は、レートコントロールの薬を、心原性ショックも心室収縮不全もなければβ遮断薬、どちらかがあればアミオダロンとしました。緊急に洞調律へ戻すときは、心原性ショックか急性肺水腫で挿管中なら電気的除細動、挿管していない急性肺水腫なら薬理学的除細動を提案しています。循環が破綻していれば、挿管していなくても同期電気ショックが先です（3-3）。ただし18推奨のうちGRADE（根拠の確実性を評価する方法）の根拠があるのは2つだけで、残る16は専門家意見です（表9）。<span class="src vault src-m src-e">AnnIntensiveCare2026</span></p>
 <div class="rd lv-wrap" data-level="expert"><div class="tablewrap">
 <table class="wide tb">
 <caption>表9｜SRLF 2026のリズムとレートの推奨 — <span class="ok">GRADEの根拠があるのは2つだけ</span></caption>
 <thead><tr><th>場面</th><th>推奨</th><th>根拠</th></tr></thead>
 <tbody>
 <tr><td>心原性ショック</td><td>レートよりリズムコントロールを優先</td><td>専門家意見</td></tr>
-<tr><td>心原性ショック、急性肺水腫で、緊急に洞調律へ戻す</td><td>挿管中なら電気的除細動、挿管していなければ薬理学的除細動</td><td>専門家意見</td></tr>
+<tr><td>心原性ショック、急性肺水腫で、緊急に洞調律へ戻す</td><td>挿管中なら電気的除細動。挿管していない急性肺水腫なら薬理学的除細動</td><td>専門家意見</td></tr>
 <tr><td>心臓術後で、低血圧、肺水腫なし</td><td>リズムでもレートでもよい（RCT 523例で入院日数、死亡に差なし）</td><td class="num">GRADE 2+</td></tr>
 <tr><td>心臓術後以外の安定例、敗血症性ショック</td><td>リズムかレートかは推奨なし</td><td>推奨なし</td></tr>
 <tr><td>リズムの薬：敗血症で重度のLV収縮不全なし</td><td>アミオダロンかプロパフェノン（RCT 209例、4-5）</td><td class="num">GRADE 2+</td></tr>
-<tr><td>リズムの薬：上記以外</td><td>アミオダロン。ショック、肺水腫では静注でローディング後に持続</td><td>専門家意見</td></tr>
-<tr><td>レートの薬：ショックも左右の心室収縮不全もない</td><td>アミオダロン、ジゴキシン、Ca拮抗薬よりβ遮断薬</td><td>専門家意見</td></tr>
-<tr><td>レートの薬：ショックか心室収縮不全がある</td><td>β遮断薬、ジゴキシン、Ca拮抗薬よりアミオダロン</td><td>専門家意見</td></tr>
+<tr><td>リズムの薬：上記以外</td><td>アミオダロン。心原性ショック、肺水腫では静注でローディング後に持続</td><td>専門家意見</td></tr>
+<tr><td>レートの薬：心原性ショックも左右の心室収縮不全もない</td><td>アミオダロン、ジゴキシン、Ca拮抗薬よりβ遮断薬</td><td>専門家意見</td></tr>
+<tr><td>レートの薬：心原性ショックか心室収縮不全がある</td><td>β遮断薬、ジゴキシン、Ca拮抗薬よりアミオダロン</td><td>専門家意見</td></tr>
 </tbody>
 </table>
 </div>
@@ -5579,11 +5595,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：CircJ2013 をもとに作図。略語：AF＝atrial fibrillation（心房細動）、LVEF＝left ventricular ejection fraction（左室駆出率）。</p>
 <p class="figread"><strong>図の読み方</strong> — 上の札が対象です。2本の棒で、2時間後に心拍数調節が成功した割合を比べます。成功の定義は下の札にあります。</p></div><!--/lv-wrap-->
 
-<p>静注アミオダロン（アンカロン注）の国内の用法は、初期急速投与125 mgを5%ブドウ糖液100 mLに入れて10分、負荷投与750 mgを5%ブドウ糖液500 mLに入れて33 mL/時で6時間、維持投与17 mL/時で合計42時間です。1日の総量は1,250 mgまで、濃度は2.5 mg/mLまでとし、可能な限り中心静脈から入れます。生理食塩液とは混ぜず（沈殿する）、ポリ塩化ビニル製の輸液セットは避けます。<span class="src ext src-m src-e">添付文書</span></p>
-<div class="box warn">
+<p>静注アミオダロン（アンカロン注）の国内の用法は、初期急速投与125 mgを5%ブドウ糖液100 mLに入れて10分、負荷投与750 mgを5%ブドウ糖液500 mLに入れて33 mL/時で6時間、維持投与17 mL/時で合計42時間です。負荷投与の6時間で入るのは約200 mL（約300 mg）で、750 mgを6時間で入れ切るのではありません。残りの液をそのまま17 mL/時で続けます。1日の総量は1,250 mgまで、濃度は2.5 mg/mLまでとし、可能な限り中心静脈から入れます。生理食塩液とは混ぜず（沈殿する）、ポリ塩化ビニル製の輸液セットは避けます。<span class="src ext src-m src-e">添付文書</span></p>
+<div class="box warn" data-level="basic">
 <span class="label">国内の添付文書とずれる</span>
+<p>適応外と禁忌は別のことです。適応外は、その病気への使用が国内で承認されていないことです。禁忌は、その状態の患者には使わないことです。新規発症AFへの静注アミオダロンは、どの患者でも適応外です。そのうえ循環虚脱か重篤な低血圧があれば、禁忌にも当たります。</p>
 <p>静注アミオダロン（アンカロン注）の国内の効能、効果は、生命に危険のある心室細動、血行動態不安定な心室頻拍で難治かつ緊急の場合と、電気的除細動抵抗性の心室細動、無脈性心室頻拍による心停止で、AFは含まれません（適応外）。禁忌に「循環虚脱又は重篤な低血圧」（心室細動、心室頻拍発作中を除く）があり、「ショックでアミオダロン静注」という推奨は国内の規制とずれます。ランジオロール（オノアクト）は手術時と手術後のAF、心機能低下例のAF、敗血症に伴うAFが国内の適応ですが、禁忌に心原性ショックがあり、敗血症と手術時、手術後の適応ではうっ血性心不全も禁忌です。<span class="src ext src-m src-e">添付文書</span></p>
 <p>当院の運用：ショックか心機能低下を伴う新規発症AFには、適応外であることを承知のうえで静注アミオダロンを使ってよいとしています。使うときはQTc（心拍数で補正したQT間隔）、K、Mgを確かめます。</p>
+<p>適応外と承知していても、添付文書の禁忌は残ります。血圧が保てない患者では、始める前に上級医と相談します。</p>
 </div>
 <h3 id="rs-s4-4">4-4. ランジオロールの使い方</h3>
 <p class="rd-lead rd-one">ランジオロールはボーラスなしで1 µg/kg/分（1γ）から始め、15〜20分ごとに1γずつ上げます。</p>
@@ -5603,6 +5621,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s4-5">4-5. 静注薬の用量</h3>
 <p class="rd-lead rd-one">用量はESC 2024の薬剤表と、欧州Delphi、観察研究のプロトコルによる値で、アミオダロンの静注は可能なら中心静脈から入れます。<span class="src vault src-m src-e">EHJ2024</span></p>
+<p>表11のアミオダロンには、始める量が2つ並びます。300 mgを30〜60分はESC 2024がAFに示す量です。125 mgを10分は国内の添付文書の量で、心室細動と心室頻拍のために定められています。国内にAFのための用量はありません。どちらを使うかは、施設の決まりと上級医に確かめます。ジルチアゼムも、0.25 mg/kgはESC 2024の量で、国内の添付文書は10 mgを約3分です（表10）。</p>
 <div class="tablewrap">
 <table class="wide tb">
 <caption>表11｜頻脈性不整脈の静注薬の用量 — <span class="ok">施設の採用薬と添付文書を優先</span></caption>
@@ -5886,7 +5905,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s4-6">4-6. 敗血症性ショックの洞性頻脈</h3>
 <p class="rd-lead rd-one">敗血症性ショックの洞性頻脈を、ランジオロールで下げにいく根拠はありません。</p>
-<p data-lead-rest="1">STRESS-L（英国40 ICU）は、持続する洞性頻脈にランジオロールを投与し、28日死亡37.1%対25.4%、90日死亡43.5%対28.6%と悪い方向を向いて早期中止されました（表12）。<span class="src vault src-m src-e">JAMA2023</span>ただし対象はAFではなく洞性頻脈で、AFのレートコントロールを否定した試験ではありません。</p>
+<p data-lead-rest="1">STRESS-L（英国40 ICU）は、持続する頻脈にランジオロールを投与し、28日死亡37.1%対25.4%、90日死亡43.5%対28.6%と悪い方向を向いて早期中止されました（表12）。<span class="src vault src-m src-e">JAMA2023</span>割り付けのときにAFだった患者は、ランジオロール群11.1%、通常治療群12.7%だけです。<span class="src vault src-m src-e">JAMA2023</span>AFのレートコントロールを確かめた試験ではないので、AFへの使用を否定する根拠にはなりません。</p>
 <div class="tablewrap">
 <table style="--tb-n:4" class="wide tb tb-w">
 <caption>表12｜STRESS-Lの結果 — <span class="ok">有効性は示されず早期中止</span></caption>
@@ -6253,8 +6272,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>心拍数が落ち着いた後の判断は、洞調律に戻すか、抗凝固をどうするか、そして退室後に誰へ何を渡すかです。どれも「急がない」方向に根拠がそろっており、代わりに「繰り返し確かめる」「記録して渡す」が仕事になります。<span class="src vault src-m">EHJ2024</span><span class="src vault src-m src-e">HTA2021</span></p>
 
 <h3 id="rs-s5-1">5-1. 自然に戻るのを待つ</h3>
-<p class="rd-lead rd-one">血行動態が安定した発症36時間未満のAF 437例を即時除細動とwait-and-see（レートコントロールして翌日に再評価）に割り付けたRACE 7 ACWASで、4週後の洞調律は91%対94%と非劣性で、待機群の69%が48時間以内に自然に止まりました。<span class="src vault src-m src-e">RACE7</span></p>
-<p>ESC 2024はこれを根拠にwait-and-seeをIIa Bとし、原因を適切に治療すれば自然に洞調律へ戻る割合を3時間で10〜18%、24時間で55〜66%、48時間で最大83%と記載しています（図16）。<span class="src vault src-m src-e">EHJ2024</span>NOAFの持続は中央値11.6〜18.1時間で、大多数は半日から1日で自然に収まります。<span class="src vault src-m src-e">HTA2021</span>「薬で数時間後に戻った」経験の多くは自然経過をなぞっただけかもしれず、数時間おきに薬を積み増すと自然経過を薬効と取り違えます。待てない循環なら3-3の同期電気ショックです。</p>
+<p class="rd-lead rd-one">血行動態が安定した発症36時間未満のAFは、すぐに除細動しなくても多くが自然に戻ります。</p>
+<p data-lead-rest="1">RACE 7 ACWAS（437例）は、待つ方法（wait-and-see：レートコントロールして翌日に再評価）と即時除細動を比べました。4週後の洞調律は待つ群91%、即時除細動群94%で、非劣性でした。待つ群の69%は、48時間以内に自然に戻っています。<span class="src vault src-m src-e">RACE7</span></p><p>ESC 2024はこれを根拠にwait-and-seeをIIa Bとし、原因を適切に治療すれば自然に洞調律へ戻る割合を3時間で10〜18%、24時間で55〜66%、48時間で最大83%と記載しています（図16）。<span class="src vault src-m src-e">EHJ2024</span>NOAFの持続は中央値11.6〜18.1時間で、大多数は半日から1日で自然に収まります。<span class="src vault src-m src-e">HTA2021</span>「薬で数時間後に戻った」経験の多くは自然経過をなぞっただけかもしれず、数時間おきに薬を積み増すと自然経過を薬効と取り違えます。待てない循環なら3-3の同期電気ショックです。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図16</span><span class="fig-sep"><span hidden>. </span></span><b>原因を治せば、新規発症の心房細動の多くは48時間以内に自然に洞調律へ戻る</b></figcaption>
 <style id="cx-arad3">.arad3 {
@@ -6497,7 +6516,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     <div class="arad3-cards">
       <div class="arad3-card arad3-card-study">
         <p class="arad3-card-title">RACE 7 ACWAS <span class="arad3-study-note">別の試験（発症36時間未満の安定した AF 437例）</span></p>
-        <p class="arad3-results">4週後の洞調律<br><span class="arad3-stat">即時除細動 <strong>91%</strong>、</span><span class="arad3-stat">wait-and-see <strong>94%</strong></span><span class="arad3-stat">（非劣性）</span></p>
+        <p class="arad3-results">4週後の洞調律<br><span class="arad3-stat">wait-and-see <strong>91%</strong>、</span><span class="arad3-stat">即時除細動 <strong>94%</strong></span><span class="arad3-stat">（非劣性）</span></p>
         <p class="arad3-result-note">待機群の<strong>69%</strong>が48時間以内に自然に止まった</p>
       </div>
       <div class="arad3-card arad3-card-caution">
@@ -6545,7 +6564,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <p class="rd-note">略語：AF＝atrial fibrillation（心房細動）、CHA₂DS₂-VA＝脳卒中リスクのスコア（心不全、高血圧、年齢、糖尿病、脳卒中の既往、血管疾患）、DOAC＝direct oral anticoagulant（直接作用型経口抗凝固薬）、ESC＝European Society of Cardiology（欧州心臓病学会）、ICU＝intensive care unit（集中治療室）、SRLF＝Société de Réanimation de Langue Française（フランス集中治療学会）、I、IIa、III＝推奨のクラス、B、C＝エビデンスレベル</p>
 <p class="rd-note">ESCの「24時間」は抗凝固なしで除細動してよいかの線、SRLFの「48時間」は除細動しない新規AFに治療的抗凝固を始めるかの線で、別の問いです（図17）。数字だけを入れ替えて覚えないようにします。</p></div><!--/lv-wrap-->
-<div class="rd lv-wrap" data-level="expert"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
+<figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図17</span><span class="fig-sep"><span hidden>. </span></span><b>ESC の「24時間」と SRLF の「48時間」は、同じ時間の線でも別の問い</b></figcaption>
 <style id="cx-arad4">.arad4 {
   --arad4-columns: minmax(0, 30fr) minmax(0, 30fr) minmax(0, 40fr);
@@ -6844,7 +6863,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 
 </figure>
-<p class="figread"><strong>図の読み方</strong> — 上の帯は除細動の前に抗凝固が要るかの線で、下の帯は治療的抗凝固を始めるかの線です。帯ごとの問いを先に読み、数字はその後に見ます。</p></div><!--/lv-wrap-->
+<p class="figread"><strong>図の読み方</strong> — 上の帯は除細動の前に抗凝固が要るかの線で、下の帯は治療的抗凝固を始めるかの線です。帯ごとの問いを先に読み、数字はその後に見ます。</p>
 <p>ACC/AHA 2023 は、敗血症の重症期の抗凝固の利益を不確か（2b）とし、抗凝固なしで除細動してよい線を48時間に置いています。<span class="src vault src-m src-e">JACC2023</span>国内の指針（JCS/JHRS 2020、2024）は CHADS₂ 1点以上で抗凝固を始め、日本独自の HELT-E₂S₂ の点数で補います。<span class="src ext src-m src-e">JArrhythm2025</span>HELT-E₂S₂ は、高血圧1、75〜84歳1、BMI 18.5未満1、持続性か永続性のAF 1、85歳以上2、脳卒中の既往2（最大7点）で数えます。ESC 2024 の CHA₂DS₂-VA の数え方は表13-1 のとおりです。</p>
 <div class="tablewrap">
 <table class="wide tb">
@@ -6916,7 +6935,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>洞性頻脈</td><td>徐々に速くなり、徐々に遅くなる。P波が先行する</td><td>原因を治す。心拍数を薬で下げない（4-6）</td></tr>
 <tr><td>発作性上室頻拍</td><td>突然始まり突然止まる。P波が見えないか、QRSの直後にある</td><td>迷走神経刺激 → ATP 5〜10 mgを急速静注（最大20 mg）→ ベラパミル5 mgかジルチアゼム10 mg</td></tr>
 <tr><td>心房粗動（2:1）</td><td>150/分前後で一定。ATPで房室伝導が落ちると鋸歯状波が見える</td><td>薬は心房細動と同じだが効きにくい。破綻していれば同期電気ショック</td></tr>
-<tr><td>多源性心房頻拍</td><td>3種類以上のP波。不規則</td><td>低酸素とCOPDの増悪の治療</td></tr>
+<tr><td>多源性心房頻拍</td><td>3種類以上のP波。規則的ではないが、紛らわしいのでここに置く</td><td>低酸素とCOPDの増悪の治療</td></tr>
 </tbody>
 </table>
 </div>
@@ -7252,7 +7271,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s6-2">6-2. 幅の広い頻拍</h3>
 <div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">幅の広い規則的な頻拍は、正体が分かるまで心室頻拍として扱います。</p>
-<p data-lead-rest="1">不安定なら同期電気ショック、同期が取れなければ非同期で通電します。<span class="src vault src-m src-e">EHJ2022</span></p>
+<p data-lead-rest="1">不安定なら同期電気ショック、同期が取れなければ非同期で通電します。<span class="src vault src-m src-e">EHJ2022</span>QRSの形が1拍ごとに変わる多形性心室頻拍が続くときは、はじめから非同期で除細動します（6-4）。<span class="src ext src-m src-e">AHA2025</span></p>
 <p>安定していても早めに止めます。循環は急に崩れうるからです。<span class="src vault src-m src-e">EHJ2022</span>上室性の可能性が高いときに限り、ATPか迷走神経刺激を試してよいとされます。正体が分からない頻拍にベラパミルを静注してはいけません。<span class="src vault src-m src-e">EHJ2022</span></p></div><!--/lv-wrap-->
 <p>薬を比べた試験では、循環が保たれた幅の広い頻拍62例のRCT（PROCAMIO）で、40分以内に止まった割合はプロカインアミド（10 mg/kgを20分）67%、アミオダロン（5 mg/kgを20分）38%で、重い心臓の有害事象は9%対41%でした（図19）。<span class="src vault src-m src-e">EHJ2017</span>ただしプロカインアミドは、重い心不全、急性心筋梗塞、末期腎不全には使いません。<span class="src vault src-m src-e">EHJ2022</span>電気的ストームの患者はこのどれかを持つことが多く、静注アミオダロンが選ばれることが多くなります。<span class="src vault src-m src-e">JACC2023ES</span></p>
 <div class="rd lv-wrap" data-level="expert"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
@@ -7544,13 +7563,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-lead rd-one">心室頻拍や心室細動が24時間に3回以上繰り返す状態を、電気的ストームと呼びます。</p>
 <p data-lead-rest="1">薬を重ねるより先に、交感神経を鎮めます。</p>
 <p>定義は、持続する心室不整脈が24時間に3回以上（5分以上あいだをあけて）起こり、そのたびに止める処置が要る状態です。<span class="src vault src-m src-e">EHJ2022</span>多くは器質的心疾患があり、ICD（implantable cardioverter-defibrillator：植込み型除細動器）が入っている患者に起こります。誘因が見つかるのは少数ですが、虚血、心不全の悪化、発熱、QTを延ばす薬、低Kと高K、低Mg、甲状腺を探します。<span class="src vault src-m src-e">JACC2023ES</span></p>
-<p>治療の柱は、抗不整脈薬、交感神経の遮断、鎮静、循環の補助の4つで、重さに合わせて段を上げます（表17）。<span class="src vault src-m src-e">JACC2023ES</span>ICDが何度も作動すると、痛みと恐怖が交感神経を刺激して次の発作を呼びます。マグネットを当てると頻拍の検出と治療だけが止まり、ペーシングは続きます。体外式の除細動パッドは全例に貼っておきます。<span class="src vault src-m src-e">JACC2023ES</span></p>
+<p>治療の柱は、抗不整脈薬、交感神経の遮断、鎮静、循環の補助の4つです。1つずつ順に試すのではなく、4本を並べて進め、重さに合わせて段を上げます（表17）。<span class="src vault src-m src-e">JACC2023ES</span>ICDが何度も作動すると、痛みと恐怖が交感神経を刺激して次の発作を呼びます。マグネットを当てると頻拍の検出と治療だけが止まり、ペーシングは続きます。体外式の除細動パッドは全例に貼っておきます。<span class="src vault src-m src-e">JACC2023ES</span></p>
 <div class="tablewrap">
 <table style="--tb-n:4" class="wide tb tb-w">
 <caption>表17｜電気的ストームの治療 — <span class="ok">4つの柱を重さに合わせて上げる</span></caption>
 <thead><tr><th>柱</th><th>最初の段</th><th>足す段</th><th>それでも繰り返すとき</th></tr></thead>
 <tbody>
-<tr><td>抗不整脈薬</td><td>静注アミオダロン</td><td>リドカインを足す</td><td>プロカインアミド（3番目）</td></tr>
+<tr><td>抗不整脈薬</td><td>静注アミオダロン</td><td>リドカインを足す</td><td>プロカインアミド（海外の並びで3番目。国内ではアミオダロン注射剤の投与中は禁忌）</td></tr>
 <tr><td>交感神経の遮断</td><td>経口のβ遮断薬（プロプラノロールが勧められる）</td><td>超短時間作用型の静注β遮断薬（エスモロール、ランジオロール）</td><td>星状神経節ブロック</td></tr>
 <tr><td>鎮静</td><td>ベンゾジアゼピン</td><td>デクスメデトミジン</td><td>挿管して全身麻酔</td></tr>
 <tr><td>循環の補助</td><td>昇圧薬と強心薬は最小量</td><td>—</td><td>機械的循環補助（VA-ECMOなど）</td></tr>
@@ -7562,8 +7581,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>繰り返す単形性の心室頻拍は、カテーテルアブレーションの相談を早めます。長く生き延びた後の見通しは厳しく、心不全の専門家と緩和ケアの関わりが要ります。<span class="src vault src-m src-e">JACC2023ES</span></p>
 
 <h3 id="rs-s6-4">6-4. QT延長とTdP</h3>
-<p class="rd-lead rd-one">形がねじれる頻拍を見たら、止まった後の心電図でQTを測ります。</p>
-<p data-lead-rest="1">TdP（torsade de pointes）は、QTが延びた心臓に起こる多形性の心室頻拍で、QRSの向きがねじれるように入れ替わります。<span class="src vault src-m src-e">Circ2010</span></p>
+<p class="rd-lead rd-one">ねじれる頻拍が続いていれば、同期させずにすぐ除細動します。</p>
+<p data-lead-rest="1">止まったら12誘導でQTを測ります。QTの延長が分かっているか疑うときは、並行して硫酸Mg 2 gを静注します。<span class="src ext src-m src-e">AHA2025</span>TdP（torsade de pointes）は、QTが延びた心臓に起こる多形性の心室頻拍で、QRSの向きがねじれるように入れ替わります。<span class="src vault src-m src-e">Circ2010</span></p>
 <p>QT の測り方（接線法）と補正の式の違いは、<a href="https://hiro-oka.github.io/icu-masterclass/resident-ecg/#rs-s2-9">心電図の読み方 2-9</a> にまとめています。</p>
 <p>始まり方には型があります。期外収縮（短い）のあとに代償性の休止（長い）が来て、次の期外収縮がT波の頂点近くに落ちます（短い）。休止の直後の拍で、QTとT-U波のゆがみが強まります（図20）。<span class="src vault src-m src-e">Circ2010</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig cx-arrhy" data-mo="none" data-duration="5800">
@@ -7661,13 +7680,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>危険因子</td><td>高齢、女性、心疾患、低K、低Mg、腎障害、肝障害、徐脈と休止、QTを延ばす薬の重なり</td></tr>
 <tr><td>前ぶれ</td><td>QTc 500 ms超、薬の前より60 ms以上の延長、休止の後で強まるT-U波のゆがみ、目で見えるT波の交代、心室期外収縮と連発</td></tr>
 <tr><td>前ぶれへの対応</td><td>薬を止める、KとMgを補う、徐脈と休止を防ぐ、除細動器をそばに置く、検査のための移動を控える</td></tr>
-<tr><td>起きたとき</td><td>電気ショック（止まらないとき）、硫酸Mg 2 gを静注、一時的ペーシングで70/分超、Kの補正</td></tr>
+<tr><td>起きたとき</td><td>止まらなければ電気ショック（同期させない）、硫酸Mg 2 gを静注、一時的ペーシングで70/分超、Kの補正</td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">略語：K＝カリウム、Mg＝マグネシウム、QTc＝心拍数で補正したQT間隔、TdP＝torsade de pointes（トルサード・ド・ポアント）、T-U波＝T波とU波がつながった波<span class="src vault">Circ2010</span></p></div><!--/lv-wrap-->
 <p>前ぶれに気づいたら、原因の薬を止め、KとMgを補い、徐脈と休止を防ぎ（必要なら一時的ペーシング）、除細動器をすぐ使える所に置きます。<span class="src vault src-m src-e">Circ2010</span></p>
-<p>起きたら、止まらないか心室細動に移れば直ちに電気ショックです。硫酸Mg 2 gを静注します（血清Mgが正常でも使う）。国内の指針は30〜40 mg/kg（体重60 kgで2 g）を5〜10分で入れ、効けば3〜20 mg/分で持続するとしています。<span class="src vault src-m">JCS2020</span><span class="src vault src-m src-e">Circ2010</span>休止が引き金のときは、一時的ペーシングで心拍数を70/分より速く保ちます。<span class="src vault src-m src-e">Circ2010</span>ペーシングまでのつなぎにはイソプロテレノール0.5〜5 µg/分を使います（心拍数100/分を目標。先天性が疑われるときは悪くしうる）。<span class="src vault src-m src-e">JCS2020</span>Kは4.5〜5 mmol/Lを狙ってよいとされますが、根拠は弱いものです（IIb）。<span class="src vault src-m src-e">Circ2010</span></p>
+<p>起きたら、止まらないか心室細動に移れば、直ちに電気ショックです（同期させない）。硫酸Mg 2 gを静注します（血清Mgが正常でも使う）。国内の指針は30〜40 mg/kg（体重60 kgで2 g）を5〜10分で入れ、効けば3〜20 mg/分で持続するとしています。<span class="src vault src-m">JCS2020</span><span class="src vault src-m src-e">Circ2010</span>休止が引き金のときは、一時的ペーシングで心拍数を70/分より速く保ちます。<span class="src vault src-m src-e">Circ2010</span>ペーシングまでのつなぎにはイソプロテレノール0.5〜5 µg/分を使います（心拍数100/分を目標。先天性が疑われるときは悪くしうる）。<span class="src vault src-m src-e">JCS2020</span>Kは4.5〜5 mmol/Lを狙ってよいとされますが、根拠は弱いものです（IIb）。<span class="src vault src-m src-e">Circ2010</span></p>
 <p>アミオダロンによるQT延長は、ほかの薬によるQT延長よりTdPを起こしにくいとされます。<span class="src vault src-m src-e">Circ2010</span>それでも、QTが延びた多形性の頻拍にアミオダロンを足しません。心房細動のQTcはR-R間隔が拍ごとに変わるので測りにくく、最短と最長のR-R間隔でそれぞれQTcを出して平均する方法があります。<span class="src vault src-m src-e">Circ2010</span></p>
 <details class="rd-ev" open data-level="expert"><summary>根拠を見る</summary>
 <p>入室の後に新しくQT延長が出た患者は死亡が多いものの、重症度で調整すると独立した関連は消えます。<span class="src vault src-m src-e">CritCare2019QT</span>QTcは重症度の目印として読み、K、Mg、腎機能とQT延長薬の棚卸しにつなげます。数値と入室時の読み方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-ecg/#rs-s5-4">心電図の読み方 5-4</a>にあります。</p>
@@ -7982,7 +8001,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-s7-3">7-3. ブロックの高さ</h3>
 <p class="rd-lead rd-one">同じ房室ブロックでも、止まっている場所が房室結節か、その下かで、危なさが違います（表20）。</p>
 <p>房室ブロックの型と、脚ブロックと枝ブロックの心電図の読み方は、<a href="https://hiro-oka.github.io/icu-masterclass/resident-ecg/#s4">心電図の読み方 §4</a> にまとめています。</p>
-<p>房室結節のことが多いのは、Mobitz I型（Wenckebach）でQRSが狭いとき、PRが0.30秒を超える1度房室ブロックでQRSが狭いときです。<span class="src vault src-m src-e">ACC2018</span>結節より下（ヒス束、脚）を考えるのは、Mobitz II型、QRSの幅が広い補充調律、2:1でQRSが広いときです。高度と完全房室ブロックは結節より下の障害で、突然死に進みえます（7-5）。<span class="src vault src-m src-e">JACC2017</span></p>
+<p>房室結節のことが多いのは、Mobitz I型（Wenckebach）でQRSが狭いとき、PRが0.30秒を超える1度房室ブロックでQRSが狭いときです。<span class="src vault src-m src-e">ACC2018</span>結節より下（ヒス束、脚）を考えるのは、Mobitz II型、QRSの幅が広い補充調律、2:1でQRSが広いときです。高度と完全房室ブロックは、結節でも結節より下でも起こります。結節より下なら突然死に進みえます（7-5）。<span class="src vault src-m src-e">JACC2017</span></p>
 <div class="rd lv-wrap" data-level="basic"><div class="tablewrap">
 <table class="wide tb">
 <caption>表20｜ブロックの高さ — <span class="ok">心電図で分ける</span></caption>
@@ -8034,7 +8053,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 </div>
 <p class="rd-note">略語：PM＝pacemaker（ペースメーカー）、TCP＝transcutaneous pacing（経皮ペーシング）、TVP＝transvenous pacing（経静脈ペーシング）</p>
-<p>「とりあえずTVPを入れてから考える」が常に正しいわけではありません。不可逆と判断され恒久植込みができるなら、一時ペーシングを経ずに恒久システムへ進むほうがよい場合があり、TVPの使用自体が将来の植込みデバイス感染のリスク因子です。<span class="src vault src-m src-e">JACC2017</span>恒久PMの適応ではSNDとAVBで症状の重みが違い、SNDは症状との相関がなければ原則適応にならない一方、高度、完全房室ブロックは結節下の障害で突然死に進みうるため無症候でも適応になります。<span class="src vault src-m src-e">JACC2017</span></p>
+<p>「とりあえずTVPを入れてから考える」が常に正しいわけではありません。不可逆と判断され恒久植込みができるなら、一時ペーシングを経ずに恒久システムへ進むほうがよい場合があり、TVPの使用自体が将来の植込みデバイス感染のリスク因子です。<span class="src vault src-m src-e">JACC2017</span>恒久PMの適応ではSNDとAVBで症状の重みが違い、SNDは症状との相関がなければ原則適応にならない一方、高度、完全房室ブロックは結節下の障害なら突然死に進みうるため、無症候でも適応になります。<span class="src vault src-m src-e">JACC2017</span></p>
 <p class="rd-note">変時性不全は、最大運動時に年齢予測最大心拍数の70%、または100/分に届かない状態です。<span class="src vault src-m src-e">JACC2017</span>安静時の心拍数が正常でも、離床や発熱で心拍数が追いつかない患者がこれに当たります。</p>
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
@@ -8044,6 +8063,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <!--eh+--><div class="eh-chap-open"><div class="eh-chap-h"><span class="eh-chap-n" aria-hidden="true">08</span><div><div class="eh-chap-k">PART 2 ｜ BRADYCARDIA</div><!--/eh+--><h2 id="s8"><span class="no">§8</span>徐脈の薬、TCP、TVP</h2><!--eh+--></div></div><div class="eh-take eh-nophoto"><div class="eh-take-b"><div class="eh-take-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>この章の3つ</div><ol><li><div><b>TCPとTVPは順番に両方を使う</b><span>競合する選択肢ではない</span></div></li><li><div><b>TCPは数分で、TVPは数日の橋</b><span>TCPは長くは使えず、TVPは手技が要る</span></div></li><li><div><b>アトロピンが無効なら時間を買う</b><span>低灌流があれば、TCPかドパミンかアドレナリンでつなぐ</span></div></li></ol></div></div></div><!--/eh+-->
 
 <p>TCPとTVPは競合する選択肢ではなく、多くの症例で順番に両方を使います。TCPは数分で立ち上がる代わりに長くは使えず、TVPは手技が要る代わりに数日の橋をかけられます。<span class="src ext src-m">ESC2021</span><span class="src ext src-m src-e">AHA2025</span></p>
+<p>徐脈の患者を受け持ったら、自分で見て報告するのは次の4つです。薬もペーシングも、ここから始まります。</p>
+<ul>
+<li>循環：脈が触れるか、表1の5項目があるか</li>
+<li>原因：血液ガスのK、薬歴、虚血（表21）</li>
+<li>ブロックの高さ：Mobitz II型か、QRSの幅が広いか。当てはまればパッドを先に貼ります（7-3）</li>
+<li>ペーシング中なら：自己脈、捕捉、昨日と今日の閾値、抜去の予定（9-4の最後に報告の例があります）</li>
+</ul>
+<p>8-1から8-3は、当直で自分の手が動く所です。8-4と8-5は、リードを入れる術者の手順です。初めて読むときは、何を測り、翌日に何と比べるかが分かれば足ります。</p>
 
 <h3 id="rs-s8-1">8-1. 進める順番と適応</h3>
 <p class="rd-lead rd-one">低灌流があってアトロピンが無効なら、TCPか、ドパミンかアドレナリン（併用も可）で時間を買います。</p>
@@ -8083,6 +8110,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">ペーシングの準備が整うまでの数分は、薬でつなぎます（表24）。</p>
 <p data-lead-rest="1">アトロピンは症状のある徐脈の最初の薬（IIa）で、1 mgを静注し、3〜5分ごとに繰り返して合計3 mgまで使います（AHA 2025。添付文書と ERC 2025 は 0.5 mg）。心移植後の患者にはアトロピンを使いません。<span class="src vault src-m src-e">ACC2018</span></p>
 <p>効かなければβ刺激薬（IIb）に進みます。ドパミンは5〜20 µg/kg/分（5で始め、2分ごとに5ずつ上げる。20を超えると血管収縮と不整脈）、アドレナリンは2〜10 µg/分か0.1〜0.5 µg/kg/分、イソプロテレノールは20〜60 µgを静注するか1〜20 µg/分で持続します（虚血性の胸痛に注意）。<span class="src vault src-m src-e">ACC2018</span></p></div><!--/lv-wrap-->
+<p>アドレナリンの2つの量は、単位を変えただけの同じ範囲ではありません。体重60 kgなら、0.1〜0.5 µg/kg/分は6〜30 µg/分で、2〜10 µg/分より多くなります。指示を受けたら、µg/分かµg/kg/分かを必ず確かめます。</p>
 <p>薬の中毒なら拮抗薬を先に考え、重い症状があればペーシングの準備を同時に進めます。下壁梗塞に伴う2度、3度の房室ブロックにはアミノフィリン250 mgの静注（IIb）、心移植後と脊髄損傷の徐脈にはアミノフィリン6 mg/kgを100〜200 mLの輸液に入れて20〜30分で入れる方法があります。<span class="src vault src-m src-e">ACC2018</span></p>
 <div class="tablewrap">
 <table style="--tb-n:4" class="wide tb tb-w">
@@ -8123,7 +8151,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>手順ごとの注意と、捕捉を動脈圧で確かめる図は<a href="https://hiro-oka.github.io/icu-masterclass/resident-tachy-brady/#rs-s5-6">頻脈・徐脈の初期対応 5-6</a>にあります。</p>
 
 <h3 id="rs-s8-4">8-4. TVPの入れ方</h3>
-<p class="rd-lead rd-one">ESC 2021がTVPの入れ方として挙げるのは3つです（表25）。<span class="src ext src-m src-e">ESC2021</span></p>
+<p class="rd-lead rd-one">ここからは術者の手順で、ESC 2021が入れ方として挙げるのは3つです（表25）。<span class="src ext src-m src-e">ESC2021</span></p>
 <ol>
 <li>透視のガイドで入れることが多く、エコーのガイドでも入れられる</li>
 <li>半硬性よりバルーン先端のカテーテルのほうが入れやすく、安定し、安全</li>
@@ -8243,11 +8271,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="figread"><strong>図の読み方</strong> — 矢印の先の明るい線がリードです。右房から右室へ入り、右室の心尖部に向かっているかを見ます。</p>
 <p>エコーで右室の中に見えても、先端が壁に触れているとは限りません。右室に見えたリードのうち捕捉できたのは62%という報告があります。<span class="src vault src-m src-e">UltrasoundJ2019</span>そこで心腔内心電図を見ます。先端が心内膜に触れるとSTが上がります（current of injury、下の段落）。</p>
 <p>入った後は、ペーシングしたQRSが左脚ブロック型になることを確かめます。右脚ブロック型なら、中隔を越えて左室に入ったか冠静脈洞に入った可能性があり、エコーで位置を見直します。終わったら肺エコーで気胸を見ます。<span class="src vault src-m src-e">UltrasoundJ2019</span>エコーで内頸静脈から入れた113例と、透視で大腿静脈から入れた90例を比べた研究では、ペーシング開始までの時間は22分対43分で、感染と穿刺部の血腫も少なくなりました。<span class="src vault src-m src-e">UltrasoundJ2019</span></p>
-<p>極性は遠位（tip）が陰極（−）、近位（ring）が陽極（＋）です。コネクタの色は製品やアダプタで違うので、「赤＝＋、白＝−」を暗記のルールにせず、現物の表示で確かめます。単極の心内電位図で振幅が大きくSTが上がっていれば（current of injury）心筋に接触しており、それが陽性に変わっていくなら浮いているか穿孔を疑います。<span class="src vault src-m src-e">JACC2017</span></p>
+<p>極性は遠位（tip）が陰極（−）、近位（ring）が陽極（＋）です。コネクタの色は製品やアダプタで違うので、「赤＝＋、白＝−」を暗記のルールにせず、現物の表示で確かめます。波形の判読は術者がします。単極の心内電位図で振幅が大きくSTが上がっていれば（current of injury）心筋に接触しており、それが陽性に変わっていくなら浮いているか穿孔を疑います。<span class="src vault src-m src-e">JACC2017</span></p>
 
 <h3 id="rs-s8-5">8-5. TVPの立ち上げ</h3>
 <p class="rd-lead rd-one">TVPは「つなぐ→動かす→閾値と安全域→検証と固定」の4段12ステップで立ち上げます（表26）。</p>
-<p data-lead-rest="1">急いでいるときに省かれるのが決まって閾値と検証の段で、「翌日、昨日の閾値が分からない」事故はすべてここで生まれます。</p>
+<p data-lead-rest="1">急いでいるときに省かれるのが決まって閾値と検証の段で、飛ばすと翌日に「昨日の閾値が分からない」ことになります。</p>
+<div class="rd lv-wrap" data-level="basic"><p>先に、2つのつまみの向きを押さえます。OUTPUTは心臓を刺激する強さで、mAを上げるほど強くなります。SENSITIVITYは自己の心拍を拾う細かさで、mVの数字を小さくするほど小さい電位まで拾います。</p>
+<p>安全域は、測った境目から余裕を取ることです。捕捉閾値が1.5 mAなら、OUTPUTは3〜4.5 mAに置きます。感知閾値が8 mVなら、SENSITIVITYは4 mV以下に置きます。自己の電位が少し小さくなっても拾えるからです。自己の心拍が無ければ、感知閾値は測れません。出力をmAでなくVで示す機種もあります（つまみは9-1、測り方は9-2）。</p></div><!--/lv-wrap-->
 <div class="rbarrhy-step" id="rbarrhy-t17">
 <div class="tablewrap">
 <table style="--tb-n:4" class="wide tb tb-w">
@@ -8262,8 +8292,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr data-ph="2"><td class="tb-nc">6</td><td>captureを確かめる</td><td>spikeにQRSが続くか</td></tr>
 <tr data-ph="3"><td rowspan="4">3 閾値と安全域</td><td>7</td><td>捕捉閾値を測る</td><td>翌日に比べる基準</td></tr>
 <tr data-ph="3"><td class="tb-nc">8</td><td>OUTPUTを閾値の2〜3倍に</td><td>安全域</td></tr>
-<tr data-ph="3"><td class="tb-nc">9</td><td>感知閾値を確かめる</td><td>自己の電位の大きさを知る</td></tr>
-<tr data-ph="3"><td class="tb-nc">10</td><td>SENSITIVITYに安全域を取る（1/2以下）</td><td>アンダーセンシングを防ぐ</td></tr>
+<tr data-ph="3"><td class="tb-nc">9</td><td>感知閾値を確かめる。測るときに下げたRATEとOUTPUTを、必ず元の設定に戻す</td><td>自己の電位の大きさを知る</td></tr>
+<tr data-ph="3"><td class="tb-nc">10</td><td>SENSITIVITYを感知閾値の1/2以下に（mVを小さく）</td><td>アンダーセンシングを防ぐ</td></tr>
 <tr data-ph="4"><td rowspan="2">4 検証と固定</td><td>11</td><td>mechanical captureを確かめる</td><td>ここを飛ばすと事故になる</td></tr>
 <tr data-ph="4"><td class="tb-nc">12</td><td>設定を固定し、記録する</td><td>翌日に比べる基準になる</td></tr>
 </tbody>
@@ -8662,6 +8692,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>捕捉閾値：OUTPUTを少しずつ下げ、spikeの後にQRSが出なくなる点を見る→上げて安定して捕捉する最小値を閾値とし、OUTPUTを閾値の2〜3倍にする</li>
 <li>感知閾値：自己心拍がある状態でRATEを自己心拍数より低くし、OUTPUTを最小にする</li>
 <li>SENSITIVITYのmVを少しずつ上げ（感度を下げ）、感知しなくなる点を見る→少し戻して感知する値を閾値とし、SENSITIVITYを閾値の1/2以下にする</li>
+<li>感知閾値を測り終えたら、下げたRATEとOUTPUTをすぐ元の設定に戻す</li>
 <li>測った閾値、出力、感度と日時を記録し、翌日の比較の基準にする</li>
 </ol>
 </div>
@@ -8708,14 +8739,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>測った値からOUTPUTとSENSITIVITYを出す計算と、確かめ方ごとの強みと弱みは<a href="https://hiro-oka.github.io/icu-masterclass/pacemaker/#thresh">ペースメーカーの教材（閾値の章）</a>にあります。</p>
 
 <h3 id="rs-s9-3">9-3. トラブルの切り分け</h3>
-<p class="rd-lead rd-one">トラブルは、現象から次の一手を1対1で決めます（表28）。</p>
-<p data-lead-rest="1">spikeが出なければ電源と電池と接続を見ます。spikeの後にQRSが出なければ、OUTPUTとリードの位置と代謝を見ます。自己QRSの後にもspikeが出ればアンダーセンシング、徐脈なのにspikeが止まればオーバーセンシングです。</p>
+<p class="rd-lead rd-one">トラブルでは、まず脈を確かめ、次に現象から原因を絞ります（表28）。</p>
+<p data-lead-rest="1">脈が無ければ、切り分けより蘇生が先です（9-2）。spikeが出なければ電源と電池と接続を見ます。ノイズを自己の心拍と数えて刺激が止まっていることも、モニタに映っていないだけのこともあります。spikeの後にQRSが出なければ、OUTPUTとリードの位置と代謝を見ます。自己QRSの後にもspikeが出ればアンダーセンシング、徐脈なのにspikeが止まればオーバーセンシングです。</p>
 <div class="rd lv-wrap" data-level="basic"><div class="tablewrap">
 <table style="--tb-n:4" class="wide tb tb-w">
 <caption>表28｜トラブルの切り分け — <span class="ok">現象から次の一手へ</span></caption>
 <thead><tr><th>現象</th><th>何が起きているか</th><th>最初に確かめるもの</th><th>次の一手</th></tr></thead>
 <tbody>
-<tr><td>spikeが出ない</td><td>ペーシング不全</td><td>電源、電池、RATEの設定、接続</td><td>接続を締め直す／もう1台に載せ替えて電池を交換</td></tr>
+<tr><td>spikeが出ない</td><td>ペーシング不全。オーバーセンシングのこともある</td><td>電源、電池、RATEの設定、接続、モニタの設定</td><td>接続を締め直す／もう1台に載せ替えて電池を交換</td></tr>
 <tr><td>spikeの後にQRSがない</td><td>捕捉不全</td><td>OUTPUT、リード位置、代謝異常</td><td>OUTPUTを上げる／リード位置の調整／高K、アシドーシスの是正</td></tr>
 <tr><td>自己QRSの後もspike</td><td>アンダーセンシング</td><td>自己電位の大きさ</td><td>mVを下げる（感度を上げる）</td></tr>
 <tr><td>徐脈なのにspikeが止まる</td><td>オーバーセンシング</td><td>ノイズ、電磁干渉、筋電位</td><td>mVを上げる（感度を下げる）／干渉源を切る</td></tr>
@@ -8726,7 +8757,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-note">略語：mV＝ミリボルト、QRS＝心室の興奮を表す心電図の波、SpO₂＝経皮的動脈血酸素飽和度</p></div><!--/lv-wrap-->
 <p>「昨日は3 mAだったのに今日は10 mA要る」ときは、出力を上げ続けません。リードの移動（胸部X線）、接続不良、断線、心筋穿孔（心エコーで心嚢液）を先に除き、並行して虚血、高K血症、アシドーシスを探します。<span class="src vault src-m src-e">JACC2017</span></p>
 <p>ICUのTVPは、右室に1本のVVIが基本です。洞調律の患者を心室だけでペーシングすると房室同期が失われ、心拍数が目標どおりでも血圧が下がります（ペースメーカー症候群）。</p>
-<p>「paced QRSはあるが血圧が出ない」ときは、次の4つに分けて1つずつ潰します（図28）。原因が分からないまま出力を上げ続けるのが最悪の対応です。</p>
+<p>「paced QRSはあるが血圧が出ない」ときは、最初に脈を触れます。触れなければPEAとして胸骨圧迫を始めます。そのうえで、次の4つに分けて1つずつ潰します（図28）。原因が分からないまま出力を上げ続けるのが最悪の対応です。</p>
 <ol>
 <li>そもそもmechanical captureしていない</li>
 <li>捕捉しているが拍出が出ない循環の問題（タンポナーデ、大出血、緊張性気胸、肺塞栓）</li>
@@ -9048,10 +9079,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <span id="s11"></span><span id="rs-s11-1"></span><span id="rs-s11-2"></span><span id="rs-s11-3"></span><span id="rs-s11-4"></span>
 <h3 id="rs-s9-4">9-4. 毎日の確認と抜去</h3>
 <div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">毎日することは4つです。</p>
-<p data-lead-rest="1">帰室直後のモニタの設定、定時の確認、電池の交換、抜去の計画です。確認の間隔と記録の形は施設の手順に従います。<span class="src ext src-m">ESC2021</span><span class="src ext src-m src-e">添付文書</span></p>
+<p data-lead-rest="1">帰室直後のモニタの設定、定時の確認、電池の残量の確認、抜去の計画です。確認の間隔と記録の形は施設の手順に従います。<span class="src ext src-m">ESC2021</span><span class="src ext src-m src-e">添付文書</span></p>
 <p>生体情報モニタのフィルタが効いたままだと、spikeが波形処理で削られて見えなくなることがあります。帰室後すぐに、フィルタ機能をオフ、ペーシング感知機能をオンにします（恒久PMの植込み直後も同じです）。</p>
 <p>搬送中もモニタリングを切らしません。「spikeが出ていません」と報告する前に、まずモニタの設定を疑います。</p>
-<p>電池は、別の本体へ載せ替えてから交換します。電池を抜いてもペーシングが続くことがあるためです。<span class="src ext src-m src-e">添付文書</span></p></div><!--/lv-wrap-->
+<p>電池を交換するときは、先に別の本体へ載せ替えます。電池を抜いてもペーシングが続くことがあるためです。<span class="src ext src-m src-e">添付文書</span></p></div><!--/lv-wrap-->
 <p>ESC 2021は、TVPはできれば避け、要るときもリードを置く期間をできるだけ短くするよう勧めています。恒久PMの基準を満たすなら、植込みを遅らせません。長く要るなら、能動固定リードを外部のジェネレータにつなぐ「一時的PPM」への切り替えが選択肢です（IIa C）。漫然と置き続けず、毎日「今日抜けないか」を考えます。<span class="src ext src-m src-e">ESC2021</span></p>
 <p>米国の全国入院データ（TVP 36万例超）では、タンポナーデ0.6%、気胸0.9%、心膜以外の出血2.4%で、タンポナーデが起きると院内死亡は約5倍でした。<span class="src ext src-m src-e">Metkus Chest2019</span>一方、スコーピングレビュー（32研究、4,546例）では、合併症の加重平均は36.7%、重いものは10.2%で、2010年以降の研究でも22.9%でした。内訳は機器に関するもの21.0%（捕捉と感知の不全9.5%、入れ直し5.4%、リードのずれ4.5%）、不整脈5.6%、感染4.8%、心臓の穿孔1.6%で、TVPの後に恒久ペースメーカーが要ったのは64.2%です。<span class="src vault src-m src-e">NHJ2019</span>全国データの0.6%、0.9%、2.4%は病名コードで拾える重い合併症だけで、レビューは捕捉の不全やリードのずれまで数えた値です。毎日の現場で多いのは、捕捉と感知の不全とリードのずれです。今夜あなたが入れる患者は後者に近いと考えます。一時的ペースメーカーの使用は、将来の植込みデバイス感染のリスク因子でもあります。<span class="src vault src-m src-e">JACC2017</span></p>
 <p>回診では「ペーシング入っています、問題ありません」ではなく、「自己脈は◯◯、依存度は◯◯、閾値は昨日◯ mA→今日◯ mA、出力◯ mA、抜去予定は◯日（理由）」と報告します。閾値の推移と抜去予定日が入っていない報告は、報告になっていません。</p>
@@ -9077,8 +9108,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <caption>表29｜頻脈性不整脈の7つの落とし穴</caption>
 <thead><tr><th>#</th><th>間違い</th><th>なぜ起きる／どう防ぐ</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>STRESS-Lを「β遮断薬禁止」と読む</td><td>否定したのは敗血症性ショックの洞性頻脈で、AFのレートコントロールではない（4-6）</td></tr>
-<tr><td>2</td><td>「洞調律に戻った」で仕事を終える</td><td>レート達成後24時間で59〜80%が再頻脈。薬を積み増す前に誘因を見に行く（5-3）</td></tr>
+<tr><td>1</td><td>STRESS-Lを「β遮断薬禁止」と読む</td><td>支持しなかったのは敗血症性ショックの頻脈への使用。AFの患者は1割ほどで、AFのレートコントロールを確かめた試験ではない（4-6）</td></tr>
+<tr><td>2</td><td>「洞調律に戻った」で仕事を終える</td><td>洞調律に戻した後24時間で36〜70%がAFへ戻る。レートを達成した後も59〜80%が再頻脈。薬を積み増す前に誘因を見に行く（5-3）</td></tr>
 <tr><td>3</td><td>心臓外科の術後AFと一般ICUのNOAFを混ぜる</td><td>心臓外科は30〜50%と頻度が違い、予防のアミオダロンという別の推奨がある（10-3）</td></tr>
 <tr><td>4</td><td>モニタを見ていないので見逃す</td><td>AFは無症候が多く、鎮静下ではさらに分からない。診断の59%は持続モニタ（2-2）</td></tr>
 <tr><td>5</td><td>プロパフェノンを「速いから」で持ち込む</td><td>Balik試験の安全性はEF&gt;35%、ノルアドレナリン低用量の枠の中だけ（4-5）</td></tr>
@@ -9101,7 +9132,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <caption>表30｜一時ペーシングの7つの落とし穴</caption>
 <thead><tr><th>#</th><th>落とし穴</th><th>なぜ起きるか／どう防ぐか</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>心停止でデバイスに気を取られて手が止まる</td><td>普通に胸骨圧迫し、普通に除細動する。paced QRSがあっても脈がなければPEA</td></tr>
+<tr><td>1</td><td>心停止でデバイスに気を取られて手が止まる</td><td>普通に胸骨圧迫し、心室細動か無脈性心室頻拍なら普通に除細動する。paced QRSがあっても脈がなければPEAで、除細動の対象ではない</td></tr>
 <tr><td>2</td><td>距離の数字を混同する</td><td>植込み型と除細動パッドは8 cm／REOCOR Sのリードとパドルは10 cm／リードと電気メスは15 cm<span class="src ext">添付文書</span></td></tr>
 <tr><td>3</td><td>「ICDにマグネット→VOO」と誤解する</td><td>ICDへのマグネットは頻拍治療を止めるだけで、徐脈ペーシングは通常変わらない</td></tr>
 <tr><td>4</td><td>VVIで「効いているのに血圧が下がる」を見逃す</td><td>レートが目標どおりでも、ペースメーカー症候群を疑う（9-3）</td></tr>
@@ -9178,7 +9209,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Van Gelder IC, Rienstra M, Bunting KV, et al. Eur Heart J. 2024;45(36):3314-3414（2024 ESC心房細動ガイドライン）</li>
 <li>Joglar JA, Chung MK, Armbruster AL, et al. J Am Coll Cardiol. 2024;83(1):109-279（2023 ACC/AHA/ACCP/HRS心房細動ガイドライン）</li>
 <li>Labbé V, Aissaoui N, Asfar P, et al. Ann Intensive Care. 2026;16:100159（フランス集中治療学会 SRLF・ICU成人の心房細動管理ガイドライン・18推奨中16が専門家意見）</li>
-<li>Whitehouse T, et al. JAMA. 2023（STRESS-L・敗血症性ショックの洞性頻脈へのランジオロール）</li>
+<li>Whitehouse T, et al. JAMA. 2023（STRESS-L・敗血症性ショックの頻脈へのランジオロール）</li>
 <li>Rehberg S, Frank S, Černý V, et al. Intensive Care Med. 2024;50:1622-1634（Landi-SEP・敗血症性ショックの持続頻脈へのランジオロール・RCT 196例）</li>
 <li>Tang Z, Sun Q, Xu J, Yang Y, Peng F. Crit Care Med. 2026;54(2):324-334（敗血症のエスモロール対ランジオロール・ネットワークメタ解析・10 RCT 1,035例）</li>
 <li>Balik M, Maly M, Brozek T, et al. Intensive Care Med. 2023;49:1283-1292（プロパフェノン vs アミオダロンRCT・209例）</li>

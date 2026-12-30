@@ -2593,7 +2593,7 @@ figure.pk-r2 {background:var(--bg);color:var(--fg);text-align:start;
 }
 @media print{.pk-r2 .pk-r2-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -2674,6 +2674,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -2732,7 +2737,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ INFECTION</p>
     <h1 id="top"><span style="display:inline-block">重症患者の</span><span style="display:inline-block">抗菌薬PK／PD</span><small>初回は減らさず、2日目から腎機能と回路で合わせ、多すぎる側を毎日探す</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-30</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <button class="eh-btn" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -4555,7 +4560,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 </div>
 <p class="rd-note">総説の表の例です。表は根拠の研究を示していません。セフェピムの量は日本の1日の上限（4 g）を超えます。原典の表は、PIPC/TAZ の g がピペラシリンだけの量か合計の量かを書いていません。実際の量は薬剤師と決めます。新しい4剤（C/T、IPM/REL、CAZ/AVI、セフィデロコル）の量は<a href="https://hiro-oka.github.io/icu-masterclass/resident-inf-mdr/#newdrugs-renal">⑥ 耐性菌の表17</a>にあります。<span class="src vault src-m src-e">ECMO・RRT下の抗菌薬投与設計 ICM2022</span></p>
-<p>表13 は、排液が 20〜25 mL/kg/時の例です。日本の CKRT の量は海外より少なめで、実際は 10〜15 mL/kg/時のことが多いと報告されています。<span class="src vault src-m src-e">Yasuda CritCare2014</span>排液が少ないと、薬が抜ける量も減ります。表の量をそのまま当てはめず、実際に回った量で薬剤師と決めます。量の数え方は <a href="https://hiro-oka.github.io/icu-masterclass/resident-aki-rrt/#rs-s5-2">AKIと腎代替療法 の 5-2</a> にあります。</p>
+<p>表13 は、排液が 20〜25 mL/kg/時の例です。日本の CKRT の量は海外より少なめで、実際は 10〜15 mL/kg/時のことが多いと報告されています。<span class="src vault src-m src-e">Yasuda CritCare2014</span>排液が少ないと、薬が抜ける量も減ります。表の量をそのまま当てはめず、実際に回った量で薬剤師と決めます。量の数え方は <a href="https://hiro-oka.github.io/icu-masterclass/resident-aki-rrt/#rs-s5-2">AKIと腎代替療法 の 5-3</a> にあります。</p>
 <p>間欠透析では、透析で抜ける薬の維持量を透析のあとに入れます。間欠の長時間透析（PIRRT）も同じ考え方です。SMARRT では、PIRRT のバンコマイシンのトラフは CRRT より低い結果でした（14.9 mg/L と 18.3 mg/L）。<span class="src vault src-m src-e">SMARRT</span></p>
 <p>CKRT 中のバンコマイシンは、負荷量を実体重で決めます（70〜90 kg で 1,500 mg、90〜120 kg で 2,000 mg）。維持量は CKRT の強さに応じて1日 750〜1,500 mg です。負荷量を入れなかった患者の多くが、初回の採血で足りませんでした（AUC/MIC 400未満が全体の53.7%、負荷量ありでは5.2%）。<span class="src vault src-m src-e">SMARRTバンコマイシン CritCare2026</span></p>
 <p>KRT の始めどきと回し方は、<a href="https://hiro-oka.github.io/icu-masterclass/resident-aki-rrt/#s2">AKIと腎代替療法の §2 と §5</a> で扱います。薬の量の見直しは同じ資料の <a href="https://hiro-oka.github.io/icu-masterclass/resident-aki-rrt/#rs-s8-1">8-1</a> です。</p>

@@ -4572,7 +4572,7 @@ body.eh .eh-refs{border-top:0}
 }
 /* ===== /教育用HTMLの共通の殻 ===== */
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -4653,6 +4653,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -4680,7 +4685,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ INFECTION</p>
     <h1 id="top">壊死性軟部組織感染症（NSTI）<small>定義と分類から、診断、手術、抗菌薬、ICUの管理、予後まで</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-30</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <button class="eh-btn" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -4754,7 +4759,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <!--eh+--></section><!--/eh+--><section class="rd eh-chap" data-part="1">
 <!--eh+--><div class="eh-chap-open"><div class="eh-chap-h"><span class="eh-chap-n" aria-hidden="true">01</span><div><div class="eh-chap-k">PART 1 ｜ UNDERSTAND</div><!--/eh+--><h2 id="s1"><span class="no">§1</span>定義と分類</h2><!--eh+--></div></div><div class="eh-take eh-nophoto"><div class="eh-take-b"><div class="eh-take-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>この章の3つ</div><ol><li><div><b>皮膚から筋までの壊死の総称</b><span>壊死性筋膜炎やフルニエ壊疽やガス壊疽を含む</span></div></li><li><div><b>原因の菌でType 1〜4に分ける</b><span>Type 2の代表はA群溶血性レンサ球菌</span></div></li><li><div><b>最初の抗菌薬は部位だけで狭めない</b><span>入院の時点では菌を確かめられない</span></div></li></ol></div></div></div><!--/eh+-->
 
-<h3 id="rs-s1-1" data-level="basic">1-1. 定義</h3>
+<h3 id="rs-s1-1">1-1. 定義</h3>
 <p class="rd-lead rd-one">NSTI は、皮膚から筋までのどこかの層が感染で壊死する病気をまとめた呼び方です。</p>
 <p data-lead-rest="1">壊死性筋膜炎、会陰部のフルニエ壊疽、ガス壊疽もここに含まれます。<span class="src vault src-m src-e">Hua LID2023</span></p>
 <p>深さで壊死性蜂窩織炎、壊死性筋膜炎、筋壊死と呼び分け、部位ではフルニエ壊疽と呼びます。<span class="src vault src-m src-e">Hua LID2023</span>表皮から筋までどの層も侵されるので、「壊死性筋膜炎」より NSTI という呼び方が現在の病態に合っています。<span class="src vault src-m src-e">Stevens NEJM2017</span></p>
@@ -4805,7 +4810,8 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <h3 id="rs-s2-1">2-1. 頻度</h3>
 <p class="rd-lead rd-one">NSTI は10万人年あたり0.2〜6.9人のまれな病気です。</p>
 <p data-lead-rest="1">この数十年、GAS によるものもそれ以外も増えていると各国から報告されています。<span class="src vault src-m src-e">Hua LID2023</span></p>
-<p>侵襲性 GAS 感染症は10万人年あたり3〜4人で、NSTI はその約10%です。NSTI の原因のうち GAS は30〜50%を占めます。<span class="src vault src-m src-e">Hua LID2023</span>米国の10州の調査では、侵襲性 GAS 感染症が2013年の10万人あたり3.6人から2022年の8.2人に増えました。<span class="src ext src-m src-e">Gregory JAMA2025</span>北欧の前向きコホート（INFECT、409例）では GAS が31%でした。<span class="src ext src-m src-e">Bruun CID2021</span>GAS の NSTI は、咽頭炎が増える冬（インフルエンザの季節）と春に多くなります。<span class="src vault src-m src-e">Hua LID2023</span></p>
+<p>侵襲性 GAS 感染症は、血液や筋膜など、ふつう菌のいない所に GAS が入った感染です。10万人年あたり3〜4人に起こり、そのうち NSTI になるのは約10%です。逆に NSTI の患者から見ると、原因の30〜50%が GAS です。<span class="src vault src-m src-e">Hua LID2023</span></p>
+<p>米国の10州の調査では、侵襲性 GAS 感染症が2013年の10万人あたり3.6人から2022年の8.2人に増えました。<span class="src ext src-m src-e">Gregory JAMA2025</span>北欧の前向きコホート（INFECT、409例）では GAS が31%でした。<span class="src ext src-m src-e">Bruun CID2021</span>GAS の NSTI は、咽頭炎が増える冬（インフルエンザの季節）と春に多くなります。<span class="src vault src-m src-e">Hua LID2023</span></p>
 <p>国内では、劇症型溶血性レンサ球菌感染症（streptococcal toxic shock syndrome、STSS）の届出が2023年に941例、2024年に1,905例でした。1999年に統計を取り始めてから最多です。<span class="src jp src-m">京都市2024</span><span class="src jp src-m src-e">IASR2025</span>2024年は A群が1,072例、G群が494例、B群が226例で、前の年からの増え方は A群が最も大きくなりました（A群405例から1,072例、G群308例から494例、B群161例から226例）。<span class="src ext src-m src-e">Kutsuna JIC2027</span>2025年も第26週までに787例が届け出られています。<span class="src jp src-m src-e">IASR2025</span>STSS の届出はショックと臓器障害を伴う例の数で、NSTI の数そのものではありません。</p>
 <p>2023年の夏以降、毒素の産生が多く広がりやすいとされる M1UK 系統の集積が国内でも確かめられました。<span class="src jp src-m src-e">横浜市2025</span>英国の調査では、M1UK 系統の30日の致命率は24.4%で、もとの系統（22.3%）と比べて年齢と性別で調整すると差はありませんでした。死亡の63.7%は検体を採った日から1日以内でした。<span class="src ext src-m src-e">Li CID2025</span></p>
 
@@ -4855,9 +4861,9 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <p class="figread">組織の中では、血栓で灌流が落ちることに加え、浮腫で圧が上がってコンパートメント症候群となり、両方が互いを悪化させて壊死が広がります。<span class="src vault src-m src-e">Hua LID2023</span>図2の下の絵では、薬の粒は血管に乗って生きている組織に届きますが、血栓より先の壊死した組織には入りません。そこでは菌が増え、毒素が残っています。</p>
 
 <h3 id="rs-s3-3">3-3. 毒素とショック</h3>
-<div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">GAS の NSTI では、毒素が全身に回ってショックと臓器不全を起こします。</p>
+<p class="rd-lead rd-one">GAS の NSTI では、毒素が全身に回ってショックと臓器不全を起こします。</p>
 <p data-lead-rest="1">これがレンサ球菌性トキシックショック症候群（STSS）です。</p>
-<p>STSS では、GAS の毒素（スーパー抗原）がT細胞を過剰に活性化します。大量のサイトカインが出て、発熱、日焼けのような皮疹、毛細血管漏出、低血圧が起こります。水様の下痢を伴うこともあります。<span class="src ext src-m src-e">Low CritCareClin2013</span>GAS が好中球の動員を妨げ、膿が目立たなくなることは 4-5 で扱います。</p></div><!--/lv-wrap-->
+<p>STSS では、GAS の毒素（スーパー抗原）がT細胞を過剰に活性化します。大量のサイトカインが出て、発熱、日焼けのような皮疹、毛細血管漏出、低血圧が起こります。水様の下痢を伴うこともあります。<span class="src ext src-m src-e">Low CritCareClin2013</span>GAS が好中球の動員を妨げ、膿が目立たなくなることは 4-5 で扱います。</p>
 <p>STSS を起こすのは GAS だけではありません。国内の成人の STSS 301例（2016〜2021年）では、G群に多い Streptococcus dysgalactiae subsp. equisimilis が49.5%、GAS が32.9%、B群の Streptococcus agalactiae が17.6%でした。年齢の中央値は順に81歳、66歳、76歳で、致命率は3つの菌で差がなく48〜59%でした。<span class="src ext src-m src-e">Tsuchihashi IJID2025</span>届出の集計（2015年から2025年の第26週、8,751例）では、届け出た時点で25.8%が亡くなっていました。<span class="src jp src-m src-e">IASR2025</span></p>
 <p>敗血症性ショックは NSTI 全体の50%（409例中202例）に起こりました。<span class="src ext src-m src-e">Madsen ICM2019</span>菌別では GAS 65%、Streptococcus dysgalactiae 41%、レンサ球菌以外の複数菌 46%です。<span class="src ext src-m src-e">Bruun CID2021</span>毒素を止める薬（7-3）と IVIG（8-1）は、この仕組みを狙う治療です。</p>
 
@@ -4870,8 +4876,23 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <h3 id="rs-s4-1" data-level="basic">4-1. 症状と所見</h3>
 <p class="rd-lead rd-one">所見に不釣り合いな痛み、全身毒性、抗菌薬を使っているのに急速に進むことは、NSTI を強く疑う所見です。</p>
 <p data-lead-rest="1">3つそろうのを待たず、どれかがあればすぐに上級の外科医を呼びます<span class="src vault">Hua LID2023</span>（図2-2）。</p>
+<p>たとえば、赤みはわずかなのに触れないほど痛がり、脈が速く血圧が下がり始めた患者です。水疱や壊死が出るまで待ちません。蜂窩織炎と迷ったら、表2-2 の左の列に当てはまるものがないかを見ます。</p>
+<div class="tablewrap">
+<table class="tb">
+<caption>表2-2｜蜂窩織炎と迷ったときに見る所</caption>
+<thead><tr><th>見る所</th><th>NSTI を疑う（1つでも外科を呼ぶ）</th><th>蜂窩織炎でもみられる</th></tr></thead>
+<tbody>
+<tr><td><b>痛み</b></td><td>見た目に不釣り合いに強い</td><td>赤い所の痛み</td></tr>
+<tr><td><b>触った所見</b></td><td>赤みの外まで圧痛や腫れがある、皮下が木のように硬い、捻髪音がある</td><td>赤い所の圧痛や腫れ</td></tr>
+<tr><td><b>進み方</b></td><td>数時間のうちに痛みや腫れが広がる。抗菌薬を使っているのに急速に進む</td><td>抗菌薬の最初の48時間に、赤みが縁を少し越える</td></tr>
+<tr><td><b>全身</b></td><td>皮膚の所見が軽いのにショックや意識の変化がある</td><td>発熱</td></tr>
+<tr><td><b>皮膚</b></td><td>水疱、壊死、斑状出血（遅れて出る。無くても否定しない）</td><td>赤み、熱感</td></tr>
+</tbody>
+</table>
+</div>
+<p class="rd-note">出典：Hua LID 2023、BMJ 2026、Stevens NEJM 2017 をもとに作成。右の列だけでも、NSTI の初期は否定できません。</p>
 <p>初期は痛み、腫れ、発赤の3つで始まり、蜂窩織炎と見分けがつきません。熱があるのは約40%という報告（別の総説のまとめでは60%）で、水疱や壊死があるのは38%だけです。熱がないことも、水疱がないことも、否定する理由にはなりません。<span class="src vault src-m">Hua LID2023</span><span class="src vault src-m src-e">Stevens NEJM2017</span></p>
-<p>手術の前の所見として、INFECT では皮膚の斑状出血が51%（409例中210例）、オピオイドを要する痛みが42%（172例）にありました。<span class="src ext src-m src-e">Madsen ICM2019</span></p>
+<p>手術の前の所見として、北欧の前向きコホート INFECT では皮膚の斑状出血が51%（409例中210例）、オピオイドを要する痛みが42%（172例）にありました。<span class="src ext src-m src-e">Madsen ICM2019</span></p>
 <p>皮下が木のように硬い、発赤の外まで圧痛や腫れがある、捻髪音（皮下のガスを触れる音と感触）、水疱や壊死や斑状出血は、緊急に外科へ相談する所見です。<span class="src vault src-m src-e">BMJ2026</span>敗血症やショックがあるのに皮膚所見が軽いこともあり、筋などの深部から始まったときに起こります。<span class="src vault src-m src-e">Hua LID2023</span></p>
 <p>糖尿病の患者では、頻脈、白血球増多、アシドーシス、著しい高血糖といった敗血症の全身所見があれば、壊死性筋膜炎を考えます。<span class="src vault src-m src-e">Stevens NEJM2017</span></p>
 <p>蜂窩織炎でも、抗菌薬を始めて最初の48時間は発赤が縁を少し越えることがあり、それだけでは治療の失敗を意味しません。<span class="src vault src-m src-e">BMJ2026</span>発赤の広がりだけで決めず、痛みの強さと全身状態を合わせて見ます。逆に、両側の発赤はまず蜂窩織炎以外（うっ滞性皮膚炎や浮腫）を考えます。<span class="src vault src-m src-e">BMJ2026</span></p>
@@ -4970,7 +4991,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <h3 id="rs-s4-3">4-3. 採血とスコア</h3>
 <p class="rd-lead rd-one">NSTI を否定できるほど感度の高い検査やスコアはありません。</p>
 <p data-lead-rest="1">疑いが強ければ、結果にかかわらず外科的に確かめます。<span class="src vault src-m src-e">Hua LID2023</span></p>
-<p>LRINEC は CRP、白血球、ヘモグロビン、ナトリウム、クレアチニン、血糖から計算する0〜13点のスコアで、原著では6点以上で疑うとしています。<span class="src ext src-m src-e">Wong CCM2004</span>ただし後ろ向きに作られたスコアで、NEJM 総説が示す2研究では、低得点でも100人あたり4〜14人は壊死性筋膜炎でした。<span class="src vault src-m src-e">Stevens NEJM2017</span>低い点数を見て安心しません。</p>
+<div class="rd lv-wrap" data-level="basic"><p>LRINEC は CRP、白血球、ヘモグロビン、ナトリウム、クレアチニン、血糖から計算する0〜13点のスコアで、原著では6点以上で疑うとしています。<span class="src ext src-m src-e">Wong CCM2004</span>ただし後ろ向きに作られたスコアで、NEJM 総説が示す2研究では、低得点でも100人あたり4〜14人は壊死性筋膜炎でした。<span class="src vault src-m src-e">Stevens NEJM2017</span>6点以上を陽性とすると感度は68.2%で、NSTI の患者の約3人に1人は6点未満になります。<span class="src ext src-m src-e">Fernando AnnSurg2019</span>低い点数を見て安心しません。</p></div><!--/lv-wrap-->
 <div class="tablewrap">
 <table class="tb">
 <caption>表4｜所見と検査の感度と特異度</caption>
@@ -4987,7 +5008,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 </table>
 </div>
 <p class="rd-note">出典：Fernando Ann Surg 2019（23研究 5,982例。手術か病理で確かめた NSTI が基準）。略語：CT＝コンピュータ断層撮影、LRINEC＝Laboratory Risk Indicator for Necrotizing Fasciitis</p>
-<p>どの所見も、あれば疑いが強まり、無くても否定はできません。LRINEC は6点以上でも3人に1人を見逃します。<span class="src ext src-m src-e">Fernando AnnSurg2019</span>NSTI を疑って外科に相談した359例（NSTI は214例）で4つのスコアを確かめた研究でも、見分ける力は高くありませんでした。曲線下面積は LRINEC が0.663、日本で作られた J-LRINEC が0.720です。<span class="src ext src-m src-e">Shiau JEM2026</span></p>
+<p>どの所見も、あれば疑いが強まり、無くても否定はできません。<span class="src ext src-m src-e">Fernando AnnSurg2019</span>NSTI を疑って外科に相談した359例（NSTI は214例）で4つのスコアを確かめた研究でも、見分ける力は高くありませんでした。曲線下面積は LRINEC が0.663、日本で作られた J-LRINEC が0.720です。<span class="src ext src-m src-e">Shiau JEM2026</span></p>
 <p>採血で役立つのは、高いときの情報です。クレアチンキナーゼ（CK）の上昇は筋壊死を示唆し、高乳酸血症は切断と死亡の予測因子です。入院時のプロカルシトニンの上昇は、敗血症性ショックへの進行と関連します。<span class="src vault src-m src-e">Hua LID2023</span></p>
 
 <h3 id="rs-s4-4">4-4. 画像</h3>
@@ -5001,7 +5022,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 左から右へ進みます。ショックがあるか臨床的に明らかなら、画像を撮らずに外科的検索へ進みます。画像を撮るのは、安定していて迷うときだけです。</p>
 <p class="figread">画像で手術を遅らせないのは、NSTI と非壊死性の感染を区別できる十分な感度が画像に示されていないからです。<span class="src vault src-m src-e">Hua LID2023</span>単純X線で見えるのは軟部組織のガスがある進行期だけで、腫れしか写らないこともあります。<span class="src vault src-m">Hua LID2023</span><span class="src vault src-m src-e">Stevens NEJM2017</span>画像でガスを見た、または捻髪音を触れたら、ただちに外科に相談します。<span class="src vault src-m src-e">Stevens NEJM2017</span></p></div><!--/lv-wrap-->
-<p>CT の感度は88.5%、特異度は93.3%で、単純X線より優れます（表4）。<span class="src ext src-m src-e">Fernando AnnSurg2019</span>一方で Lancet Infect Dis の総説は、四肢の NSTI では CT の診断的な価値は小さいとし、四肢は MRI、腹部と会陰部と頸部は CT としています。<span class="src vault src-m src-e">Hua LID2023</span></p>
+<p>CT か MRI かは、部位で選びます。体のどの部位もまとめた解析では、CT の感度は88.5%、特異度は93.3%で、単純X線より優れます（表4）。<span class="src ext src-m src-e">Fernando AnnSurg2019</span>一方で Lancet Infect Dis の総説は、四肢の NSTI では CT の診断的な価値は小さいとし、四肢は MRI、腹部と会陰部と頸部は CT としています。<span class="src vault src-m src-e">Hua LID2023</span></p>
 <p>CT でガスが見えないことは、否定の理由になりません。米国の1施設の457例では、ガスが写ったのは複数菌の Type 1 で91.8%、単一菌の Type 2 で7.8%でした。<span class="src ext src-m src-e">Dunbar InfectDis2026</span>GAS を疑う NSTI では、ガスは写らないほうが普通です。</p>
 <p>画像は手術を遅らせます。オランダの多施設コホート181例では、臨床的に NSTI を疑った患者の81%（85例）はそのまま手術室へ行き、19%（20例）が先に画像を撮りました。画像が方針に役立ったのは20例中3例（15%）で、基礎にある病気の確認でした。<span class="src ext src-m src-e">Brands EJTES2024</span>フランスの ICU の100例では54例が手術の前に CT を撮り、CT から手術までの中央値は5時間（四分位範囲2〜20時間）でした。<span class="src ext src-m src-e">Tanaka CritCare2022</span></p>
 <p>超音波（POCUS）の診断精度は確立していません。21文献のうち16本が症例報告で、観察研究は3本だけです。<span class="src vault src-m src-e">Gan JUltrasound2023</span>所見がなくても否定には使いません。</p>
@@ -5061,9 +5082,17 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 </section>
 
 <section class="rd eh-chap" data-part="3">
-<!--eh+--><div class="eh-chap-open"><div class="eh-chap-h"><span class="eh-chap-n" aria-hidden="true">05</span><div><div class="eh-chap-k">PART 3 ｜ TREAT</div><!--/eh+--><h2 id="s5"><span class="no">§5</span>治療の全体</h2><!--eh+--></div></div><div class="eh-take eh-nophoto"><div class="eh-take-b"><div class="eh-take-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>この章の3つ</div><ol><li><div><b>手術と抗菌薬と臓器不全の管理</b><span>3つを同時に進める</span></div></li><li><div><b>1つを待って次に進まない</b><span>どれも並行して始める</span></div></li><li><div><b>敗血症の初期対応は別の資料で</b><span>抗菌薬の投与設計もPK／PDの資料で扱う</span></div></li></ol></div></div></div><!--/eh+-->
+<!--eh+--><div class="eh-chap-open"><div class="eh-chap-h"><span class="eh-chap-n" aria-hidden="true">05</span><div><div class="eh-chap-k">PART 3 ｜ TREAT</div><!--/eh+--><h2 id="s5"><span class="no">§5</span>治療の全体</h2><!--eh+--></div></div><div class="eh-take eh-nophoto"><div class="eh-take-b"><div class="eh-take-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>この章の3つ</div><ol><li><div><b>手術と抗菌薬と臓器不全の管理</b><span>3つを同時に進める</span></div></li><li><div><b>1つを待って次に進まない</b><span>どれも並行して始める</span></div></li><li><div><b>敗血症の初期対応は別の資料で</b><span>抗菌薬の量の細かい決め方も別の資料で扱う</span></div></li></ol></div></div></div><!--/eh+-->
 <p class="rd-lead rd-open1 rd-one">治療は、手術、抗菌薬、臓器不全の管理を同時に進めます（図5）。</p>
 <p data-lead-rest="1">どれか1つを待って次に進む病気ではありません。<span class="src vault src-m src-e">Hua LID2023</span></p>
+<div class="rd lv-wrap" data-level="basic"><p>疑ったら、人を集めて次の4つを同時に始めます。</p>
+<ul>
+<li>上級の外科医に「NSTI を疑う。緊急の外科的検索が要る」と伝える。麻酔科と手術室にも同時に連絡する（§6）。</li>
+<li>血液培養を2セット採り、すぐに広域の抗菌薬を入れる。採るのに手間取っても、抗菌薬は遅らせない。術中の検体も待たない（7-1、表7）。</li>
+<li>ショックなら晶質液の輸液とノルアドレナリンを始める。平均血圧は65 mmHg を初期の目標にする（9-1）。</li>
+<li>ショックか、臨床的に明らかなら、画像を撮らずに手術へ進む（4-4）。</li>
+</ul>
+<p>血圧や乳酸が戻るまで手術を待つことはしません。蘇生を続けながら手術室へ向かいます。</p></div><!--/lv-wrap-->
 <div class="rd lv-wrap" data-level="basic"><figure class="fig nstir3 ts-fig cx-fig ns65 ns65-flow" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図5</span><span class="fig-sep"><span hidden>. </span></span><b>治療の全体の流れ</b></figcaption>
 
@@ -5259,16 +5288,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <thead><tr><th>項目</th><th>IDSA 2014</th><th>WSES／SIS-E 2018</th><th>Lancet Infect Dis 2023、ICM 2024</th><th>Crit Care 2025（パリの SURFAST）</th></tr></thead>
 <tbody>
 <tr><td><b>初回の手術</b></td><td>全身毒性のある例は速やかな外科的検索</td><td>できるだけ早く。遅くとも入院12時間以内</td><td>理想は6時間以内。遅くとも12時間以内</td><td>—（抗菌薬の総説。抗菌薬は手術や検体を待たずに始める）</td></tr>
-<tr><td><b>再検索</b></td><td>24時間以内。壊死がなくなるまで1〜2日ごと</td><td>12〜24時間後に計画し、壊死がなくなるまで</td><td>12〜24時間後</td><td>—</td></tr>
+<tr><td><b>再検索</b></td><td>初回の24〜36時間後。その後は、もう要らないと外科が判断するまで毎日</td><td>12〜24時間後に計画し、壊死がなくなるまで</td><td>12〜24時間後</td><td>—</td></tr>
 <tr><td><b>最初の抗菌薬の MRSA</b></td><td>最初から覆う（バンコマイシンかリネゾリド）</td><td>最初から覆う。ダプトマイシンかリネゾリドを優先</td><td>リスクがあるときに足す</td><td>リスクがあるときに足す</td></tr>
 <tr><td><b>毒素を止める薬</b></td><td>GAS にペニシリンとクリンダマイシン</td><td>最初からクリンダマイシンかリネゾリド</td><td>GAS を疑えばクリンダマイシン。ICM はリネゾリドも可</td><td>最初の48〜72時間。リネゾリドはクリンダマイシンに劣らない</td></tr>
 <tr><td><b>IVIG</b></td><td>勧めない</td><td>GAS で考慮</td><td>GAS では使ってよい。ほかの菌には勧めない</td><td>感染源を制御しても臓器不全が続く例で個別に考慮</td></tr>
 <tr><td><b>高気圧酸素</b></td><td>—</td><td>速やかなデブリドマンの後に考慮。そのための転送はしない</td><td>一貫した推奨はない。手術を遅らせない</td><td>ほかの治療を遅らせない</td></tr>
-<tr><td><b>抗菌薬の終了</b></td><td>最終デブリドマンから48〜72時間、臨床的な改善</td><td>デブリドマンが不要になり、改善し、解熱して48〜72時間</td><td>最終手術から48〜72時間、臨床的に改善、解熱48時間以上</td><td>同じ。プロカルシトニンで個別にする余地</td></tr>
+<tr><td><b>抗菌薬の終了</b></td><td>デブリドマンが不要になり、改善し、解熱して48〜72時間</td><td>デブリドマンが不要になり、改善し、解熱して48〜72時間</td><td>最終手術から48〜72時間、臨床的に改善、解熱48時間以上</td><td>同じ。プロカルシトニンで個別にする余地</td></tr>
 </tbody>
 </table>
 </div>
-<p class="rd-note">IDSA 2014 の欄は NEJM 2017 と Lancet Infect Dis 2023 が引用している内容。「—」はこの資料で確かめていない項目。出典：Stevens NEJM 2017、Hua LID 2023、Sartelli WJES 2018、Montravers ICM 2024、Charlier Crit Care 2025。略語：GAS＝A群溶血性レンサ球菌、ICM＝Intensive Care Medicine、IDSA＝米国感染症学会、IVIG＝静注用免疫グロブリン、MRSA＝メチシリン耐性黄色ブドウ球菌、SIS-E＝欧州外科感染症学会、WSES＝世界救急外科学会</p></div><!--/lv-wrap-->
+<p class="rd-note">IDSA 2014 の欄は、再検索と抗菌薬の終了が指針の本文、ほかは NEJM 2017 と Lancet Infect Dis 2023 が引用している内容。NEJM 2017 は、再検索を24時間以内、その後は1〜2日ごととしている。「—」はこの資料で確かめていない項目。出典：Stevens NEJM 2017、Hua LID 2023、Sartelli WJES 2018、Montravers ICM 2024、Charlier Crit Care 2025。略語：GAS＝A群溶血性レンサ球菌、ICM＝Intensive Care Medicine、IDSA＝米国感染症学会、IVIG＝静注用免疫グロブリン、MRSA＝メチシリン耐性黄色ブドウ球菌、SIS-E＝欧州外科感染症学会、WSES＝世界救急外科学会</p></div><!--/lv-wrap-->
 <p>時間の目標と終了の目安はどれもほぼ同じです。違いが大きいのは、メチシリン耐性黄色ブドウ球菌（MRSA）を最初から覆うかどうかと、静注用免疫グロブリン（IVIG）の扱いです。<span class="src vault src-m">Stevens NEJM2017</span><span class="src vault src-m">Hua LID2023</span><span class="src ext src-m">Sartelli WJES2018</span><span class="src vault src-m">Montravers ICM2024</span><span class="src ext src-m src-e">Charlier CritCare2025</span></p>
 <p>国内では、日本版敗血症診療ガイドライン2024 が感染源の制御の節で NSTI に触れています。画像には CT と MRI を使うものの、手術で皮下組織と筋膜を直接見ることが最も大事としています。早いデブリドマン（入院から12時間以内）が死亡の低下と関連したという観察研究のメタ解析も引いています。IVIG は敗血症全般には行わないことを弱く推奨し（GRADE 2C）、STSS への投与は推奨を出さずに今後の研究課題としています。<span class="src jp src-m src-e">J-SSCG2024</span></p>
 <p>2025年12月には、外科感染症の国際的な団体（Global Alliance for Infections in Surgery）が成人の NSTI の初期の管理について声明を出しました。<span class="src ext src-m src-e">Sartelli JTACS2026</span></p>
@@ -5431,24 +5460,35 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s7-2">7-2. 基本の薬と足す薬</h3>
 <p class="rd-lead rd-one">全例にグラム陽性菌、陰性菌、嫌気性菌を覆う広域βラクタムを使い、リスクに応じて薬を足します（表7）。<span class="src vault src-m">Hua LID2023</span><span class="src vault src-m src-e">Montravers ICM2024</span></p>
+<div class="rd lv-wrap" data-level="basic"><p>処方は、次の順に考えます。1と2は基本の薬を1つ選ぶ話です。3〜5は別々に判断し、要るものを足します。</p>
+<ol>
+<li>まずピペラシリン・タゾバクタムを選ぶ。</li>
+<li>耐性グラム陰性菌のリスクが高ければ、メロペネムに替える。両方は使わない。リスク因子が1つあるだけで一律には替えない。過去に出た菌とその感受性、リスク因子の数、重症度を合わせて決める。</li>
+<li>GAS を疑う手がかりがあれば、クリンダマイシンを足す。</li>
+<li>MRSA のリスクがあれば、抗 MRSA 薬を1つ足す。</li>
+<li>敗血症性ショックなら、ゲンタマイシンを足すことを考える。全例に足す薬ではない。</li>
+</ol>
+<p>重ねない組み合わせが2つあります。リネゾリドは MRSA に効き、毒素も抑えます。4でリネゾリドを選んだら、毒素のためのクリンダマイシンは原則として重ねません（7-3）。もう1つはバンコマイシンとゲンタマイシンです。腎障害と聴覚障害が起こりやすくなるので、原則として併用を避けます。<span class="src jp src-m src-e">バンコマイシン添付文書</span></p>
+<p>例を挙げます。持病のない人が下腿を打ったあと、激しい痛みとショックで来ました。耐性菌と MRSA のリスクはありません。基本のピペラシリン・タゾバクタムに、3のクリンダマイシンを足し、5のゲンタマイシンも考えます。</p></div><!--/lv-wrap-->
 <div class="rd lv-wrap" data-level="basic"><div class="tablewrap">
 <table class="tb">
 <caption>表7｜基本の薬と足す薬（用量は国内の添付文書）</caption>
 <thead><tr><th>目的</th><th>薬と用量</th><th>使う場面</th></tr></thead>
 <tbody>
-<tr><td><b>基本</b></td><td>ピペラシリン・タゾバクタム 1回4.5 g、1日3回</td><td>全例。感染部位では変えない</td></tr>
-<tr><td><b>耐性グラム陰性菌</b></td><td>ピペラシリン・タゾバクタムをメロペネムに替える。1回1 g、1日3回まで</td><td>院内感染、3か月以内のβラクタムやキノロンの使用、基質特異性拡張型βラクタマーゼ（ESBL）産生菌の保菌か感染の歴</td></tr>
-<tr><td><b>MRSA</b>（メチシリン耐性黄色ブドウ球菌）</td><td>バンコマイシン 1回1 g、12時間ごと（腎機能で修正）／リネゾリド 1回600 mg、12時間ごと／ダプトマイシン 1回4 mg/kg（敗血症は6 mg/kg）、24時間ごと</td><td>地域の頻度が高い、長期療養施設、慢性透析、皮膚を貫く医療機器、MRSA の既往</td></tr>
-<tr><td><b>GAS（毒素）</b></td><td>クリンダマイシン 1日600〜1,200 mg（重症は2,400 mg まで）を2〜4回に分ける</td><td>四肢や頭頸部の感染、併存症がない、鈍的外傷、慢性の皮膚病変がない、院内感染でない、NSAIDs の使用、注射薬物の使用</td></tr>
-<tr><td><b>ショック</b></td><td>ゲンタマイシン 1日3 mg/kg を3回に分ける（限度は5 mg/kg/日）</td><td>敗血症性ショックのときだけ足す。腎障害と第8脳神経障害に注意</td></tr>
+<tr><td><b>基本</b></td><td>ピペラシリン・タゾバクタム 1回4.5 g、1日3回</td><td>全例。感染部位では変えない。耐性菌のリスクが高いときだけ、次の行の薬に替える</td></tr>
+<tr><td><b>耐性グラム陰性菌</b></td><td>ピペラシリン・タゾバクタムをメロペネムに替える。1回1 g、1日3回まで</td><td>次のリスクと重症度を合わせて決める：院内感染、3か月以内のβラクタムやキノロンの使用、基質特異性拡張型βラクタマーゼ（ESBL）産生菌の保菌か感染の歴</td></tr>
+<tr><td><b>MRSA</b>（メチシリン耐性黄色ブドウ球菌）</td><td>バンコマイシン 1回1 g、12時間ごと（腎機能で修正）／リネゾリド 1回600 mg、12時間ごと／ダプトマイシン 1回4 mg/kg（敗血症は6 mg/kg）、24時間ごと（クレアチニンクリアランス 30 mL/分未満は48時間ごと）。どれか1つ</td><td>地域の頻度が高い、長期療養施設、慢性透析、皮膚を貫く医療機器、MRSA の既往</td></tr>
+<tr><td><b>GAS（毒素）</b></td><td>クリンダマイシン 1日の合計で600〜1,200 mg（重症は1日の合計で2,400 mg まで）。これを2〜4回に分ける。日本版敗血症診療ガイドライン2024 の例は、1回600 mg を8時間ごと（1日の合計1,800 mg）。点滴で入れる</td><td>GAS を疑う手がかり：四肢や頭頸部の感染、併存症がない、鈍的外傷、慢性の皮膚病変がない、院内感染でない、NSAIDs の使用、注射薬物の使用</td></tr>
+<tr><td><b>ショック</b></td><td>ゲンタマイシン 1日3 mg/kg を3回に分ける（限度は5 mg/kg/日）</td><td>敗血症性ショックのときだけ、足すことを考える。バンコマイシンとは原則として併用しない。腎障害と第8脳神経障害に注意</td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">略語：ESBL＝基質特異性拡張型βラクタマーゼ、GAS＝A群溶血性レンサ球菌、MRSA＝メチシリン耐性黄色ブドウ球菌、NSAIDs＝非ステロイド性抗炎症薬</p>
-<p class="rd-note">海外の総説の用量はこれより多く、ピペラシリン・タゾバクタム 4.5 g 6時間ごと、メロペネム 1〜2 g 8時間ごと、バンコマイシン 30 mg/kg の負荷後に持続投与、ダプトマイシン 8〜12 mg/kg、ゲンタマイシン 5〜8 mg/kg 24時間ごと、クリンダマイシン 600〜1,200 mg 6〜8時間ごとです（Hua LID 2023）。国内の添付文書に NSTI という効能はなく、敗血症や深在性皮膚感染症などの枠で読みます。バンコマイシン、リネゾリド、ダプトマイシンの国内の適応菌種は主に MRSA です。</p>
+<p class="rd-note">腎機能が悪い患者では、リネゾリドとクリンダマイシン以外の薬も量か間隔を変えます。初回を入れたら薬剤師と確かめます。</p>
 <p class="rd-note">当院の運用：標準量は1回あたりピペラシリン・タゾバクタム 4.5 g、メロペネム 1 g です。βラクタムの血中濃度測定は日常の検査では出せません。</p></div><!--/lv-wrap-->
+<p>海外の総説の用量はこれより多く、ピペラシリン・タゾバクタム 4.5 g 6時間ごと、メロペネム 1〜2 g 8時間ごと、バンコマイシン 30 mg/kg の負荷後に持続投与、ダプトマイシン 8〜12 mg/kg、ゲンタマイシン 5〜8 mg/kg 24時間ごと、クリンダマイシン 1回600〜1,200 mg を6〜8時間ごとです（Hua LID 2023）。クリンダマイシンの数字は、国内は1日の合計、海外は1回の量です。国内の添付文書に NSTI という効能はなく、敗血症や深在性皮膚感染症などの枠で読みます。バンコマイシン、リネゾリド、ダプトマイシンの国内の適応菌種は主に MRSA です。</p>
 <p>MRSA を常に覆うとした米国感染症学会（IDSA）の2014年の指針に対し、新しい総説はリスクがあるときに足す形です。<span class="src vault src-m">Stevens NEJM2017</span><span class="src vault src-m src-e">Montravers ICM2024</span>カルバペネムは虚血組織への移行が落ちる可能性があるので、耐性リスクが高い例に限ります。<span class="src vault src-m src-e">Hua LID2023</span>ショックや壊死で薬が感染部位に届きにくいので、βラクタムは十分な負荷量と長時間投与を考えます。総説は血中濃度測定（TDM）も勧めています。<span class="src vault src-m src-e">Montravers ICM2024</span>投与設計は<a href="https://hiro-oka.github.io/icu-masterclass/resident-antibiotic-pkpd/">重症患者の抗菌薬PK／PD</a>で扱います。</p>
-<p>流行の少ない地域では、ESBL 産生菌は NSTI の10%未満です。リスク因子が1つあるだけでカルバペネムにせず、リスクの数と重症度を合わせて決めます。アミノグリコシド（アミカシンなど）を足すと、カルバペネムを温存しながら ESBL 産生菌を覆えます。<span class="src ext src-m src-e">Charlier CritCare2025</span></p>
+<p>流行の少ない地域では、ESBL 産生菌は NSTI の10%未満です。そのため、リスク因子1つだけで一律にカルバペネムへは替えません。アミノグリコシド（アミカシンなど）を足すと、カルバペネムを温存しながら ESBL 産生菌を覆えます。<span class="src ext src-m src-e">Charlier CritCare2025</span></p>
 
 <h3 id="rs-s7-3">7-3. 毒素を止める薬</h3>
 <p class="rd-lead rd-one">GAS は毒素で組織を壊すので、菌を殺すβラクタムに、毒素を作らせない蛋白合成阻害薬を足します（図7）。<span class="src vault src-m src-e">Hua LID2023</span></p>
@@ -5465,12 +5505,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div><p class="pf-cap">絵の1〜3は上の「菌が増える」「毒素を作る」「組織が壊れる」と同じ順。オレンジの点は毒素</p>
 
 </figure>
-<p class="figread">根拠は限られています。NSTI だけを見たデータはなく、STSS（NSTI を40〜60%含む）の後ろ向きコホートで、GAS に限って生存の利益が示唆されました。<span class="src vault src-m src-e">Hua LID2023</span>図7の下の絵の1〜3は上の3つの段と同じ順で、βラクタムは1の細胞壁を壊し、蛋白合成阻害薬は2で毒素を作らせません。IVIG は3で毒素に結合します。A群とB群以外のβ溶血性レンサ球菌では、クリンダマイシンの上乗せの効果は否定的です。<span class="src ext src-m src-e">Babiker LID2021</span></p></div><!--/lv-wrap-->
+<p class="figread">根拠は限られています。総説が挙げるのは STSS（NSTI を40〜60%含む）の後ろ向きコホートで、GAS に限って生存の利益が示唆されました。<span class="src vault src-m src-e">Hua LID2023</span>GAS の NSTI だけを見た国内の観察研究では、死亡は減っていません。<span class="src ext src-m src-e">Hamada EJCMID2022</span>図7の下の絵の1〜3は上の3つの段と同じ順で、βラクタムは1の細胞壁を壊し、蛋白合成阻害薬は2で毒素を作らせません。IVIG は3で毒素に結合します。A群とB群以外のβ溶血性レンサ球菌では、クリンダマイシンの上乗せの効果は否定的です。<span class="src ext src-m src-e">Babiker LID2021</span></p></div><!--/lv-wrap-->
 <div class="rd lv-wrap" data-level="expert"><p>侵襲性 GAS 感染症の観察研究8本（1,827例）をまとめると、クリンダマイシンの併用は死亡の低下と関連しました（オッズ比 0.45、95%信頼区間 0.27〜0.78）。すべて後ろ向きの研究です。<span class="src ext src-m src-e">CortesPenfield CID2023</span>国内の DPC データベース（2010〜2018年、GAS の NSTI 404例）では、入院した日のクリンダマイシンは院内死亡の低下と関連しませんでした（19.2% 対 17.5%、オッズ比 1.11、95%信頼区間 0.59〜2.09）。<span class="src ext src-m src-e">Hamada EJCMID2022</span></p>
-<p>リネゾリドも毒素を止めます。米国では GAS のクリンダマイシン耐性が2016年の14.7%から2020年の29.1%に増えました。<span class="src ext src-m src-e">CortesPenfield CID2023</span>国内では、STSS の患者から分離された1,296株（2015〜2024年）のうち、クリンダマイシン耐性は97株（7.5%）でした。<span class="src jp src-m src-e">IASR2025</span>米国195病院の後ろ向きコホート（βラクタムで治療した侵襲性 GAS 感染症1,095例）で、リネゾリドの併用はクリンダマイシンの併用に劣りませんでした（院内死亡 9.8% 対 7.0%、調整リスク比 0.92、95%信頼区間 0.42〜1.43）。<span class="src ext src-m src-e">Babiker LID2025</span>リネゾリドは MRSA にも効くので、バンコマイシンを別に足さずに済む利点があります。<span class="src ext src-m src-e">CortesPenfield CID2023</span>WSES（2018年）、ICM の総説（2024年）、Crit Care の総説（2025年）は、クリンダマイシンかリネゾリドのどちらかとしています。<span class="src ext src-m">Sartelli WJES2018</span><span class="src vault src-m">Montravers ICM2024</span><span class="src ext src-m src-e">Charlier CritCare2025</span>国内のリネゾリドの適応菌種は表7 の注のとおりです。</p></div><!--/lv-wrap-->
+<p>リネゾリドも毒素を止めます。米国では GAS のクリンダマイシン耐性が2016年の14.7%から2020年の29.1%に増えました。<span class="src ext src-m src-e">CortesPenfield CID2023</span>国内では、STSS の患者から分離された1,296株（2015〜2024年）のうち、クリンダマイシン耐性は97株（7.5%）でした。<span class="src jp src-m src-e">IASR2025</span>米国195病院の後ろ向きコホート（βラクタムで治療した侵襲性 GAS 感染症1,095例）で、リネゾリドの併用はクリンダマイシンの併用に劣りませんでした（院内死亡 9.8% 対 7.0%、調整リスク比 0.92、95%信頼区間 0.42〜1.43）。そのままの割合はリネゾリドで高く見えますが、患者の背景をそろえると差がなくなりました。<span class="src ext src-m src-e">Babiker LID2025</span>リネゾリドは MRSA にも効くので、バンコマイシンを別に足さずに済む利点があります。<span class="src ext src-m src-e">CortesPenfield CID2023</span>WSES（2018年）、ICM の総説（2024年）、Crit Care の総説（2025年）は、クリンダマイシンかリネゾリドのどちらかとしています。<span class="src ext src-m">Sartelli WJES2018</span><span class="src vault src-m">Montravers ICM2024</span><span class="src ext src-m src-e">Charlier CritCare2025</span>国内のリネゾリドの適応菌種は表7 の下の本文のとおりです。</p></div><!--/lv-wrap-->
 <p>毒素を止める薬は最初の48〜72時間の併用を勧めます。<span class="src ext src-m src-e">Charlier CritCare2025</span>血液と術中の検体から GAS も Clostridium も生えなければ、毒素を止める薬はやめることが提案されています。<span class="src ext src-m src-e">Mitaka ASHE2026</span></p>
 <p>クリンダマイシンは Clostridioides difficile 感染を起こしやすい薬です。クリンダマイシンを使った NSTI の患者の4〜6.5%に起こったと報告されています。<span class="src ext src-m src-e">Mitaka ASHE2026</span>リネゾリドは弱いモノアミン酸化酵素阻害作用をもちます。オピオイドや抗うつ薬と一緒に使うと、セロトニン症候群が起こることがあります。頻度は低く、20試験をまとめた解析では、セロトニンに作用する薬と併用した患者の0.5%でした。オピオイドを使う ICU の患者でも1.7%という報告です。<span class="src ext src-m src-e">Mitaka ASHE2026</span></p>
-<p>毒素を抑える作用は菌株の感受性によらないので、クリンダマイシン耐性でも併用します。<span class="src vault src-m">Hua LID2023</span><span class="src vault src-m src-e">Montravers ICM2024</span>耐性菌で治療に失敗した報告があるので、感受性が分かるまで単剤にはしません。<span class="src vault src-m src-e">Stevens NEJM2017</span>国内の注射剤の適応症には四肢や会陰部の皮膚軟部組織感染症がなく、敗血症の枠で読みます。<span class="src jp src-m src-e">クリンダマイシン添付文書</span></p>
+<p>クリンダマイシンを足す目的は、菌を殺すことではなく毒素を作らせないことです。菌を殺す役はβラクタムが受けもちます。毒素を抑える作用は菌株の感受性によらないので、クリンダマイシン耐性でも併用します。<span class="src vault src-m">Hua LID2023</span><span class="src vault src-m src-e">Montravers ICM2024</span>耐性菌で治療に失敗した報告があるので、感受性が分かるまで単剤にはしません。<span class="src vault src-m src-e">Stevens NEJM2017</span>国内の注射剤の適応症には四肢や会陰部の皮膚軟部組織感染症がなく、敗血症の枠で読みます。<span class="src jp src-m src-e">クリンダマイシン添付文書</span></p>
 
 <h3 id="rs-s7-4">7-4. 菌が分かったあと</h3>
 <p class="rd-lead rd-one">術中の検体と血液培養で菌が分かったら、その菌に合わせて狭めます（表8）。<span class="src vault src-m">Hua LID2023</span><span class="src ext src-m src-e">Charlier CritCare2025</span></p>
@@ -6055,8 +6095,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s9-1" data-level="basic">9-1. 血圧と輸液</h3>
 <p class="rd-lead rd-one">ショックの基本は<a href="https://hiro-oka.github.io/icu-masterclass/resident-sepsis-antibiotics/">敗血症の資料</a>のとおりです。</p>
-<p data-lead-rest="1">平均血圧は65 mmHg を初期の目標にします。<span class="src vault src-m src-e">Stevens NEJM2017</span></p>
-<p>目標は灌流を見て調整します。NEJM 総説の著者は四肢の虚血を懸念して65 mmHg を超えないようにすることを提案していますが、臨床研究の裏付けはないと明記しています。<span class="src vault src-m src-e">Stevens NEJM2017</span></p>
+<p data-lead-rest="1">平均血圧は65 mmHg を初期の目標にします。<span class="src jp src-m src-e">J-SSCG2024</span></p>
+<p>65 mmHg は出発点で、上限ではありません。尿量、乳酸、末梢の色と温度を見て調整します。NEJM 総説の著者は、昇圧薬による四肢の虚血を心配して65 mmHg を超えないことを提案しています。ただし、臨床研究の裏付けはないと明記しています。<span class="src vault src-m src-e">Stevens NEJM2017</span></p>
 
 <h3 id="rs-s9-2" data-level="basic">9-2. 起こりやすい問題</h3>
 <p class="rd-lead rd-one">NSTI では、毛細血管漏出、溶血、心筋症、四肢の壊疽が起こりやすくなります（表9）。<span class="src vault src-m src-e">Stevens NEJM2017</span></p>
@@ -6065,7 +6105,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <caption>表9｜NSTI で起こりやすい問題</caption>
 <thead><tr><th>問題</th><th>起きていること</th><th>ベッドサイドで</th></tr></thead>
 <tbody>
-<tr><td><b>毛細血管漏出</b></td><td>毒素と宿主のメディエーターが血管内皮を広く傷める</td><td>大量の輸液を要することがある（生理食塩水 10〜12 L/日の記載もある）。量は灌流を見て決める。アルブミンは 0.5〜1 g/dL まで下がることがあり、補充が要る場合もある</td></tr>
+<tr><td><b>毛細血管漏出</b></td><td>毒素と宿主のメディエーターが血管内皮を広く傷める</td><td>大量の輸液を要することがある（生理食塩水 10〜12 L/日の記載もあるが、目標の量ではない）。量は灌流を見て決める。アルブミンは 0.5〜1 g/dL まで下がることがあり、補充が要る場合もある</td></tr>
 <tr><td><b>血管内溶血</b></td><td>細菌の溶血毒素（ヘモリジン）</td><td>播種性血管内凝固（DIC）がないのにヘマトクリットが急に下がれば、溶血を疑う。輸血は全身状態と合わせて判断する</td></tr>
 <tr><td><b>心筋症</b></td><td>STSS の一部で、心臓全体の壁運動が低下する</td><td>心エコーで確かめる。生存例では3〜24か月で完全に回復する</td></tr>
 <tr><td><b>四肢の壊疽</b></td><td>昇圧薬で後負荷が上がり、末梢の灌流と心拍出が下がる</td><td>1〜4肢を失う対称性壊疽の報告がある。昇圧薬の使いすぎに注意する</td></tr>
@@ -6132,6 +6172,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s10-1">10-1. フルニエ壊疽</h3>
 <p class="rd-lead rd-one">会陰部のフルニエ壊疽は複数菌が多く、CT で菌の入口と広がりを確かめて手術の方針を立てます。<span class="src vault src-m">Montravers ICM2024</span><span class="src vault src-m src-e">Hua LID2023</span></p>
+<p>ショックのときは、CT のために手術を遅らせません（4-4）。</p>
 <p>80%以上が複数菌で、入口は表2 のとおりです。<span class="src ext src-m src-e">Charlier CritCare2025</span>後腹膜へ広がることがあり、範囲の評価と制御が難しくなります。<span class="src vault src-m src-e">Montravers ICM2024</span>便で創が汚れる例では、人工肛門か便の管理チューブで便路を変えることを考えます（WSES、推奨 2C）。<span class="src ext src-m src-e">Sartelli WJES2018</span>SGLT2 阻害薬を使っている人の報告もあります（2-2）。</p>
 
 <h3 id="rs-s10-2">10-2. 頸部</h3>
@@ -6701,7 +6742,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>67研究 3,302例をまとめた死亡は23.5%で、報告の幅は6〜64%です。2000年より前と後で死亡は28.8%から20.6%に下がりましたが、この20年は横ばいです。<span class="src vault src-m src-e">Hua LID2023</span>109研究 6,051例のまとめでも21.1%でした。<span class="src ext src-m src-e">Nawijn WJES2020</span></p>
 <p>INFECT の90日死亡は18%（95%信頼区間 14〜22）でした。年齢と乳酸値が高いほど死亡が多く、GAS が原因の例は死亡が少なくなりました。<span class="src ext src-m src-e">Madsen ICM2019</span>41研究 168,261例のメタ解析で、死亡と関連した因子は、高齢、慢性肝疾患、慢性腎臓病、併存症の多さ、免疫抑制、低血圧、菌血症、急性腎障害、凝固障害、血小板減少、ショックでした（確実性は中〜高）。<span class="src ext src-m src-e">Kruger CCM2026</span></p>
 
-<h3 id="rs-s11-2" data-level="basic">11-2. 後遺症と再発</h3>
+<h3 id="rs-s11-2">11-2. 後遺症と再発</h3>
 <p class="rd-lead rd-one">退院した後も、身体と心の後遺症と、感染の再発に備えた支援が要ります。<span class="src vault src-m src-e">Hua LID2023</span></p>
 <p>生存者の不安、抑うつ、外傷後ストレスの指標は、NSTI ではない敗血症性ショックの生存者より高いと報告されています。身体と心の両面の支援を、すべての患者に用意します。<span class="src vault src-m src-e">Hua LID2023</span>患者団体の報告では、生存者と家族の多くが情報の不足を訴え、半数以上が心のケアと理学療法の不足を訴えました。<span class="src vault src-m src-e">Hua LID2023</span></p>
 <p>NSTI の後1年以内に、壊死性かどうかを問わず皮膚軟部組織感染が最大35%で再発します。退院後も注意して見ます。<span class="src ext src-m src-e">Charlier CritCare2025</span></p>

@@ -2648,7 +2648,7 @@ body.eh .eh-refs{border-top:0}
 }
 /* ===== /教育用HTMLの共通の殻 ===== */
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -2729,6 +2729,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -2756,7 +2761,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ RESPIRATORY</p>
     <h1 id="top">ARDS（急性呼吸窮迫症候群）<small>定義から治療の全体像、経過と予後まで</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-30</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <button class="eh-btn" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -3151,7 +3156,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-patho">2-1. 肺胞と毛細血管の壁が傷む</h3>
 <p class="rd-lead rd-one">ARDSの出発点は、肺胞の上皮と毛細血管の内皮でできた壁が傷み、水とタンパクを通しやすくなることです（図3）。</p>
 <p data-lead-rest="1">タンパクに富む浮腫液が間質から肺胞へあふれ、好中球と赤血球も肺胞に入ります。<span class="src vault src-m src-e">Matthay NRDP2019</span></p>
-<p>上皮、とくにI型肺胞上皮細胞が傷むと、サーファクタントが減って肺胞がつぶれやすくなります。肺胞の水をくみ出す働きも落ちるので、水が引きにくくなります。<span class="src vault src-m">Calfee NEJM2026</span><span class="src vault src-m src-e">Matthay NRDP2019</span>重なる機序は4つあります。<span class="src vault src-m src-e">Calfee NEJM2026</span></p>
+<p>上皮、とくにI型肺胞上皮細胞が傷むと、水やタンパクが肺胞へ入りやすくなります。サーファクタントを作るII型肺胞上皮細胞も傷むので、サーファクタントが減って肺胞がつぶれやすくなります。肺胞の水をくみ出す働きも落ちるので、水が引きにくくなります。<span class="src vault src-m">Calfee NEJM2026</span><span class="src vault src-m src-e">Matthay NRDP2019</span>重なる機序は4つあります。<span class="src vault src-m src-e">Calfee NEJM2026</span></p>
 <ul>
 <li>壁の傷害</li>
 <li>自然免疫と獲得免疫の調節の乱れ</li>
@@ -3178,7 +3183,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <div class="tf">
 <div class="tf-row c3" data-st="1">
-<div class="tf-card t-violet"><h5>上皮が傷む</h5><p>I型肺胞上皮細胞の傷害。サーファクタントが減り、水をくみ出す働きが落ちる</p></div>
+<div class="tf-card t-violet"><h5>上皮が傷む</h5><p>I型とII型の肺胞上皮細胞の傷害。サーファクタントが減り、水をくみ出す働きが落ちる</p></div>
 <div class="tf-card t-violet"><h5>内皮が傷む</h5><p>水とタンパクが漏れる。好中球が肺胞へ出る</p></div>
 <div class="tf-card t-violet"><h5>血管の中</h5><p>微小血栓ができる</p></div>
 </div>
@@ -3896,7 +3901,7 @@ figure.ards-review-bars .nf-foot { font-size: 1rem; }
 <p class="rd-lead rd-one">肺の硬さ（呼吸系エラスタンス）も、治療の効き方を分ける軸の候補です。</p>
 <p data-lead-rest="1">今日からベッドサイドで測れます。</p>
 <p>エラスタンスは ΔP ÷（一回換気量 ÷ PBW）で計算し、単位は cmH₂O/(mL/kg) です。受動換気でΔPを測れていれば計算できます（ΔPを信じてよい条件は<a href="#rs-s5-2">§8-3</a>）。</p>
-<p>低い一回換気量と高い一回換気量を比べた5試験の1,096例では、低一回換気量の利益がエラスタンスで変わる事後確率は93%でした。死亡の絶対リスクが1%以上下がる事後確率は、エラスタンスで変わります。低い群（2未満）で55%、中間の群（2〜3）で82%、高い群（3超）で92%です。<span class="src vault src-m src-e">Goligher AJRCCM2021</span>筋弛緩では、ROSEの二次解析で、利益がエラスタンスで変わる事後確率は92%でした。エラスタンス2以上では、利益の事後確率96%、絶対リスク減少の中央値9%です。<span class="src vault src-m src-e">Zalucky AJRCCM2025</span></p>
+<p>低い一回換気量と高い一回換気量を比べた5試験の1,096例では、低一回換気量の利益がエラスタンスで変わる事後確率は93%でした。患者の93%に効くという意味ではなく、「硬さで効き方が違う」という見立ての確からしさです。死亡の絶対リスクが1%以上下がる事後確率は、エラスタンスで変わります。低い群（2未満）で55%、中間の群（2〜3）で82%、高い群（3超）で92%です。<span class="src vault src-m src-e">Goligher AJRCCM2021</span>筋弛緩では、ROSEの二次解析で、利益がエラスタンスで変わる事後確率は92%でした。エラスタンス2以上では、利益の事後確率96%、絶対リスク減少の中央値9%です。<span class="src vault src-m src-e">Zalucky AJRCCM2025</span></p>
 <p>一方、PROSEVAの事後解析では、腹臥位の効果はエラスタンスで変わりませんでした。<span class="src vault src-m src-e">Zalucky CritCare2026</span>硬さで効き方が変わるかは、治療ごとに違います（図10）。エラスタンスで層別してΔPを抑える換気と従来の低一回換気量を比べるPRACTICAL、肺エコーの画像の型で換気を変えるPEGASUSが進行中です。<span class="src vault src-m src-e">Calfee NEJM2026</span>どれも事後解析で、エラスタンスで治療を選ぶ根拠には、まだなりません。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図10</span><span class="fig-sep"><span hidden>. </span></span><b>肺の硬さで効き方が変わるかは、治療ごとに違う</b></figcaption>
@@ -4155,7 +4160,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <figcaption class="fig-note">略語：P/F＝PaO₂/FiO₂、S/F＝SpO₂/FiO₂、SpO₂＝経皮的動脈血酸素飽和度、PEEP＝呼気終末陽圧</figcaption>
 </figure>
 <p>P/FはPEEPとFiO₂で動きます。直前の吸引やリクルートメントでも動きます。試験の多くは、換気設定をそろえてから重症度を判定しています。腹臥位やECMOを決める前は、鎮静とPEEP、FiO₂を整えてから血液ガスを取り直します。<span class="src vault src-m src-e">Morris ICM2026</span>P/Fを伝えるときは「P/F 150、PEEP 14」のようにPEEPを必ず添えます。</p>
-<p>PEEPを掛け算したPaO₂/(FiO₂×PEEP)も提案されています。メタ解析（5研究4,454例）では死亡予測の特異度0.90、感度0.55でした。<span class="src vault src-m src-e">Prabhu IJCCM2026</span>ただし研究ごとに尺度と区切りが違い、重症度の正式な区分には使えません。<span class="src vault src-m src-e">Prabhu IJCCM2026</span></p>
+<p>毎日の診療で計算する必要はありませんが、PEEPを掛け算したPaO₂/(FiO₂×PEEP)も提案されています。メタ解析（5研究4,454例）では死亡予測の特異度0.90、感度0.55でした。<span class="src vault src-m src-e">Prabhu IJCCM2026</span>ただし研究ごとに尺度と区切りが違い、重症度の正式な区分には使えません。<span class="src vault src-m src-e">Prabhu IJCCM2026</span></p>
 <p>重症度は、基準を満たした時点の値で固定されるものではありません。ARDSNetの6試験では、診断から24時間以内にP/Fが300を超えるか抜管できた「早く良くなるARDS」が1割を超えていました。換気を整えた後にもう一度測り、その値で次の治療を考えます。<span class="src vault src-m src-e">ESICM2023</span>J-ARDS 2021は、P/F（100、200の区切り）だけで予後を予測しないことを弱く推奨しています（GRADE 2D）。<span class="src vault src-m src-e">J-ARDS2021</span></p>
 <h3 id="rs-s4-4">5-2. P/Fだけで読まない</h3>
 <p class="rd-lead rd-one">低一回換気量と腹臥位の利益は、酸素化の改善とは関係がありませんでした。</p>
@@ -4208,7 +4213,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td class="rs-nw" data-label="位置づけ"><span class="ar-pos p-do">行う</span></td><td data-label="治療">低一回換気量（6 mL/kg PBW）とPplat 30 cmH₂O未満</td><td data-label="対象">全員</td><td data-label="詳しく"><a href="#s5">§8</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-lung-protective-ventilation/">肺保護換気</a></td></tr>
 <tr><td class="rs-nw" data-label="位置づけ"><span class="ar-pos p-do">行う</span></td><td data-label="治療">ショックを離れたら、水分バランスを0からマイナスに</td><td data-label="対象">全員</td><td data-label="詳しく"><a href="#rs-s9-1">§12-1</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-fluids/">輸液の判断</a></td></tr>
 <tr><td class="rs-nw" data-label="位置づけ"><span class="ar-pos p-do">行う</span></td><td data-label="治療">腹臥位（1回16時間以上）</td><td data-label="対象">P/F 150未満</td><td data-label="詳しく"><a href="#rs-s8-2">§11-1</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-prone/">腹臥位療法</a></td></tr>
-<tr><td class="rs-nw" data-label="位置づけ"><span class="ar-pos p-do">行う</span></td><td data-label="治療">ECMOセンターへの相談</td><td data-label="対象">P/F 100以下で、低酸素かアシドーシスが治療に反応しない</td><td data-label="詳しく"><a href="#rs-s8-4">§11-3</a>、<a href="https://hiro-oka.github.io/icu-masterclass/vv-ecmo/">VV-ECMO 実戦管理ガイド</a></td></tr>
+<tr><td class="rs-nw" data-label="位置づけ"><span class="ar-pos p-do">行う</span></td><td data-label="治療">ECMOセンターへの相談</td><td data-label="対象">P/F 100以下の低酸素が治療に反応しない。または、高CO₂によるアシドーシスが治療に反応しない（P/Fの値によらない。基準は図28）</td><td data-label="詳しく"><a href="#rs-s8-4">§11-3</a>、<a href="https://hiro-oka.github.io/icu-masterclass/vv-ecmo/">VV-ECMO 実戦管理ガイド</a></td></tr>
 <tr><td class="rs-nw" data-label="位置づけ"><span class="ar-pos p-con">考える</span></td><td data-label="治療">高めのPEEP（Pplat 30未満を保つ）</td><td data-label="対象">P/F 200以下</td><td data-label="詳しく"><a href="#s6">§9</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-recruitability/">ARDSのリクルータビリティ評価</a></td></tr>
 <tr><td class="rs-nw" data-label="位置づけ"><span class="ar-pos p-con">考える</span></td><td data-label="治療">筋弛緩（強い非同調、低酸素の悪化）</td><td data-label="対象">P/F 150未満</td><td data-label="詳しく"><a href="#rs-s8-3">§11-2</a></td></tr>
 <tr><td class="rs-nw" data-label="位置づけ"><span class="ar-pos p-res">研究の段階</span></td><td data-label="治療">PEEPの個別化（食道内圧、EIT、R/I ratio）</td><td data-label="対象">—</td><td data-label="詳しく"><a href="#rs-s6-3">§9-3</a></td></tr>
@@ -4221,7 +4226,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 </div>
 <p class="rd-note">出典：Calfee NEJM 2026 の図3をもとに作成。原因の治療の行と「詳しく」の列は、この資料で足した。原図のPplatは「30 cmH₂O以下」。挿管していない患者は含まない。略語：PBW＝予測体重、Pplat＝プラトー圧、P/F＝PaO₂/FiO₂、ECMO＝体外式膜型人工肺、PEEP＝呼気終末陽圧、EIT＝電気インピーダンストモグラフィ、R/I ratio＝recruitment-to-inflation ratio、APRV＝airway pressure release ventilation、HFOV＝高頻度振動換気</p>
-<p>「行う」は、全員か、その重症度の全員に始める治療です。「考える」は患者ごとに利益と害を比べる治療、「研究の段階」は試験の結果を待っている治療です。<span class="src vault src-m src-e">Calfee NEJM2026</span>挿管していない患者は根拠が弱く、この表には入れていません（<a href="#s-pre">§7</a>）。<span class="src vault src-m src-e">Calfee NEJM2026</span>死亡を減らすことが前向きの試験で示されたのは、低一回換気量（ARMA、<a href="#rs-s5-1">§8-2</a>）と腹臥位（PROSEVA、<a href="#rs-s8-2">§11-1</a>）です。重症例のVV-ECMOは、個別患者データの統合で利益が示されました（<a href="#rs-s8-4">§11-3</a>）。</p>
+<p>「行う」は、全員か、その重症度の全員に始める治療です。「考える」は患者ごとに利益と害を比べる治療、「研究の段階」は試験の結果を待っている治療です。<span class="src vault src-m src-e">Calfee NEJM2026</span>ステロイドは指針によって強さが分かれるので「研究の段階」に置きましたが、使わないという意味ではありません。国内の指針は低用量を強く推奨しています（<a href="#rs-s9-3">§12-3</a>）。挿管していない患者は根拠が弱く、この表には入れていません（<a href="#s-pre">§7</a>）。<span class="src vault src-m src-e">Calfee NEJM2026</span>死亡を減らすことが前向きの試験で示されたのは、低一回換気量（ARMA、<a href="#rs-s5-1">§8-2</a>）と腹臥位（PROSEVA、<a href="#rs-s8-2">§11-1</a>）です。重症例のVV-ECMOは、個別患者データの統合で利益が示されました（<a href="#rs-s8-4">§11-3</a>）。</p>
 <figure class="fig ts-fig nejm-fig" data-mo="none" data-private-omitted="1">
 <figcaption class="fig-ttl"><span class="fig-no">参考図</span><span class="fig-sep"><span hidden>. </span></span><b>挿管した患者の治療（重症度ごと）</b></figcaption>
 <p class="rd-note">この図は版権のため公開版では省略しています（出典の原図をご覧ください）。</p>
@@ -4523,7 +4528,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td class="rs-nw">プラトー圧（Pplat）</td><td>吸気の終わりに送気を止めて読む圧（吸気ホールド）。止める時間は、ARMA の手順書が 0.5 秒、総説が 0.2〜0.3 秒。<span class="src vault src-m">ARDSNet手順書</span><span class="src vault src-m src-e">Wongtirawit ICM<wbr>2026</span>肺胞内圧の代わりに使う</td></tr>
 <tr><td class="rs-nw">総PEEP</td><td>呼気の終わりに回路を閉じて読む圧（呼気ホールド）。設定したPEEPに内因性PEEP（auto-PEEP）を足したもの</td></tr>
 <tr><td class="rs-nw">駆動圧（ΔP）</td><td>Pplat − 総PEEP。一回換気量 ÷ Crs と同じで、残った肺をどれだけ伸ばしたかを表す</td></tr>
-<tr><td class="rs-nw">呼吸系コンプライアンス（Crs）</td><td>一回換気量 ÷ ΔP（mL/cmH₂O）。逆数が呼吸系エラスタンス（Ers）</td></tr>
+<tr><td class="rs-nw">呼吸系コンプライアンス（Crs）</td><td>一回換気量 ÷ ΔP（mL/cmH₂O）。逆数が呼吸系エラスタンス（Ers）。<a href="#rs-pheno-ers">§4-4</a>のエラスタンスは、これを体の大きさ（PBW）で直した値</td></tr>
 <tr><td class="rs-nw">経肺圧</td><td>気道内圧 − 胸腔内圧。肺そのものを広げる圧で、胸腔内圧の代わりに食道内圧を使う</td></tr>
 <tr><td class="rs-nw">VILI</td><td>人工呼吸器誘発肺傷害（ventilator-induced lung injury）。換気そのものが肺を傷めること</td></tr>
 <tr><td class="rs-nw">メカニカルパワー（MP）</td><td>一回換気量・ΔP・流量・呼吸数・PEEPから計算する、1分あたりに肺へ送るエネルギー（J/分）</td></tr>
@@ -4942,9 +4947,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>ARDSのない人工呼吸患者では、低一回換気量を突き詰めても転帰は改善せず、高いPEEPも死亡を減らしませんでした。<span class="src vault src-m">PReVENT JAMA2018</span><span class="src vault src-m src-e">Pettenuzzo CritCare2021</span>試験の数字は<a href="https://hiro-oka.github.io/icu-masterclass/resident-lung-protective-ventilation/#rs-nonards">肺保護換気 §9-1</a>にあります。ARDSでも、COVID-19のARDSで一回換気量を4 mL/kgまで下げた群では、1年後の認知機能が下がったという長期追跡があります。<span class="src vault src-m src-e">VT4COVID CritCare2026</span></p>
 </div>
 <h3 id="rs-s5-2">8-3. プラトー圧と駆動圧</h3>
-<p class="rd-lead rd-one">一回換気量を決めたら、その量で肺がどれだけ伸びたかを圧で確かめます。</p>
-<p data-lead-rest="1">受動換気中のPplatは30 cmH₂O未満に保ち、ΔPは15 cmH₂O未満を上限の目安にします。<span class="src vault src-m">ATS2024</span><span class="src vault src-m">Amato NEJM2015</span><span class="src vault src-m">Boyle ICM2026</span><span class="src vault src-m src-e">S3 2025</span></p>
-<p>9つのRCT、3,562例の個別患者データを統合した解析があります。一回換気量とPEEP、PplatのうちΔPが死亡といちばん強く関連し、試験で見られた死亡の低下を媒介していました。<span class="src vault src-m src-e">Amato NEJM2015</span>ただし、ΔPの閾値を前向きに確かめたRCTはまだありません（DRIVE試験が進行中）。<span class="src vault src-m src-e">Morris ICM2026</span>ΔPはPEEPを決める根拠ではなく、一回換気量を決めるときの上限として使います。<span class="src vault src-m src-e">Morris ICM2026</span></p>
+<div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">一回換気量を決めたら、その量で肺がどれだけ伸びたかを圧で確かめます。</p>
+<p data-lead-rest="1">受動換気中のPplatは30 cmH₂O未満に保ち、ΔPは15 cmH₂O未満を上限の目安にします。<span class="src vault src-m">ATS2024</span><span class="src vault src-m">Amato NEJM2015</span><span class="src vault src-m">Boyle ICM2026</span><span class="src vault src-m src-e">S3 2025</span></p></div><!--/lv-wrap-->
+<p>9つのRCT、3,562例の個別患者データを統合した解析があります。一回換気量とPEEP、PplatのうちΔPが死亡といちばん強く関連し、試験で見られた死亡の低下を媒介していました。<span class="src vault src-m src-e">Amato NEJM2015</span>ただし、ΔPの閾値を前向きに確かめたRCTはまだありません（DRIVE試験が進行中）。<span class="src vault src-m src-e">Morris ICM2026</span>ΔPはPEEPを決める根拠ではなく、一回換気量を決めるときの上限として使います。PEEPを変えた後に害が出ていないかを見るときには、ΔPも手がかりになります（§9-4）。<span class="src vault src-m src-e">Morris ICM2026</span></p>
 <p>まず、ΔPと死亡の関係を見ます（図15-2）。9試験の解析では、ΔP が 7 cmH₂O 高いごとに死亡のリスクは1.41倍でした（95%CI 1.31〜1.51）。Pplat と一回換気量が保護的な範囲の患者だけで見ても、1.36倍です（1.17〜1.58）。<span class="src vault src-m src-e">Amato NEJM2015</span>ARDS では、保護的な一回換気量と Pplat のもとでも同じ関連が見られました。<span class="src vault src-m src-e">S3 2025</span></p>
 <figure class="fig ts-fig cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図15-2</span><span class="fig-sep"><span hidden>. </span></span><b>駆動圧が高いほど死亡が増える</b></figcaption>
@@ -5206,6 +5211,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="box warn">
 <span class="label">ΔPを信じてよい条件</span>
 <p>完全に受動であること（吸気努力があるとPplatは見かけ上下がり、ΔPを低く見誤る）。総PEEPを引くこと（設定PEEPを引くとΔPを高く見誤り、不要に一回換気量を下げる）。<span class="src vault src-m src-e">Carteaux ICM2026</span>気道開放圧（AOP）を確かめること。ARDSの30〜50%に完全気道閉塞があり、AOPより低いPEEPではΔPが偽って高く出るので、Pplat − AOPで計算し直します。<span class="src vault src-m src-e">Grieco ICM2026</span>測り方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-lung-protective-ventilation/#s3">肺保護換気 §4</a>で扱います。</p>
+<p>AOP があると引く値が変わるのは、気道が閉じているからです。閉じた気道に送気しても、開く圧に届くまでは空気が肺胞に入りません。その間に上がった圧は、肺を広げる仕事をしていません。そこで、肺を広げ始めた圧である AOP から数えます。</p>
+<p>測るときは、患者が自分で吸っていないか、総PEEP を引いたか、AOP がないかの順に確かめます。AOP の測定に慣れていなければ、ΔP が高いことを伝えて上級医と一緒に測ります。</p>
 </div>
 <p>PEEPを整えてもΔPが高ければ、一回換気量をさらに下げて呼吸数で補います。ただし呼吸数を1回増やすごとにCO₂を出す効率は0.95 mL CO₂/L下がり、PaCO₂は計算ほど下がらないことがあるので、血液ガスで確かめます。<span class="src vault src-m src-e">Jung ICM2026</span>一回換気量が小さいほど器械の死腔が効くので、人工鼻ではなく加温加湿器を使います。<span class="src vault src-m src-e">Wongtirawit ICM2026</span></p>
 <p>ΔP を下げることを目標にした ARDS の試験では、死亡はまだ減っていません（表14-2）。Pplat 30 cmH₂O も、安全を約束する線ではありません。</p>
@@ -5225,8 +5232,9 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>肺保護換気をすでに受けている患者では、設定を変えても ΔP は少ししか下がりませんでした。低い一回換気量のもとでは、ΔP が肺の硬さそのものを映しているからだ、と著者らは考察しています。<span class="src vault src-m src-e">Agrafiotis CritCare2026</span>前向きの大きな試験（DRIVE）が進んでいます。<span class="src vault src-m src-e">Morris ICM2026</span></p>
 </details>
 <h3 id="rs-s5-3">8-4. 呼吸数とメカニカルパワー</h3>
-<p class="rd-lead rd-one">一回換気量を絞った分、CO₂を出すには呼吸数が要ります。</p>
-<p data-lead-rest="1">呼吸数はpHとPaCO₂に合わせて後から決める値と考え、18〜22回/分あたりから調整します。<span class="src vault src-m src-e">Wongtirawit ICM2026</span>呼吸数を上げる操作も、肺に入るエネルギーを増やします（図16）。<span class="src vault src-m src-e">Gattinoni ICM2016</span></p>
+<div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">一回換気量を絞った分、CO₂を出すには呼吸数が要ります。</p>
+<p>最初の設定で動かすのは呼吸数です。上げた後は、pH と PaCO₂ が良くなったか、息を吐き終えているかを確かめます。メカニカルパワーの計算は、設定どうしを比べたいときに使います。</p>
+<p data-lead-rest="1">呼吸数はpHとPaCO₂に合わせて後から決める値と考え、18〜22回/分あたりから調整します。<span class="src vault src-m src-e">Wongtirawit ICM2026</span>呼吸数を上げる操作も、肺に入るエネルギーを増やします（図16）。<span class="src vault src-m src-e">Gattinoni ICM2016</span></p></div><!--/lv-wrap-->
 <figure class="fig ts-fig ards-review-bars" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図16</span><span class="fig-sep"><span hidden>. </span></span><b>どのつまみがメカニカルパワーを増やすか</b></figcaption>
 <div class="ar-bars">
@@ -5668,7 +5676,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tbody>
 <tr><td class="rs-nw">リクルートメント</td><td>つぶれていた肺胞が、圧をかけて再び開くこと</td></tr>
 <tr><td class="rs-nw">リクルータビリティ</td><td>PEEPを上げたときに、つぶれた肺がどれだけ開くか。患者ごとに大きく違う</td></tr>
-<tr><td class="rs-nw">R/I ratio</td><td>recruitment-to-inflation ratio。PEEPを高い値から1回で下げたときに出てくる空気の量から、PEEPで開いていた肺の量を推定し、もともと開いている肺の膨らみやすさと比べた値。人工呼吸器だけで測れる</td></tr>
+<tr><td class="rs-nw">R/I ratio</td><td>recruitment-to-inflation ratio。PEEPを高い値から1回で下げたときに出てくる空気の量から、PEEPで開いていた肺の量を推定し、もともと開いている肺の膨らみやすさと比べた値。PEEPで新しく開く肺の膨らみやすさが、もともと開いている肺の何倍かを表し、0.5 なら半分にあたる。人工呼吸器だけで測れる</td></tr>
 <tr><td class="rs-nw">気道開放圧（AOP）</td><td>完全に閉じた気道が開き始める圧。低流量（5 L/分前後）で送気した圧波形の折れ点で見つける</td></tr>
 <tr><td class="rs-nw">過膨張</td><td>開いている肺胞が伸ばされすぎること。PEEPを上げすぎると起きる</td></tr>
 </tbody>
@@ -5676,7 +5684,14 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <p class="rd-note">略語：PEEP＝呼気終末陽圧、R/I ratio＝recruitment-to-inflation ratio、AOP＝気道開放圧</p>
 <h3 id="rs-s6-2">9-2. 試験とPEEP/FiO₂表</h3>
-<p class="rd-lead rd-one">高PEEPと低PEEPを比べた試験は、単独ではすべて死亡を減らせないか、害が出ました。</p>
+<div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">高PEEPと低PEEPを比べた試験は、単独ではすべて死亡を減らせないか、害が出ました。</p>
+<p>そのため、PEEP は全員で高くするのではなく、表で始めて、患者ごとに上げるかを考えます。順番は次の3つです。</p>
+<ol>
+<li>低PEEP表（表16-2）から、FiO₂ と PEEP の組を1つ選んで始めます。</li>
+<li>P/F 200以下なら、もっと高い PEEP で開く肺があるかを考えます（<a href="#rs-s6-3">§9-3</a>）。</li>
+<li>上げたら、同じ一回換気量で圧と血圧を測り直し、続けるか戻すかを選びます（<a href="#rs-s6-4">§9-4</a>）。</li>
+</ol>
+<p>P/F 180 の患者は、1 と 2 の両方に当てはまります。表は最初の設定を選ぶ道具で、2 はそこから上げる利益を見積もる段です。どちらかを選ぶのではなく、続けて行います。</p></div><!--/lv-wrap-->
 <p data-lead-rest="1">3試験のプール解析で、P/F 200以下の中等症〜重症にだけ利益の兆しがありました（表16）。<span class="src vault src-m src-e">Briel JAMA2010</span></p>
 <div class="tablewrap">
 <table class="wide tb">
@@ -5714,10 +5729,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </tbody>
 </table>
 </div>
-<p class="rd-note">表の読み方：下の行ほどFiO₂とPEEPが高い組です。酸素化が目標（§8-5）に届かなければ1段下の組へ、目標を超えれば1段上の組へ動かします。値が2つ以上ある行は、左の値から使います。出典：ARDSNet 手順書。略語：PEEP＝呼気終末陽圧、FiO₂＝吸入酸素濃度</p></div><!--/lv-wrap-->
+<p class="rd-note">表の読み方：下の行ほどFiO₂とPEEPが高い組です。酸素化が目標（§8-5）に届かなければ1段下の組へ、目標を超えれば1段上の組へ動かします。1段は、FiO₂とPEEPの1組です。値が2つ以上ある行は、左の値から使います。たとえば FiO₂ 0.4・PEEP 5 の次は 0.4・8、その次は 0.5・8 です。出典：ARDSNet 手順書。略語：PEEP＝呼気終末陽圧、FiO₂＝吸入酸素濃度</p></div><!--/lv-wrap-->
 <h3 id="rs-s6-3" data-level="expert">9-3. リクルートされる肺かを測る</h3>
 <p class="rd-lead rd-one">総説は、AOPを確かめたうえでR/I ratioを測る手順を示しています。</p>
-<p data-lead-rest="1">リクルートされやすい肺（目安は0.5以上）で高めのPEEPを探り、Pplatと吸気終末の経肺圧、右室の3つの上限の内側にとどめます（図18）。<span class="src vault src-m src-e">Grieco ICM2026</span>ATS 2024の高PEEPの推奨は、R/Iの測定を条件にしていません。<span class="src vault src-m src-e">ATS2024</span>R/IやAOPを測れないときは、PEEP/FiO₂表を起点にCrsとΔP、循環の反応を見て上級医と調整します。</p>
+<p data-lead-rest="1">リクルートされやすい肺（目安は0.5以上）で高めのPEEPを探り、Pplatと吸気終末の経肺圧、右室の3つの上限の内側にとどめます（図18）。食道内圧を測っていなければ、経肺圧の上限は使えないので、Pplat と右室で見ます。<span class="src vault src-m src-e">Grieco ICM2026</span>ATS 2024の高PEEPの推奨は、R/Iの測定を条件にしていません。<span class="src vault src-m src-e">ATS2024</span>R/IやAOPを測れないときは、PEEP/FiO₂表を起点にCrsとΔP、循環の反応を見て上級医と調整します。</p>
 <div class="ar-howto"><b>使い方</b>図が画面に入ると、AOPの測定から上げた後の確認までの5つの段が0.5秒ごとに1段ずつ出ます。「前へ」「次へ」で1段ずつ動かせます。「もう一度」で最初から出し直し、「全部」で5段が一度に出ます。印刷では5段とも出ます。</div>
 <figure class="fig ts-fig ts-step" data-mo="none" data-auto="500" data-labels='["全例：AOPを測る","P/Fで分ける","R/Iで分ける","上限は3つ","上げたら確かめる"]'>
 <figcaption class="fig-ttl"><span class="fig-no">図18</span><span class="fig-sep"><span hidden>. </span></span><b>PEEPの決め方</b></figcaption>
@@ -5766,8 +5781,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>間質性肺疾患（ILD）の急性増悪で線維化が主体の肺は、この流れの外に置きます。リクルートされる肺がごく少なく、PEEPを上げると残った含気部が過伸展してΔPとエラスタンスがかえって上がります。<span class="src vault src-m src-e">Marchioni AnnIntensiveCare2020</span>膠原病関連ILDの急性増悪を4つの型に分けた総説は、線維化型でPEEP 4〜8 cmH₂O、VT 4〜6 mL/kg予測体重とする案を示しています。リクルートメント手技を避け、SpO₂ 88〜92%を許容します。DADが主体の炎症型だけは、通常のARDSに近い滴定を許します。どの数値も前向きには検証されていない提案です。<span class="src vault src-m src-e">Tonelli CritCare2026</span>ARDSと診断された患者にILDの急性増悪が隠れていることは少なくありません（<a href="#rs-s3-2">§3-4</a>）。</p>
 <details class="rd-ev"><summary>根拠を見る（技術でPEEPを決めた34試験）</summary><p>EITや食道内圧、圧容量曲線、閉ループで技術的にPEEPを個別化した34のRCTのメタ解析があります。人工呼吸期間は短くならず、28日死亡のRR 0.69は確実性が非常に低いものでした。下がったのはΔP（−1.38 cmH₂O）とメカニカルパワー（−1.75 J/分）で、コンプライアンス最良点を探す前に長いリクルートメント手技を置く手順は気胸を増やしました（RR 2.28）。<span class="src vault src-m src-e">Boulton CCM2026</span></p></details>
 <h3 id="rs-s6-4">9-4. 上げたら何を見るか</h3>
-<p class="rd-lead rd-one">PEEPで入った空気は、つぶれた肺を開いたのか、開いている肺をさらに伸ばしたのかを見分けます。</p>
+<div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">PEEPで入った空気は、つぶれた肺を開いたのか、開いている肺をさらに伸ばしたのかを見分けます。</p>
 <p data-lead-rest="1">CrsとΔP、血圧（右室）を同じ操作の中で並べて見ます（図19）。<span class="src vault src-m">Cecconi ICM2026</span><span class="src vault src-m src-e">Grieco ICM2026</span></p>
+<p>図14の175 cm の男性で、計算の例を示します。患者は自分で吸っておらず、総PEEP は設定 PEEP と同じで、AOP の補正も要らないとします。反応の違いを見るために、一回換気量は 420 mL のまま、PEEP を 8 から 12 cmH₂O に上げました。上げる前は Pplat 22 で、ΔP は 22 − 8 ＝ 14、Crs は 420 ÷ 14 ＝ 30 mL/cmH₂O です。</p>
+<p>上げた後の Pplat が 24 なら、ΔP は 12、Crs は 35 です。同じ量が、より小さい駆動圧で入るようになったので、肺が開いた方向です。血圧が保たれ、右室の拡大や機能低下もなければ、この PEEP を続けます。</p>
+<p>上げた後の Pplat が 29 なら、ΔP は 17、Crs は約 25 です。Pplat は 30 未満でも、同じ量を入れるのに高い圧が要るようになりました。伸びすぎを疑い、PEEP を戻すかを上級医と考えます。</p>
+<p>ΔP と Crs は手がかりで、これだけで開いたか伸びすぎたかを言い切ることはできません。血圧が下がったときは、ΔP が良くても見直します。</p></div><!--/lv-wrap-->
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図19</span><span class="fig-sep"><span hidden>. </span></span><b>PEEPを上げたときの2つの行き先</b></figcaption>
 <div class="nj-heads"><p><b>A</b>つぶれた肺が開く</p><p><b>B</b>開いている肺が伸びすぎる</p></div>
@@ -5792,7 +5811,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="figread">肺容量と肺血管抵抗の関係はU字で、つぶれすぎても伸びすぎても右室の後負荷が上がります。<span class="src vault src-m src-e">Vieillard-Baron ICM2026</span>PEEPで心拍出量が下がると、シャントを流れる血液も減るため、PaO₂は上がるのに全身への酸素の運搬はかえって減ることがあります。<span class="src vault src-m src-e">Menga ICM2026</span></p></div><!--/lv-wrap-->
 <p>自発呼吸が残っていると、もう1つの読み違いがあります。</p>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る（高いPEEPと呼気筋の31例）</summary><p>補助換気中の低酸素患者31例では、高いPEEPで71%に呼気筋（腹筋）の収縮が出ました。その群ではP/Fが上がっても背側の呼気終末の含気は増えませんでした。背側の一回ごとの伸び（動的ストレイン）は、かえって0.85から1.10に上がりました。空気は腹側に入り、一回換気は背側の開閉として流れ込むためです。<span class="src vault src-m src-e">Delle Cese CritCare2026</span>31例の探索的な生理学研究で転帰は見ておらず、PEEPの標準を変える根拠ではなく、見る項目を1つ足す研究です。</p></details>
-<p>PEEPを上げた後は、呼気に腹壁が硬く締まらないかとPaCO₂も見ます。腹壁は視診と触診、腹壁エコーで見ます。食道内圧を測っていれば、呼気の胃内圧の上昇も手がかりです。呼気筋が出てきたら、PEEPが高すぎるか補助が足りないサインとして、PEEPと圧支持をセットで見直します。呼気筋が努力の測定値をどう狂わせるかは<a href="https://hiro-oka.github.io/icu-masterclass/resident-respiratory-drive/">呼吸ドライブと吸気努力の測り方</a>で扱います。</p>
+<p>PEEPを上げた後は、呼気に腹壁が硬く締まらないかとPaCO₂も見ます。腹壁は視診と触診、腹壁エコーで見ます。胃内圧も測っていれば、呼気の胃内圧の上昇も手がかりです。呼気筋が出てきたら、PEEPが高すぎるか補助が足りないサインとして、PEEPと圧支持をセットで見直します。呼気筋が努力の測定値をどう狂わせるかは<a href="https://hiro-oka.github.io/icu-masterclass/resident-respiratory-drive/">呼吸ドライブと吸気努力の測り方</a>で扱います。</p>
 <p>食道内圧でPEEPを決める方法は、全例に当てた試験（EPVent-2）では経験的な高PEEP表に勝てませんでした。<span class="src vault src-m src-e">Beitler JAMA2019</span></p>
 <details class="rd-ev" data-level="expert"><summary>根拠を見る（EPVent-2の再解析と肥満）</summary><p>再解析では、割り付けにかかわらず呼気終末の経肺圧が0（±2）cmH₂Oの患者の生存が最もよく、APACHE IIが低い患者では食道内圧を使うほうが有利でした。<span class="src vault src-m src-e">Sarge AJRCCM2021</span>高度の肥満でも胸壁そのものが硬いわけではなく（胸壁コンプライアンスは非肥満と差がない）、高い食道内圧の正体は胸壁の重さと呼気の気道閉塞で、BMI 40以上のARDSの65%に完全気道閉塞がありました。<span class="src vault src-m src-e">Barrau ICM2026</span></p></details>
 <p>J-ARDS 2021は、経肺圧をPEEPの設定に日常的に使うことに弱く反対しています（GRADE 2B）。<span class="src vault src-m src-e">J-ARDS2021</span>食道バルーンは全例に入れるものではなく、肥満や腹腔内圧の上昇など、胸壁の影響が大きい患者を選んで使います（図20）。<span class="src vault src-m src-e">Marini ICM2026</span></p>
@@ -6535,6 +6554,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-s7-2">10-2. 努力を測る</h3>
 <p class="rd-lead rd-one">吸気努力の害はU字で、強すぎればP-SILIと横隔膜の損傷、弱すぎれば横隔膜の萎縮と無気肺を招きます（図23）。</p>
 <p data-lead-rest="1">呼気終末閉塞（P0.1とΔPocc）と吸気ホールド（PMI）で、専用の機器なしに測れます（表18）。<span class="src vault src-m">Plens ICM2026</span><span class="src vault src-m src-e">Tonelli CritCare2025</span></p>
+<div class="rd lv-wrap" data-level="basic"><p>患者が自分で吸い始めたら、次の3つを分けて考えます。指令が強くても、筋肉が弱ければ力は出ません。力が出ていないときも、筋肉が弱いのか、補助が多すぎて休んでいるのかで次の手が変わります。</p>
+<p>吸いたいという指令の強さは P0.1 で、実際に吸う力は ΔPocc で見ます。補助が多すぎないかは PMI が手がかりです。表19の境目には幅があります。境目に近い値1つでは設定を変えず、ほかの指標と呼吸の様子を合わせて判断します。</p></div><!--/lv-wrap-->
 <div class="tablewrap">
 <table class="wide tb">
 <caption>表18｜自発呼吸の言葉</caption>
@@ -6585,6 +6606,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <p class="rd-note">略語：P0.1＝呼気終末閉塞で最初の0.1秒の圧の下がり、ΔPocc＝呼気終末閉塞での圧の振れ、PMI＝pressure muscle index、ΔPes＝食道内圧の振れ</p>
 <p>目安の値は表19のとおりです。呼気終末閉塞を1回かけると、P0.1とΔPoccが同時に読めます。3回かけて平均します。<span class="src vault src-m src-e">Tonelli CritCare2025</span></p>
+<p>人工呼吸だけで膨らませているときは、ピーク圧のほうが Pplat より高くなります。圧支持換気で患者が強く吸っていると、これが逆になることがあります。呼吸器の圧に患者の力が加わって肺が膨らみ、流れを止めて患者が力を抜くと、その分の圧が気道に現れるからです。</p>
 <p>PMIは吸気ホールドで読みます。ピーク圧22、Pplat 18ならPMIは−4で、補助が多すぎることを疑います。ピーク圧20、Pplat 26ならPMIは＋6で、目安の上端です。強い努力を疑う手がかりになります。PMIは主に補助が多すぎることを見つける指標です。高い側の閾値は十分に確立していないので、P0.1とΔPoccと合わせて判断します。<span class="src vault src-m src-e">Tonelli CritCare2025</span>努力が強いときは、設定や鎮静を変える前に5つを確かめます。<span class="src vault src-m src-e">Plens ICM2026</span></p>
 <ul>
 <li>痛み</li>
@@ -6593,6 +6615,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>低酸素</li>
 <li>PEEP不足</li>
 </ul>
+<p>見つけた原因を治し、設定を見直してから、同じ指標をもう一度測ります。それでも強い努力が続くときは、鎮静を深めるかを上級医と考えます。</p>
 <p>横隔膜の機能不全はICU入室の時点で約60%にあり、主な原因は人工呼吸器より重症の病気そのものだという指摘もあります。横隔膜を守るために鎮静を深めることはしません。<span class="src vault src-m src-e">Rosà CritCare2026</span></p>
 
 <h3 id="rs-s7-3">10-3. 非同調と鎮静</h3>
@@ -7372,7 +7395,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-s8-2" data-level="basic">11-1. 腹臥位</h3>
 <p class="rd-lead rd-one">換気を整えたあともP/F 150未満（FiO₂ 0.6以上、PEEP 5以上）が続けば、挿管から36時間以内に、1回16時間以上の腹臥位を始めます。</p>
 <p data-lead-rest="1">PROSEVA（466例）では、28日死亡が32.8%から16.0%に下がりました。<span class="src vault src-m src-e">PROSEVA NEJM2013</span>ESICM 2023は、換気を整えてもP/F 150未満が続く患者に腹臥位を強く推奨しています。挿管の後に早く始め、1回16時間以上続けます。ATS 2024は重症のARDSに1日12時間を超える腹臥位を強く推奨し、J-ARDS 2021は中等症〜重症に長時間（12時間を超える）の腹臥位を弱く推奨しています（GRADE 2D）。<span class="src vault src-m">ESICM2023</span><span class="src vault src-m">ATS2024</span><span class="src vault src-m src-e">J-ARDS2021</span></p>
-<p>酸素化が良くならなくても、腹臥位はやめません。PROSEVAで腹臥位により酸素化がむしろ悪化した43例のうち、39例（91%）が28日生存しました。<span class="src vault src-m src-e">Albert AJRCCM2014</span>仰臥位に戻して4時間後にP/F 150以上、PEEP 10以下、FiO₂ 0.6以下なら終えます（図26）。<span class="src vault src-m src-e">Morris ICM2026</span>回し方と腹臥位中の管理、禁忌は<a href="https://hiro-oka.github.io/icu-masterclass/resident-prone/">腹臥位療法</a>で扱います。</p>
+<p>酸素化が良くならないことだけを理由に、腹臥位はやめません。PROSEVAで腹臥位により酸素化がむしろ悪化した43例のうち、39例（91%）が28日生存しました。<span class="src vault src-m src-e">Albert AJRCCM2014</span>仰臥位に戻して4時間後にP/F 150以上、PEEP 10以下、FiO₂ 0.6以下なら終えます（図26）。<span class="src vault src-m src-e">Morris ICM2026</span>気管チューブが抜けたり詰まったりしたとき、重い低酸素が続くとき、循環が崩れたときは別で、すぐに人を集めて中断を考えます。回し方と腹臥位中の管理、禁忌は<a href="https://hiro-oka.github.io/icu-masterclass/resident-prone/">腹臥位療法</a>で扱います。</p>
 <p>腹臥位にする前に禁忌を確かめ、腹臥位の間はチューブと皮膚を見ます（表19-2）。<span class="src vault src-m src-e">Guérin ICM2020</span></p>
 <div class="tablewrap">
 <table class="wide tb">
@@ -7556,7 +7579,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <p class="arda5-heading">続ける</p>
       <div class="arda5-content">
         <p class="arda5-lead">1回<strong>16時間以上</strong></p>
-        <p class="arda5-message">酸素化が良くならなくても、やめない</p>
+        <p class="arda5-message">酸素化が良くならないだけでは、やめない（重い合併症が起きたときは別）</p>
         <p class="arda5-note">PROSEVA で腹臥位により酸素化が悪化した43例のうち、<strong>39例（91%）が28日生存</strong></p>
       </div>
     </section>
@@ -7917,8 +7940,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p>ACURASYSとROSEで使われたシサトラクリウムは、国内の医療用医薬品として見つかりません（国内未承認の可能性）。J-ARDS 2021は、国内で代わりに使う薬としてロクロニウムとベクロニウムを挙げています。ICU獲得性筋力低下が増える危険と、ステロイドとの併用に注意するよう書いています。<span class="src vault src-m src-e">J-ARDS2021</span>ロクロニウム臭化物（エスラックス静注）の効能・効果は「麻酔時の筋弛緩、気管挿管時の筋弛緩」で、ARDSは含まれません。持続注入は7 μg/kg/分で始め、筋弛緩モニタリング装置を用いて注入速度を調節する、と書かれています。<span class="src jp src-m src-e">添付文書</span></p>
 </div>
 <h3 id="rs-s8-4">11-3. VV-ECMO</h3>
-<p class="rd-lead rd-one">換気を整え、腹臥位などの補助療法を行ってもなお重い低酸素か呼吸性アシドーシスが続けば、ECMOセンターに相談します。</p>
-<p data-lead-rest="1">悪化が速ければ、補助療法と並行して早めに相談します。目安はEOLIA試験の組み入れ基準です（図28）。<span class="src vault src-m">ANZ CritCareResusc2026</span><span class="src vault src-m src-e">EOLIA NEJM2018</span></p>
+<div class="rd lv-wrap" data-level="basic"><p class="rd-lead rd-one">換気を整え、腹臥位などの補助療法を行ってもなお重い低酸素か呼吸性アシドーシスが続けば、ECMOセンターに相談します。</p>
+<p data-lead-rest="1">悪化が速ければ、補助療法と並行して早めに相談します。目安はEOLIA試験の組み入れ基準です（図28）。試験に入れるための条件なので、全部そろうまで相談を待つ必要はありません。高CO₂とアシドーシスの基準は、P/F の値を条件にしていません。<span class="src vault src-m">ANZ CritCareResusc2026</span><span class="src vault src-m src-e">EOLIA NEJM2018</span></p></div><!--/lv-wrap-->
 <div class="ar-howto"><b>使い方</b>図が画面に入ると、試験の対象からECMOセンターへの相談までの3つの段が0.5秒ごとに1段ずつ出ます。「前へ」「次へ」で1段ずつ動かせます。「もう一度」で最初から出し直し、「全部」で3段が一度に出ます。印刷では3段とも出ます。</div>
 <figure class="fig ts-fig ts-step" data-mo="none" data-auto="500" data-labels='["試験の対象と換気の条件","生理学的な基準：1つ以上","相談する"]'>
 <figcaption class="fig-ttl"><span class="fig-no">図28</span><span class="fig-sep"><span hidden>. </span></span><b>VV-ECMOを相談する基準（EOLIA）</b></figcaption>
@@ -8326,7 +8349,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <thead><tr><th class="rs-nw">リスク</th><th>既定</th><th>根拠</th></tr></thead>
 <tbody>
 <tr><td class="rs-nw">低リスク</td><td>HFNC</td><td>通常の酸素と比べ再挿管RR 0.54（確実性 高。リスクを分けない全体の解析）。死亡は変わらない<span class="src vault">Yasuda CritCare<wbr>2021</span></td></tr>
-<tr><td class="rs-nw">高リスク（HIGH-WEANの対象条件：65歳超・慢性心疾患・慢性肺疾患）</td><td>NIVを1日12時間以上＋合間にHFNC（48時間）</td><td>7日再挿管18.2%→11.8%<span class="src vault">HIGH-WEAN JAMA<wbr>2019</span></td></tr>
+<tr><td class="rs-nw">高リスク（HIGH-WEANの対象条件：65歳超・慢性心疾患・慢性肺疾患のいずれか）</td><td>NIVを1日12時間以上＋合間にHFNC（48時間）</td><td>7日再挿管18.2%→11.8%<span class="src vault">HIGH-WEAN JAMA<wbr>2019</span></td></tr>
 <tr><td class="rs-nw">カフリークが乏しい・ない</td><td>抜管の4時間以上前にステロイド</td><td>抜管してよいかではなく、ステロイドを使うかを決める検査<span class="src vault">ATS/CHEST<wbr>2017</span></td></tr>
 </tbody>
 </table>

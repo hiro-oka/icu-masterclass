@@ -4835,7 +4835,7 @@ main table > caption + thead + tbody > tr:first-child{break-before:avoid;page-br
   .rrp img.rrp-img.rs-plate{box-shadow:none !important;filter:brightness(.95) !important}
 }
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -4916,6 +4916,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -4975,7 +4980,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <h1 id="top">血液腫瘍の教科書 ④ 骨髄腫と類縁疾患</h1>
 <p class="sub">多発性骨髄腫（MGUS とくすぶり型、SLiM-CRAB、検査、R-ISS と R2-ISS、4剤と自家移植、CAR-T と二重特異性抗体）、AL アミロイドーシス、マクログロブリン血症、POEMS 症候群</p>
 
-<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
+<p class="meta"><span>聖路加国際病院 集中治療科</span><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-30</span></p>
 
 <div class="tools">
   <button class="btn pri" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -4998,7 +5003,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <li>血小板減少と血栓性微小血管症：<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/">各論⑧</a></li>
 <li>骨髄異形成症候群と骨髄増殖性腫瘍：<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#mds">各論②の MDS</a> と、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-leukemia/#cml-mpn">CML と骨髄増殖性腫瘍</a>（どちらも骨髄系の腫瘍です）</li>
 </ul>
-<p>ICU で出会った場面から読むときは、<a href="#icu">§11 の表7（骨髄腫と類縁疾患の患者が ICU に来る場面）</a>から入ってください。略語は本文の初出で説明し、一覧を <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-home/#abbr">Home の略語と用語</a>に置いています。</p>
+<p>ICU で出会った場面から読むときは、<a href="#icu">§11 の表7（骨髄腫と類縁疾患の患者が ICU に来る場面）</a>から入ってください。夜に入室が決まったときは、§11 の冒頭の確認事項、表7、その病気にある「ICU との接点」の順に読むと、早く要点に届きます。略語は本文の初出で説明し、一覧を <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-home/#abbr">Home の略語と用語</a>に置いています。</p>
 
 <div class="box good" data-level="basic"><p><strong>ICU で先に押さえること</strong></p>
 <ul>
@@ -5065,7 +5070,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 </div></div>
 <figcaption class="fig-note"><br><small>3つの病気は順に進む段階として並べず、診断基準を同じ行で比べた。進み方の数字（MGUS は 2-1、くすぶり型と「2/20/20」は 2-2）と生存の見通し（6-4）は本文に置いた。略語：MGUS＝意義不明の単クローン性ガンマグロブリン血症、SLiM＝形質細胞 60% 以上（Sixty）、遊離軽鎖の比 100 以上（Light chain）、MRI の病変2つ以上（MRI）。出典：Rajkumar Lancet Oncol 2014、MSD マニュアル 2026。</small></figcaption>
 </figure>
-<p class="figread">図2は3つの診断基準を同じ行で比べたものです。MGUS とくすぶり型は「臓器障害が無い」点で同じで、治療はしません。違いは量で、くすぶり型は M蛋白が多いか形質細胞が多く、進む速さが10倍ほど速くなります。「CRAB か SLiM」の行で1つ以上あり、骨髄の条件も満たせば骨髄腫で、ここから治療を始めます。M蛋白の量だけでは治療を始めません。<span class="src ext src-m src-e">JSH GL2024</span></p>
+<p class="figread">図2は3つの診断基準を同じ行で比べたものです。MGUS とくすぶり型は「臓器障害が無い」点で同じで、ふつうは治療をせずに見守ります（高リスクのくすぶり型の例外は 2-2）。違いは量で、くすぶり型は M蛋白が多いか形質細胞が多く、進む速さが10倍ほど速くなります。「CRAB か SLiM」の行で1つ以上あり、骨髄の条件も満たせば骨髄腫で、ここから治療を始めます。M蛋白の量だけでは治療を始めません。<span class="src ext src-m src-e">JSH GL2024</span></p>
 
 <h3 id="rs-mgus-1">2-1. MGUS：50歳以上の3%にあり、多くは一生進まない</h3>
 <p class="rd-lead rd-one">MGUS は50歳以上の約3%にみられます。</p>
@@ -5239,7 +5244,7 @@ figure.fig.hm4cx figcaption { font-size:.9rem; }
 <p class="rd-lead rd-one">くすぶり型骨髄腫が骨髄腫かアミロイドーシスに進む割合は、最初の5年は年に10%です。</p>
 <p data-lead-rest="1">次の5年は年に約3%、その後は年に1%で、15年で73%が進みました。<span class="src ext src-m src-e">Kyle NEJM2007</span></p>
 <p>2014年の基準の改訂のあとの421人の解析では、3つの目印がいくつ当てはまるかで3群に分かれました。目印は M蛋白 2 g/dL 超、遊離軽鎖の比 20 超、骨髄の形質細胞 20% 超です（2/20/20）。骨髄腫へ進むまでの中央値は0個で110か月、1個で68か月、2個以上で29か月でした。<span class="src ext src-m src-e">Lakshman BCJ2018</span></p>
-<p>高リスクのくすぶり型では、ダラツムマブ（抗 CD38 抗体）の単剤が経過観察より進行と死亡を51%減らしました（AQUILA、390人）。5年の無増悪生存は63.1%対40.8%、5年の全生存は93.0%対86.9%でした。<span class="src ext src-m src-e">Dimopoulos NEJM2025</span>くすぶり型を治療するかは、まだ血液内科の間でも意見が分かれる段階です。</p>
+<p>高リスクのくすぶり型では、ダラツムマブ（抗 CD38 抗体）の単剤で、進行または死亡の危険が経過観察より51%低くなりました（AQUILA、390人）。5年の無増悪生存は63.1%対40.8%、5年の全生存は93.0%対86.9%でした。<span class="src ext src-m src-e">Dimopoulos NEJM2025</span>くすぶり型を治療するかは、まだ血液内科の間でも意見が分かれる段階です。</p>
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
 </section>
 
@@ -5270,17 +5275,17 @@ figure.fig.hm4cx figcaption { font-size:.9rem; }
 <div class="mm2-symbol-row"><span class="mm2-symbol">B</span><small>bone</small></div>
 <h5>骨の病変</h5><p>X線、CT、<span class="mm2-keep">PET-CT</span> で溶けた骨の病変が1つ以上</p><aside class="mm2-exception">ただし：形質細胞が <span class="mm2-keep">10% 未満</span>で骨の病変を根拠にするときは2つ以上（1つだけなら<span class="mm2-keep">孤立性形質細胞腫</span>）</aside></article></div></section>
 <section class="mm2-criteria-group mm2-slim"><h4>SLiM：まだ起きていない臓器障害の目印</h4>
-<p class="mm2-group-intro"><span class="mm2-keep">2年</span>以内に8割前後が臓器障害に進む目印。臓器障害が無くても治療する</p>
+<p class="mm2-group-intro"><span class="mm2-keep">2年</span>以内に8割前後が臓器障害に進むと推計された目印。臓器障害が無くても治療する</p>
 <div class="mm2-criteria mm2-criteria-three"><article class="mm2-criterion">
 <div class="mm2-symbol-row"><span class="mm2-symbol">S</span><small>sixty</small></div>
 <h5>骨髄の形質細胞</h5><p>骨髄のクローン性形質細胞が <span class="mm2-keep">60% 以上</span></p></article><article class="mm2-criterion">
 <div class="mm2-symbol-row"><span class="mm2-symbol">Li</span><small>light chain</small></div>
 <h5>遊離軽鎖の比</h5><p>遊離軽鎖の比（関係する軽鎖÷関係しない軽鎖）が<span class="mm2-keep">100以上</span>。かつ、関係する軽鎖が <span class="mm2-keep">100 mg/L 以上</span></p></article><article class="mm2-criterion">
 <div class="mm2-symbol-row"><span class="mm2-symbol">M</span><small>MRI</small></div>
-<h5>MRI の病変</h5><p>MRI で <span class="mm2-keep">5 mm</span> を超える巣状の病変が2つ以上</p></article></div></section></section></div>
-<figcaption class="fig-note"><br><small>CRAB は骨髄腫による臓器障害で、ほかの原因（例：糖尿病の腎症、鉄欠乏の貧血）では数えない。骨髄の形質細胞が10%未満で、骨の病変を根拠に診断するときは、病変が2つ以上要る（1つだけなら孤立性形質細胞腫）。SLiM の3つは、満たすと2年以内に約8割が臓器障害に進むため、2014年から臓器障害が無くても治療の対象にした。略語：IMWG＝国際骨髄腫ワーキンググループ、CRAB＝高カルシウム、腎障害、貧血、骨の病変、SLiM＝60%（Sixty）、遊離軽鎖（Light chain）、MRI、Ca＝カルシウム、Hb＝ヘモグロビン、CT＝コンピューター断層撮影、PET-CT＝陽電子放出断層撮影と CT、MRI＝磁気共鳴画像。出典：Rajkumar Lancet Oncol 2014、日本血液学会 造血器腫瘍診療ガイドライン 2024。</small></figcaption>
+<h5>MRI の病変</h5><p>MRI で <span class="mm2-keep">5 mm</span> 以上の巣状の病変が2つ以上</p></article></div></section></section></div>
+<figcaption class="fig-note"><br><small>CRAB は骨髄腫による臓器障害で、ほかの原因（例：糖尿病の腎症、鉄欠乏の貧血）では数えない。骨髄の形質細胞が10%未満で、骨の病変を根拠に診断するときは、病変が2つ以上要る（1つだけなら孤立性形質細胞腫）。SLiM の3つは、満たすと2年以内に約8割が臓器障害に進むと当時推計されたため、2014年から臓器障害が無くても治療の対象にした。略語：IMWG＝国際骨髄腫ワーキンググループ、CRAB＝高カルシウム、腎障害、貧血、骨の病変、SLiM＝60%（Sixty）、遊離軽鎖（Light chain）、MRI、Ca＝カルシウム、Hb＝ヘモグロビン、CT＝コンピューター断層撮影、PET-CT＝陽電子放出断層撮影と CT、MRI＝磁気共鳴画像。出典：Rajkumar Lancet Oncol 2014、日本血液学会 造血器腫瘍診療ガイドライン 2024。</small></figcaption>
 </figure>
-<p class="figread">図3は「① かつ ② の7つのうち1つ」と読みます。CRAB の4つは、すでに体に起きた障害です。SLiM の3つは、まだ障害は無いが、すぐに起こる目印です。ICU の患者で骨髄腫を疑うのは、多くが CRAB の C（高カルシウム血症）と R（急性腎障害）からです。</p></div><!--/lv-wrap-->
+<p class="figread">図3は「① かつ ② の7つのうち1つ」と読みます。CRAB の4つは、すでに体に起きた障害です。SLiM の3つは、まだ障害は無いが、すぐに起こる目印です。軽鎖の比は、増えているほうの軽鎖を分子にします。κ 型なら κ÷λ、λ 型なら λ÷κ です。ICU の患者で骨髄腫を疑うのは、多くが CRAB の C（高カルシウム血症）と R（急性腎障害）からです。</p></div><!--/lv-wrap-->
 
 <h3 id="rs-crab-1" data-level="basic">3-1. 症状：骨の痛み、腎障害、くり返す感染</h3>
 <p class="rd-lead rd-one">最も多い初めの症状は、続く骨の痛みと腎障害とくり返す細菌感染です。</p>
@@ -5676,7 +5681,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <ul>
 <li><b>まず調べること</b>：腎障害のある骨髄腫の患者では、次の3つを測ります。クレアチニンと eGFR、血清の遊離軽鎖、24時間の尿（尿蛋白、電気泳動、免疫固定法）です。アルブミンが主の蛋白尿（選択性の無い蛋白尿）か、関係する遊離軽鎖が 500 mg/L 未満なら、円柱腎症以外（アミロイドーシスなど）を考えて腎生検をします。<span class="src ext src-m src-e">Dimopoulos LancetOncol2023</span></li>
-<li><b>治療</b>：支持療法（輸液、高カルシウム血症の治療、腎毒性のある薬の中止）と大量デキサメタゾンを全員に行います。ボルテゾミブを含む治療が、腎障害のある患者の治療の中心です。<span class="src ext src-m src-e">Dimopoulos LancetOncol2023</span>EHA–EMN の2025年の指針も、大量デキサメタゾンを少なくとも最初の1か月使うこと、移植ができる患者ではダラツムマブを足した4剤が使えることを示しています。ポマリドミドとカルフィルゾミブ、ダラツムマブとイサツキシマブは、腎障害で量を変えずに使えます。テクリスタマブは透析中の患者にも使われています。<span class="src ext src-m src-e">Dimopoulos NatRevClinOncol2025</span></li>
+<li><b>治療</b>：支持療法（輸液、高カルシウム血症の治療、腎毒性のある薬の中止）と大量デキサメタゾンを全員に行います。ボルテゾミブを含む治療が、腎障害のある患者の治療の中心です。<span class="src ext src-m src-e">Dimopoulos LancetOncol2023</span>EHA–EMN の2025年の指針も、大量デキサメタゾンを少なくとも最初の1か月使うこと、移植ができる患者ではダラツムマブを足した4剤が使えることを示しています。ポマリドミドとカルフィルゾミブ、ダラツムマブとイサツキシマブは、腎障害で量を変えずに使えるとしています。テクリスタマブは透析中の患者にも使われています。<span class="src ext src-m src-e">Dimopoulos NatRevClinOncol2025</span>ただし米国の添付文書は、透析中の骨髄腫の患者ではポマリドミドを減量するとしています。<span class="src ext src-m src-e">FDA label</span></li>
 <li><b>遊離軽鎖を機械で抜く治療</b>：血漿交換や、軽鎖を通す大きな孔の透析膜（high-cutoff 膜）は、全生存を延ばしませんでした。<span class="src ext src-m src-e">Dimopoulos LancetOncol2023</span>
 <ul>
 <li data-level="expert"><b>high-cutoff 膜の2つの試験</b>：透析が要る円柱腎症の98人の試験（MYRE）では、high-cutoff 膜は3か月の透析離脱を増やさず（41.3%対33.3%、有意差なし）、6か月と12か月では離脱が多い結果でした。<span class="src ext src-m src-e">Bridoux JAMA2017</span>もう1つの試験（EuLITE）では、high-cutoff 膜の群の全生存がふつうの透析膜の群より悪い結果でした。<span class="src ext src-m src-e">Dimopoulos LancetOncol2023</span></li>
@@ -5684,6 +5689,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><b>IMWG の勧め</b>：体液過剰や電解質の異常など透析の適応があれば骨髄腫と関係なく透析を始め、軽鎖を機械で抜くのは円柱腎症が強く疑われるか組織で確かめたときに限るとしています。<span class="src ext src-m src-e">Dimopoulos LancetOncol2023</span></li>
 </ul></li>
 </ul>
+<div class="rd lv-wrap" data-level="basic"><p>表1は、軽鎖が尿細管に詰まる円柱腎症を考えたときの支持療法です。輸液は、脱水のある患者で特に大事になります。心不全や無尿の患者には量をそのまま当てはめず、尿量とうっ血を見て加減します。<span class="src ext src-m src-e">Dimopoulos LancetOncol2023</span></p></div><!--/lv-wrap-->
 <div class="rd lv-wrap" data-level="basic"><div class="tablewrap">
 <table class="wide rs-cards st-one tb">
 <caption>表1｜骨髄腫腎の支持療法：IMWG 2023 の推奨</caption>
@@ -5691,8 +5697,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <tbody>
 <tr><td data-label="項目"><b>輸液</b></td><td data-label="すること">骨髄腫の治療と同時に、1日3 L 以上（2 L/m²）の輸液を始める。無尿なら輸液の負荷を試す。心不全では水分の出入りを細かく見る</td><td data-label="理由">尿の流れを増やし、尿細管の中の軽鎖を薄める。高カルシウム血症では脱水が強い</td></tr>
 <tr><td data-label="項目"><b>尿のアルカリ化</b></td><td data-label="すること">勧めない</td><td data-label="理由">腎障害を戻す効果が示されていない</td></tr>
-<tr><td data-label="項目"><b>フロセミド</b></td><td data-label="すること">使わない</td><td data-label="理由">尿細管で円柱ができやすくなる</td></tr>
-<tr><td data-label="項目"><b>高カルシウム血症</b></td><td data-label="すること">輸液、大量のステロイド、カルシトニン。ビスホスホネートはクレアチニンクリアランス30 mL/分未満では使わない（量と速さを合わせたパミドロン酸の1回は害が少ない）。デノスマブは使えるが、低カルシウム血症と低リン血症を見張る</td><td data-label="理由">カルシウムを戻すことが腎機能の回復に欠かせない。ビスホスホネートは腎障害を起こしうる</td></tr>
+<tr><td data-label="項目"><b>フロセミド</b></td><td data-label="すること">勧めない</td><td data-label="理由">尿細管で円柱ができやすくなる</td></tr>
+<tr><td data-label="項目"><b>高カルシウム血症</b></td><td data-label="すること">輸液、大量のステロイド、カルシトニン。ビスホスホネートはクレアチニンクリアランス30 mL/分未満では使わない（推奨度 A。量と速さを合わせたパミドロン酸の1回は害が少ないという報告もあるが、推奨は変わらない）。デノスマブは使えるが、低カルシウム血症と低リン血症を見張る</td><td data-label="理由">カルシウムを戻すことが腎機能の回復に欠かせない。ビスホスホネートは腎障害を起こしうる</td></tr>
 <tr><td data-label="項目"><b>避ける薬</b></td><td data-label="すること">アミノグリコシド、レニン・アンジオテンシン系の阻害薬、NSAIDs、造影剤</td><td data-label="理由">腎毒性（推奨度 A）</td></tr>
 <tr><td data-label="項目"><b>感染</b></td><td data-label="すること">細菌感染を除き、あれば治療する</td><td data-label="理由">脱水、高カルシウム血症、感染、薬が円柱腎症の引き金になる</td></tr>
 </tbody>
@@ -5794,7 +5800,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="rd">
 <h2 id="staging" data-level="expert"><span class="no">§5</span>病期と予後因子：ISS から R-ISS、R2-ISS へ</h2>
 <p class="rd-lead rd-one">骨髄腫の病期は、腫瘍の量を映す血液の検査（β2ミクログロブリンとアルブミン＝ISS）に、腫瘍の性質（染色体の異常と LDH）を足して決めます。</p>
-<p data-lead-rest="1">R-ISS は3群、R2-ISS は点数で4群に分けます（図6）。<span class="src ext src-m">Palumbo JCO2015</span><span class="src ext src-m src-e">D'Agostino JCO2022</span></p>
+<p data-lead-rest="1">診断の時に見通しを話すための分類で、今のところ病期で治療を変えません。<span class="src ext src-m src-e">JSH GL2024</span>夜の入室で急ぐときは、この節を飛ばして構いません。分類は ISS、R-ISS、R2-ISS の順に作られ、後のものほど項目が増えています。R-ISS は3群、R2-ISS は点数で4群に分けます（図6）。<span class="src ext src-m">Palumbo JCO2015</span><span class="src ext src-m src-e">D'Agostino JCO2022</span></p>
 
 <div class="box plain hm-terms"><p><strong>この節の言葉</strong></p><dl>
 <dt>β2ミクログロブリン（β2M）</dt><dd>細胞の表面の小さな蛋白で、腫瘍の量が多いほど、腎機能が悪いほど血液で高くなる</dd>
@@ -5864,12 +5870,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="rd">
 <h2 id="treatment"><span class="no">§6</span>治療：3つの系統の薬を組み合わせ、続ける</h2>
 <p class="rd-lead rd-one">骨髄腫の治療は、3つの系統の薬にデキサメタゾンを組み合わせます。</p>
-<p data-lead-rest="1">3つはプロテアソーム阻害薬、免疫調節薬、抗 CD38 抗体です。今の標準は4剤の寛解導入で、体力があれば自家移植、そのあと維持療法を続けます。再発したら、まだ効く系統と、BCMA や GPRC5D を狙う T細胞の治療へ移ります（図7）。<span class="src ext src-m">MSD 2026</span><span class="src ext src-m src-e">JSH GL2024</span>欧州の EHA–EMN の2025年の指針は、70歳未満で併存症の無い患者に、寛解導入から大量メルファランと自家移植へ進む流れを勧めています。移植の前の導入は D-VRd と Isa-VRd を新しい標準としました。<span class="src ext src-m src-e">Dimopoulos NatRevClinOncol2025</span></p>
+<p data-lead-rest="1">3つはプロテアソーム阻害薬、免疫調節薬、抗 CD38 抗体です。今の標準は4剤の寛解導入で、体力があれば自家移植、そのあと維持療法を続けます。寛解導入は、初めに薬を組み合わせて骨髄腫の細胞を減らす治療です。自家移植は、大量の抗がん薬のあとに自分の造血幹細胞を戻す治療で、維持療法は再び増えるのを抑える治療です。再発したら、まだ効く系統と、BCMA や GPRC5D を狙う T細胞の治療へ移ります（図7）。<span class="src ext src-m">MSD 2026</span><span class="src ext src-m src-e">JSH GL2024</span>欧州の EHA–EMN の2025年の指針は、70歳未満で併存症の無い患者に、寛解導入から大量メルファランと自家移植へ進む流れを勧めています。移植の前の導入は D-VRd と Isa-VRd を新しい標準としました。<span class="src ext src-m src-e">Dimopoulos NatRevClinOncol2025</span>VRd は、ボルテゾミブ、レナリドミド、デキサメタゾンの3剤です。D（ダラツムマブ）か Isa（イサツキシマブ）が付くと、抗 CD38 抗体を足した4剤になります。</p>
 
 <div class="box plain hm-terms" data-level="basic"><p><strong>この節の言葉</strong></p><dl>
 <dt>3系統の薬に触れた（triple-class exposed）</dt><dd>プロテアソーム阻害薬、免疫調節薬、抗 CD38 抗体の3つとも使ったことがある状態。ここから先は「T細胞を腫瘍に向ける治療」が主になる</dd>
 <dt>BCMA と GPRC5D</dt><dd>骨髄腫の細胞の表面に多い目印。BCMA は正常な形質細胞にもあるので、狙うと正常な抗体も減る</dd>
 <dt>二重特異性抗体</dt><dd>片方の腕で腫瘍の目印（BCMA、GPRC5D）を、もう片方で T細胞の CD3 をつかみ、患者の T細胞を腫瘍へ向ける抗体。CAR-T と同じく CRS を起こす（<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#antibodies">各論⑤の§7</a>）</dd>
+<dt>CAR-T</dt><dd>患者の T細胞に、腫瘍を見分ける受容体を付けて戻す治療</dd>
+<dt>CRS（サイトカイン放出症候群）</dt><dd>T細胞が一気に働いて起こる、発熱、低血圧、低酸素</dd>
+<dt>ICANS（アイキャンス）</dt><dd>同じ治療のあとに起こる神経の毒性。言葉が出にくい、字が書けない、返事がおかしい、けいれん、意識障害</dd>
 </dl></div>
 
 <figure class="fig" data-mo="none">
@@ -5930,7 +5939,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h3 id="rs-treatment-1">6-1. 薬の3系統と ICU の毒性</h3>
 <p class="rd-lead rd-one">プロテアソーム阻害薬は、抗体を大量に作る骨髄腫の細胞の中に、壊せない蛋白をためて殺します。</p>
 <p data-lead-rest="1">免疫調節薬は、骨髄腫の細胞が生きるのに要る蛋白を壊させます。抗 CD38 抗体は、細胞の表面の CD38 につき、免疫で細胞を壊します。効き方の詳しい説明は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#targeted">各論⑤の§6</a> と <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#antibodies">§7</a> にあります。<span class="src ext src-m">FDA label</span><span class="src ext src-m src-e">Krönke Science2014</span></p>
-<div class="tablewrap">
+<div class="rd lv-wrap" data-level="basic"><p>患者の薬から引くときは、表4の「代表の薬」で名前を探し、同じ行の毒性を読みます。夜に覚えておくのは次の4つで足り、表の中の頻度は飛ばして構いません。</p>
+<ul>
+<li>二重特異性抗体と CAR-T：発熱したら CRS と感染の両方を考えます。言葉や返事がおかしければ ICANS も疑います。</li>
+<li>カルフィルゾミブ：心不全を考えます。</li>
+<li>抗 CD38 抗体：輸血の検査への影響を検査室に伝えます。</li>
+<li>免疫調節薬：血栓を考えます。</li>
+</ul></div><!--/lv-wrap-->
+<div class="rd lv-wrap" data-level="basic"><div class="tablewrap">
 <table class="wide rs-cards st-one tb">
 <caption>表4｜骨髄腫の薬の系統と、ICU で問題になる毒性</caption>
 <thead><tr><th>系統</th><th>代表の薬</th><th>ICU で問題になる毒性</th><th>効き方</th></tr></thead>
@@ -5945,7 +5961,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </tbody>
 </table>
 </div>
-<p class="rd-note">略語：PRES＝可逆性後頭葉白質脳症、CD＝細胞の表面の目印の番号、BCMA＝B細胞成熟抗原、GPRC5D＝骨髄腫の細胞に多い受容体の1つ、CRS＝サイトカイン放出症候群、ICANS＝免疫エフェクター細胞関連神経毒性症候群、CAR-T＝キメラ抗原受容体T細胞療法、Grade＝有害事象の重さ（1〜5）、FDA label＝米国の添付文書。頻度は各試験の数字で、試験ごとに対象が違う。カルフィルゾミブの血栓性微小血管症の見分け方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#drug-tma">各論⑧の§9</a>。</p>
+<p class="rd-note">略語：PRES＝可逆性後頭葉白質脳症、CD＝細胞の表面の目印の番号、BCMA＝B細胞成熟抗原、GPRC5D＝骨髄腫の細胞に多い受容体の1つ、CRS＝サイトカイン放出症候群、ICANS＝免疫エフェクター細胞関連神経毒性症候群、CAR-T＝キメラ抗原受容体T細胞療法、Grade＝有害事象の重さ（1〜5）、FDA label＝米国の添付文書。頻度は各試験の数字で、試験ごとに対象が違う。カルフィルゾミブの血栓性微小血管症の見分け方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/#drug-tma">各論⑧の§9</a>。</p></div><!--/lv-wrap-->
 
 <h3 id="rs-treatment-2" data-level="expert">6-2. 治療を変えた試験：4剤、自家移植、CAR-T、二重特異性抗体</h3>
 <p class="rd-lead rd-one">VRd に抗 CD38 抗体を足した4剤は、移植ができる患者でもできない患者でも、VRd より病気の進行を減らしました。<span class="src ext src-m">Sonneveld NEJM2024</span><span class="src ext src-m src-e">Facon NEJM2024</span></p>
@@ -5957,13 +5973,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <dt>MRD 陰性</dt><dd>完全奏効を満たしたうえで、骨髄の有核細胞10万個に1個の腫瘍の形質細胞まで見分けられる方法（感度 10<sup>−5</sup> 以上）で調べても、見つからない状態。次世代のフローサイトメトリーか遺伝子の配列を読む方法で調べる。MRD は測定可能残存病変</dd>
 </dl></div>
 <p>骨髄腫の効果は、M蛋白がどこまで減ったかで言います。<span class="src ext src-m src-e">JSH GL2024</span>囲みの言葉は、IMWG が2016年に出した効果判定の規準の定義です。<span class="src vault src-m src-e">Kumar LancetOncol2016</span>完全奏効でも、治ったという意味ではありません。MRD 陰性は無増悪生存と全生存が長いことに関係します。<span class="src ext src-m src-e">Dimopoulos NatRevClinOncol2025</span>ほかの病気の効果の言い方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-basics/#response">各論①の §9</a>にあります。</p>
+<p>表5は、試験ごとに指標が違います。「対」の左が新しい治療、右が比べた相手です。無増悪生存の中央値は、半数の患者が進行か死亡に至るまでの期間です。「届かず」は、観察の期間内に半数に達しなかったことを指します。</p>
 <div class="tablewrap">
 <table class="wide rs-cards st-one tb">
 <caption>表5｜骨髄腫の初回の治療と再発の治療を変えた試験</caption>
 <thead><tr><th>治療</th><th>対象</th><th>結果</th></tr></thead>
 <tbody>
 <tr><td data-label="治療"><b>D-VRd → 自家移植 → D-R 維持</b>（PERSEUS）</td><td data-label="対象">移植ができる初発の患者（709人）</td><td data-label="結果">4年の無増悪生存 84.3%対67.7%（VRd → 移植 → R 維持）<span class="src ext">Sonneveld NEJM<wbr>2024</span></td></tr>
-<tr><td data-label="治療"><b>D-VRd</b>（CEPHEUS）</td><td data-label="対象">移植ができないか、移植を後にする初発の患者</td><td data-label="結果">病気の進行と死亡が43%少ない（VRd との比較）<span class="src ext">Usmani NatMed<wbr>2025</span></td></tr>
+<tr><td data-label="治療"><b>D-VRd</b>（CEPHEUS）</td><td data-label="対象">移植ができないか、移植を後にする初発の患者</td><td data-label="結果">進行または死亡の危険が43%低い（VRd との比較）<span class="src ext">Usmani NatMed<wbr>2025</span></td></tr>
 <tr><td data-label="治療"><b>Isa-VRd</b>（IMROZ）</td><td data-label="対象">移植ができない18〜80歳の初発の患者（446人）</td><td data-label="結果">60か月の無増悪生存 63.2%対45.2%。重い有害事象の頻度は同程度<span class="src ext">Facon NEJM<wbr>2024</span></td></tr>
 <tr><td data-label="治療"><b>自家移植を足すか</b>（DETERMINATION）</td><td data-label="対象">18〜65歳の初発の患者（722人。どちらもレナリドミドを続ける）</td><td data-label="結果">無増悪生存の中央値 67.5か月対46.2か月（VRd だけ）。5年の全生存は差が無かった（80.7%対79.2%）。Grade 3 以上の有害事象は94.2%対78.2%<span class="src ext">Richardson NEJM<wbr>2022</span></td></tr>
 <tr><td data-label="治療"><b>シルタカブタゲン</b>（CARTITUDE-4、BCMA CAR-T）</td><td data-label="対象">1〜3回の治療のあと、レナリドミドが効かなくなった患者（419人）</td><td data-label="結果">無増悪生存の中央値は届かず対11.8か月。全生存も延びた（ハザード比0.55）<span class="src ext">San-Miguel NEJM<wbr>2023</span><span class="src ext">Einsele LancetOncol<wbr>2026</span></td></tr>
@@ -5980,7 +5997,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p>CAR-T の毒性は製品で違います。新しい BCMA CAR-T（アニトカブタゲン オートルユーセル）の単群の試験（117人）では CRS が85%、ICANS が8%で、遅れて出る動きの障害と脳神経の麻痺は報告されませんでした。<span class="src ext src-m src-e">Freeman NEJM2026</span></p>
 
 <details class="rd-ev"><summary>根拠を見る（自家移植と維持療法の考え方）</summary>
-<p>自家移植は、大量メルファランで骨髄腫の細胞を強く減らし、そのあと採っておいた自分の造血幹細胞を戻して骨髄を回復させる治療です。ドナーの免疫は使わないので、GVHD（移植片対宿主病）は起こりません。日本の指針は65歳未満を目安に、年齢だけでなく体力（生物学的な年齢）も考えて適応を決めるとしています。<span class="src ext src-m src-e">JSH GL2024</span>移植の流れと合併症は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#hsct">各論⑤の§10</a> にあります。</p>
+<p>自家移植は、大量メルファランで骨髄腫の細胞を強く減らし、そのあと採っておいた自分の造血幹細胞を戻して骨髄を回復させる治療です。ドナーの免疫は使わないので、GVHD（移植片対宿主病）はふつう起こりません。日本の指針は65歳未満を目安に、年齢だけでなく体力（生物学的な年齢）も考えて適応を決めるとしています。<span class="src ext src-m src-e">JSH GL2024</span>移植の流れと合併症は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#hsct">各論⑤の§10</a> にあります。</p>
 <p>維持療法はレナリドミドの単剤が基本で、PERSEUS ではダラツムマブを足した維持でした。<span class="src ext src-m src-e">Sonneveld NEJM2024</span>標準リスクの患者でレナリドミドを2年を超えて続けても全生存は延びなかったという報告もあり、期間は患者ごとに決めます。<span class="src ext src-m">MSD 2026</span><span class="src ext src-m src-e">JSH GL2024</span></p>
 </details>
 
@@ -6293,7 +6310,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </ul></li>
 <li><b>血栓の予防</b>：免疫調節薬を使う患者では、血栓の危険に合わせて予防します。大量のデキサメタゾンも血栓を増やします。<span class="src ext src-m">FDA label</span><span class="src ext src-m src-e">JSH GL2024</span>
 <ul>
-<li><b>IMWG の2008年の提言</b>：危険因子が1つ以下ならアスピリン、2つ以上なら低分子ヘパリンを勧めています。大量のデキサメタゾンかドキソルビシンを一緒に使う患者には、数に関わらず低分子ヘパリンです。<span class="src ext src-m src-e">Palumbo Leukemia2008</span>ボルテゾミブとの組み合わせでは、血栓は多くありませんでした。<span class="src ext src-m src-e">Palumbo Leukemia2008</span></li>
+<li><b>IMWG の2008年の提言</b>：危険因子が1つ以下ならアスピリン、2つ以上なら低分子ヘパリンを勧めています。大量のデキサメタゾンかドキソルビシンを一緒に使う患者には、数に関わらず低分子ヘパリンです。<span class="src ext src-m src-e">Palumbo Leukemia2008</span>古い提言なので、今の指針も見ます。欧州の EMN の2025年の指針は、免疫調節薬を含む治療かカルフィルゾミブの併用療法を受ける患者を、それだけで危険が中等度以上とみます。出血の危険を確かめたうえで低分子ヘパリンか第 Xa 因子の阻害薬を使い、低用量のアスピリンは危険の低い患者に限ります。<span class="src ext src-m src-e">Gerotziafas HemaSphere2025</span>ボルテゾミブとの組み合わせでは、血栓は多くありませんでした。<span class="src ext src-m src-e">Palumbo Leukemia2008</span></li>
 <li><b>危険因子</b>：患者の側の危険因子は年齢と血栓の既往、中心静脈カテーテルと手術、動けないことです。感染や糖尿病や心臓の病気、生まれつきの血栓のできやすさも入ります。骨髄腫の側では、診断されて間もないことと過粘稠が挙がっています。<span class="src ext src-m src-e">Palumbo Leukemia2008</span></li>
 <li><b>ICU に入ったら</b>：中心静脈カテーテル、感染、動けないことが重なります。免疫調節薬を続けるかと予防の薬を、血液内科と決め直します。血小板が少ないときの抗凝固は<a href="https://hiro-oka.github.io/icu-masterclass/resident-anticoagulation/#rs-s3-13">抗凝固・VTE予防・HIT の 3-13</a>にあります。</li>
 </ul></li>
@@ -6310,7 +6327,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>特定の染色体の異常</li>
 <li>血液に出ている腫瘍の細胞が多いこと</li>
 </ul>
-<p>末梢血の塗抹で形質細胞が5%以上ある骨髄腫は、形質細胞白血病と呼びます（図8-1）。IMWG が2021年に定義を改めたもので、骨髄腫の中で最も見通しの悪い型です。<span class="src ext src-m src-e">Fernández de Larrea BCJ2021</span></p>
+<p>末梢血の塗抹で形質細胞が5%以上ある骨髄腫は、形質細胞白血病と呼びます（図8-1）。診断の時から血液に出ている原発性の型について、IMWG が2021年に定義を改めたもので、骨髄腫の中で最も見通しの悪い型です。<span class="src ext src-m src-e">Fernández de Larrea BCJ2021</span></p>
 
 <figure class="fig hm4cx hm4cx-pcl" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図8-1</span><span class="fig-sep"><span hidden>. </span></span>末梢血の形質細胞と形質細胞白血病の基準（イメージ）。</figcaption>
@@ -6426,12 +6443,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="box plain"><div class="lv-wrap" data-level="basic"><p><strong>ICU との接点：多発性骨髄腫</strong></p>
 <ul>
 <li><b>入室の見通し</b>：治療歴の少ない骨髄腫の患者は ICU の後の見通しが良く、著者らは入室させるべきとしています。治療のライン数と入室時の SOFA の点数を、血液内科と一緒に最初に確かめます。<span class="src ext src-m src-e">Nakaa AIC2026</span></li>
-<li><b>骨髄腫腎（円柱腎症）</b>：急性腎障害を見たら、骨髄腫の患者では遊離軽鎖の値を確かめます。支持療法は輸液と高カルシウム血症の治療、腎毒性のある薬（NSAIDs など）の中止です。これに血液内科による早い治療（ボルテゾミブと大量デキサメタゾン）を重ねるのが、腎臓を戻す近道です。輸液は1日3 L 以上を目安にし、フロセミドと尿のアルカリ化は勧められません（§3-2 の表1）。遊離軽鎖を機械で抜く治療は生存を延ばしません。<span class="src ext src-m src-e">Dimopoulos LancetOncol2023</span>腎代替療法の一般論は <a href="https://hiro-oka.github.io/icu-masterclass/resident-aki-rrt/">AKI と腎代替療法</a>の資料にあります。</li>
+<li><b>骨髄腫腎（円柱腎症）</b>：急性腎障害を見たら、骨髄腫の患者では遊離軽鎖の値を確かめます。支持療法は輸液と高カルシウム血症の治療、腎毒性のある薬（NSAIDs など）の中止です。これに血液内科による早い治療（ボルテゾミブと大量デキサメタゾン）を重ねるのが、腎臓を戻す近道です。輸液は1日3 L 以上を目安にし、心不全や無尿では加減します。フロセミドと尿のアルカリ化は勧められません（§3-2 の表1）。遊離軽鎖を機械で抜く治療は生存を延ばしません。<span class="src ext src-m src-e">Dimopoulos LancetOncol2023</span>腎代替療法の一般論は <a href="https://hiro-oka.github.io/icu-masterclass/resident-aki-rrt/">AKI と腎代替療法</a>の資料にあります。</li>
 <li><b>高カルシウム血症</b>：生理食塩水の輸液と静注のビスホスホネートが骨格です。<span class="src vault src-m src-e">Zafrani ICM2026</span>腎障害が強いとき（クレアチニンクリアランス30 mL/分未満）のビスホスホネートとデノスマブの扱いは §3-2 の表1 にあります。<span class="src ext src-m src-e">Dimopoulos LancetOncol2023</span>詳しくは <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#hypercalcemia">各論⑥の§14</a> と <a href="https://hiro-oka.github.io/icu-masterclass/resident-electrolytes/">電解質と酸塩基</a>の資料。</li>
 <li><b>感染</b>：正常な抗体が少なく、細菌感染をくり返します。<span class="src ext src-m src-e">MSD 2026</span>BCMA を狙う治療のあとは低ガンマグロブリン血症が長く続き、Grade 3〜4 の感染は BCMA 標的の二重特異性抗体で30%でした。<span class="src ext src-m src-e">Mazahreh BloodAdv2023</span>病原体の絞り方は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#infection">各論⑥の§3</a>。</li>
 <li><b>脊髄圧迫</b>：がん患者の新しい背部痛は、麻痺が出る前に疑い、全脊椎の MRI を急ぎます。骨髄腫は放射線とステロイドがよく効きます（<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#compression">各論⑥の§15</a>）。</li>
 <li><b>過粘稠度症候群</b>：IgA 型と IgG3 型で起こります。眼底の出血や意識障害、粘膜の出血が出たら血漿交換を急ぎます（<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#hyperviscosity">各論⑥の§16</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-plasma-exchange/">血漿交換（TPE）</a>の資料）。</li>
-<li><b>二重特異性抗体と CAR-T</b>：最後の投与の日と製品を確かめます。CRS は初めの数回（少しずつ量を上げる時期）に多く、敗血症と並べて考えます。CRS と ICANS の診断と治療は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#crs-icans">各論⑥の§8</a>。</li>
+<li><b>二重特異性抗体と CAR-T</b>：最後の投与の日と製品を確かめます。CRS の起こる時期は2つで違います。二重特異性抗体では、少しずつ量を上げる初めの数回に多く起こります。CAR-T では、ふつう投与から1週間以内に始まります。始まるまでの中央値は、イデカブタゲンで1日、シルタカブタゲンで7日です。1週間を過ぎていても除外しません。<span class="src ext src-m src-e">Dimopoulos NatRevClinOncol2025</span>発熱に続いて血圧が下がる、酸素が要るようになるときは CRS を考えます。言葉が出にくい、返事がおかしい、けいれんがあるときは ICANS を考えます。CRS は敗血症と見た目で区別できないので、感染の検査と治療を並行して進めます。CRS と ICANS の診断と治療は <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#crs-icans">各論⑥の§8</a>。</li>
 <li><b>輸血</b>：抗 CD38 抗体を使った患者では、交差試験が陽性に出て輸血の準備が遅れます。輸血を頼むときに使用歴を検査室に伝えます<span class="src ext">Chapuy Transfusion2015</span>（<a href="https://hiro-oka.github.io/icu-masterclass/resident-transfusion/">輸血</a>の資料）。</li>
 </ul></div><!--/lv-wrap--></div>
 <p class="rd-note">略語：NSAIDs＝非ステロイド性抗炎症薬、BCMA＝B細胞成熟抗原、CRS＝サイトカイン放出症候群、ICANS＝免疫エフェクター細胞関連神経毒性症候群、CAR-T＝キメラ抗原受容体T細胞療法、MRI＝磁気共鳴画像、SOFA＝臓器の障害の点数。</p>
@@ -6947,7 +6964,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="figread"><strong>図の読み方</strong> — 左から生検部位の選び方を見て、脂肪の吸引で陰性なら症状のある臓器へ進みます。続いて、組織でアミロイドを確かめる方法と、蛋白の型を決める方法を読みます。</p>
 
 <p><b>どこを生検するか</b>：腹壁の脂肪の吸引で AL の約80%にアミロイドが見つかります。陰性なら症状のある臓器を生検し、腎臓や心臓の生検はその臓器にあればほぼ100%見つかります。<span class="src ext src-m src-e">MSD Amyloidosis2026</span></p>
-<p><b>型を決める</b>：型を決める方法は、アミロイドのある組織の質量分析が最もよいとされています。<span class="src ext src-m src-e">Sanchorawala NEJM2024</span>腹壁の脂肪の吸引で得た検体では、感度88%、特異度96%でした。<span class="src ext src-m src-e">Vrana Haematologica2014</span>型を決めるのは、心臓にたまる別の型（トランスサイレチン型、ATTR）に抗がん剤を使わないためです。ATTR の心アミロイドーシスは、血液検査で AL を除いたうえで骨シンチグラフィーで診断できます。<span class="src ext src-m src-e">MSD Amyloidosis2026</span></p>
+<p><b>型を決める</b>：型を決める方法は、アミロイドのある組織の質量分析が最もよいとされています。<span class="src ext src-m src-e">Sanchorawala NEJM2024</span>腹壁の脂肪の吸引で得た検体では、感度88%、特異度96%でした。<span class="src ext src-m src-e">Vrana Haematologica2014</span>型を決めるのは、心臓にたまる別の型（トランスサイレチン型、ATTR）に抗がん剤を使わないためです。ATTR の心アミロイドーシスは、血液検査で AL を除いたうえで骨シンチグラフィー（心筋への集積が Grade 2〜3）で診断できます。<span class="src ext src-m src-e">MSD Amyloidosis2026</span>除くには、血清と尿の免疫固定法と、遊離軽鎖の比の3つがどれも正常なことを確かめます。どれかに異常があれば骨シンチグラフィーでは決められず、組織の生検が要ります。<span class="src ext src-m src-e">Kittleson JACC2023</span></p>
 <p><b>M蛋白とクローンを探す</b>：M蛋白は、血清と尿の電気泳動と免疫固定法に加えて、感度の高い遊離軽鎖で探します。<span class="src ext src-m src-e">JSH GL2024</span>M蛋白が見つかっても、骨髄の検査で形質細胞の量を確かめます。骨髄腫と、慢性リンパ性白血病やマクログロブリン血症などの B細胞の病気を除くためです。<span class="src ext src-m src-e">Sanchorawala NEJM2024</span></p>
 
 <h3 id="rs-al-3" data-level="expert">8-3. 病期：心臓の検査と軽鎖の量で分ける</h3>
@@ -6958,7 +6975,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="mm-stg"><div class="mm-stg-p"><p class="mm-stg-t"><span>A</span>Mayo 2004：心臓の2つの血液検査で3群</p><div class="mm-stg-row"><ul class="mm-in"><li><b>NT-proBNP</b><span>332 ng/L 以上で「高い」</span></li><li><b>トロポニン T</b><span>0.035 μg/L 以上で「高い」</span></li></ul><div class="mm-ar" aria-hidden="true"></div><div class="mm-gs g3c"><div class="mm-g g0"><p class="n">Mayo I</p><p class="d">2つとも低い</p><p class="s">生存の中央値 <b>26か月</b></p></div><div class="mm-g g1"><p class="n">Mayo II</p><p class="d">1つが高い</p><p class="s">生存の中央値 <b>11か月</b></p></div><div class="mm-g g3"><p class="n">Mayo III</p><p class="d">2つとも高い</p><p class="s">生存の中央値 <b>3.5か月</b></p></div></div></div><div class="mm-iiib"><b>欧州の IIIb</b>：III のうち NT-proBNP が 8,500 ng/L を超えるもの。収縮期血圧 100 mmHg 未満と並んで、生存の中央値が約3か月の群を分けた。心病期 III の346人の42%が最初の効果判定の前に亡くなった</div></div><div class="mm-stg-p"><p class="mm-stg-t"><span>B</span>Mayo 2012：形質細胞の量（FLC の差）を足して4群</p><div class="mm-stg-row"><ul class="mm-pts"><li><span class="cb" aria-hidden="true"></span><b>FLC の差</b><small>関係する軽鎖−関係しない軽鎖 18 mg/dL 以上</small><em>1点</em></li><li><span class="cb" aria-hidden="true"></span><b>トロポニン T</b><small>0.025 ng/mL 以上</small><em>1点</em></li><li><span class="cb" aria-hidden="true"></span><b>NT-proBNP</b><small>1,800 pg/mL 以上</small><em>1点</em></li></ul><div class="mm-ar" aria-hidden="true"></div><div class="mm-gs g4c"><div class="mm-g g0"><p class="n">I</p><p class="pt">0点</p><p class="s">中央値 <b>94か月</b></p></div><div class="mm-g g1"><p class="n">II</p><p class="pt">1点</p><p class="s">中央値 <b>40か月</b></p></div><div class="mm-g g2"><p class="n">III</p><p class="pt">2点</p><p class="s">中央値 <b>14か月</b></p></div><div class="mm-g g3"><p class="n">IV</p><p class="pt">3点</p><p class="s">中央値 <b>5.8か月</b></p></div></div></div></div></div>
 <figcaption class="fig-note"><br><small>Mayo 2004 は Mayo Clinic の242人（1979〜2000年）。欧州の IIIb は英国、イタリア、ドイツ、ギリシャの心病期 III の346人。Mayo 2012 は810人で作り、ほかの2つの集団で確かめた。生存は古い治療の時代の数字。NT-proBNP の ng/L と pg/mL は同じ値。略語：NT-proBNP＝N末端プロ脳性ナトリウム利尿ペプチド、FLC＝遊離軽鎖、Mayo＝米国の Mayo Clinic。出典：Dispenzieri J Clin Oncol 2004、Wechalekar Blood 2013、Kumar J Clin Oncol 2012。</small></figcaption>
 </figure>
-<p class="figread">A は、2つの心臓の検査が両方とも高いと病期 III で、生存の中央値は3.5か月でした。III のうち NT-proBNP が 8,500 ng/L を超える患者（IIIb）は特に悪く、心病期 III の患者の4割は治療の効果を見る前に亡くなりました。<span class="src ext src-m src-e">Wechalekar Blood2013</span>B は、形質細胞の量（遊離軽鎖の差）を足したもので、心臓が悪くなくても軽鎖が多い患者を分けられます。<span class="src ext src-m src-e">Kumar JCO2012</span>ICU で会う AL の患者の多くは、A の III か IIIb です。</p>
+<p class="figread">IIIb は A の III をさらに分けた群で、IV の手前という意味ではありません。B は別の分類で、こちらの IV とも対応しません。A は、2つの心臓の検査が両方とも高いと病期 III で、生存の中央値は3.5か月でした。III のうち NT-proBNP が 8,500 ng/L を超える患者（IIIb）は特に悪く、心病期 III の患者の4割は治療の効果を見る前に亡くなりました。<span class="src ext src-m src-e">Wechalekar Blood2013</span>B は、形質細胞の量（遊離軽鎖の差）を足したもので、心臓が悪くなくても軽鎖が多い患者を分けられます。<span class="src ext src-m src-e">Kumar JCO2012</span>ICU で会う AL の患者の多くは、A の III か IIIb です。</p>
 
 <h3 id="rs-al-4">8-4. 治療：軽鎖を早く止める</h3>
 <p class="rd-lead rd-one">治療の目標は、軽鎖を作る形質細胞を早く強く減らすことです。</p>
@@ -7339,10 +7356,10 @@ figure.fig.cx-fig svg{filter:none !important}
 <div class="box plain"><p><strong>ICU との接点：AL アミロイドーシスの心不全と不整脈</strong></p>
 <ul>
 <li id="al-icu-outcome"><b>入室の見通し</b>：フランスの多施設の報告では、ICU に入った AL の52人の28日生存は60%、6か月生存は45%でした。<span class="src ext src-m src-e">Guinault BJH2016</span>28日までの死亡と関係したのは入室時の重症度の点数だけで、Mayo の病期は関係しませんでした。<span class="src ext src-m src-e">Guinault BJH2016</span>急性心不全で循環器の集中治療室に入った心アミロイドーシスの46人（65%が AL）では、3か月で52%が亡くなりました。心原性ショックの26人では81%です。<span class="src ext src-m src-e">d'Humières ACVD2018</span>どちらもダラツムマブが標準になる前の数字です。</li>
-<li><b>心不全</b>：拘束型で拡張障害が主です。治療の中心は体液の管理です。塩分の制限、ループ利尿薬、ミネラルコルチコイド受容体拮抗薬を組み合わせます。心室が硬いので、体液がちょうどよい幅は狭くなります。利尿を急ぐと血圧が下がり、輸液を入れすぎるとうっ血します（図12-1）。サイアザイド系（メトラゾンなど）は慎重に使います。利尿しすぎや電解質の低下（ナトリウム、カリウム）、腎機能の悪化が起こりやすいからです。<span class="src ext src-m">Kittleson JACC2023</span><span class="src ext src-m src-e">Sanchorawala NEJM2024</span></li>
-<li><b>ふつうの心不全の薬が合わない理由</b>：1回拍出量が少なく、心拍数で心拍出量を保っています。そのため β遮断薬は少量でも耐えられないことがあり、やめると良くなることがあります。ARNI（アンジオテンシン受容体とネプリライシンの阻害薬）と ACE 阻害薬と ARB は、血管が広がって血圧が下がります。自律神経の起立性低血圧のある患者では特に耐えにくくなります。カルシウム拮抗薬はふつう避けます。SGLT2 阻害薬は、効くか害があるかを示す根拠がまだ足りません。<span class="src ext src-m">Kittleson JACC2023</span><span class="src ext src-m src-e">Sanchorawala NEJM2024</span>これらを禁忌とする記載もありますが<span class="src ext">MSD Amyloidosis2026</span>、ACE 阻害薬と ARB は「慎重に使える」とする総説もあります。<span class="src ext src-m src-e">Sanchorawala NEJM2024</span>使うなら循環器内科と相談し、少量から血圧を見ながらにします。</li>
-<li><b>心房細動</b>：AL の心アミロイドーシスの最大56% にあります。心臓の中の血栓は最大33% にあり、抗凝固薬を飲んでいても見つかることがあります。ACC（米国心臓病学会）の指針は、CHA2DS2-VASc（心房細動の脳梗塞の危険の点数）に関わらず抗凝固を勧め、電気的除細動の前には抗凝固の期間に関わらず経食道心エコーで左心耳の血栓を確かめるとしています。脈を整える薬はアミオダロンが比較的よく耐えられます。ジゴキシンは以前は禁忌とされましたが、近年は監視しながら脈拍の調節に使えるとする報告があります。<span class="src ext src-m src-e">Kittleson JACC2023</span>AL では出血の危険もあるので、抗凝固は出血と並べて決めます。<span class="src ext src-m src-e">Sanchorawala NEJM2024</span></li>
-<li><b>低血圧</b>：心臓と自律神経の両方から起こります。起立性低血圧にはミドドリンと弾性ストッキングを使います。<span class="src ext src-m src-e">MSD Amyloidosis2026</span>ピリドスチグミンやドロキシドパも選択肢です。フルドロコルチゾンは体液をためるので、心不全のある患者には向きません。<span class="src ext src-m">Sanchorawala NEJM2024</span><span class="src ext src-m src-e">Kittleson JACC2023</span>収縮期血圧 100 mmHg 未満は、心病期 III で予後の悪いしるしでした。<span class="src ext src-m src-e">Wechalekar Blood2013</span></li>
+<li data-level="basic"><b>心不全</b>：拘束型で拡張障害が主です。治療の中心は体液の管理です。塩分の制限、ループ利尿薬、ミネラルコルチコイド受容体拮抗薬を組み合わせます。心室が硬いので、体液がちょうどよい幅は狭くなります。利尿を急ぐと血圧が下がり、輸液を入れすぎるとうっ血します（図12-1）。サイアザイド系（メトラゾンなど）は慎重に使います。利尿しすぎや電解質の低下（ナトリウム、カリウム）、腎機能の悪化が起こりやすいからです。<span class="src ext src-m">Kittleson JACC2023</span><span class="src ext src-m src-e">Sanchorawala NEJM2024</span></li>
+<li data-level="basic"><b>ふつうの心不全の薬が合わない理由</b>：1回拍出量が少なく、心拍数で心拍出量を保っています。そのため β遮断薬は少量でも耐えられないことがあり、やめると良くなることがあります。ARNI（アンジオテンシン受容体とネプリライシンの阻害薬）と ACE 阻害薬と ARB は、血管が広がって血圧が下がります。自律神経の起立性低血圧のある患者では特に耐えにくくなります。カルシウム拮抗薬はふつう避けます。SGLT2 阻害薬は、効くか害があるかを示す根拠がまだ足りません。<span class="src ext src-m">Kittleson JACC2023</span><span class="src ext src-m src-e">Sanchorawala NEJM2024</span>MSD マニュアルは、β遮断薬、カルシウム拮抗薬、ACE 阻害薬、ARB、ジゴキシンを禁忌としています。<span class="src ext src-m src-e">MSD Amyloidosis2026</span>一方で、ACE 阻害薬と ARB は「慎重に使える」とする総説もあります。<span class="src ext src-m src-e">Sanchorawala NEJM2024</span>使うなら循環器内科と相談し、少量から血圧を見ながらにします。</li>
+<li data-level="basic"><b>心房細動</b>：AL の心アミロイドーシスの最大56% にあります。心臓の中の血栓は最大33% にあり、抗凝固薬を飲んでいても見つかることがあります。ACC（米国心臓病学会）の指針は、CHA2DS2-VASc（心房細動の脳梗塞の危険の点数）に関わらず抗凝固を勧め、電気的除細動の前には抗凝固の期間に関わらず経食道心エコーで左心耳の血栓を確かめるとしています。脈を整える薬はアミオダロンが比較的よく耐えられます。ジゴキシンは以前は禁忌とされましたが、近年は監視しながら脈拍の調節に使えるとする報告があります。<span class="src ext src-m src-e">Kittleson JACC2023</span>AL では出血の危険もあるので、抗凝固は出血と並べて決めます。<span class="src ext src-m src-e">Sanchorawala NEJM2024</span></li>
+<li data-level="basic"><b>低血圧</b>：心臓と自律神経の両方から起こります。起立性低血圧にはミドドリンと弾性ストッキングを使います。<span class="src ext src-m src-e">MSD Amyloidosis2026</span>ピリドスチグミンやドロキシドパも選択肢です。フルドロコルチゾンは体液をためるので、心不全のある患者には向きません。<span class="src ext src-m">Sanchorawala NEJM2024</span><span class="src ext src-m src-e">Kittleson JACC2023</span>収縮期血圧 100 mmHg 未満は、心病期 III で予後の悪いしるしでした。<span class="src ext src-m src-e">Wechalekar Blood2013</span></li>
 <li><b>出血</b>：出血の合併症は多く、後天性の第 X 因子欠乏が AL に特徴的です。<span class="src ext src-m src-e">Sanchorawala NEJM2024</span>治療には新鮮凍結血漿、プロトロンビン複合体製剤、遺伝子組換え活性型第Ⅶ因子が挙がっています。<span class="src ext src-m src-e">Sanchorawala NEJM2024</span></li>
 <li><b>不整脈と伝導障害</b>：房室ブロックと不整脈が起こります。<span class="src ext src-m src-e">MSD Amyloidosis2026</span>伝導障害はヒス束とプルキンエ線維に及ぶことが多く、恒久ペースメーカーが要るかを見張ります。非持続性の心室不整脈はよくみられます。<span class="src ext src-m src-e">Kittleson JACC2023</span>くり返す失神ではペースメーカーを、心室不整脈ではアミオダロンや植込み型除細動器を考えることがあります。<span class="src ext src-m src-e">Sanchorawala NEJM2024</span>心電図のモニターを続け、徐脈ではペーシングの準備をします。</li>
 <li><b>治療の時期</b>：形質細胞への治療を早く始めることが欠かせません。<span class="src ext src-m src-e">MSD Amyloidosis2026</span>ICU に入っても、血液内科と治療を始める時期を相談します。心病期 IIIb の患者は、主な試験から除かれていて根拠が少ないことも共有します。<span class="src ext src-m src-e">Kastritis NEJM2021</span></li>
@@ -7365,8 +7382,8 @@ figure.fig.cx-fig svg{filter:none !important}
 <li>ミエリンへの抗体による末梢神経障害</li>
 <li>アミロイドーシス</li>
 <li>後天性フォン・ヴィレブランド病</li>
-<li>中枢神経への広がり（ビング・ニール症候群）</li>
 </ul>
+<p>これとは別に、腫瘍の細胞そのものが中枢神経に広がることがあり、ビング・ニール症候群と呼びます。頭痛、認知の障害、麻痺などが出ます。<span class="src ext src-m src-e">Minnema Haematologica2017</span></p>
 
 <div class="rd lv-wrap" data-level="basic"><figure class="fig hm4cx hm4cx-wm" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図12-2</span><span class="fig-sep"><span hidden>. </span></span>過粘稠度症候群で太くなった網膜静脈（眼底のイメージ）。</figcaption>
@@ -8194,7 +8211,16 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>免疫が落ちること（感染）</li>
 <li>新しい治療の毒性（CRS、ICANS）</li>
 </ul>
-<p>診断が付いてすぐ ICU で化学療法を始める場面は<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#chemo">各論⑦ §7</a>に、血小板減少と血栓性微小血管症の見分け方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/">各論⑧</a>にあります。</p>
+<p>入室が決まったら、まず下の4点を血液内科に確かめ、表7で患者の場面を探します。薬の毒性を疑うときは表4へ、AL アミロイドーシスでは §8 の「ICU との接点」へ進みます。</p>
+
+<div class="box plain"><p><strong>入室したら血液内科に確かめること</strong></p>
+<ul>
+<li>病気と病期、今が初回の治療中か、再発をくり返しているか。これまでの治療が何ライン目か。治療の目標と次の治療の予定。<span class="src ext src-m">Azoulay BloodRev2025</span><span class="src ext src-m src-e">Nakaa AIC2026</span></li>
+<li>最後に入った薬と日付（抗 CD38 抗体、二重特異性抗体、CAR-T、カルフィルゾミブ、免疫調節薬）。新しい薬の毒性（CRS、ICANS、心毒性、血栓）を敗血症や心筋梗塞と読み違えないためです。</li>
+<li>ヘルペスの予防、血栓の予防が続いているか。IgG の値と免疫グロブリンの補充の有無。</li>
+<li>AL アミロイドーシスでは、心臓の病期と、ICU の中で治療を始めるかどうか。</li>
+</ul></div>
+
 <div class="tablewrap">
 <table class="wide mm-icu-t rs-cards st-one tb">
 <caption>表7｜骨髄腫と類縁疾患の患者が ICU に来る場面</caption>
@@ -8204,24 +8230,19 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td data-label="場面"><b>高カルシウム血症</b></td><td data-label="多い病気">骨髄腫</td><td data-label="最初に考えること">生理食塩水の輸液と静注のビスホスホネート。<span class="src vault src-m src-e">Zafrani ICM<wbr>2026</span>腎障害が強いときは §3-2 の表1</td><td data-label="詳しく"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#hypercalcemia">各論⑥の§14</a></td></tr>
 <tr><td data-label="場面"><b>重い感染</b></td><td data-label="多い病気">骨髄腫（特に BCMA を狙う治療のあと）</td><td data-label="最初に考えること">低ガンマグロブリン血症、好中球減少、T細胞の減少のどれかで病原体を絞る。IgG を測る<span class="src ext">Mazahreh BloodAdv<wbr>2023</span><span class="src ext">MSD 2026</span></td><td data-label="詳しく"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#infection">各論⑥の§3</a></td></tr>
 <tr><td data-label="場面"><b>背部痛と下肢の麻痺</b></td><td data-label="多い病気">骨髄腫、孤立性形質細胞腫</td><td data-label="最初に考えること">全脊椎の MRI、ステロイドと放射線を急ぐ</td><td data-label="詳しく"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#compression">各論⑥の§15</a></td></tr>
-<tr><td data-label="場面"><b>意識障害、視力の低下、粘膜の出血</b></td><td data-label="多い病気">マクログロブリン血症、IgA 型の骨髄腫</td><td data-label="最初に考えること">過粘稠度症候群なら血漿交換。輸血は控える<span class="src vault">Connelly-Smith JClinApher<wbr>2023</span></td><td data-label="詳しく">§9、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#hyperviscosity">各論⑥の§16</a></td></tr>
+<tr><td data-label="場面"><b>意識障害、視力の低下、粘膜の出血</b></td><td data-label="多い病気">マクログロブリン血症、IgA 型の骨髄腫</td><td data-label="最初に考えること">過粘稠度症候群なら血漿交換。その前の赤血球輸血はできるだけ控える<span class="src vault">Connelly-Smith JClinApher<wbr>2023</span></td><td data-label="詳しく">§9、<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#hyperviscosity">各論⑥の§16</a></td></tr>
 <tr><td data-label="場面"><b>説明のつかない意識障害（カルシウムは正常）</b></td><td data-label="多い病気">骨髄腫</td><td data-label="最初に考えること">アンモニアを測る。高ければ骨髄腫の治療を急ぐ相談をする<span class="src ext">Pham LeukRes<wbr>2013</span></td><td data-label="詳しく"><a href="#rs-crab-1">§3-1</a></td></tr>
 <tr><td data-label="場面"><b>心不全、低血圧、不整脈</b></td><td data-label="多い病気">AL アミロイドーシス、カルフィルゾミブを使った骨髄腫</td><td data-label="最初に考えること">AL は利尿と輸液の幅が狭い。β遮断薬とカルシウム拮抗薬は耐えにくい。<span class="src ext src-m src-e">MSD Amyloidosis<wbr>2026</span>心房細動では点数に関わらず抗凝固を考える。<span class="src ext src-m src-e">Kittleson JACC<wbr>2023</span>カルフィルゾミブの心毒性<span class="src ext">FDA label</span></td><td data-label="詳しく">§8</td></tr>
-<tr><td data-label="場面"><b>発熱と低血圧（治療の直後）</b></td><td data-label="多い病気">二重特異性抗体、CAR-T を受けた骨髄腫</td><td data-label="最初に考えること">CRS と敗血症を並べて考える。最後の投与の日と製品を確かめる</td><td data-label="詳しく"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#crs-icans">各論⑥の§8</a></td></tr>
+<tr><td data-label="場面"><b>発熱、低血圧、意識や言葉の異常（二重特異性抗体か CAR-T のあと）</b></td><td data-label="多い病気">二重特異性抗体、CAR-T を受けた骨髄腫</td><td data-label="最初に考えること">発熱と低血圧は、CRS と敗血症を並べて考える。言葉が出にくい、返事がおかしい、けいれんは ICANS を考える。最後の投与の日と製品を確かめる</td><td data-label="詳しく"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-emergencies/#crs-icans">各論⑥の§8</a></td></tr>
 <tr><td data-label="場面"><b>輸血の検査が合わない</b></td><td data-label="多い病気">抗 CD38 抗体を使った骨髄腫</td><td data-label="最初に考えること">使用歴を検査室に伝える<span class="src ext">Chapuy Transfusion<wbr>2015</span></td><td data-label="詳しく"><a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-drugs/#antibodies">各論⑤の§7</a></td></tr>
 </tbody>
 </table>
 </div>
 <p class="rd-note">略語：AL＝免疫グロブリンの軽鎖由来のアミロイド、BCMA＝B細胞成熟抗原、IgG／IgA＝免疫グロブリン G／A、MRI＝磁気共鳴画像、CRS＝サイトカイン放出症候群、ICANS＝免疫エフェクター細胞関連神経毒性症候群、CAR-T＝キメラ抗原受容体T細胞療法、CD38＝形質細胞の表面の目印。</p>
 
-<div class="box plain"><p><strong>入室したら血液内科に確かめること</strong></p>
-<ul>
-<li>病気と病期、今が初回の治療中か、再発をくり返しているか。これまでの治療が何ライン目か。治療の目標と次の治療の予定。<span class="src ext src-m">Azoulay BloodRev2025</span><span class="src ext src-m src-e">Nakaa AIC2026</span></li>
-<li>最後に入った薬と日付（抗 CD38 抗体、二重特異性抗体、CAR-T、カルフィルゾミブ、免疫調節薬）。新しい薬の毒性（CRS、ICANS、心毒性、血栓）を敗血症や心筋梗塞と読み違えないためです。</li>
-<li>ヘルペスの予防、血栓の予防が続いているか。IgG の値と免疫グロブリンの補充の有無。</li>
-<li>AL アミロイドーシスでは、心臓の病期と、ICU の中で治療を始めるかどうか。</li>
-</ul>
-<p>入室の見通しは <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#outcome">各論⑦ §2</a>で、治療の上限と家族との話し合いは <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#goals">各論⑦ §6</a>で扱います。ICU で化学療法を始めるときは<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#chemo">各論⑦ §7</a>です。骨髄腫だけの転帰の数字は<a href="#mm-icu-outcome">6-4</a>にあります。</p></div>
+<p>診断が付いてすぐ ICU で化学療法を始める場面は<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#chemo">各論⑦ §7</a>に、血小板減少と血栓性微小血管症の見分け方は<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-platelets/">各論⑧</a>にあります。</p>
+<p>入室の見通しは <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#outcome">各論⑦ §2</a>で、治療の上限と家族との話し合いは <a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#goals">各論⑦ §6</a>で扱います。ICU で化学療法を始めるときは<a href="https://hiro-oka.github.io/icu-masterclass/resident-hem-icu/#chemo">各論⑦ §7</a>です。骨髄腫だけの転帰の数字は<a href="#mm-icu-outcome">6-4</a>にあります。</p>
+
 
 <p class="top"><a href="#top">▲ 先頭へ</a></p>
 </section>
@@ -8250,6 +8271,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Raje NS, Anaissie E, Kumar SK, et al. Consensus guidelines and recommendations for infection prevention in multiple myeloma: a report from the International Myeloma Working Group. Lancet Haematol. 2022;9:e143-e161. doi:10.1016/S2352-3026(21)00283-0</li>
 <li>Drayson MT, Bowcock S, Planche T, et al. Levofloxacin prophylaxis in patients with newly diagnosed myeloma (TEAMM): a multicentre, double-blind, placebo-controlled, randomised, phase 3 trial. Lancet Oncol. 2019;20:1760-1772. doi:10.1016/S1470-2045(19)30506-6</li>
 <li>Palumbo A, Rajkumar SV, Dimopoulos MA, et al. Prevention of thalidomide- and lenalidomide-associated thrombosis in myeloma. Leukemia. 2008;22:414-423. doi:10.1038/sj.leu.2405062</li>
+<li>Gerotziafas G, Fotiou D, Nijhof I, et al. Prevention and treatment of venous thromboembolism in patients with multiple myeloma: clinical practice guidelines on behalf of the European Myeloma Network. HemaSphere. 2025;9:e70177. doi:10.1002/hem3.70177</li>
+<li>Minnema MC, Kimby E, D'Sa S, et al. Guideline for the diagnosis, treatment and response criteria for Bing-Neel syndrome. Haematologica. 2017;102:43-51. doi:10.3324/haematol.2016.147728</li>
 <li>Bridoux F, Carron PL, Pegourie B, et al. Effect of high-cutoff hemodialysis vs conventional hemodialysis on hemodialysis independence among patients with myeloma cast nephropathy (MYRE): a randomized clinical trial. JAMA. 2017;318:2099-2110. doi:10.1001/jama.2017.17924</li>
 <li>Pham A, Reagan JL, Castillo JJ. Multiple myeloma-induced hyperammonemic encephalopathy: an entity associated with high in-patient mortality. Leuk Res. 2013;37:1229-1232. doi:10.1016/j.leukres.2013.07.014</li>
 <li>Kumar S, Paiva B, Anderson KC, et al. International Myeloma Working Group consensus criteria for response and minimal residual disease assessment in multiple myeloma. Lancet Oncol. 2016;17:e328-e346. doi:10.1016/S1470-2045(16)30206-6</li>
@@ -8271,6 +8294,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>Krönke J, Udeshi ND, Narla A, et al. Lenalidomide causes selective degradation of IKZF1 and IKZF3 in multiple myeloma cells. Science. 2014;343:301-305. doi:10.1126/science.1244851</li>
 <li>Chapuy CI, Nicholson RT, Aguad MD, et al. Resolving the daratumumab interference with blood compatibility testing. Transfusion. 2015;55:1545-1554. doi:10.1111/trf.13069</li>
 <li>米国の添付文書（DailyMed、2026年11月に確認）：ボルテゾミブ、カルフィルゾミブ、レナリドミド、ダラツムマブ。https://dailymed.nlm.nih.gov/</li>
+<li>米国の添付文書（FDA、2020年版）：ポマリドミド。https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/204026s024lbl.pdf</li>
 <li>Kastritis E, Palladini G, Minnema MC, et al. Daratumumab-based treatment for immunoglobulin light-chain amyloidosis (ANDROMEDA). N Engl J Med. 2021;385:46-58. doi:10.1056/NEJMoa2028631</li>
 <li>Kastritis E, Palladini G, Minnema MC, et al. Daratumumab-bortezomib-cyclophosphamide-dexamethasone for newly diagnosed amyloidosis: ANDROMEDA final survival analysis. Blood. 2026;148:1097-1107. doi:10.1182/blood.2025032099</li>
 <li>Sanchorawala V. Systemic light chain amyloidosis. N Engl J Med. 2024;390:2295-2307. doi:10.1056/NEJMra2304088</li>

@@ -2545,7 +2545,7 @@ body.eh .eh-refs{border-top:0}
 }
 /* ===== /教育用HTMLの共通の殻 ===== */
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -2626,6 +2626,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -2684,7 +2689,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ ELECTROLYTES</p>
     <h1 id="top">低ナトリウム血症<small>Na値ではなく症状で入口を決め、上限の下で上げ、水利尿に備える — 定義と重症度・病態・緊急治療・補正の上限・過剰補正・原因の診断・SIADの治療・ICUの場面別・落とし穴・付録（補正速度の論争）</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-30</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <button class="eh-btn" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -2855,7 +2860,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <caption>表4｜急性と慢性</caption>
 <thead><tr><th>分類</th><th>定義</th><th>脳の状態</th><th>補正の考え方</th><th>典型的な状況</th></tr></thead>
 <tbody>
-<tr><td>急性</td><td>発症から48時間未満</td><td>適応が終わっておらず、脳浮腫の危険が高い</td><td>補正上限に縛られない。症状が消えるか、Naが130になるか、10上がるまでは積極的に上げてよい</td><td>術後の過剰輸液、自己誘発性の水中毒、MDMA、持久系スポーツ、大腸内視鏡の前処置</td></tr>
+<tr><td>急性</td><td>発症から48時間未満</td><td>適応が終わっておらず、脳浮腫の危険が高い</td><td>補正上限に縛られない（発症から24時間を超えていれば、24時間で10まで。§4-4）。症状が消えるか、Naが130になるか、10上がるまでは積極的に上げてよい</td><td>術後の過剰輸液、自己誘発性の水中毒、MDMA、持久系スポーツ、大腸内視鏡の前処置</td></tr>
 <tr><td>慢性</td><td>48時間以上、または不明</td><td>適応が終わっており、急速補正でODSの危険がある</td><td>補正上限を守る（§5）</td><td>院外で通常量を飲んでいて低Naになった人の大半</td></tr>
 </tbody>
 </table>
@@ -3558,7 +3563,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </table>
 </div>
 <p class="rd-note">略語：ADH＝antidiuretic hormone（抗利尿ホルモン）、ICU＝intensive care unit（集中治療室）、SSRI＝selective serotonin reuptake inhibitor（選択的セロトニン再取り込み阻害薬）。</p>
-<p>どの病態でも、水の摂取が腎と腎以外からの水の喪失を上回らない限り、低Na血症は起こりません。<span class="src vault src-m src-e">NEJM2023</span>ICUでは、この「摂取」の大部分が点滴と経腸栄養、そして薬剤の希釈液です。</p>
+<p>どの病態でも、交換可能なNaとKに対して水が多くなったときに、低Na血症が起こります。多くは、水の摂取が腎と腎以外からの水の喪失を上回ったときです。<span class="src vault src-m src-e">NEJM2023</span>ICUでは、この「摂取」の大部分が点滴と経腸栄養、そして薬剤の希釈液です。</p>
 
 <h3 id="rs-s2-3">2-3. 溶質の不足</h3>
 <p class="rd-lead rd-one">腎が1日に捨てられる水の量は、排泄する溶質の量に左右されます。</p>
@@ -3696,13 +3701,13 @@ figure .hnr3 strong{color:var(--ts-ink)}
 </figure>
 <p class="rd-note">図の読み方：①から④へ、アストロサイトの大きさと矢印の向きを見ます。④の髄鞘は細胞のそばを横切る軸索を覆っています。粒の数と細胞の大きさは模式的です（イメージ）。30分以内と約3時間は動物実験での時間です。CKJ2026、JASN2025 をもとに作図。</p></div><!--/lv-wrap-->
 <p>急速に下がると適応が間に合わず、中等度の低下でも脳浮腫になります。頭蓋内圧が上がって脳灌流が落ち、非心原性肺水腫が加わると脳低酸素と浮腫がさらに悪くなり、けいれん、昏睡、脳ヘルニア、死亡に至ります。<span class="src vault src-m src-e">CKJ2026</span>月経のある女性は、エストロゲンとADHが脳の適応を損なうため、急性低Na血症で重篤化しやすいとされます。<span class="src vault src-m">CKJ2026</span><span class="src vault src-m src-e">JAMA2022</span></p>
-<p>一方、真の急性低Na血症を急速に補正してもODSは起こりません。有機浸透圧物質を失うだけの時間が経っていないからです。<span class="src vault src-m src-e">JASN2025</span>低栄養、低K、低Mg、低リンは、アストロサイトのエネルギー代謝を損ない、ODSを起こしやすくします（§5-2）。</p>
+<p>一方、真の急性低Na血症なら、急速に補正してもODSの危険は非常に低いとされます。有機浸透圧物質を失うだけの時間が経っていないからです。<span class="src vault src-m src-e">JASN2025</span>低栄養、低K、低Mg、低リンは、アストロサイトのエネルギー代謝を損ない、ODSを起こしやすくします（§5-2）。</p>
 <p>治療の組み立てはこの二面性から出てきます。急性は脳浮腫を避けるために速く上げ、慢性はODSを避けるために上げすぎないようにします。慢性の患者は、さらに急に下がれば脳浮腫、速く上げすぎればODSという二重の危険を持っています。<span class="src vault src-m src-e">CKJ2026</span>慢性ほど、直すこと自体が危険になります。<span class="src vault src-m src-e">JAMA2022</span></p>
 
 <h3 id="rs-s2-5">2-5. 脱塩</h3>
 <p class="rd-lead rd-one">ADHが出て尿が濃い患者に、尿より浸透圧の低い液を入れると、溶質だけが尿に出て水が体に残ります。</p>
 <p data-lead-rest="1">このため生理食塩水でもNaは下がります（図5）。<span class="src vault src-m">ICM2019</span><span class="src vault src-m src-e">NDT2024</span></p>
-<p>この現象は脱塩（desalination）と呼ばれ、術後の低Na血症の典型的な機序です。<span class="src vault src-m src-e">NDT2024</span>尿のNa＋K濃度が154 mmol/Lを超えていれば、生理食塩水そのものが自由水の供給源になります。判断の材料は「投与する液の浸透圧」と「尿の浸透圧」の大小関係だけで、SIADかどうかを決めなくてもベッドサイドで比べられます。<span class="src vault src-m src-e">ICM2019</span></p>
+<p>この現象は脱塩（desalination）と呼ばれ、術後の低Na血症の典型的な機序です。<span class="src vault src-m src-e">NDT2024</span>尿のNa＋K濃度が154 mmol/Lを超えていれば、生理食塩水そのものが自由水の供給源になります。尿の浸透圧には尿素も入るので、確かめるときは尿のNa＋Kを154と比べ、Naを測り直します。判断の材料は「投与する液の浸透圧」と「尿の浸透圧」の大小関係で、SIADかどうかを決めなくてもベッドサイドで見当をつけられます。<span class="src vault src-m src-e">ICM2019</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig">
 <figcaption class="fig-ttl"><span class="fig-no">図5</span><span class="fig-sep"><span hidden>. </span></span>投与液と尿の浸透圧の大小とNaの動き</figcaption>
 <style>
@@ -3796,7 +3801,7 @@ figure .hnr3 strong{color:var(--ts-ink)}
 
 <div class="rd lv-wrap" data-level="basic"><figure class="fig">
 <figcaption class="fig-ttl"><span class="fig-no">図6</span><span class="fig-sep"><span hidden>. </span></span>低張性低Na血症の診断の流れ</figcaption>
-<div class="nf"><div class="nf-map"><div class="nf-sec">血清浸透圧275 mOsm/kg未満（低張性）を確かめた後</div><div class="nf-key">尿浸透圧100未満（尿比重1.003未満）</div><div class="nf-arr">→</div><div class="nf-val">ADHは止まっている。原発性多飲症と低溶質摂取（ビール多飲、紅茶とトースト）。尿Naでは分けず、病歴と食事で分ける</div><div class="nf-key">尿浸透圧100以上 ＋ 尿Na 30以下</div><div class="nf-arr">→</div><div class="nf-val">ADHあり、腎はNaを保持（RAASが回っている）。嘔吐、下痢、出血、心不全、肝硬変、ネフローゼ</div><div class="nf-key">尿浸透圧100以上 ＋ 尿Na 30超</div><div class="nf-arr">→</div><div class="nf-val is-strong">ADHあり、腎はNaを出している。SIAD（最多）、コルチゾール欠乏、重度甲状腺機能低下、RSW</div><div class="nf-sec is-danger">読み違えやすいとき</div><div class="nf-key is-danger">利尿薬を使っている</div><div class="nf-arr is-danger">→</div><div class="nf-val is-danger">尿Naは人工的に上がる。効果が切れてから採る（3-6）</div><div class="nf-key is-danger">急な嘔吐</div><div class="nf-arr is-danger">→</div><div class="nf-val is-danger">重炭酸利尿で尿Naが高く出る。尿Cl 20〜25未満で循環血液量減少を読む（3-3）</div><div class="nf-key is-danger">腎機能が高度に低下</div><div class="nf-arr is-danger">→</div><div class="nf-val is-danger">尿を薄められず、尿浸透圧は200前後までしか下がらない。100以上でもADHのせいとは限らない（3-2）</div></div><p class="nf-foot">尿浸透圧はmOsm/kg、尿Naはmmol/L。尿比重の目安：1.003≒100、1.010≒300、1.020≒500 mOsm/kg</p></div>
+<div class="nf"><div class="nf-map"><div class="nf-sec">血清浸透圧275 mOsm/kg未満（低張性）を確かめた後</div><div class="nf-key">尿浸透圧100以下（尿比重1.003以下）</div><div class="nf-arr">→</div><div class="nf-val">ADHは止まっている。原発性多飲症と低溶質摂取（ビール多飲、紅茶とトースト）。尿Naでは分けず、病歴と食事で分ける</div><div class="nf-key">尿浸透圧100超 ＋ 尿Na 30以下</div><div class="nf-arr">→</div><div class="nf-val">ADHあり、腎はNaを保持（RAASが回っている）。嘔吐、下痢、出血、心不全、肝硬変、ネフローゼ</div><div class="nf-key">尿浸透圧100超 ＋ 尿Na 30超</div><div class="nf-arr">→</div><div class="nf-val is-strong">ADHあり、腎はNaを出している。SIAD（最多）、コルチゾール欠乏、重度甲状腺機能低下、RSW</div><div class="nf-sec is-danger">読み違えやすいとき</div><div class="nf-key is-danger">利尿薬を使っている</div><div class="nf-arr is-danger">→</div><div class="nf-val is-danger">尿Naは人工的に上がる。効果が切れてから採る（3-6）</div><div class="nf-key is-danger">急な嘔吐</div><div class="nf-arr is-danger">→</div><div class="nf-val is-danger">重炭酸利尿で尿Naが高く出る。尿Cl 20〜25未満で循環血液量減少を読む（3-3）</div><div class="nf-key is-danger">腎機能が高度に低下</div><div class="nf-arr is-danger">→</div><div class="nf-val is-danger">尿を薄められず、尿浸透圧は200前後までしか下がらない。100超でもADHのせいとは限らない（3-2）</div></div><p class="nf-foot">尿浸透圧はmOsm/kg、尿Naはmmol/L。尿比重の目安：1.003≒100、1.010≒300、1.020≒500 mOsm/kg</p></div>
 
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">略語：ADH＝antidiuretic hormone（抗利尿ホルモン）、RAAS＝renin-angiotensin-aldosterone system（レニン-アンジオテンシン-アルドステロン系）、RSW＝renal salt wasting（腎性塩類喪失）、SIAD＝syndrome of inappropriate antidiuresis（抗利尿不適切症候群）。出典：JASN2025、JAMA2022 をもとに作図。</p>
@@ -3811,8 +3816,8 @@ figure .hnr3 strong{color:var(--ts-ink)}
 <label class="rbhypona-chip"><input type="radio" name="rbhypona-dx-s" value="na"><span>未測定</span></label>
 </fieldset>
 <fieldset class="rbhypona-chips"><legend>尿浸透圧（mOsm/kg）</legend>
-<label class="rbhypona-chip"><input type="radio" name="rbhypona-dx-u" value="lt"><span>100未満</span></label>
-<label class="rbhypona-chip"><input type="radio" name="rbhypona-dx-u" value="ge" checked><span>100以上</span></label>
+<label class="rbhypona-chip"><input type="radio" name="rbhypona-dx-u" value="lt"><span>100以下</span></label>
+<label class="rbhypona-chip"><input type="radio" name="rbhypona-dx-u" value="ge" checked><span>100超</span></label>
 </fieldset>
 <fieldset class="rbhypona-chips"><legend>尿Na（mmol/L）</legend>
 <label class="rbhypona-chip"><input type="radio" name="rbhypona-dx-n" value="le"><span>30以下</span></label>
@@ -3842,7 +3847,7 @@ figure .hnr3 strong{color:var(--ts-ink)}
 </table>
 </div>
 <p class="rd-note">略語：ADH＝antidiuretic hormone（抗利尿ホルモン）、FEUA＝fractional excretion of uric acid（尿酸の分画排泄率）、FEUN＝fractional excretion of urea nitrogen（尿素の分画排泄率）、SIAD＝syndrome of inappropriate antidiuresis（抗利尿不適切症候群）。</p>
-<p class="rd-note">高度に低下したGFR（glomerular filtration rate：糸球体濾過量）では、薄い尿は作れても最大希釈（100未満）までは下がりません。<span class="src vault src-m src-e">JASN2025</span>GFRが20〜25 mL/分を下回ると、尿浸透圧は200 mOsm/kg前後までしか下がりません（図7）。溶質の摂取が600〜900 mOsm/日なら、尿量は3〜4.5 L/日が上限になります。<span class="src ext src-m src-e">AKDH2023</span>AKIやCKDの患者では、尿浸透圧100を超えていてもADHのせいとは限りません。AKIの見立ては<a href="https://hiro-oka.github.io/icu-masterclass/resident-aki/#s3">急性腎障害（AKI）の資料</a>にあります。</p>
+<p class="rd-note">高度に低下したGFR（glomerular filtration rate：糸球体濾過量）では、薄い尿は作れても最大希釈（100以下）までは下がりません。<span class="src vault src-m src-e">JASN2025</span>GFRが20〜25 mL/分を下回ると、尿浸透圧は200 mOsm/kg前後までしか下がりません（図7）。溶質の摂取が600〜900 mOsm/日なら、尿量は3〜4.5 L/日が上限になります。<span class="src ext src-m src-e">AKDH2023</span>AKIやCKDの患者では、尿浸透圧100を超えていてもADHのせいとは限りません。AKIの見立ては<a href="https://hiro-oka.github.io/icu-masterclass/resident-aki/#s3">急性腎障害（AKI）の資料</a>にあります。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図7</span><span class="fig-sep"><span hidden>. </span></span>腎機能が落ちると、薄い尿を作れる限界が上がる（尿の色はイメージ）</figcaption>
 <style id="cx-hnb2">.hnb2 {
@@ -4146,7 +4151,7 @@ figure .hnb2 strong.hnb2-value{color:var(--ts-teal)}
         </div>
         <div class="hnr3-urine">
           <img class="" alt="" width="502" height="457" src="data:image/webp;base64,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">
-          <p class="hnb2-limit">100未満まで下がる（最大希釈）</p>
+          <p class="hnb2-limit">100以下まで下がる（最大希釈）</p>
         </div>
       </div>
     </div>
@@ -4202,7 +4207,7 @@ figure .hnb2 strong.hnb2-value{color:var(--ts-teal)}
 </script>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">略語：ADH＝antidiuretic hormone（抗利尿ホルモン）、AKI＝急性腎障害、CKD＝慢性腎臓病、GFR＝glomerular filtration rate（糸球体濾過量）。出典：JASN2025、AKDH2023 をもとに作図。</p>
-<p class="figread"><strong>図の読み方</strong> — 腎機能が保たれていれば尿浸透圧は100未満まで下がりますが、GFR が20〜25 mL/分を下回ると200前後で止まります。そのぶん、1日に出せる尿の量にも上限ができます。</p>
+<p class="figread"><strong>図の読み方</strong> — 腎機能が保たれていれば尿浸透圧は100以下まで下がりますが、GFR が20〜25 mL/分を下回ると200前後で止まります。そのぶん、1日に出せる尿の量にも上限ができます。</p>
 
 
 
@@ -4709,7 +4714,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <h3 id="rs-s3-4">3-4. 自由水クリアランス</h3>
 <p class="rd-lead rd-one">尿を「血清と同じ濃さで電解質を運ぶ部分」と「電解質を含まない水（自由水）」に分けて考えます。</p>
-<p data-lead-rest="1">すると、いまの尿が血清Naを上げる向きか下げる向きかが、尿Na＋尿Kと血清Naの比だけで読めます。<span class="src ext src-m src-e">AmJMed1986</span></p>
+<p data-lead-rest="1">ここでは、原因の話からいったん離れて、いまの尿がこの先の血清Naをどちらへ動かすかを読みます。いまの尿が血清Naを上げる向きか下げる向きかが、尿Na＋尿Kと血清Naの比だけで読めます。<span class="src ext src-m src-e">AmJMed1986</span></p>
 <div class="box plain">
 <span class="label">式</span>
 <p>電解質自由水クリアランス ＝ 尿量 ×〔1 −（尿Na＋尿K）÷ 血清Na〕</p>
@@ -4720,7 +4725,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <ul>
 <li>比が1未満：自由水クリアランスは正。尿が出るほど血清Naは上がる向きです</li>
 <li>比が1：尿は血清と同じ濃さで、血清Naを動かしません</li>
-<li>比が1を超える：自由水クリアランスは負。尿を出しても水が体に残り、血清Naは下がる向きです。水制限だけでは上がりにくく（§7-2）、生理食塩水でも下がりえます（§2-5）</li>
+<li>比が1を超える：自由水クリアランスは負。尿を出しても、電解質に比べて水が多く体に残り、血清Naは下がる向きです。水制限だけでは上がりにくく（§7-2）、生理食塩水でも下がりえます（§2-5）</li>
 </ul>
 <p>この比は、次の3つの場面で使います。</p>
 <ul>
@@ -4743,8 +4748,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="rbhypona-bar is-wide"><span class="rbhypona-bl">電解質を運ぶ分</span><span class="rbhypona-bt"><span class="rbhypona-bf is-ns" id="rbhypona-efw-b1" style="--v:0.160"></span></span><span class="rbhypona-bv" id="rbhypona-efw-b1v">80</span></div>
 <div class="rbhypona-bar is-wide"><span class="rbhypona-bl" id="rbhypona-efw-b2l">体に残る水</span><span class="rbhypona-bt"><span class="rbhypona-bf is-u is-hi" id="rbhypona-efw-b2" style="--v:0.013"></span></span><span class="rbhypona-bv" id="rbhypona-efw-b2v">7</span></div>
 </div>
-<p class="rbhypona-out is-danger" id="rbhypona-efw-out" aria-live="polite">Fürst比 1.08。自由水クリアランスは −5 mL/時（負）。尿を出しても水が体に残り、血清Naは下がる向きです。水制限だけでは上がりにくく（<a href="#rs-s7-2">§7-2</a>）、生理食塩水でも下がりえます（<a href="#rs-s2-5">§2-5</a>）。</p>
-<p class="rbhypona-foot">式：電解質自由水クリアランス ＝ 尿量 ×〔1 −（尿Na＋尿K）÷ 血清Na〕。帯の値はmL/時。スポット尿の濃さは治療の途中で変わるので、輸液や薬を変えたら測り直します。不感蒸泄と便の水は入っていません。略語：Fürst比＝（尿Na＋尿K）÷ 血清Na。</p>
+<p class="rbhypona-out is-danger" id="rbhypona-efw-out" aria-live="polite">Fürst比 1.08。自由水クリアランスは −5 mL/時（負）。尿を出しても、電解質に比べて水が多く体に残り、血清Naは下がる向きです。水制限だけでは上がりにくく（<a href="#rs-s7-2">§7-2</a>）、生理食塩水でも下がりえます（<a href="#rs-s2-5">§2-5</a>）。</p>
+<p class="rbhypona-foot">式：電解質自由水クリアランス ＝ 尿量 ×〔1 −（尿Na＋尿K）÷ 血清Na〕。帯の値はmL/時。文の値は5 mL/時きざみに丸めてあります。スポット尿の濃さは治療の途中で変わるので、輸液や薬を変えたら測り直します。不感蒸泄と便の水は入っていません。略語：Fürst比＝（尿Na＋尿K）÷ 血清Na。</p>
 </div>
 <p class="rd-note">スポット尿の濃さは治療の途中で時間単位に変わるので、輸液や薬を変えたら測り直します。<span class="src ext src-m src-e">AJKD2022</span>比だけで水制限の成否を言い当てる力は高くありません（§7-2）。<span class="src ext src-m src-e">Kidney360 2025b</span></p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
@@ -5053,7 +5058,7 @@ figure.fig.cx-fig svg{filter:none !important}
 
 <h3 id="rs-s3-5">3-5. SIADの診断と除外</h3>
 <p class="rd-lead rd-one">SIADは、ほかの原因を除いて初めて診断する除外診断です。</p>
-<p data-lead-rest="1">低張なのに尿が濃く（100超）、尿Naが30を超え、体液量が正常であることを確かめます。腎と甲状腺と副腎の機能が正常で、利尿薬を使っていないことも条件です（表11）。<span class="src vault src-m">JASN2025</span><span class="src vault src-m src-e">NEJM2023</span></p>
+<p data-lead-rest="1">今日そろえるのは、血清と尿の浸透圧、尿Na、体液量の診察、クレアチニン、朝のコルチゾール、TSHとFT4、利尿薬の使用歴です。表11の補助基準は、これで迷ったときに使います。低張なのに尿が濃く（100超）、尿Naが30を超え、体液量が正常であることを確かめます。腎と甲状腺と副腎の機能が正常で、利尿薬を使っていないことも条件です（表11）。<span class="src vault src-m">JASN2025</span><span class="src vault src-m src-e">NEJM2023</span></p>
 <div class="tablewrap">
 <table class="wide tb">
 <caption>表11｜SIADの診断基準</caption>
@@ -5079,16 +5084,16 @@ figure.fig.cx-fig svg{filter:none !important}
 <p>米欧の低Na血症レジストリでは、SIADと診断された患者のうち、診断に必要な血液、尿検査が完了していたのはわずか21%でした。<span class="src vault src-m src-e">NEJM2023</span>副腎不全も甲状腺機能低下症も除外されていない「SIAD」は珍しくありません。診断を引き継ぐときは、まず検査がそろっているかを見てください。</p>
 </div>
 
-<p>コルチゾール欠乏、重度甲状腺機能低下、原発性多飲、運動関連低Na血症はSIADと同じ尿所見を示すのに治療が違うので、SIADのパターンを見たら朝のコルチゾールと飲水、運動歴を取ります（表12）。<span class="src vault src-m">JASN2025</span><span class="src vault src-m src-e">NEJM2023</span></p>
+<p>コルチゾール欠乏、重度甲状腺機能低下、運動関連低Na血症は、SIADと同じ尿所見を示すのに治療が違います。原発性多飲症は、典型では薄い尿になります。SIADのパターンを見たら朝のコルチゾールと飲水、運動歴を取ります（表12）。<span class="src vault src-m">JASN2025</span><span class="src vault src-m src-e">NEJM2023</span></p>
 <div class="tablewrap">
 <table class="wide tb">
-<caption>表12｜SIADと同じ尿所見を示す、見逃せない病態</caption>
+<caption>表12｜SIADと見分ける、見逃せない病態</caption>
 <thead><tr><th>病態</th><th>スクリーニング</th><th>機序と特徴</th></tr></thead>
 <tbody>
 <tr><td>コルチゾール欠乏（続発性副腎不全、下垂体機能低下）</td><td>朝の血清コルチゾール（迷えばACTH刺激試験）。薬歴でステロイドと免疫チェックポイント阻害薬を確かめる<span class="src ext">EJE<wbr>2026</span></td><td>コルチゾールはAVPを抑えており、欠乏するとAVP刺激物質のCRHが増えてSIADと区別できなくなる。<span class="src vault src-m src-e">JASN<wbr>2025</span>低血圧、低血糖、好酸球増多。ヒドロコルチゾン補充後に急な水利尿</td></tr>
 <tr><td>重度甲状腺機能低下（粘液水腫）</td><td>TSHとFT4</td><td>心拍出量が下がり有効循環血液量が減ってADHが出る。低体温、徐脈、反射遅延。レボチロキシン補充後の過剰補正に注意<span class="src vault">JAMA<wbr>2022</span></td></tr>
 <tr><td>シーハン症候群</td><td>分娩後の大量出血の既往、授乳できたか、月経は戻ったか</td><td>低Na血症は21〜59%に見られ、診断まで7〜19年かかる。救急では低Na、低血糖、意識障害、低血圧で来る<span class="src vault">Pituitary<wbr>2025</span></td></tr>
-<tr><td>原発性多飲症</td><td>尿浸透圧100未満</td><td>ADHの抑制は正常。精神疾患の患者に多い。飲水を減らす行動支援、氷片や酸味のあるキャンディー<span class="src vault">JAMA<wbr>2022</span></td></tr>
+<tr><td>原発性多飲症</td><td>尿浸透圧100以下</td><td>ADHの抑制は正常。精神疾患の患者に多い。飲水を減らす行動支援、氷片や酸味のあるキャンディー<span class="src vault">JAMA<wbr>2022</span></td></tr>
 <tr><td>運動関連低Na血症</td><td>運動歴、運動中の体重増加</td><td>マラソンやトライアスロン中の過剰飲水とADH。軽〜中等症は低張輸液を止め、塩気のあるブロスか3%食塩水100 mLを経口で<span class="src vault">JAMA<wbr>2022</span></td></tr>
 </tbody>
 </table>
@@ -5119,7 +5124,7 @@ figure.fig.cx-fig svg{filter:none !important}
 </table>
 </div>
 <p class="rd-note">略語：ADH＝antidiuretic hormone（抗利尿ホルモン）、BMI＝body mass index（体格指数）、NaCl＝塩化ナトリウム、NKCC2＝Na-K-2Cl cotransporter 2（Na-K-2Cl共輸送体）、SIAD＝syndrome of inappropriate antidiuresis（抗利尿不適切症候群）。</p>
-<p>利尿薬を使っている間は尿Naが人工的に上がるので解釈できません。効果が切れてから採尿します。<span class="src vault src-m src-e">JAMA2022</span>待てないときは尿酸の分画排泄率を使います。尿酸は近位尿細管で扱われるので利尿薬の影響を受けにくく、12%を超えていれば、利尿薬を使っていてもSIADを強く支持します（1つの研究で陽性的中率100%）。<span class="src vault src-m src-e">EndocrRev2023</span>サイアザイドを止めた後は、Naが急に上がる日です。</p>
+<p>利尿薬を使っている間は尿Naが人工的に上がるので解釈できません。効果が切れてから採尿します。<span class="src vault src-m src-e">JAMA2022</span>待てないときは尿酸の分画排泄率を使います。尿酸は近位尿細管で扱われるので利尿薬の影響を受けにくく、12%を超えていれば、利尿薬を使っていてもSIADを支持します（1つの研究で陽性的中率100%）。ただしサイアザイドによる低Na血症との区別には向きません。<span class="src vault src-m src-e">EndocrRev2023</span>サイアザイドを止めた後は、Naが急に上がる日です。</p>
 
 <h3 id="rs-s3-7">3-7. SIADの原因</h3>
 <p class="rd-lead rd-one">SIADは悪性腫瘍や肺疾患、中枢神経疾患、薬剤や術後などで起こります。</p>
@@ -5424,13 +5429,34 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <p>治療の入口はNa値でも原因でもなく、神経症状の重さです。原因の診断（§3）は、3%食塩水を入れながら並行して進めます。</p>
 
+<p>先に、最初の指示の完成形を1人の患者で見ます。けいれんで運ばれた 60 kg の患者で、Na は 112 mmol/L、低K血症があるので ODS の高リスクです。表16のうち、米国ガイドラインの方式で、けいれんへの初回の対応を書いた例です。低K血症があるときの NDT2024 の方法は、持続投与で採血も2時間ごとです。4-6 で比べて、どちらで進めるかを上の医師と選びます。</p>
+
+<div class="rd lv-wrap" data-level="basic"><div class="tablewrap">
+<table class="wide tb">
+<caption>最初の指示の完成形（けいれん、Na 112 mmol/L、60 kg の想定の例）</caption>
+<thead><tr><th>書くこと</th><th>この患者での書き方</th><th>くわしい節</th></tr></thead>
+<tbody>
+<tr><td>1回の量と時間</td><td>3%食塩水 100 mL を10分で静注</td><td><a href="#rs-s4-2">4-2</a></td></tr>
+<tr><td>繰り返し</td><td>終わるたびに Na と意識、けいれんを確かめる。目標まで最大3回</td><td><a href="#rs-s4-2">4-2</a></td></tr>
+<tr><td>最初の目標</td><td>1〜2時間で Na 116〜118（＋4〜6）。届いたらボーラスを止める。症状が残れば、ほかの原因も探して上の医師と次の手を選ぶ</td><td><a href="#rs-s4-2">4-2</a></td></tr>
+<tr><td>補正の上限</td><td>高リスクなので、任意の24時間で＋8まで。開始時が112なので、最初の24時間は 120 を超えない</td><td><a href="#rs-s5-3">5-3</a></td></tr>
+<tr><td>次の採血</td><td>各ボーラスの後と、最初の24時間は4〜6時間ごと。実際の時刻で書く</td><td><a href="#rs-s5-5">5-5</a></td></tr>
+<tr><td>連絡する条件</td><td>尿量が 100 mL/時を超えたら連絡し、その場で Na を測る</td><td><a href="#rs-s5-5">5-5</a></td></tr>
+<tr><td>K の補充</td><td>K も Na を上げる。入れる量を合わせて見積もる</td><td><a href="#rs-s4-6">4-6</a></td></tr>
+</tbody>
+</table>
+</div>
+<p class="rd-note">文献の方式で書いた例で、施設の決まりではない。3%食塩水の用意のしかたは 4-2 にある。略語：ODS＝osmotic demyelination syndrome（浸透圧性脱髄症候群）、K＝カリウム</p></div><!--/lv-wrap-->
+
+<p>この章では、だれに入れるか（4-1）、どう入れるか（4-2と4-3）、症状が軽いとき（4-4）、量の見積もり（4-5）、低K血症があるとき（4-6）の順に説明します。</p>
+
 <h3 id="rs-s4-1" data-level="basic">4-1. 緊急治療の対象</h3>
 <p class="rd-lead rd-one">3%食塩水による緊急治療の対象は3つです。</p>
 <p data-lead-rest="1">重篤な症状、進行の危険が高い患者の中等度の症状、頭蓋内疾患を伴う低Na血症です。どれも時間の長短を問いません（図11）。<span class="src vault src-m">NEJM2023</span><span class="src vault src-m src-e">JAMA2022</span></p>
 <p>進行の危険が高いのは、術後、自己誘発性の水中毒、運動関連、MDMA（3,4-methylenedioxymethamphetamine：合成麻薬の一種）使用、そして既存の頭蓋内病変がある患者です。<span class="src vault src-m">JAMA2022</span><span class="src vault src-m src-e">CKJ2026</span>SAHや頭部外傷を伴う低Na血症は、脳浮腫の悪化が破局的になりうるため、症状が軽くても緊急治療の対象に入ります。<span class="src vault src-m src-e">NEJM2023</span></p>
 <figure class="fig">
 <figcaption class="fig-ttl"><span class="fig-no">図11</span><span class="fig-sep"><span hidden>. </span></span>神経症状の重さで分ける初期対応</figcaption>
-<div class="nf"><div class="nf-flow"><div class="nf-root">低張性低Na血症 — まず神経症状の重さで分ける</div><div class="nf-groups" style="--nf-cols:1fr 1fr 1fr;--nf-bl:16.7%;--nf-br:16.7%"><div class="nf-group"><div class="nf-gh">重篤（けいれん、昏睡、呼吸窮迫、嘔吐、意識低下）</div><div class="nf-cards"><div class="nf-card"><div class="nf-q">すぐに</div><div class="nf-a"><span class="nf-chip is-fill">3%食塩水ボーラス</span></div></div><div class="nf-card"><div class="nf-q">目標</div><div class="nf-a">1〜2時間で4〜6上げる</div></div><div class="nf-card"><div class="nf-q">その後</div><div class="nf-a">確実に急性なら正常域へ。不明ならODSリスクの上限内</div></div></div></div><div class="nf-group"><div class="nf-gh">中等度（嘔吐のない嘔気、頭痛、混乱）</div><div class="nf-cards"><div class="nf-card"><div class="nf-q">急性が確実、またはNa 110未満、急な低下、頭蓋内疾患、てんかん</div><div class="nf-a">重篤と同じ扱い</div></div><div class="nf-card"><div class="nf-q">どれもない</div><div class="nf-a">水利尿があれば約5まで自然に上げてDDAVPで止める。なければ0.5〜1/時で約5</div></div></div></div><div class="nf-group"><div class="nf-gh">軽度かなし</div><div class="nf-cards"><div class="nf-card"><div class="nf-q">急性で急な低下、神経合併症の危険</div><div class="nf-a">3%食塩水で1/時、4〜6</div></div><div class="nf-card"><div class="nf-q">それ以外</div><div class="nf-a">水制限と原因の治療。上限はODSリスクで</div></div></div></div></div><div class="nf-band"><span class="nf-bh">どの枝でも</span><span class="nf-to">→</span><span>時間が確実に48時間未満でなければ、24時間10、48時間18（高リスクは任意の24時間8）を超えない</span></div></div><p class="nf-foot">数値はmmol/L。DDAVP＝デスモプレシン。CKJ2026のフローチャート1〜3を1枚にまとめたもの</p></div>
+<div class="nf"><div class="nf-flow"><div class="nf-root">低張性低Na血症 — まず神経症状の重さで分ける</div><div class="nf-groups" style="--nf-cols:1fr 1fr 1fr;--nf-bl:16.7%;--nf-br:16.7%"><div class="nf-group"><div class="nf-gh">重篤（けいれん、昏睡、呼吸窮迫、嘔吐、意識低下）</div><div class="nf-cards"><div class="nf-card"><div class="nf-q">すぐに</div><div class="nf-a"><span class="nf-chip is-fill">3%食塩水ボーラス</span></div></div><div class="nf-card"><div class="nf-q">目標</div><div class="nf-a">1〜2時間で4〜6上げる</div></div><div class="nf-card"><div class="nf-q">その後</div><div class="nf-a">確実に急性なら正常域へ（発症から24時間を超えていれば24時間で10まで）。不明ならODSリスクの上限内</div></div></div></div><div class="nf-group"><div class="nf-gh">中等度（嘔吐のない嘔気、頭痛、混乱）</div><div class="nf-cards"><div class="nf-card"><div class="nf-q">急性が確実、またはNa 110未満、急な低下、頭蓋内疾患、てんかん</div><div class="nf-a">重篤と同じ扱い</div></div><div class="nf-card"><div class="nf-q">どれもない</div><div class="nf-a">水利尿があれば約5まで自然に上げてDDAVPで止める。なければ0.5〜1/時で約5</div></div></div></div><div class="nf-group"><div class="nf-gh">軽度かなし</div><div class="nf-cards"><div class="nf-card"><div class="nf-q">急性で急な低下、神経合併症の危険</div><div class="nf-a">3%食塩水で1/時、4〜6</div></div><div class="nf-card"><div class="nf-q">それ以外</div><div class="nf-a">水制限と原因の治療。上限はODSリスクで</div></div></div></div></div><div class="nf-band"><span class="nf-bh">どの枝でも</span><span class="nf-to">→</span><span>時間が確実に48時間未満でなければ、24時間10、48時間18（高リスクは任意の24時間8）を超えない</span></div></div><p class="nf-foot">数値はmmol/L。DDAVP＝デスモプレシン。CKJ2026のフローチャート1〜3を1枚にまとめたもの</p></div>
 
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">略語：DDAVP＝desmopressin（デスモプレシン）、ODS＝osmotic demyelination syndrome（浸透圧性脱髄症候群）。出典：CKJ2026 をもとに作図。</p>
@@ -5443,7 +5469,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s4-2" data-level="basic">4-2. 3%食塩水の投与</h3>
 <p class="rd-lead rd-one">重篤症状には、3%食塩水100〜150 mLを10〜40分で静注します。</p>
-<p data-lead-rest="1">1〜2時間で4〜6 mmol/L上がるまで2〜3回繰り返し、目標に届いたら止めます（表16）。<span class="src vault src-m">JAMA2022</span><span class="src vault src-m">NDT2024</span><span class="src vault src-m src-e">CKJ2026</span></p>
+<p data-lead-rest="1">1〜2時間で4〜6 mmol/L上がるまで2〜3回繰り返し、目標に届いたらボーラスを止めます。量と時間に幅があるのは文献の違いで、組で覚えます。米国は100 mLを10分、欧州は150 mLを20分です（表16）。<span class="src vault src-m">JAMA2022</span><span class="src vault src-m">NDT2024</span><span class="src vault src-m src-e">CKJ2026</span></p>
 <div class="tablewrap">
 <table style="--tb-n:5" class="wide tb tb-w">
 <caption>表16｜重篤症状への3%食塩水</caption>
@@ -5463,7 +5489,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <li>重篤症状（けいれん、昏睡（GCS 8以下）、呼吸抑制、深い傾眠／失見当識）があれば、診断の精査を待たずに3%食塩水150 mLを20分で静注します。体重80 kgを超える人は2 mL/kgでもかまいません<span class="src vault">JAMA2022</span><span class="src vault">NDT2024</span></li>
 <li>目標は1〜2時間でNa 5 mmol/L上昇です。上がらなければ同じ手順をさらに最大2回繰り返します（合計3回）<span class="src vault">JAMA2022</span></li>
 <li>症状が良くなったら3%食塩水を止め、原因の治療に移ります。ここからは24時間で合計10 mmol/L以内（ODS高リスクは8以内）の補正上限が適用されます（§5）</li>
-<li>3%食塩水の既製品がなければ調製します。組成からの計算では、生食100 mL（Na 15.4 mmol）に10%NaCl 30 mL（Na 51.3 mmol）を加えると、約130 mL、Na約513 mmol/L（NaCl 3.9 g／130 mL＝3.0%）になります。10%NaClを40 mLにすると約3.5%（Na約600 mmol/L）と濃すぎるので、量を取り違えないでください（図12）</li>
+<li>3%食塩水の既製品がなければ調製します。組成からの計算では、生食100 mL（Na 15.4 mmol）に10%NaCl 30 mL（Na 51.3 mmol）を加えると、約130 mL、Na約513 mmol/L（NaCl 3.9 g／130 mL＝3.0%）になります。10%NaClを40 mLにすると約3.5%（Na約600 mmol/L）と濃すぎるので、量を取り違えないでください（図12）。約130 mLは出来上がりの総量です。1回に入れる量は表16で選びます</li>
 </ul>
 </div>
 <p class="rd-note">当院の運用：3%食塩水は薬剤部の既製品ではなく、病棟で生食100 mL＋10%NaCl 30 mLから調製します。</p>
@@ -5628,6 +5654,7 @@ figure .hnr3 strong{color:var(--ts-ink)}
 </div>
 <p class="rd-note">略語：ODS＝osmotic demyelination syndrome（浸透圧性脱髄症候群）。</p>
 <p class="rd-note">表はCKJ2026のフローチャート1〜3を表に起こしたもの。<span class="src vault src-m src-e">CKJ2026</span></p>
+<p>中等度の症状には、もう1つの方法があります。条件で分けずに、1回だけ投与する方法です。表19とは別の文献の方法なので、足し合わせません。どちらか1つを選びます。</p>
 <div class="box plain" data-level="basic">
 <span class="label">中等度症状への1回投与（JAMA2022のまとめ）</span>
 <ul>
@@ -5640,7 +5667,7 @@ figure .hnr3 strong{color:var(--ts-ink)}
 
 <h3 id="rs-s4-5">4-5. 投与量の見積もり</h3>
 <p class="rd-lead rd-one">Adrogué-Madiasの式は、輸液1 Lで血清Naがどれだけ動くかを予測します。</p>
-<p data-lead-rest="1">輸液以外の出入りがない前提なので、水利尿が始まると外れます。固定量か式かを比べたRCTもありません。<span class="src vault src-m">JAMA2022</span><span class="src vault src-m src-e">NEJM2023</span></p>
+<p data-lead-rest="1">たとえば 70 kg の非高齢男性で Na 120 なら、3%食塩水 100 mL で約0.91 mmol/L 上がる見込みです。輸液以外の出入りがない前提なので、水利尿が始まると外れます。固定量か式かを比べたRCTもありません。<span class="src vault src-m">JAMA2022</span><span class="src vault src-m src-e">NEJM2023</span></p>
 <p>式は、Naの変化（輸液1 Lあたり）＝（輸液のNa＋K − 血清Na）÷（TBW＋1）です。<span class="src vault src-m src-e">JAMA2022</span>抗利尿が続いているSIADの患者で検証されており、24時間時点の実測値は予測値とよく一致したとされます。<span class="src vault src-m src-e">NEJM2023</span></p>
 <p>予測式は、尿からの水と電解質の出入りを無視した「閉じた系」を仮定しています。Na 120未満で3%食塩水を受けた62例の解析では、実際の上昇は74.2%で式の予測より大きく、5倍に達した例もありました。4つの式を比べた31例の研究では、予測と実測のずれは平均4.79〜6.37 mmol/Lでした。<span class="src ext src-m src-e">AJKD2022</span></p>
 <div class="rd lv-wrap" data-level="expert"><div class="tablewrap">
@@ -6048,7 +6075,7 @@ figure.fig.cx-fig svg{filter:none !important}
 <li>3%食塩水はボーラスより持続投与を優先する</li>
 <li>3%食塩水500 mLにKCl 20 mmolを混ぜて持続で入れる</li>
 <li>この併用中はNaを2時間ごとに測る</li>
-<li>Kの補正分も24時間のNa上昇量に足して、上限と比べる</li>
+<li>投与の前の見積もりでは、Kの補正分も24時間のNa上昇量に足して、上限と比べる。投与の後に実測したNaの上昇にはKの分が入っているので、足さずにそのまま比べる</li>
 <li>尿量が増えたら水利尿を疑い、Naの測定を前倒しする</li>
 </ol></div><!--/lv-wrap-->
 </div>
@@ -7042,6 +7069,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 <p class="rd-note">略語：DDAVP＝desmopressin（デスモプレシン）。</p>
 <p>過剰補正を避けるためのデスモプレシンの用量は、2〜4 µgを非経口で6〜8時間ごととされます。<span class="src vault src-m src-e">JAMA2022</span>デスモプレシンを使うと、Naをより頻回に測る必要があります。<span class="src vault src-m src-e">JAMA2022</span></p>
+<p>尿量の数字は2つ出てきます。100 mL/時超は、連絡して Na を測る合図です。200 mL/時以上は、当院で救済に進む条件の1つです。</p>
 <div class="rd lv-wrap" data-level="basic"><p class="rd-note">当院の運用：デスモプレシンは、補正の上限に達し、かつ尿量が200 mL/時以上のときに救済として使います。先制投与はしません。</p></div><!--/lv-wrap-->
 <p>先制のクランプは補正の速さをきつく制御できますが、Naの過負荷、心不全になりやすい患者での心不全、デスモプレシンが効いている間に入れたNaが濃い尿で出て再び低Na血症になる危険があります。それでも、ODS高リスクで最初に精密な制御が要る患者では、少なくともNaが約125に届くまで特に有用だとされます。<span class="src vault src-m src-e">CKJ2026</span></p>
 
@@ -7070,6 +7098,24 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </div>
 
 <h3 id="rs-s6-3">6-3. 押し戻しの手順</h3>
+<p>先に、いまの場面を次の表で選びます。3%食塩水で目標に届いただけの患者には、押し戻しの手順は使いません。</p>
+
+<div class="rd lv-wrap" data-level="basic"><div class="tablewrap">
+<table class="wide tb">
+<caption>いまの場面から、することを選ぶ</caption>
+<thead><tr><th>いまの場面</th><th>すること</th></tr></thead>
+<tbody>
+<tr><td>3%食塩水で目標の4〜6に届いた</td><td>ボーラスを止め、症状を見直す。良くなっていれば Na と尿量を見続ける（表17）。残っていれば、ほかの原因も探して上の医師と次の手を選ぶ</td></tr>
+<tr><td>上限に近づいたが、まだ超えていない</td><td>Na を上げる治療を止める。尿量を見て、次の採血を前倒しする</td></tr>
+<tr><td>上限を超えた（バプタンは使っていない）</td><td>図18の赤い4段へ進む。上限のすぐ下まで戻す</td></tr>
+<tr><td>バプタンで上がりすぎた</td><td>5%ブドウ糖で上限のすぐ下まで戻す（<a href="#rs-s6-4">6-4</a>）</td></tr>
+</tbody>
+</table>
+</div>
+<p class="rd-note">当院でデスモプレシンを使う条件は 6-2 の当院の運用にある。上限は 5-3 で選ぶ</p></div><!--/lv-wrap-->
+
+<p>5-5 の計算の例の患者（10時間で Na 112から119、高リスクで上限8）は、2行目に当たります。上昇は7で、残りは1です。</p>
+<p>次の段落と図18の上の段は、バプタンを使ったときの文献の手順です。</p>
 <p class="rd-lead rd-one">最初の数時間のNaの上昇が5までならデスモプレシン2 µgを皮下注し、6〜8なら5%ブドウ糖2〜3 mL/kg/時を2〜3時間追加します。</p>
 <p data-lead-rest="1">これはNDT2024がバプタンの過剰補正への対処として書いた手順です。ただしJASN2025は、バプタンではデスモプレシンが効かない可能性があるとしています。この資料では、バプタンの過剰補正は5%ブドウ糖で戻します（6-4）。3%食塩水で目標の4〜6に届いたときは、3%食塩水を止めるだけです（表17）。上限を超えたら能動的な治療を止め、5%ブドウ糖とデスモプレシンで上限のすぐ下まで戻します（図18、表28）。<span class="src vault src-m">NDT2024</span><span class="src vault src-m src-e">JASN2025</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig">
@@ -7096,6 +7142,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="rd-note">略語：GL＝guideline（ガイドライン）。</p>
 <p>動物実験では、急速補正の後12時間以内にNaを再び下げると、脱髄と死亡が減りました。<span class="src vault src-m src-e">CKJ2026</span>デスモプレシンと5%ブドウ糖で上限のすぐ下まで戻すとODSを防げることは、動物実験と症例報告から示唆されています。<span class="src vault src-m src-e">JASN2025</span></p>
 </details>
+<p>mL/kg は体重あたりの総量で、mL/kg/時は1時間あたりの速さです。60 kg の患者に 3 mL/kg/時で入れるなら、ポンプの設定は 180 mL/時です。</p>
 <p>5%ブドウ糖は、3〜4 mL/kgでNaが約1 mmol/L下がると見積もります（NDT2024は4 mL/kg、AJKD2022は3 mL/kg）。米国の専門家パネルは3 mL/kg/時で始めて1時間ごとにNaを測り、上限の下に戻るまで続ける方法を勧めています。<span class="src vault src-m">NDT2024</span><span class="src ext src-m">AJKD2022</span><span class="src vault src-m src-e">EndocrRev2023</span>デスモプレシンは8時間以内に繰り返さないという欧州ガイドラインの規定も併せて守ります。<span class="src vault src-m src-e">JAMA2022</span></p>
 <div class="rd lv-wrap" data-level="basic"><p class="rd-note">当院の運用：デスモプレシンは上限に達してからの救済に使います（§6-2）。図18の上の3段（上限に届く前のブレーキ）は、国際的な選択肢として知っておく手順です。</p></div><!--/lv-wrap-->
 <p>過剰補正は、ODSの危険が最小の「急性の水中毒が記録された症例」を除いて医療上の緊急事態として、すぐに治療します。<span class="src vault src-m src-e">JAMA2022</span></p>
@@ -8461,7 +8508,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s7-4" data-level="expert">7-4. 尿素</h3>
 <p class="rd-lead rd-one">尿素15〜60 g/日（0.25〜0.50 g/kg/日）は、浸透圧利尿で自由水の排泄を増やします。</p>
-<p data-lead-rest="1">26研究462例の系統的レビューでは、Naが24時間で中央値4.9、5日で9.6上がりました。ODSは0例でした。<span class="src vault src-m">JASN2025</span><span class="src vault src-m src-e">BEEM2026</span></p>
+<p data-lead-rest="1">26研究462例の系統的レビューでは、Naが24時間で平均4.9、治療の期間全体（中央値5日）では平均9.6上がりました。ODSは0例でした。<span class="src vault src-m">JASN2025</span><span class="src vault src-m src-e">BEEM2026</span></p>
 <p>2025年のメタ解析（観察研究のみ）でも、尿素はSIADのNaを平均9.08 mmol/L上げ（95%信頼区間7.64〜10.52）、効果は水制限やバプタンと差がありませんでした。有害事象は軽く、最も多いのは飲みにくさでした。<span class="src ext src-m src-e">AJKD2025</span></p>
 <div class="tablewrap">
 <table class="wide tb">
@@ -8753,7 +8800,7 @@ figure.fig.cx-fig svg{filter:none !important}
 
 <h3 id="rs-s7-6" data-level="expert">7-6. SGLT2阻害薬と蛋白補充</h3>
 <p class="rd-lead rd-one">エンパグリフロジン（SGLT2〔sodium-glucose cotransporter 2：ナトリウム-グルコース共輸送体2〕阻害薬）は尿糖による浸透圧利尿で、蛋白補充は尿素の産生でNaを上げます。</p>
-<p data-lead-rest="1">どちらも小規模なRCTの結果で、位置づけは補助的です。<span class="src vault src-m">JASN2025</span><span class="src vault src-m src-e">NEJM2023</span></p>
+<p data-lead-rest="1">どちらも小規模な試験の結果で、蛋白補充の試験は無作為化されていません。位置づけは補助的です。<span class="src vault src-m">JASN2025</span><span class="src vault src-m src-e">NEJM2023</span></p>
 <ul>
 <li>エンパグリフロジン25 mg/日：入院のSIAD 87例のRCTで、水制限1 L/日への上乗せでNaの上昇は10対7 mmol/L。一過性の腎機能障害4例と過剰補正2例がありました（プラセボ0例と1例）。<span class="src vault src-m src-e">NEJM2023</span>慢性SIAD外来14例のクロスオーバー試験では、Naが4.1上がりました<span class="src vault">NEJM2023</span></li>
 <li>SGLT2阻害薬は尿浸透圧350未満では効かず、eGFR（estimated glomerular filtration rate：推算糸球体濾過量）60超が目安で、1食あたり1〜2 gの食塩とKの多い食事を組み合わせるとされます<span class="src vault">NDT2024</span></li>
@@ -10263,7 +10310,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s8-6">8-6. 低溶質摂取、多飲、運動関連</h3>
 <p class="rd-lead rd-one">低溶質摂取（紅茶とトースト、ビール多飲）は、溶質を戻すと水利尿で一気に補正されます。</p>
-<p data-lead-rest="1">原発性多飲症は尿浸透圧100未満で見分けます。運動関連の低Na血症は、過剰飲水とADHの組み合わせで起こります。<span class="src vault src-m">JAMA2022</span><span class="src vault src-m src-e">CKJ2026</span></p>
+<p data-lead-rest="1">原発性多飲症は尿浸透圧100以下で見分けます。運動関連の低Na血症は、過剰飲水とADHの組み合わせで起こります。<span class="src vault src-m">JAMA2022</span><span class="src vault src-m src-e">CKJ2026</span></p>
 <ul>
 <li>低溶質摂取：溶質が200 mOsm/日に落ちると水の排泄能は4 L/日に限られます（図31）。栄養や生食を再開すると水利尿で過剰補正になりやすいので、再開した日はNaを頻回に測ります<span class="src vault">JAMA2022</span></li>
 <li>サイアザイド、低溶質摂取、ビール多飲症は、圧受容器を介してADHを出すほど有効循環血液量が下がっていないことが多く、遠位への濾液到達の減少と、ADHがなくても内髄質集合管に残る水透過性で水が再吸収されます<span class="src vault">CKJ2026</span></li>
@@ -10466,7 +10513,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </p>
   </div>
 
-  <p class="hnb14-note hnb14-differential">尿浸透圧100未満は ADH が止まっている印。原発性多飲症でも低溶質摂取でもなる</p>
+  <p class="hnb14-note hnb14-differential">尿浸透圧100以下は ADH が止まっている印。原発性多飲症でも低溶質摂取でもなる</p>
 </div>
 <!--pfx:hn29--><style id="pfx-hn29-css">
 /* 流れのドット（aki_flow.py） */
@@ -11557,7 +11604,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
 <section class="rd eh-chap" data-part="5">
-<!--eh+--><div class="eh-chap-open"><div class="eh-chap-h"><span class="eh-chap-n" aria-hidden="true">10</span><div><div class="eh-chap-k">PART 5 ｜ PITFALLS</div><!--/eh+--><h2 id="s10" data-level="expert"><span class="no">§10</span>付録 — 補正速度の論争</h2><!--eh+--></div></div><div class="eh-take eh-nophoto"><div class="eh-take-b"><div class="eh-take-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>この章の3つ</div><ol><li><div><b>上限は据え置き</b><span>2026年の総説も保守的な上限を維持すると結論した</span></div></li><li><div><b>低Na血症のあったODSは全例が慢性</b><span>スウェーデンの83例の86.7%が低Na血症で、Na中央値は104</span></div></li><li><div><b>速い補正で死亡が低いのは交絡</b><span>重い病気ほど補正が遅いことで説明できる</span></div></li></ol></div></div></div><!--/eh+-->
+<!--eh+--><div class="eh-chap-open"><div class="eh-chap-h"><span class="eh-chap-n" aria-hidden="true">10</span><div><div class="eh-chap-k">PART 5 ｜ PITFALLS</div><!--/eh+--><h2 id="s10" data-level="expert"><span class="no">§10</span>付録 — 補正速度の論争</h2><!--eh+--></div></div><div class="eh-take eh-nophoto"><div class="eh-take-b"><div class="eh-take-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>この章の3つ</div><ol><li><div><b>上限は据え置き</b><span>2026年の総説も保守的な上限を維持すると結論した</span></div></li><li><div><b>低Na血症のあったODSは全例が慢性</b><span>スウェーデンの83例の86.7%が低Na血症で、Na中央値は104</span></div></li><li><div><b>速い補正で死亡が低いのは交絡の可能性</b><span>重い病気ほど補正が遅いことで説明できる</span></div></li></ol></div></div></div><!--/eh+-->
 
 <p>2023年以降、「ODSはきわめてまれで、上限は厳しすぎるのではないか」という観察研究が相次ぎ、反論も出ました。結論は§5の上限の据え置きで、この付録はその根拠を自分で確かめたい人のためのものです。</p>
 
@@ -12005,7 +12052,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       var day='（1日あたり約 '+(fd===0?'0':minus(fd))+' mL）';
       if(r>=1){
         eo.classList.add('is-danger');
-        eo.innerHTML=rs+(fr<0?'（負）':'')+'。尿を出しても水が体に残り、血清Naは下がる向きです。水制限だけでは上がりにくく（'+lk('rs-s7-2','§7-2')+'）、生理食塩水でも下がりえます（'+lk('rs-s2-5','§2-5')+'）。';
+        eo.innerHTML=rs+(fr<0?'（負）':'')+'。尿を出しても、電解質に比べて水が多く体に残り、血清Naは下がる向きです。水制限だけでは上がりにくく（'+lk('rs-s7-2','§7-2')+'）、生理食塩水でも下がりえます（'+lk('rs-s2-5','§2-5')+'）。';
       }else if(uo>100){
         eo.classList.add('is-warn');
         eo.innerHTML=rs+day+'。水利尿です。このままなら血清Naは上がり続けるので、すぐにNaを測り、上限までの残りを確かめます（'+lk('rs-s6-1','§6-1')+'、'+lk('rs-s5-5','§5-5')+'）。';
@@ -13351,6 +13398,62 @@ window.TS={go:function(i,k){var f=figs[i]; if(f&&f._go) f._go(k,false);}, play:f
   });
 })();
 </script>
+<script id="look-js">
+(function(){
+  /* 表の補助。無くても読める：これが動かないと、横に送る表の見出しの帯が出ないだけ */
+  var D=document, R=D.documentElement, main=D.querySelector('main'); if(!main) return;
+  /* 画面の字の下限 12px（図の中は除く） */
+  function floor(){
+    [].forEach.call(D.querySelectorAll('.lk-min'),function(e){ e.classList.remove('lk-min'); });
+    var w=D.createTreeWalker(D.body,NodeFilter.SHOW_TEXT), n, e, last=null, small=[];
+    while((n=w.nextNode())){ e=n.parentElement; if(e===last||!n.nodeValue.trim()) continue; last=e; if(e instanceof SVGElement||e.closest('figure,script,style,noscript,template,.rv-root')) continue; if(parseFloat(getComputedStyle(e).fontSize)<11.95) small.push(e); }
+    small.forEach(function(e){ e.classList.add('lk-min'); });
+  }
+  var ft; function floorLater(){ clearTimeout(ft); ft=setTimeout(floor,150); }
+  floor(); addEventListener('load',floorLater); addEventListener('resize',floorLater); D.addEventListener('input',floorLater); D.addEventListener('click',floorLater);
+  var list=[].slice.call(main.querySelectorAll('.rs-tw > table.tb')).map(function(t){ return {t:t,s:t.parentElement}; });
+  if(!list.length) return;
+  /* 横に送る表の見出しの帯。文字は data-t に置いて CSS で描く */
+  function head(x){
+    var tr=x.t.tHead&&x.t.tHead.rows.length===1&&x.t.tHead.rows[0]; if(!tr) return;
+    var h=D.createElement('div'), a=D.createElement('div'), row=D.createElement('div');
+    h.className='tb-head'; h.hidden=true; h.setAttribute('aria-hidden','true'); a.className='tb-head-in'; row.className='tb-head-row';
+    x.c=[].map.call(tr.cells,function(c){ var s=D.createElement('span'); s.setAttribute('data-t',c.textContent.trim()); row.appendChild(s); return s; });
+    a.appendChild(row); h.appendChild(a); x.s.parentNode.insertBefore(h,x.s); x.h=h; x.a=a; x.tr=tr;
+  }
+  function slide(x){
+    var l=x.s.scrollLeft; x.s.classList.toggle('tb-moved',l>1);
+    if(x.h&&!x.h.hidden){ x.a.firstChild.style.transform='translateX('+(-l)+'px)'; x.c[0].style.transform='translateX('+l+'px)'; }
+  }
+  function show(){
+    list.forEach(function(x){
+      if(!x.h) return; var on=false;
+      if(x.s.classList.contains('tb-over')){ var r=x.tr.getBoundingClientRect(), b=x.t.getBoundingClientRect().bottom, top=x.top||0; on=r.height>0&&r.top<top&&b>top+r.height+24; }
+      if(x.h.hidden===on){ x.h.hidden=!on; if(on) size(x); }
+      if(on) slide(x);
+    });
+  }
+  function size(x){ [].forEach.call(x.tr.cells,function(c,i){ x.c[i].style.width=c.getBoundingClientRect().width+'px'; }); }
+  function fit(){
+    var bar=D.querySelector('.lv-bar'), top=bar&&getComputedStyle(bar).position==='sticky'?bar.getBoundingClientRect().height:0;
+    if(bar) R.style.setProperty('--tb-top',Math.floor(top)+'px');
+    list.forEach(function(x){
+      x.s.classList.remove('tb-over'); if(!x.s.clientWidth) return;
+      var over=x.t.getBoundingClientRect().width>x.s.getBoundingClientRect().width+2; x.s.classList.toggle('tb-over',over);
+      if(over&&!x.h) head(x); if(x.h&&!x.h.hidden) size(x); slide(x);
+    });
+    show();
+  }
+  list.forEach(function(x){
+    x.s.addEventListener('scroll',function(){ slide(x); },{passive:true});
+    ['touchstart','pointerdown'].forEach(function(k){ x.s.addEventListener(k,function(){ x.s.classList.add('tb-snap'); },{passive:true,once:true}); });
+  });
+  var tick=false; addEventListener('scroll',function(){ if(tick) return; tick=true; requestAnimationFrame(function(){ tick=false; show(); }); },{passive:true});
+  var tm; function later(){ clearTimeout(tm); tm=setTimeout(fit,120); }
+  fit(); addEventListener('load',fit); addEventListener('resize',later); D.addEventListener('toggle',later,true);
+  if(D.fonts&&D.fonts.ready) D.fonts.ready.then(fit);
+})();
+</script>
 <!-- level:start -->
 <style id="lv-css">
 /* 読み手の印。★＝琥珀、◆＝藍。色のほかに記号と言葉を必ず添える */
@@ -13930,62 +14033,6 @@ body:not(.eh) #rs-nav .lv3 .lv-syms:not(:has(.lv-sym + .lv-sym)){left:5px}
 })();
 </script>
 <!-- level:end -->
-<script id="look-js">
-(function(){
-  /* 表の補助。無くても読める：これが動かないと、横に送る表の見出しの帯が出ないだけ */
-  var D=document, R=D.documentElement, main=D.querySelector('main'); if(!main) return;
-  /* 画面の字の下限 12px（図の中は除く） */
-  function floor(){
-    [].forEach.call(D.querySelectorAll('.lk-min'),function(e){ e.classList.remove('lk-min'); });
-    var w=D.createTreeWalker(D.body,NodeFilter.SHOW_TEXT), n, e, last=null, small=[];
-    while((n=w.nextNode())){ e=n.parentElement; if(e===last||!n.nodeValue.trim()) continue; last=e; if(e instanceof SVGElement||e.closest('figure,script,style,noscript,template,.rv-root')) continue; if(parseFloat(getComputedStyle(e).fontSize)<11.95) small.push(e); }
-    small.forEach(function(e){ e.classList.add('lk-min'); });
-  }
-  var ft; function floorLater(){ clearTimeout(ft); ft=setTimeout(floor,150); }
-  floor(); addEventListener('load',floorLater); addEventListener('resize',floorLater); D.addEventListener('input',floorLater); D.addEventListener('click',floorLater);
-  var list=[].slice.call(main.querySelectorAll('.rs-tw > table.tb')).map(function(t){ return {t:t,s:t.parentElement}; });
-  if(!list.length) return;
-  /* 横に送る表の見出しの帯。文字は data-t に置いて CSS で描く */
-  function head(x){
-    var tr=x.t.tHead&&x.t.tHead.rows.length===1&&x.t.tHead.rows[0]; if(!tr) return;
-    var h=D.createElement('div'), a=D.createElement('div'), row=D.createElement('div');
-    h.className='tb-head'; h.hidden=true; h.setAttribute('aria-hidden','true'); a.className='tb-head-in'; row.className='tb-head-row';
-    x.c=[].map.call(tr.cells,function(c){ var s=D.createElement('span'); s.setAttribute('data-t',c.textContent.trim()); row.appendChild(s); return s; });
-    a.appendChild(row); h.appendChild(a); x.s.parentNode.insertBefore(h,x.s); x.h=h; x.a=a; x.tr=tr;
-  }
-  function slide(x){
-    var l=x.s.scrollLeft; x.s.classList.toggle('tb-moved',l>1);
-    if(x.h&&!x.h.hidden){ x.a.firstChild.style.transform='translateX('+(-l)+'px)'; x.c[0].style.transform='translateX('+l+'px)'; }
-  }
-  function show(){
-    list.forEach(function(x){
-      if(!x.h) return; var on=false;
-      if(x.s.classList.contains('tb-over')){ var r=x.tr.getBoundingClientRect(), b=x.t.getBoundingClientRect().bottom, top=x.top||0; on=r.height>0&&r.top<top&&b>top+r.height+24; }
-      if(x.h.hidden===on){ x.h.hidden=!on; if(on) size(x); }
-      if(on) slide(x);
-    });
-  }
-  function size(x){ [].forEach.call(x.tr.cells,function(c,i){ x.c[i].style.width=c.getBoundingClientRect().width+'px'; }); }
-  function fit(){
-    var bar=D.querySelector('.lv-bar'), top=bar&&getComputedStyle(bar).position==='sticky'?bar.getBoundingClientRect().height:0;
-    if(bar) R.style.setProperty('--tb-top',Math.floor(top)+'px');
-    list.forEach(function(x){
-      x.s.classList.remove('tb-over'); if(!x.s.clientWidth) return;
-      var over=x.t.getBoundingClientRect().width>x.s.getBoundingClientRect().width+2; x.s.classList.toggle('tb-over',over);
-      if(over&&!x.h) head(x); if(x.h&&!x.h.hidden) size(x); slide(x);
-    });
-    show();
-  }
-  list.forEach(function(x){
-    x.s.addEventListener('scroll',function(){ slide(x); },{passive:true});
-    ['touchstart','pointerdown'].forEach(function(k){ x.s.addEventListener(k,function(){ x.s.classList.add('tb-snap'); },{passive:true,once:true}); });
-  });
-  var tick=false; addEventListener('scroll',function(){ if(tick) return; tick=true; requestAnimationFrame(function(){ tick=false; show(); }); },{passive:true});
-  var tm; function later(){ clearTimeout(tm); tm=setTimeout(fit,120); }
-  fit(); addEventListener('load',fit); addEventListener('resize',later); D.addEventListener('toggle',later,true);
-  if(D.fonts&&D.fonts.ready) D.fonts.ready.then(fit);
-})();
-</script>
 <script id="fig-fit-js" data-ver="2026-12-15b">
 (function(){
 if(window.__figFit) return; window.__figFit=1;

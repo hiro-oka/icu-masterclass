@@ -4614,7 +4614,7 @@ figure.fig .e25-flow-guide { position: absolute; inset: 0; width: 100%; height: 
   .e25-stages > .e3-card:nth-child(n+4) { grid-column: span 3; }
 }
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -4695,6 +4695,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -4766,7 +4771,7 @@ svg.fco-ln circle{fill:#5b6770}
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ CIRCULATION</p>
     <h1 id="top"><span style="display:inline-block">VV-ECMO</span> <span style="display:inline-block">実戦管理ガイド</span><small>VV-ECMO を<strong>導入前から離脱後まで、時間の順に一本で追える資料</strong>です。「この装置は何をしているのか」から始めて、適応と導入、毎日の管理とトラブル対応、離脱とその後までを扱います。</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師・臨床工学技士</span><span>最終更新 2026-12-27</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師・臨床工学技士</span><span>最終更新 2026-12-30</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#s1">はじめから読む</a>
       <button class="eh-btn" type="button" id="rs-copy" data-url="https://hiro-oka.github.io/icu-masterclass/vv-ecmo/">🔗 リンクをコピー</button>
@@ -4949,13 +4954,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <!--eh+--></section><!--/eh+--><!--eh+--><section class="eh-chap" data-part="1"><!--/eh+--><!--eh+--><div class="eh-chap-open"><div class="eh-chap-h"><span class="eh-chap-n" aria-hidden="true">02</span><div><div class="eh-chap-k">PART 1 ｜ WHAT &amp; WHO</div><!--/eh+--><h2 id="s4"><span class="no">§2</span>生理</h2><!--eh+--></div></div><div class="eh-take eh-nophoto"><div class="eh-take-b"><div class="eh-take-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>この章の3つ</div><ol><li><div><b>酸素供給は掛け算</b><span>体に届く酸素の量は、SaO₂とHbと心拍出量の掛け算</span></div></li><li><div><b>SaO₂は分数</b><span>回路に入った血と入らなかった血が、右房で混ざる</span></div></li><li><div><b>CO₂はsweep gas</b><span>酸素とは別のつまみで動く</span></div></li></ol></div></div></div><!--/eh+-->
 
 <p>3つだけ押さえれば ECMO 中の判断の大半が説明できます。①酸素供給は掛け算　②SaO₂ は分数　③CO₂ は sweep gas で調整する。設定の数値は <a href="#s5">§5</a> にまとめてあります。</p>
+<p>2-1 と 2-2 では、心拍出量 6 L/min、ECMO 血流量 3 L/min、Hb 12 g/dL という同じ条件で、別々の計算を練習します。まず体に届く酸素の量を出し（2-1）、次に SaO₂ が 85% になる理由を見ます（2-2）。</p>
 
 <h3 id="rs-b9">2-1. 酸素供給の決定因子</h3>
 
 
 <p>体に届く酸素の量（DO₂：oxygen delivery）は<strong>SaO₂ × Hb × 心拍出量</strong>の掛け算です（表1）。掛け算なので SaO₂ が80%に下がっても Hb（hemoglobin：ヘモグロビン） と心拍出量が保たれていれば総量はさほど減りません。一方、貧血や心拍出量低下を放置すると3つが同時に効いて不足します。これが「Hb は高めに、心拍出量は維持」の理由です。</p>
-<p>足りているかは DO₂ が消費量（VO₂：oxygen consumption）の<strong>2倍を上回るか</strong>で判定します。安静時は4〜5倍が正常で、2倍を下回ると嫌気性代謝に入り乳酸が上がるため、見るべきは SaO₂ の数字より「乳酸が上がっていないか」です。</p>
-<p>脱血の飽和度が低いほど ECMO は多くの酸素を積めます（脱血 SO₂（oxygen saturation：酸素飽和度） 60% なら304 mL/分、80%なら152 mL/分）。再循環でECMOの効率が落ちるのはこのためです。</p>
+<p>この条件で計算します。SaO₂ が 85% なら、0.85 × 120 g/L × 1.36 × 6 L/min で、体に届く酸素は約830 mL/分です。</p>
+<p>足りているかは DO₂ が消費量（VO₂：oxygen consumption）の<strong>2倍を上回るか</strong>で判定します。安静時は4〜5倍が正常で、2倍を下回ると嫌気性代謝に入り乳酸が上がるため、見るべきは SaO₂ の数字より「乳酸が上がっていないか」です。消費量を 200 mL/分と仮定すると約4倍で、SaO₂ が 85% でも足りています。</p>
+<p>ここまでは「体に届く量」の話です。「ECMO が足す量」は別の式で、人工肺の前と後の飽和度の差で決めます。ここだけは別の例で、Hb 14 g/dL（140 g/L）、ECMO 血流量 4 L/min、送血側 SO₂ 100% とします。飽和度は 100% を1として式に入れます。脱血の飽和度が低いほど ECMO は多くの酸素を積めます（脱血 SO₂（oxygen saturation：酸素飽和度） 60% なら304 mL/分、80%なら152 mL/分）。再循環でECMOの効率が落ちるのはこのためです。</p>
 
 <div class="tablewrap">
 <table class="wide tb">
@@ -4963,7 +4970,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <thead><tr><th>式と目標</th><th>内容</th><th>出典</th></tr></thead>
 <tbody>
 <tr><td>全身の酸素運搬 DO₂</td><td><code>DO₂ = (SaO₂/100) × Hb[g/L] × 1.36 × 心拍出量[L/min]</code>（ELSOは係数 1.39 を採用）</td><td><span class="src jp">市場2016 p725／岡山1 p7</span></td></tr>
-<tr><td>ECMO が足している酸素量</td><td><code>Hb × (送血側SO₂ − 脱血側SO₂) × 1.36 × ECMO流量</code>　→ 脱血の飽和度が低いほど ECMO の酸素化効率は上がる（脱血 60% なら 304 mL/分、80% なら 152 mL/分＝半分）</td><td><span class="src jp">岡山7 p5／市場2016 p725</span></td></tr>
+<tr><td>ECMO が足している酸素量</td><td><code>Hb × (送血側SO₂ − 脱血側SO₂) × 1.36 × ECMO流量</code>　→ 脱血の飽和度が低いほど ECMO の酸素化効率は上がる（Hb 14 g/dL、血流量 4 L/min、送血側 100% の計算で、脱血 60% なら 304 mL/分、80% なら 152 mL/分＝半分）</td><td><span class="src jp">岡山7 p5／市場2016 p725</span></td></tr>
 <tr><td>安静時 VO₂</td><td>成人 <strong>3–4 mL/kg/分</strong>（平均的成人男性 200 mL/分）</td><td><span class="src jp">岡山1 p8</span></td></tr>
 <tr><td>DO₂/VO₂</td><td>正常安静時は <strong>4〜5倍</strong>。2 を下回ると嫌気性代謝 → 臓器維持には DO₂/VO₂ ≥ 2 が必須。2 は下限ぎりぎりなので、<strong>余裕をみて ≥ 3 を目標に置く</strong>という立場もある</td><td><span class="src jp">市場2016 p725／岡山1 p22</span><span class="src ext">ELSO<wbr>2021 p3</span><span class="src vault">JCM<wbr>2024</span></td></tr>
 <tr><td>ELSO の量的目標</td><td>回路は「<strong>酸素供給 240 mL/m²/分以上</strong>」かつ「<strong>全身酸素運搬 300 mL/m²/分以上</strong>」になるよう設計。例：80kg と Hb 12 g/dL → <strong>約4 L/min</strong></td><td><span class="src ext">ELSO<wbr>2021 p2-3</span></td></tr>
@@ -5047,7 +5054,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 分子が<b>ECMO血流量</b>、分母が<b>心拍出量</b>の分数で、ECMO血流量が心拍出量の全部を占めることはないため、SaO₂は100%にならず典型的に80–90%にとどまります。</p></div><!--/lv-wrap-->
 
-<p>例：心拍出量6 L/minにECMO流量3 L/minを回すと、戻る血液の半分はECMOで100%酸素化、残り半分は回路に入らなかった低い飽和度（70%）のままです。2つが混ざり、（100+70）÷2＝<strong>85%</strong>がSaO₂になります。</p>
+<p>例：心拍出量6 L/minにECMO流量3 L/minを回すと、戻る血液の半分はECMOで100%酸素化、残り半分は回路に入らなかった低い飽和度（70%）のままです。50% は血の量の割合、85% は混ざった血の飽和度です。2つが混ざり、（100+70）÷2＝<strong>85%</strong>になります。再循環と、自己肺で足される酸素は省いた計算です。</p>
 
 <div class="rbecmo-calc" id="rbecmo-mix">
 <p class="rbecmo-calc-h">ECMO 血流量と心拍出量から SaO₂ の目安を出す</p>
@@ -5116,7 +5123,17 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </figure>
 <p class="figread"><strong>図の読み方</strong> — 送血カニューレの酸素化血の一部が三尖弁に届かず、右房を素通りして脱血カニューレへ直接吸い込まれます。脱血の陰圧が強いほど吸い込む力が増すため、<b>流量を上げるほど再循環も増えます</b>。</p></div><!--/lv-wrap-->
 
-<p>再循環対策には<strong>手を出す順番</strong>があります。CFD（computational fluid dynamics：数値流体力学）研究が因子の寄与度を定量化しており、寄与の大きい4つから順に潰すのが基本です。</p>
+<p>数値を読む前に、採血する場所で名前を分けます。<b>脱血側 SO₂</b>は、脱血カニューレが吸った血の値です。吸い戻した血も混ざります。<b>SvO₂</b>は、体を回って戻ってきただけの静脈血の値です。回路のセンサや記録で「脱血側 SvO₂」と書かれる値は、脱血側 SO₂ のことです。</p>
+<div class="box">
+<span class="label">まず、採血1本で「起きているか」を判定する</span>
+<p>R率を計算しなくても脱血側の採血1本でおおよそ判ります。<span class="src vault">JCM2024</span></p>
+<ul>
+<li><strong>脱血側 SO₂ &gt; 75%</strong> — 静脈血のはずなのに高い＝送った血を吸い戻している</li>
+<li><strong>SaO₂ −（脱血側 SO₂）&lt; 10%</strong> — 動脈血との差が小さい＝同じ血を回している</li>
+<li>カニューレ間隔が近く（10〜15 cm を目安に離す。<a href="#rs-b6">§4-3</a>）、送血側と脱血側の血の色に差がない</li>
+</ul>
+</div>
+<p>起きているとわかったら、次は直し方です。再循環対策には<strong>手を出す順番</strong>があります。CFD（computational fluid dynamics：数値流体力学）研究が因子の寄与度を定量化しており、寄与の大きい4つから順に潰すのが基本です。</p>
 
 <div class="tablewrap">
 <table class="wide tb" data-level="expert">
@@ -5144,15 +5161,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p style="font-size:.78rem;color:var(--muted);margin:.3rem 0 0">略語：ECMO＝体外式膜型人工肺、VA＝静脈から脱血し動脈へ送血する方式。</p>
 </div>
 
-<div class="box">
-<span class="label">まず、採血1本で「起きているか」を判定する</span>
-<p>R率を計算しなくても脱血側の採血1本でおおよそ判ります。<span class="src vault">JCM2024</span></p>
-<ul>
-<li><strong>脱血側 SO₂ &gt; 75%</strong> — 静脈血のはずなのに高い＝送った血を吸い戻している</li>
-<li><strong>SaO₂ −（脱血側 SO₂）&lt; 10%</strong> — 動脈血との差が小さい＝同じ血を回している</li>
-<li>カニューレ間隔が近く（10〜15 cm を目安に離す。<a href="#rs-b6">§4-3</a>）、送血側と脱血側の血の色に差がない</li>
-</ul>
-</div>
+
 
 <div class="lv-wrap" data-level="expert"><h5>どれくらい再循環しているか — R率を計算する</h5>
 
@@ -5298,6 +5307,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 <p>CO₂ は sweep gas の流量ひとつでほぼ決まります。酸素とは別のつまみで動くと押さえておくと血液ガスを見たときに手が迷いません。</p>
+<ul>
+<li><strong>PaCO₂ が高い</strong> → sweep gas を上げる（酸素化には影響しません）</li>
+<li><strong>SaO₂ が低い</strong> → 血流量（と再循環）を見る（sweep gas を上げても酸素化は改善しません）</li>
+</ul>
 
 <div class="tablewrap">
 <table class="wide tb" data-level="expert">
@@ -5427,12 +5440,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <p>酸素は「ヘモグロビンに載せる」ため上限があり、増やすには血流量を上げるしかありません。CO₂ は「拡散する」だけで、フィックの拡散則（拡散スピード＝ΔCO₂分圧×膜面積）のとおり気相と血液相の分圧差が大きいほど多く抜けます。sweep gas は気相側の CO₂ を洗い流して分圧をほぼゼロに保ち、この差を最大化します。</p>
 
-<ul>
-<li><strong>PaCO₂ が高い</strong> → sweep gas を上げる（酸素化には影響しません）</li>
-<li><strong>SaO₂ が低い</strong> → 血流量（と再循環）を見る（sweep gas を上げても酸素化は改善しません）</li>
-</ul>
-
-<p>表6 の条件（脱血 45 → 送血 35 mmHg）で計算すると、成人60 kg の CO₂ 産生（約180 mL/分）を除くのに要る血流は 3 L/min で、維持期の血流量とほぼ同じです。ただし CO₂ の多くは重炭酸として血液に溶けていて、酸素のように飽和しません。送血の CO₂ をもっと下げれば 1 L あたりに除ける量は増え、血流 1 L/min でも約150 mL/分を除けます。<span class="src vault src-m src-e">Karagiannidis CritCare2019</span>酸素は静脈血1 L に 40〜60 mL しか足せないので、必要量を送るには数 L/min の血流が要ります。<span class="src vault src-m src-e">Cove CritCare2012</span>この差が、低い流量で CO₂ だけを除く ECCO₂R（extracorporeal CO₂ removal：体外式二酸化炭素除去。低流量デバイス）の成り立つ理由です。ただし ARDS に ECCO₂R を使うことは、試験の外では勧められていません。ESICM（European Society of Intensive Care Medicine：欧州集中治療医学会）2023 は2試験のメタ解析（死亡 RR 1.03、95%CI 0.82–1.3）をもとに、強く反対しています。REST 試験では脳出血が ECCO₂R 群 4.5%、対照群 0% でした。<span class="src vault src-m src-e">ESICM2023</span></p>
+<p>表6 の条件（脱血 45 → 送血 35 mmHg）で計算すると、成人60 kg の CO₂ 産生（約180 mL/分）を除くのに要る血流は 3 L/min で、維持期の血流量とほぼ同じです。これは送血の CO₂ を 35 mmHg までしか下げない、控えめな条件の計算です。</p>
+<p>CO₂ の多くは重炭酸として血液に溶けていて、酸素のように飽和しません。送血の CO₂ をもっと下げれば 1 L あたりに除ける量は増え、血流 1 L/min でも約150 mL/分を除けます。<span class="src vault src-m src-e">Karagiannidis CritCare2019</span>酸素は静脈血1 L に 40〜60 mL しか足せないので、必要量を送るには数 L/min の血流が要ります。<span class="src vault src-m src-e">Cove CritCare2012</span>この差が、低い流量で CO₂ だけを除く ECCO₂R（extracorporeal CO₂ removal：体外式二酸化炭素除去。低流量デバイス）の成り立つ理由です。ただし ARDS に ECCO₂R を使うことは、試験の外では勧められていません。ESICM（European Society of Intensive Care Medicine：欧州集中治療医学会）2023 は2試験のメタ解析（死亡 RR 1.03、95%CI 0.82–1.3）をもとに、強く反対しています。REST 試験では脳出血が ECCO₂R 群 4.5%、対照群 0% でした。<span class="src vault src-m src-e">ESICM2023</span></p>
 
 <p>CO₂ を下げる速さは <a href="#rs-b7">§4-4</a> です。</p>
 
@@ -7950,7 +7959,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <thead><tr><th>指標</th><th>測り方</th><th class="tb-x2">目安</th><th>注意</th></tr></thead>
 <tbody>
 <tr><td><strong>P0.1</strong></td><td>呼吸器の測定機能（呼気終末閉塞の最初の 0.1 秒の陰圧）。3〜4回の平均をとる</td><td class="num">正常 <strong>2〜4 cmH₂O</strong><br>3.5〜4 超で高ドライブ／1 未満で低すぎ</td><td>「低いから安全」は誤り。高い努力の検出は Pocc に劣る <span class="src vault">AJRCCM<wbr>2020</span><span class="src vault">ARDS自発呼吸 ICM<wbr>2026</span></td></tr>
-<tr><td><strong>Pocc</strong>（呼気終末閉塞圧）</td><td>呼気終末ホールド1回で、患者が引く陰圧の深さを読む</td><td class="num"><strong>7〜15 cmH₂O</strong> が安全域<br>予測経肺駆動圧 ＝ (Ppeak − PEEP) − 2/3 × Pocc が <strong>22 未満</strong>なら肺ストレスも安全域</td><td>追加機器なし。手技1回で努力と肺ストレスの両方が読める <span class="src vault">Pocc CurrOpin<wbr>2024</span></td></tr>
+<tr><td><strong>Pocc</strong>（呼気終末閉塞圧）</td><td>呼気終末ホールド1回で、患者が引く陰圧の深さを読む</td><td class="num"><strong>7〜15 cmH₂O</strong> が安全域<br>予測経肺駆動圧 ＝ (Ppeak − PEEP) − 2/3 × Pocc が <strong>22 未満</strong>なら肺ストレスも安全域<br>式には Pocc を<strong>マイナスの値</strong>で入れる（深さ 10 なら −10。努力の分が足されて大きくなる）</td><td>追加機器なし。手技1回で努力と肺ストレスの両方が読める <span class="src vault">Pocc CurrOpin<wbr>2024</span></td></tr>
 <tr><td><strong>食道内圧スイング</strong>（ΔPes）</td><td>食道バルーン</td><td class="num"><strong>10〜15 cmH₂O 未満</strong><br>（6相の表23 は 3〜8 を目安に挙げる）</td><td>高度肥満、胸郭異常、Pocc と所見が食い違うときに限って入れる <span class="src vault">ARDS自発呼吸 ICM<wbr>2026</span><span class="src vault">Pocc CurrOpin<wbr>2024</span></td></tr>
 <tr><td><strong>臨床所見</strong></td><td>一回換気量、呼吸数、陥没呼吸と補助筋</td><td class="num">VT <strong>8 mL/kg PBW 超</strong>、陥没呼吸、補助筋使用は「高すぎる」</td><td>呼吸数はドライブに鈍感。頻呼吸がないから大丈夫、とは言えない <span class="src vault">CritCare<wbr>2026</span><span class="src vault">AJRCCM<wbr>2020</span></td></tr>
 </tbody>
@@ -7963,7 +7972,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <ol>
 <li><strong>原因を先に潰す</strong>：疼痛／発熱／代謝性アシドーシス／低酸素／回路の死腔（HME：heat and moisture exchanger）／興奮。鎮静を足すのは最後です <span class="src vault">AJRCCM2020</span><span class="src vault">ARDS自発呼吸 ICM2026</span></li>
 <li><strong>sweep gas を上げる。</strong>ECMO でいちばん強いレバーです。5 → 8 L/min で ΔPes（esophageal pressure swing：食道内圧の振れ幅） が平均 5 cmH₂O 下がり、ECMO 例では 16 例中 16 例が目標域に入りました <span class="src vault">Dianti CC2022</span></li>
-<li>吸気サポートと鎮静を <strong>2 cmH₂O 刻み</strong>で調整し、1時間ごとに再評価 <span class="src vault">Pocc CurrOpin2024</span></li>
+<li>吸気サポートを <strong>2 cmH₂O 刻み</strong>で調整し、鎮静の深さも見直す。1時間ごとに再評価 <span class="src vault">Pocc CurrOpin2024</span></li>
 <li>PEEP は上げ下げの両方向を試し、努力が下がった側を採る（上げても下がるとは限らない）<span class="src vault">LDP ICM2026</span></li>
 <li>それでも VT（tidal volume：一回換気量） 8 超と陥没呼吸が続くなら、<strong>鎮静を戻して強制換気に戻す</strong>。後退ではなく正規の手順です <span class="src vault">CritCare2026</span></li>
 </ol>
@@ -8787,7 +8796,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <caption>表27｜回路への吸着 — 薬によって大きく違う　<span class="src vault">JCM<wbr>2024</span></caption>
 <thead><tr><th>吸着</th><th>薬剤</th><th>実務での意味</th></tr></thead>
 <tbody>
-<tr><td><strong>多い</strong><br><span style="font-size:.8rem;color:var(--muted)">＝効きが落ちる</span></td><td><strong>フェンタニル</strong>／<strong>ミダゾラム</strong>／<strong>デクスメデトミジン</strong>／<strong>プロポフォール</strong></td><td>効きが落ちる。開始量は多めに要る（目安は2倍）</td></tr>
+<tr><td><strong>多い</strong><br><span style="font-size:.8rem;color:var(--muted)">＝効きが落ちる</span></td><td><strong>フェンタニル</strong>／<strong>ミダゾラム</strong>／<strong>デクスメデトミジン</strong>／<strong>プロポフォール</strong></td><td>効きが落ちる。ふつうの開始量で足りないことがある。フェンタニルは痛みの評価、ほかの鎮静薬は RASS を見ながら増やす</td></tr>
 <tr><td><strong>少ない</strong><br><span style="font-size:.8rem;color:var(--muted)">＝用量が読める</span></td><td><strong>ケタミン</strong>／<strong>ヒドロモルフォン</strong>／<strong>モルヒネ</strong>／<strong>オキシコドン</strong>／<strong>クエチアピン</strong></td><td>鎮痛にモルヒネが使いやすい（鎮咳にも有利）</td></tr>
 </tbody>
 </table>
@@ -8822,7 +8831,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="box good">
 <span class="label">指示簿に書く3行</span>
 <p><strong>①今日の目標 RASS</strong>（相に合わせて。決まっていなければ表23 を目安に）<br>
-②使う薬と、吸着を織り込んだ用量（高吸着の薬なら「2倍から」と明記、表27）<br>
+②使う薬と開始量、増やす条件と上限（高吸着の薬は効きにくいことがあるが、最初から一律に倍量にはしない。表27）<br>
 ③drug holiday を行う時間帯（神経学的診察の窓、<a href="#rs-b30">§13-2</a>）</p>
 </div>
 
@@ -9273,7 +9282,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <ul>
 <li>PN（parenteral nutrition：静脈栄養） 中は中性脂肪を週2回測定し、あわせて人工肺を目視して凝血を確認する。懸念があれば脂肪フリーの PN へ（合意率 87.5%）</li>
 <li>静脈内脂質は <strong>10 mL/kg 以下</strong>、脂肪フリーに切り替える目安として <strong>TG 3 mmol/L</strong> という提案がある</li>
-<li><strong>プロポフォールの脂質も算入する。</strong>ECMO では鎮静薬が2倍必要になることを思い出してください（<a href="#rs-b50">§8-1</a>）。<strong>気づかないうちに脂質が入っています</strong></li>
+<li><strong>プロポフォールの脂質も算入する。</strong>ECMO では鎮静薬の量が増えやすいことを思い出してください（<a href="#rs-b50">§8-1</a>）。<strong>気づかないうちに脂質が入っています</strong></li>
 <li>脂肪フリーにするなら、週1回の脂質投与と毎日の脂溶性ビタミンで必須脂肪酸欠乏を防ぐ</li>
 </ul>
 <p style="font-size:.85rem;color:var(--muted)">この項目には<strong>反対意見が付いています</strong>：「脂肪フリー PN を支持する ICU（intensive care unit：集中治療室） ガイドラインは存在しない」。脂肪を切るかどうかは、人工肺の所見を見ながら個別に判断する話だと理解してください。</p>
@@ -9419,16 +9428,17 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 溶血  LDH ____（前日 ____）／T-Bil ____／遊離Hb ____ mg/dL（目安 &lt;50）／尿：____
 目視  人工肺とコネクタなどの血栓：（なし／ありの場合部位：____）
       刺入部出血/腫脹/発赤：（なし／____）
+ガス  送血側 SaO2 ____ %（前日 ____）／脱血側 SO2 ____ %（前日 ____）
 呼吸器 モード ____／FiO2 ____ %／PEEP ____／ΔP ____／f ____／Pplat ____／VT ____ mL/kg PBW
       Cstat ____ mL/cmH2O（前日 ____）</pre>
 </div>
 
-<p style="font-size:.85rem;color:var(--muted)">これは毎日の最小セットです。表34 のうち<strong>ガス交換</strong>（送血側 SaO₂ と脱血側 SvO₂）、相と方針は定型から外してあるので、必要な日は行を足してください。送血側 SaO₂ は人工肺の劣化を見つける唯一の直接指標です（<a href="#rs-b25">§12-1</a>）。</p>
+<p style="font-size:.85rem;color:var(--muted)">これは毎日の最小セットです。表34 のうち相と方針は定型から外してあるので、必要な日は行を足してください。<strong>ガス交換</strong>（送血側 SaO₂ と脱血側 SO₂）は毎日書きます。送血側 SaO₂ は人工肺の劣化を見つける唯一の直接指標です（<a href="#rs-b25">§12-1</a>）。</p>
 
 <p style="font-size:.9rem;color:var(--muted)">以下は実際に埋めた例です。書き方の粒度と、「前日」を併記する形を見てください。</p>
 
 <div class="tpl">
-<div class="tpl-h"><b>記載例① 安定している日</b><span style="font-size:.78rem;color:var(--muted)">テンプレートのまま</span><button class="cp" type="button" data-tpl="tpl2">📋 コピー</button></div>
+<div class="tpl-h"><b>記載例① 安定している日</b><span style="font-size:.78rem;color:var(--muted)">テンプレートのまま（例ではガスの行を省いた。実際は毎日書く）</span><button class="cp" type="button" data-tpl="tpl2">📋 コピー</button></div>
 <pre id="tpl2">【ECMO Day 6】
 設定  回転数 3200 rpm／血流 3.8 L/min／sweep 3.5 L/min／FDO2 100%
 圧    脱血圧 −62 mmHg（前日 −58）／肺後圧 218 mmHg（前日 210）
@@ -9463,7 +9473,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       抗凝固は現行を継続（弱めない）。交換後に再評価。</pre>
 </div>
 
-<p>例②のポイントは、すべての項目に「前日」「3日前」が併記されていることです。肺後圧 268 mmHg 単体は基準内（&lt;300）でも、210→235→268 の動きを見れば異常だと分かります。差圧が使えない回路では、この「並べて書く」ことが人工肺の劣化を早く拾う唯一の方法です。定型にない「ガス」「評価」「方針」の3行は、何かが動いた日だけ書き足してください。夜間に急変したときの当直医が判断の経緯を追えます。</p>
+<p>例②のポイントは、すべての項目に「前日」「3日前」が併記されていることです。肺後圧 268 mmHg 単体は基準内（&lt;300）でも、210→235→268 の動きを見れば異常だと分かります。差圧が使えない回路では、この「並べて書く」ことが人工肺の劣化を早く拾う唯一の方法です。定型にない「評価」「方針」の2行は、何かが動いた日だけ書き足してください。夜間に急変したときの当直医が判断の経緯を追えます。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図22</span><span class="fig-sep"><span hidden>. </span></span><b>記載例②の値を並べると、人工肺の劣化が見える</b></figcaption>
 <style id="cx-ecmob4">.ecmob4 {
@@ -9806,7 +9816,19 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <!--eh+--></section><!--/eh+--><!--eh+--><section class="eh-chap" data-part="4"><!--/eh+--><!--eh+--><div class="eh-chap-open"><div class="eh-chap-h"><span class="eh-chap-n" aria-hidden="true">12</span><div><div class="eh-chap-k">PART 4 ｜ TROUBLE</div><!--/eh+--><h2 id="s9"><span class="no">§12</span>トラブルシューティング</h2><!--eh+--></div></div><div class="eh-take eh-nophoto"><div class="eh-take-b"><div class="eh-take-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></svg>この章の3つ</div><ol><li><div><b>圧と流量で場所を絞る</b><span>回路の圧と流量とSaO₂から、悪い場所を絞り込む</span></div></li><li><div><b>番号の意味を確かめる</b><span>モニタのP2が、肺後圧を指す回路もある</span></div></li><li><div><b>緊急時の言葉をそろえる</b><span>クランプや停止の意味を、施設で決めておく</span></div></li></ol></div></div></div><!--/eh+-->
 
-<p>回路の圧、流量と SaO₂ から、機械のどこが悪いかを絞り込みます。12-1 で場所、12-2 で症状別の一手、12-3 で低酸素、12-4 で緊急時の言葉、12-5 で心停止です。</p>
+<p>急に悪くなった患者では、原因を全部当てる前に、患者を支えて人を呼びます。まず下の順で動き、落ち着いたら回路の圧、流量と SaO₂ から悪い場所を絞り込みます。</p>
+
+<div class="box danger" data-level="basic">
+<span class="label">呼ばれたら、この順に見る</span>
+<ol>
+<li>人を呼び、患者を見る。反応がなく平均動脈圧 30 mmHg 未満が確かめられたら、胸骨圧迫を始める（12-5）</li>
+<li>回路の流量を見る。ゼロ、ポンプ停止、大量の空気、カニューレ抜去なら、送血側をクランプする（12-4）</li>
+<li>流量が落ちて回路が震えているなら、回転数を下げる（表39の1行目）</li>
+<li>流量が保たれているのに SaO₂ が低いなら、ガスの管が外れていないか、ガスが流れているか、送血側の血が明るい赤かを見る。それから 12-3 へ進む</li>
+</ol>
+<p>患者を見る係と回路を見る係に分かれ、1から4を並行して進めます。<span class="src ext">ECMO中の緊急事態への対応・英国合同ガイドライン ICM2025</span></p>
+</div>
+<p>12-1 で場所、12-2 で症状別の一手、12-3 で低酸素、12-4 で緊急時の言葉、12-5 で心停止を扱います。</p>
 
 <h3 id="rs-b25">12-1. 回路内圧 × 異常部位</h3>
 
@@ -9839,6 +9861,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <p class="figread"><strong>図の読み方</strong> — P1 −35 mmHg（陰圧）＝脱血圧、P2 249 mmHg（陽圧）＝肺後圧。肺前圧の表示はなく、P2−P3 は計算できません。</p>
 
 <p>基準値は P1 &gt; −100 mmHg／P2（肺後圧）&lt; 300 mmHg。<span class="src jp src-m src-e">ECMOnet p22</span>差圧が測れない回路では、人工肺の目詰まりは表37 の手がかりで見ます。</p>
+<p>2点測定の回路で表38と図24を読むときは、P2 肺前圧の列を飛ばし、P1 と P3 だけを見ます。手元のモニタの「P2」は P3 の列にあたります。このとき、ポンプ不全と人工肺の目詰まりは、どちらも P1 が上がり P3 が下がるので、圧だけでは区別できません。ポンプの音と回転、送血側の血液ガスを手がかりにします。</p>
 
 <div class="tablewrap">
 <table class="wide tb">
@@ -9879,7 +9902,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-b26" data-level="basic">12-2. 症状から引く</h3>
 
-<p>当直で遭遇頻度の高いチャタリング（図25）と人工肺の劣化（図26）の形を先に掴み、あとは表39 を上から引きます。骨格は3つです。脱血系（チャタリング、脱血不良、再循環）は<strong>流量を上げるのが禁じ手</strong>で、初手は回転数を下げます。人工肺系は交換を判断します。ポンプと空気の系統は、Dr と CE を同時に呼び、送血側をクランプします。</p>
+<p>当直で遭遇頻度の高いチャタリング（図25）と人工肺の劣化（図26）の形を先に掴み、あとは表39 を上から引きます。骨格は3つです。脱血系（チャタリング、脱血不良、再循環）は、回転数を上げるとかえって悪くなります。<strong>初手は回転数を下げる</strong>ことです。人工肺系は交換を判断します。ポンプの停止と大量の空気では、Dr と CE を同時に呼び、送血側をクランプします。</p>
 
 <figure class="fig ecx" id="ecx-chatter">
 <figcaption class="fig-ttl"><span class="fig-no">図25</span><span class="fig-sep"><span hidden>. </span></span><b>チャタリング（イメージ）。</b></figcaption>
@@ -9983,8 +10006,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr>
 <td>ECMO 中の低酸素</td>
 <td>①回路トラブル（緊急度も重症度も最高）②人工肺不良 ③再循環 ④自己肺悪化 ⑤末梢組織酸素消費増加 ⑥設定変更（緊急度も重症度も低）</td>
-<td>緊急時：緊急時呼吸器設定 → ECMO流量アップ → 原因探求<br><strong>余裕があるとき：<a href="#rs-b27">§12-3</a></strong></td>
-<td>いずれにせよ、胸部X線、ABG と脱送血ABG を採取して評価する／呼吸器設定を上げてはならない／VA へ変えてはならない</td>
+<td>急変したとき：緊急の呼吸器設定（表41）→ ガス供給、脱血不良、再循環、人工肺と送血側を確かめる → 脱血が保たれ、流量を増やせるなら ECMO流量アップ<br><strong>落ち着いているとき：<a href="#rs-b27">§12-3</a></strong></td>
+<td>患者を支えながら、胸部X線、ABG と脱送血ABG を採取して評価する／緊急の呼吸器設定は原因を探すあいだの一時しのぎ。落ち着いた患者の低い SaO₂ では呼吸器設定を上げてはならない／VA へ変えてはならない</td>
 <td><span class="src ext">ELSO<wbr>2021 p8-9</span></td>
 </tr>
 <tr>
@@ -10010,7 +10033,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </tr>
 <tr>
 <td>空気混入（少量）</td>
-<td>音で気づく。人工肺でトラップされ、気泡センサーは鳴らない。致命的ではないのでまず原因を考える</td>
+<td>音で気づく。人工肺でトラップされ、気泡センサーは鳴らない。流量が保たれていれば、人を呼んでから原因を探す。流量が落ちたら、下の「大量」と同じに動く</td>
 <td>原因検索：脱血側＝陰圧になっている部分のどこかから混入している可能性（回路側枝、CV空ボトル、三方活栓の不十分なエア抜き、脱血側回路の亀裂）</td>
 <td>亀裂ならトリミング／中心静脈ラインからの気泡を脱血していないか確認／膜前チャンバーの脱気</td>
 <td><span class="src jp">岡山5 p46</span><span class="src ext">Compl.2022</span></td>
@@ -10018,7 +10041,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr>
 <td>空気混入（大量）</td>
 <td><strong>ポンプが空回りしてフローが 0</strong>（エアロック）。原因＝三方活栓からの混入、カニューレ交換時の脱血カテーテルからの引き込み</td>
-<td>①人を呼ぶ ②人工呼吸器の設定変更 ③送血側回路をクランプ（空気混入は最優先でクランプする対象）</td>
+<td>①人を呼ぶ ②送血側回路をすぐクランプ（最優先） ③人工呼吸器の設定変更</td>
 <td>ポンプオフ＋2箇所クランプ → ポンプを回路から外す → 三方活栓内の血液を引いた後圧バッグを接続し開放 → 別の三方活栓に廃液バッグを付けポンプと回路内の空気を除去 → 三方活栓を閉鎖しポンプを装着してポンプオン → 小さい気泡は人工肺でトラップされるのを期待</td>
 <td><span class="src jp">岡山5 p14,p47-48</span></td>
 </tr>
@@ -10064,7 +10087,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-b27">12-3. 低酸素アルゴリズム</h3>
 
-<p>緊急なら「緊急時呼吸器設定 → ECMO 流量アップ → 原因探求」、余裕があれば表40 の順に潰します。いずれも胸部X線と ABG（arterial blood gas：動脈血液ガス）と脱送血 ABG を採ってから。</p>
+<p>急変した患者では、検査の結果を待ちません。人を呼び、緊急の呼吸器設定（表41）で患者を支えながら回路を見ます。胸部X線、ABG（arterial blood gas：動脈血液ガス）と脱送血 ABG は、支えながら採ります。</p>
+<p>落ち着いている患者では、先に胸部X線と、患者と回路の血液ガスをそろえ、表40 の順に潰します。呼吸器の設定は上げません。</p>
 
 <div class="rbecmo-step" id="rbecmo-t37">
 <div class="tablewrap">
@@ -10073,7 +10097,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <thead><tr><th>順</th><th>分岐（Yes/No）</th><th class="tb-x2">Yes の対応</th><th>日本語の要点</th></tr></thead>
 <tbody id="rbecmo-t37-b">
 <tr><td>1</td><td>SaO₂ &lt; 88% → CXR/ABG でカニューレ位置異常 and/or 再循環を示唆？</td><td>Reposition cannulae</td><td><strong>再循環の是正：カニューレの先端を離す</strong></td></tr>
-<tr><td>2</td><td>（No→）人工肺の機能不全？ 肺合併症？ 人工肺前 SO₂ 低下？</td><td>Change Filter / Treat specific complication / Consider increase DO₂</td><td>人工肺交換</td></tr>
+<tr><td>2</td><td>（No→）人工肺の機能不全？ 肺合併症？ 人工肺前 SO₂ 低下？</td><td>Change Filter / Treat specific complication / Consider increase DO₂</td><td>人工肺が悪いなら交換。肺の合併症ならその治療。人工肺前 SO₂ が低ければ、体に届く酸素を増やすことを考える</td></tr>
 <tr><td>3</td><td>（No→）持続する低酸素</td><td>Increase Q_ECMO to <strong>6–7 L/min</strong></td><td>高流量 ECMO</td></tr>
 <tr><td>4</td><td><strong>Hb &lt; 10 g/dL ？</strong></td><td>Consider RBCT</td><td>RCC 輸血</td></tr>
 <tr><td>5</td><td>（低酸素が解消したら）</td><td>Monitor Hemolysis</td><td>溶血していないか</td></tr>
@@ -10093,6 +10117,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-b28" data-level="basic">12-4. 緊急時の共通言語</h3>
 
+<p>回路の異常には、血の流れを止めるものと、止めずに原因を調べるものがあります。どちらかは表42で確かめます。流量ゼロ、ポンプや本体の停止、大量の空気混入、カニューレ抜去では、送血側をクランプします。少量の空気で流量が保たれているときは、人を呼んで原因を探します。流量が落ちたら大量の混入と同じに動きます。</p>
 <p>急変時に「クランプして」「止めて」の意味が人によって違うと事故になります。表41 のように、施設の共通語を決めておきます。「1500回転まで上げてからデクランプ」は VA の理屈で、VV で回転数を落とし過ぎてはいけない理由は血栓です。閾値は臨床工学技士と確認してください。</p>
 
 <div class="tablewrap">
@@ -10123,7 +10148,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tr><td>人工肺のガス交換能低下</td><td>× しない</td></tr>
 <tr><td>遠心ポンプの停止</td><td>◯ クランプ</td></tr>
 <tr><td>コンソール（本体）のトラブル</td><td>◯ クランプ</td></tr>
-<tr><td>空気混入</td><td>◎ 最優先でクランプ</td></tr>
+<tr><td>空気混入（流量が落ちる大量の混入。少量のときは表39）</td><td>◎ 最優先でクランプ</td></tr>
+<tr><td>カニューレの抜去、回路からの大量出血（表39）</td><td>◯ クランプ</td></tr>
 </tbody>
 </table>
 </div>
@@ -10131,7 +10157,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="box danger">
 <span class="label">急変時の初期評価は3分岐　<span class="src jp">岡山5 p27-31</span></span>
 <p>「蘇生」→ 蘇生のアルゴリズム／「悪い」→ 患者を先に安定化してから ECMO を評価／「安定」→ 患者と ECMO を並行して評価。<br>
-ECMO 中の蘇生：①人を呼ぶ／蘇生薬／ABC／簡易 ECMO 評価（本体停止、ポンプ停止、空気混入とカニューレ抜去）→ ②回路トラブルが「ある」なら送血クランプ → 脱血クランプ → 刺入部圧迫 → ③「ない」なら患者側の蘇生へ。<br>
+ECMO 中の蘇生：①人を呼ぶ／蘇生薬／ABC／簡易 ECMO 評価（本体停止、ポンプ停止、空気混入とカニューレ抜去）→ ②この4つの回路トラブルが「ある」なら送血クランプ → 脱血クランプ（抜去なら刺入部も圧迫）→ ③「ない」なら患者側の蘇生へ。<br>
 役割：リーダー医師（指示と患者評価）／患者側医師（気道、CPR（cardiopulmonary resuscitation：心肺蘇生）、薬剤）／ECMO 側（医師＋CE）／看護師（記録と連絡）／受け持ち看護師（ハンドクランクと機材）。<strong>ECMO 依存患者では60秒以内に解決する</strong>。</p>
 </div>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
@@ -10640,7 +10666,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
       <ul class="ecmob5-assessment-examples" role="list">
         <li>本体停止</li>
         <li>ポンプ停止</li>
-        <li>空気混入</li>
+        <li>大量の空気混入</li>
         <li>カニューレ抜去</li>
       </ul>
     </div>
@@ -10654,7 +10680,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
         <ol class="ecmob5-clamps" role="list">
           <li class="ecmob5-clamp">送血<wbr><span class="ecmob5-phrase">クランプ</span></li>
           <li class="ecmob5-clamp">脱血<wbr><span class="ecmob5-phrase">クランプ</span></li>
-          <li class="ecmob5-clamp"><span class="ecmob5-phrase">刺入部</span><wbr><span class="ecmob5-phrase">圧迫</span></li>
+          <li class="ecmob5-clamp"><span class="ecmob5-phrase">抜去なら</span><wbr><span class="ecmob5-phrase">刺入部</span><wbr><span class="ecmob5-phrase">圧迫</span></li>
         </ol>
       </li>
       <li class="ecmob5-outcome ecmob5-outcome-no">
@@ -10678,7 +10704,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：岡山5（p27-31）をもとに作図。略語：ABC＝気道・呼吸・循環、CE＝臨床工学技士、CPR＝心肺蘇生、ECMO＝体外式膜型人工肺</p>
-<p class="figread"><strong>図の読み方</strong> — 上の3本の枝で、蘇生か、悪いか、安定かを分けます。下の枠は蘇生のときの流れで、回路トラブルがあれば送血、脱血の順にクランプして刺入部を押さえます。最下段は5つの役割です。</p>
+<p class="figread"><strong>図の読み方</strong> — 上の3本の枝で、蘇生か、悪いか、安定かを分けます。下の枠は蘇生のときの流れで、ポンプや本体の停止、大量の空気、抜去なら、送血、脱血の順にクランプします。抜去なら刺入部も押さえます。最下段は5つの役割です。</p>
 
 
 <h3 id="rs-b35" data-level="basic">12-5. 心停止</h3>
@@ -11021,7 +11047,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <div class="box danger" data-level="basic">
 <span class="label">③ 胸腔ドレーン（日本側は明確に保守的）</span>
-<p><strong>胸腔ドレーンの挿入は極力避ける。</strong>出血し始めると大量血胸となり止血が困難になるためです。<span class="src jp src-m src-e">市場2016 p726</span>岡大の実例では1本のドレーンが3回の止血術と血小板60単位と RCC（red cell concentrate：赤血球製剤）/FFP（fresh frozen plasma：新鮮凍結血漿） 9Lにつながっており、気胸への第一選択は「人工呼吸器を外し3日間筋弛緩」、第二選択が細いドレーンです。<span class="src jp src-m src-e">岡山4 p25-26</span><span class="split">ELSO2021 p6 はドレーン留置を許容しており、立場は割れています。</span></p>
+<p><strong>胸腔ドレーンの挿入は極力避ける。</strong>出血し始めると大量血胸となり止血が困難になるためです。<span class="src jp src-m src-e">市場2016 p726</span>岡大の実例では1本のドレーンが3回の止血術と血小板60単位と RCC（red cell concentrate：赤血球製剤）/FFP（fresh frozen plasma：新鮮凍結血漿） 9Lにつながっており、気胸への第一選択は「人工呼吸器を外し3日間筋弛緩」、第二選択が細いドレーンです。これは1施設の経験で、落ち着いた気胸の話です。血圧や ECMO 流量が急に落ちて緊張性気胸を疑うときは、待たずに人を呼び、脱気します。<span class="src jp src-m src-e">岡山4 p25-26</span><span class="split">ELSO2021 p6 はドレーン留置を許容しており、立場は割れています。</span></p>
 </div>
 
 <h3 id="rs-b31">13-3. 血栓と溶血</h3>
@@ -12634,7 +12660,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </tbody>
 </table>
 <p style="font-size:.78rem;color:var(--muted);margin:.3rem 0 0">略語：FiO₂＝吸入酸素濃度、PaCO₂＝動脈血二酸化炭素分圧、PaO₂＝動脈血酸素分圧、PBW＝予測体重、PEEP＝呼気終末陽圧。</p>
-<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">予備能の確認（<span class="src ext">ELSO2021 p6-7</span> 本文）：ECMO 流量を 1〜1.5 L/min まで下げて十分な酸素化を保てるか／低い sweep（&lt;2 L/min）を許容できる PaCO₂ と呼吸仕事で耐えられるか／最後に FiO₂ 100% を15分間かけて ABG を取り PaO₂ のバッファを評価。<br>別の出典：抜去の目安＝FiO₂ 0.6以下、一回換気量 6 mL/kg PBW以下、駆動圧 15 cmH₂O以下（<span class="src vault">ICM2026</span>）／サポートが 30%未満なら離脱をトライ（<span class="src vault">ELSO2017</span>）。</p>
+<p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">予備能の確認（<span class="src ext">ELSO2021 p6-7</span> 本文）：酸素化の見方は2通りで、ECMO 流量を 1〜1.5 L/min まで下げて保てるかを見る方法と、流量を保って FDO₂ を下げる方法がある。この資料は後の方法で進める（15-2）／低い sweep（&lt;2 L/min）を許容できる PaCO₂ と呼吸仕事で耐えられるか／最後に FiO₂ 100% を15分間かけて ABG を取り PaO₂ のバッファを評価。<br>別の出典：抜去の目安＝FiO₂ 0.6以下、一回換気量 6 mL/kg PBW以下、駆動圧 15 cmH₂O以下（<span class="src vault">ICM2026</span>）／サポートが 30%未満なら離脱をトライ（<span class="src vault">ELSO2017</span>）。</p>
 </div>
 
 <p>最後に、人工呼吸器だけで支えられるかを試します。量規定なら一回換気量を 1 mL/kg ずつ 6 mL/kg まで戻し、各段でプラトー圧が 28 cmH₂O 以下に収まるか、圧規定なら合計の圧を 28 cmH₂O までにして一回換気量が 6 mL/kg まで増えるかを見ます。<span class="src ext src-m src-e">ELSO2021 Table 6</span></p>
@@ -12705,7 +12731,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   <div class="rbecmof19-stop">
     <p class="rbecmof19-stop-label">中止の目安（どの段でも）</p>
-    <p>各段で <span class="rbecmof19-unit">SpO₂ &gt; 92%</span>（または <span class="rbecmof19-unit">PaO₂ ≥ 70 mmHg</span>）を保てなければ → 中止して sweep を戻す</p>
+    <p>各段で <span class="rbecmof19-unit">SpO₂ &gt; 92%</span>（または <span class="rbecmof19-unit">PaO₂ ≥ 70 mmHg</span>）を保てなければ → 中止して、直前に下げたもの（FDO₂ か sweep）を戻す</p>
   </div>
 
   <div class="rbecmof19-check">
@@ -12731,13 +12757,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div></div>
 <figcaption class="fig-note"><b>血流量は下げずに保ったまま</b>、人工肺側のガスだけを段階的に切っていく。刻みと観察時間は ELSO2021 Table 7 による（FDO₂ は約20%刻みで 0.21 まで、sweep は 0.5〜1 L/min 刻みで 1 L/min まで、sweep off で2〜3時間以上）。途中で中止する目安は、本文と同じく SpO₂ &gt; 92%（または PaO₂ ≥ 70 mmHg）を保てないとき（ELSO2021 Table 7）。 略語：ECMO＝体外式膜型人工肺、ELSO＝体外式生命維持の国際学術団体、FDO₂＝人工肺に流すガスの酸素濃度、PaCO₂＝動脈血二酸化炭素分圧、PaO₂＝動脈血酸素分圧、PBW＝予測体重、Pplat＝プラトー圧、SpO₂＝経皮的酸素飽和度、VT＝一回換気量、VV＝静脈から脱血し静脈へ送血する方式。</figcaption>
 </figure>
-<p class="figread"><strong>図の読み方</strong> — 血流量は最後まで下げません（下げると回路に血栓ができ、失敗して戻すときに血栓のできた回路で再開することになる）。<span class="src ext src-m src-e">ELSO2021</span>途中で SpO₂（percutaneous oxygen saturation：経皮的酸素飽和度） 92%超（または PaO₂ 70 mmHg 以上）を保てなくなったら、中止して sweep を戻します。<span class="src ext src-m src-e">ELSO2021 Table 7</span></p></div><!--/lv-wrap-->
+<p class="figread"><strong>図の読み方</strong> — 血流量は最後まで下げません（下げると回路に血栓ができ、失敗して戻すときに血栓のできた回路で再開することになる）。<span class="src ext src-m src-e">ELSO2021</span>途中で SpO₂（percutaneous oxygen saturation：経皮的酸素飽和度） 92%超（または PaO₂ 70 mmHg 以上）を保てなくなったら、中止して、直前に下げたものを戻します。FDO₂ を下げている段なら FDO₂、sweep を下げている段なら sweep です。<span class="src ext src-m src-e">ELSO2021 Table 7</span></p></div><!--/lv-wrap-->
 
 <div class="box">
 <span class="label">3ステップの実務</span>
 <ul>
 <li><strong>FDO₂ を約20%刻みで 0.21 まで</strong>：各段で SpO₂ &gt; 92%（または PaO₂ ≥70 mmHg）を確認。血ガスは 0.21 に到達したときに必ず採る。FDO₂ を落とす段は「手間」ではなく安全装置で、いきなり sweep を切って SpO₂ &lt; 70% になった例が報告されています<span class="src vault">CHEST2021</span></li>
-<li><strong>sweep を下げる</strong>：0.5〜1 L/min 刻みで 1 L/min まで<span class="src ext">ELSO2021 Table 7</span></li>
+<li><strong>sweep を下げる</strong>：0.5〜1 L/min 刻みで 1 L/min まで。1段下げるごとに血ガスを採る<span class="src ext">ELSO2021 Table 7</span></li>
 <li><strong>sweep off</strong>：酸素流量計をゼロにし、ガス供給チューブをクランプする。観察は<strong>2〜3時間以上</strong><span class="src ext">ELSO2021 Table 7</span></li>
 <li><strong>判定</strong>：sweep off の間 ①PaO₂ ≥ 70 mmHg ②PaCO₂ と pH が許容範囲 ③呼吸努力が増えない、の3つが揃えば抜去へ。外れたときは ①酸素化 ②換気 ③努力のどれが足りないかで次の一手が変わる（図34）</li>
 <li>血流量は Step 1〜3 を通じて一度も下げない。流量を下げても酸素化の利得はなく、回路の血栓リスクだけが増えます<span class="src ext">ELSO2021</span></li>
@@ -13030,7 +13056,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
   <aside class="ecmob7-warning" aria-labelledby="ecmob7-warning-title">
     <p class="ecmob7-warning-title" id="ecmob7-warning-title">自発呼吸があると側孔から空気が入る</p>
     <p class="ecmob7-warning-detail"><strong>人工呼吸中：</strong>抜く瞬間に陽圧で保持</p>
-    <p class="ecmob7-warning-detail"><strong>抜管後：</strong>息止めか短時間の筋弛緩薬</p>
+    <p class="ecmob7-warning-detail"><strong>抜管後：</strong>息を止めてもらう（筋弛緩薬は気道確保と換気の準備があるときだけ）</p>
   </aside>
 </div>
 <!--pfx:ec35--><style id="pfx-ec-css">
@@ -13280,7 +13306,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <div class="box danger" data-level="basic">
 <span class="label">🚨 自発呼吸があると、側孔から空気が入ります</span>
-<p>静脈カニューレを抜くとき、患者に自発呼吸があると吸気時の胸腔内陰圧で側孔から空気が引き込まれます。<span class="src ext src-m src-e">ELSO2017</span>ECMO のカニューレは太く側孔も多いので、CV カテーテルとは入る量が違います。人工呼吸中に抜くなら<strong>抜く瞬間に陽圧をかけて保持</strong>します。抜管後の患者から抜くなら、息止めか短時間の筋弛緩薬を使います。</p>
+<p>静脈カニューレを抜くとき、患者に自発呼吸があると吸気時の胸腔内陰圧で側孔から空気が引き込まれます。<span class="src ext src-m src-e">ELSO2017</span>ECMO のカニューレは太く側孔も多いので、CV カテーテルとは入る量が違います。人工呼吸中に抜くなら<strong>抜く瞬間に陽圧をかけて保持</strong>します。抜管後の患者から抜くなら、声をかけて息を止めてもらい、その間に抜きます。短時間の筋弛緩薬を使う方法もありますが、呼吸が止まります。鎮静と気道確保、換気の準備ができる医師がそろっているときに限ります。</p>
 </div>
 
 <div class="tablewrap">
@@ -13290,7 +13316,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <tbody>
 <tr><td><strong>① 途中で覗く</strong><br><span style="font-size:.82rem;color:var(--muted)">最も多い</span></td><td><strong>15分間、手を離さない</strong>。「止まったか」を確認するために圧迫を緩めると、<strong>固まりかけた血栓を剥がして振り出しに戻ります</strong>。時計を見て15分測る。体感で判断しない</td></tr>
 <tr><td><strong>② 皮膚の穴を押さえている</strong></td><td>カニューレの経路は斜めなので、<strong>血管の穴は皮膚の穴より頭側（中枢側）にあります</strong>。皮膚の刺入部だけを押さえると血管孔が押さえられておらず、<strong>皮下に血液が溜まり続けます</strong>。皮膚の穴と、その1〜2cm頭側の両方を含めて圧迫する</td></tr>
-<tr><td><strong>③ 凝固能が戻っていない</strong></td><td>APTT、血小板、フィブリノゲンを<strong>抜く前に確認する</strong>。下の条件を満たさないなら、圧迫だけで抜かない</td></tr>
+<tr><td><strong>③ 凝固能が戻っていない</strong></td><td>APTT、血小板、フィブリノゲンを<strong>抜く前に確認する</strong>。戻っていなければ、圧迫だけで抜かない</td></tr>
 </tbody>
 </table>
 <p style="font-size:.78rem;color:var(--muted);margin:.3rem 0 0">略語：APTT＝活性化部分トロンボプラスチン時間。</p>

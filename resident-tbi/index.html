@@ -2545,7 +2545,7 @@ body.eh .eh-refs{border-top:0}
 }
 /* ===== /教育用HTMLの共通の殻 ===== */
 </style>
-<style id="look-css" data-v="1">
+<style id="look-css" data-v="2">
 /* 表、結論の一文、図の題、字の下限 */
 /* ---------- ① 表 ---------- */
 @media screen{
@@ -2626,6 +2626,11 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
   body main table[data-gx] > caption::after, body main tr[data-gx] > td:first-child::before, body main table.ca-why td::before, body main table.cardify td:not(:first-child)::before{font-size:12px}
   body.eh #rs-nav .eh-np b, body .eh-photo-note, body .lv-seg-n, body.eh .eh-chap-open + p::before{font-size:12px}
   body #rs-nav .lv2 .lv-syms.lv-syms.lv-syms.lv-syms, body #rs-nav .lv3 .lv-syms.lv-syms.lv-syms.lv-syms{font-size:12px}
+  /* 目次の章：右端の印（12px）の幅だけ右をあける。印に当たる長い項目だけが折り返し、ほかの項目は変わらない */
+  body #rs-nav a.lv2:has(> .lv-syms){padding-right:17px!important}
+  body #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:24px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms > .lv-sym + .lv-sym){padding-right:27px!important}
+  body.eh #rs-nav a.lv2:has(> .lv-syms){white-space:normal}
   body .lv-word[data-a]::after, body .lv-tab[data-a]::after{font-size:max(12px,.86em)}
   body table.key caption::before, body table.key td:not(:first-child)::before, body table.rs-cards td:not(:first-child)::before{font-size:12px}
 }
@@ -2653,7 +2658,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
     <div class="eh-brand"><span class="eh-brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span>聖路加国際病院 集中治療科</span></div>
     <p class="eh-hero-kicker">BEDSIDE MANUAL ｜ NEURO</p>
     <h1 id="top"><span style="display:inline-block">重症頭部外傷の</span><span style="display:inline-block">ICU管理</span><small>低血圧と低酸素を作らず、二次性脳損傷を防ぐ — 最初の数時間と手術から全身管理、回復期と予後まで</small></h1>
-    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-27</span></p>
+    <p class="eh-hero-meta"><span>対象：研修医・専攻医・看護師</span><span>最終更新 2026-12-30</span></p>
     <div class="eh-hero-btns">
       <a class="eh-btn eh-primary" href="#eh-intro">はじめから読む</a>
       <button class="eh-btn" type="button" id="rs-pdf">🖨 PDFを作成</button>
@@ -2729,8 +2734,8 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 <caption>全体の地図：重症頭部外傷の時間の流れ</caption>
 <thead><tr><th>時期</th><th>やること</th><th>詳しくは</th></tr></thead>
 <tbody>
-<tr><td data-label="時期">来院〜1時間</td><td data-label="やること">低血圧と低酸素を作らない（収縮期血圧110 mmHg以上、SpO₂ 94%以上）。GCS 8以下は挿管する。予防的な過換気はしない。CTを撮り、抗血栓薬を飲んでいれば中和を始める</td><td data-label="詳しくは"><a href="#rs-s1-1">§1-1</a>〜<a href="#rs-s1-3">§1-3</a>、<a href="#rs-s1-5">§1-5</a></td></tr>
-<tr><td data-label="時期">〜数時間</td><td data-label="やること">手術になる血腫かを脳神経外科と決める。受傷3時間以内で軽症から中等症（GCS 9〜15）ならトラネキサム酸を考える。重症（GCS 3〜8）では利益が示されていない。意識障害にCTの異常があればICPモニタを考える</td><td data-label="詳しくは"><a href="#rs-s1-4">§1-4</a>、<a href="#rs-s1-6">§1-6</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s2-2">頭蓋内圧管理 §2-2</a></td></tr>
+<tr><td data-label="時期">来院〜1時間</td><td data-label="やること">低血圧と低酸素を作らない（収縮期血圧110 mmHg以上、SpO₂ 94%以上）。GCS 8以下は挿管する。予防的な過換気はしない。CTを撮る。抗凝固薬を飲んでいて、命に関わる出血か緊急手術なら、中和を始める</td><td data-label="詳しくは"><a href="#rs-s1-1">§1-1</a>〜<a href="#rs-s1-3">§1-3</a>、<a href="#rs-s1-5">§1-5</a></td></tr>
+<tr><td data-label="時期">〜数時間</td><td data-label="やること">手術になる血腫かを脳神経外科と決める。受傷3時間以内で軽症から中等症（GCS 9〜15。軽症はCTで頭蓋内出血がある患者）ならトラネキサム酸を考える。重症（GCS 3〜8）では利益が示されていない。意識障害にCTの異常があればICPモニタを考える</td><td data-label="詳しくは"><a href="#rs-s1-4">§1-4</a>、<a href="#rs-s1-6">§1-6</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s2-2">頭蓋内圧管理 §2-2</a></td></tr>
 <tr><td data-label="時期">ICUの最初の数日</td><td data-label="やること">Tier zeroを整え、ICPは15〜25の帯で判断し、1段ずつ治療を上げる。悪化したら全身を測り直してCTを撮る</td><td data-label="詳しくは"><a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#s3">頭蓋内圧管理 §3</a></td></tr>
 <tr><td data-label="時期">同じ時期の全身管理</td><td data-label="やること">等張の輸液、狭い範囲のPaCO₂、発熱を作らない、Na、VTEの薬の開始、早い経腸栄養、人工呼吸器関連肺炎に備える</td><td data-label="詳しくは"><a href="#s2">§2</a></td></tr>
 <tr><td data-label="時期">ICPが落ち着いたら</td><td data-label="やること">治療を上の段から下げる。鎮静を切って診察し、モニタを抜く。抜管か気管切開かを決める。早期離床を始める</td><td data-label="詳しくは"><a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s3-9">頭蓋内圧管理 §3-9</a>、<a href="#rs-s3-1">§3-1</a>、<a href="#rs-s3-2">§3-2</a>、<a href="#rs-s3-5">§3-5</a></td></tr>
@@ -2738,7 +2743,7 @@ body main figure:has(> figcaption.fig-ttl):not(:has(> figcaption.fig-note)){padd
 </tbody>
 </table>
 </div>
-<p class="rd-note">略語：CT＝コンピュータ断層撮影、GCS＝Glasgow Coma Scale、ICP＝頭蓋内圧、PaCO₂＝動脈血二酸化炭素分圧、PSH＝発作性交感神経過活動、SpO₂＝経皮的動脈血酸素飽和度、VTE＝静脈血栓塞栓症。</p>
+<p class="rd-note">略語：CT＝コンピュータ断層撮影、GCS＝Glasgow Coma Scale、ICP＝頭蓋内圧、PaCO₂＝動脈血二酸化炭素分圧、PSH＝発作性交感神経過活動、SpO₂＝経皮的動脈血酸素飽和度、VTE＝静脈血栓塞栓症。Tierは頭蓋内圧を下げる治療の段です。zeroは全員に行う土台の管理で、1から3へ順に強くなります。</p>
 </section>
 
 <section class="rd eh-chap" data-part="1">
@@ -3524,9 +3529,9 @@ figure .tbir-plot svg { display:block; width:100%; height:100%; max-width:none;
 })();
 </script><figcaption class="fig-note">90 mmHgに折れ目はなく、血圧が高いほど死亡が少ない。</figcaption></figure>
 <p>出血している外傷では、止血までの血圧を低めに保つ方法（収縮期血圧80〜90 mmHg）があります。欧州の外傷の指針は、これを脳損傷の所見がない患者に限っています。重症頭部外傷（GCS 8以下）では、平均動脈圧80 mmHg以上を保つよう勧めています。<span class="src ext src-m src-e">欧州外傷指針 2023</span></p>
-<p>GCS 8以下か強い不穏、気道の反射の消失があれば、早く挿管します。GCSが8より高くても、胸や腹の損傷を伴えば挿管を考えます。<span class="src ext src-m src-e">TQIP 2024</span>挿管のときは頸椎を守ります。アリゾナ州で病院前の指針（低酸素を防ぐ、過換気を防いで直す、低血圧を防ぐ）を広めた研究では、全体の生存退院は変わりませんでした（調整OR 1.06、95%CI 0.93〜1.21）。重症の群では2倍（2.03、1.52〜2.72）、重症で挿管された群では3倍（3.14、1.65〜5.98）でした（図2）。<span class="src ext src-m src-e">EPIC 2019</span></p>
+<p>GCS 8以下か強い不穏、気道の反射の消失があれば、早く挿管します。GCSが8より高くても、胸や腹の損傷を伴えば挿管を考えます。<span class="src ext src-m src-e">TQIP 2024</span>挿管のときは頸椎を守ります。アリゾナ州で病院前の指針（低酸素を防ぐ、過換気を防いで直す、低血圧を防ぐ）を広めた研究では、全体の生存退院は変わりませんでした（調整OR 1.06、95%CI 0.93〜1.21）。重症の群では2倍（2.03、1.52〜2.72）、重症で挿管された群では3倍（3.14、1.65〜5.98）でした（図2）。最重症の群では差が示されていません。指針を広める前と後を比べた研究なので、指針の効果と言い切ることはできません。<span class="src ext src-m src-e">EPIC 2019</span></p>
 <div class="rd lv-wrap" data-level="expert"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
-<figcaption class="fig-ttl"><span class="fig-no">図2</span><span class="fig-sep"><span hidden>. </span></span>病院前の指針（EPIC）は、全体では変わらず、重症ほど効いた。</figcaption>
+<figcaption class="fig-ttl"><span class="fig-no">図2</span><span class="fig-sep"><span hidden>. </span></span>病院前の指針（EPIC）は、全体では変わらず、重症の群で生存退院が多かった。</figcaption>
 <style id="cx-icpy8">.icpy8 {
   display: grid;
   min-width: 0;
@@ -4008,8 +4013,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tbody>
 <tr><td>びまん性損傷 I</td><td>見える異常がない</td></tr>
 <tr><td>びまん性損傷 II</td><td>脳底槽は見える。正中偏位0〜5 mm。25 cm³を超える高吸収か混合吸収の病変がない</td></tr>
-<tr><td>びまん性損傷 III（腫脹）</td><td>脳底槽が圧排されているか消えている。正中偏位0〜5 mm</td></tr>
-<tr><td>びまん性損傷 IV（偏位）</td><td>正中偏位が5 mmを超える</td></tr>
+<tr><td>びまん性損傷 III（腫脹）</td><td>脳底槽が圧排されているか消えている。正中偏位0〜5 mm。25 cm³を超える高吸収か混合吸収の病変がない</td></tr>
+<tr><td>びまん性損傷 IV（偏位）</td><td>正中偏位が5 mmを超える。25 cm³を超える高吸収か混合吸収の病変がない</td></tr>
 <tr><td>取り除いた占拠性病変（V）</td><td>手術で取り除いた病変</td></tr>
 <tr><td>取り除いていない占拠性病変（VI）</td><td>25 cm³を超える高吸収か混合吸収の病変で、取り除いていないもの</td></tr>
 </tbody>
@@ -5045,8 +5050,8 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s1-6">1-6. トラネキサム酸</h3>
 <p class="rd-lead rd-one">CRASH-3は、受傷3時間以内の頭部外傷9,127例でトラネキサム酸と偽薬を比べました。</p>
-<p data-lead-rest="1">主要評価項目の頭部外傷関連死は18.5%対19.8%で、差は示されませんでした（RR 0.94、95%CI 0.86〜1.02）。軽症から中等症（GCS 9〜15）では減りました（RR 0.78、95%CI 0.64〜0.95、図5）。<span class="src vault src-m src-e">CRASH-3 Lancet2019</span></p>
-<p>GCS 3と両側散瞳の患者を除いた感度解析では、RR 0.89（95%CI 0.80〜1.00）でした。血管が詰まる合併症（RR 0.98）とけいれん（RR 1.09）は増えませんでした。<span class="src vault src-m src-e">CRASH-3 Lancet2019</span>投与は1 gを10分で入れ、続いて1 gを8時間で入れます。時間は来院からではなく受傷から数えます。3時間を超えたら、この試験は投与を支持しません。重症（GCS 3〜8）では利益が示されていません。主要評価項目が試験の途中で変わった経緯も知っておきます。</p>
+<p data-lead-rest="1">主要評価項目の頭部外傷関連死は18.5%対19.8%で、差は示されませんでした（RR 0.94、95%CI 0.86〜1.02）。軽症から中等症（GCS 9〜15）では減りました（RR 0.78、95%CI 0.64〜0.95、図5）。GCS 13〜15の患者は、CTで頭蓋内出血があるときだけが対象でした。<span class="src vault src-m src-e">CRASH-3 Lancet2019</span></p>
+<p>GCSが3か、両側の瞳孔が光に反応しない患者を除いた感度解析では、RR 0.89（95%CI 0.80〜1.00）でした。血管が詰まる合併症（RR 0.98）とけいれん（RR 1.09）は増えませんでした。<span class="src vault src-m src-e">CRASH-3 Lancet2019</span>投与は1 gを10分で入れ、続いて1 gを8時間で入れます。時間は来院からではなく受傷から数えます。3時間を超えたら、この試験は投与を支持しません。重症（GCS 3〜8）では利益が示されていません。主要評価項目が試験の途中で変わった経緯も知っておきます。</p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図5</span><span class="fig-sep"><span hidden>. </span></span>CRASH-3：トラネキサム酸は全体では差がなく、軽症〜中等症で頭部外傷関連死が減った。</figcaption>
 <style id="cx-icpx7">.icpx7 {
@@ -5420,7 +5425,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
     <div class="icpx7-plot-grid icpx7-plot-row icpx7-plot-sensitivity">
       <div class="icpx7-row-text">
-        <p class="icpx7-name">感度解析：<wbr>全体から GCS 3 と両側散瞳を除く</p>
+        <p class="icpx7-name">感度解析：<wbr>全体から GCS 3 か両側の対光反射消失を除く</p>
         <p class="icpx7-estimate">0.89（0.80〜1.00）</p>
       </div>
       <div class="icpx7-track">
@@ -6230,6 +6235,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-s2-2">2-2. 換気</h3>
 <p class="rd-lead rd-one">ICPが上がっていなければ、脳損傷のない患者と同じ肺保護換気でかまいません。</p>
 <p data-lead-rest="1">目標はPaO₂（動脈血酸素分圧）80〜120 mmHgとPaCO₂ 35〜45 mmHgです。ICPクライシスの間はPaCO₂を35〜38に狭め、呼吸回数で保ちます（図8）。<span class="src vault src-m">ESICM 2020</span><span class="src vault src-m src-e">Viarasilpa 2025</span></p>
+<p>ICPクライシスは、ICPの高い状態が続いて治療の段を上げている間のことです。22 mmHgという1本の線ではなく、15〜25の帯と波形と持続時間で判断します（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s3-3">頭蓋内圧管理 §3-3</a>）。</p>
 <p>ESICMのコンセンサス（36推奨）の「強い推奨」は合意率85%超という意味で、その多くはエビデンスがありません。<span class="src vault src-m src-e">ESICM 2020</span>肺保護換気は許容的高CO₂血症を伴いやすい一方、ICPクライシスではPaCO₂の上昇がそのままICPに響きます。一回換気量は下げてもPaCO₂は狭い範囲に保ち、そのぶん呼吸回数で補います。<span class="src vault src-m src-e">Viarasilpa 2025</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図8</span><span class="fig-sep"><span hidden>. </span></span>脳損傷の換気の目標。</figcaption>
@@ -6435,9 +6441,10 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <figcaption class="fig-note">一回換気量は下げても、PaCO₂ は狭く保つ。</figcaption>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ESICM 2020、Viarasilpa 2025 をもとに作図。略語：ICP＝intracranial pressure（頭蓋内圧）、PaCO₂＝動脈血二酸化炭素分圧、PaO₂＝動脈血酸素分圧</p>
-<p class="figread"><strong>図の読み方</strong> — ICP クライシスの間は、下の濃い帯まで PaCO₂ の幅を狭めます。下げた一回換気量のぶんは、呼吸回数で補います。</p></div><!--/lv-wrap-->
+<p class="figread"><strong>図の読み方</strong> — ICP クライシスの間は、下の濃い帯まで PaCO₂ の幅を狭めます。下げた一回換気量のぶんは、呼吸回数で補います。脳の酸素を測っていない患者では、ACS TQIPがPaO₂ 100 mmHg超を避けるとしています（§1-2の表1）。</p></div><!--/lv-wrap-->
 
-<p>PEEP（positive end-expiratory pressure：呼気終末陽圧）を1 cmH₂O上げたときのICPの上昇は平均+0.118 mmHg（95%CI 0.046〜0.189）、CPPの低下は−0.177 mmHgでした。5 cmH₂O上げても、臨床的に意味のある差（ICP 2 mmHg、CPP 5 mmHg）に届きません（GRADE low）。リクルートできる肺ではICPがむしろ下がり（−0.200/cmH₂O）、リクルートできない肺では上がります（+0.480/cmH₂O、図9）。<span class="src vault src-m src-e">PEEP-ICP MA 2026</span>PEEPは肺の状態で決め、上げたあとにICPを追います。</p>
+<p>PEEP（positive end-expiratory pressure：呼気終末陽圧）を上げると、胸の中の圧が上がります。頭から胸へ戻る静脈血の逃げ道が狭くなるので、ICPは上がる向きに動きます（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s1-2">頭蓋内圧管理 §1-2</a>）。ただし実際の上がり幅は小さく、つぶれた肺胞が開く肺（リクルートできる肺）では下がることもあります。</p>
+<p>数字で見ると、PEEPを1 cmH₂O上げたときのICPの上昇は平均+0.118 mmHg（95%CI 0.046〜0.189）、CPPの低下は−0.177 mmHgでした。5 cmH₂O上げても、臨床的に意味のある差（ICP 2 mmHg、CPP 5 mmHg）に届きません（GRADE low）。リクルートできる肺ではICPがむしろ下がり（−0.200/cmH₂O）、リクルートできない肺では上がります（+0.480/cmH₂O、図9）。<span class="src vault src-m src-e">PEEP-ICP MA 2026</span>PEEPは肺の状態で決め、上げたあとにICPを追います。</p>
 <div class="rbicp-calc" id="rbicp-peep">
 <div class="lv-wrap" data-level="expert"><p class="rbicp-calc-h">PEEPを上げたときのICPとCPPの変化の目安</p>
 <div class="rbicp-howto"><b>使い方</b>PEEPを何cmH₂O上げるかをスライダーで動かすと、メタ解析の「1 cmH₂Oあたりの変化」に掛けた値が出ます。上の2行は全体の平均、下の2行は肺がリクルートできるかで分けた値です。臨床的に意味のある差の目安（ICP 2 mmHg、CPP 5 mmHg）を超えた行に印が付きます。係数を直線で延ばした目安なので、実際にはPEEPを上げたあとにICPを追って確かめます。</div>
@@ -7029,8 +7036,10 @@ figure.fig.cx-fig svg{filter:none !important}
 <p class="rd-note">予防的低体温の2つのRCTは<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s3-6">頭蓋内圧管理 §3-8</a>の表17。体温管理の機器の選び方（フィードバック制御と深部温とシバリング）は<a href="https://hiro-oka.github.io/icu-masterclass/resident-post-arrest/#rs-s5-4">心停止後ケア §5-4</a>が正本です。</p>
 
 <h3 id="rs-s2-4">2-4. 輸血と血糖</h3>
-<p class="rd-lead rd-one">脳損傷の輸血の閾値は、2つの大きな試験で結果が割れています。</p>
-<p data-lead-rest="1">頭部外傷だけのHEMOTIONでは、Hb 10以下で輸血しても転帰不良は有意に減りませんでした。頭部外傷を含む急性脳損傷のTRAINでは、Hb 9未満で輸血した群の転帰不良が10ポイント少なくなりました（表4）。<span class="src ext src-m">HEMOTION 2024</span><span class="src ext src-m src-e">TRAIN 2024</span></p>
+<p class="rd-lead rd-one">Hb 7 g/dLを下回らせません。</p>
+<p data-lead-rest="1">7〜9 g/dLで輸血するかは、2つの大きな試験で結果が割れています（表4）。<span class="src ext src-m">HEMOTION 2024</span><span class="src ext src-m src-e">TRAIN 2024</span></p>
+<div class="rd lv-wrap" data-level="basic"><p>どちらの試験も、控えめに輸血する群ではHb 7 g/dL前後まで下がったら輸血しました。7 g/dLを下回ったまま待つ方法は試していません。ACS TQIP 2024も7 g/dL以上を目標にしています（図10）。<span class="src ext src-m src-e">TQIP 2024</span>7〜9 g/dLの患者では、脳の酸素が足りない所見（PbtO₂の低下、進行する虚血）と心臓の虚血があるかを見ます。あれば、高めの閾値を個別に考えて指導医と相談します。<span class="src ext src-m src-e">Blot ICM2025</span></p></div><!--/lv-wrap-->
+<p>頭部外傷だけのHEMOTIONでは、Hb 10以下で輸血しても転帰不良は有意に減りませんでした。頭部外傷を含む急性脳損傷のTRAINでは、Hb 9未満で輸血した群の転帰不良が10ポイント少なくなりました。<span class="src ext src-m">HEMOTION 2024</span><span class="src ext src-m src-e">TRAIN 2024</span></p>
 <div class="rd lv-wrap" data-level="expert"><div class="tablewrap">
 <table class="wide rs-cards tb">
 <caption>表4｜急性脳損傷の輸血の閾値の試験</caption>
@@ -7043,10 +7052,10 @@ figure.fig.cx-fig svg{filter:none !important}
 </tbody>
 </table>
 </div>
-<p class="rd-note">略語：ARDS＝急性呼吸窮迫症候群、CI＝信頼区間、Hb＝ヘモグロビン、ICM＝Intensive Care Medicine、ICU＝集中治療室、RCT＝ランダム化比較試験、RR＝相対リスク。転帰不良の定義は試験で違います（HEMOTIONは患者ごとの見込みに合わせた基準、TRAINはGOSE 1〜5）。統合解析のRRは、Hb 7以上を保つ群の転帰良好を、Hb 9以上を保つ群と比べたものとして読めますが、抄録は向きを明記していません。</p></div><!--/lv-wrap-->
-<p>TRAINの頭部外傷の475例に絞った解析でも、転帰不良はHb 9未満で輸血した群で少なくなりました（58.5%対67.4%、RR 0.86、95%CI 0.75〜1.00）。ただし1例の違いで有意でなくなる強さで（fragility index 1）、著者らは慎重な解釈を求めています。<span class="src ext src-m src-e">TRAIN-TBI 2026</span></p>
-<p>どちらの試験も、Hb 7 g/dLを下回らせないことは共通です（図10）。その上の7〜9 g/dLで輸血するかは決着しておらず、ACS TQIP 2024は7 g/dL以上を目標にしています。<span class="src ext src-m src-e">TQIP 2024</span>脳の酸素が足りない所見（PbtO₂の低下、進行する虚血）がある患者、心臓の虚血がある患者では、高めの閾値を個別に考えます。<span class="src ext src-m src-e">Blot ICM2025</span></p>
-<p>HEMOTIONの二次解析（742例）は、多発外傷を3つの定義で分けました。頭蓋外損傷＋ISS（Injury Severity Score：外傷重症度スコア）15超と、頭蓋外の緊急手術と脊髄損傷です。どの定義でも、輸血の閾値の効果との交互作用は認められませんでした。頭蓋外の緊急手術を受けた患者の感度分析だけで、比例オッズOR 0.53（交互作用p=0.02）という信号が出ています。主要解析は陰性なので、この信号だけで閾値は上げません。<span class="src vault src-m src-e">HEMOTION 2次解析 2026</span></p>
+<p class="rd-note">略語：ARDS＝急性呼吸窮迫症候群、CI＝信頼区間、Hb＝ヘモグロビン、ICM＝Intensive Care Medicine、ICU＝集中治療室、RCT＝ランダム化比較試験、RR＝相対リスク。転帰不良の定義は試験で違います（HEMOTIONは患者ごとの見込みに合わせた基準、TRAINはGOSE 1〜5）。統合解析のRRは、抄録の結論から見て、1より小さいほどHb 9以上を保つ群に良い向きです。どちらの群を分母にしたかは、抄録に書かれていません。</p></div><!--/lv-wrap-->
+<div class="rd lv-wrap" data-level="expert"><p>TRAINの頭部外傷の475例に絞った解析でも、転帰不良はHb 9未満で輸血した群で少なくなりました（58.5%対67.4%、RR 0.86、95%CI 0.75〜1.00）。ただし1例の違いで有意でなくなる強さで（fragility index 1）、著者らは慎重な解釈を求めています。<span class="src ext src-m src-e">TRAIN-TBI 2026</span></p>
+
+<p>HEMOTIONの二次解析（742例）は、多発外傷を3つの定義で分けました。頭蓋外損傷＋ISS（Injury Severity Score：外傷重症度スコア）15超と、頭蓋外の緊急手術と脊髄損傷です。どの定義でも、多発外傷があるかどうかで輸血の閾値の効果が変わるとは示されませんでした（交互作用なし）。頭蓋外の緊急手術を受けた患者の感度分析だけで、比例オッズOR 0.53（交互作用p=0.02）という信号が出ています。主要解析は陰性なので、この信号だけで閾値は上げません。<span class="src vault src-m src-e">HEMOTION 2次解析 2026</span></p></div><!--/lv-wrap-->
 <p>血糖は110〜180 mg/dLに保ちます（ACS TQIP 2024の表は100〜180）。110未満の厳格な管理は、脳の細胞外のブドウ糖を枯渇させて代謝危機を増やします。<span class="src vault src-m src-e">Viarasilpa 2025</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図10</span><span class="fig-sep"><span hidden>. </span></span>重症頭部外傷の輸血と血糖の目標。</figcaption>
@@ -7238,8 +7247,12 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 
 <h3 id="rs-s2-5">2-5. Naと多尿</h3>
 <p class="rd-lead rd-one">低Na血症が急に進むと、脳浮腫とけいれんとICPの上昇が起こります。</p>
-<p data-lead-rest="1">脳損傷では尿浸透圧より浸透圧の高い液を選びます。Naを含まない水を減らし、高張食塩水を使います。<span class="src vault src-m src-e">ICM2019 脳と腎</span></p>
-<p>神経ICUの低Na血症は、ADH（抗利尿ホルモン）が不適切に出るSIADH（syndrome of inappropriate antidiuretic hormone secretion：抗利尿ホルモン不適合分泌症候群）と、Naを失って循環血液量が減るCSW（cerebral salt wasting：脳性塩類喪失）のどちらかで起こります。どちらにも安全な第一選択が上の「Naを含まない水を減らし、高張食塩水を使う」で、高張食塩水はNaと容量の両方を与えるのでCSWの循環血液量を減らしません（図11）。CSWを輸液の総量で制限すると、循環血液量が減って脳灌流が落ちます。<span class="src vault src-m src-e">ICM2019 脳と腎</span>尿浸透圧が高いときは、生食でも自由水を足していることになります（脱塩）。<span class="src vault src-m src-e">ICM2019 脳と腎</span></p>
+<p data-lead-rest="1">血液が薄まると、水が脳の細胞へ移って脳がむくむからです。</p>
+<p>神経ICUの低Na血症では、まず2つの道すじを考えます。1つは、水が体に余って血液が薄まる道です。ADH（抗利尿ホルモン）が不適切に出て、尿に出るはずの水が体に戻ります。これをSIADH（syndrome of inappropriate antidiuretic hormone secretion：抗利尿ホルモン不適合分泌症候群）と呼びます。もう1つは、Naが水と一緒に尿へ失われて、循環血液量が減る道です。これをCSW（cerebral salt wasting：脳性塩類喪失）と呼びます（図11）。<span class="src vault src-m src-e">ICM2019 脳と腎</span></p>
+<div class="rd lv-wrap" data-level="basic"><p>最初の手は、どちらでも同じです。Naを含まない水（5%ブドウ糖液や、胃管から入れる水など）を減らし、高張食塩水を使います。高張食塩水はNaと容量の両方を与えるので、CSWでも循環血液量を減らしません。<span class="src vault src-m src-e">ICM2019 脳と腎</span></p>
+<p>減らすのはNaを含まない水で、輸液の総量ではありません。CSWを輸液の総量で制限すると、循環血液量が減って脳灌流が落ちます。<span class="src vault src-m src-e">ICM2019 脳と腎</span></p></div><!--/lv-wrap-->
+<p>入れる液は、尿より濃いものを選ぶのが目安です。尿が生食より濃い患者に生食を入れると、塩は濃い尿に出て、水が体に残ります（脱塩）。例えば尿浸透圧が600 mOsm/kgなら、生食（308）を入れてもNaは下がりえます。<span class="src vault src-m src-e">ICM2019 脳と腎</span></p>
+<p>頭部外傷がある患者の低Na血症は、症状が軽くても急いで治す対象です（<a href="https://hiro-oka.github.io/icu-masterclass/resident-hyponatremia/#rs-s4-1">低ナトリウム血症 §4-1</a>）。ただし、速く上げすぎても脳を傷めます。指示を書く前に、高張食塩水の量（<a href="https://hiro-oka.github.io/icu-masterclass/resident-hyponatremia/#rs-s4-2">§4-2</a>）と24時間で上げてよい幅（<a href="https://hiro-oka.github.io/icu-masterclass/resident-hyponatremia/#rs-s5-3">§5-3</a>）を指導医と確かめます。低血圧や低血糖を伴うときは副腎不全も疑います。強く疑うときは朝を待たずに採血し、治療を遅らせません（<a href="https://hiro-oka.github.io/icu-masterclass/resident-hyponatremia/#rs-s3-5">§3-5</a>）。</p>
 <p>TBI後の多尿では、中枢性尿崩症と、マンニトールや高張食塩水による浸透圧利尿と輸液負荷の解除を鑑別します。尿量と尿浸透圧と血清Naをそろえて見ます。「多尿＝尿崩症」と決めつけず、直近の浸透圧利尿薬の投与を確かめます。<span class="src vault src-m src-e">ICM2019 脳と腎</span></p>
 <div class="rd lv-wrap" data-level="basic"><figure id="tbir-11" class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図11</span><span class="fig-sep"><span hidden>. </span></span>脳損傷の低Na血症は、SIADHでもCSWでも同じ第一選択から：Naを含まない水を減らし、高張食塩水を使う。</figcaption>
@@ -7679,7 +7692,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 </script>
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：ICM2019 脳と腎 をもとに作図。略語：ADH＝抗利尿ホルモン、CSW＝脳性塩類喪失、Na＝ナトリウム、SIADH＝抗利尿ホルモン不適合分泌症候群、TBI＝外傷性脳損傷</p>
-<p class="figread"><strong>図の読み方</strong> — 2つの原因は見分けにくくても、矢印が合流する先の手はどちらにも安全です。赤い点線のとおり、CSW を輸液の総量で制限すると脳灌流が落ちます。下の多尿は、3つを並べて鑑別します。</p>
+<p class="figread"><strong>図の読み方</strong> — 2つの原因は見分けにくくても、矢印が合流する先の最初の手はどちらでも同じです。赤い点線のとおり、CSW を輸液の総量で制限すると脳灌流が落ちます。下の多尿は、3つを並べて鑑別します。</p>
 
 <p class="rd-note">SIADとCSWの見分け方と脳損傷の低Na血症の治療は<a href="https://hiro-oka.github.io/icu-masterclass/resident-hyponatremia/#rs-s8-1">低ナトリウム血症 §8-1</a>と<a href="https://hiro-oka.github.io/icu-masterclass/resident-hyponatremia/#rs-s3-8">§3-8</a>、高Na血症と尿崩症は<a href="https://hiro-oka.github.io/icu-masterclass/resident-electrolytes/#rs-s2-5">電解質と酸塩基 §2-5</a>が正本です。</p></div><!--/lv-wrap-->
 
@@ -7965,13 +7978,13 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <caption>表5｜薬によるVTE予防の開始時期（ACS TQIP 2024）</caption>
 <thead><tr><th>患者</th><th>開始の目安</th><th>条件</th></tr></thead>
 <tbody>
-<tr><td data-label="患者">手術をしない、危険の低い頭部外傷</td><td data-label="開始の目安">受傷24時間以内</td><td data-label="条件">撮り直したCTで頭蓋内の損傷が広がっていない</td></tr>
-<tr><td data-label="患者">手術をしない、危険が中等度か高い頭部外傷</td><td data-label="開始の目安">受傷24〜48時間</td><td data-label="条件">同上</td></tr>
+<tr><td data-label="患者">手術をしない、出血が広がる危険の低い頭部外傷</td><td data-label="開始の目安">受傷24時間以内</td><td data-label="条件">撮り直したCTで頭蓋内の損傷が広がっていない</td></tr>
+<tr><td data-label="患者">手術をしない、出血が広がる危険が中等度か高い頭部外傷</td><td data-label="開始の目安">受傷24〜48時間</td><td data-label="条件">同上</td></tr>
 <tr><td data-label="患者">開頭か減圧開頭の後</td><td data-label="開始の目安">術後24〜48時間に始めるか再開することを考える</td><td data-label="条件">術後のCTで出血が安定している</td></tr>
 </tbody>
 </table>
 </div>
-<p class="rd-note">略語：CT＝コンピュータ断層撮影、ICP＝頭蓋内圧、VTE＝静脈血栓塞栓症。危険の高さは出血が広がる危険で、修正Berne-Norwood基準の中等度は、8 mmを超える硬膜下血腫か硬膜外血腫、2 cmを超える挫傷か脳室内出血、1つの脳葉に複数の挫傷、散在するくも膜下出血、24時間での進行です。高い危険は、ICPモニタの留置、開頭、72時間での進行です。</p>
+<p class="rd-note">略語：CT＝コンピュータ断層撮影、ICP＝頭蓋内圧、VTE＝静脈血栓塞栓症。危険の高さは修正Berne-Norwood基準で分けます。中等度は、8 mmを超える硬膜下血腫か硬膜外血腫、2 cmを超える挫傷か脳室内出血、1つの脳葉に複数の挫傷、散在するくも膜下出血、24時間での進行です。高い危険は、ICPモニタの留置、開頭、72時間での進行です。</p>
 <p>入院したら全員に機械的な予防を始めます。薬は、未分画ヘパリンより低分子量ヘパリンが勧められています。薬を始めない日が1日延びるごとにVTEは増えます。<span class="src ext src-m src-e">TQIP 2024</span>HEMOTIONでは、VTEは両群とも8.4%に起きました。<span class="src ext src-m src-e">HEMOTION 2024</span></p>
 <p class="rd-note">低分子量ヘパリンの用量と腎機能での調整は<a href="https://hiro-oka.github.io/icu-masterclass/resident-anticoagulation/#rs-s2-7">抗凝固・VTE予防・HIT §2-7</a>に書いています。</p>
 
@@ -9340,7 +9353,7 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-s3-4">3-4. 抗血栓薬の再開</h3>
 <p class="rd-note">ここは治療量の抗血栓薬の話です。VTEの予防量は<a href="#rs-s2-7">§2-7</a>。</p>
 <p class="rd-lead rd-one">心房細動で抗凝固中に外傷を受けた高齢者では、外傷性脳挫傷後の再開率が41%と大腿骨頸部骨折（ほぼ全例）より際立って低く、再開までは1〜6か月かけて個別に判断されていました。<span class="src vault src-m src-e">Liu JClinPharmacol2015</span></p>
-<p>65歳以上10,782例の後ろ向き解析では、脳挫傷後のワルファリン再開は1か月で26%、1年で47%でした。再開群では血栓症が減り、出血イベントは増えたものの脳出血は増えませんでした。<span class="src vault src-m src-e">Albrecht 2014</span>再開しないことを既定にせず、時期を決めて話し合います。</p>
+<p>65歳以上10,782例の後ろ向き解析では、頭部外傷で入院した後にワルファリンを使っていた割合は、退院後1か月目で26%、12か月目で47%でした。使っていた時期には血栓症が減り、出血イベントは増えたものの脳出血は増えませんでした。<span class="src vault src-m src-e">Albrecht 2014</span>再開しないことを既定にせず、時期を決めて話し合います。</p>
 <p>ACS TQIP 2024は、抗凝固薬は血栓と出血の危険に応じて受傷14〜90日までに再開を考え、抗血小板薬は早ければ4日から再開できるとしています（図16）。<span class="src ext src-m src-e">TQIP 2024</span>機械弁のように血栓の危険が高い患者ほど早く、脳神経外科と撮り直したCTを見て時期を決めます。</p>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図16</span><span class="fig-sep"><span hidden>. </span></span>抗血栓薬を再開する時期：抗血小板薬は早ければ4日、抗凝固薬は14〜90日のあいだに危険に応じて。</figcaption>
@@ -9658,32 +9671,32 @@ figure.fig.cx-fig svg{filter:none !important}</style>
     </section>
 
     <section class="icpx16-panel" aria-labelledby="icpx16-observed">
-      <p class="icpx16-panel-title" id="icpx16-observed">実際の再開<span class="icpx16-cohort">（65歳以上 10,782例、ワルファリン）</span></p>
+      <p class="icpx16-panel-title" id="icpx16-observed">実際の使用<span class="icpx16-cohort">（65歳以上 10,782例、ワルファリン）</span></p>
       <div class="icpx16-chart" role="group" aria-labelledby="icpx16-chart-title">
-        <p class="icpx16-chart-title" id="icpx16-chart-title">再開した割合（%）</p>
+        <p class="icpx16-chart-title" id="icpx16-chart-title">使っていた割合（%）</p>
         <div class="icpx16-chart-series">
-          <div class="icpx16-chart-item" role="img" aria-label="1か月 26%">
+          <div class="icpx16-chart-item" role="img" aria-label="退院後1か月目 26%">
             <div class="icpx16-bar-track" aria-hidden="true">
               <div class="icpx16-bar icpx16-bar-month"><span class="icpx16-value">26%</span></div>
             </div>
-            <span class="icpx16-period" aria-hidden="true">1か月</span>
+            <span class="icpx16-period" aria-hidden="true">1か月目</span>
           </div>
-          <div class="icpx16-chart-item" role="img" aria-label="1年 47%">
+          <div class="icpx16-chart-item" role="img" aria-label="退院後12か月目 47%">
             <div class="icpx16-bar-track" aria-hidden="true">
               <div class="icpx16-bar icpx16-bar-year"><span class="icpx16-value">47%</span></div>
             </div>
-            <span class="icpx16-period" aria-hidden="true">1年</span>
+            <span class="icpx16-period" aria-hidden="true">12か月目</span>
           </div>
         </div>
       </div>
-      <p class="icpx16-result">再開群：血栓症が減り、出血イベントは増えたが、脳出血は増えなかった</p>
+      <p class="icpx16-result">使っていた時期：血栓症が減り、出血イベントは増えたが、脳出血は増えなかった</p>
     </section>
   </div>
 </div>
 
 </figure>
 <p style="font-size:.85rem;color:var(--muted);margin:.3rem 0 0">出典：TQIP 2024、Albrecht 2014 をもとに作図。略語：CT＝コンピュータ断層撮影</p>
-<p class="figread"><strong>図の読み方</strong> — 上の帯が再開を考える時期で、抗凝固薬は血栓の危険が高いほど左の早い側に寄せます。右下のとおり、実際の再開は1年でも半分に届かないので、再開しないことを既定にしません。</p>
+<p class="figread"><strong>図の読み方</strong> — 上の帯が再開を考える時期で、抗凝固薬は血栓の危険が高いほど左の早い側に寄せます。右下のとおり、退院後12か月目に使っていた患者は半分に届きません。再開しないことを既定にしません。</p>
 
 
 <h3 id="rs-s3-5" data-level="basic">3-5. 意識の回復とリハビリテーション</h3>
@@ -10235,7 +10248,19 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <h3 id="rs-s4-1" data-level="basic">4-1. 症状から引く</h3>
 <p class="rd-lead rd-one">どの症状でも、最初の一手は「数字か所見を確かめる」です。</p>
 <p data-lead-rest="1">薬はその後です（表7）。</p>
-<p>ただし、新しい瞳孔不同のように脳ヘルニアを疑う所見では、確認で治療を遅らせません。確かめるのは表7の項目だけにして、CTを待たずに治療を始めます。<span class="src ext src-m src-e">SIBICC 2019</span></p>
+<p>ただし、前になかった瞳孔の左右差は脳ヘルニアの始まりかもしれません。確認で治療を遅らせず、次の3つをほぼ同時に進めます。<span class="src ext src-m src-e">SIBICC 2019</span></p>
+<ul>
+<li>人を呼ぶ：集中治療医と脳神経外科に連絡します</li>
+<li>確かめる：左右を測り直し、散瞳薬を使ったかと眼の病気の既往を見ます</li>
+<li>治療を始める：脳ヘルニアを疑えば、CTを待たずにTier 1を始めて緊急CTへ進みます</li>
+</ul>
+<p>表7の下半分には、頭蓋内圧の資料で習う言葉が出てきます。先に意味だけ押さえます。</p>
+<ul>
+<li>Tier（治療の段）：Tier zeroは全員に行う土台の管理で、頭の位置、鎮痛と鎮静、PaCO₂、体温、Naなどを整えます。Tier 1はその上に足す最初の治療です。高浸透圧薬（マンニトールか高張食塩水）と深い鎮静、EVDがあれば髄液の排出が代表で、患者に合わせて選びます（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s3-1">頭蓋内圧管理 §3-2</a>、<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s3-4">§3-6</a>）</li>
+<li>EVD（脳室ドレーン）：脳室に入れて髄液を外へ出す管で、ICPも測れます。髄液を流している間の値は、脳室の圧ではなく点滴筒の高さに近くなります。排液側を閉じて（クランプ）測り直すのはこのためです（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s2-1">§2-1</a>）</li>
+<li>実質内プローブ：脳に刺して圧を測る細いセンサーです。留置した日数がたつと、値がずれることがあります（ドリフト）</li>
+<li>頭蓋内コンプライアンス：頭の中の容積が増えたときの余裕です。余裕が無いと、わずかな容積でICPが大きく上がります（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s1-3">§1-3</a>）</li>
+</ul>
 <div class="tablewrap">
 <table style="--tb-n:4" class="wide tb tb-w">
 <caption>表7｜症状から引く</caption>
@@ -10243,14 +10268,15 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <tbody>
 <tr class="rs-subhead"><th colspan="4" scope="colgroup" style="text-align:left">この教材の範囲</th></tr>
 <tr><td>Naが急に下がった</td><td>尿量、尿浸透圧、輸液の張度、血管内容量</td><td>SIADH／CSW</td><td>Naを含まない水を減らし高張食塩水。CSWなら容量も補う（§2-5）</td></tr>
-<tr><td>PEEPを上げたいがICPが心配</td><td>肺がリクルートできるか／頭蓋内コンプライアンス</td><td>リクルートできない肺×低コンプライアンスで反応が強く出る</td><td>肺の状態でPEEPを決め、上げた後にICPを追う（§2-2）</td></tr>
+<tr><td>PEEPを上げたいがICPが心配</td><td>肺がリクルートできるか／頭の中に余裕があるか（頭蓋内コンプライアンス）</td><td>リクルートできない肺で、頭の中にも余裕が無いと、ICPが上がりやすい</td><td>肺の状態でPEEPを決め、上げた後にICPを追う（§2-2）</td></tr>
 <tr><td>鎮静を切ったら頻脈と高血圧と発汗が出た</td><td>体温、培養、薬の中止歴、脳波</td><td>敗血症／離脱／非けいれん性重積／PSH</td><td>先にほかの原因を除く。PSH-AMで点数を付け、吸引や体位変換などの引き金を減らす（<a href="#rs-s3-3">§3-3</a>）</td></tr>
 <tr><td>意識が戻らないがCTで説明できない</td><td>直近の鎮静薬と鎮痛薬、脳波、頸部の血管</td><td>鎮静薬の残り／非けいれん性の発作／頸動脈と椎骨動脈の鈍的な損傷</td><td>鎮静下でない診察をやり直す。脳波で確かめる（<a href="#rs-s2-6">§2-6</a>）。CT血管撮影を考える（<a href="#rs-s1-7">§1-7</a>）</td></tr>
 <tr class="rs-subhead"><th colspan="4" scope="colgroup" style="text-align:left">ICP の測り方と治療：<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#s2">頭蓋内圧管理</a>が正本</th></tr>
-<tr><td>ICPが急に上がった</td><td>EVD開放中でないか／プローブの留置日数／体温、Na、疼痛、PaCO₂、血圧</td><td>アーチファクト／全身要因5つ／占拠性病変の増大</td><td>クランプして測り直す→全身要因の是正→改善がなければ緊急CT</td></tr>
-<tr><td>瞳孔不同が新しく出た</td><td>散瞳薬と眼科の既往／対側との比較／再測定</td><td>テント切痕ヘルニア（切迫）</td><td>Tier 1をすぐ始め、緊急CT、脳神経外科を呼ぶ</td></tr>
+<tr><td>瞳孔不同が新しく出た</td><td>人を呼びながら、左右を測り直す／散瞳薬と眼科の既往／対側との比較</td><td>テント切痕ヘルニア（切迫）</td><td>集中治療医と脳神経外科を呼ぶ。脳ヘルニアを疑えば、CTを待たずにTier 1を始めて緊急CTへ</td></tr>
+<tr><td>ICPが急に上がった</td><td>EVD開放中でないか／プローブの留置日数／体温、Na、疼痛、PaCO₂、血圧</td><td>測り方の誤差／左の全身要因5つ（体温からPaCO₂、血圧まで）／占拠性病変の増大</td><td>EVDは排液側を閉じて測り直す→全身要因を直す→下がらなければ緊急CT</td></tr>
+
 <tr><td>NPiが下がった</td><td>再測定、波形、機器の位置、鎮静薬の変更</td><td>ICP上昇／末梢性の要因</td><td>構造化した再評価（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s2-6">頭蓋内圧管理 §2-6</a>）。孤立した値で治療しない</td></tr>
-<tr><td>PaCO₂は正常なのにICPが高い</td><td>鎮静深度、疼痛、体温、体位</td><td>過換気で対応できる余地は少ない＝別の機序</td><td>Tier zeroの再点検→非侵襲モニタを足す</td></tr>
+<tr><td>PaCO₂は正常なのにICPが高い</td><td>鎮静深度、疼痛、体温、体位</td><td>PaCO₂のほかに原因がある。過換気で下げられる余地は少ない</td><td>Tier zeroをもう一度点検する→非侵襲モニタを足す</td></tr>
 </tbody>
 </table>
 </div>
@@ -10268,26 +10294,26 @@ figure.fig.cx-fig svg{filter:none !important}</style>
 <div class="rd lv-wrap" data-level="basic"><ul>
 <li><strong>収縮期血圧90 mmHgを下回らなければよいと考える</strong>：折れ目は無く、110 mmHg以上を保つ（§1-2）</li>
 <li><strong>TBIに乳酸リンゲルを漫然と流す</strong>：やや低張（273〜278 mOsm/kg）。等張晶質液を選ぶ（§2-1）</li>
-<li><strong>脳がむくんでいるからステロイドを使う</strong>：MRC CRASHでは2週間の死亡が21.1%対17.9%に増えた。頭部外傷には使わない（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s3-4">頭蓋内圧管理 §3-6</a>）</li>
+<li><strong>脳がむくんでいるからステロイドを使う</strong>：MRC CRASHでは2週間の死亡が21.1%対17.9%に増えた。脳浮腫を抑える目的では頭部外傷に使わない（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s3-4">頭蓋内圧管理 §3-6</a>）</li>
 <li><strong>多尿を尿崩症と決めつける</strong>：直近のマンニトールと高張食塩水の投与を確かめる。尿量と尿浸透圧と血清Naをそろえて見る（<a href="#rs-s2-5">§2-5</a>）</li>
 <li><strong>CSWを輸液の制限で治す</strong>：循環血液量が減って脳灌流が落ちる。Naを含まない水だけを減らし、高張食塩水を使う（<a href="#rs-s2-5">§2-5</a>）</li>
 <li><strong>けいれんの予防薬を7日を超えて続ける</strong>：8日目から後の発作は減らない。7日でやめる（<a href="#rs-s2-6">§2-6</a>）</li>
-<li><strong>低いVISAGEで抜管を止め続ける</strong>：感度62%。低得点は抜管失敗を保証しない（§3-1）</li>
+<li><strong>低いVISAGE（抜管の成功を予測する点数）で抜管を止め続ける</strong>：感度62%。低得点は抜管失敗を保証しない（§3-1）</li>
 <li><strong>早く気管切開すれば助かると説明する</strong>：人工呼吸の日数は減るが、死亡は変わらない（<a href="#rs-s3-2">§3-2</a>）</li>
 <li><strong>頻脈と発熱と発汗をすぐPSHと呼ぶ</strong>：敗血症と離脱と非けいれん性重積を先に除く（<a href="#rs-s3-3">§3-3</a>）</li>
-<li><strong>抗凝固薬を再開しないままにする</strong>：ワルファリンの再開は1年で47%。時期を決めて話し合う（<a href="#rs-s3-4">§3-4</a>）</li>
+<li><strong>抗凝固薬を再開しないままにする</strong>：ワルファリンを退院後12か月目に使っていたのは47%。時期を決めて話し合う（<a href="#rs-s3-4">§3-4</a>）</li>
 <li><strong>ICPが下がったから減圧開頭は成功と伝える</strong>：RESCUEicpでは死亡が減り、植物状態と重い障害が増えた。内訳を数字で話す（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s3-6">頭蓋内圧管理 §3-8</a>）</li>
-<li><strong>受傷後3日の所見で予後を決める</strong>：重症の半数が12か月で自立に届く。72時間に根拠は無い（§3-6）</li>
+<li><strong>受傷後3日の所見で予後を決める</strong>：重症の半数が12か月で、少なくとも家の中では自立する。72時間に根拠は無い（§3-6）</li>
 </ul></div><!--/lv-wrap-->
 <h4>ICP の測り方と治療（頭蓋内圧管理が正本）</h4>
 <ul>
 <li><strong>「22を超えた」だけで高浸透圧療法へ</strong>：全身要因5つと、頸部と胸腹腔内圧を先に潰す。実質内プローブのドリフト（数日で平均0.75 mmHg）も思い出す（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s3-1">頭蓋内圧管理 §3-2</a>）</li>
-<li><strong>ICPが正常だから安心する</strong>：圧–容積曲線の平らな部分と急峻部を区別できない。波形を見て、ICPが正常でも脳組織低酸素は起こると覚えておく（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s2-4">頭蓋内圧管理 §2-4</a>・<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s2-7">§2-7</a>）</li>
-<li><strong>EVD開放中の値で判断する</strong>：排液中の値はドレナージの設定高以下にしか出ない。閉じて測るまで使わない（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s2-1">頭蓋内圧管理 §2-1</a>）</li>
-<li><strong>非侵襲モニタ1つで判断する</strong>：精度は侵襲的モニタの1桁上（±7〜15 対 ±2 mmHg）。TCDの陽性的中率は23%、NPiは7〜8%（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s2-5">頭蓋内圧管理 §2-5</a>）</li>
-<li><strong>PRxがゼロ近くだから保たれていると読む</strong>：高CO₂血症などで前提が崩れていないかを先に見る（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s2-7">頭蓋内圧管理 §2-7</a>）</li>
+<li><strong>ICPが正常だから安心する</strong>：容積の余裕が残っているのか、あと少しで急に上がる所にいるのかは、ICPの値だけでは分からない（圧–容積曲線）。波形を見て、ICPが正常でも脳組織低酸素は起こると覚えておく（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s2-4">頭蓋内圧管理 §2-4</a>・<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s2-7">§2-7</a>）</li>
+<li><strong>EVD開放中の値で判断する</strong>：排液中の値は、脳室の圧ではなく点滴筒の高さに近くなる。閉じて測るまで使わない（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s2-1">頭蓋内圧管理 §2-1</a>）</li>
+<li><strong>非侵襲モニタ1つで判断する</strong>：誤差が侵襲的モニタよりずっと大きい（±7〜15 対 ±2 mmHg）。TCDの陽性的中率は23%、NPiは7〜8%（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s2-5">頭蓋内圧管理 §2-5</a>）</li>
+<li><strong>PRxがゼロ近くだから保たれていると読む</strong>：PRxは、血圧のゆらぎにICPがつられて動くかを見る指標。ゼロ付近は、脳血管の自動調節能が保たれているとも壊れているとも判定できない。高CO₂血症などで前提が崩れていないかを先に見る（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s2-7">頭蓋内圧管理 §2-7</a>）</li>
 <li><strong>過換気を漫然と続ける</strong>：開始時に戻す条件を一緒に指示し、抑えられたら35〜38へ戻す（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s3-5">頭蓋内圧管理 §3-7</a>）</li>
-<li><strong>「ICP上昇のため」とだけ書く</strong>：実測値と持続時間とピーク値を残す。ベッドサイド判定と電子データの一致は47%（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s3-3">頭蓋内圧管理 §3-3</a>）</li>
+<li><strong>「ICP上昇のため」とだけ書く</strong>：実測値と持続時間とピーク値を残す。ベッドサイドでICP上昇と判定したうち、電子データで確かめられたのは47%（<a href="https://hiro-oka.github.io/icu-masterclass/resident-icp-tbi/#rs-s3-3">頭蓋内圧管理 §3-3</a>）</li>
 </ul>
 <figure class="fig ts-fig cxmap cx-fig" data-mo="none">
 <figcaption class="fig-ttl"><span class="fig-no">図19</span><span class="fig-sep"><span hidden>. </span></span>頭部外傷と ICP の落とし穴は4つの癖から起きる。</figcaption>

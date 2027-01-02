@@ -1,6 +1,6 @@
 /* ICU・外来ノート offline cache. Version is rewritten by the build script. */
 "use strict";
-var VERSION = "20270102-082611";
+var VERSION = "20270102-091135";
 var PREFIX = "icu-app-";
 var CACHE = PREFIX + VERSION;
 var BASE = "/icu-masterclass/";
